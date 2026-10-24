@@ -415,9 +415,10 @@ export function removeGuide(id: string): void {
     if (!page) return;
     page.guides = page.guides.filter((guide) => guide.id !== id);
     for (const item of page.items) {
-      if (item.anchors?.some((anchor) => anchor.guideId === id)) {
-        item.anchors = item.anchors.filter((anchor) => anchor.guideId !== id);
-      }
+      if (!item.anchors?.some((anchor) => anchor.guideId === id)) continue;
+      const remaining = item.anchors.filter((anchor) => anchor.guideId !== id);
+      if (remaining.length > 0) item.anchors = remaining;
+      else delete item.anchors;
     }
   });
 }

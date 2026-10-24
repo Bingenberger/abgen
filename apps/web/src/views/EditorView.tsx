@@ -8,6 +8,7 @@ import { PagePanel } from '../components/PagePanel.js';
 import { PropertiesPanel } from '../components/PropertiesPanel.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
+import { useSelectionStore } from '../state/selectionStore.js';
 
 export interface EditorViewProps {
   /** Speichern wird von der Dokumentverwaltung bereitgestellt (Phase 1.7). */
@@ -28,6 +29,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const setTitle = useEditorStore((state) => state.apply);
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
+  const selectedCount = useSelectionStore((state) => state.ids.length);
 
   const context = useMemo(
     () => ({
@@ -51,7 +53,12 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   );
 
   return (
-    <div className="editor" data-history={historySteps} data-redo={redoSteps}>
+    <div
+      className="editor"
+      data-history={historySteps}
+      data-redo={redoSteps}
+      data-selection={selectedCount}
+    >
       <div className="editor-top">
         <label className="document-title">
           <span className="visually-hidden">Titel</span>

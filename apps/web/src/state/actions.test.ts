@@ -3,14 +3,20 @@ import { createDocument } from '@abgen/model';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import {
+  addGuide,
   applyRects,
   copySelection,
   deleteSelection,
   duplicateSelection,
   groupSelection,
   insertPlaceholder,
+  moveGuide,
+  moveLayer,
   moveSelectionBy,
+  orderSelection,
   pasteClipboard,
+  removeGuide,
+  toggleAnchor,
 } from './actions.js';
 
 const doc = () => useEditorStore.getState().document;
@@ -92,5 +98,71 @@ describe('Gruppen', () => {
     const groupIds = Object.keys(doc().groups);
     expect(groupIds).toHaveLength(1);
     expect(items().every((item) => item.groupId === groupIds[0])).toBe(true);
+  });
+});
+
+describe('Layoutlinien', () => {
+  it('werden angelegt, verschoben und gelöscht', () => {
+    const guideId = addGuide('vertical', 50.04);
+    expect(doc().pages[0]!.guides).toEqual([
+      { id: guideId, axis: 'vertical', position: 50, printable: false },
+    ]);
+    moveGuide(guideId, 62.5);
+    expect(doc().pages[0]!.guides[0]!.position).toBe(62.5);
+    removeGuide(guideId);
+    expect(doc().pages[0]!.guides).toEqual([]);
+  });
+
+  it('nehmen verankerte Felder mit', () => {
+    const guideId = addGuide('vertical', 50);
+    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    useSelectionStore.getState().select([id]);
+    toggleAnchor(guideId);
+    expect(items()[0]!.anchors).toEqual([{ guideId }]);
+
+    moveGuide(guideId, 60);
+    expect(items()[0]!.x).toBe(30);
+
+    // Waagerechte Linie wirkt auf y.
+    const horizontal = addGuide('horizontal', 10);
+    toggleAnchor(horizontal);
+    moveGuide(horizontal, 25);
+    expect(items()[0]!.y).toBe(35);
+  });
+
+  it('lösen die Verankerung beim zweiten Mal', () => {
+    const guideId = addGuide('vertical', 50);
+    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    useSelectionStore.getState().select([id]);
+    toggleAnchor(guideId);
+    toggleAnchor(guideId);
+    expect(items()[0]!.anchors).toBeUndefined();
+    moveGuide(guideId, 80);
+    expect(items()[0]!.x).toBe(20);
+  });
+
+  it('entfernen Verankerungen mit der Linie', () => {
+    const guideId = addGuide('vertical', 50);
+    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    useSelectionStore.getState().select([id]);
+    toggleAnchor(guideId);
+    removeGuide(guideId);
+    expect(items()[0]!.anchors).toBeUndefined();
+  });
+});
+
+describe('Ebenen', () => {
+  it('verschiebt ein Feld in der Ebenenliste', () => {
+    const first = insertPlaceholder({ x: 0, y: 0, width: 10, height: 10 });
+    const second = insertPlaceholder({ x: 20, y: 0, width: 10, height: 10 });
+    const third = insertPlaceholder({ x: 40, y: 0, width: 10, height: 10 });
+    expect(items().map((item) => item.id)).toEqual([first, second, third]);
+
+    moveLayer(first, 2);
+    expect(items().map((item) => item.id)).toEqual([second, third, first]);
+
+    useSelectionStore.getState().select([second]);
+    orderSelection('front');
+    expect(items().map((item) => item.id)).toEqual([third, first, second]);
   });
 });

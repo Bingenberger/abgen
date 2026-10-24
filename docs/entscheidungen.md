@@ -167,3 +167,23 @@ vorläufig eine rechteckige Form an (`shape`/`rect`).
 
 Beim Ziehen an einem Anfasser mit mehreren ausgewählten Feldern behalten alle Felder ihre
 relative Lage und Größe innerhalb der Hülle. Gedreht wird nur bei Einzelauswahl.
+
+### E23 – `jsonb` behält die Schlüsselreihenfolge nicht
+
+PostgreSQL speichert Dokumente als `jsonb` und sortiert dabei die Schlüssel um. „Nach dem
+Neuladen identisch“ ist deshalb inhaltlich gemeint (tiefe Gleichheit), nicht zeichengleich.
+Gegen die laufende Instanz geprüft: Beispieldokument aus Anhang A.9 nach Speichern und Laden
+tief gleich.
+
+### E24 – Prüfbare Zustände im Markup
+
+Der Editor-Container trägt `data-history`, `data-redo` und `data-selection`, die Menüleiste
+`data-testid="zoom"`, `data-testid="snap-state"` und `data-testid="save-state"`. Damit prüfen
+die E2E-Tests Zustände, die sonst nur im Store liegen, ohne den Store global zu öffnen.
+
+### E25 – Pinch-Zoom gegen Auswahlrechteck
+
+Der erste Finger auf dem leeren Blatt beginnt ein Auswahlrechteck. Kommt ein zweiter Finger
+hinzu, verwirft `usePinchZoom` das Rechteck und übernimmt als Zoom-Geste. Liegt dagegen ein
+Feld unter dem ersten Finger (Verschieben, Skalieren, Drehen), bleibt der zweite Finger das
+„Einrasten aus“ aus Phase 1.3.

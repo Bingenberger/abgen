@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   dragBy,
+  expectValue,
   insertField,
   PX_PER_MM,
   readShape,
@@ -48,6 +49,40 @@ test.describe('1.1 Seitenansicht', () => {
   });
 });
 
+test.describe('1.1 Zoom mit zwei Fingern', () => {
+  test.use({ hasTouch: true });
+
+  test('zoomt mit einer Pinch-Geste', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    await expect(page.getByTestId('zoom')).toHaveText('100 %');
+    const canvas = (await page.locator('.canvas').boundingBox())!;
+    const center = { x: canvas.x + canvas.width / 2, y: canvas.y + canvas.height / 2 };
+    const client = await page.context().newCDPSession(page);
+
+    const touch = (type: string, spread: number | null) =>
+      client.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints:
+          spread === null
+            ? []
+            : [
+                { x: center.x - spread, y: center.y, id: 1 },
+                { x: center.x + spread, y: center.y, id: 2 },
+              ],
+      });
+
+    // Zwei Finger 60 px auseinander aufsetzen und auf 180 px spreizen.
+    await touch('touchStart', 30);
+    for (const spread of [60, 90]) {
+      await touch('touchMove', spread);
+    }
+    await touch('touchEnd', null);
+
+    // 180/60 = dreifacher Abstand, also etwa 300 %.
+    await expect(page.getByTestId('zoom')).toHaveText('300 %');
+  });
+});
+
 test.describe('1.2 Felder bearbeiten', () => {
   test('wählt, verschiebt und skaliert ein Feld', async ({ page }) => {
     await insertField(page);
@@ -56,9 +91,9 @@ test.describe('1.2 Felder bearbeiten', () => {
 
     const before = await readShape(page);
     await dragBy(page, 0, 30, 20);
+    await expectValue(page, 'X', before.x + 30);
+    await expectValue(page, 'Y', before.y + 20);
     const after = await readShape(page);
-    expect(after.x).toBeCloseTo(before.x + 30, 0);
-    expect(after.y).toBeCloseTo(before.y + 20, 0);
 
     // Rechten Anfasser greifen und 10 mm nach außen ziehen
     const handle = page.locator('.handle[data-handle="e"]');
@@ -69,7 +104,7 @@ test.describe('1.2 Felder bearbeiten', () => {
       steps: 6,
     });
     await page.mouse.up();
-    expect((await readShape(page)).width).toBeCloseTo(after.width + 10, 0);
+    await expectValue(page, 'Breite', after.width + 10);
   });
 
   test('wählt mehrere Felder mit dem Auswahlrechteck und mit Umschalt', async ({ page }) => {
@@ -109,10 +144,10 @@ test.describe('1.2 Felder bearbeiten', () => {
     const overlap = (await page.locator('.item').nth(1).boundingBox())!;
     await page.mouse.move(overlap.x + 5, overlap.y + 5);
     await page.mouse.click(overlap.x + 5, overlap.y + 5);
-    const firstSelection = await readShape(page);
+    await expectValue(page, 'X', 25);
     await page.keyboard.press('Tab');
-    const secondSelection = await readShape(page);
-    expect(secondSelection).not.toEqual(firstSelection);
+    // Nun ist das darunterliegende Feld ausgewählt.
+    await expectValue(page, 'X', 20);
     await expect(page.locator('.selection-outline')).toHaveCount(1);
   });
 
@@ -135,7 +170,7 @@ test.describe('1.2 Felder bearbeiten', () => {
         touchPoints: [{ x: start.x + 20 * PX_PER_MM, y: start.y }],
       });
       await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      expect((await readShape(page)).x).toBeCloseTo(before.x + 20, 0);
+      await expectValue(page, 'X', before.x + 20);
     });
   });
 });
@@ -151,9 +186,8 @@ test.describe('1.3 Einrasten', () => {
 
     // Zweites Feld fast auf die Höhe des ersten ziehen (−49 mm statt −50 mm)
     await dragBy(page, 1, 0, -49);
-    const shape = await readShape(page);
-    expect(shape.y).toBe(40);
-    expect(shape.x).toBe(100);
+    await expectValue(page, 'Y', 40);
+    await expectValue(page, 'X', 100);
   });
 
   test('zeigt Hilfslinien nur während des Ziehens', async ({ page }) => {
@@ -186,7 +220,7 @@ test.describe('1.3 Einrasten', () => {
     await page.keyboard.press('Control+Shift+E');
     await expect(page.getByTestId('snap-state')).toHaveText('Einrasten aus');
     await dragBy(page, 1, 0, -49);
-    expect((await readShape(page)).y).toBe(41);
+    await expectValue(page, 'Y', 41);
   });
 });
 
@@ -201,7 +235,7 @@ test.describe('1.4 Anordnen', () => {
     await page.keyboard.press('Control+a');
     await page.getByRole('button', { name: 'Ausrichten und verteilen' }).click();
     await page.getByRole('menuitem', { name: 'Links ausrichten' }).click();
-    expect((await readShape(page)).x).toBe(20);
+    await expectValue(page, 'X', 20);
   });
 
   test('verschiebt mit den Pfeiltasten um 1 mm und 5 mm', async ({ page }) => {
@@ -210,9 +244,9 @@ test.describe('1.4 Anordnen', () => {
     await page.locator('.canvas').click({ position: { x: 5, y: 5 } });
     await page.locator('.item').first().click();
     await page.keyboard.press('ArrowRight');
-    expect((await readShape(page)).x).toBe(51);
+    await expectValue(page, 'X', 51);
     await page.keyboard.press('Shift+ArrowRight');
-    expect((await readShape(page)).x).toBe(56);
+    await expectValue(page, 'X', 56);
   });
 
   test('duplizieren, kopieren und einfügen', async ({ page }) => {
@@ -261,6 +295,38 @@ test.describe('1.4 Anordnen', () => {
     await expect(page.locator('.selection-outline')).toHaveCount(2);
   });
 
+  test('ordnet Ebenen per Drag & Drop in der Liste um', async ({ page }) => {
+    await insertField(page);
+    await setShape(page, 'X', 10);
+    await insertField(page);
+    await setShape(page, 'X', 90);
+
+    const entries = page.locator('.layer-list li');
+    await expect(entries).toHaveCount(2);
+    // Oben in der Liste steht das vorderste Feld – das zuletzt eingefügte.
+    await expect(entries.first().locator('.layer-pos')).toContainText('90');
+
+    await entries.first().dragTo(entries.last());
+    await expect(page.locator('.layer-list li').first().locator('.layer-pos')).toContainText('10');
+  });
+
+  test('verankert die Auswahl an einer Layoutlinie', async ({ page }) => {
+    await insertField(page);
+    await setShape(page, 'X', 20);
+    await page.getByRole('button', { name: 'Senkrechte Linie' }).click();
+    await page.getByRole('button', { name: 'Verankern' }).click();
+    await expect(page.locator('.layout-guide-vertical')).toHaveCount(1);
+
+    // Linie um 20 mm nach rechts ziehen; das verankerte Feld geht mit.
+    const guide = page.locator('.layout-guide-vertical');
+    const box = (await guide.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 20 * PX_PER_MM, box.y + 100, { steps: 6 });
+    await page.mouse.up();
+    await expectValue(page, 'X', 40);
+  });
+
   test('zeigt die Tastenkürzel im Hilfe-Dialog', async ({ page }) => {
     await page.keyboard.press('F1');
     const dialog = page.getByRole('dialog', { name: 'Tastenkürzel' });
@@ -286,13 +352,13 @@ test.describe('1.5 Undo und Redo', () => {
     await insertField(page);
     const start = await readShape(page);
     await dragBy(page, 0, 25, 0);
-    expect((await readShape(page)).x).toBeCloseTo(start.x + 25, 0);
+    await expectValue(page, 'X', start.x + 25);
 
     await page.keyboard.press('Control+z');
-    expect((await readShape(page)).x).toBe(start.x);
+    await expectValue(page, 'X', start.x);
 
     await page.keyboard.press('Control+Shift+z');
-    expect((await readShape(page)).x).toBeCloseTo(start.x + 25, 0);
+    await expectValue(page, 'X', start.x + 25);
 
     await page.keyboard.press('Delete');
     await expect(page.locator('.item')).toHaveCount(0);
@@ -304,12 +370,11 @@ test.describe('1.5 Undo und Redo', () => {
     await insertField(page);
     const start = await readShape(page);
     await dragBy(page, 0, 40, 30, 20);
-    const dragged = await readShape(page);
-    expect(dragged.x).toBeCloseTo(start.x + 40, 0);
+    await expectValue(page, 'X', start.x + 40);
+    await expectValue(page, 'Y', start.y + 30);
     await page.keyboard.press('Control+z');
-    const after = await readShape(page);
-    expect(after.x).toBe(start.x);
-    expect(after.y).toBe(start.y);
+    await expectValue(page, 'X', start.x);
+    await expectValue(page, 'Y', start.y);
   });
 });
 
@@ -327,7 +392,7 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     const field = page.getByLabel('X in mm');
     await field.hover();
     await page.mouse.wheel(0, -100);
-    expect((await readShape(page)).x).toBe(30.1);
+    await expectValue(page, 'X', 30.1);
   });
 
   test('zeigt bei Mehrfachauswahl nur gemeinsame Werte', async ({ page }) => {

@@ -7,6 +7,7 @@ import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
 import { selectionBounds } from '../state/actions.js';
 import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
+import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
@@ -38,6 +39,10 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
   const interaction = useCanvasInteraction({
     pageIndex,
     sheetElement: () => sheets.current.get(pageIndex) ?? null,
+  });
+  const pinch = usePinchZoom({
+    dragKind: interaction.dragKind,
+    cancelDrag: interaction.cancelDrag,
   });
 
   useEffect(() => {
@@ -85,9 +90,19 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
       className="canvas"
       ref={viewport}
       onWheel={onWheel}
-      onPointerMove={interaction.onPointerMove}
-      onPointerUp={interaction.onPointerUp}
-      onPointerCancel={interaction.onPointerUp}
+      onPointerDownCapture={pinch.onPointerDown}
+      onPointerMove={(event) => {
+        pinch.onPointerMove(event);
+        if (!pinch.active()) interaction.onPointerMove(event);
+      }}
+      onPointerUp={(event) => {
+        pinch.onPointerUp(event);
+        interaction.onPointerUp(event);
+      }}
+      onPointerCancel={(event) => {
+        pinch.onPointerUp(event);
+        interaction.onPointerUp(event);
+      }}
       onContextMenu={(event) => {
         event.preventDefault();
         setMenu({ x: event.clientX, y: event.clientY });

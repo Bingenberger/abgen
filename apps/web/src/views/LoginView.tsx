@@ -14,6 +14,9 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [first, setFirst] = useState(false);
+  // Das Formular erscheint erst, wenn klar ist, ob ein erstes Konto fehlt –
+  // sonst würde es unter der Hand von „Anmelden“ auf „Konto anlegen“ springen.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     void api
@@ -22,7 +25,8 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
         setFirst(state.needsFirstAccount);
         if (state.needsFirstAccount) setMode('register');
       })
-      .catch(() => setError('Der Server ist nicht erreichbar.'));
+      .catch(() => setError('Der Server ist nicht erreichbar.'))
+      .finally(() => setReady(true));
   }, []);
 
   const submit = async (event: React.FormEvent) => {
@@ -41,6 +45,14 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
       setBusy(false);
     }
   };
+
+  if (!ready) {
+    return (
+      <main className="login">
+        <p className="hint">Wird geladen …</p>
+      </main>
+    );
+  }
 
   return (
     <main className="login">

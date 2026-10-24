@@ -98,6 +98,12 @@ export interface CanvasInteraction {
   lastPointer(): Point | null;
   /** Felder unter der letzten Zeigerposition, vorderstes zuerst. */
   itemsUnderPointer(): string[];
+  /** Läuft gerade ein Zeigervorgang (Verschieben, Skalieren, Drehen, Auswahl)? */
+  isDragging(): boolean;
+  /** Art des laufenden Vorgangs, für den Zoom mit zwei Fingern. */
+  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | null;
+  /** Laufenden Vorgang abbrechen (z. B. wenn eine Pinch-Geste übernimmt). */
+  cancelDrag(): void;
 }
 
 export interface CanvasInteractionOptions {
@@ -294,8 +300,8 @@ export function useCanvasInteraction({
     if (point) pointer.current = point;
     const current = drag.current;
     if (!current || !point || current.pointerId !== event.pointerId) return;
-    // Nachlaufende Bewegungen nach dem Loslassen der Maustaste ignorieren.
-    if (event.pointerType === 'mouse' && event.buttons === 0) {
+    // Nachlaufende Bewegungen nach dem Loslassen ignorieren (Maus, Stift, Finger).
+    if (event.buttons === 0) {
       drag.current = null;
       useOverlayStore.getState().end();
       return;
@@ -446,6 +452,12 @@ export function useCanvasInteraction({
     onPointerUp,
     lastPointer: () => pointer.current,
     itemsUnderPointer,
+    isDragging: () => drag.current !== null,
+    dragKind: () => drag.current?.kind ?? null,
+    cancelDrag: () => {
+      drag.current = null;
+      useOverlayStore.getState().end();
+    },
   };
 }
 

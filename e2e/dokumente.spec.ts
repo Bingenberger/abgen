@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 import {
+  expectValue,
   freshEmail,
+  openLoginForm,
+  openRegisterForm,
   insertField,
   openNewDocument,
-  readShape,
   setShape,
   signIn,
   TEST_PASSWORD,
@@ -18,7 +20,7 @@ test.describe('Konten', () => {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
 
-    await page.getByRole('button', { name: 'Neues Konto anlegen' }).click();
+    await openRegisterForm(page);
     await page.getByLabel('Name').fill('Frau Berger');
     await page.getByLabel('E-Mail').fill(email);
     await page.getByLabel('Passwort').fill(TEST_PASSWORD);
@@ -28,7 +30,7 @@ test.describe('Konten', () => {
     await expect(page.getByText('Frau Berger')).toBeVisible();
 
     await page.getByRole('button', { name: 'Abmelden' }).click();
-    await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible();
+    await openLoginForm(page);
 
     await page.getByLabel('E-Mail').fill(email);
     await page.getByLabel('Passwort').fill(TEST_PASSWORD);
@@ -39,6 +41,7 @@ test.describe('Konten', () => {
   test('weist falsche Zugangsdaten verständlich ab', async ({ page }) => {
     const email = await signIn(page);
     await page.getByRole('button', { name: 'Abmelden' }).click();
+    await openLoginForm(page);
     await page.getByLabel('E-Mail').fill(email);
     await page.getByLabel('Passwort').fill('falsch-falsch-falsch');
     await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
@@ -49,7 +52,8 @@ test.describe('Konten', () => {
     await page.goto('/');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible();
+    // Je nachdem, ob die Instanz schon ein Konto hat: Anmelden oder Konto anlegen.
+    await expect(page.getByRole('heading', { name: /Anmelden|Konto anlegen/ })).toBeVisible();
     await expect(page.getByTestId('zoom')).toHaveCount(0);
   });
 });
@@ -83,7 +87,7 @@ test.describe('Dokumentliste', () => {
     await page.locator('.document-card').first().click();
     await expect(page.getByTestId('zoom')).toBeVisible();
     await page.locator('.item').first().click();
-    expect((await readShape(page)).x).toBe(42);
+    await expectValue(page, 'X', 42);
   });
 });
 
@@ -103,9 +107,8 @@ test.describe('Autosave und Fassungen', () => {
     await expect(page.getByLabel('Titel')).toHaveValue('Silben üben');
     await expect(page.locator('.item')).toHaveCount(1);
     await page.locator('.item').first().click();
-    const shape = await readShape(page);
-    expect(shape.x).toBe(55.5);
-    expect(shape.y).toBe(77.5);
+    await expectValue(page, 'X', 55.5);
+    await expectValue(page, 'Y', 77.5);
   });
 
   test('speichert sofort über Strg+S', async ({ page }) => {

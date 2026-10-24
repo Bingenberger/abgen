@@ -79,3 +79,110 @@ export async function dragBy(
   await page.mouse.move(from.x + dx * PX_PER_MM, from.y + dy * PX_PER_MM, { steps });
   await page.mouse.up();
 }
+
+/**
+ * Dokument mit `count` Feldern über die API anlegen und öffnen – für den
+ * Leistungstest aus Phase 1.1.
+ */
+export async function openDocumentWithItems(page: Page, count: number): Promise<void> {
+  const id = await page.evaluate(async (fields) => {
+    const items = Array.from({ length: fields }, (_, index) => ({
+      id: `it-${index.toString().padStart(3, '0')}`,
+      type: 'shape',
+      kind: 'rect',
+      x: (index % 6) * 29,
+      y: Math.floor(index / 6) * 29,
+      width: 25,
+      height: 25,
+      rotation: 0,
+      locked: false,
+      stroke: { color: '#4a5265', weight: 0.4 },
+      fill: { kind: 'solid', color: '#e8ecf4' },
+      params: {},
+    }));
+    const now = new Date().toISOString();
+    const document_ = {
+      schemaVersion: 1,
+      id: 'doc-perf',
+      seed: 1,
+      meta: {
+        title: `${fields} Felder`,
+        tags: ['Test'],
+        authorId: 'u-1',
+        createdAt: now,
+        updatedAt: now,
+      },
+      language: { syllableOverrides: {} },
+      setup: {
+        output: 'paper',
+        size: { width: 210, height: 297 },
+        orientation: 'portrait',
+        margins: { top: 15, right: 15, bottom: 15, left: 15 },
+        duplex: false,
+        lineWeight: 1,
+        solutionColor: 'solution',
+        placeValueColors: null,
+        locale: 'de-DE',
+        handDrawn: false,
+        grid: { step: 5, visible: false },
+      },
+      styles: {
+        defaultFont: { family: 'playwrite-de-grund' },
+        defaultFontSize: 16,
+        textColor: '#1a1a1a',
+      },
+      frames: {},
+      assets: {},
+      groups: {},
+      pages: [{ id: 'p-1', items, guides: [] }],
+    };
+    const response = await fetch('/api/documents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ document: document_ }),
+    });
+    const body = (await response.json()) as { id: string };
+    return body.id;
+  }, count);
+
+  await page.evaluate((value) => localStorage.setItem('abgen.lastDocument', value), id);
+  await page.goto('/');
+  await expect(page.getByTestId('zoom')).toBeVisible();
+}
+
+/**
+ * Wartet, bis das Eigenschaften-Panel den Wert zeigt. Playwright wiederholt die
+ * Prüfung, bis die Oberfläche nachgezogen ist – anders als ein einmaliges
+ * Auslesen mit {@link readShape}.
+ */
+export async function expectValue(
+  page: Page,
+  label: 'X' | 'Y' | 'Breite' | 'Höhe' | 'Drehung',
+  value: number,
+): Promise<void> {
+  const unit = label === 'Drehung' ? '°' : 'mm';
+  await expect(page.getByLabel(`${label} in ${unit}`)).toHaveValue(
+    String(Math.round(value * 10) / 10).replace('.', ','),
+  );
+}
+
+/** Anmeldeformular auf „Konto anlegen“ bringen (je nach Instanzzustand). */
+export async function openRegisterForm(page: Page): Promise<void> {
+  const form = page.locator('form[aria-label]');
+  await expect(form).toBeVisible();
+  if ((await form.getAttribute('aria-label')) === 'Anmelden') {
+    await page.getByRole('button', { name: 'Neues Konto anlegen' }).click();
+  }
+  await expect(page.locator('form[aria-label="Konto anlegen"]')).toBeVisible();
+}
+
+/** Anmeldeformular auf „Anmelden“ bringen. */
+export async function openLoginForm(page: Page): Promise<void> {
+  const form = page.locator('form[aria-label]');
+  await expect(form).toBeVisible();
+  if ((await form.getAttribute('aria-label')) === 'Konto anlegen') {
+    const toLogin = page.getByRole('button', { name: 'Ich habe schon ein Konto' });
+    if (await toLogin.isVisible()) await toLogin.click();
+  }
+  await expect(page.locator('form[aria-label="Anmelden"]')).toBeVisible();
+}

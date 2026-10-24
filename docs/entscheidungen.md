@@ -187,3 +187,25 @@ Der erste Finger auf dem leeren Blatt beginnt ein Auswahlrechteck. Kommt ein zwe
 hinzu, verwirft `usePinchZoom` das Rechteck und übernimmt als Zoom-Geste. Liegt dagegen ein
 Feld unter dem ersten Finger (Verschieben, Skalieren, Drehen), bleibt der zweite Finger das
 „Einrasten aus“ aus Phase 1.3.
+
+### V4 – Formen bleiben ein dauerhaftes Werkzeug
+
+Das schlichte Rechteck aus Phase 1 verschwindet nicht, sondern wächst in Phase 2.3 zum
+Formwerkzeug (Linie, Pfeil, Bogen, Rechteck und abgerundetes Rechteck, Raute, Ellipse/Kreis,
+Vieleck, Stern, Bruchkreis mit Linienstil und Füllung). „Feld einfügen“ heißt dort „Form“ und
+bekommt eine Formauswahl; der Platzhalter-Charakter aus E21 entfällt damit.
+
+### V5 – Kontoverwaltung durch die betreuende Person
+
+Die Person, die die Instanz betreut, legt Konten an und setzt Passwörter zurück. Daraus folgt
+für die Umsetzung (noch offen, Vorschlag für Phase 2):
+
+- Rolle am Konto (`users.role`: `admin` | `teacher`); das erste Konto einer Instanz ist
+  `admin`, weitere Konten legt eine Administratorin an.
+- Oberfläche „Konten“ (nur für `admin`): Liste, Konto anlegen, Namen und E-Mail ändern,
+  Passwort zurücksetzen, Konto deaktivieren.
+- Beim Zurücksetzen vergibt die Administratorin ein Einmal-Passwort; das Konto muss es bei der
+  nächsten Anmeldung ändern (`users.must_change_password`). Zurücksetzen beendet alle
+  Sitzungen des Kontos.
+- `ALLOW_REGISTRATION` bleibt als Schalter für Instanzen, die Selbstregistrierung wollen,
+  steht aber künftig auf `false`.

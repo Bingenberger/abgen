@@ -46,9 +46,13 @@ Stand: 24.10.2026
    nur mit `ALLOW_REGISTRATION=true`. Eine Kontoverwaltung in der Oberfläche (Konten anlegen,
    Passwort ändern) ist noch nicht vorhanden – bitte sagen, ob sie in Phase 2 mit soll.
 
-## Fragen an den Auftraggeber
+## Fragen an den Auftraggeber – beantwortet am 24.10.2026
 
-1. **Kontoverwaltung:** Soll die betreuende Person in der Oberfläche Konten anlegen und
-   Passwörter zurücksetzen können, oder genügt bis auf Weiteres `ALLOW_REGISTRATION`?
-2. **Platzhalter-Feld:** Soll „Feld einfügen“ nach Phase 2 verschwinden, oder ist ein
-   schlichtes Rechteck als Formwerkzeug auch dauerhaft nützlich?
+1. **Kontoverwaltung:** Die betreuende Person soll Konten anlegen und Passwörter zurücksetzen
+   können. Umsetzung mit Rolle `admin`, Kontenverwaltung in der Oberfläche und Einmal-Passwort
+   beim Zurücksetzen – siehe `docs/entscheidungen.md`, V5.
+2. **Platzhalter-Feld:** Formen bleiben dauerhaft. Das Rechteck wächst in Phase 2.3 zum
+   Formwerkzeug mit allen Formen aus Anhang A – siehe V4.
+
+Damit sind Punkt 2 und 5 unter „Grenzen und offene Punkte“ geklärt; Phase 2 kann ohne offene
+Rückfragen beginnen.

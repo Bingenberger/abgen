@@ -6,6 +6,7 @@ import { useSelectionStore } from '../state/selectionStore.js';
 import { applyRects, toggleLockSelection } from '../state/actions.js';
 import { NumberField } from './NumberField.js';
 import { TextTools } from './TextTools.js';
+import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
 import {
   GridProperties,
   ImageProperties,
@@ -84,6 +85,8 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
         </label>
         {!locked && sameType ? <TypeProperties items={items} /> : null}
       </fieldset>
+
+      {single && hasText(single) ? <SpellcheckPanel item={single} /> : null}
 
       <fieldset>
         <legend>Form</legend>

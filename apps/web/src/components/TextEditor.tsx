@@ -5,6 +5,7 @@ import type { Content } from '@tiptap/core';
 import type { BubbleItem, LinedTextItem, PMDoc, TextItem } from '@abgen/model';
 import { borderStyle, textBoxStyle, type RenderContext } from '@abgen/render';
 import { textExtensions } from '../text/extensions.js';
+import { useSpellStore } from '../state/spellStore.js';
 import { setItemContent } from '../state/actions.js';
 import { useAutoHeight } from '../hooks/useAutoHeight.js';
 
@@ -29,7 +30,10 @@ export function TextEditor({ item, context, onReady, onFinish }: TextEditorProps
   useAutoHeight(container, item);
 
   const editor = useEditor({
-    extensions: textExtensions(),
+    extensions: textExtensions({
+      getSpeller: () => useSpellStore.getState().checker,
+      getPersonal: () => useSpellStore.getState().personal,
+    }),
     // `PMDoc` ist ProseMirror-JSON; TipTap beschreibt denselben Inhalt lockerer.
     content: item.content as unknown as Content,
     autofocus: 'end',

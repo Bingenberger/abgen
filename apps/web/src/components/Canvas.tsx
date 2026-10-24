@@ -8,6 +8,7 @@ import {
   PageFrameView,
   type RenderContext,
 } from '@abgen/render';
+import type { TableItem as TableItemType } from '@abgen/model';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -21,6 +22,7 @@ import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
 import { TextEditor, type EditableTextItem } from './TextEditor.js';
+import { TableOverlay } from './TableOverlay.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
 import { GuideOverlay } from './GuideOverlay.js';
 import { ContextMenu } from './ContextMenu.js';
@@ -236,6 +238,16 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                 marquee={index === pageIndex ? marquee : null}
                 onGuidePointerDown={interaction.onGuidePointerDown}
               />
+
+              {index === pageIndex
+                ? page.items
+                    .filter((item) => item.type === 'table' && selectedIds.includes(item.id))
+                    .map((item) => (
+                      <div key={`tbl-${item.id}`} style={itemStyle(item)} className="table-layer">
+                        <TableOverlay item={item as TableItemType} context={contextFor(index)} />
+                      </div>
+                    ))
+                : null}
 
               {index === pageIndex ? (
                 <SelectionOverlay

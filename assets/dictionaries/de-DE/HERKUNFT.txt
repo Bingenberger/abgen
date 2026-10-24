@@ -1,0 +1,4 @@
+Deutsch (Deutschland)
+Quelle: npm-Paket dictionary-de (igerman98, Björn Jacke)
+Lizenz: GPL-2.0 oder GPL-3.0 – siehe license in diesem Verzeichnis.
+Die Dateien werden unverändert ausgeliefert und zur Laufzeit geladen.

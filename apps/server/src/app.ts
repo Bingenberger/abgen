@@ -10,6 +10,7 @@ import { fontRoutes } from './routes/fonts.js';
 import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
 import { assetRoutes, MAX_IMAGE_BYTES } from './routes/assets.js';
+import { dictionaryRoutes } from './routes/dictionary.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
@@ -22,6 +23,7 @@ export interface BuildAppOptions {
 }
 
 const fontsDir = fileURLToPath(new URL('../../../assets/fonts', import.meta.url));
+const dictionariesDir = fileURLToPath(new URL('../../../assets/dictionaries', import.meta.url));
 
 /** Baut die API-Anwendung; `listen` erfolgt in `index.ts`. */
 export async function buildApp({
@@ -45,11 +47,20 @@ export async function buildApp({
     });
   }
 
+  if (existsSync(dictionariesDir)) {
+    await app.register(fastifyStatic, {
+      root: dictionariesDir,
+      prefix: '/dictionaries/',
+      decorateReply: false,
+    });
+  }
+
   await app.register(healthRoutes({ storage, version: SERVER_VERSION }));
   await app.register(fontRoutes);
   await app.register(authRoutes({ storage, config }));
   await app.register(documentRoutes({ storage }));
   await app.register(assetRoutes({ storage }));
+  await app.register(dictionaryRoutes({ storage }));
 
   // Nur selbst angelegte Speicher wieder schließen; übergebene gehören dem Aufrufer.
   if (!provided) {

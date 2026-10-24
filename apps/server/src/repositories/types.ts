@@ -91,10 +91,23 @@ export interface DocumentRepository {
   revision(ownerId: string, id: string, revision: number): Promise<WorksheetDocument | null>;
 }
 
+export interface UserDictionary {
+  syllables: Record<string, string>;
+  /** Eigene Wörter für die Rechtschreibprüfung. */
+  spelling: string[];
+  wordsearchTopics: Record<string, string[]>;
+}
+
+export interface DictionaryRepository {
+  get(userId: string): Promise<UserDictionary>;
+  save(userId: string, dictionary: UserDictionary): Promise<UserDictionary>;
+}
+
 export interface Storage {
   users: UserRepository;
   documents: DocumentRepository;
   assets: AssetRepository;
+  dictionaries: DictionaryRepository;
   /** Dateien der Assets. */
   files: FileStore;
   /** Verbindung prüfen (für /api/health). */

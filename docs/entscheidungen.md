@@ -209,3 +209,45 @@ für die Umsetzung (noch offen, Vorschlag für Phase 2):
   Sitzungen des Kontos.
 - `ALLOW_REGISTRATION` bleibt als Schalter für Instanzen, die Selbstregistrierung wollen,
   steht aber künftig auf `false`.
+
+### E26 – `packages/render` enthält die React-Komponenten der Felder
+
+Der gemeinsame Renderer aus Anhang A.1 ist als React-Komponenten umgesetzt (`FieldContent`,
+`PageView`, `PageFrameView`) und wird von Editor, Druckansicht und später vom PDF-Dienst und
+dem Player genutzt. So steht im Druck dasselbe wie im Editor. React ist dort eine
+Peer-Abhängigkeit; reine Rechenfunktionen (Geometrie, Snap, Vorschau) bleiben ohne React.
+
+### E27 – Seitenrahmen liegt im Inhaltsbereich
+
+Kopf- und Fußzeile, Trennlinien der Aufgabenblöcke und die Punktespalte werden im
+Inhaltsbereich gezeichnet, nicht in den Rändern. Dadurch teilen Felder und Rahmen dieselben
+Koordinaten, und das Einrasten an Aufgabenblöcken (Phase 1.3) passt zum Gezeichneten.
+
+### E28 – Messen statt Schätzen bei Grundlinien
+
+Zeilennummern und die Grundlinie der Lineatur werden im Browser gemessen (Bereichsrechtecke
+bzw. ein unsichtbares Zeichen auf der Grundlinie). Schätzungen aus Schriftgrößen gehen bei
+Schriften mit ungewöhnlichen Maßen daneben; gemessen stimmt es für jede Allowlist-Schrift.
+Editor und Druck messen gleich, weil beide im Browser zeichnen.
+
+### E29 – Textfluss über den Versatz des Folgefelds
+
+Ein Folgefeld (`flowTo`) zeigt denselben Text, nach oben versetzt um die Innenhöhe der
+vorherigen Felder der Kette. Das kommt ohne Teilen des Textes aus und ist deterministisch;
+Voraussetzung ist gleiche Breite und Schrift in der Kette. Ein echter Umbruch über Felder
+hinweg bleibt für später vorgemerkt.
+
+### E30 – Wörterbücher für die Rechtschreibprüfung (GPL)
+
+Die Hunspell-Wörterbücher stammen aus igerman98 (npm: `dictionary-de`, `-at`, `-ch`) und
+stehen unter GPL-2.0 oder GPL-3.0. Sie liegen unverändert in `assets/dictionaries/<locale>/`
+samt Lizenzdatei und werden zur Laufzeit nachgeladen, nicht in das Programm gebündelt – es
+handelt sich also um beigefügte Daten, nicht um abgeleiteten Code. **Rückfrage an den
+Auftraggeber:** igerman98 wird auch unter der OASIS-Lizenz angeboten; falls die GPL im
+Schulbetrieb stört, lässt sich diese Variante an der Originalquelle beziehen.
+`nspell` (Prüfung) steht unter MIT.
+
+### E31 – Markierte Zellen sind Oberflächenzustand
+
+Welche Tabellenzellen markiert sind, steht im Auswahl-Store, nicht im Dokument. Gespeichert
+werden nur die Wirkungen (Rahmen, Hintergrund, Verbund).

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
+import { loadPersonalDictionary, useSpellStore } from './state/spellStore.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { DocumentListView } from './views/DocumentListView.js';
 import { PrintView, type PrintVariant } from './views/PrintView.js';
@@ -34,6 +35,9 @@ export function App() {
     try {
       const result = await api.getDocument(id);
       useEditorStore.getState().load(result.document, result.id);
+      // Rechtschreibprüfung für den Sprachraum des Dokuments vorbereiten.
+      void useSpellStore.getState().load(result.document.setup.locale);
+      void loadPersonalDictionary();
       useSelectionStore.getState().setPage(0);
       rememberDocument(id);
       setScreen('editor');

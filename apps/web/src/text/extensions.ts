@@ -9,6 +9,7 @@ import Text from '@tiptap/extension-text';
 import Underline from '@tiptap/extension-underline';
 import { UndoRedo } from '@tiptap/extensions';
 import { ColorMark, FontMark, GapMark, SizeMark, SolutionMark, SpacingMark } from './marks.js';
+import { Spellcheck, type SpellcheckOptions } from './spellcheckExtension.js';
 
 /** Malpunkt: `*` wird beim Tippen zu `·` (Phase 2.1). */
 export const MULTIPLICATION_DOT = '·';
@@ -58,8 +59,9 @@ export const EINZUG_MAX = 8;
  * Erweiterungen des Texteditors. Genau diese Knoten und Marken kennt das
  * Dokumentmodell (Anhang A.5), damit `getJSON()` ein gültiges Dokument ergibt.
  */
-export function textExtensions() {
+export function textExtensions(spellcheck?: SpellcheckOptions) {
   return [
+    ...(spellcheck ? [Spellcheck.configure(spellcheck)] : []),
     Document,
     AbsatzParagraph,
     Text,

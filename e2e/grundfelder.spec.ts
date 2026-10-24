@@ -229,6 +229,30 @@ test.describe('2.5 Tabelle', () => {
     await expect(page.locator('.item-table td')).toHaveCount(9);
   });
 
+  test('schreibt Text in eine Zelle und markiert Zellen', async ({ page }) => {
+    await insertTool(page, 'Tabelle');
+    const cell = page.locator('.table-cell-hit[data-cell="0:0"]');
+    await cell.click();
+    await expect(cell).toHaveClass(/is-marked/);
+    await cell.dblclick();
+    await page.keyboard.type('Tier');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.item-table td').first()).toContainText('Tier');
+  });
+
+  test('färbt markierte Zellen und verbindet sie', async ({ page }) => {
+    await insertTool(page, 'Tabelle');
+    await page.locator('.table-cell-hit[data-cell="0:0"]').click();
+    await page.locator('.table-cell-hit[data-cell="0:1"]').click({ modifiers: ['Shift'] });
+    await page.locator('.properties').getByLabel('Hintergrund').selectOption('#fdf3d3');
+    await expect(page.locator('.item-table td').first()).toHaveCSS(
+      'background-color',
+      'rgb(253, 243, 211)',
+    );
+    await page.getByRole('button', { name: 'Zellen verbinden' }).click();
+    await expect(page.locator('.item-table td').first()).toHaveAttribute('colspan', '2');
+  });
+
   test('verteilt Zeilen gleichmäßig', async ({ page }) => {
     await insertTool(page, 'Tabelle');
     await setShape(page, 'Höhe', 60);
@@ -356,5 +380,42 @@ test.describe('2.11 Hinweise für Lehrkräfte', () => {
     );
     // Auf dem Blatt steht der Hinweis nicht.
     await expect(page.locator('.sheet')).not.toContainText('mündlich');
+  });
+});
+
+test.describe('Rechtschreibprüfung', () => {
+  test('markiert unbekannte Wörter und schlägt Wörter vor', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await page.locator('.item').first().dblclick();
+    await page.locator('.ProseMirror').click();
+    await page.keyboard.type('Die Maus lauft schnel');
+    // Das Wörterbuch wird nachgeladen; die Markierung erscheint danach.
+    await expect(page.locator('.ab-spell-error').first()).toBeVisible({ timeout: 20_000 });
+    const falsch = await page.locator('.ab-spell-error').allTextContents();
+    expect(falsch).toContain('schnel');
+
+    await page.keyboard.press('Escape');
+    await page.locator('.item').first().click();
+    const panel = page.locator('.spellcheck-list');
+    await expect(panel).toContainText('schnel');
+    await panel.getByRole('button', { name: 'schnell', exact: true }).first().click();
+    await expect(page.locator('.item-text')).toContainText('schnell');
+  });
+
+  test('nimmt eigene Wörter ins Wörterbuch auf', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await page.locator('.item').first().dblclick();
+    await page.locator('.ProseMirror').click();
+    await page.keyboard.type('Gruschudru');
+    await expect(page.locator('.ab-spell-error').first()).toBeVisible({ timeout: 20_000 });
+    await page.keyboard.press('Escape');
+    await page.locator('.item').first().click();
+    await page
+      .locator('.spellcheck-list')
+      .getByRole('button', { name: 'ins Wörterbuch' })
+      .first()
+      .click();
+    await expect(page.locator('.spellcheck-list li')).toHaveCount(0);
+    await expect(page.locator('.properties')).toContainText('Keine unbekannten Wörter');
   });
 });

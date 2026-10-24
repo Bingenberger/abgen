@@ -7,12 +7,15 @@ import {
   documentRevisions,
   documents,
   sessions,
+  userDictionaries,
   users,
 } from '../db/schema.js';
 import { createFileStore } from '../assets/store.js';
 import type {
   AssetRecord,
   AssetRepository,
+  DictionaryRepository,
+  UserDictionary,
   DocumentRepository,
   DocumentSummary,
   ListOptions,
@@ -269,6 +272,43 @@ function assetRepository(db: Database): AssetRepository {
   };
 }
 
+function dictionaryRepository(db: Database): DictionaryRepository {
+  const empty: UserDictionary = { syllables: {}, spelling: [], wordsearchTopics: {} };
+  return {
+    get: async (userId) => {
+      const [row] = await db
+        .select()
+        .from(userDictionaries)
+        .where(eq(userDictionaries.userId, userId));
+      if (!row) return empty;
+      return {
+        syllables: (row.syllables ?? {}) as Record<string, string>,
+        spelling: (row.spelling ?? []) as string[],
+        wordsearchTopics: (row.wordsearchTopics ?? {}) as Record<string, string[]>,
+      };
+    },
+    save: async (userId, dictionary) => {
+      await db
+        .insert(userDictionaries)
+        .values({
+          userId,
+          syllables: dictionary.syllables,
+          spelling: dictionary.spelling,
+          wordsearchTopics: dictionary.wordsearchTopics,
+        })
+        .onConflictDoUpdate({
+          target: userDictionaries.userId,
+          set: {
+            syllables: dictionary.syllables,
+            spelling: dictionary.spelling,
+            wordsearchTopics: dictionary.wordsearchTopics,
+          },
+        });
+      return dictionary;
+    },
+  };
+}
+
 /** Speicher auf PostgreSQL (Betrieb). */
 export function createPostgresStorage(databaseUrl: string, assetDir: string): Storage {
   const { db, pool } = createDatabase(databaseUrl);
@@ -276,6 +316,7 @@ export function createPostgresStorage(databaseUrl: string, assetDir: string): St
     users: userRepository(db),
     documents: documentRepository(db),
     assets: assetRepository(db),
+    dictionaries: dictionaryRepository(db),
     files: createFileStore(assetDir),
     ping: async () => {
       try {

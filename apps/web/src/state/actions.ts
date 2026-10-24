@@ -255,6 +255,39 @@ export function setItemContent(id: string, content: PMDoc): void {
   );
 }
 
+/**
+ * Ein Wort in einem Textfeld ersetzen (Rechtschreibvorschlag, Phase 2).
+ * Betroffen sind alle Vorkommen im Feld, auch in Tabellenzellen.
+ */
+export function replaceWord(itemId: string, word: string, replacement: string): void {
+  const { pageIndex } = selection();
+  const pattern = new RegExp(`(?<![\\p{L}\\p{M}])${escapeRegExp(word)}(?![\\p{L}\\p{M}])`, 'gu');
+  editor().apply('Wort ersetzen', (draft) => {
+    const item = draft.pages[pageIndex]?.items.find((candidate) => candidate.id === itemId);
+    if (!item || item.locked) return;
+    const walk = (node: { text?: string; content?: unknown[] }) => {
+      if (typeof node.text === 'string') {
+        node.text = node.text.replace(pattern, replacement);
+      }
+      for (const child of (node.content ?? []) as { text?: string; content?: unknown[] }[]) {
+        walk(child);
+      }
+    };
+    if (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') {
+      walk(item.content as unknown as { content?: unknown[] });
+    }
+    if (item.type === 'table') {
+      for (const row of item.cells) {
+        for (const cell of row) walk(cell.content as unknown as { content?: unknown[] });
+      }
+    }
+  });
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export function setItemProperty<K extends keyof Item>(
   ids: readonly string[],
   key: K,

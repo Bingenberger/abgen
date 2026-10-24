@@ -4,6 +4,8 @@ import { createMemoryFileStore } from '../assets/store.js';
 import type {
   AssetRecord,
   AssetRepository,
+  DictionaryRepository,
+  UserDictionary,
   DocumentRecord,
   DocumentRepository,
   DocumentSummary,
@@ -23,6 +25,7 @@ export function createMemoryStorage(): Storage {
   const sessions = new Map<string, SessionRecord>();
   const documents = new Map<string, DocumentRecord>();
   const assets = new Map<string, AssetRecord>();
+  const dictionaries = new Map<string, UserDictionary>();
   const files = createMemoryFileStore();
   const revisions = new Map<
     string,
@@ -174,10 +177,20 @@ export function createMemoryStorage(): Storage {
         .slice(0, limit),
   };
 
+  const dictionaryRepository: DictionaryRepository = {
+    get: async (userId) =>
+      dictionaries.get(userId) ?? { syllables: {}, spelling: [], wordsearchTopics: {} },
+    save: async (userId, dictionary) => {
+      dictionaries.set(userId, dictionary);
+      return dictionary;
+    },
+  };
+
   return {
     users: userRepository,
     documents: documentRepository,
     assets: assetRepository,
+    dictionaries: dictionaryRepository,
     files,
     ping: async () => true,
     close: async () => {
@@ -186,6 +199,7 @@ export function createMemoryStorage(): Storage {
       documents.clear();
       revisions.clear();
       assets.clear();
+      dictionaries.clear();
     },
   };
 }

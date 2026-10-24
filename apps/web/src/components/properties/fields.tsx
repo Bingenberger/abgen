@@ -20,8 +20,12 @@ import {
   tableAddColumn,
   tableAddRow,
   tableDistribute,
+  tableMergeCells,
   tableRemoveColumn,
   tableRemoveRow,
+  tableSetCellBorders,
+  tableSetCellFill,
+  tableSplitCell,
 } from '../../state/tableActions.js';
 import { NumberField } from '../NumberField.js';
 import {
@@ -577,10 +581,92 @@ export function TableProperties({ items }: { items: TableItem[] }) {
         onChange={(value) => set('padding', value)}
       />
       <FontFields items={items} />
+      <CellProperties item={first} />
       <p className="hint">
-        Zelle anklicken, um sie zu markieren; Doppelklick schreibt Text in die Zelle.
+        Zelle anklicken, um sie zu markieren; Doppelklick schreibt Text in die Zelle. Mit Umschalt
+        mehrere Zellen markieren.
       </p>
     </>
+  );
+}
+
+/** Eigenschaften der markierten Zellen (Phase 2.5). */
+function CellProperties({ item }: { item: TableItem }) {
+  const marked = useSelectionStore((state) => state.cells).filter(
+    (cell) => cell.itemId === item.id,
+  );
+  if (marked.length === 0) return null;
+  const cells = marked.map(({ row, col }) => ({ row, col }));
+  const first = item.cells[marked[0]!.row]?.[marked[0]!.col];
+
+  return (
+    <fieldset>
+      <legend>
+        {marked.length === 1 ? 'Markierte Zelle' : `${marked.length} markierte Zellen`}
+      </legend>
+      <ColorField
+        label="Hintergrund"
+        value={first?.fill ?? null}
+        onChange={(fill) => tableSetCellFill(item.id, cells, fill ?? undefined)}
+      />
+      <div className="button-row">
+        <button
+          type="button"
+          onClick={() =>
+            tableSetCellBorders(item.id, cells, ['top', 'right', 'bottom', 'left'], {
+              kind: 'line',
+              weight: 0.3,
+            })
+          }
+        >
+          Rahmen ganz
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            tableSetCellBorders(item.id, cells, ['top', 'right', 'bottom', 'left'], undefined)
+          }
+        >
+          Rahmen weg
+        </button>
+      </div>
+      <div className="button-row">
+        {(
+          [
+            ['top', 'oben'],
+            ['right', 'rechts'],
+            ['bottom', 'unten'],
+            ['left', 'links'],
+          ] as const
+        ).map(([side, label]) => (
+          <button
+            key={side}
+            type="button"
+            onClick={() =>
+              tableSetCellBorders(item.id, cells, [side], { kind: 'line', weight: 0.5 })
+            }
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="button-row">
+        <button
+          type="button"
+          disabled={marked.length < 2}
+          onClick={() => tableMergeCells(item.id, cells)}
+        >
+          Zellen verbinden
+        </button>
+        <button
+          type="button"
+          disabled={marked.length !== 1 || !first?.span}
+          onClick={() => tableSplitCell(item.id, marked[0]!.row, marked[0]!.col)}
+        >
+          Verbund lösen
+        </button>
+      </div>
+    </fieldset>
   );
 }
 

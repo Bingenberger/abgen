@@ -10,6 +10,13 @@ export interface SelectionState {
   cycleIndex: number;
   /** Feld, dessen Text gerade bearbeitet wird (Phase 2.1). */
   editingId: string | null;
+  /** Markierte Zellen einer Tabelle (Phase 2.5). */
+  cells: { itemId: string; row: number; col: number }[];
+  /** Zelle, in der gerade geschrieben wird. */
+  editingCell: { itemId: string; row: number; col: number } | null;
+  markCell(itemId: string, row: number, col: number, additive?: boolean): void;
+  clearCells(): void;
+  startCellEditing(itemId: string, row: number, col: number): void;
   /** Schlüssel, der alle Änderungen einer Texteingabe zu einem Undo-Schritt macht. */
   editingKey: string | null;
   startEditing(id: string): void;
@@ -31,6 +38,35 @@ export const useSelectionStore = create<SelectionState>((set, get) => ({
   cycleIndex: 0,
   editingId: null,
   editingKey: null,
+  cells: [],
+  editingCell: null,
+
+  markCell: (itemId, row, col, additive = false) =>
+    set((state) => {
+      const exists = state.cells.some(
+        (cell) => cell.itemId === itemId && cell.row === row && cell.col === col,
+      );
+      if (!additive) return { cells: [{ itemId, row, col }], editingCell: null };
+      return {
+        cells: exists
+          ? state.cells.filter(
+              (cell) => !(cell.itemId === itemId && cell.row === row && cell.col === col),
+            )
+          : [...state.cells.filter((cell) => cell.itemId === itemId), { itemId, row, col }],
+        editingCell: null,
+      };
+    }),
+
+  clearCells: () => set({ cells: [], editingCell: null }),
+
+  startCellEditing: (itemId, row, col) => {
+    editCounter += 1;
+    set({
+      cells: [{ itemId, row, col }],
+      editingCell: { itemId, row, col },
+      editingKey: `cell-${itemId}-${row}-${col}-${editCounter}`,
+    });
+  },
 
   startEditing: (id) => {
     editCounter += 1;
@@ -46,7 +82,9 @@ export const useSelectionStore = create<SelectionState>((set, get) => ({
         state.editingId && ids.length === 1 && ids[0] === state.editingId
           ? {}
           : { editingId: null, editingKey: null };
-      if (mode === 'replace') return { ids: [...ids], cycleIndex: 0, ...editing };
+      if (mode === 'replace') {
+        return { ids: [...ids], cycleIndex: 0, cells: [], editingCell: null, ...editing };
+      }
       if (mode === 'add') return { ids: [...new Set([...state.ids, ...ids])] };
       const current = new Set(state.ids);
       for (const id of ids) {
@@ -57,9 +95,25 @@ export const useSelectionStore = create<SelectionState>((set, get) => ({
     }),
 
   toggle: (id) => get().select([id], 'toggle'),
-  clear: () => set({ ids: [], cycleIndex: 0, editingId: null, editingKey: null }),
+  clear: () =>
+    set({
+      ids: [],
+      cycleIndex: 0,
+      editingId: null,
+      editingKey: null,
+      cells: [],
+      editingCell: null,
+    }),
   setPage: (index) =>
-    set({ pageIndex: index, ids: [], cycleIndex: 0, editingId: null, editingKey: null }),
+    set({
+      pageIndex: index,
+      ids: [],
+      cycleIndex: 0,
+      editingId: null,
+      editingKey: null,
+      cells: [],
+      editingCell: null,
+    }),
   isSelected: (id) => get().ids.includes(id),
 
   cycle: (candidates) =>

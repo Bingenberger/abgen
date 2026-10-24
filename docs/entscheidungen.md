@@ -86,3 +86,36 @@ der nginx des Servers (`nginx/abgen.conf.example`).
 Die Images bauen den Monorepo-Stand und behalten `node_modules` vollständig. Das ist einfach
 und zuverlässig; ein schlankeres Laufzeit-Image (`pnpm deploy --prod`) ist für später
 vorgemerkt.
+
+---
+
+# Vorgaben des Auftraggebers
+
+Antworten auf die Rückfragen aus `docs/phase-0-abschluss.md`, festgehalten am 24.10.2026.
+
+### V1 – Eine Instanz pro Schule
+
+Jede Schule erhält eine eigene Instanz (eigene Datenbank, eigener Asset-Speicher). Es gibt
+keine Mandantentrennung im Datenmodell: alle Konten einer Instanz gehören zu einer Schule.
+Folgen für Phase 1.7 und später:
+
+- Keine `school_id`-Spalten; `templates.scope = "school"` bedeutet „für alle Konten dieser
+  Instanz sichtbar“, `"private"` nur für die eigene Lehrkraft.
+- Gemeinsame Vorlagen und Assets brauchen keine schulübergreifende Rechteprüfung.
+- Betrieb und Sicherungen erfolgen je Instanz (`docker compose`, Volumes `postgres` und
+  `assets`).
+
+### V2 – Anmeldung mit E-Mail und Passwort
+
+Für Phase 1.7 genügt E-Mail plus Passwort. LDAP/OIDC ist nicht vorgesehen; der Haken im
+Auftrag („optional später“) bleibt offen, ohne Vorarbeit. Umsetzung in Phase 1.7:
+
+- Passwörter mit Argon2id gehasht (`users.password_hash` liegt bereits im Schema).
+- Sitzung über ein `httpOnly`-Cookie, keine Tokens im Browser-Speicher.
+- Keine externe Anmeldung, kein Tracker (Rahmenbedingung 5).
+
+### V3 – Schweizer Schulschrift zurückgestellt
+
+Die Suche nach einer freien schweizerischen Schulschrift entfällt vorerst. `locale: "de-CH"`
+bleibt im Modell; als Schrift stehen den Schweizer Nutzern bis dahin die übrigen
+Allowlist-Schriften zur Verfügung.

@@ -30,7 +30,8 @@ Anhang B) eingebunden. Jede Schrift liegt mit ihrer Lizenzdatei in
   (Florian Emrich, Annie Olsen) stellt der Auftraggeber bereit.
 - **Fibel Nord:** Lizenz an der Originalquelle (peter-wiegel.de) prüfen und Datei mit
   `OFL.txt` ablegen.
-- **Schweizer Schulschrift:** freie Alternative noch zu suchen.
+- **Schweizer Schulschrift:** vom Auftraggeber zurückgestellt (24.10.2026, siehe
+  `docs/entscheidungen.md`, V3). `locale: "de-CH"` bleibt nutzbar, nur ohne eigene Schrift.
 
 Solange eine Schrift fehlt, steht sie in `packages/model/src/fonts.ts` mit
 `status: "pending"` und einem Grund. Sie erscheint nicht in der Schriftauswahl; die

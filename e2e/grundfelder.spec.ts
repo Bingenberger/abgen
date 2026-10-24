@@ -86,7 +86,9 @@ test.describe('2.1 Textfeld', () => {
     }
     await page.keyboard.press('Escape');
     await page.locator('.item').first().click();
-    const height = Number((await page.getByLabel('Höhe in mm').inputValue()).replace(',', '.'));
+    const height = Number(
+      (await page.locator('.properties').getByLabel('Höhe in mm').inputValue()).replace(',', '.'),
+    );
     expect(height).toBeGreaterThan(20);
   });
 
@@ -110,8 +112,8 @@ test.describe('2.2 Sprechblase', () => {
   test('wird eingefügt und die Spitze verschoben', async ({ page }) => {
     await insertTool(page, 'Sprechblase');
     await expect(page.locator('.item-bubble svg')).toHaveCount(1);
-    await page.getByLabel('Spitze X in mm').fill('30');
-    await page.getByLabel('Spitze X in mm').blur();
+    await page.locator('.properties').getByLabel('Spitze X in mm').fill('30');
+    await page.locator('.properties').getByLabel('Spitze X in mm').blur();
     await expect(page.locator('.item-bubble svg path').first()).toHaveAttribute('d', /L 30 /);
   });
 
@@ -150,8 +152,8 @@ test.describe('2.7 Lineatur', () => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 48);
     await expect(page.locator('.item-linedText svg line')).toHaveCount(16);
-    await page.getByLabel('Lineaturhöhe in %').fill('200');
-    await page.getByLabel('Lineaturhöhe in %').blur();
+    await page.locator('.properties').getByLabel('Lineaturhöhe in %').fill('200');
+    await page.locator('.properties').getByLabel('Lineaturhöhe in %').blur();
     await expect(page.locator('.item-linedText svg line')).toHaveCount(8);
   });
 });
@@ -273,5 +275,86 @@ test.describe('Werkzeugleiste', () => {
   test('fügt per Klick ein', async ({ page }) => {
     await page.getByRole('button', { name: 'Karofeld', exact: true }).first().click();
     await expect(page.locator('.item-grid')).toHaveCount(1);
+  });
+});
+
+test.describe('2.9 Seitenrahmen', () => {
+  test('legt einen Rahmen an und zeigt ihn auf dem Blatt', async ({ page }) => {
+    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
+
+    await expect(page.locator('.ab-frame-field')).toHaveCount(2);
+    await dialog.getByLabel('Aufgabenblöcke').fill('3');
+    await dialog.getByLabel('Aufgabenblöcke').blur();
+    await expect(page.locator('.ab-frame-block-rule')).toHaveCount(2);
+
+    await dialog.getByText('Punktespalte', { exact: true }).click();
+    await expect(page.locator('.ab-frame-points')).toHaveCount(1);
+
+    await dialog.getByLabel('Baustein in Kopfzeile').selectOption('title');
+    await expect(page.locator('.ab-frame-title')).toHaveCount(1);
+
+    await dialog.getByRole('button', { name: 'Schließen' }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('wendet den Rahmen auf alle Seiten an', async ({ page }) => {
+    await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
+    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
+    await dialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
+    await dialog.getByRole('button', { name: 'Auf alle Seiten' }).click();
+    await expect(page.locator('.ab-frame')).toHaveCount(2);
+  });
+});
+
+test.describe('2.10 Seiteneinrichtung', () => {
+  test('ändert Format, Ausrichtung und Ränder', async ({ page }) => {
+    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByLabel('Format').selectOption('A5');
+    const sheet = page.getByTestId('seite-1');
+    expect((await sheet.boundingBox())!.width).toBeCloseTo((148 / 25.4) * 96, 0);
+
+    await dialog.getByLabel('Ausrichtung').selectOption('landscape');
+    expect((await sheet.boundingBox())!.width).toBeCloseTo((210 / 25.4) * 96, 0);
+
+    await dialog.getByLabel('Oben in mm').fill('25');
+    await dialog.getByLabel('Oben in mm').blur();
+    const content = await page.locator('.sheet.is-active .sheet-content').boundingBox();
+    const sheetBox = await sheet.boundingBox();
+    expect(content!.y - sheetBox!.y).toBeCloseTo((25 / 25.4) * 96, 0);
+  });
+
+  test('schaltet Stellenwertfarben ein', async ({ page }) => {
+    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
+    await dialog.getByText('Stellenwertfarben verwenden', { exact: true }).click();
+    await expect(dialog.getByLabel('Einer')).toBeVisible();
+    await expect(dialog.getByLabel('Tausender')).toBeVisible();
+  });
+});
+
+test.describe('2.11 Hinweise für Lehrkräfte', () => {
+  test('speichert den Hinweis und druckt ihn nicht', async ({ page }) => {
+    const note = page.getByLabel('Hinweis für Lehrkräfte');
+    await note.fill('Mit der Klasse zuerst mündlich üben.');
+    await expect(note).toHaveValue('Mit der Klasse zuerst mündlich üben.');
+    await page.keyboard.press('Control+s');
+    await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
+    await page.reload();
+    await expect(page.getByLabel('Hinweis für Lehrkräfte')).toHaveValue(
+      'Mit der Klasse zuerst mündlich üben.',
+    );
+    // Auf dem Blatt steht der Hinweis nicht.
+    await expect(page.locator('.sheet')).not.toContainText('mündlich');
   });
 });

@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent as ReactDragEvent, WheelEvent as ReactWheelEvent } from 'react';
-import { contentBox, flowChains, itemStyle, numberingMap, type RenderContext } from '@abgen/render';
+import {
+  contentBox,
+  flowChains,
+  itemStyle,
+  numberingMap,
+  PageFrameView,
+  type RenderContext,
+} from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -167,6 +174,14 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
               }}
               onDrop={onDrop}
             >
+              {page.frameId && document_.frames[page.frameId] ? (
+                <PageFrameView
+                  frame={document_.frames[page.frameId]!}
+                  context={contextFor(index)}
+                  content={{ width: box.width, height: box.height }}
+                />
+              ) : null}
+
               {page.items.length === 0 ? (
                 <p className="empty-hint">Dieses Blatt ist leer.</p>
               ) : null}

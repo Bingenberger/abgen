@@ -52,9 +52,12 @@ export async function insertField(page: Page): Promise<void> {
 
 /** Lage und Größe der Auswahl aus dem Eigenschaften-Panel lesen (mm). */
 export async function readShape(page: Page) {
+  // Die Maße stehen im Eigenschaften-Panel; Dialoge haben gleich benannte Felder.
   const value = async (label: string) =>
     Number.parseFloat(
-      ((await page.getByLabel(`${label} in mm`).inputValue()) || '0').replace(',', '.'),
+      (
+        (await page.locator('.properties').getByLabel(`${label} in mm`).inputValue()) || '0'
+      ).replace(',', '.'),
     );
   return {
     x: await value('X'),
@@ -65,7 +68,7 @@ export async function readShape(page: Page) {
 }
 
 export async function setShape(page: Page, label: string, mm: number): Promise<void> {
-  const field = page.getByLabel(`${label} in mm`);
+  const field = page.locator('.properties').getByLabel(`${label} in mm`);
   await field.fill(String(mm).replace('.', ','));
   await field.blur();
 }
@@ -169,7 +172,7 @@ export async function expectValue(
   value: number,
 ): Promise<void> {
   const unit = label === 'Drehung' ? '°' : 'mm';
-  await expect(page.getByLabel(`${label} in ${unit}`)).toHaveValue(
+  await expect(page.locator('.properties').getByLabel(`${label} in ${unit}`)).toHaveValue(
     String(Math.round(value * 10) / 10).replace('.', ','),
   );
 }

@@ -44,6 +44,9 @@ export interface CommandContext {
   save?: () => void;
   openRevisions?: () => void;
   closeDocument?: () => void;
+  openPageSetup?: () => void;
+  openFrame?: () => void;
+  openPrintView?: () => void;
 }
 
 export interface Command {
@@ -80,6 +83,28 @@ export const COMMANDS: Command[] = [
     run: (context) => context.save?.(),
   },
 
+  {
+    id: 'file.pageSetup',
+    label: 'Seiteneinrichtung …',
+    group: 'datei',
+    enabled: (context) => !!context.openPageSetup,
+    run: (context) => context.openPageSetup?.(),
+  },
+  {
+    id: 'file.frame',
+    label: 'Seitenrahmen …',
+    group: 'datei',
+    enabled: (context) => !!context.openFrame,
+    run: (context) => context.openFrame?.(),
+  },
+  {
+    id: 'file.print',
+    label: 'Druckansicht öffnen',
+    group: 'datei',
+    shortcut: 'Mod+P',
+    enabled: (context) => !!context.openPrintView,
+    run: (context) => context.openPrintView?.(),
+  },
   {
     id: 'file.revisions',
     label: 'Fassungen …',

@@ -318,11 +318,14 @@ test.describe('1.4 Anordnen', () => {
     await expect(page.locator('.layout-guide-vertical')).toHaveCount(1);
 
     // Linie um 20 mm nach rechts ziehen; das verankerte Feld geht mit.
+    // Der Greifpunkt liegt in der sichtbaren Mitte der Zeichenfläche.
     const guide = page.locator('.layout-guide-vertical');
     const box = (await guide.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + 100);
+    const canvas = (await page.locator('.canvas').boundingBox())!;
+    const y = canvas.y + canvas.height / 2;
+    await page.mouse.move(box.x + box.width / 2, y);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + 20 * PX_PER_MM, box.y + 100, { steps: 6 });
+    await page.mouse.move(box.x + box.width / 2 + 20 * PX_PER_MM, y, { steps: 6 });
     await page.mouse.up();
     await expectValue(page, 'X', 40);
   });
@@ -389,7 +392,7 @@ test.describe('1.6 Eigenschaften-Panel', () => {
   test('ändert Werte mit dem Mausrad über dem Feld', async ({ page }) => {
     await insertField(page);
     await setShape(page, 'X', 30);
-    const field = page.getByLabel('X in mm');
+    const field = page.locator('.properties').getByLabel('X in mm');
     await field.hover();
     await page.mouse.wheel(0, -100);
     await expectValue(page, 'X', 30.1);
@@ -401,9 +404,9 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     await insertField(page);
     await setShape(page, 'X', 60);
     await page.keyboard.press('Control+a');
-    await expect(page.getByLabel('X in mm')).toHaveValue('');
+    await expect(page.locator('.properties').getByLabel('X in mm')).toHaveValue('');
     // Formen sind 40 × 30 mm groß; Breite ist also gemeinsam, X nicht.
-    await expect(page.getByLabel('Breite in mm')).toHaveValue('40');
+    await expect(page.locator('.properties').getByLabel('Breite in mm')).toHaveValue('40');
     await setShape(page, 'Breite', 40);
     const widths = await page
       .locator('.item')

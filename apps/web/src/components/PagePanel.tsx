@@ -1,4 +1,6 @@
 import { useEditorStore } from '../state/editorStore.js';
+import { setTeacherNote } from '../state/documentActions.js';
+import { richTextToPlain } from '@abgen/model';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -37,6 +39,18 @@ export function PagePanel() {
           Seite löschen
         </button>
       </div>
+
+      <h2>Hinweis zur Seite</h2>
+      <label className="field">
+        <span className="visually-hidden">Hinweis für Lehrkräfte</span>
+        <textarea
+          rows={3}
+          aria-label="Hinweis für Lehrkräfte"
+          placeholder="Nur für Lehrkräfte, wird nie gedruckt"
+          value={page?.teacherNote ? richTextToPlain(page.teacherNote) : ''}
+          onChange={(event) => setTeacherNote(pageIndex, event.target.value)}
+        />
+      </label>
 
       <h2>Layoutlinien</h2>
       {!showGuides ? <p className="hint">Layoutlinien sind ausgeblendet.</p> : null}

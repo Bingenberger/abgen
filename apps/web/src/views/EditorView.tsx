@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Canvas } from '../components/Canvas.js';
 import { RevisionDialog } from '../components/RevisionDialog.js';
+import { FrameDialog } from '../components/FrameDialog.js';
+import { PageSetupDialog } from '../components/PageSetupDialog.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
@@ -25,6 +27,8 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [helpOpen, setHelpOpen] = useState(false);
   const [textEditor, setTextEditor] = useState<unknown>(null);
   const [revisionsOpen, setRevisionsOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [frameOpen, setFrameOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
   const title = useEditorStore((state) => state.document.meta.title);
@@ -39,6 +43,13 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       ...(onSave ? { save: onSave } : {}),
       ...(onClose ? { closeDocument: onClose } : {}),
       ...(remoteId ? { openRevisions: () => setRevisionsOpen(true) } : {}),
+      openPageSetup: () => setSetupOpen(true),
+      openFrame: () => setFrameOpen(true),
+      ...(remoteId
+        ? {
+            openPrintView: () => window.open(`/?druck=${remoteId}`, '_blank', 'noopener'),
+          }
+        : {}),
     }),
     [onClose, onSave, remoteId],
   );
@@ -104,6 +115,8 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         documentId={remoteId}
         onClose={() => setRevisionsOpen(false)}
       />
+      <PageSetupDialog open={setupOpen} onClose={() => setSetupOpen(false)} />
+      <FrameDialog open={frameOpen} onClose={() => setFrameOpen(false)} />
     </div>
   );
 }

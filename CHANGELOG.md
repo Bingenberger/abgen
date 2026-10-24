@@ -5,6 +5,64 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 2 – Grundfelder und Seitenrahmen
+
+**Gemeinsamer Renderer**
+
+- Alle Feldtypen werden von `packages/render` gezeichnet; Editor, Druckansicht und
+  später PDF-Dienst und Player zeigen dasselbe (Anhang A.1).
+- Druckansicht unter `/?druck=<id>` (Lösungsblatt mit `&variante=loesung`), ohne
+  Editor-Oberfläche; Lizenzhinweise stehen auf der letzten Seite.
+
+**Werkzeugleiste**
+
+- Felder per Klick oder Drag & Drop auf das Blatt einfügen; Bilder über einen Dialog
+  mit Lizenzangaben.
+
+**2.1 Textfeld** – TipTap mit dem Schema aus Anhang A.5: Formatierung je Auswahl, Listen,
+Einzüge, Zeichen- und Zeilenabstand, Sonderzeichen, automatische Höhe, `*` wird zum
+Malpunkt, Textfluss ins Folgefeld, Zeilennummern, Rahmen.
+
+**2.2 Sprechblase und Gedankenwolke** – mit ziehbarer Spitze.
+
+**2.3 Formen** – Linie, Pfeil, Bogen, Rechteck (auch abgerundet), Raute, Ellipse,
+Vieleck, Stern, Dreieck und Bruchkreis mit Linienstil, Füllung und Formparametern.
+
+**2.4 Bild** – Upload (PNG, JPG, SVG, WebP) mit Lizenzangaben, Speicherung per SHA-256,
+Zuschneiden, Spiegeln, Deckkraft, Weiß transparent, Graustufen/Umriss, Rahmen.
+
+**2.5 Tabelle** – Zeilen und Spalten, gleichmäßig verteilen, Innenabstand, Zellen
+markieren, Zellhintergrund, Rahmen je Linie, Zellen verbinden und trennen, Text je Zelle.
+
+**2.6 Nummerierung** – fortlaufend über Seiten, Formate, Startwert, manuell überschreibbar.
+
+**2.7 Schreiblineaturen** – Klassen 1 bis 4, Lineaturhöhe 100–300 %, Linienverhältnis,
+Zeilen einfärben, Hauptzeile hervorheben, Schreiblernhaus, Text sitzt auf der Grundlinie.
+
+**2.8 Karofeld** – Karos, Kreise, Achtecke, Punkte und isometrisches Raster, ein Zeichen
+je Kästchen, Kästchen per Klick füllen oder durchstreichen, schmale Spalten für Komma und
+Klammern, dicker Rand, Lösungsstrich, Kästchenfarbe.
+
+**2.9 Seitenrahmen** – Kopf- und Fußzeile aus Bausteinen, Aufgabenblöcke, Punktespalte,
+auf alle Seiten anwenden.
+
+**2.10 Seiteneinrichtung** – Format, eigenes Maß, Ausrichtung, Ränder, beidseitig,
+Liniendicke, Lösungsfarbe, Stellenwertfarben, Region.
+
+**2.11 Hinweise für Lehrkräfte** – je Seite, wird nie gedruckt.
+
+**Akzeptanz**
+
+- Visueller Regressionstest der Druckansicht für jeden Feldtyp (Playwright-Screenshots).
+- Rechtschreibprüfung mit Hunspell (de-DE, de-AT, de-CH) in Text, Lineatur, Tabelle und
+  Sprechblase, mit Vorschlägen und persönlichem Wörterbuch je Konto.
+
+**Kontoverwaltung (Vorgabe V5)**
+
+- Erstes Konto betreut die Instanz; Konten anlegen mit Einmal-Passwort, Passwörter
+  zurücksetzen (beendet die Sitzungen), Rollen ändern, Konten sperren, eigenes Passwort
+  ändern.
+
 ### Phase 1 – Editor-Kern
 
 **1.1 Seitenansicht**

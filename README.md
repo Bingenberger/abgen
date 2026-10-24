@@ -4,10 +4,10 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 1 (Editor-Kern) abgeschlossen** – Felder lassen sich auswählen, verschieben,
-skalieren, drehen, einrasten, anordnen und rückgängig machen; Arbeitsblätter werden mit Konto
-gespeichert, geladen und in Fassungen verwaltet. Die eigentlichen Feldtypen (Text, Lineaturen,
-Aufgaben) entstehen ab Phase 2.
+Stand: **Phase 2 (Grundfelder und Seitenrahmen) abgeschlossen** – Text mit Formatierung,
+Sprechblasen, Formen, Bilder, Tabellen, Nummerierung, Schreiblineaturen und Karofelder lassen
+sich anlegen und einstellen; dazu Seitenrahmen, Seiteneinrichtung, Lehrerhinweise,
+Rechtschreibprüfung, Druckansicht und Kontoverwaltung. Aufgabenfelder folgen ab Phase 3.
 
 ## Voraussetzungen
 
@@ -33,6 +33,7 @@ pnpm lint               # ESLint
 pnpm typecheck          # TypeScript
 pnpm format             # Prettier
 pnpm fonts:check        # Allowlist und Lizenzdateien prüfen
+pnpm dict:fetch         # Wörterbücher für die Rechtschreibprüfung bereitstellen
 pnpm db:generate        # SQL-Migration aus dem Drizzle-Schema erzeugen
 pnpm db:migrate         # Migrationen einspielen
 ```

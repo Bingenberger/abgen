@@ -1,0 +1,47 @@
+# Architektur
+
+## Überblick
+
+```
+apps/web      Editor (React, Vite)        → liest/schreibt Dokumente über /api
+apps/server   API, Dokumentspeicher       → PostgreSQL (jsonb), Assets im Dateisystem
+              PDF-Dienst (eigener Container mit Chromium)
+packages/model       Dokumentmodell, Zod-Schemas, Migrationen, Schrift-Registry
+packages/generators  Aufgabengeneratoren, seedbarer PRNG
+packages/text        Silben und Text-Effekte
+packages/render      gemeinsame Geometrie und Einheiten für Editor, PDF und Player
+```
+
+Ein Dokument, vier Ausgaben (Anhang A.1): Arbeitsblatt, Lösungsblatt, digitales Blatt und
+Tafelbild lesen dasselbe Dokument. `packages/render` liefert dafür die gemeinsame
+Geometrie, damit Editor und PDF dieselben Maße verwenden.
+
+## Einheiten
+
+Alle Längen sind Millimeter mit 0,1 mm Auflösung, gemessen vom Inhaltsbereich innerhalb der
+Ränder. Im Browser wird in der CSS-Einheit `mm` gezeichnet, damit 100 % Zoom der realen
+Blattgröße entspricht. `contentBox()` spiegelt bei `duplex` die seitlichen Ränder auf
+geraden Seiten.
+
+## Zustand im Editor
+
+`apps/web/src/state/documentStore.ts` hält das offene Dokument (Zustand + Immer).
+Undo/Redo über Immer-Patches folgt in Phase 1.5, Speichern und Revisionen in Phase 1.7.
+
+## Determinismus
+
+Jeder Generator und jeder zufällige Text-Effekt zieht seinen Seed aus
+`hash(document.seed, item.id, reseed, variantIndex)` (`seedFor()` in `packages/generators`).
+Gleiches Dokument ⇒ gleiches Blatt. Variante 0 ist der gespeicherte Stand; Varianten für
+Tafelbild und Serienblätter werden berechnet und nicht gespeichert.
+
+## Datenbank
+
+Tabellen nach Anhang A.8: `users`, `documents`, `document_revisions`, `templates`, `assets`,
+`user_dictionaries`, `submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
+Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
+
+## Datenschutz
+
+Keine Tracker, keine externen CDNs zur Laufzeit; Schriften und Bibliotheken sind lokal
+gebündelt. Ergebnisse von Kindern (ab Phase 7) werden nur pseudonym gespeichert.

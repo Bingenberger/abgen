@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Build-Skripte, die laufen dürfen (esbuild lädt seine Binärdatei nach).
+allowBuilds:
+  esbuild: true

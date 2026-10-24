@@ -1,0 +1,39 @@
+{
+  "name": "abgen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browserbasierter Arbeitsblatt-Editor für Grundschulen",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm fonts:check && pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "playwright test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev": "pnpm --parallel --filter \"@abgen/web\" --filter \"@abgen/server\" dev",
+    "fonts:check": "node scripts/check-fonts.mjs",
+    "fonts:fetch": "node scripts/fetch-fonts.mjs",
+    "db:generate": "pnpm --filter @abgen/server db:generate",
+    "db:migrate": "pnpm --filter @abgen/server db:migrate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.0",
+    "vitest": "^5.0.5",
+    "wawoff2": "^2.0.1"
+  }
+}

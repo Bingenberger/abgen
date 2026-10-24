@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+dist/
+coverage/
+assets/fonts/
+apps/server/drizzle/
+docs/ARBEITSAUFTRAG.md
+playwright-report/
+test-results/

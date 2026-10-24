@@ -1,0 +1,439 @@
+import { z } from 'zod';
+import { colorSchema, gradeSchema, idSchema, mmSchema } from './common.js';
+import { fontRefSchema } from './fonts.js';
+import { richTextSchema, textEffectSchema } from './text.js';
+import {
+  cellSchema,
+  generatorRefSchema,
+  taskConfigSchema,
+  taskDisplaySchema,
+  taskKindSchema,
+} from './task.js';
+
+// ---------------------------------------------------------------------------
+// Gemeinsame Basis (A.4)
+// ---------------------------------------------------------------------------
+
+export const boardInteractionSchema = z.object({
+  movable: z.boolean(),
+  visibleAtStart: z.boolean(),
+  toggleOnTap: z.boolean(),
+  variants: z.object({ show: z.boolean(), count: z.number().int().min(1) }).optional(),
+});
+export type BoardInteraction = z.infer<typeof boardInteractionSchema>;
+
+export const differentiationSchema = z.enum(['none', 'basic', 'standard', 'advanced']);
+export type Differentiation = z.infer<typeof differentiationSchema>;
+
+const itemBaseShape = {
+  id: idSchema,
+  x: mmSchema,
+  y: mmSchema,
+  width: mmSchema,
+  height: mmSchema,
+  /** Drehung in Grad, im Uhrzeigersinn um die Feldmitte. */
+  rotation: z.number(),
+  locked: z.boolean(),
+  groupId: idSchema.optional(),
+  anchors: z.array(z.object({ guideId: idSchema })).optional(),
+  hidden: z
+    .object({
+      paper: z.boolean().optional(),
+      digital: z.boolean().optional(),
+      board: z.boolean().optional(),
+    })
+    .optional(),
+  board: boardInteractionSchema.optional(),
+  differentiation: differentiationSchema.optional(),
+};
+
+export const itemBaseSchema = z.object(itemBaseShape);
+export type ItemBase = z.infer<typeof itemBaseSchema>;
+
+export const borderSchema = z.object({
+  kind: z.enum(['none', 'line', 'box', 'roundBox', 'dashed']),
+  weight: z.number().positive().optional(),
+  color: colorSchema.optional(),
+  radius: mmSchema.optional(),
+});
+export type Border = z.infer<typeof borderSchema>;
+
+export const strokeSchema = z.object({
+  color: colorSchema,
+  weight: z.number().positive(),
+  dash: z.enum(['solid', 'dashed', 'dotted']).optional(),
+  startCap: z.enum(['none', 'arrow', 'dot']).optional(),
+  endCap: z.enum(['none', 'arrow', 'dot']).optional(),
+});
+export type Stroke = z.infer<typeof strokeSchema>;
+
+export const fillSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('none') }),
+  z.object({ kind: z.literal('solid'), color: colorSchema }),
+  z.object({
+    kind: z.literal('pattern'),
+    pattern: z.enum(['hatch', 'cross', 'dots']),
+    color: colorSchema,
+  }),
+  z.object({ kind: z.literal('grid'), step: mmSchema, color: colorSchema }),
+]);
+export type Fill = z.infer<typeof fillSchema>;
+
+// ---------------------------------------------------------------------------
+// Text und Textumfeld (A.4-Tabelle)
+// ---------------------------------------------------------------------------
+
+const textShape = {
+  content: richTextSchema,
+  effects: z.array(textEffectSchema).default([]),
+  border: borderSchema.optional(),
+  lineNumbers: z.boolean().optional(),
+  /** Textfluss in ein weiteres Textfeld. */
+  flowTo: idSchema.optional(),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+  align: z.enum(['left', 'center', 'right', 'justify']).optional(),
+  valign: z.enum(['top', 'middle', 'bottom']).optional(),
+};
+
+export const textItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('text'),
+  ...textShape,
+});
+export type TextItem = z.infer<typeof textItemSchema>;
+
+export const bubbleItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('bubble'),
+  ...textShape,
+  shape: z.enum(['speech', 'thought']),
+  /** Spitze der Sprechblase, relativ zur linken oberen Feldecke in mm. */
+  tail: z.object({ x: mmSchema, y: mmSchema }),
+  fillBackground: z.boolean(),
+});
+export type BubbleItem = z.infer<typeof bubbleItemSchema>;
+
+export const linedTextItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('linedText'),
+  grade: gradeSchema,
+  lineHeightPercent: z.number().min(100).max(300),
+  ratio: z.enum(['auto', 'font', '1:1:1', '1:2:1']),
+  /** Füllfarbe der Hauptzeile. */
+  rowFill: colorSchema.optional(),
+  /** Füllfarbe des Zeilenzwischenraums. */
+  gapFill: colorSchema.optional(),
+  highlightMainRow: z.boolean(),
+  writingHouse: z.enum(['left', 'right', 'both']).optional(),
+  content: richTextSchema,
+  effects: z.array(textEffectSchema).default([]),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type LinedTextItem = z.infer<typeof linedTextItemSchema>;
+
+export const tableCellSchema = z.object({
+  content: richTextSchema,
+  fill: colorSchema.optional(),
+  borders: z.object({
+    top: borderSchema.optional(),
+    right: borderSchema.optional(),
+    bottom: borderSchema.optional(),
+    left: borderSchema.optional(),
+  }),
+  span: z.object({ rows: z.number().int().min(1), cols: z.number().int().min(1) }).optional(),
+});
+export type TableCell = z.infer<typeof tableCellSchema>;
+
+export const tableItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('table'),
+  /** Zeilenhöhen in mm. */
+  rows: z.array(mmSchema).min(1),
+  /** Spaltenbreiten in mm. */
+  cols: z.array(mmSchema).min(1),
+  cells: z.array(z.array(tableCellSchema)),
+  padding: mmSchema,
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type TableItem = z.infer<typeof tableItemSchema>;
+
+export const numberingItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('numbering'),
+  /** Fortlaufend aus der Seitenreihenfolge berechnen. */
+  auto: z.boolean(),
+  value: z.string().optional(),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type NumberingItem = z.infer<typeof numberingItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Bild, Form, Raster
+// ---------------------------------------------------------------------------
+
+export const imageItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('image'),
+  assetId: idSchema,
+  /** Beschnitt in Anteilen der Bildkanten (0–1). */
+  crop: z.object({
+    top: z.number().min(0).max(1),
+    right: z.number().min(0).max(1),
+    bottom: z.number().min(0).max(1),
+    left: z.number().min(0).max(1),
+  }),
+  flip: z.object({ horizontal: z.boolean(), vertical: z.boolean() }),
+  recolor: colorSchema.optional(),
+  whiteToTransparent: z.boolean(),
+  opacity: z.number().min(0).max(1),
+  style: z.enum(['color', 'bw', 'outline']),
+  border: borderSchema.optional(),
+});
+export type ImageItem = z.infer<typeof imageItemSchema>;
+
+export const SHAPE_KINDS = [
+  'line',
+  'arrow',
+  'arc',
+  'rect',
+  'roundRect',
+  'diamond',
+  'ellipse',
+  'polygon',
+  'star',
+  'pyramid',
+  'fractionCircle',
+] as const;
+
+export const shapeItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('shape'),
+  kind: z.enum(SHAPE_KINDS),
+  stroke: strokeSchema,
+  fill: fillSchema,
+  /** Formparameter, z. B. { points: 5 } für Stern, { segments, filled } für Bruchkreis. */
+  params: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])).default({}),
+});
+export type ShapeItem = z.infer<typeof shapeItemSchema>;
+
+export const gridCellSchema = z.object({
+  row: z.number().int().nonnegative(),
+  col: z.number().int().nonnegative(),
+  state: z.enum(['empty', 'filled', 'crossed']),
+  color: colorSchema.optional(),
+  label: z.string().optional(),
+});
+export type GridCell = z.infer<typeof gridCellSchema>;
+
+export const gridItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('grid'),
+  cellWidth: mmSchema,
+  cellHeight: mmSchema,
+  display: z.enum(['squares', 'circles', 'octagons', 'dots', 'iso']),
+  cells: z.array(gridCellSchema).default([]),
+  stroke: strokeSchema.optional(),
+});
+export type GridItem = z.infer<typeof gridItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Code, Medien, Diagramm, Formel
+// ---------------------------------------------------------------------------
+
+export const qrItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('qr'),
+  content: z.string().min(1),
+  border: borderSchema.optional(),
+});
+export type QrItem = z.infer<typeof qrItemSchema>;
+
+export const linkItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('link'),
+  url: z.url({ error: 'Bitte eine vollständige Adresse angeben (https://…)' }),
+  label: z.string().optional(),
+  security: z.enum(['open', 'confirm', 'allowlist']),
+});
+export type LinkItem = z.infer<typeof linkItemSchema>;
+
+export const audioItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('audio'),
+  /** Vorlesetext (Sprachsynthese) … */
+  speechText: z.string().optional(),
+  /** … oder eine hinterlegte Audiodatei. */
+  soundAssetId: idSchema.optional(),
+  lang: z.string().min(2),
+  /** Unsichtbare Tippfläche auf dem digitalen Blatt. */
+  invisible: z.boolean().default(false),
+});
+export type AudioItem = z.infer<typeof audioItemSchema>;
+
+export const chartItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('chart'),
+  kind: z.enum(['bar', 'column', 'pie']),
+  points: z.array(
+    z.object({ value: z.number(), label: z.string(), color: colorSchema.optional() }),
+  ),
+  axes: z
+    .object({
+      showX: z.boolean(),
+      showY: z.boolean(),
+      step: z.number().positive().optional(),
+      maxValue: z.number().optional(),
+      xLabel: z.string().optional(),
+      yLabel: z.string().optional(),
+    })
+    .optional(),
+  legend: z.boolean().default(false),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type ChartItem = z.infer<typeof chartItemSchema>;
+
+export const formulaItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('formula'),
+  /** AsciiMath-Quelltext. */
+  source: z.string(),
+  fontSize: z.number().positive(),
+});
+export type FormulaItem = z.infer<typeof formulaItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Aufgabenfeld (A.6)
+// ---------------------------------------------------------------------------
+
+export const taskItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('task'),
+  kind: taskKindSchema,
+  mode: z.enum(['generated', 'manual']),
+  config: taskConfigSchema,
+  generator: generatorRefSchema,
+  resolved: z.array(cellSchema).default([]),
+  display: taskDisplaySchema.default({}),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type TaskItem = z.infer<typeof taskItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Lösungen und Selbstkontrolle (A.7)
+// ---------------------------------------------------------------------------
+
+export const solutionTextItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('solutionText'),
+  answer: z.string(),
+  accept: z.array(z.string()).optional(),
+  distractors: z.array(z.string()).default([]),
+  frame: z.enum(['underline', 'box', 'none']),
+  equalWidthOnPage: z.boolean(),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type SolutionTextItem = z.infer<typeof solutionTextItemSchema>;
+
+export const solutionImageItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('solutionImage'),
+  correctAssetId: idSchema,
+  distractorAssetIds: z.array(idSchema).default([]),
+});
+export type SolutionImageItem = z.infer<typeof solutionImageItemSchema>;
+
+export const selfCheckItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('selfCheck'),
+  linkedItemIds: z.array(idSchema).default([]),
+  motif: z.enum(['snake', 'car', 'hedgehog', 'rect']),
+  distractorCount: z.number().int().nonnegative(),
+  reseed: z.number().int().nonnegative(),
+});
+export type SelfCheckItem = z.infer<typeof selfCheckItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Sprachrätsel
+// ---------------------------------------------------------------------------
+
+export const wordSearchItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('wordSearch'),
+  cols: z.number().int().min(2),
+  rows: z.number().int().min(2),
+  difficulty: z.enum(['easy', 'medium', 'hard']),
+  words: z.array(z.string().min(1)),
+  /** Umlaute als Ä/Ö/Ü oder als AE/OE/UE setzen. */
+  umlauts: z.enum(['keep', 'expand']),
+  case: z.enum(['upper', 'lower', 'keep']),
+  /** Wortliste unter das Rätsel setzen. */
+  appendWords: z.boolean(),
+  highlightFirst: z.boolean(),
+  reseed: z.number().int().nonnegative(),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type WordSearchItem = z.infer<typeof wordSearchItemSchema>;
+
+export const letterCloudItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('letterCloud'),
+  text: z.string().min(1),
+  motif: z.string().optional(),
+  highlightFirst: z.boolean(),
+  colorVariant: z.enum(['none', 'syllables', 'random']),
+  reseed: z.number().int().nonnegative().default(0),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
+});
+export type LetterCloudItem = z.infer<typeof letterCloudItemSchema>;
+
+// ---------------------------------------------------------------------------
+// Union
+// ---------------------------------------------------------------------------
+
+export const itemSchema = z.discriminatedUnion('type', [
+  textItemSchema,
+  bubbleItemSchema,
+  linedTextItemSchema,
+  tableItemSchema,
+  numberingItemSchema,
+  imageItemSchema,
+  shapeItemSchema,
+  qrItemSchema,
+  chartItemSchema,
+  formulaItemSchema,
+  gridItemSchema,
+  taskItemSchema,
+  solutionTextItemSchema,
+  solutionImageItemSchema,
+  selfCheckItemSchema,
+  wordSearchItemSchema,
+  letterCloudItemSchema,
+  audioItemSchema,
+  linkItemSchema,
+]);
+export type Item = z.infer<typeof itemSchema>;
+export type ItemType = Item['type'];
+
+/** Feldtypen, die gedreht werden dürfen (Phase 1.2). */
+export const ROTATABLE_ITEM_TYPES: ItemType[] = [
+  'text',
+  'bubble',
+  'image',
+  'shape',
+  'qr',
+  'formula',
+  'letterCloud',
+];
+
+export function isRotatable(item: Item): boolean {
+  return ROTATABLE_ITEM_TYPES.includes(item.type);
+}

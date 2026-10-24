@@ -1,0 +1,416 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { unzipSync, zipSync } from 'fflate';
+import { exampleDocument, type WorksheetDocument } from '@abgen/model';
+import { buildApp } from './app.js';
+import { loadConfig } from './config.js';
+import { createMemoryStorage, type Storage } from './repositories/index.js';
+import { SESSION_COOKIE } from './auth/session.js';
+import { pdfFileName } from './routes/print.js';
+import { exchangeFileName } from './routes/exchange.js';
+import { printUrl } from './pdf/service.js';
+
+const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal', STORAGE: 'memory' });
+
+let app: FastifyInstance;
+let storage: Storage;
+let cookie: string;
+/** Anfragen, die der echte PDF-Dienst bekommen hätte. */
+let renderCalls: { url: string; body: Record<string, unknown> }[];
+let renderResponse: () => Response;
+
+const auth = () => ({ cookies: { [SESSION_COOKIE]: cookie } });
+
+/** Datei-Upload für `app.inject` – FormData reicht dort nicht. */
+function upload(file: Uint8Array, name = 'blatt.ablatt') {
+  const boundary = '----abgen-test-grenze';
+  const head = Buffer.from(
+    `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${name}"\r\n` +
+      'Content-Type: application/zip\r\n\r\n',
+  );
+  const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
+  return {
+    payload: Buffer.concat([head, Buffer.from(file), tail]),
+    headers: { 'content-type': `multipart/form-data; boundary=${boundary}` },
+  };
+}
+
+async function createDocument(document: WorksheetDocument = exampleDocument()): Promise<string> {
+  const response = await app.inject({
+    method: 'POST',
+    url: '/api/documents',
+    payload: { document },
+    ...auth(),
+  });
+  expect(response.statusCode).toBe(201);
+  return (response.json() as { id: string }).id;
+}
+
+beforeEach(async () => {
+  storage = createMemoryStorage();
+  renderCalls = [];
+  renderResponse = () =>
+    new Response(Buffer.from('%PDF-1.4 Testblatt'), {
+      status: 200,
+      headers: { 'Content-Type': 'application/pdf' },
+    });
+  app = await buildApp({
+    config,
+    storage,
+    renderPdf: async (url, body) => {
+      renderCalls.push({ url, body: body as Record<string, unknown> });
+      return renderResponse();
+    },
+  });
+  const registered = await app.inject({
+    method: 'POST',
+    url: '/api/auth/register',
+    payload: { email: 'druck@schule.example', password: 'Arbeitsblatt-2026', displayName: 'D' },
+  });
+  cookie = registered.cookies.find((entry) => entry.name === SESSION_COOKIE)!.value;
+});
+
+afterEach(async () => {
+  await app.close();
+  await storage.close();
+});
+
+describe('4.1/4.2 PDF-Druck', () => {
+  it('schickt die Druckeinstellungen an den Dienst und liefert das PDF', async () => {
+    const id = await createDocument();
+    const response = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: { mode: 'both', variants: 3, reroll: true, bleed: true },
+      ...auth(),
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toBe('application/pdf');
+    expect(response.headers['content-disposition']).toContain('.pdf');
+    expect(renderCalls).toHaveLength(1);
+    expect(renderCalls[0]!.body).toMatchObject({
+      documentId: id,
+      mode: 'both',
+      variants: 3,
+      bleed: true,
+    });
+    expect(renderCalls[0]!.body.jobSeed).not.toBe(0);
+  });
+
+  it('druckt ohne „neu würfeln“ das gespeicherte Blatt', async () => {
+    const id = await createDocument();
+    await app.inject({ method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
+    expect(renderCalls[0]!.body.jobSeed).toBe(0);
+    expect(renderCalls[0]!.body.mode).toBe('worksheet');
+  });
+
+  it('gibt dem Dienst einen Token, der danach wieder verfällt', async () => {
+    const id = await createDocument();
+    await app.inject({ method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
+    const token = renderCalls[0]!.body.token as string;
+    expect(token).toBeTypeOf('string');
+    // Nach dem Druck ist der Token verbraucht.
+    const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    expect(loaded.statusCode).toBe(404);
+  });
+
+  it('meldet einen ausgefallenen PDF-Dienst verständlich', async () => {
+    const id = await createDocument();
+    renderResponse = () =>
+      new Response(JSON.stringify({ message: 'Chromium antwortet nicht.' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    const response = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: {},
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(502);
+    expect(response.json()).toMatchObject({ message: 'Chromium antwortet nicht.' });
+  });
+
+  it('lässt Fremde nicht drucken', async () => {
+    const id = await createDocument();
+    const response = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('baut die Adresse der Druckansicht nach Vorgabe 4.1', () => {
+    const url = printUrl('http://web', {
+      documentId: 'doc-1',
+      mode: 'solution',
+      variants: 2,
+      variantIndex: 1,
+      jobSeed: 0,
+      bleed: false,
+      token: 'abc',
+    });
+    expect(url).toBe('http://web/print/doc-1?mode=solution&variants=2&variant=1&token=abc');
+  });
+
+  it('macht aus dem Titel einen brauchbaren Dateinamen', () => {
+    expect(
+      pdfFileName('Zahlenmauern bis 20', {
+        mode: 'worksheet',
+        variants: 1,
+        reroll: false,
+        bleed: false,
+      }),
+    ).toBe('Zahlenmauern-bis-20.pdf');
+    expect(
+      pdfFileName('Üben: 1/2', { mode: 'solution', variants: 1, reroll: false, bleed: false }),
+    ).toBe('Üben-12-Loesungen.pdf');
+    expect(
+      pdfFileName('***', { mode: 'worksheet', variants: 1, reroll: false, bleed: false }),
+    ).toBe('Arbeitsblatt.pdf');
+  });
+});
+
+describe('4.3 Vorlagen', () => {
+  it('listet die mitgelieferten Startvorlagen', async () => {
+    const response = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    expect(response.statusCode).toBe(200);
+    const { templates } = response.json() as { templates: { id: string; builtIn: boolean }[] };
+    expect(templates.filter((template) => template.builtIn)).toHaveLength(6);
+    expect(templates.map((template) => template.id)).toContain('mathe-uebungsblatt');
+  });
+
+  it('legt ein Blatt aus einer Startvorlage mit fertigen Aufgaben an', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/documents/from-template',
+      payload: { templateId: 'mathe-uebungsblatt', title: 'Üben bis 20' },
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(201);
+    const { id } = response.json() as { id: string };
+    const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}`, ...auth() });
+    const document = (loaded.json() as { document: WorksheetDocument }).document;
+    expect(document.meta.title).toBe('Üben bis 20');
+    const tasks = document.pages[0]!.items.filter((item) => item.type === 'task');
+    expect(tasks).toHaveLength(3);
+    for (const task of tasks) {
+      expect(task.type === 'task' && task.resolved.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('zwei Blätter aus derselben Vorlage haben andere Zahlen', async () => {
+    const ids = await Promise.all(
+      [1, 2].map(async () => {
+        const response = await app.inject({
+          method: 'POST',
+          url: '/api/documents/from-template',
+          payload: { templateId: 'mathe-uebungsblatt' },
+          ...auth(),
+        });
+        return (response.json() as { id: string }).id;
+      }),
+    );
+    const [first, second] = await Promise.all(
+      ids.map(async (id) => {
+        const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}`, ...auth() });
+        return JSON.stringify(
+          (loaded.json() as { document: WorksheetDocument }).document.pages[0]!.items.filter(
+            (item) => item.type === 'task',
+          ),
+        );
+      }),
+    );
+    expect(first).not.toBe(second);
+  });
+
+  it('speichert ein Blatt als eigene Vorlage und legt daraus ein Blatt an', async () => {
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        title: 'Mein Kopfrechenblatt',
+        category: 'Mathematik',
+        scope: 'school',
+        document: exampleDocument(),
+      },
+      ...auth(),
+    });
+    expect(created.statusCode).toBe(201);
+    const { id } = created.json() as { id: string };
+
+    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const { templates } = list.json() as { templates: { id: string; title: string }[] };
+    expect(templates.find((template) => template.id === id)?.title).toBe('Mein Kopfrechenblatt');
+
+    const document = await app.inject({
+      method: 'POST',
+      url: '/api/documents/from-template',
+      payload: { templateId: id },
+      ...auth(),
+    });
+    expect(document.statusCode).toBe(201);
+  });
+
+  it('merkt sich Favoriten und die Standardvorlage', async () => {
+    await app.inject({
+      method: 'PUT',
+      url: '/api/templates/bingo/favorite',
+      payload: { favorite: true },
+      ...auth(),
+    });
+    await app.inject({
+      method: 'PUT',
+      url: '/api/templates/default',
+      payload: { templateId: 'lineaturblatt' },
+      ...auth(),
+    });
+
+    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const body = list.json() as {
+      templates: { id: string; favorite: boolean; isDefault: boolean }[];
+      defaultTemplateId: string | null;
+    };
+    expect(body.defaultTemplateId).toBe('lineaturblatt');
+    expect(body.templates.find((template) => template.id === 'bingo')?.favorite).toBe(true);
+    expect(body.templates.find((template) => template.id === 'lineaturblatt')?.isDefault).toBe(
+      true,
+    );
+  });
+
+  it('löscht eine eigene Vorlage', async () => {
+    const created = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: { title: 'Weg damit', document: exampleDocument() },
+      ...auth(),
+    });
+    const { id } = created.json() as { id: string };
+    const removed = await app.inject({ method: 'DELETE', url: `/api/templates/${id}`, ...auth() });
+    expect(removed.statusCode).toBe(200);
+    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const { templates } = list.json() as { templates: { id: string }[] };
+    expect(templates.some((template) => template.id === id)).toBe(false);
+  });
+});
+
+describe('4.4 Austausch und Freigabe', () => {
+  it('schreibt ein .ablatt mit Manifest und Dokument', async () => {
+    const id = await createDocument();
+    const response = await app.inject({
+      method: 'GET',
+      url: `/api/documents/${id}/export`,
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toBe('application/zip');
+    expect(response.headers['content-disposition']).toContain('.ablatt');
+
+    const entries = unzipSync(new Uint8Array(response.rawPayload));
+    expect(Object.keys(entries)).toEqual(
+      expect.arrayContaining(['manifest.json', 'document.json']),
+    );
+    const manifest = JSON.parse(new TextDecoder().decode(entries['manifest.json']!)) as {
+      format: string;
+      version: number;
+    };
+    expect(manifest).toMatchObject({ format: 'ablatt', version: 1 });
+  });
+
+  it('liest ein .ablatt wieder ein', async () => {
+    const id = await createDocument();
+    const exported = await app.inject({
+      method: 'GET',
+      url: `/api/documents/${id}/export`,
+      ...auth(),
+    });
+
+    const imported = await app.inject({
+      method: 'POST',
+      url: '/api/documents/import',
+      ...upload(new Uint8Array(exported.rawPayload)),
+      ...auth(),
+    });
+    expect(imported.statusCode).toBe(201);
+
+    const list = await app.inject({ method: 'GET', url: '/api/documents', ...auth() });
+    const { documents } = list.json() as { documents: { id: string }[] };
+    expect(documents).toHaveLength(2);
+  });
+
+  it('weist eine beschädigte Datei verständlich ab', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/documents/import',
+      ...upload(new TextEncoder().encode('kein zip')),
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(415);
+    expect((response.json() as { message: string }).message).toContain('.ablatt');
+  });
+
+  it('weist ein Archiv ohne Arbeitsblatt ab', async () => {
+    const zip = zipSync({ 'manifest.json': new TextEncoder().encode('{}') });
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/documents/import',
+      ...upload(zip),
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(422);
+  });
+
+  it('gibt ein Blatt per Link frei: Lesen und Drucken ohne Anmeldung', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/shares`,
+      payload: {},
+      ...auth(),
+    });
+    expect(created.statusCode).toBe(201);
+    const { token, url } = created.json() as { token: string; url: string };
+    expect(url).toContain(token);
+
+    const read = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    expect(read.statusCode).toBe(200);
+
+    const pdf = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: { token },
+    });
+    expect(pdf.statusCode).toBe(200);
+
+    // Ohne Token bleibt das Blatt fremd.
+    const denied = await app.inject({ method: 'GET', url: `/api/documents/${id}` });
+    expect(denied.statusCode).toBe(401);
+  });
+
+  it('nimmt eine Freigabe wieder zurück', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/shares`,
+      payload: {},
+      ...auth(),
+    });
+    const { token, tokenHash } = created.json() as { token: string; tokenHash: string };
+
+    const removed = await app.inject({
+      method: 'DELETE',
+      url: `/api/documents/${id}/shares/${tokenHash}`,
+      ...auth(),
+    });
+    expect(removed.statusCode).toBe(200);
+
+    const read = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    expect(read.statusCode).toBe(404);
+  });
+
+  it('macht aus dem Titel einen Dateinamen für den Austausch', () => {
+    expect(exchangeFileName('Silben üben')).toBe('Silben-üben.ablatt');
+  });
+});

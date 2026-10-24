@@ -9,12 +9,31 @@ apps/server   API, Dokumentspeicher       → PostgreSQL (jsonb), Assets im Date
 packages/model       Dokumentmodell, Zod-Schemas, Migrationen, Schrift-Registry
 packages/generators  Aufgabengeneratoren, seedbarer PRNG
 packages/text        Silben und Text-Effekte
-packages/render      gemeinsame Geometrie und Einheiten für Editor, PDF und Player
+packages/render      gemeinsamer Renderer (Geometrie, Felder, Druck-CSS) für Editor, PDF und Player
 ```
 
 Ein Dokument, vier Ausgaben (Anhang A.1): Arbeitsblatt, Lösungsblatt, digitales Blatt und
 Tafelbild lesen dasselbe Dokument. `packages/render` liefert dafür die gemeinsame
 Geometrie, damit Editor und PDF dieselben Maße verwenden.
+
+## PDF-Druck (Phase 4)
+
+```
+Editor  --POST /api/documents/:id/pdf-->  API  --POST /render-->  PDF-Dienst (Chromium)
+                                           |                            |
+                                   Render-Token (5 min)       GET /print/:id?mode=…&token=…
+                                                                        |
+                                                                   web (Editor)
+```
+
+Der PDF-Dienst kennt weder Konto noch Sitzung. Die API legt für jeden Auftrag einen
+kurzlebigen Token in `shares` ab; damit darf die Druckansicht genau dieses eine Blatt laden.
+Nach dem Druck wird der Token gelöscht. Chromium druckt mit `preferCSSPageSize`, die
+Seitengröße kommt aus `pageCss()` in `packages/render` – mit Beschnittzugabe wächst die Seite
+um 3 mm je Kante und bekommt Schnittmarken.
+
+Varianten entstehen in der Druckansicht: `variantDocument()` erzeugt die Aufgaben mit dem
+jeweiligen `variantIndex` neu, sodass ein Druckauftrag mehrere Blätter in einem PDF liefert.
 
 ## Einheiten
 
@@ -25,8 +44,8 @@ geraden Seiten.
 
 ## Zustand im Editor
 
-`apps/web/src/state/documentStore.ts` hält das offene Dokument (Zustand + Immer).
-Undo/Redo über Immer-Patches folgt in Phase 1.5, Speichern und Revisionen in Phase 1.7.
+`apps/web/src/state/editorStore.ts` hält das offene Dokument (Zustand + Immer), Undo/Redo
+läuft über Immer-Patches, Speichern und Revisionen über `useAutosave`.
 
 ## Determinismus
 
@@ -37,11 +56,18 @@ Tafelbild und Serienblätter werden berechnet und nicht gespeichert.
 
 ## Datenbank
 
-Tabellen nach Anhang A.8: `users`, `documents`, `document_revisions`, `templates`, `assets`,
-`user_dictionaries`, `submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
+Tabellen nach Anhang A.8: `users`, `documents`, `document_revisions`, `templates`,
+`template_favorites`, `user_settings`, `shares`, `assets`, `user_dictionaries`, `submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
 Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
 
 ## Datenschutz
 
 Keine Tracker, keine externen CDNs zur Laufzeit; Schriften und Bibliotheken sind lokal
 gebündelt. Ergebnisse von Kindern (ab Phase 7) werden nur pseudonym gespeichert.
+
+## Austauschformat `.ablatt`
+
+Ein ZIP mit `manifest.json` (Format, Version, Titel), `document.json` (das Dokument nach
+Anhang A) und den Bilddateien unter `assets/<sha256>`. Beim Einlesen wird jede Datei gegen
+ihren SHA-256 geprüft; vorhandene Dateien werden wiederverwendet. Das eingelesene Blatt
+bekommt eine neue Kennung und die eigene Urheberschaft.

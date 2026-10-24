@@ -2,6 +2,7 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { documentSchema, formatIssues, checkReferences, migrate } from '@abgen/model';
 import { currentUser } from './auth.js';
+import { readableDocument } from '../auth/share.js';
 import type { Storage, UserRecord } from '../repositories/index.js';
 
 const listQuerySchema = z.object({
@@ -17,7 +18,7 @@ export interface DocumentRoutesOptions {
 }
 
 /** Dokument prüfen: erst migrieren, dann Schema und Referenzen. */
-function parseBody(body: unknown) {
+export function parseBody(body: unknown) {
   const migrated = migrate(body);
   const result = documentSchema.safeParse(migrated.document);
   if (!result.success) {
@@ -72,11 +73,18 @@ export const documentRoutes =
       });
     });
 
+    /**
+     * Ein Blatt lesen. Statt der Anmeldung genügt ein Token: der Freigabe-Link
+     * (Phase 4.4) oder der Auftrag des PDF-Dienstes (Phase 4.1).
+     */
     app.get('/api/documents/:id', async (request, reply) => {
-      const user = await requireUser(request, reply);
-      if (!user) return reply;
       const params = paramsSchema.parse(request.params);
-      const record = await storage.documents.get(user.id, params.id);
+      const token = z.object({ token: z.string().min(1).optional() }).safeParse(request.query)
+        .data?.token;
+      const record = await readableDocument(request, storage, params.id, token);
+      if (!record && !token && !(await currentUser(request, storage))) {
+        return reply.status(401).send({ error: 'Nicht angemeldet' });
+      }
       if (!record) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
       return {
         id: record.id,

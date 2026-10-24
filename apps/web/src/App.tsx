@@ -5,7 +5,8 @@ import { useEditorStore } from './state/editorStore.js';
 import { loadPersonalDictionary, useSpellStore } from './state/spellStore.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { DocumentListView } from './views/DocumentListView.js';
-import { PrintView, type PrintVariant } from './views/PrintView.js';
+import { PrintView, type PrintMode } from './views/PrintView.js';
+import { ShareView } from './views/ShareView.js';
 import { AccountsView } from './views/AccountsView.js';
 import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
 import { EditorView } from './views/EditorView.js';
@@ -14,25 +15,68 @@ import { LoginView } from './views/LoginView.js';
 
 type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften' | 'konten';
 
-/** Druckansicht über die Adresse: `?druck=<id>&variante=loesung`. */
-function printRequest(): { documentId: string; variant: PrintVariant } | null {
+export interface PrintRequest {
+  documentId: string;
+  mode: PrintMode;
+  variants: number;
+  variantIndex?: number;
+  jobSeed: number;
+  bleed: boolean;
+  token?: string;
+}
+
+/**
+ * Druckansicht über die Adresse. Der PDF-Dienst ruft
+ * `/print/<id>?mode=worksheet|solution|both&variant=<n>` auf (Phase 4.1); im
+ * Editor genügt `?druck=<id>&variante=loesung`.
+ */
+export function printRequest(location = window.location): PrintRequest | null {
   if (typeof window === 'undefined') return null;
-  const params = new URLSearchParams(window.location.search);
-  const documentId = params.get('druck');
+  const params = new URLSearchParams(location.search);
+  const path = /^\/print\/([\w-]+)$/.exec(location.pathname);
+  const documentId = path?.[1] ?? params.get('druck');
   if (!documentId) return null;
+
+  const mode = params.get('mode') ?? params.get('variante');
+  const variantIndex = Number(params.get('variant') ?? '');
+  const token = params.get('token');
   return {
     documentId,
-    variant: params.get('variante') === 'loesung' ? 'solution' : 'worksheet',
+    mode:
+      mode === 'solution' || mode === 'loesung'
+        ? 'solution'
+        : mode === 'both' || mode === 'beides'
+          ? 'both'
+          : 'worksheet',
+    variants: Math.min(26, Math.max(1, Number(params.get('variants') ?? '1') || 1)),
+    ...(Number.isInteger(variantIndex) && variantIndex >= 0 && params.get('variant')
+      ? { variantIndex }
+      : {}),
+    jobSeed: Number(params.get('reroll') ?? '0') || 0,
+    bleed: params.get('bleed') === '1',
+    ...(token ? { token } : {}),
   };
 }
 
+/** Geteiltes Blatt über die Adresse: `?freigabe=<token>&blatt=<id>` (Phase 4.4). */
+export function shareRequest(
+  location = window.location,
+): { documentId: string; token: string } | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(location.search);
+  const token = params.get('freigabe');
+  const documentId = params.get('blatt');
+  return token && documentId ? { documentId, token } : null;
+}
+
 export function App() {
+  const share = shareRequest();
   const print = printRequest();
   const [screen, setScreen] = useState<Screen>('laden');
   const [user, setUser] = useState<ApiUser | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [passwordOpen, setPasswordOpen] = useState(false);
-  const autosave = useAutosave(screen === 'editor' && !print);
+  const autosave = useAutosave(screen === 'editor' && !print && !share);
 
   const openDocument = useCallback(async (id: string) => {
     try {
@@ -54,7 +98,7 @@ export function App() {
 
   // Sitzung prüfen und zuletzt geöffnetes Dokument wiederherstellen.
   useEffect(() => {
-    if (print) return;
+    if (print || share) return;
     let cancelled = false;
     void api
       .me()
@@ -72,7 +116,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [openDocument, print]);
+  }, [openDocument, print, share]);
 
   const signOut = async () => {
     await autosave.saveNow().catch(() => undefined);
@@ -88,8 +132,13 @@ export function App() {
     setScreen('liste');
   };
 
+  if (share) {
+    return <ShareView documentId={share.documentId} token={share.token} />;
+  }
+
   if (print) {
-    return <PrintView documentId={print.documentId} variant={print.variant} />;
+    const { documentId, ...options } = print;
+    return <PrintView documentId={documentId} {...options} />;
   }
 
   return (

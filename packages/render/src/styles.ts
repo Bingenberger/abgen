@@ -1,3 +1,6 @@
+import type { PageSetup } from '@abgen/model';
+import { sheetSize } from './geometry.js';
+
 /**
  * Gemeinsame Darstellung der Felder. Editor, Druckansicht und PDF-Dienst
  * binden denselben Stil ein, damit auf dem Papier steht, was im Editor zu
@@ -368,3 +371,91 @@ body {
   }
 }
 `;
+
+/** Beschnittzugabe für den Profidruck in mm (Phase 4.1). */
+export const BLEED_MM = 3;
+
+/**
+ * Seitengröße für den PDF-Druck. Chromium übernimmt mit `preferCSSPageSize`
+ * genau dieses Maß, damit Ränder und Linien stimmen (Phase 4.1). Mit
+ * Beschnittzugabe wächst die Seite um 3 mm je Kante; Schnittmarken zeigen das
+ * Endformat.
+ */
+export function pageCss(setup: PageSetup, bleed = false): string {
+  const sheet = sheetSize(setup);
+  const extra = bleed ? BLEED_MM * 2 : 0;
+  const width = round1(sheet.width + extra);
+  const height = round1(sheet.height + extra);
+  return `
+@page {
+  size: ${width}mm ${height}mm;
+  margin: 0;
+}
+
+.ab-print .ab-sheet {
+  width: ${round1(sheet.width)}mm;
+  height: ${round1(sheet.height)}mm;
+}
+
+@media print {
+  .ab-print {
+    gap: 0;
+    padding: 0;
+  }
+
+  .ab-print .ab-sheet {
+    margin: ${bleed ? `${BLEED_MM}mm` : '0'};
+  }
+}
+
+.ab-crop-mark {
+  position: absolute;
+  width: ${BLEED_MM}mm;
+  height: ${BLEED_MM}mm;
+  border: 0 solid #000;
+  pointer-events: none;
+}
+
+.ab-crop-mark[data-corner='tl'] {
+  top: -${BLEED_MM}mm;
+  left: -${BLEED_MM}mm;
+  border-left-width: 0.2mm;
+  border-top-width: 0.2mm;
+}
+
+.ab-crop-mark[data-corner='tr'] {
+  top: -${BLEED_MM}mm;
+  right: -${BLEED_MM}mm;
+  border-right-width: 0.2mm;
+  border-top-width: 0.2mm;
+}
+
+.ab-crop-mark[data-corner='bl'] {
+  bottom: -${BLEED_MM}mm;
+  left: -${BLEED_MM}mm;
+  border-left-width: 0.2mm;
+  border-bottom-width: 0.2mm;
+}
+
+.ab-crop-mark[data-corner='br'] {
+  bottom: -${BLEED_MM}mm;
+  right: -${BLEED_MM}mm;
+  border-right-width: 0.2mm;
+  border-bottom-width: 0.2mm;
+}
+
+.ab-variant {
+  position: absolute;
+  top: 4mm;
+  right: 6mm;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 8pt;
+  color: #6b7280;
+}
+`;
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}

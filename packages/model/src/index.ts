@@ -10,3 +10,4 @@ export * from './validate.js';
 export * from './migrate.js';
 export * from './example.js';
 export * from './factory.js';
+export * from './starters.js';

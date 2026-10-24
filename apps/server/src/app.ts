@@ -9,9 +9,12 @@ import { healthRoutes } from './routes/health.js';
 import { fontRoutes } from './routes/fonts.js';
 import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
-import { assetRoutes, MAX_IMAGE_BYTES } from './routes/assets.js';
+import { assetRoutes } from './routes/assets.js';
 import { dictionaryRoutes } from './routes/dictionary.js';
 import { userRoutes } from './routes/users.js';
+import { printRoutes } from './routes/print.js';
+import { templateRoutes } from './routes/templates.js';
+import { exchangeRoutes, MAX_EXCHANGE_BYTES } from './routes/exchange.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
@@ -21,6 +24,8 @@ export interface BuildAppOptions {
   config: Config;
   /** Vorhandenen Speicher verwenden (Tests); sonst nach Konfiguration. */
   storage?: Storage;
+  /** PDF-Dienst austauschen (Tests); sonst der Container aus PDF_SERVICE_URL. */
+  renderPdf?: (url: string, body: unknown) => Promise<Response>;
 }
 
 const fontsDir = fileURLToPath(new URL('../../../assets/fonts', import.meta.url));
@@ -30,6 +35,7 @@ const dictionariesDir = fileURLToPath(new URL('../../../assets/dictionaries', im
 export async function buildApp({
   config,
   storage: provided,
+  renderPdf,
 }: BuildAppOptions): Promise<FastifyInstance> {
   const storage = provided ?? createStorage(config);
   const app = Fastify({
@@ -38,7 +44,7 @@ export async function buildApp({
 
   await app.register(cors, { origin: config.WEB_ORIGIN, credentials: true });
   await app.register(cookie);
-  await app.register(multipart, { limits: { fileSize: MAX_IMAGE_BYTES, files: 1 } });
+  await app.register(multipart, { limits: { fileSize: MAX_EXCHANGE_BYTES, files: 1 } });
 
   if (existsSync(fontsDir)) {
     await app.register(fastifyStatic, {
@@ -63,6 +69,9 @@ export async function buildApp({
   await app.register(assetRoutes({ storage }));
   await app.register(dictionaryRoutes({ storage }));
   await app.register(userRoutes({ storage }));
+  await app.register(printRoutes({ storage, config, ...(renderPdf ? { renderPdf } : {}) }));
+  await app.register(templateRoutes({ storage }));
+  await app.register(exchangeRoutes({ storage, version: SERVER_VERSION }));
 
   // Nur selbst angelegte Speicher wieder schließen; übergebene gehören dem Aufrufer.
   if (!provided) {

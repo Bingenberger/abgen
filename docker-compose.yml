@@ -64,11 +64,12 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: '3001'
+      # Der Dienst lädt die Druckansicht aus dem web-Container; eine Datenbank
+      # oder Zugangsdaten braucht er nicht (siehe docs/entscheidungen.md, E37).
       WEB_ORIGIN: http://web
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      DATABASE_URL: ${DATABASE_URL:-postgres://abgen:abgen@postgres:5432/abgen}
     depends_on:
-      postgres:
+      web:
         condition: service_healthy
     healthcheck:
       test:

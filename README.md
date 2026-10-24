@@ -4,11 +4,11 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 3 (Aufgaben-Framework und erste Aufgabenfelder) abgeschlossen** – alle
-Grundfelder aus Phase 2 (Text, Sprechblasen, Formen, Bilder, Tabellen, Nummerierung,
-Schreiblineaturen, Karofelder, Seitenrahmen, Seiteneinrichtung, Lehrerhinweise,
-Rechtschreibprüfung, Druckansicht, Kontoverwaltung) sowie gewürfelte Aufgaben:
-Rechenpäckchen, Zahlenmauer und Zahlenhaus mit Lösungsblatt. Der PDF-Export folgt in Phase 4.
+Stand: **Phase 4 (PDF, Vorlagen, Austausch) abgeschlossen – der MVP steht.** Eine Lehrkraft
+kann ein Blatt mit Kopfzeile, Text, Bild und Aufgabenfeldern gestalten, es als PDF mit
+Lösungsblatt und mehreren Varianten drucken, als Vorlage ablegen, als `.ablatt` weitergeben
+und per privatem Link teilen. Aufgabenarten: Rechenpäckchen, Zahlenmauer, Zahlenhaus; weitere
+folgen in den Phasen 5 und 6.
 
 ## Voraussetzungen
 
@@ -39,6 +39,12 @@ pnpm db:generate        # SQL-Migration aus dem Drizzle-Schema erzeugen
 pnpm db:migrate         # Migrationen einspielen
 ```
 
+Der PDF-Druck braucht den PDF-Dienst (Chromium). In der Entwicklung läuft er mit:
+
+```sh
+pnpm --filter @abgen/server dev:pdf   # Dienst auf :3001
+```
+
 Ohne Datenbank ausprobieren (nichts wird gespeichert):
 
 ```sh
@@ -53,6 +59,7 @@ docker compose up --build
 ```
 
 Danach ist der Editor unter `http://localhost:8080` erreichbar (Port über `WEB_PORT`).
+Der PDF-Export läuft über den Container `pdf`; die API spricht ihn über `PDF_SERVICE_URL` an.
 Die Container: `web` (nginx mit dem gebauten Editor), `server` (API, spielt Migrationen ein),
 `pdf` (Chromium für den PDF-Export ab Phase 4) und `postgres`.
 Für den Betrieb hinter dem nginx des Servers liegt eine Beispielkonfiguration in

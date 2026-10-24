@@ -36,8 +36,22 @@ export default defineConfig({
         HOST: '127.0.0.1',
         PORT: '3000',
         WEB_ORIGIN: 'http://127.0.0.1:4173',
+        PDF_SERVICE_URL: 'http://127.0.0.1:3001',
       },
       url: 'http://127.0.0.1:3000/api/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      // PDF-Dienst mit Chromium (Phase 4.1).
+      command: 'pnpm --filter @abgen/server dev:pdf',
+      env: {
+        LOG_LEVEL: 'warn',
+        HOST: '127.0.0.1',
+        PORT: '3001',
+        WEB_ORIGIN: 'http://127.0.0.1:4173',
+      },
+      url: 'http://127.0.0.1:3001/health',
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },

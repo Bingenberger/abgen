@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { exampleDocument } from '@abgen/model';
+import { printSheets } from './PrintView.js';
+import { printRequest, shareRequest } from '../App.js';
+
+const location = (search: string, pathname = '/') => ({ search, pathname }) as unknown as Location;
+
+describe('Druckauftrag aus der Adresse', () => {
+  it('liest den Weg des PDF-Dienstes (Phase 4.1)', () => {
+    expect(printRequest(location('?mode=solution&variant=2&token=abc', '/print/doc-7'))).toEqual({
+      documentId: 'doc-7',
+      mode: 'solution',
+      variants: 1,
+      variantIndex: 2,
+      jobSeed: 0,
+      bleed: false,
+      token: 'abc',
+    });
+  });
+
+  it('versteht weiterhin die deutsche Kurzform aus dem Editor', () => {
+    expect(printRequest(location('?druck=doc-1&variante=loesung'))).toMatchObject({
+      documentId: 'doc-1',
+      mode: 'solution',
+      variants: 1,
+    });
+  });
+
+  it('begrenzt die Anzahl der Varianten', () => {
+    expect(printRequest(location('?druck=d&variants=99'))?.variants).toBe(26);
+    expect(printRequest(location('?druck=d&variants=0'))?.variants).toBe(1);
+  });
+
+  it('erkennt Beschnitt und Würfeln', () => {
+    const request = printRequest(location('?druck=d&bleed=1&reroll=42'));
+    expect(request).toMatchObject({ bleed: true, jobSeed: 42 });
+  });
+
+  it('ist ohne Dokument kein Druckauftrag', () => {
+    expect(printRequest(location('?mode=both'))).toBeNull();
+  });
+
+  it('erkennt einen Freigabe-Link', () => {
+    expect(shareRequest(location('?freigabe=tok&blatt=doc-3'))).toEqual({
+      documentId: 'doc-3',
+      token: 'tok',
+    });
+    expect(shareRequest(location('?freigabe=tok'))).toBeNull();
+  });
+});
+
+describe('Reihenfolge der Blätter', () => {
+  const document = exampleDocument();
+
+  it('druckt nur das Arbeitsblatt', () => {
+    const sheets = printSheets(document, { mode: 'worksheet', variants: 1, jobSeed: 0 });
+    expect(sheets.map((sheet) => sheet.mode)).toEqual(['print']);
+    expect(sheets[0]!.label).toBeNull();
+  });
+
+  it('setzt je Variante erst das Arbeits-, dann das Lösungsblatt', () => {
+    const sheets = printSheets(document, { mode: 'both', variants: 2, jobSeed: 0 });
+    expect(sheets.map((sheet) => `${sheet.label}:${sheet.mode}`)).toEqual([
+      'A:print',
+      'A:solution',
+      'B:print',
+      'B:solution',
+    ]);
+  });
+
+  it('druckt für den PDF-Dienst auch eine einzelne Variante', () => {
+    const sheets = printSheets(document, {
+      mode: 'solution',
+      variants: 3,
+      variantIndex: 1,
+      jobSeed: 0,
+    });
+    expect(sheets).toHaveLength(1);
+    expect(sheets[0]).toMatchObject({ mode: 'solution', variantIndex: 1, label: null });
+  });
+});

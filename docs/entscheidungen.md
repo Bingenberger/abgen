@@ -303,3 +303,43 @@ Sonst blieben alte Zwischenergebnisse stehen, wenn eine Vorgabe geändert wird.
 In Zahlenmauer und Zahlenhaus bekommt jede Zelle einen Rahmen, auch die vorgegebenen Zahlen –
 so sieht die Mauer wie eine Mauer aus. Im Rechenpäckchen wird nur die gesuchte Zahl eingerahmt.
 Einzelne Zellen können über `cell.style.border` davon abweichen (Anhang A.6).
+
+## Phase 4
+
+### E37 – Der PDF-Dienst bekommt einen Token, keine Sitzung
+
+Chromium läuft in einem eigenen Container ohne Konto. Für jeden Druckauftrag legt die API
+einen Token in `shares` ab (Art `render`, fünf Minuten gültig) und hängt ihn an die Adresse
+der Druckansicht. Nach dem Druck wird er gelöscht. Vorteile:
+
+- Der PDF-Container braucht keine Zugangsdaten und keinen Datenbankzugriff auf Dokumente.
+- Derselbe Weg trägt den Freigabe-Link aus 4.4: `GET /api/documents/:id?token=…`.
+- Ein verlorener Token taugt nur für genau ein Blatt und nur für kurze Zeit.
+
+### E38 – Varianten entstehen in der Druckansicht, nicht im PDF-Dienst
+
+Ein Druckauftrag mit mehreren Varianten wird als **eine** HTML-Seite gerendert: Die
+Druckansicht hängt die Blätter aller Varianten hintereinander, Chromium druckt sie in einem
+Durchgang. So braucht es keine Bibliothek zum Zusammenfügen von PDF-Dateien und keine
+mehrfachen Browserläufe. Die Zahlen je Variante liefert `variantDocument()`.
+
+### E39 – „Neu würfeln“ beim Drucken ändert das Dokument nicht
+
+Wird im Druckdialog „neu würfeln“ gewählt, bekommt der Auftrag einen Auftrags-Seed, der in
+den Dokument-Seed gestreut wird. Das gedruckte Blatt weicht damit vom gespeicherten ab – das
+Dokument selbst bleibt unverändert, der nächste Ausdruck ohne Haken sieht wieder aus wie im
+Editor.
+
+### E40 – Startvorlagen liegen im Code, nicht in der Datenbank
+
+Die sechs mitgelieferten Vorlagen (`packages/model/src/starters.ts`) werden bei jeder
+Anfrage gebaut. Sie brauchen damit keine Migration, wachsen mit Aktualisierungen mit und
+können in keiner Instanz versehentlich gelöscht werden. Eigene Vorlagen liegen weiterhin in
+`templates`; Favoriten und Standardvorlage verweisen über eine Textkennung auf beides.
+
+### E41 – `.ablatt` ist ein ZIP mit Prüfsumme
+
+Das Austauschformat enthält `manifest.json`, `document.json` und die Bilder unter ihrem
+SHA-256. Beim Einlesen wird jede Datei gegen ihren Hash geprüft, bevor sie gespeichert wird;
+schon vorhandene Dateien werden wiederverwendet (gleicher Hash = gleiche Datei). Gepackt
+wird mit `fflate` (MIT) – klein und ohne native Abhängigkeiten.

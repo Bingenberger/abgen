@@ -3,6 +3,9 @@ import { Canvas } from '../components/Canvas.js';
 import { RevisionDialog } from '../components/RevisionDialog.js';
 import { FrameDialog } from '../components/FrameDialog.js';
 import { PageSetupDialog } from '../components/PageSetupDialog.js';
+import { PrintDialog } from '../components/PrintDialog.js';
+import { ShareDialog } from '../components/ShareDialog.js';
+import { TemplateDialog } from '../components/TemplateDialog.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
@@ -29,9 +32,13 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [revisionsOpen, setRevisionsOpen] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
   const [frameOpen, setFrameOpen] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
+  const [templateOpen, setTemplateOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
-  const title = useEditorStore((state) => state.document.meta.title);
+  const document_ = useEditorStore((state) => state.document);
+  const title = document_.meta.title;
   const setTitle = useEditorStore((state) => state.apply);
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
@@ -45,9 +52,12 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       ...(remoteId ? { openRevisions: () => setRevisionsOpen(true) } : {}),
       openPageSetup: () => setSetupOpen(true),
       openFrame: () => setFrameOpen(true),
+      openTemplate: () => setTemplateOpen(true),
       ...(remoteId
         ? {
             openPrintView: () => window.open(`/?druck=${remoteId}`, '_blank', 'noopener'),
+            openPrint: () => setPrintOpen(true),
+            openShare: () => setShareOpen(true),
           }
         : {}),
     }),
@@ -117,6 +127,18 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       />
       <PageSetupDialog open={setupOpen} onClose={() => setSetupOpen(false)} />
       <FrameDialog open={frameOpen} onClose={() => setFrameOpen(false)} />
+      <PrintDialog
+        open={printOpen}
+        documentId={remoteId}
+        {...(onSave ? { onBeforePrint: onSave } : {})}
+        onClose={() => setPrintOpen(false)}
+      />
+      <TemplateDialog
+        open={templateOpen}
+        document={document_}
+        onClose={() => setTemplateOpen(false)}
+      />
+      <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
     </div>
   );
 }

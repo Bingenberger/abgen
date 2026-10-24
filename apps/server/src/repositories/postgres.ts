@@ -7,8 +7,12 @@ import {
   documentRevisions,
   documents,
   sessions,
+  shares,
+  templateFavorites,
+  templates,
   userDictionaries,
   users,
+  userSettings,
 } from '../db/schema.js';
 import { createFileStore } from '../assets/store.js';
 import type {
@@ -20,7 +24,12 @@ import type {
   DocumentSummary,
   ListOptions,
   RevisionSummary,
+  ShareRecord,
+  ShareRepository,
   Storage,
+  TemplateRecord,
+  TemplateRepository,
+  TemplateScope,
   UserRecord,
   UserRepository,
 } from './types.js';
@@ -169,6 +178,13 @@ function documentRepository(db: Database): DocumentRepository {
         .from(documents)
         .where(and(eq(documents.id, id), eq(documents.ownerId, ownerId)));
       return row ? { ...summarize(row), ownerId, body: row.body as WorksheetDocument } : null;
+    },
+
+    getAny: async (id) => {
+      const [row] = await db.select().from(documents).where(eq(documents.id, id));
+      return row
+        ? { ...summarize(row), ownerId: row.ownerId, body: row.body as WorksheetDocument }
+        : null;
     },
 
     create: async (ownerId, body) => {
@@ -342,12 +358,191 @@ function dictionaryRepository(db: Database): DictionaryRepository {
   };
 }
 
+function shareRepository(db: Database): ShareRepository {
+  const toShare = (row: typeof shares.$inferSelect): ShareRecord => ({
+    tokenHash: row.tokenHash,
+    documentId: row.documentId,
+    ownerId: row.ownerId,
+    kind: row.kind === 'render' ? 'render' : 'link',
+    createdAt: row.createdAt,
+    expiresAt: row.expiresAt,
+  });
+
+  return {
+    create: async (share) => {
+      const [row] = await db
+        .insert(shares)
+        .values({
+          tokenHash: share.tokenHash,
+          documentId: share.documentId,
+          ownerId: share.ownerId,
+          kind: share.kind,
+          expiresAt: share.expiresAt,
+        })
+        .returning();
+      return toShare(row!);
+    },
+
+    find: async (tokenHash) => {
+      const [row] = await db.select().from(shares).where(eq(shares.tokenHash, tokenHash));
+      if (!row) return null;
+      if (row.expiresAt && row.expiresAt <= new Date()) {
+        await db.delete(shares).where(eq(shares.tokenHash, tokenHash));
+        return null;
+      }
+      return toShare(row);
+    },
+
+    listForDocument: async (ownerId, documentId) => {
+      const rows = await db
+        .select()
+        .from(shares)
+        .where(
+          and(
+            eq(shares.ownerId, ownerId),
+            eq(shares.documentId, documentId),
+            eq(shares.kind, 'link'),
+          ),
+        )
+        .orderBy(desc(shares.createdAt));
+      return rows.map(toShare);
+    },
+
+    remove: async (ownerId, tokenHash) => {
+      const rows = await db
+        .delete(shares)
+        .where(and(eq(shares.tokenHash, tokenHash), eq(shares.ownerId, ownerId)))
+        .returning({ tokenHash: shares.tokenHash });
+      return rows.length > 0;
+    },
+
+    deleteExpired: async (now) => {
+      const rows = await db
+        .delete(shares)
+        .where(lte(shares.expiresAt, now))
+        .returning({ tokenHash: shares.tokenHash });
+      return rows.length;
+    },
+  };
+}
+
+function templateRepository(db: Database): TemplateRepository {
+  const summarize = (row: typeof templates.$inferSelect) => ({
+    id: row.id,
+    ownerId: row.ownerId,
+    title: row.title,
+    output: row.output,
+    category: row.category,
+    scope: (row.scope === 'school' ? 'school' : 'private') as TemplateScope,
+    updatedAt: row.updatedAt,
+    preview: pagePreviewSvg(row.body as WorksheetDocument),
+  });
+
+  return {
+    list: async (userId) => {
+      const rows = await db
+        .select()
+        .from(templates)
+        .where(or(eq(templates.ownerId, userId), eq(templates.scope, 'school')))
+        .orderBy(templates.title);
+      return rows.map(summarize);
+    },
+
+    get: async (userId, id) => {
+      const [row] = await db
+        .select()
+        .from(templates)
+        .where(
+          and(
+            eq(templates.id, id),
+            or(eq(templates.ownerId, userId), eq(templates.scope, 'school')),
+          ),
+        );
+      return row ? { ...summarize(row), body: row.body as WorksheetDocument } : null;
+    },
+
+    create: async (ownerId, input) => {
+      const [row] = await db
+        .insert(templates)
+        .values({
+          id: newId(),
+          ownerId,
+          title: input.title,
+          output: input.body.setup.output,
+          category: input.category,
+          scope: input.scope,
+          body: input.body,
+        })
+        .returning();
+      return { ...summarize(row!), body: input.body } satisfies TemplateRecord;
+    },
+
+    update: async (ownerId, id, patch) => {
+      const [row] = await db
+        .update(templates)
+        .set({ ...patch, updatedAt: new Date() })
+        .where(and(eq(templates.id, id), eq(templates.ownerId, ownerId)))
+        .returning();
+      return row ? { ...summarize(row), body: row.body as WorksheetDocument } : null;
+    },
+
+    remove: async (ownerId, id) => {
+      const rows = await db
+        .delete(templates)
+        .where(and(eq(templates.id, id), eq(templates.ownerId, ownerId)))
+        .returning({ id: templates.id });
+      if (rows.length > 0) {
+        await db.delete(templateFavorites).where(eq(templateFavorites.templateId, id));
+      }
+      return rows.length > 0;
+    },
+
+    favorites: async (userId) => {
+      const rows = await db
+        .select({ templateId: templateFavorites.templateId })
+        .from(templateFavorites)
+        .where(eq(templateFavorites.userId, userId));
+      return rows.map((row) => row.templateId);
+    },
+
+    setFavorite: async (userId, id, favorite) => {
+      if (favorite) {
+        await db.insert(templateFavorites).values({ userId, templateId: id }).onConflictDoNothing();
+      } else {
+        await db
+          .delete(templateFavorites)
+          .where(and(eq(templateFavorites.userId, userId), eq(templateFavorites.templateId, id)));
+      }
+    },
+
+    defaultTemplate: async (userId) => {
+      const [row] = await db
+        .select({ id: userSettings.defaultTemplateId })
+        .from(userSettings)
+        .where(eq(userSettings.userId, userId));
+      return row?.id ?? null;
+    },
+
+    setDefaultTemplate: async (userId, id) => {
+      await db
+        .insert(userSettings)
+        .values({ userId, defaultTemplateId: id })
+        .onConflictDoUpdate({
+          target: userSettings.userId,
+          set: { defaultTemplateId: id },
+        });
+    },
+  };
+}
+
 /** Speicher auf PostgreSQL (Betrieb). */
 export function createPostgresStorage(databaseUrl: string, assetDir: string): Storage {
   const { db, pool } = createDatabase(databaseUrl);
   return {
     users: userRepository(db),
     documents: documentRepository(db),
+    shares: shareRepository(db),
+    templates: templateRepository(db),
     assets: assetRepository(db),
     dictionaries: dictionaryRepository(db),
     files: createFileStore(assetDir),

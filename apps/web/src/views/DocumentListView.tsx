@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createDocument } from '@abgen/model';
 import { api, ApiError, type DocumentSummary } from '../api/client.js';
+import { TemplateGallery } from './TemplateGallery.js';
 
 export interface DocumentListViewProps {
   authorId: string;
@@ -16,6 +17,8 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
   const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [showTemplates, setShowTemplates] = useState(false);
+  const fileInput = useRef<HTMLInputElement | null>(null);
 
   const load = useCallback(async (search: string) => {
     try {
@@ -32,13 +35,33 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
     return () => clearTimeout(timer);
   }, [load, query]);
 
+  /** „Neu“ nimmt die Standardvorlage, sonst ein leeres Blatt (Phase 4.3). */
   const create = async () => {
     try {
+      const { defaultTemplateId } = await api.templates().catch(() => ({
+        defaultTemplateId: null,
+      }));
+      if (defaultTemplateId) {
+        const fromTemplate = await api.createFromTemplate(defaultTemplateId);
+        onCreated(fromTemplate.id);
+        return;
+      }
       const document = createDocument({ authorId });
       const created = await api.createDocument(document);
       onCreated(created.id);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Anlegen fehlgeschlagen.');
+    }
+  };
+
+  /** Austauschdatei einlesen (Phase 4.4). */
+  const importFile = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const imported = await api.importDocument(file);
+      onCreated(imported.id);
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Die Datei ließ sich nicht einlesen.');
     }
   };
 
@@ -64,7 +87,30 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
         <button type="button" onClick={() => void create()}>
           Neues Arbeitsblatt
         </button>
+        <button
+          type="button"
+          aria-expanded={showTemplates}
+          onClick={() => setShowTemplates((open) => !open)}
+        >
+          Aus Vorlage …
+        </button>
+        <button type="button" onClick={() => fileInput.current?.click()}>
+          Datei einlesen
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".ablatt,application/zip"
+          aria-label="Arbeitsblatt einlesen"
+          hidden
+          onChange={(event) => {
+            void importFile(event.target.files?.[0]);
+            event.target.value = '';
+          }}
+        />
       </div>
+
+      {showTemplates ? <TemplateGallery onCreated={onCreated} /> : null}
 
       {error ? (
         <p className="error" role="alert">

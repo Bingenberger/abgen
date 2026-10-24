@@ -48,6 +48,10 @@ export interface CommandContext {
   openPageSetup?: () => void;
   openFrame?: () => void;
   openPrintView?: () => void;
+  /** Phase 4: Druckdialog, Vorlagen und Teilen. */
+  openPrint?: () => void;
+  openTemplate?: () => void;
+  openShare?: () => void;
 }
 
 export interface Command {
@@ -99,12 +103,33 @@ export const COMMANDS: Command[] = [
     run: (context) => context.openFrame?.(),
   },
   {
+    id: 'file.printDialog',
+    label: 'Drucken …',
+    group: 'datei',
+    shortcut: 'Mod+P',
+    enabled: (context) => !!context.openPrint,
+    run: (context) => context.openPrint?.(),
+  },
+  {
     id: 'file.print',
     label: 'Druckansicht öffnen',
     group: 'datei',
-    shortcut: 'Mod+P',
     enabled: (context) => !!context.openPrintView,
     run: (context) => context.openPrintView?.(),
+  },
+  {
+    id: 'file.template',
+    label: 'Als Vorlage speichern …',
+    group: 'datei',
+    enabled: (context) => !!context.openTemplate,
+    run: (context) => context.openTemplate?.(),
+  },
+  {
+    id: 'file.share',
+    label: 'Teilen und Austauschen …',
+    group: 'datei',
+    enabled: (context) => !!context.openShare,
+    run: (context) => context.openShare?.(),
   },
   {
     id: 'file.revisions',

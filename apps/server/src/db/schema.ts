@@ -99,6 +99,48 @@ export const templates = pgTable(
   (table) => [index('templates_category_idx').on(table.category, table.scope)],
 );
 
+/** Lieblingsvorlagen je Konto; `templateId` darf eine Startvorlage sein (Phase 4.3). */
+export const templateFavorites = pgTable(
+  'template_favorites',
+  {
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    templateId: text().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.templateId] })],
+);
+
+/** Einstellungen je Konto, bisher nur die Standardvorlage für „Neu“. */
+export const userSettings = pgTable('user_settings', {
+  userId: uuid()
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  defaultTemplateId: text(),
+});
+
+/**
+ * Freigabe-Links und kurzlebige Render-Token (Phase 4.1/4.4). Gespeichert wird
+ * nur der SHA-256 des Tokens – wie bei den Sitzungen.
+ */
+export const shares = pgTable(
+  'shares',
+  {
+    tokenHash: text().primaryKey(),
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: 'cascade' }),
+    ownerId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** `link` = geteiltes Blatt, `render` = Auftrag an den PDF-Dienst. */
+    kind: text().notNull().default('link'),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp({ withTimezone: true }),
+  },
+  (table) => [index('shares_document_idx').on(table.documentId)],
+);
+
 /** Asset-Metadaten; die Datei liegt unter ASSET_DIR/<hash>. */
 export const assets = pgTable(
   'assets',

@@ -11,7 +11,12 @@ import type {
   DocumentSummary,
   RevisionSummary,
   SessionRecord,
+  ShareRecord,
+  ShareRepository,
   Storage,
+  TemplateRecord,
+  TemplateRepository,
+  TemplateSummary,
   UserRecord,
   UserRepository,
 } from './types.js';
@@ -26,6 +31,10 @@ export function createMemoryStorage(): Storage {
   const documents = new Map<string, DocumentRecord>();
   const assets = new Map<string, AssetRecord>();
   const dictionaries = new Map<string, UserDictionary>();
+  const shares = new Map<string, ShareRecord>();
+  const templates = new Map<string, TemplateRecord>();
+  const favorites = new Map<string, Set<string>>();
+  const defaults = new Map<string, string>();
   const files = createMemoryFileStore();
   const revisions = new Map<
     string,
@@ -118,6 +127,8 @@ export function createMemoryStorage(): Storage {
       return record && record.ownerId === ownerId ? record : null;
     },
 
+    getAny: async (id) => documents.get(id) ?? null,
+
     create: async (ownerId, body) => {
       const id = newId();
       const record: DocumentRecord = {
@@ -199,6 +210,123 @@ export function createMemoryStorage(): Storage {
         .slice(0, limit),
   };
 
+  const shareRepository: ShareRepository = {
+    create: async (share) => {
+      const record: ShareRecord = { ...share, createdAt: new Date() };
+      shares.set(record.tokenHash, record);
+      return record;
+    },
+    find: async (tokenHash) => {
+      const record = shares.get(tokenHash);
+      if (!record) return null;
+      if (record.expiresAt && record.expiresAt <= new Date()) {
+        shares.delete(tokenHash);
+        return null;
+      }
+      return record;
+    },
+    listForDocument: async (ownerId, documentId) =>
+      [...shares.values()].filter(
+        (share) =>
+          share.ownerId === ownerId && share.documentId === documentId && share.kind === 'link',
+      ),
+    remove: async (ownerId, tokenHash) => {
+      const record = shares.get(tokenHash);
+      if (!record || record.ownerId !== ownerId) return false;
+      shares.delete(tokenHash);
+      return true;
+    },
+    deleteExpired: async (now) => {
+      let removed = 0;
+      for (const [hash, share] of shares) {
+        if (share.expiresAt && share.expiresAt <= now) {
+          shares.delete(hash);
+          removed += 1;
+        }
+      }
+      return removed;
+    },
+  };
+
+  const summarizeTemplate = (record: TemplateRecord): TemplateSummary => ({
+    id: record.id,
+    ownerId: record.ownerId,
+    title: record.title,
+    output: record.output,
+    category: record.category,
+    scope: record.scope,
+    updatedAt: record.updatedAt,
+    preview: record.preview,
+  });
+
+  const templateRepository: TemplateRepository = {
+    list: async (userId) =>
+      [...templates.values()]
+        .filter((record) => record.ownerId === userId || record.scope === 'school')
+        .sort((a, b) => a.title.localeCompare(b.title, 'de-DE'))
+        .map(summarizeTemplate),
+
+    get: async (userId, id) => {
+      const record = templates.get(id);
+      if (!record) return null;
+      return record.ownerId === userId || record.scope === 'school' ? record : null;
+    },
+
+    create: async (ownerId, input) => {
+      const record: TemplateRecord = {
+        id: newId(),
+        ownerId,
+        title: input.title,
+        output: input.body.setup.output,
+        category: input.category,
+        scope: input.scope,
+        updatedAt: new Date(),
+        preview: pagePreviewSvg(input.body),
+        body: input.body,
+      };
+      templates.set(record.id, record);
+      return record;
+    },
+
+    update: async (ownerId, id, patch) => {
+      const record = templates.get(id);
+      if (!record || record.ownerId !== ownerId) return null;
+      const next: TemplateRecord = {
+        ...record,
+        ...(patch.title === undefined ? {} : { title: patch.title }),
+        ...(patch.category === undefined ? {} : { category: patch.category }),
+        ...(patch.scope === undefined ? {} : { scope: patch.scope }),
+        updatedAt: new Date(),
+      };
+      templates.set(id, next);
+      return next;
+    },
+
+    remove: async (ownerId, id) => {
+      const record = templates.get(id);
+      if (!record || record.ownerId !== ownerId) return false;
+      templates.delete(id);
+      for (const set of favorites.values()) set.delete(id);
+      return true;
+    },
+
+    favorites: async (userId) => [...(favorites.get(userId) ?? [])],
+
+    setFavorite: async (userId, id, favorite) => {
+      const set = favorites.get(userId) ?? new Set<string>();
+      if (favorite) set.add(id);
+      else set.delete(id);
+      favorites.set(userId, set);
+    },
+
+    defaultTemplate: async (userId) => defaults.get(userId) ?? null,
+
+    setDefaultTemplate: async (userId, id) => {
+      if (id) defaults.set(userId, id);
+      else defaults.delete(userId);
+    },
+  };
+
   const dictionaryRepository: DictionaryRepository = {
     get: async (userId) =>
       dictionaries.get(userId) ?? { syllables: {}, spelling: [], wordsearchTopics: {} },
@@ -211,6 +339,8 @@ export function createMemoryStorage(): Storage {
   return {
     users: userRepository,
     documents: documentRepository,
+    shares: shareRepository,
+    templates: templateRepository,
     assets: assetRepository,
     dictionaries: dictionaryRepository,
     files,
@@ -220,6 +350,10 @@ export function createMemoryStorage(): Storage {
       sessions.clear();
       documents.clear();
       revisions.clear();
+      shares.clear();
+      templates.clear();
+      favorites.clear();
+      defaults.clear();
       assets.clear();
       dictionaries.clear();
     },

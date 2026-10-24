@@ -5,6 +5,43 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 4 – PDF, Vorlagen, Austausch (MVP)
+
+**4.1 PDF-Dienst**
+
+- Eigener Container mit Chromium druckt die Druckansicht des Editors
+  (`/print/<id>?mode=worksheet|solution|both&variant=<n>`); Schriften sind eingebettet,
+  Linien bleiben Vektoren, die Seitengröße kommt in mm aus dem Dokument.
+- Optional 3 mm Beschnittzugabe mit Schnittmarken für den Profidruck.
+- Der Dienst arbeitet ohne Konto: Die API gibt ihm je Auftrag einen Token, der nur fünf
+  Minuten und nur für dieses eine Blatt gilt.
+
+**4.2 Druckdialog**
+
+- Arbeitsblatt, Lösungsblatt oder beides; 1 bis 26 Varianten (A, B, C …) in einem PDF.
+- „Aufgaben für diesen Druck neu würfeln“ – das gespeicherte Blatt bleibt unverändert.
+- Schaltfläche „Vorschau“ öffnet dieselbe Ansicht im Browser.
+
+**4.3 Vorlagen**
+
+- Sechs mitgelieferte Startvorlagen: Leeres A4, Mathe-Übungsblatt, Lineaturblatt,
+  Wochenplan, Memory-Karten und Bingo.
+- Eigenes Blatt als Vorlage ablegen, mit Kategorie und Geltungsbereich (nur ich oder ganze
+  Schule), Favoriten und Standardvorlage für „Neues Arbeitsblatt“.
+- Aus einer Vorlage entsteht ein Blatt mit frischem Seed; die Aufgaben werden neu gewürfelt.
+
+**4.4 Austausch**
+
+- Export und Import als `.ablatt` (ZIP mit `document.json`, `manifest.json` und den Bildern);
+  beim Einlesen wird jede Bilddatei gegen ihren SHA-256 geprüft.
+- Privater Link zum Teilen: lesen und als PDF herunterladen, ohne Konto und ohne Änderungen.
+  Links lassen sich jederzeit zurückziehen.
+
+**Akzeptanz (MVP)**
+
+- E2E-Test auf dem Tablet-Profil: Kopfzeile, Text, Bild und drei Aufgabenfelder gestalten,
+  als PDF mit Lösungsblatt und zwei Varianten drucken (vier Seiten) und als Vorlage ablegen.
+
 ### Phase 3 – Aufgaben-Framework und erste Aufgabenfelder
 
 **3.1 Generator-Framework** (`packages/generators`)

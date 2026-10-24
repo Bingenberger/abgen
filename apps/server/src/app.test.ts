@@ -66,21 +66,23 @@ describe('Konfiguration', () => {
 });
 
 describe('PDF-Dienst', () => {
-  it('ist erreichbar, rendert aber noch nicht', async () => {
+  it('meldet seinen Zustand und prüft die Anfrage', async () => {
     const app = await buildPdfService(config);
     const health = await app.inject({ method: 'GET', url: '/health' });
-    expect(health.json()).toMatchObject({ status: 'ok', ready: false });
+    // Chromium startet erst beim ersten Auftrag.
+    expect(health.json()).toMatchObject({ status: 'ok', renderer: 'chromium', ready: false });
 
-    const render = await app.inject({
+    // Ohne Token darf nichts gerendert werden.
+    const invalid = await app.inject({
       method: 'POST',
       url: '/render',
       payload: { documentId: 'doc-01' },
     });
-    expect(render.statusCode).toBe(501);
-    expect(render.json()).toMatchObject({ message: 'Der PDF-Export entsteht in Phase 4.' });
-
-    const invalid = await app.inject({ method: 'POST', url: '/render', payload: {} });
     expect(invalid.statusCode).toBe(400);
+    expect(invalid.json()).toMatchObject({ error: 'Ungültige Anfrage' });
+
+    const empty = await app.inject({ method: 'POST', url: '/render', payload: {} });
+    expect(empty.statusCode).toBe(400);
     await app.close();
   });
 });

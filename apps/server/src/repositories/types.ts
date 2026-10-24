@@ -97,12 +97,78 @@ export interface UserRepository {
 export interface DocumentRepository {
   list(ownerId: string, options?: ListOptions): Promise<DocumentSummary[]>;
   get(ownerId: string, id: string): Promise<DocumentRecord | null>;
+  /** Ohne Besitzprüfung – nur für Freigabe-Links und den PDF-Dienst. */
+  getAny(id: string): Promise<DocumentRecord | null>;
   create(ownerId: string, body: WorksheetDocument): Promise<DocumentRecord>;
   /** Speichert einen neuen Stand und legt eine Revision ab. */
   update(ownerId: string, id: string, body: WorksheetDocument): Promise<DocumentRecord | null>;
   remove(ownerId: string, id: string): Promise<boolean>;
   revisions(ownerId: string, id: string): Promise<RevisionSummary[]>;
   revision(ownerId: string, id: string, revision: number): Promise<WorksheetDocument | null>;
+}
+
+/** Freigabe-Link oder kurzlebiger Render-Token (Phase 4.1/4.4). */
+export interface ShareRecord {
+  tokenHash: string;
+  documentId: string;
+  ownerId: string;
+  /** `link` = geteiltes Blatt, `render` = Auftrag an den PDF-Dienst. */
+  kind: 'link' | 'render';
+  createdAt: Date;
+  /** `null` = unbegrenzt gültig. */
+  expiresAt: Date | null;
+}
+
+export interface ShareRepository {
+  create(share: Omit<ShareRecord, 'createdAt'>): Promise<ShareRecord>;
+  find(tokenHash: string): Promise<ShareRecord | null>;
+  listForDocument(ownerId: string, documentId: string): Promise<ShareRecord[]>;
+  remove(ownerId: string, tokenHash: string): Promise<boolean>;
+  deleteExpired(now: Date): Promise<number>;
+}
+
+export type TemplateScope = 'private' | 'school';
+
+export interface TemplateSummary {
+  id: string;
+  ownerId: string;
+  title: string;
+  output: string;
+  category: string;
+  scope: TemplateScope;
+  updatedAt: Date;
+  /** Vorschaubild der ersten Seite als SVG. */
+  preview: string;
+}
+
+export interface TemplateRecord extends TemplateSummary {
+  body: WorksheetDocument;
+}
+
+export interface TemplateRepository {
+  /** Eigene Vorlagen und die der Schule. */
+  list(userId: string): Promise<TemplateSummary[]>;
+  get(userId: string, id: string): Promise<TemplateRecord | null>;
+  create(
+    ownerId: string,
+    input: { title: string; category: string; scope: TemplateScope; body: WorksheetDocument },
+  ): Promise<TemplateRecord>;
+  update(
+    ownerId: string,
+    id: string,
+    patch: {
+      title?: string | undefined;
+      category?: string | undefined;
+      scope?: TemplateScope | undefined;
+    },
+  ): Promise<TemplateRecord | null>;
+  remove(ownerId: string, id: string): Promise<boolean>;
+  /** Favoriten je Konto; `id` darf auch eine mitgelieferte Vorlage sein. */
+  favorites(userId: string): Promise<string[]>;
+  setFavorite(userId: string, id: string, favorite: boolean): Promise<void>;
+  /** Vorlage, die „Neues Arbeitsblatt“ verwendet; `null` = leeres Blatt. */
+  defaultTemplate(userId: string): Promise<string | null>;
+  setDefaultTemplate(userId: string, id: string | null): Promise<void>;
 }
 
 export interface UserDictionary {
@@ -120,6 +186,8 @@ export interface DictionaryRepository {
 export interface Storage {
   users: UserRepository;
   documents: DocumentRepository;
+  shares: ShareRepository;
+  templates: TemplateRepository;
   assets: AssetRepository;
   dictionaries: DictionaryRepository;
   /** Dateien der Assets. */

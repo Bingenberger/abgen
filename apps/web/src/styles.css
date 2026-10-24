@@ -1379,3 +1379,142 @@ button.link {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* --- Phase 4: Drucken, Vorlagen, Teilen --- */
+
+.print-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.print-body fieldset {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.print-body legend {
+  padding: 0 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.print-body label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.print-body .field {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.print-body h3 {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.help-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.help-dialog footer .primary {
+  color: #fff;
+  background: var(--accent, #2563eb);
+  border-color: transparent;
+}
+
+.share-link {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.share-link input {
+  flex: 1;
+}
+
+.share-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.share-view {
+  min-height: 100vh;
+  background: #e9ebef;
+}
+
+.share-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.share-bar p {
+  margin: 0;
+}
+
+.share-bar span {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.templates {
+  margin: 0 0 1.5rem;
+}
+
+.templates h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.template-actions button {
+  font-size: 0.75rem;
+}
+
+.templates-head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.templates-head h3 {
+  margin: 0;
+}

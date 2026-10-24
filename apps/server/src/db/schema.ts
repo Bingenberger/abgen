@@ -1,0 +1,121 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
+
+/** Lehrkräfte-Konten (Anmeldung folgt in Phase 1.7). */
+export const users = pgTable(
+  'users',
+  {
+    id: uuid().primaryKey(),
+    email: text().notNull(),
+    passwordHash: text(),
+    displayName: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex('users_email_key').on(table.email)],
+);
+
+/** Arbeitsblätter; `body` enthält das Dokument nach Anhang A. */
+export const documents = pgTable(
+  'documents',
+  {
+    id: uuid().primaryKey(),
+    ownerId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text().notNull(),
+    output: text().notNull(),
+    tags: text().array().notNull().default([]),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    body: jsonb().notNull(),
+  },
+  (table) => [
+    index('documents_owner_idx').on(table.ownerId, table.updatedAt),
+    index('documents_title_idx').on(table.title),
+  ],
+);
+
+/** Revisionen für Autosave und Rücksprung (Phase 1.7). */
+export const documentRevisions = pgTable(
+  'document_revisions',
+  {
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: 'cascade' }),
+    revision: integer().notNull(),
+    body: jsonb().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.documentId, table.revision] })],
+);
+
+export const templates = pgTable(
+  'templates',
+  {
+    id: uuid().primaryKey(),
+    ownerId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text().notNull(),
+    output: text().notNull(),
+    category: text().notNull(),
+    /** `private` = nur die Lehrkraft, `school` = ganze Schule. */
+    scope: text().notNull().default('private'),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    body: jsonb().notNull(),
+  },
+  (table) => [index('templates_category_idx').on(table.category, table.scope)],
+);
+
+/** Asset-Metadaten; die Datei liegt unter ASSET_DIR/<hash>. */
+export const assets = pgTable(
+  'assets',
+  {
+    id: uuid().primaryKey(),
+    kind: text().notNull(),
+    mime: text().notNull(),
+    hash: text().notNull(),
+    meta: jsonb().notNull(),
+    license: jsonb().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex('assets_hash_key').on(table.hash)],
+);
+
+/** Persönliche Wörterbücher (Silben, Rechtschreibung, Wortsuch-Themen). */
+export const userDictionaries = pgTable('user_dictionaries', {
+  userId: uuid()
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  syllables: jsonb().notNull().default({}),
+  spelling: jsonb().notNull().default({}),
+  wordsearchTopics: jsonb().notNull().default({}),
+});
+
+/** Ergebnisse digitaler Blätter, nur pseudonym (Phase 7). */
+export const submissions = pgTable(
+  'submissions',
+  {
+    id: uuid().primaryKey(),
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: 'cascade' }),
+    documentRevision: integer().notNull(),
+    pseudonymId: text().notNull(),
+    answers: jsonb().notNull(),
+    attempts: jsonb().notNull(),
+    completed: boolean().notNull().default(false),
+    completedAt: timestamp({ withTimezone: true }),
+  },
+  (table) => [index('submissions_document_idx').on(table.documentId, table.documentRevision)],
+);

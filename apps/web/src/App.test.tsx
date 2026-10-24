@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { createDocument } from '@abgen/model';
+import { contentBox, sheetSize } from '@abgen/render';
+
+// Oberflächentests laufen als E2E mit Playwright (siehe e2e/). Hier wird
+// geprüft, dass die Vorgaben für das leere Blatt stimmen.
+describe('Leeres Dokument im Editor', () => {
+  const doc = createDocument({ now: new Date(0), seed: 1 });
+
+  it('ist ein A4-Blatt im Hochformat', () => {
+    expect(sheetSize(doc.setup)).toEqual({ width: 210, height: 297 });
+  });
+
+  it('hat 15 mm Ränder', () => {
+    expect(contentBox(doc.setup)).toEqual({ x: 15, y: 15, width: 180, height: 267 });
+  });
+
+  it('startet mit einer leeren Seite und Standardrahmen', () => {
+    expect(doc.pages).toHaveLength(1);
+    expect(doc.pages[0]!.items).toEqual([]);
+    expect(Object.values(doc.frames)[0]!.name).toBe('Standard');
+  });
+});

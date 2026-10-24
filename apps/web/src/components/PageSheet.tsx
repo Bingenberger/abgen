@@ -1,4 +1,8 @@
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type {
+  DragEvent as ReactDragEvent,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from 'react';
 import type { PageSetup } from '@abgen/model';
 import { contentBox, cssMm, sheetSize } from '@abgen/render';
 
@@ -10,6 +14,8 @@ export interface PageSheetProps {
   grid?: { visible: boolean; step: number };
   active?: boolean;
   onPointerDown?(event: ReactPointerEvent): void;
+  onDragOver?(event: ReactDragEvent<HTMLDivElement>): void;
+  onDrop?(event: ReactDragEvent<HTMLDivElement>): void;
   children?: ReactNode;
 }
 
@@ -24,6 +30,8 @@ export function PageSheet({
   grid,
   active = true,
   onPointerDown,
+  onDragOver,
+  onDrop,
   children,
 }: PageSheetProps) {
   const sheet = sheetSize(setup);
@@ -55,6 +63,8 @@ export function PageSheet({
             ...gridStyle,
           }}
           onPointerDown={onPointerDown}
+          onDragOver={onDragOver}
+          onDrop={onDrop}
         >
           {children}
         </div>

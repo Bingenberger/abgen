@@ -9,7 +9,7 @@ import {
   deleteSelection,
   duplicateSelection,
   groupSelection,
-  insertPlaceholder,
+  insertShape,
   moveGuide,
   moveLayer,
   moveSelectionBy,
@@ -29,7 +29,7 @@ beforeEach(() => {
 
 describe('Ziehvorgang', () => {
   it('ist nach dem Einrasten ein einziger Undo-Schritt', () => {
-    const id = insertPlaceholder({ x: 10, y: 10, width: 60, height: 30 });
+    const id = insertShape({ x: 10, y: 10, width: 60, height: 30 });
     expect(items()).toHaveLength(1);
     const key = 'move-1';
     for (const x of [12, 18, 26, 35]) {
@@ -46,8 +46,8 @@ describe('Ziehvorgang', () => {
   });
 
   it('verschiebt die ganze Auswahl mit den Pfeiltasten', () => {
-    const first = insertPlaceholder({ x: 10, y: 10, width: 20, height: 10 });
-    const second = insertPlaceholder({ x: 50, y: 10, width: 20, height: 10 });
+    const first = insertShape({ x: 10, y: 10, width: 20, height: 10 });
+    const second = insertShape({ x: 50, y: 10, width: 20, height: 10 });
     useSelectionStore.getState().select([first, second]);
     moveSelectionBy({ x: 1, y: 5 });
     expect(items().map((item) => [item.x, item.y])).toEqual([
@@ -61,7 +61,7 @@ describe('Ziehvorgang', () => {
 
 describe('Zwischenablage', () => {
   it('dupliziert mit Versatz', () => {
-    insertPlaceholder({ x: 10, y: 10, width: 20, height: 10 });
+    insertShape({ x: 10, y: 10, width: 20, height: 10 });
     duplicateSelection();
     expect(items()).toHaveLength(2);
     expect(items()[1]!.x).toBe(15);
@@ -69,7 +69,7 @@ describe('Zwischenablage', () => {
   });
 
   it('fügt auf einer anderen Seite ein', () => {
-    insertPlaceholder({ x: 10, y: 10, width: 20, height: 10 });
+    insertShape({ x: 10, y: 10, width: 20, height: 10 });
     copySelection();
     useEditorStore.getState().apply('Seite', (draft) => {
       draft.pages.push({ id: 'p-2', items: [], guides: [] });
@@ -81,7 +81,7 @@ describe('Zwischenablage', () => {
   });
 
   it('löscht die Auswahl und stellt sie wieder her', () => {
-    insertPlaceholder({ x: 10, y: 10, width: 20, height: 10 });
+    insertShape({ x: 10, y: 10, width: 20, height: 10 });
     deleteSelection();
     expect(items()).toHaveLength(0);
     useEditorStore.getState().undo();
@@ -91,8 +91,8 @@ describe('Zwischenablage', () => {
 
 describe('Gruppen', () => {
   it('sind flach und werden gemeinsam ausgewählt', () => {
-    const first = insertPlaceholder({ x: 10, y: 10, width: 20, height: 10 });
-    const second = insertPlaceholder({ x: 50, y: 10, width: 20, height: 10 });
+    const first = insertShape({ x: 10, y: 10, width: 20, height: 10 });
+    const second = insertShape({ x: 50, y: 10, width: 20, height: 10 });
     useSelectionStore.getState().select([first, second]);
     groupSelection();
     const groupIds = Object.keys(doc().groups);
@@ -115,7 +115,7 @@ describe('Layoutlinien', () => {
 
   it('nehmen verankerte Felder mit', () => {
     const guideId = addGuide('vertical', 50);
-    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    const id = insertShape({ x: 20, y: 20, width: 30, height: 20 });
     useSelectionStore.getState().select([id]);
     toggleAnchor(guideId);
     expect(items()[0]!.anchors).toEqual([{ guideId }]);
@@ -132,7 +132,7 @@ describe('Layoutlinien', () => {
 
   it('lösen die Verankerung beim zweiten Mal', () => {
     const guideId = addGuide('vertical', 50);
-    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    const id = insertShape({ x: 20, y: 20, width: 30, height: 20 });
     useSelectionStore.getState().select([id]);
     toggleAnchor(guideId);
     toggleAnchor(guideId);
@@ -143,7 +143,7 @@ describe('Layoutlinien', () => {
 
   it('entfernen Verankerungen mit der Linie', () => {
     const guideId = addGuide('vertical', 50);
-    const id = insertPlaceholder({ x: 20, y: 20, width: 30, height: 20 });
+    const id = insertShape({ x: 20, y: 20, width: 30, height: 20 });
     useSelectionStore.getState().select([id]);
     toggleAnchor(guideId);
     removeGuide(guideId);
@@ -153,9 +153,9 @@ describe('Layoutlinien', () => {
 
 describe('Ebenen', () => {
   it('verschiebt ein Feld in der Ebenenliste', () => {
-    const first = insertPlaceholder({ x: 0, y: 0, width: 10, height: 10 });
-    const second = insertPlaceholder({ x: 20, y: 0, width: 10, height: 10 });
-    const third = insertPlaceholder({ x: 40, y: 0, width: 10, height: 10 });
+    const first = insertShape({ x: 0, y: 0, width: 10, height: 10 });
+    const second = insertShape({ x: 20, y: 0, width: 10, height: 10 });
+    const third = insertShape({ x: 40, y: 0, width: 10, height: 10 });
     expect(items().map((item) => item.id)).toEqual([first, second, third]);
 
     moveLayer(first, 2);

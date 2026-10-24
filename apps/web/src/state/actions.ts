@@ -1,4 +1,4 @@
-import { newId, type Item, type WorksheetDocument } from '@abgen/model';
+import { newId, type Asset, type Item, type WorksheetDocument } from '@abgen/model';
 import {
   alignItems,
   boundingBox,
@@ -15,7 +15,13 @@ import {
 } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
-import { assignRect, createPlaceholderItem, itemRect } from './items.js';
+import { assignRect, itemRect } from './items.js';
+import {
+  createItemOfType,
+  TOOL_DEFAULTS,
+  type CreateItemOptions,
+  type ToolType,
+} from './factories.js';
 
 const editor = () => useEditorStore.getState();
 const selection = () => useSelectionStore.getState();
@@ -51,14 +57,47 @@ function withSelection(
 // Felder einfügen und entfernen
 // ---------------------------------------------------------------------------
 
-export function insertPlaceholder(rect: Rect = { x: 10, y: 10, width: 60, height: 30 }): string {
+export interface InsertOptions extends CreateItemOptions {
+  /** Mittelpunkt des neuen Feldes (Ablegen aus der Werkzeugleiste). */
+  at?: { x: number; y: number };
+  /** Genaue Lage und Größe; hat Vorrang vor `at`. */
+  rect?: Rect;
+  /** Asset, das mit dem Feld ins Dokument kommt (Bildfeld). */
+  asset?: Asset;
+}
+
+/**
+ * Neues Feld einfügen (Phase 2). Ohne Angabe landet es links oben im
+ * Inhaltsbereich, mit `at` mittig an dieser Stelle, mit `rect` genau dort.
+ */
+export function insertItem(type: ToolType, options: InsertOptions = {}): string {
   const { pageIndex } = selection();
-  const item = createPlaceholderItem(rect);
+  const size = TOOL_DEFAULTS[type].size;
+  const asset = options.asset;
+  const rect: Rect = options.rect
+    ? { ...options.rect }
+    : {
+        x: options.at ? Math.max(0, round1(options.at.x - size.width / 2)) : 10,
+        y: options.at ? Math.max(0, round1(options.at.y - size.height / 2)) : 10,
+        width: size.width,
+        height: size.height,
+      };
+  // Bildfelder übernehmen das Seitenverhältnis des Bildes.
+  if (!options.rect && asset?.meta.widthPx && asset.meta.heightPx) {
+    rect.height = round1((rect.width * asset.meta.heightPx) / asset.meta.widthPx);
+  }
+  const item = createItemOfType(type, rect, options);
   editor().apply('Feld einfügen', (draft) => {
+    if (asset) draft.assets[asset.id] = asset;
     draft.pages[pageIndex]?.items.push(item);
   });
   selection().select([item.id]);
   return item.id;
+}
+
+/** Rechteckige Form – der häufigste Fall aus der Werkzeugleiste. */
+export function insertShape(rect?: Rect): string {
+  return insertItem('shape', rect ? { rect } : {});
 }
 
 export function deleteSelection(): void {

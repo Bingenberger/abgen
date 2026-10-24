@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import type { WheelEvent as ReactWheelEvent } from 'react';
-import { contentBox } from '@abgen/render';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { DragEvent as ReactDragEvent, WheelEvent as ReactWheelEvent } from 'react';
+import { contentBox, numberingMap, type RenderContext } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
-import { selectionBounds } from '../state/actions.js';
+import { insertItem, selectionBounds } from '../state/actions.js';
+import { assetUrl } from '../api/assets.js';
+import { TOOL_MIME } from './Toolbar.js';
+import type { CreateItemOptions, ToolType } from '../state/factories.js';
 import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
 import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
@@ -79,6 +82,26 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
     });
   };
 
+  const numbers = useMemo(() => numberingMap(document_), [document_]);
+  const contextFor = (index: number): RenderContext => ({
+    document: document_,
+    pageIndex: index,
+    mode: 'edit',
+    assetUrl: (id) => assetUrl(document_.assets[id]),
+    numbers,
+  });
+
+  /** Werkzeug aus der Werkzeugleiste auf das Blatt ziehen (Phase 2). */
+  const onDrop = (event: ReactDragEvent<HTMLDivElement>) => {
+    const raw = event.dataTransfer.getData(TOOL_MIME);
+    if (!raw) return;
+    event.preventDefault();
+    const position = interaction.toContentMm(event.clientX, event.clientY);
+    const payload = JSON.parse(raw) as { type: ToolType; options?: CreateItemOptions };
+    if (payload.type === 'image') return; // Bild braucht erst den Upload-Dialog
+    insertItem(payload.type, { ...(payload.options ?? {}), ...(position ? { at: position } : {}) });
+  };
+
   const selected = itemsOnPage(document_, pageIndex).filter((item) =>
     selectedIds.includes(item.id),
   );
@@ -128,6 +151,13 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
               grid={{ visible: showGrid, step: gridStep }}
               active={index === pageIndex}
               onPointerDown={interaction.onSheetPointerDown}
+              onDragOver={(event) => {
+                if (event.dataTransfer.types.includes(TOOL_MIME)) {
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = 'copy';
+                }
+              }}
+              onDrop={onDrop}
             >
               {page.items.length === 0 ? (
                 <p className="empty-hint">Dieses Blatt ist leer.</p>
@@ -136,7 +166,7 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
                 <ItemView
                   key={item.id}
                   item={item}
-                  document={document_}
+                  context={contextFor(index)}
                   selected={index === pageIndex && selectedIds.includes(item.id)}
                   onPointerDown={interaction.onItemPointerDown}
                 />

@@ -94,6 +94,12 @@ const textShape = {
   fontSize: z.number().positive().optional(),
   align: z.enum(['left', 'center', 'right', 'justify']).optional(),
   valign: z.enum(['top', 'middle', 'bottom']).optional(),
+  /** Zeilenabstand in Prozent der Schriftgröße (Phase 2.1). */
+  lineHeightPercent: z.number().min(80).max(400).optional(),
+  /** Innenabstand in mm. */
+  padding: mmSchema.optional(),
+  /** Höhe folgt dem Inhalt. */
+  autoHeight: z.boolean().optional(),
 };
 
 export const textItemSchema = z.object({
@@ -130,6 +136,10 @@ export const linedTextItemSchema = z.object({
   effects: z.array(textEffectSchema).default([]),
   font: fontRefSchema.optional(),
   fontSize: z.number().positive().optional(),
+  /** Innenabstand in mm. */
+  padding: mmSchema.optional(),
+  /** Höhe folgt der Zeilenzahl. */
+  autoHeight: z.boolean().optional(),
 });
 export type LinedTextItem = z.infer<typeof linedTextItemSchema>;
 
@@ -155,6 +165,8 @@ export const tableItemSchema = z.object({
   cols: z.array(mmSchema).min(1),
   cells: z.array(z.array(tableCellSchema)),
   padding: mmSchema,
+  /** Rahmen des ganzen Felds (Phase 2.5). */
+  border: borderSchema.optional(),
   font: fontRefSchema.optional(),
   fontSize: z.number().positive().optional(),
 });
@@ -166,6 +178,10 @@ export const numberingItemSchema = z.object({
   /** Fortlaufend aus der Seitenreihenfolge berechnen. */
   auto: z.boolean(),
   value: z.string().optional(),
+  /** Darstellung der Zahl (Phase 2.6). */
+  format: z.enum(['n.', 'n)', '(n)', 'n']).optional(),
+  /** Startwert der automatischen Zählung. */
+  start: z.number().int().optional(),
   font: fontRefSchema.optional(),
   fontSize: z.number().positive().optional(),
 });
@@ -237,6 +253,19 @@ export const gridItemSchema = z.object({
   display: z.enum(['squares', 'circles', 'octagons', 'dots', 'iso']),
   cells: z.array(gridCellSchema).default([]),
   stroke: strokeSchema.optional(),
+  /** Spalten und Zeilen; ohne Angabe aus Feldgröße und Kästchengröße. */
+  cols: z.number().int().min(1).optional(),
+  rows: z.number().int().min(1).optional(),
+  /** Außenrand stärker zeichnen (Phase 2.8). */
+  thickBorder: z.boolean().optional(),
+  /** Lösungsstrich unter der letzten Zeile. */
+  solutionRule: z.enum(['none', 'single', 'double']).optional(),
+  /** Füllfarbe der Kästchen. */
+  cellColor: colorSchema.optional(),
+  /** Schmale Kästchen für Komma und Klammern. */
+  narrowColumns: z.array(z.number().int().nonnegative()).optional(),
+  font: fontRefSchema.optional(),
+  fontSize: z.number().positive().optional(),
 });
 export type GridItem = z.infer<typeof gridItemSchema>;
 

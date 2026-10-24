@@ -1,6 +1,9 @@
 import { newId, type WorksheetDocument } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
+import { createMemoryFileStore } from '../assets/store.js';
 import type {
+  AssetRecord,
+  AssetRepository,
   DocumentRecord,
   DocumentRepository,
   DocumentSummary,
@@ -19,6 +22,8 @@ export function createMemoryStorage(): Storage {
   const users = new Map<string, UserRecord>();
   const sessions = new Map<string, SessionRecord>();
   const documents = new Map<string, DocumentRecord>();
+  const assets = new Map<string, AssetRecord>();
+  const files = createMemoryFileStore();
   const revisions = new Map<
     string,
     { revision: number; createdAt: Date; body: WorksheetDocument }[]
@@ -155,15 +160,32 @@ export function createMemoryStorage(): Storage {
     },
   };
 
+  const assetRepository: AssetRepository = {
+    create: async (asset) => {
+      const record: AssetRecord = { ...asset, createdAt: new Date() };
+      assets.set(record.id, record);
+      return record;
+    },
+    findByHash: async (hash) => [...assets.values()].find((asset) => asset.hash === hash) ?? null,
+    get: async (id) => assets.get(id) ?? null,
+    list: async (limit = 100) =>
+      [...assets.values()]
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+        .slice(0, limit),
+  };
+
   return {
     users: userRepository,
     documents: documentRepository,
+    assets: assetRepository,
+    files,
     ping: async () => true,
     close: async () => {
       users.clear();
       sessions.clear();
       documents.clear();
       revisions.clear();
+      assets.clear();
     },
   };
 }

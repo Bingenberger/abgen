@@ -2,12 +2,14 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
+import multipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { healthRoutes } from './routes/health.js';
 import { fontRoutes } from './routes/fonts.js';
 import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
+import { assetRoutes, MAX_IMAGE_BYTES } from './routes/assets.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
@@ -33,6 +35,7 @@ export async function buildApp({
 
   await app.register(cors, { origin: config.WEB_ORIGIN, credentials: true });
   await app.register(cookie);
+  await app.register(multipart, { limits: { fileSize: MAX_IMAGE_BYTES, files: 1 } });
 
   if (existsSync(fontsDir)) {
     await app.register(fastifyStatic, {
@@ -46,6 +49,7 @@ export async function buildApp({
   await app.register(fontRoutes);
   await app.register(authRoutes({ storage, config }));
   await app.register(documentRoutes({ storage }));
+  await app.register(assetRoutes({ storage }));
 
   // Nur selbst angelegte Speicher wieder schließen; übergebene gehören dem Aufrufer.
   if (!provided) {

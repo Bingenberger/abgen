@@ -1,4 +1,5 @@
 import type { WorksheetDocument } from '@abgen/model';
+import type { FileStore } from '../assets/store.js';
 
 export interface UserRecord {
   id: string;
@@ -13,6 +14,29 @@ export interface SessionRecord {
   userId: string;
   createdAt: Date;
   expiresAt: Date;
+}
+
+export interface AssetRecord {
+  id: string;
+  kind: 'image' | 'sound' | 'font';
+  mime: string;
+  hash: string;
+  meta: { name: string; tags: string[]; widthPx?: number; heightPx?: number; durationMs?: number };
+  license: {
+    spdx: string;
+    author?: string;
+    sourceUrl?: string;
+    attributionRequired: boolean;
+    attributionText?: string;
+  };
+  createdAt: Date;
+}
+
+export interface AssetRepository {
+  create(asset: Omit<AssetRecord, 'createdAt'>): Promise<AssetRecord>;
+  findByHash(hash: string): Promise<AssetRecord | null>;
+  get(id: string): Promise<AssetRecord | null>;
+  list(limit?: number): Promise<AssetRecord[]>;
 }
 
 export interface DocumentSummary {
@@ -70,6 +94,9 @@ export interface DocumentRepository {
 export interface Storage {
   users: UserRepository;
   documents: DocumentRepository;
+  assets: AssetRepository;
+  /** Dateien der Assets. */
+  files: FileStore;
   /** Verbindung prüfen (für /api/health). */
   ping(): Promise<boolean>;
   close(): Promise<void>;

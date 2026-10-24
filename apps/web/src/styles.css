@@ -445,45 +445,6 @@ kbd {
   color: #8a909c;
 }
 
-/* --- Felder --- */
-
-.item {
-  position: absolute;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  color: #1a1a1a;
-  touch-action: none;
-  cursor: move;
-}
-
-.item.is-locked {
-  cursor: not-allowed;
-}
-
-.item-text {
-  padding: 0.5mm 1mm;
-  white-space: pre-wrap;
-}
-
-.item-placeholder {
-  font-size: 9pt;
-  font-family: var(--ui-font);
-  color: #6b7280;
-}
-
-.item-task,
-.item-wordSearch,
-.item-grid,
-.item-table,
-.item-image,
-.item-chart {
-  border: 0.3mm dashed #9aa3b2;
-  background: #f6f8fc;
-}
-
 /* --- Auswahl und Anfasser --- */
 
 .selection-layer,
@@ -972,4 +933,71 @@ button.link {
   font-style: normal;
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+/* --- Werkzeugleiste (Phase 2) --- */
+
+.toolbar h2 {
+  margin-top: 0;
+}
+
+.tool-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.tool {
+  width: 100%;
+  min-height: 3.4rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.2rem;
+  font-size: 0.75rem;
+  cursor: grab;
+}
+
+.tool:active {
+  cursor: grabbing;
+}
+
+/* --- Felder im Editor --- */
+
+.item {
+  position: absolute;
+  box-sizing: border-box;
+  cursor: move;
+  touch-action: none;
+}
+
+.item.is-locked {
+  cursor: not-allowed;
+}
+
+.item.is-editing {
+  cursor: text;
+}
+
+/* --- Bild-Upload --- */
+
+.upload-dialog {
+  max-width: 34rem;
+}
+
+.upload-body {
+  padding: 1rem;
+  overflow: auto;
+}
+
+.upload-preview {
+  display: block;
+  max-height: 10rem;
+  max-width: 100%;
+  margin: 0 auto 0.75rem;
+  background: var(--surface-muted);
+  border-radius: 6px;
 }

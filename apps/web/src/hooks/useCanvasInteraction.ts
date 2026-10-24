@@ -102,6 +102,8 @@ export interface CanvasInteraction {
   isDragging(): boolean;
   /** Art des laufenden Vorgangs, für den Zoom mit zwei Fingern. */
   dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | null;
+  /** Bildschirmkoordinaten in Feldkoordinaten (mm) umrechnen. */
+  toContentMm(clientX: number, clientY: number): Point | null;
   /** Laufenden Vorgang abbrechen (z. B. wenn eine Pinch-Geste übernimmt). */
   cancelDrag(): void;
 }
@@ -454,6 +456,7 @@ export function useCanvasInteraction({
     itemsUnderPointer,
     isDragging: () => drag.current !== null,
     dragKind: () => drag.current?.kind ?? null,
+    toContentMm,
     cancelDrag: () => {
       drag.current = null;
       useOverlayStore.getState().end();

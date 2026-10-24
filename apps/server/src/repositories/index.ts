@@ -4,6 +4,7 @@ import { createPostgresStorage } from './postgres.js';
 import type { Storage } from './types.js';
 
 export * from './types.js';
+export { createFileStore, createMemoryFileStore, sha256 } from '../assets/store.js';
 export { createMemoryStorage } from './memory.js';
 export { createPostgresStorage } from './postgres.js';
 
@@ -11,5 +12,5 @@ export { createPostgresStorage } from './postgres.js';
 export function createStorage(config: Config): Storage {
   return config.STORAGE === 'memory'
     ? createMemoryStorage()
-    : createPostgresStorage(config.DATABASE_URL);
+    : createPostgresStorage(config.DATABASE_URL, config.ASSET_DIR);
 }

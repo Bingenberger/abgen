@@ -36,10 +36,18 @@ export async function signInWithDocument(page: Page): Promise<void> {
   await openNewDocument(page);
 }
 
-/** Feld über das Menü einfügen. */
-export async function insertField(page: Page): Promise<void> {
+/** Feld über das Einfügen-Menü anlegen (Phase 2: ein Eintrag je Feldtyp). */
+export async function insertTool(page: Page, label: string): Promise<void> {
   await page.getByRole('button', { name: 'Einfügen', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Feld einfügen' }).click();
+  // Der zugängliche Name enthält auch das Tastenkürzel, daher über den Text.
+  await page
+    .locator('.menu[open] .menu-items button', { has: page.getByText(label, { exact: true }) })
+    .click();
+}
+
+/** Form einfügen – das einfachste Feld für die Bedienungstests. */
+export async function insertField(page: Page): Promise<void> {
+  await insertTool(page, 'Form');
 }
 
 /** Lage und Größe der Auswahl aus dem Eigenschaften-Panel lesen (mm). */

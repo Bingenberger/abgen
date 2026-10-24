@@ -2,8 +2,17 @@ import { and, desc, eq, ilike, lte, or, sql } from 'drizzle-orm';
 import { newId, type WorksheetDocument } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
 import { createDatabase, type Database } from '../db/client.js';
-import { documentRevisions, documents, sessions, users } from '../db/schema.js';
+import {
+  assets as assetsTable,
+  documentRevisions,
+  documents,
+  sessions,
+  users,
+} from '../db/schema.js';
+import { createFileStore } from '../assets/store.js';
 import type {
+  AssetRecord,
+  AssetRepository,
   DocumentRepository,
   DocumentSummary,
   ListOptions,
@@ -213,12 +222,61 @@ function documentRepository(db: Database): DocumentRepository {
   };
 }
 
+function toAsset(row: typeof assetsTable.$inferSelect): AssetRecord {
+  return {
+    id: row.id,
+    kind: row.kind as AssetRecord['kind'],
+    mime: row.mime,
+    hash: row.hash,
+    meta: row.meta as AssetRecord['meta'],
+    license: row.license as AssetRecord['license'],
+    createdAt: row.createdAt,
+  };
+}
+
+function assetRepository(db: Database): AssetRepository {
+  return {
+    create: async (asset) => {
+      const [row] = await db
+        .insert(assetsTable)
+        .values({
+          id: asset.id,
+          kind: asset.kind,
+          mime: asset.mime,
+          hash: asset.hash,
+          meta: asset.meta,
+          license: asset.license,
+        })
+        .returning();
+      return toAsset(row!);
+    },
+    findByHash: async (hash) => {
+      const [row] = await db.select().from(assetsTable).where(eq(assetsTable.hash, hash));
+      return row ? toAsset(row) : null;
+    },
+    get: async (id) => {
+      const [row] = await db.select().from(assetsTable).where(eq(assetsTable.id, id));
+      return row ? toAsset(row) : null;
+    },
+    list: async (limit = 100) => {
+      const rows = await db
+        .select()
+        .from(assetsTable)
+        .orderBy(desc(assetsTable.createdAt))
+        .limit(limit);
+      return rows.map(toAsset);
+    },
+  };
+}
+
 /** Speicher auf PostgreSQL (Betrieb). */
-export function createPostgresStorage(databaseUrl: string): Storage {
+export function createPostgresStorage(databaseUrl: string, assetDir: string): Storage {
   const { db, pool } = createDatabase(databaseUrl);
   return {
     users: userRepository(db),
     documents: documentRepository(db),
+    assets: assetRepository(db),
+    files: createFileStore(assetDir),
     ping: async () => {
       try {
         await db.execute(sql`select 1`);

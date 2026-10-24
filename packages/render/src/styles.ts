@@ -1,0 +1,275 @@
+/**
+ * Gemeinsame Darstellung der Felder. Editor, Druckansicht und PDF-Dienst
+ * binden denselben Stil ein, damit auf dem Papier steht, was im Editor zu
+ * sehen ist.
+ */
+export const FIELD_CSS = `
+.ab-sheet {
+  position: relative;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.ab-sheet * {
+  box-sizing: border-box;
+}
+
+.ab-field {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ab-text,
+.ab-bubble-text,
+.ab-lined-text,
+.ab-table {
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.ab-paragraph {
+  margin: 0;
+}
+
+.ab-list {
+  margin: 0;
+  padding-inline-start: 6mm;
+}
+
+.ab-text {
+  position: relative;
+}
+
+.ab-text-body {
+  position: relative;
+}
+
+.ab-line-numbers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6mm;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 7pt;
+  color: #6b7280;
+}
+
+.ab-line-numbers span {
+  position: absolute;
+  right: 1mm;
+}
+
+.ab-text:has(.ab-line-numbers) .ab-text-body {
+  margin-inline-start: 7mm;
+}
+
+.ab-gap {
+  border-bottom: 0.3mm solid currentColor;
+  min-width: 10mm;
+}
+
+.ab-gap-filled {
+  border-bottom: 0.3mm solid currentColor;
+}
+
+.ab-numbering {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-bubble,
+.ab-lined,
+.ab-shape,
+.ab-grid {
+  position: relative;
+}
+
+.ab-bubble > svg,
+.ab-lined > svg,
+.ab-shape > svg,
+.ab-grid > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ab-bubble-text,
+.ab-lined-text {
+  position: absolute;
+  inset: 0;
+}
+
+.ab-image img {
+  display: block;
+}
+
+.ab-image-missing,
+.ab-pending-edit span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 9pt;
+  color: #6b7280;
+}
+
+.ab-pending-edit {
+  border: 0.3mm dashed #9aa3b2;
+  background: #f6f8fc;
+}
+
+/* --- Seitenrahmen (Phase 2.9) --- */
+
+.ab-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ab-frame-header,
+.ab-frame-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ab-frame-header {
+  top: 0;
+}
+
+.ab-frame-footer {
+  bottom: 0;
+  justify-content: flex-end;
+}
+
+.ab-frame-row {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+}
+
+.ab-frame-field {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  flex: 1;
+}
+
+.ab-frame-line {
+  flex: 1;
+  border-bottom: 0.3mm solid currentColor;
+  min-width: 25mm;
+  height: 0.8em;
+}
+
+.ab-frame-line-short {
+  display: inline-block;
+  min-width: 12mm;
+  flex: none;
+}
+
+.ab-frame-title {
+  font-weight: 700;
+  flex: 1;
+}
+
+.ab-frame-page {
+  margin-inline-start: auto;
+}
+
+.ab-frame-assessment {
+  display: flex;
+  gap: 2mm;
+  font-size: 1.4em;
+  margin-inline-start: auto;
+}
+
+.ab-frame-image {
+  max-height: 9mm;
+  max-width: 25mm;
+}
+
+.ab-frame-rule {
+  border-top-style: solid;
+}
+
+.ab-frame-block-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top-style: dashed;
+}
+
+.ab-frame-points {
+  position: absolute;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  border-left-style: solid;
+}
+
+.ab-frame-points span {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1mm;
+}
+
+.ab-frame-sum {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  margin-inline-start: auto;
+}
+`;
+
+/** Zusätzlicher Stil nur für die Druckansicht (eine Seite je Blatt). */
+export const PRINT_CSS = `
+@page {
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.ab-print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ab-print .ab-sheet {
+  break-after: page;
+  page-break-after: always;
+}
+
+.ab-print .ab-sheet:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+@media screen {
+  .ab-print {
+    gap: 8mm;
+    padding: 8mm 0;
+    background: #e9ebef;
+  }
+
+  .ab-print .ab-sheet {
+    box-shadow: 0 1px 6px rgb(0 0 0 / 25%);
+  }
+}
+`;

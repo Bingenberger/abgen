@@ -1,0 +1,545 @@
+import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import {
+  createDocument,
+  emptyRichText,
+  type GridItem,
+  type ImageItem,
+  type Item,
+  type LinedTextItem,
+  type NumberingItem,
+  type ShapeItem,
+  type TableItem,
+  type TextItem,
+  type WorksheetDocument,
+} from '@abgen/model';
+import { numberingMap, resolveColor, type RenderContext, type RenderMode } from '../context.js';
+import { FieldContent } from './index.js';
+import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
+import { gridGeometry } from './grid.js';
+import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
+
+const doc = createDocument({ seed: 1, now: new Date(0) });
+
+const context = (mode: RenderMode = 'print', document: WorksheetDocument = doc): RenderContext => ({
+  document,
+  pageIndex: 0,
+  mode,
+  numbers: numberingMap(document),
+});
+
+const markup = (item: Item, mode: RenderMode = 'print', document = doc) =>
+  renderToStaticMarkup(<FieldContent item={item} context={context(mode, document)} />);
+
+const base = {
+  id: 'it-1',
+  x: 0,
+  y: 0,
+  width: 60,
+  height: 30,
+  rotation: 0,
+  locked: false,
+};
+
+const textItem = (overrides: Partial<TextItem> = {}): TextItem => ({
+  ...base,
+  type: 'text',
+  content: emptyRichText('Die Maus läuft.'),
+  effects: [],
+  ...overrides,
+});
+
+describe('Textfeld (2.1)', () => {
+  it('zeichnet Absätze', () => {
+    expect(markup(textItem())).toContain('Die Maus läuft.');
+    expect(markup(textItem())).toContain('ab-paragraph');
+  });
+
+  it('setzt Auszeichnungen um', () => {
+    const item = textItem({
+      content: {
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              { type: 'text', text: 'fett', marks: [{ type: 'bold' }] },
+              { type: 'text', text: 'kursiv', marks: [{ type: 'italic' }] },
+              { type: 'text', text: 'unter', marks: [{ type: 'underline' }] },
+              { type: 'text', text: 'groß', marks: [{ type: 'size', attrs: { pt: 24 } }] },
+              {
+                type: 'text',
+                text: 'rot',
+                marks: [{ type: 'color', attrs: { color: '#c0392b' } }],
+              },
+              { type: 'text', text: 'weit', marks: [{ type: 'spacing', attrs: { letter: 0.2 } }] },
+            ],
+          },
+        ],
+      },
+    });
+    const html = markup(item);
+    expect(html).toContain('<strong>fett</strong>');
+    expect(html).toContain('<em>kursiv</em>');
+    expect(html).toContain('text-decoration:underline');
+    expect(html).toContain('font-size:24pt');
+    expect(html).toContain('color:#c0392b');
+    expect(html).toContain('letter-spacing:0.2em');
+  });
+
+  it('richtet Absätze aus und rückt sie ein', () => {
+    const item = textItem({
+      content: {
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            attrs: { align: 'center', indent: 2 },
+            content: [{ type: 'text', text: 'Mitte' }],
+          },
+        ],
+      },
+    });
+    const html = markup(item);
+    expect(html).toContain('text-align:center');
+    expect(html).toContain('margin-inline-start:10mm');
+  });
+
+  it('zeichnet Listen', () => {
+    const item = textItem({
+      content: {
+        type: 'doc',
+        content: [
+          {
+            type: 'bulletList',
+            content: [{ type: 'listItem', content: [{ type: 'text', text: 'Punkt' }] }],
+          },
+        ],
+      },
+    });
+    expect(markup(item)).toContain('<ul class="ab-list"><li>');
+  });
+
+  it('zeigt Lösungstext nur auf dem Lösungsblatt', () => {
+    const item = textItem({
+      content: {
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              { type: 'text', text: 'Frage: ' },
+              { type: 'text', text: '7', marks: [{ type: 'solution' }] },
+            ],
+          },
+        ],
+      },
+    });
+    expect(markup(item, 'print')).not.toContain('>7<');
+    const solution = markup(item, 'solution');
+    expect(solution).toContain('>7<');
+    expect(solution).toContain(resolveColor('solution', doc.setup));
+  });
+
+  it('zeichnet Lücken im Druck als Linie und im Lösungsblatt mit Text', () => {
+    const item = textItem({
+      content: {
+        type: 'doc',
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              {
+                type: 'text',
+                text: 'Maus',
+                marks: [{ type: 'gap', attrs: { id: 'g1', length: 20 } }],
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const print = markup(item, 'print');
+    expect(print).toContain('ab-gap');
+    expect(print).not.toContain('Maus');
+    expect(markup(item, 'solution')).toContain('Maus');
+  });
+
+  it('setzt Rahmen, Zeilenabstand und Innenabstand', () => {
+    const html = markup(
+      textItem({
+        border: { kind: 'roundBox', weight: 0.5, color: '#1f5fbf', radius: 3 },
+        lineHeightPercent: 150,
+        padding: 2.5,
+      }),
+    );
+    expect(html).toContain('0.5mm solid #1f5fbf');
+    expect(html).toContain('border-radius:3mm');
+    expect(html).toContain('line-height:150%');
+    expect(html).toContain('padding:2.5mm');
+  });
+
+  it('nutzt Schrift und Größe des Feldes', () => {
+    const html = markup(textItem({ font: { family: 'andika' }, fontSize: 20 }));
+    expect(html).toContain('Andika');
+    expect(html).toContain('font-size:20pt');
+  });
+});
+
+describe('Sprechblase (2.2)', () => {
+  const bubble = {
+    ...base,
+    type: 'bubble' as const,
+    content: emptyRichText('Hallo!'),
+    effects: [],
+    shape: 'speech' as const,
+    tail: { x: 10, y: 28 },
+    fillBackground: true,
+  };
+
+  it('zeichnet Blase, Spitze und Text', () => {
+    const html = markup(bubble);
+    expect(html).toContain('<rect');
+    expect(html).toContain('Hallo!');
+    // Spitze als Pfad zur angegebenen Position
+    expect(html).toContain('L 10 28');
+  });
+
+  it('zeichnet die Gedankenwolke mit Kreisen', () => {
+    const html = markup({ ...bubble, shape: 'thought' });
+    expect(html).toContain('<ellipse');
+    expect(html.match(/<circle/g)?.length).toBe(3);
+  });
+});
+
+describe('Lineatur (2.7)', () => {
+  const lined = (overrides: Partial<LinedTextItem> = {}): LinedTextItem => ({
+    ...base,
+    height: 60,
+    type: 'linedText',
+    grade: 1,
+    lineHeightPercent: 100,
+    ratio: '1:2:1',
+    highlightMainRow: false,
+    content: emptyRichText(''),
+    effects: [],
+    ...overrides,
+  });
+
+  it('teilt die Zeile in Ober-, Mittel- und Unterband', () => {
+    const geometry = lineatureGeometry(lined());
+    const row = geometry.rows[0]!;
+    expect(geometry.rowHeight).toBe(GRADE_ROW_HEIGHT[1]);
+    expect(row.xHeight - row.ascender).toBeCloseTo(3, 1);
+    expect(row.baseline - row.xHeight).toBeCloseTo(6, 1);
+    expect(row.descender - row.baseline).toBeCloseTo(3, 1);
+  });
+
+  it('zählt die Zeilen aus der Feldhöhe', () => {
+    expect(lineatureGeometry(lined({ height: 60 })).rows).toHaveLength(5);
+    expect(lineatureGeometry(lined({ grade: 4, height: 60 })).rows).toHaveLength(10);
+  });
+
+  it('streckt die Zeilen mit lineHeightPercent', () => {
+    expect(lineatureGeometry(lined({ lineHeightPercent: 200 })).rowHeight).toBe(24);
+  });
+
+  it('teilt gleichmäßig bei 1:1:1', () => {
+    const row = lineatureGeometry(lined({ ratio: '1:1:1' })).rows[0]!;
+    expect(row.xHeight - row.ascender).toBeCloseTo(4, 1);
+    expect(row.baseline - row.xHeight).toBeCloseTo(4, 1);
+  });
+
+  it('zeichnet in Klasse 4 nur die Grundlinie', () => {
+    // Klasse 4: 6 mm Zeilenhöhe, bei 6 mm Feldhöhe also genau eine Zeile.
+    const lines = (markup(lined({ grade: 4, height: 6 })).match(/<line/g) ?? []).length;
+    expect(lines).toBe(1);
+  });
+
+  it('zeichnet in Klasse 1 vier Linien je Zeile', () => {
+    const lines = (markup(lined({ grade: 1, height: 12 })).match(/<line/g) ?? []).length;
+    expect(lines).toBe(4);
+  });
+
+  it('zeichnet das Schreiblernhaus', () => {
+    const html = markup(lined({ writingHouse: 'both', height: 12 }));
+    expect(html.match(/<path/g)?.length).toBe(2);
+  });
+
+  it('färbt die Hauptzeile ein', () => {
+    expect(markup(lined({ highlightMainRow: true, height: 12 }))).toContain('<rect');
+  });
+});
+
+describe('Karofeld (2.8)', () => {
+  const grid = (overrides: Partial<GridItem> = {}): GridItem => ({
+    ...base,
+    type: 'grid',
+    width: 50,
+    height: 30,
+    cellWidth: 10,
+    cellHeight: 10,
+    display: 'squares',
+    cells: [],
+    ...overrides,
+  });
+
+  it('leitet Spalten und Zeilen aus der Größe ab', () => {
+    expect(gridGeometry(grid())).toMatchObject({ cols: 5, rows: 3 });
+  });
+
+  it('macht Komma- und Klammerspalten halb so breit', () => {
+    const geometry = gridGeometry(grid({ narrowColumns: [2] }));
+    expect(geometry.columnWidths).toEqual([10, 10, 5, 10, 10]);
+  });
+
+  it('zeichnet ein Zeichen je Kästchen', () => {
+    const html = markup(grid({ cells: [{ row: 0, col: 1, state: 'empty', label: '7' }] }));
+    expect(html).toContain('>7<');
+  });
+
+  it('kreuzt Kästchen durch und füllt sie', () => {
+    const html = markup(
+      grid({
+        cells: [
+          { row: 0, col: 0, state: 'crossed' },
+          { row: 1, col: 1, state: 'filled', color: '#1f5fbf' },
+        ],
+      }),
+    );
+    expect(html).toContain('fill="#1f5fbf"');
+    expect((html.match(/<line/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('zeichnet Punkte, Kreise und isometrisches Raster', () => {
+    expect(markup(grid({ display: 'dots' }))).toContain('<circle');
+    expect(markup(grid({ display: 'circles' }))).toContain('<circle');
+    expect(markup(grid({ display: 'iso' }))).toContain('<line');
+  });
+
+  it('zeichnet dicken Rand und Lösungsstrich', () => {
+    const html = markup(grid({ thickBorder: true, solutionRule: 'double' }));
+    expect(html).toContain('stroke-width="0.63"');
+    expect((html.match(/<line/g) ?? []).length).toBe(2);
+  });
+});
+
+describe('Formen (2.3)', () => {
+  const shape = (overrides: Partial<ShapeItem> = {}): ShapeItem => ({
+    ...base,
+    type: 'shape',
+    kind: 'rect',
+    stroke: { color: '#1a1a1a', weight: 0.4 },
+    fill: { kind: 'none' },
+    params: {},
+    ...overrides,
+  });
+
+  it('rechnet Vieleck, Stern und Bruchkreis', () => {
+    expect(polygonPoints(60, 60, 3).split(' ')).toHaveLength(3);
+    expect(starPoints(60, 60, 5).split(' ')).toHaveLength(10);
+    const sectors = fractionSectors(60, 60, 4, 1);
+    expect(sectors).toHaveLength(4);
+    expect(sectors.filter((sector) => sector.filled)).toHaveLength(1);
+  });
+
+  it('zeichnet jede Form', () => {
+    expect(markup(shape({ kind: 'line' }))).toContain('<line');
+    expect(markup(shape({ kind: 'arrow' }))).toContain('marker-end');
+    expect(markup(shape({ kind: 'arc' }))).toContain('<path');
+    expect(markup(shape({ kind: 'rect' }))).toContain('<rect');
+    expect(markup(shape({ kind: 'roundRect', params: { radius: 4 } }))).toContain('rx="4"');
+    expect(markup(shape({ kind: 'diamond' }))).toContain('<polygon');
+    expect(markup(shape({ kind: 'ellipse' }))).toContain('<ellipse');
+    expect(markup(shape({ kind: 'polygon', params: { sides: 6 } }))).toContain('<polygon');
+    expect(markup(shape({ kind: 'star', params: { points: 6 } }))).toContain('<polygon');
+    expect(markup(shape({ kind: 'pyramid' }))).toContain('<polygon');
+    expect(markup(shape({ kind: 'fractionCircle', params: { segments: 8, filled: 3 } }))).toContain(
+      '<path',
+    );
+  });
+
+  it('setzt Linienstil und Füllung', () => {
+    expect(markup(shape({ stroke: { color: '#1f5fbf', weight: 0.6, dash: 'dashed' } }))).toContain(
+      'stroke-dasharray',
+    );
+    expect(markup(shape({ fill: { kind: 'solid', color: '#e8ecf4' } }))).toContain(
+      'fill="#e8ecf4"',
+    );
+    expect(
+      markup(shape({ fill: { kind: 'pattern', pattern: 'hatch', color: '#1a1a1a' } })),
+    ).toContain('<pattern');
+    expect(markup(shape({ fill: { kind: 'grid', step: 5, color: '#9aa3b2' } }))).toContain(
+      '<pattern',
+    );
+  });
+});
+
+describe('Tabelle (2.5)', () => {
+  const table: TableItem = {
+    ...base,
+    type: 'table',
+    rows: [10, 10],
+    cols: [20, 20],
+    padding: 1,
+    cells: [
+      [
+        {
+          content: emptyRichText('A1'),
+          borders: { top: { kind: 'line' }, left: { kind: 'line' } },
+          span: { rows: 1, cols: 2 },
+        },
+        { content: emptyRichText('A2'), borders: {} },
+      ],
+      [
+        { content: emptyRichText('B1'), borders: { bottom: { kind: 'line' } }, fill: '#eceef2' },
+        { content: emptyRichText('B2'), borders: {} },
+      ],
+    ],
+  };
+
+  it('zeichnet Zellen, Verbund und Hintergrund', () => {
+    const html = markup(table).toLowerCase();
+    expect(html).toContain('colspan="2"');
+    expect(html).toContain('a1');
+    expect(html).toContain('background:#eceef2');
+    expect(html).not.toContain('a2'); // von der verbundenen Zelle überdeckt
+  });
+
+  it('setzt Rahmen je Linie', () => {
+    const html = markup(table);
+    expect(html).toContain('border-top:0.3mm solid');
+    expect(html).toContain('border-bottom:0.3mm solid');
+  });
+});
+
+describe('Bild (2.4)', () => {
+  const image: ImageItem = {
+    ...base,
+    type: 'image',
+    assetId: 'a-1',
+    crop: { top: 0, right: 0, bottom: 0, left: 0 },
+    flip: { horizontal: false, vertical: false },
+    whiteToTransparent: false,
+    opacity: 1,
+    style: 'color',
+  };
+
+  it('meldet ein fehlendes Bild', () => {
+    expect(markup(image)).toContain('Bild fehlt');
+  });
+
+  it('zeichnet das Bild mit Stil und Spiegelung', () => {
+    const withAsset: WorksheetDocument = {
+      ...doc,
+      assets: {
+        'a-1': {
+          id: 'a-1',
+          kind: 'image',
+          mime: 'image/png',
+          hash: 'a'.repeat(64),
+          meta: { name: 'Maus', tags: [] },
+          license: { spdx: 'CC0-1.0', attributionRequired: false },
+        },
+      },
+    };
+    const html = renderToStaticMarkup(
+      <FieldContent
+        item={{ ...image, style: 'bw', flip: { horizontal: true, vertical: false }, opacity: 0.5 }}
+        context={{ ...context('print', withAsset), assetUrl: () => '/assets/a.png' }}
+      />,
+    );
+    expect(html).toContain('src="/assets/a.png"');
+    expect(html).toContain('alt="Maus"');
+    expect(html).toContain('grayscale(1)');
+    expect(html).toContain('scale(-1, 1)');
+    expect(html).toContain('opacity:0.5');
+  });
+});
+
+describe('Nummerierung (2.6)', () => {
+  const numbering = (overrides: Partial<NumberingItem> = {}): NumberingItem => ({
+    ...base,
+    type: 'numbering',
+    auto: true,
+    ...overrides,
+  });
+
+  it('zählt über Seiten hinweg', () => {
+    const document: WorksheetDocument = {
+      ...doc,
+      pages: [
+        { id: 'p1', items: [numbering({ id: 'n1' }), numbering({ id: 'n2' })], guides: [] },
+        { id: 'p2', items: [numbering({ id: 'n3' })], guides: [] },
+      ],
+    };
+    const numbers = numberingMap(document);
+    expect(numbers.get('n1')).toBe('1.');
+    expect(numbers.get('n2')).toBe('2.');
+    expect(numbers.get('n3')).toBe('3.');
+  });
+
+  it('lässt manuelle Werte stehen und kennt Formate', () => {
+    const document: WorksheetDocument = {
+      ...doc,
+      pages: [
+        {
+          id: 'p1',
+          items: [
+            numbering({ id: 'n1', auto: false, value: 'A' }),
+            numbering({ id: 'n2', format: 'n)' }),
+            numbering({ id: 'n3', format: '(n)', start: 10 }),
+          ],
+          guides: [],
+        },
+      ],
+    };
+    const numbers = numberingMap(document);
+    expect(numbers.get('n1')).toBe('A');
+    expect(numbers.get('n2')).toBe('1)');
+    expect(numbers.get('n3')).toBe('(10)');
+  });
+
+  it('zeichnet die Nummer', () => {
+    const document: WorksheetDocument = {
+      ...doc,
+      pages: [{ id: 'p1', items: [numbering({ id: 'it-1' })], guides: [] }],
+    };
+    expect(markup(numbering({ id: 'it-1' }), 'print', document)).toContain('1.');
+  });
+});
+
+describe('Platzhalter', () => {
+  it('nennt im Editor die Phase, bleibt im Druck leer', () => {
+    const task: Item = {
+      ...base,
+      type: 'task',
+      kind: 'numberWall',
+      mode: 'generated',
+      config: { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' },
+      generator: { version: 'numberWall@1.0.0', reseed: 0 },
+      resolved: [],
+      display: {},
+    };
+    expect(markup(task, 'edit')).toContain('Aufgabe · Phase 3');
+    expect(markup(task, 'print')).not.toContain('Aufgabe');
+  });
+});
+
+describe('Farb-Token', () => {
+  it('löst Lösungs- und Stellenwertfarben auf', () => {
+    expect(resolveColor('#123456', doc.setup)).toBe('#123456');
+    expect(resolveColor('solution', doc.setup)).toBe('#c0392b');
+    const withColors = {
+      ...doc.setup,
+      placeValueColors: {
+        ones: '#111111',
+        tens: '#222222',
+        hundreds: '#333333',
+        thousands: '#444444',
+      },
+    };
+    expect(resolveColor('placeValue.tens', withColors)).toBe('#222222');
+    expect(resolveColor('placeValue.ones', doc.setup)).toBe('#1f5fbf');
+  });
+});

@@ -1,0 +1,242 @@
+import { useState } from 'react';
+import type { ReactElement } from 'react';
+import type { ShapeItem } from '@abgen/model';
+import { insertItem } from '../state/actions.js';
+import { TOOL_DEFAULTS, type CreateItemOptions, type ToolType } from '../state/factories.js';
+import { ImageUploadDialog } from './ImageUploadDialog.js';
+
+export const TOOL_MIME = 'application/x-abgen-tool';
+
+interface Tool {
+  type: ToolType;
+  label: string;
+  hint: string;
+  icon: ReactElement;
+}
+
+const icon = (paths: ReactElement) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+  >
+    {paths}
+  </svg>
+);
+
+const TOOLS: Tool[] = [
+  {
+    type: 'text',
+    label: 'Text',
+    hint: 'Textfeld mit Formatierung',
+    icon: icon(
+      <>
+        <path d="M5 6h14" />
+        <path d="M12 6v12" />
+      </>,
+    ),
+  },
+  {
+    type: 'bubble',
+    label: 'Sprechblase',
+    hint: 'Sprechblase oder Gedankenwolke',
+    icon: icon(
+      <>
+        <rect x="3" y="4" width="18" height="12" rx="3" />
+        <path d="M8 16l-1 4 5-4" />
+      </>,
+    ),
+  },
+  {
+    type: 'linedText',
+    label: 'Lineatur',
+    hint: 'Schreiblineatur Klasse 1–4',
+    icon: icon(
+      <>
+        <path d="M3 7h18" />
+        <path d="M3 12h18" />
+        <path d="M3 17h18" />
+      </>,
+    ),
+  },
+  {
+    type: 'grid',
+    label: 'Karofeld',
+    hint: 'Kästchen, Punkte, Kreise, isometrisch',
+    icon: icon(
+      <>
+        <rect x="4" y="4" width="16" height="16" />
+        <path d="M4 12h16M12 4v16" />
+      </>,
+    ),
+  },
+  {
+    type: 'table',
+    label: 'Tabelle',
+    hint: 'Tabelle mit Rahmen je Linie',
+    icon: icon(
+      <>
+        <rect x="3" y="5" width="18" height="14" />
+        <path d="M3 10h18M3 15h18M9 5v14M15 5v14" />
+      </>,
+    ),
+  },
+  {
+    type: 'shape',
+    label: 'Form',
+    hint: 'Linie, Pfeil, Rechteck, Kreis, Stern …',
+    icon: icon(
+      <>
+        <circle cx="9" cy="9" r="5" />
+        <rect x="11" y="11" width="9" height="9" />
+      </>,
+    ),
+  },
+  {
+    type: 'image',
+    label: 'Bild',
+    hint: 'Bild hochladen (PNG, JPG, SVG, WebP)',
+    icon: icon(
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <circle cx="9" cy="10" r="1.6" />
+        <path d="M5 18l5-5 4 4 2-2 3 3" />
+      </>,
+    ),
+  },
+  {
+    type: 'numbering',
+    label: 'Nummer',
+    hint: 'Aufgabennummer, fortlaufend',
+    icon: icon(
+      <>
+        <path d="M8 8l2-2v12" />
+        <path d="M14 18h4" />
+      </>,
+    ),
+  },
+];
+
+export const SHAPE_KINDS: { kind: ShapeItem['kind']; label: string }[] = [
+  { kind: 'rect', label: 'Rechteck' },
+  { kind: 'roundRect', label: 'Abgerundetes Rechteck' },
+  { kind: 'ellipse', label: 'Ellipse / Kreis' },
+  { kind: 'line', label: 'Linie' },
+  { kind: 'arrow', label: 'Pfeil' },
+  { kind: 'arc', label: 'Bogen' },
+  { kind: 'diamond', label: 'Raute' },
+  { kind: 'polygon', label: 'Vieleck' },
+  { kind: 'star', label: 'Stern' },
+  { kind: 'pyramid', label: 'Dreieck' },
+  { kind: 'fractionCircle', label: 'Bruchkreis' },
+];
+
+export const GRID_DISPLAYS: {
+  display: 'squares' | 'circles' | 'octagons' | 'dots' | 'iso';
+  label: string;
+}[] = [
+  { display: 'squares', label: 'Karos' },
+  { display: 'circles', label: 'Kreise' },
+  { display: 'octagons', label: 'Achtecke' },
+  { display: 'dots', label: 'Punkte' },
+  { display: 'iso', label: 'Isometrisch' },
+];
+
+/**
+ * Werkzeugleiste: Felder per Klick in die Blattmitte oder per Drag & Drop an
+ * eine Stelle einfügen (Phase 2).
+ */
+export function Toolbar() {
+  const [shapeKind, setShapeKind] = useState<ShapeItem['kind']>('rect');
+  const [gridDisplay, setGridDisplay] = useState<
+    'squares' | 'circles' | 'octagons' | 'dots' | 'iso'
+  >('squares');
+  const [uploadOpen, setUploadOpen] = useState(false);
+
+  const optionsFor = (type: ToolType): CreateItemOptions =>
+    type === 'shape' ? { shapeKind } : type === 'grid' ? { display: gridDisplay } : {};
+
+  const insert = (type: ToolType) => {
+    if (type === 'image') {
+      setUploadOpen(true);
+      return;
+    }
+    insertItem(type, optionsFor(type));
+  };
+
+  return (
+    <section className="toolbar">
+      <h2>Felder</h2>
+      <ul className="tool-list">
+        {TOOLS.map((tool) => (
+          <li key={tool.type}>
+            <button
+              type="button"
+              className="tool"
+              title={tool.hint}
+              draggable
+              onDragStart={(event) => {
+                event.dataTransfer.setData(
+                  TOOL_MIME,
+                  JSON.stringify({ type: tool.type, options: optionsFor(tool.type) }),
+                );
+                event.dataTransfer.effectAllowed = 'copy';
+              }}
+              onClick={() => insert(tool.type)}
+            >
+              {tool.icon}
+              <span>{tool.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <label className="field">
+        <span>Form</span>
+        <select
+          value={shapeKind}
+          onChange={(event) => setShapeKind(event.target.value as ShapeItem['kind'])}
+        >
+          {SHAPE_KINDS.map((entry) => (
+            <option key={entry.kind} value={entry.kind}>
+              {entry.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="field">
+        <span>Karofeld</span>
+        <select
+          value={gridDisplay}
+          onChange={(event) =>
+            setGridDisplay(
+              event.target.value as 'squares' | 'circles' | 'octagons' | 'dots' | 'iso',
+            )
+          }
+        >
+          {GRID_DISPLAYS.map((entry) => (
+            <option key={entry.display} value={entry.display}>
+              {entry.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <p className="hint">
+        Werkzeug anklicken oder auf das Blatt ziehen. Standardgröße z. B. Text{' '}
+        {TOOL_DEFAULTS.text.size.width} × {TOOL_DEFAULTS.text.size.height} mm.
+      </p>
+
+      <ImageUploadDialog
+        open={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        onUploaded={(asset) => insertItem('image', { assetId: asset.id, asset })}
+      />
+    </section>
+  );
+}

@@ -4,3 +4,7 @@ export * from './snapping.js';
 export * from './transform.js';
 export * from './arrange.js';
 export * from './preview.js';
+export * from './context.js';
+export * from './fields/index.js';
+export * from './components/PageView.js';
+export * from './styles.js';

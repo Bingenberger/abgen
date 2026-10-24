@@ -39,9 +39,17 @@ export interface PMLeafNode {
   type: 'hardBreak';
 }
 
+export interface PMBlockAttrs {
+  /** Ausrichtung des Absatzes. */
+  align?: 'left' | 'center' | 'right' | 'justify' | undefined;
+  /** Einzug in Stufen (je 5 mm). */
+  indent?: number | undefined;
+  [key: string]: unknown;
+}
+
 export interface PMBlockNode {
   type: (typeof PM_BLOCK_TYPES)[number];
-  attrs?: Record<string, unknown> | undefined;
+  attrs?: PMBlockAttrs | undefined;
   content?: PMNode[] | undefined;
 }
 
@@ -66,7 +74,12 @@ const pmNodeSchema: z.ZodType<PMNode> = z.lazy(() =>
     pmLeafNodeSchema,
     z.object({
       type: z.enum(PM_BLOCK_TYPES),
-      attrs: z.record(z.string(), z.unknown()).optional(),
+      attrs: z
+        .looseObject({
+          align: z.enum(['left', 'center', 'right', 'justify']).optional(),
+          indent: z.number().int().min(0).max(8).optional(),
+        })
+        .optional(),
       content: z.array(pmNodeSchema).optional(),
     }),
   ]),

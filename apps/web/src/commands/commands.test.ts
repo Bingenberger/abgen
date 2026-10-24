@@ -59,7 +59,8 @@ describe('Befehlsliste', () => {
     const context = { ...readCommandContext(), selectionCount: 0, clipboard: 0 };
     expect(commandById('edit.delete')!.enabled(context)).toBe(false);
     expect(commandById('align.left')!.enabled(context)).toBe(false);
-    expect(commandById('insert.placeholder')!.enabled(context)).toBe(true);
+    expect(commandById('insert.text')!.enabled(context)).toBe(true);
+    expect(commandById('insert.shape')!.enabled(context)).toBe(true);
   });
 
   it('gibt Befehle frei, sobald genug ausgewählt ist', () => {

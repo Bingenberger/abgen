@@ -6,6 +6,7 @@ import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
 import { PagePanel } from '../components/PagePanel.js';
 import { PropertiesPanel } from '../components/PropertiesPanel.js';
+import { Toolbar } from '../components/Toolbar.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
@@ -78,6 +79,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
 
       <div className="editor-body">
         <aside className="panel panel-left">
+          <Toolbar />
           <PagePanel />
           <LayerPanel />
         </aside>

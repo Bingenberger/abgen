@@ -402,7 +402,8 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     await setShape(page, 'X', 60);
     await page.keyboard.press('Control+a');
     await expect(page.getByLabel('X in mm')).toHaveValue('');
-    await expect(page.getByLabel('Breite in mm')).toHaveValue('60');
+    // Formen sind 40 × 30 mm groß; Breite ist also gemeinsam, X nicht.
+    await expect(page.getByLabel('Breite in mm')).toHaveValue('40');
     await setShape(page, 'Breite', 40);
     const widths = await page
       .locator('.item')

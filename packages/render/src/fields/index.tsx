@@ -1,0 +1,49 @@
+import type { Item } from '@abgen/model';
+import type { RenderContext } from '../context.js';
+import { BubbleContent, NumberingContent, TextContent } from './text.js';
+import { LinedTextContent } from './lineature.js';
+import { GridContent } from './grid.js';
+import { ShapeContent } from './shapes.js';
+import { TableContent } from './table.js';
+import { ImageContent } from './image.js';
+import { PlaceholderContent } from './placeholder.js';
+
+export * from './text.js';
+export * from './lineature.js';
+export * from './grid.js';
+export * from './shapes.js';
+export * from './table.js';
+export * from './image.js';
+export * from './placeholder.js';
+
+export interface FieldContentProps {
+  item: Item;
+  context: RenderContext;
+}
+
+/**
+ * Inhalt eines Feldes. Lage, Größe und Drehung setzt der Aufrufer (Editor oder
+ * Druckansicht); hier entsteht nur die Darstellung innerhalb des Feldkastens.
+ */
+export function FieldContent({ item, context }: FieldContentProps) {
+  switch (item.type) {
+    case 'text':
+      return <TextContent item={item} context={context} />;
+    case 'bubble':
+      return <BubbleContent item={item} context={context} />;
+    case 'linedText':
+      return <LinedTextContent item={item} context={context} />;
+    case 'numbering':
+      return <NumberingContent item={item} context={context} />;
+    case 'shape':
+      return <ShapeContent item={item} context={context} />;
+    case 'grid':
+      return <GridContent item={item} context={context} />;
+    case 'table':
+      return <TableContent item={item} context={context} />;
+    case 'image':
+      return <ImageContent item={item} context={context} />;
+    default:
+      return <PlaceholderContent item={item} context={context} />;
+  }
+}

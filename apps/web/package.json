@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@abgen/generators": "workspace:*",
     "@abgen/model": "workspace:*",
     "@abgen/render": "workspace:*",
     "@tiptap/core": "^3.32.0",

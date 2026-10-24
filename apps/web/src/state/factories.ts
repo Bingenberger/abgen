@@ -5,12 +5,14 @@ import {
   type Item,
   type ShapeItem,
   type TableCell,
+  type TaskConfig,
+  type TaskKind,
 } from '@abgen/model';
 import type { Rect } from '@abgen/render';
 
-/** Feldtypen, die die Werkzeugleiste in Phase 2 anbietet. */
+/** Feldtypen, die die Werkzeugleiste anbietet (Phase 2 und 3). */
 export type ToolType =
-  'text' | 'bubble' | 'linedText' | 'table' | 'numbering' | 'image' | 'shape' | 'grid';
+  'text' | 'bubble' | 'linedText' | 'table' | 'numbering' | 'image' | 'shape' | 'grid' | 'task';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -26,9 +28,31 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   image: { size: { width: 40, height: 40 } },
   shape: { size: { width: 40, height: 30 } },
   grid: { size: { width: 60, height: 30 } },
+  task: { size: { width: 60, height: 45 } },
 };
 
+/** Aufgabenarten, die Phase 3 anbietet (Anhang C). */
+export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
+  { kind: 'operations', label: 'Rechenpäckchen' },
+  { kind: 'numberWall', label: 'Zahlenmauer' },
+  { kind: 'numberHouse', label: 'Zahlenhaus' },
+];
+
+/** Vorgaben je Aufgabenart. */
+export function defaultTaskConfig(kind: TaskKind): TaskConfig {
+  switch (kind) {
+    case 'numberWall':
+      return { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' };
+    case 'numberHouse':
+      return { range: { min: 6, max: 10 }, taskType: 'halves', floors: 3 };
+    default:
+      return { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] };
+  }
+}
+
 export interface CreateItemOptions {
+  /** Aufgabenart für das Aufgabenwerkzeug. */
+  taskKind?: TaskKind;
   /** Form für das Formwerkzeug. */
   shapeKind?: ShapeItem['kind'];
   /** Klassenstufe der Lineatur. */
@@ -132,6 +156,20 @@ export function createItemOfType(
         fill: { kind: 'none' },
         params: defaultShapeParams(options.shapeKind ?? 'rect'),
       };
+
+    case 'task': {
+      const kind = options.taskKind ?? 'operations';
+      return {
+        ...base,
+        type: 'task',
+        kind,
+        mode: 'generated',
+        config: defaultTaskConfig(kind),
+        generator: { version: `${kind}@1.0.0`, reseed: 0 },
+        resolved: [],
+        display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      };
+    }
 
     case 'grid':
       return {

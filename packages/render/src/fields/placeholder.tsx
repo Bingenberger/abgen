@@ -26,7 +26,6 @@ export const ITEM_TYPE_LABEL: Record<Item['type'], string> = {
 
 /** Feldtypen, die erst in späteren Phasen gezeichnet werden. */
 export const PENDING_PHASE: Partial<Record<Item['type'], string>> = {
-  task: 'Phase 3',
   chart: 'Phase 8',
   formula: 'Phase 8',
   wordSearch: 'Phase 5',

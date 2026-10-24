@@ -22,6 +22,7 @@ import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
 import { TextEditor, type EditableTextItem } from './TextEditor.js';
+import { TaskEditor } from './TaskEditor.js';
 import { TableOverlay } from './TableOverlay.js';
 import { GridOverlay } from './GridOverlay.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
@@ -189,8 +190,19 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                 <p className="empty-hint">Dieses Blatt ist leer.</p>
               ) : null}
               {page.items.map((item) =>
-                item.id === editingId &&
-                (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') ? (
+                item.id === editingId && item.type === 'task' ? (
+                  <div
+                    key={item.id}
+                    style={itemStyle(item)}
+                    className="item is-editing"
+                    data-item-id={item.id}
+                    data-item-type={item.type}
+                    onPointerDown={(event) => event.stopPropagation()}
+                  >
+                    <TaskEditor item={item} context={contextFor(index)} />
+                  </div>
+                ) : item.id === editingId &&
+                  (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') ? (
                   <div
                     key={item.id}
                     style={itemStyle(item)}
@@ -219,7 +231,8 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                         target.locked ||
                         (target.type !== 'text' &&
                           target.type !== 'bubble' &&
-                          target.type !== 'linedText')
+                          target.type !== 'linedText' &&
+                          target.type !== 'task')
                       ) {
                         return;
                       }

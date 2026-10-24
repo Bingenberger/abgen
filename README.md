@@ -4,10 +4,11 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 2 (Grundfelder und Seitenrahmen) abgeschlossen** – Text mit Formatierung,
-Sprechblasen, Formen, Bilder, Tabellen, Nummerierung, Schreiblineaturen und Karofelder lassen
-sich anlegen und einstellen; dazu Seitenrahmen, Seiteneinrichtung, Lehrerhinweise,
-Rechtschreibprüfung, Druckansicht und Kontoverwaltung. Aufgabenfelder folgen ab Phase 3.
+Stand: **Phase 3 (Aufgaben-Framework und erste Aufgabenfelder) abgeschlossen** – alle
+Grundfelder aus Phase 2 (Text, Sprechblasen, Formen, Bilder, Tabellen, Nummerierung,
+Schreiblineaturen, Karofelder, Seitenrahmen, Seiteneinrichtung, Lehrerhinweise,
+Rechtschreibprüfung, Druckansicht, Kontoverwaltung) sowie gewürfelte Aufgaben:
+Rechenpäckchen, Zahlenmauer und Zahlenhaus mit Lösungsblatt. Der PDF-Export folgt in Phase 4.
 
 ## Voraussetzungen
 
@@ -66,7 +67,7 @@ Für den Betrieb hinter dem nginx des Servers liegt eine Beispielkonfiguration i
 | `packages/model`      | Dokumentmodell, Zod-Schemas, Migrationen, Schrift-Registry |
 | `packages/generators` | Aufgabengeneratoren, seedbarer PRNG                        |
 | `packages/text`       | Silben und Text-Effekte                                    |
-| `packages/render`     | gemeinsame Geometrie und Einheiten                         |
+| `packages/render`     | gemeinsamer Renderer für Editor, Druck und PDF             |
 | `assets/fonts`        | Schriften der Allowlist mit Lizenzdateien                  |
 | `docs/`               | Auftrag, Architektur, Entscheidungen, Schriften            |
 

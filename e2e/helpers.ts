@@ -310,3 +310,8 @@ export async function signInAsAdmin(page: Page): Promise<string> {
   await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
   return ADMIN_EMAIL;
 }
+
+/** Feld über die Werkzeugleiste einfügen (nutzt deren Einstellungen). */
+export async function insertFromToolbar(page: Page, label: string): Promise<void> {
+  await page.locator('.toolbar').getByRole('button', { name: label, exact: true }).click();
+}

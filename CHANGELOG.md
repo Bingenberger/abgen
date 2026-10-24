@@ -5,6 +5,46 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 3 – Aufgaben-Framework und erste Aufgabenfelder
+
+**3.1 Generator-Framework** (`packages/generators`)
+
+- Seedbarer PRNG (sfc32 mit xmur3-Streuung); der Seed einer Aufgabe entsteht aus
+  `hash(document.seed, item.id, generator.reseed, variantIndex)` – gleiches Blatt, gleiche Zahlen.
+- Gemeinsame Bausteine: Zahlenraum, Rechenart, Übergänge (Zehner, Hunderter, Tausender –
+  mit, ohne oder beliebig), Ziffernmuster (`x` = beliebige Ziffer), Null erlaubt, Aufgabentyp.
+- Vertrag je Feldtyp: `generate(config, rng, capacity) → Cell[]` und `validate(config) → Warning[]`.
+- Widersprüchliche Vorgaben brechen nach 10 000 Versuchen ab und werden als Warnung angezeigt,
+  nicht als Endlosschleife.
+
+**3.2 Aufgabenfelder im Editor**
+
+- Gemeinsamer Renderer: Zellen werden nach ihrem `slot` angeordnet; Zahlenmauer und Zahlenhaus
+  zeichnen jede Zelle als Kästchen, im Rechenpäckchen wird nur die Lücke eingerahmt.
+- Modus „gewürfelt“ und „von Hand“; Zellen lassen sich direkt beschreiben
+  (Eingabetaste = nächste Zelle, Esc = zurück zur Feldebene, Alt+L = Vorgabe/Lösung).
+- Von Hand ergänzte Aufgaben rechnen eindeutige Lücken selbst aus.
+- „Neu würfeln“ für das Feld (auch über das Eigenschaften-Panel) und für das ganze Blatt.
+
+**3.3 Erste Aufgabenfelder**
+
+- **Rechenpäckchen:** plus, minus, mal, geteilt (auch mit Rest), Lücke an jeder Stelle,
+  Ziffernmuster, Übergänge, Strategiepäckchen (Analogie, Tauschaufgabe, Umkehraufgabe,
+  Nachbaraufgabe).
+- **Zahlenmauer:** 2–5 Ebenen, plus oder mal, Vorgaben unten, oben, in Lücken oder gemischt.
+- **Zahlenhaus:** Zerlegungen einer Zahl, Dach vorgegeben oder gesucht, Hälften, gemischt.
+
+**3.4 Lösungsblatt**
+
+- Rendermodus `solution` zeigt alle Lösungszellen in der Lösungsfarbe; im Editor sind sie
+  ebenfalls sichtbar, auf dem Arbeitsblatt nicht.
+
+**Akzeptanz**
+
+- Property-Tests mit 1000 Läufen je Konfiguration für alle drei Felder.
+- Generator-Snapshots für feste Seeds; ein Blatt mit allen drei Feldern ergibt nach dem
+  Neuladen dasselbe Arbeits- und Lösungsblatt.
+
 ### Phase 2 – Grundfelder und Seitenrahmen
 
 **Gemeinsamer Renderer**

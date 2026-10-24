@@ -1,3 +1,4 @@
+import { regenerateTask, rerollAllTasks } from '../state/taskActions.js';
 import {
   addPage,
   alignSelection,
@@ -242,7 +243,7 @@ export const COMMANDS: Command[] = [
     id: 'insert.grid',
     label: 'Karofeld',
     group: 'einfuegen',
-    shortcut: 'Mod+Shift+K',
+    shortcut: 'Mod+Shift+Q',
     enabled: always,
     run: () => insertItem('grid'),
   },
@@ -264,12 +265,41 @@ export const COMMANDS: Command[] = [
     run: () => insertItem('shape'),
   },
   {
+    id: 'insert.task',
+    label: 'Aufgabe',
+    group: 'einfuegen',
+    shortcut: 'Mod+Shift+R',
+    context: true,
+    enabled: always,
+    run: () => insertItem('task'),
+  },
+  {
     id: 'insert.numbering',
     label: 'Nummer',
     group: 'einfuegen',
     shortcut: 'Mod+Shift+M',
     enabled: always,
     run: () => insertItem('numbering'),
+  },
+  {
+    id: 'task.reroll',
+    label: 'Aufgabe neu würfeln',
+    group: 'bearbeiten',
+    shortcut: 'Mod+Alt+W',
+    context: true,
+    enabled: (context) => context.selectionCount > 0,
+    run: () => {
+      for (const id of useSelectionStore.getState().ids) regenerateTask(id, { reroll: true });
+    },
+  },
+  {
+    id: 'task.rerollSheet',
+    label: 'Blatt neu würfeln',
+    group: 'bearbeiten',
+    shortcut: 'Mod+Alt+Shift+W',
+    context: true,
+    enabled: always,
+    run: () => rerollAllTasks(),
   },
   {
     id: 'insert.page',
@@ -492,7 +522,7 @@ export const COMMANDS: Command[] = [
     id: 'view.toggleGrid',
     label: 'Raster ein / aus',
     group: 'ansicht',
-    shortcut: 'Mod+Shift+R',
+    shortcut: 'Mod+Shift+K',
     enabled: always,
     run: () => {
       const view = useViewStore.getState();

@@ -117,6 +117,13 @@ export const writtenMethodConfigSchema = z.object({
 });
 export type WrittenMethodConfig = z.infer<typeof writtenMethodConfigSchema>;
 
+/** Zahlenhaus: Zielzahl im Dach, je Stockwerk eine Zerlegung (Phase 3.3). */
+export const numberHouseConfigSchema = z.object({
+  ...baseTaskConfigShape,
+  floors: z.number().int().min(1).max(12),
+});
+export type NumberHouseConfig = z.infer<typeof numberHouseConfigSchema>;
+
 export const clockConfigSchema = z.object({
   ...baseTaskConfigShape,
   given: z.enum(['hands', 'text']),
@@ -134,6 +141,7 @@ export const genericTaskConfigSchema = z.looseObject(baseTaskConfigShape);
 
 export const taskConfigSchema = z.union([
   numberWallConfigSchema,
+  numberHouseConfigSchema,
   operationsConfigSchema,
   writtenMethodConfigSchema,
   clockConfigSchema,
@@ -144,6 +152,7 @@ export type TaskConfig = z.infer<typeof taskConfigSchema>;
 /** Registry der Konfigurationsschemas je Aufgabenart (wird je Phase gefüllt). */
 export const TASK_CONFIG_SCHEMAS: Partial<Record<TaskKind, z.ZodType>> = {
   numberWall: numberWallConfigSchema,
+  numberHouse: numberHouseConfigSchema,
   operations: operationsConfigSchema,
   writtenMethod: writtenMethodConfigSchema,
   clock: clockConfigSchema,

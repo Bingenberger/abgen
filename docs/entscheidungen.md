@@ -264,3 +264,42 @@ genügt ein Austausch der Dateien in `assets/dictionaries/` – der Code bleibt 
 Ohne eigene Schriftgröße wird die Schrift einer Lineatur so skaliert, dass die
 Kleinbuchstaben das Mittelband ausfüllen (wie im Schulheft). Eine am Feld gesetzte
 Schriftgröße hat weiterhin Vorrang.
+
+## Phase 3
+
+### E32 – Seed je Aufgabe aus vier Teilen
+
+Der Zufall einer Aufgabe hängt an `hash(document.seed, item.id, generator.reseed, variantIndex)`
+(Arbeitsauftrag 3.1). Als Generator dient sfc32, der Seed wird mit xmur3 gestreut. Folgen:
+
+- Dasselbe Dokument ergibt immer dieselben Zahlen – auch nach dem Neuladen und im PDF-Dienst.
+- „Neu würfeln“ erhöht nur `generator.reseed` des einen Feldes; alle anderen Felder bleiben,
+  wie sie waren. „Blatt neu würfeln“ macht das für jedes Aufgabenfeld.
+- Varianten (`variantIndex`) brauchen keine zweite Speicherung: dasselbe Feld liefert mit
+  Variante 1 ein anderes, aber ebenso reproduzierbares Päckchen.
+
+### E33 – Ein Register statt Vererbung
+
+Jede Aufgabenart meldet sich mit `generate(config, rng, capacity)` und `validate(config)` an
+einem Register an (`registerBuiltInGenerators()`). Der Editor kennt nur `generateTask()`.
+Neue Aufgabenarten der Phasen 5 und 6 kommen dadurch ohne Änderung an Editor, Renderer oder
+Modell dazu.
+
+### E34 – Abbruch statt Endlosschleife
+
+`attempt()` zieht höchstens 10 000-mal; danach wirft es `ImpossibleConfiguration`.
+`generateTask()` fängt das und gibt eine Warnung zurück, die im Eigenschaften-Panel steht
+(„Mit diesen Vorgaben lässt sich keine Aufgabe bilden.“). Das Feld bleibt leer, der Editor
+hängt nicht.
+
+### E35 – Von Hand getippte Zellen haben Vorrang
+
+Im Modus „von Hand“ merkt sich der Editor, welche Zellen die Lehrkraft selbst beschrieben hat.
+Vor jedem Nachrechnen werden alle übrigen Lösungszellen geleert und anschließend neu bestimmt.
+Sonst blieben alte Zwischenergebnisse stehen, wenn eine Vorgabe geändert wird.
+
+### E36 – Kästchen je Aufgabenart
+
+In Zahlenmauer und Zahlenhaus bekommt jede Zelle einen Rahmen, auch die vorgegebenen Zahlen –
+so sieht die Mauer wie eine Mauer aus. Im Rechenpäckchen wird nur die gesuchte Zahl eingerahmt.
+Einzelne Zellen können über `cell.style.border` davon abweichen (Anhang A.6).

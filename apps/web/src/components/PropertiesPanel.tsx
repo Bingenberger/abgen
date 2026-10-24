@@ -7,6 +7,7 @@ import { applyRects, toggleLockSelection } from '../state/actions.js';
 import { NumberField } from './NumberField.js';
 import { TextTools } from './TextTools.js';
 import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
+import { TaskProperties } from './properties/task.js';
 import {
   GridProperties,
   ImageProperties,
@@ -164,6 +165,14 @@ function TypeProperties({ items }: { items: Item[] }) {
       return <ImageProperties items={items.filter((item) => item.type === 'image')} />;
     case 'numbering':
       return <NumberingProperties items={items.filter((item) => item.type === 'numbering')} />;
+    case 'task': {
+      const tasks = items.filter((item) => item.type === 'task');
+      return tasks.length === 1 ? (
+        <TaskProperties item={tasks[0]!} />
+      ) : (
+        <p className="hint">Aufgaben werden einzeln eingestellt.</p>
+      );
+    }
     default:
       return (
         <p className="hint">Für diesen Feldtyp folgen die Einstellungen in einer späteren Phase.</p>

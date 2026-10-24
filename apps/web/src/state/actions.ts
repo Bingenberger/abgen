@@ -16,6 +16,7 @@ import {
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { assignRect, itemRect } from './items.js';
+import { regenerateTask } from './taskActions.js';
 import {
   createItemOfType,
   TOOL_DEFAULTS,
@@ -92,6 +93,8 @@ export function insertItem(type: ToolType, options: InsertOptions = {}): string 
     draft.pages[pageIndex]?.items.push(item);
   });
   selection().select([item.id]);
+  // Aufgabenfelder bekommen gleich ihre Zellen (Phase 3.2).
+  if (item.type === 'task') regenerateTask(item.id);
   return item.id;
 }
 

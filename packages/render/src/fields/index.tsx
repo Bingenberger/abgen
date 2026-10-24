@@ -7,6 +7,7 @@ import { ShapeContent } from './shapes.js';
 import { TableContent } from './table.js';
 import { ImageContent } from './image.js';
 import { PlaceholderContent } from './placeholder.js';
+import { TaskContent } from './task.js';
 
 export * from './text.js';
 export * from './lineature.js';
@@ -15,6 +16,7 @@ export * from './shapes.js';
 export * from './table.js';
 export * from './image.js';
 export * from './placeholder.js';
+export * from './task.js';
 
 export interface FieldContentProps {
   item: Item;
@@ -43,6 +45,8 @@ export function FieldContent({ item, context }: FieldContentProps) {
       return <TableContent item={item} context={context} />;
     case 'image':
       return <ImageContent item={item} context={context} />;
+    case 'task':
+      return <TaskContent item={item} context={context} />;
     default:
       return <PlaceholderContent item={item} context={context} />;
   }

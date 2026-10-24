@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import type { ShapeItem } from '@abgen/model';
+import type { ShapeItem, TaskKind } from '@abgen/model';
 import { insertItem } from '../state/actions.js';
-import { TOOL_DEFAULTS, type CreateItemOptions, type ToolType } from '../state/factories.js';
+import {
+  TASK_KINDS,
+  TOOL_DEFAULTS,
+  type CreateItemOptions,
+  type ToolType,
+} from '../state/factories.js';
 import { ImageUploadDialog } from './ImageUploadDialog.js';
 
 export const TOOL_MIME = 'application/x-abgen-tool';
@@ -109,6 +114,18 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'task',
+    label: 'Aufgabe',
+    hint: 'Rechenpäckchen, Zahlenmauer, Zahlenhaus',
+    icon: icon(
+      <>
+        <path d="M5 7h6M8 4v6" />
+        <path d="M14 7h5" />
+        <path d="M5 17h6M14 15l5 4M19 15l-5 4" />
+      </>,
+    ),
+  },
+  {
     type: 'numbering',
     label: 'Nummer',
     hint: 'Aufgabennummer, fortlaufend',
@@ -155,10 +172,17 @@ export function Toolbar() {
   const [gridDisplay, setGridDisplay] = useState<
     'squares' | 'circles' | 'octagons' | 'dots' | 'iso'
   >('squares');
+  const [taskKind, setTaskKind] = useState<TaskKind>('operations');
   const [uploadOpen, setUploadOpen] = useState(false);
 
   const optionsFor = (type: ToolType): CreateItemOptions =>
-    type === 'shape' ? { shapeKind } : type === 'grid' ? { display: gridDisplay } : {};
+    type === 'shape'
+      ? { shapeKind }
+      : type === 'grid'
+        ? { display: gridDisplay }
+        : type === 'task'
+          ? { taskKind }
+          : {};
 
   const insert = (type: ToolType) => {
     if (type === 'image') {
@@ -223,6 +247,21 @@ export function Toolbar() {
         >
           {GRID_DISPLAYS.map((entry) => (
             <option key={entry.display} value={entry.display}>
+              {entry.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="field">
+        <span>Aufgabenart</span>
+        <select
+          aria-label="Aufgabenart für neue Felder"
+          value={taskKind}
+          onChange={(event) => setTaskKind(event.target.value as TaskKind)}
+        >
+          {TASK_KINDS.map((entry) => (
+            <option key={entry.kind} value={entry.kind}>
               {entry.label}
             </option>
           ))}

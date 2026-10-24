@@ -135,6 +135,79 @@ export const FIELD_CSS = `
   background: #f6f8fc;
 }
 
+/* --- Aufgabenfelder (Phase 3.2) --- */
+
+.ab-task {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ab-task-rows,
+.ab-task-wall,
+.ab-task-house {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  width: 100%;
+}
+
+.ab-task-wall,
+.ab-task-house {
+  align-items: center;
+}
+
+.ab-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1mm;
+}
+
+.ab-task-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1;
+}
+
+.ab-task-box {
+  border: 0.3mm solid currentColor;
+}
+
+.ab-task-line {
+  border-bottom: 0.3mm solid currentColor;
+}
+
+.ab-task-plain {
+  border: none;
+}
+
+.ab-task-roof {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1mm;
+}
+
+.ab-task-floors {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.ab-task-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.3mm dashed #9aa3b2;
+  background: #f6f8fc;
+  font-family: system-ui, sans-serif;
+  font-size: 9pt;
+  color: #6b7280;
+}
+
 /* --- Seitenrahmen (Phase 2.9) --- */
 
 .ab-frame {

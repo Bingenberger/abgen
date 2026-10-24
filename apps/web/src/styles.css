@@ -1331,3 +1331,51 @@ button.link {
 .grid-cell-hit:hover {
   background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
+
+/* --- Aufgabenfelder (Phase 3) --- */
+
+.task-warnings {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+}
+
+.task-warnings li {
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.task-warnings li[data-severity='error'] {
+  color: #7f1d1d;
+  background: #fde8e8;
+}
+
+.task-warnings li[data-severity='warning'] {
+  background: #fdf3d3;
+  color: #5a4a12;
+}
+
+.ab-task-input {
+  box-sizing: border-box;
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 0.3mm solid var(--accent);
+  border-radius: 1mm;
+}
+
+.ab-task-input.is-solution {
+  color: #c0392b;
+  border-style: dashed;
+}
+
+.ab-task-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

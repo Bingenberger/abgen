@@ -511,18 +511,15 @@ describe('Nummerierung (2.6)', () => {
 
 describe('Platzhalter', () => {
   it('nennt im Editor die Phase, bleibt im Druck leer', () => {
-    const task: Item = {
+    const chart: Item = {
       ...base,
-      type: 'task',
-      kind: 'numberWall',
-      mode: 'generated',
-      config: { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' },
-      generator: { version: 'numberWall@1.0.0', reseed: 0 },
-      resolved: [],
-      display: {},
+      type: 'chart',
+      kind: 'bar',
+      points: [{ value: 3, label: 'Hund' }],
+      legend: false,
     };
-    expect(markup(task, 'edit')).toContain('Aufgabe · Phase 3');
-    expect(markup(task, 'print')).not.toContain('Aufgabe');
+    expect(markup(chart, 'edit')).toContain('Diagramm · Phase 8');
+    expect(markup(chart, 'print')).not.toContain('Diagramm');
   });
 });
 
@@ -541,5 +538,108 @@ describe('Farb-Token', () => {
     };
     expect(resolveColor('placeValue.tens', withColors)).toBe('#222222');
     expect(resolveColor('placeValue.ones', doc.setup)).toBe('#1f5fbf');
+  });
+});
+
+describe('Aufgabenfelder (3.2)', () => {
+  const task = (overrides: Partial<Extract<Item, { type: 'task' }>> = {}) =>
+    ({
+      ...base,
+      type: 'task',
+      kind: 'numberWall',
+      mode: 'generated',
+      config: { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' },
+      generator: { version: 'numberWall@1.0.0', reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved: [
+        { slot: 'r0c0', value: 3, role: 'given' },
+        { slot: 'r0c1', value: 5, role: 'given' },
+        { slot: 'r0c2', value: 4, role: 'given' },
+        { slot: 'r1c0', value: 8, role: 'solution' },
+        { slot: 'r1c1', value: 9, role: 'solution' },
+        { slot: 'r2c0', value: 17, role: 'solution' },
+      ],
+      ...overrides,
+    }) as Item;
+
+  it('zeigt vorgegebene Zahlen und leere Kästchen im Druck', () => {
+    const html = markup(task(), 'print');
+    expect(html).toContain('>3<');
+    expect(html).not.toContain('>17<');
+    // In der Zahlenmauer steht jede Zahl in einem Kästchen.
+    expect(html.match(/ab-task-box/g)).toHaveLength(6);
+  });
+
+  it('rahmt im Rechenpäckchen nur die Lücke ein', () => {
+    const html = markup(
+      task({
+        kind: 'operations',
+        resolved: [
+          { slot: 'r0.first', value: 7, role: 'given' },
+          { slot: 'r0.operator', value: '+', role: 'given' },
+          { slot: 'r0.second', value: 5, role: 'given' },
+          { slot: 'r0.result', value: 12, role: 'solution' },
+        ],
+      }),
+      'print',
+    );
+    expect(html.match(/ab-task-box/g)).toHaveLength(1);
+  });
+
+  it('zeigt die Lösungen auf dem Lösungsblatt in der Lösungsfarbe', () => {
+    const html = markup(task(), 'solution');
+    expect(html).toContain('>17<');
+    expect(html).toContain(resolveColor('solution', doc.setup));
+  });
+
+  it('zeigt die Lösungen auch im Editor', () => {
+    expect(markup(task(), 'edit')).toContain('>17<');
+  });
+
+  it('zeichnet die Mauer von oben nach unten', () => {
+    const html = markup(task(), 'solution');
+    const order = [...html.matchAll(/data-slot="(r\dc\d)"/g)].map((match) => match[1]);
+    expect(order).toEqual(['r2c0', 'r1c0', 'r1c1', 'r0c0', 'r0c1', 'r0c2']);
+  });
+
+  it('zeichnet Rechenpäckchen mit Rechenzeichen und Gleichheitszeichen', () => {
+    const html = markup(
+      task({
+        kind: 'operations',
+        resolved: [
+          { slot: 'r0.first', value: 7, role: 'given' },
+          { slot: 'r0.operator', value: '+', role: 'given' },
+          { slot: 'r0.second', value: 5, role: 'given' },
+          { slot: 'r0.result', value: 12, role: 'solution' },
+        ],
+      }),
+      'print',
+    );
+    expect(html).toContain('>7<');
+    expect(html).toContain('>+<');
+    expect(html).toContain('>=<');
+    expect(html).not.toContain('>12<');
+  });
+
+  it('zeichnet das Zahlenhaus mit Dach und Stockwerken', () => {
+    const html = markup(
+      task({
+        kind: 'numberHouse',
+        resolved: [
+          { slot: 'roof', value: 8, role: 'given' },
+          { slot: 'f0.left', value: 3, role: 'given' },
+          { slot: 'f0.right', value: 5, role: 'solution' },
+        ],
+      }),
+      'solution',
+    );
+    expect(html).toContain('ab-task-roof');
+    expect(html).toContain('>8<');
+    expect(html).toContain('>5<');
+  });
+
+  it('meldet im Editor, wenn noch nichts erzeugt wurde', () => {
+    expect(markup(task({ resolved: [] }), 'edit')).toContain('Aufgabe noch nicht erzeugt');
+    expect(markup(task({ resolved: [] }), 'print')).not.toContain('Aufgabe');
   });
 });

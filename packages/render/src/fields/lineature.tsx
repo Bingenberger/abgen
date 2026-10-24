@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import type { Grade, LinedTextItem, Mm } from '@abgen/model';
-import { cssMm, ptToMm } from '../units.js';
+import { cssMm, mmToPt, ptToMm, pxToMm } from '../units.js';
 import { lineWeight, resolveColor, type RenderContext } from '../context.js';
 import { RichText, textBoxStyle } from './text.js';
 
@@ -73,6 +74,69 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+/**
+ * Schriftgröße, bei der die Kleinbuchstaben das Mittelband ausfüllen
+ * (x-Höhe ≈ 0,52 em). So passt die Schrift ohne Zutun zur Lineatur.
+ */
+export function lineatureFontSizePt(geometry: LineatureGeometry): number {
+  const total = geometry.zones[0] + geometry.zones[1] + geometry.zones[2];
+  const band = (geometry.rowHeight * geometry.zones[1]) / total;
+  return Math.round(mmToPt(band / 0.52));
+}
+
+/**
+ * Verschiebt den Text so, dass seine erste Grundlinie auf der Grundlinie der
+ * Lineatur sitzt. Gemessen wird mit einem unsichtbaren Zeichen, das auf der
+ * Grundlinie steht – das ist genauer als eine Schätzung aus den Schriftmaßen
+ * und funktioniert in Editor und Druck gleichermaßen.
+ */
+function useBaselineOffset(
+  /** Feste Bezugsgröße: das Feld selbst, nicht der verschobene Textkasten. */
+  ref: React.RefObject<HTMLDivElement | null>,
+  targetMm: Mm,
+  deps: unknown[],
+): Mm {
+  const [offset, setOffset] = useState(0);
+  // Der angewandte Wert liegt zusätzlich in einer Ref, damit zwei schnelle
+  // Messungen denselben Versatz nicht doppelt aufaddieren.
+  const applied = useRef(0);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof window === 'undefined') return;
+    const measure = () => {
+      const paragraph = element.querySelector<HTMLElement>('.ab-paragraph, .ab-list li');
+      if (!paragraph) return;
+      // Messzeichen in die erste Zeile setzen: Ein leeres Inline-Element auf der
+      // Grundlinie verrät, wo diese liegt. Es wird sofort wieder entfernt.
+      const probe = document.createElement('span');
+      probe.className = 'ab-baseline-probe';
+      paragraph.insertBefore(probe, paragraph.firstChild);
+      const actual = pxToMm(
+        probe.getBoundingClientRect().top - element.getBoundingClientRect().top,
+      );
+      probe.remove();
+      // Der Versatz darf negativ sein: große Schriften ragen über die Zeile.
+      const next = Math.round((applied.current + (targetMm - actual)) * 10) / 10;
+      if (Math.abs(next - applied.current) < 0.1) return;
+      applied.current = next;
+      setOffset(next);
+    };
+    measure();
+    // Nach dem Laden der Schrift ändern sich die Maße noch einmal.
+    void document.fonts?.ready.then(measure).catch(() => undefined);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    const text = element.querySelector('.ab-lined-text');
+    if (text) observer.observe(text);
+    return () => observer.disconnect();
+    // `offset` ist Teil der Abhängigkeiten, damit nach dem Verschieben erneut
+    // gemessen wird – nach ein bis zwei Durchläufen steht die Grundlinie.
+  }, [ref, targetMm, deps, offset]);
+
+  return offset;
+}
+
 /** Schreiblineatur mit optionalem Schreiblernhaus und Text (Phase 2.7). */
 export function LinedTextContent({
   item,
@@ -82,16 +146,25 @@ export function LinedTextContent({
   context: RenderContext;
 }) {
   const { setup, styles } = context.document;
-  const fontSizePt = item.fontSize ?? styles.defaultFontSize;
-  const geometry = lineatureGeometry(item, { fontSizePt });
+  const geometry = lineatureGeometry(item, { fontSizePt: item.fontSize ?? styles.defaultFontSize });
+  // Ohne eigene Größe füllt die Schrift das Mittelband der Lineatur.
+  const fontSizePt = item.fontSize ?? lineatureFontSizePt(geometry);
   const { style } = textBoxStyle(item, context);
+  const root = useRef<HTMLDivElement | null>(null);
+  const baselineOffset = useBaselineOffset(root, geometry.rows[0]?.baseline ?? 0, [
+    item.content,
+    item.grade,
+    item.lineHeightPercent,
+    item.ratio,
+    fontSizePt,
+  ]);
   const ink = resolveColor('#1a1a1a', setup);
   const thin = lineWeight(0.25, setup);
   const strong = lineWeight(0.4, setup);
   const houseWidth = Math.min(item.width * 0.12, geometry.rowHeight * 0.8);
 
   return (
-    <div className="ab-field ab-lined">
+    <div className="ab-field ab-lined" ref={root}>
       <svg
         viewBox={`0 0 ${item.width} ${item.height}`}
         width="100%"
@@ -184,9 +257,18 @@ export function LinedTextContent({
           style={{
             ...style,
             padding: 0,
+            fontSize: `${fontSizePt}pt`,
+            paddingInlineStart: cssMm(
+              item.writingHouse === 'left' || item.writingHouse === 'both' ? houseWidth + 1.5 : 1.5,
+            ),
+            paddingInlineEnd: cssMm(
+              item.writingHouse === 'right' || item.writingHouse === 'both'
+                ? houseWidth + 1.5
+                : 1.5,
+            ),
             lineHeight: `${geometry.rowHeight}mm`,
-            // Die Schrift sitzt auf der Grundlinie der ersten Zeile.
-            paddingTop: cssMm(0),
+            // Der Versatz kommt aus der Messung der ersten Grundlinie.
+            marginTop: cssMm(baselineOffset),
           }}
         >
           <RichText doc={item.content} context={context} />

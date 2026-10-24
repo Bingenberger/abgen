@@ -50,20 +50,23 @@ export const FIELD_CSS = `
   position: absolute;
   left: 0;
   top: 0;
-  width: 6mm;
+  width: 7mm;
   height: 100%;
   font-family: system-ui, sans-serif;
-  font-size: 7pt;
+  font-size: 8pt;
+  line-height: 1;
   color: #6b7280;
 }
 
 .ab-line-numbers span {
   position: absolute;
-  right: 1mm;
+  right: 1.5mm;
+  /* Die Nummer sitzt an der Oberkante ihrer Zeile. */
+  transform: translateY(0.3em);
 }
 
 .ab-text:has(.ab-line-numbers) .ab-text-body {
-  margin-inline-start: 7mm;
+  margin-inline-start: 8mm;
 }
 
 .ab-gap {
@@ -102,6 +105,13 @@ export const FIELD_CSS = `
 .ab-lined-text {
   position: absolute;
   inset: 0;
+}
+
+.ab-baseline-probe {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
 }
 
 .ab-image img {
@@ -259,6 +269,18 @@ body {
 .ab-print .ab-sheet:last-child {
   break-after: auto;
   page-break-after: auto;
+}
+
+.ab-attribution {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6mm;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 6pt;
+  color: #6b7280;
+  text-align: center;
 }
 
 @media screen {

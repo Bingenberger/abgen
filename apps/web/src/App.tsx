@@ -4,17 +4,31 @@ import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosa
 import { useEditorStore } from './state/editorStore.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { DocumentListView } from './views/DocumentListView.js';
+import { PrintView, type PrintVariant } from './views/PrintView.js';
 import { EditorView } from './views/EditorView.js';
 import { FontsView } from './views/FontsView.js';
 import { LoginView } from './views/LoginView.js';
 
 type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften';
 
+/** Druckansicht über die Adresse: `?druck=<id>&variante=loesung`. */
+function printRequest(): { documentId: string; variant: PrintVariant } | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const documentId = params.get('druck');
+  if (!documentId) return null;
+  return {
+    documentId,
+    variant: params.get('variante') === 'loesung' ? 'solution' : 'worksheet',
+  };
+}
+
 export function App() {
+  const print = printRequest();
   const [screen, setScreen] = useState<Screen>('laden');
   const [user, setUser] = useState<ApiUser | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const autosave = useAutosave(screen === 'editor');
+  const autosave = useAutosave(screen === 'editor' && !print);
 
   const openDocument = useCallback(async (id: string) => {
     try {
@@ -33,6 +47,7 @@ export function App() {
 
   // Sitzung prüfen und zuletzt geöffnetes Dokument wiederherstellen.
   useEffect(() => {
+    if (print) return;
     let cancelled = false;
     void api
       .me()
@@ -49,7 +64,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [openDocument]);
+  }, [openDocument, print]);
 
   const signOut = async () => {
     await autosave.saveNow().catch(() => undefined);
@@ -64,6 +79,10 @@ export function App() {
     rememberDocument(null);
     setScreen('liste');
   };
+
+  if (print) {
+    return <PrintView documentId={print.documentId} variant={print.variant} />;
+  }
 
   return (
     <div className="app">

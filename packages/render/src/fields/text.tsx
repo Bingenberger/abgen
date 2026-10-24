@@ -263,13 +263,19 @@ function useLineTops(
     const measure = () => {
       const rects: number[] = [];
       const base = element.getBoundingClientRect().top;
-      for (const block of element.children) {
+      // Listen zählen je Eintrag, nicht als Ganzes.
+      const blocks: Element[] = [];
+      for (const child of element.children) {
+        if (child.tagName === 'UL' || child.tagName === 'OL') blocks.push(...child.children);
+        else blocks.push(child);
+      }
+      for (const block of blocks) {
         const range = document.createRange();
         range.selectNodeContents(block);
         for (const rect of range.getClientRects()) {
-          if (rect.height === 0) continue;
+          if (rect.height === 0 || rect.width === 0) continue;
           const top = Math.round((rect.top - base) * 10) / 10;
-          if (!rects.some((value) => Math.abs(value - top) < 1)) rects.push(top);
+          if (!rects.some((value) => Math.abs(value - top) < 2)) rects.push(top);
         }
         range.detach();
       }

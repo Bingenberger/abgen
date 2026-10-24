@@ -200,3 +200,87 @@ export async function openLoginForm(page: Page): Promise<void> {
   }
   await expect(page.locator('form[aria-label="Anmelden"]')).toBeVisible();
 }
+
+/** Grundgerüst eines Dokuments für Tests der Druckansicht. */
+export function testDocument(items: unknown[], overrides: Record<string, unknown> = {}) {
+  const now = '2026-10-24T08:00:00.000Z';
+  return {
+    schemaVersion: 1,
+    id: 'doc-test',
+    seed: 4711,
+    meta: {
+      title: 'Prüfblatt',
+      tags: ['Test'],
+      authorId: 'u-1',
+      createdAt: now,
+      updatedAt: now,
+    },
+    language: { syllableOverrides: {} },
+    setup: {
+      output: 'paper',
+      size: { width: 210, height: 297 },
+      orientation: 'portrait',
+      margins: { top: 15, right: 15, bottom: 15, left: 15 },
+      duplex: false,
+      lineWeight: 1,
+      solutionColor: 'solution',
+      placeValueColors: null,
+      locale: 'de-DE',
+      handDrawn: false,
+      grid: { step: 5, visible: false },
+    },
+    styles: {
+      defaultFont: { family: 'andika' },
+      defaultFontSize: 14,
+      textColor: '#1a1a1a',
+    },
+    frames: {},
+    assets: {},
+    groups: {},
+    pages: [{ id: 'p-1', items, guides: [] }],
+    ...overrides,
+  };
+}
+
+/** Dokument über die API anlegen und die ID zurückgeben. */
+export async function createDocumentViaApi(page: Page, document: unknown): Promise<string> {
+  const response = await page.request.post('/api/documents', { data: { document } });
+  expect(response.status(), await response.text()).toBe(201);
+  const body = (await response.json()) as { id: string };
+  return body.id;
+}
+
+/** Druckansicht eines Dokuments öffnen und auf gezeichnete Schriften warten. */
+export async function openPrintView(
+  page: Page,
+  documentId: string,
+  variant: 'worksheet' | 'solution' = 'worksheet',
+): Promise<void> {
+  await page.goto(`/?druck=${documentId}${variant === 'solution' ? '&variante=loesung' : ''}`);
+  await expect(page.getByTestId('druckansicht')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  // Zeilennummern und Messungen brauchen einen Frame.
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(null))));
+}
+
+/** Minimale PNG-Datei (4 × 4 Pixel, blau) für Bildtests. */
+export const TEST_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACESFdYAAAAFUlEQVR4nGNkYPjPgAQYGZAAVgYAHkAC/mPLaFAAAAAASUVORK5CYII=',
+  'base64',
+);
+
+/** Bild mit Lizenzangaben hochladen und das Asset zurückgeben. */
+export async function uploadTestImage(page: Page, name = 'Testbild') {
+  const response = await page.request.post('/api/assets', {
+    multipart: {
+      name,
+      'license.spdx': 'CC0-1.0',
+      'license.author': 'Testlehrkraft',
+      'license.attributionRequired': 'false',
+      file: { name: 'test.png', mimeType: 'image/png', buffer: TEST_PNG },
+    },
+  });
+  expect([200, 201], await response.text()).toContain(response.status());
+  const body = (await response.json()) as { asset: Record<string, unknown> };
+  return body.asset;
+}

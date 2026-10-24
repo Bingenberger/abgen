@@ -57,6 +57,13 @@ export default defineConfig({
       '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true },
     },
   },
+  // Auch die Vorschau (und damit die E2E-Tests) sprechen mit der API.
+  preview: {
+    port: 4173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true },
+    },
+  },
   build: {
     outDir: 'dist',
     sourcemap: true,

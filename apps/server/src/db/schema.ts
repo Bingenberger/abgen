@@ -17,11 +17,25 @@ export const users = pgTable(
   {
     id: uuid().primaryKey(),
     email: text().notNull(),
-    passwordHash: text(),
+    passwordHash: text().notNull(),
     displayName: text().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [uniqueIndex('users_email_key').on(table.email)],
+);
+
+/** Sitzungen; im Cookie liegt nur der Token, in der Tabelle sein SHA-256. */
+export const sessions = pgTable(
+  'sessions',
+  {
+    tokenHash: text().primaryKey(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (table) => [index('sessions_user_idx').on(table.userId)],
 );
 
 /** Arbeitsblätter; `body` enthält das Dokument nach Anhang A. */
@@ -35,6 +49,8 @@ export const documents = pgTable(
     title: text().notNull(),
     output: text().notNull(),
     tags: text().array().notNull().default([]),
+    /** Nummer der neuesten Revision in `document_revisions`. */
+    revision: integer().notNull().default(1),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     body: jsonb().notNull(),

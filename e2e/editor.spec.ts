@@ -1,24 +1,23 @@
 import { expect, test } from '@playwright/test';
+import { signIn, signInWithDocument } from './helpers.js';
 
 /**
- * Smoketest für den leeren Editor (Phase 0). Visuelle Regressionstests
- * entstehen mit den ersten Feldtypen ab Phase 2.
+ * Grundlagen: leeres Blatt, deutsche Oberfläche und die Schriftenansicht.
+ * Visuelle Regressionstests entstehen mit den ersten Feldtypen ab Phase 2.
  */
-test.describe('Leerer Editor', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-  });
-
+test.describe('Editor', () => {
   test('zeigt die Oberfläche auf Deutsch', async ({ page }) => {
+    await signInWithDocument(page);
     await expect(page.getByRole('heading', { name: 'Arbeitsblatt-Editor' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.getByRole('button', { name: 'Editor' })).toHaveAttribute(
+    await expect(page.getByRole('button', { name: 'Arbeitsblätter' })).toHaveAttribute(
       'aria-current',
       'true',
     );
   });
 
   test('zeigt ein leeres A4-Blatt in realer Größe', async ({ page }) => {
+    await signInWithDocument(page);
     const sheet = page.getByTestId('seite-1');
     await expect(sheet).toBeVisible();
     const box = await sheet.boundingBox();
@@ -29,8 +28,22 @@ test.describe('Leerer Editor', () => {
     await expect(page.getByText('Dieses Blatt ist leer.')).toBeVisible();
   });
 
-  test('listet die eingebundenen Schriften mit Lizenz', async ({ page }) => {
+  test('benennt den Titel des Dokuments', async ({ page }) => {
+    await signInWithDocument(page);
+    const title = page.getByLabel('Titel');
+    await expect(title).toHaveValue('Neues Arbeitsblatt');
+    await title.fill('Zahlenmauern bis 20');
+    await expect(title).toHaveValue('Zahlenmauern bis 20');
+  });
+});
+
+test.describe('Schriften', () => {
+  test.beforeEach(async ({ page }) => {
+    await signIn(page);
     await page.getByRole('button', { name: 'Schriften' }).click();
+  });
+
+  test('listet die eingebundenen Schriften mit Lizenz', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Schriften', level: 2 })).toBeVisible();
     await expect(page.getByText('andika', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Lizenzdatei' }).first()).toBeVisible();
@@ -44,7 +57,6 @@ test.describe('Leerer Editor', () => {
         failed.push(`${response.status()} ${response.url()}`);
       }
     });
-    await page.getByRole('button', { name: 'Schriften' }).click();
     const loaded = await page.evaluate(async () => {
       await document.fonts.ready;
       return [...document.fonts].filter((face) => face.status === 'loaded').map((f) => f.family);
@@ -53,12 +65,5 @@ test.describe('Leerer Editor', () => {
     expect(loaded).toContain('Andika');
     expect(loaded).toContain('Playwrite DE Grund');
     expect(new Set(loaded).size).toBeGreaterThanOrEqual(9);
-  });
-
-  test('benennt den Titel des Dokuments', async ({ page }) => {
-    const title = page.getByLabel('Titel');
-    await expect(title).toHaveValue('Neues Arbeitsblatt');
-    await title.fill('Zahlenmauern bis 20');
-    await expect(title).toHaveValue('Zahlenmauern bis 20');
   });
 });

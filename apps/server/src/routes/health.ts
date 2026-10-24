@@ -1,17 +1,17 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { pingDatabase, type Database } from '../db/client.js';
+import type { Storage } from '../repositories/index.js';
 
 export interface HealthOptions {
-  db: Database | null;
+  storage: Storage | null;
   version: string;
 }
 
-/** `GET /api/health` – Zustand von Server und Datenbank. */
+/** `GET /api/health` – Zustand von Server und Speicher. */
 export const healthRoutes =
-  ({ db, version }: HealthOptions): FastifyPluginAsync =>
+  ({ storage, version }: HealthOptions): FastifyPluginAsync =>
   async (app) => {
     app.get('/api/health', async () => {
-      const database = db && (await pingDatabase(db)) ? 'ok' : 'nicht erreichbar';
+      const database = storage && (await storage.ping()) ? 'ok' : 'nicht erreichbar';
       return {
         status: database === 'ok' ? 'ok' : 'degraded',
         version,

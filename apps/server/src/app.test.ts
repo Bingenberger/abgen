@@ -1,17 +1,24 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from './app.js';
+import { createMemoryStorage } from './repositories/index.js';
 import { loadConfig, ConfigError } from './config.js';
 import { buildPdfService } from './pdf/service.js';
 
-const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal' });
+const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal', STORAGE: 'memory' });
+
+/** Speicher, dessen Verbindungstest fehlschlägt. */
+function brokenStorage() {
+  const storage = createMemoryStorage();
+  return { ...storage, ping: async () => false };
+}
 
 describe('API', () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    // Ohne Datenbank: /api/health muss trotzdem antworten.
-    app = await buildApp({ config, db: null });
+    // Ohne Speicher: /api/health muss trotzdem antworten.
+    app = await buildApp({ config, storage: brokenStorage() });
   });
 
   afterAll(async () => {

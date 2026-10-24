@@ -4,8 +4,10 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 0 (Fundament) abgeschlossen** – Monorepo, Dokumentmodell, Schriften-Pipeline
-und Betrieb stehen; der Editor zeigt ein leeres Blatt.
+Stand: **Phase 1 (Editor-Kern) abgeschlossen** – Felder lassen sich auswählen, verschieben,
+skalieren, drehen, einrasten, anordnen und rückgängig machen; Arbeitsblätter werden mit Konto
+gespeichert, geladen und in Fassungen verwaltet. Die eigentlichen Feldtypen (Text, Lineaturen,
+Aufgaben) entstehen ab Phase 2.
 
 ## Voraussetzungen
 
@@ -33,6 +35,12 @@ pnpm format             # Prettier
 pnpm fonts:check        # Allowlist und Lizenzdateien prüfen
 pnpm db:generate        # SQL-Migration aus dem Drizzle-Schema erzeugen
 pnpm db:migrate         # Migrationen einspielen
+```
+
+Ohne Datenbank ausprobieren (nichts wird gespeichert):
+
+```sh
+STORAGE=memory ALLOW_REGISTRATION=true pnpm dev
 ```
 
 ## Betrieb

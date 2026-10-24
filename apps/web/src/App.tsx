@@ -1,43 +1,137 @@
-import { useEffect, useState } from 'react';
-import { fetchServerStatus, type ServerStatus } from './api.js';
+import { useCallback, useEffect, useState } from 'react';
+import { api, ApiError, type ApiUser } from './api/client.js';
+import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
+import { useEditorStore } from './state/editorStore.js';
+import { useSelectionStore } from './state/selectionStore.js';
+import { DocumentListView } from './views/DocumentListView.js';
 import { EditorView } from './views/EditorView.js';
 import { FontsView } from './views/FontsView.js';
+import { LoginView } from './views/LoginView.js';
 
-type View = 'editor' | 'fonts';
+type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften';
 
 export function App() {
-  const [view, setView] = useState<View>('editor');
-  const [status, setStatus] = useState<ServerStatus | null>(null);
-  const [checked, setChecked] = useState(false);
+  const [screen, setScreen] = useState<Screen>('laden');
+  const [user, setUser] = useState<ApiUser | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const autosave = useAutosave(screen === 'editor');
 
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetchServerStatus(controller.signal).then((result) => {
-      setStatus(result);
-      setChecked(true);
-    });
-    return () => controller.abort();
+  const openDocument = useCallback(async (id: string) => {
+    try {
+      const result = await api.getDocument(id);
+      useEditorStore.getState().load(result.document, result.id);
+      useSelectionStore.getState().setPage(0);
+      rememberDocument(id);
+      setScreen('editor');
+      setError(null);
+    } catch (cause) {
+      rememberDocument(null);
+      setScreen('liste');
+      setError(cause instanceof ApiError ? cause.message : 'Dokument nicht ladbar.');
+    }
   }, []);
+
+  // Sitzung prüfen und zuletzt geöffnetes Dokument wiederherstellen.
+  useEffect(() => {
+    let cancelled = false;
+    void api
+      .me()
+      .then(async (result) => {
+        if (cancelled) return;
+        setUser(result.user);
+        const id = lastDocumentId();
+        if (id) await openDocument(id);
+        else setScreen('liste');
+      })
+      .catch(() => {
+        if (!cancelled) setScreen('anmelden');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [openDocument]);
+
+  const signOut = async () => {
+    await autosave.saveNow().catch(() => undefined);
+    await api.logout().catch(() => undefined);
+    rememberDocument(null);
+    setUser(null);
+    setScreen('anmelden');
+  };
+
+  const toList = () => {
+    void autosave.saveNow();
+    rememberDocument(null);
+    setScreen('liste');
+  };
 
   return (
     <div className="app">
       <header className="app-header">
         <h1>Arbeitsblatt-Editor</h1>
-        <nav aria-label="Ansicht">
-          <button type="button" aria-current={view === 'editor'} onClick={() => setView('editor')}>
-            Editor
-          </button>
-          <button type="button" aria-current={view === 'fonts'} onClick={() => setView('fonts')}>
-            Schriften
-          </button>
-        </nav>
-        <p className="server-status" data-testid="server-status">
-          {!checked ? 'Server wird geprüft …' : null}
-          {checked && status ? `Server erreichbar · Datenbank: ${status.database}` : null}
-          {checked && !status ? 'Server nicht erreichbar' : null}
-        </p>
+        {user ? (
+          <nav aria-label="Ansicht">
+            <button
+              type="button"
+              aria-current={screen === 'liste' || screen === 'editor'}
+              onClick={() => (screen === 'editor' ? undefined : setScreen('liste'))}
+            >
+              Arbeitsblätter
+            </button>
+            <button
+              type="button"
+              aria-current={screen === 'schriften'}
+              onClick={() => setScreen('schriften')}
+            >
+              Schriften
+            </button>
+          </nav>
+        ) : null}
+        {user ? (
+          <p className="account">
+            <span>{user.displayName}</span>
+            <button type="button" className="link" onClick={() => void signOut()}>
+              Abmelden
+            </button>
+          </p>
+        ) : null}
       </header>
-      {view === 'editor' ? <EditorView /> : <FontsView />}
+
+      {error ? (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {screen === 'laden' ? <p className="hint">Wird geladen …</p> : null}
+
+      {screen === 'anmelden' ? (
+        <LoginView
+          onSignedIn={(signedIn) => {
+            setUser(signedIn);
+            setScreen('liste');
+          }}
+        />
+      ) : null}
+
+      {screen === 'liste' && user ? (
+        <DocumentListView
+          authorId={user.id}
+          onOpen={(id) => void openDocument(id)}
+          onCreated={(id) => void openDocument(id)}
+        />
+      ) : null}
+
+      {screen === 'editor' ? (
+        <EditorView
+          onSave={() => void autosave.saveNow()}
+          onClose={toList}
+          saveState={autosave.state}
+          saveError={autosave.error}
+        />
+      ) : null}
+
+      {screen === 'schriften' ? <FontsView /> : null}
     </div>
   );
 }

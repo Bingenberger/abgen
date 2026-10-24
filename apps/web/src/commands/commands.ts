@@ -42,6 +42,8 @@ export interface CommandContext {
   /** Wird vom Editor gesetzt, z. B. um die Hilfe zu öffnen. */
   openHelp?: () => void;
   save?: () => void;
+  openRevisions?: () => void;
+  closeDocument?: () => void;
 }
 
 export interface Command {
@@ -76,6 +78,21 @@ export const COMMANDS: Command[] = [
     shortcut: 'Mod+S',
     enabled: (context) => !!context.save,
     run: (context) => context.save?.(),
+  },
+
+  {
+    id: 'file.revisions',
+    label: 'Fassungen …',
+    group: 'datei',
+    enabled: (context) => !!context.openRevisions,
+    run: (context) => context.openRevisions?.(),
+  },
+  {
+    id: 'file.close',
+    label: 'Zur Übersicht',
+    group: 'datei',
+    enabled: (context) => !!context.closeDocument,
+    run: (context) => context.closeDocument?.(),
   },
 
   // --- Bearbeiten ---

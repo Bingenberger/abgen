@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Canvas } from '../components/Canvas.js';
+import { RevisionDialog } from '../components/RevisionDialog.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
@@ -11,11 +12,17 @@ import { useEditorStore } from '../state/editorStore.js';
 export interface EditorViewProps {
   /** Speichern wird von der Dokumentverwaltung bereitgestellt (Phase 1.7). */
   onSave?: () => void;
+  /** Zurück zur Dokumentliste. */
+  onClose?: () => void;
+  saveState?: 'gespeichert' | 'ungespeichert' | 'speichert' | 'fehler';
+  saveError?: string | null;
 }
 
 /** Editor-Kern: Menü, Seiten- und Ebenenliste, Zeichenfläche, Eigenschaften. */
-export function EditorView({ onSave }: EditorViewProps) {
+export function EditorView({ onSave, onClose, saveState, saveError }: EditorViewProps) {
   const [helpOpen, setHelpOpen] = useState(false);
+  const [revisionsOpen, setRevisionsOpen] = useState(false);
+  const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
   const title = useEditorStore((state) => state.document.meta.title);
   const setTitle = useEditorStore((state) => state.apply);
@@ -26,8 +33,10 @@ export function EditorView({ onSave }: EditorViewProps) {
     () => ({
       openHelp: () => setHelpOpen(true),
       ...(onSave ? { save: onSave } : {}),
+      ...(onClose ? { closeDocument: onClose } : {}),
+      ...(remoteId ? { openRevisions: () => setRevisionsOpen(true) } : {}),
     }),
-    [onSave],
+    [onClose, onSave, remoteId],
   );
 
   useKeyboardShortcuts({
@@ -57,7 +66,7 @@ export function EditorView({ onSave }: EditorViewProps) {
             }
           />
         </label>
-        <MenuBar context={context} />
+        <MenuBar context={context} {...(saveState ? { saveState } : {})} />
       </div>
 
       <div className="editor-body">
@@ -73,7 +82,18 @@ export function EditorView({ onSave }: EditorViewProps) {
         </aside>
       </div>
 
+      {saveError ? (
+        <p className="save-error" role="alert">
+          {saveError}
+        </p>
+      ) : null}
+
       <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <RevisionDialog
+        open={revisionsOpen}
+        documentId={remoteId}
+        onClose={() => setRevisionsOpen(false)}
+      />
     </div>
   );
 }

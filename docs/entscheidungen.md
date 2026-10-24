@@ -119,3 +119,51 @@ Auftrag („optional später“) bleibt offen, ohne Vorarbeit. Umsetzung in Phas
 Die Suche nach einer freien schweizerischen Schulschrift entfällt vorerst. `locale: "de-CH"`
 bleibt im Modell; als Schrift stehen den Schweizer Nutzern bis dahin die übrigen
 Allowlist-Schriften zur Verfügung.
+
+## Phase 1
+
+### E15 – Argon2id über `@node-rs/argon2`
+
+Passwörter werden mit Argon2id gehasht (19 MiB, zwei Durchgänge, Parallelität 1 – OWASP-Empfehlung).
+`@node-rs/argon2` bringt vorgebaute Binärdateien mit, braucht also keinen Compiler im Container.
+
+### E16 – Sitzung als Cookie, Token nur gehasht gespeichert
+
+Im `httpOnly`-Cookie `abgen_session` liegt ein Zufallstoken, in der Tabelle `sessions` nur sein
+SHA-256. Damit ist aus der Datenbank kein gültiges Cookie ableitbar. Laufzeit 30 Tage,
+`sameSite=lax`, `secure` über `COOKIE_SECURE` (im Betrieb hinter nginx: `true`).
+
+### E17 – Speicher hinter einer Schnittstelle
+
+`DocumentRepository` und `UserRepository` haben zwei Umsetzungen: PostgreSQL (Betrieb) und
+Arbeitsspeicher (`STORAGE=memory`). Damit laufen die Server- und E2E-Tests ohne Datenbank;
+die CI braucht keinen Postgres-Dienst. Integrationstests gegen echtes PostgreSQL sind für
+eine spätere Phase vorgemerkt.
+
+### E18 – Vorschaubild als SVG vom Server
+
+Die Dokumentliste zeigt ein schematisches Vorschaubild, das `pagePreviewSvg()` aus
+`packages/render` aus dem Dokumentmodell erzeugt. Das vermeidet eine Rasterung im Browser und
+kommt ohne den PDF-Dienst aus; ein echtes Vorschau-PDF kann ab Phase 4 folgen.
+
+### E19 – Zoom-Kürzel auf den Zifferntasten
+
+Browser fangen `Strg`+`+`/`-`/`0`/`9` für ihren eigenen Zoom ab. Die Oberfläche zeigt deshalb
+`+`, `-`, `0` und `9` ohne Strg als Kürzel; die Strg-Varianten bleiben als Alias erhalten.
+
+### E20 – Tastatur-Zuhörer nur einmal registrieren
+
+`useKeyboardShortcuts` hält seine Optionen in einer Ref und registriert `keydown` genau einmal.
+Beim Neuanmelden nach jedem Rendern gingen Tastendrücke verloren, die während eines
+Ziehvorgangs eintrafen.
+
+### E21 – Platzhalter-Feld als Voraussetzung
+
+Zum Erproben von Auswahl, Verschieben, Einrasten und Anordnen braucht der Editor Felder, die
+eigentlichen Feldwerkzeuge entstehen aber erst in Phase 2. „Feld einfügen“ legt deshalb
+vorläufig eine rechteckige Form an (`shape`/`rect`).
+
+### E22 – Mehrfachauswahl skaliert in ihrer Hülle
+
+Beim Ziehen an einem Anfasser mit mehreren ausgewählten Feldern behalten alle Felder ihre
+relative Lage und Größe innerhalb der Hülle. Gedreht wird nur bei Einzelauswahl.

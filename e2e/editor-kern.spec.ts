@@ -1,51 +1,15 @@
-import { expect, test, type Page } from '@playwright/test';
-
-/** mm → px bei 96 dpi (Zoom 100 %). */
-const PX_PER_MM = 96 / 25.4;
-
-async function insertField(page: Page, label = 'Feld einfügen') {
-  await page.getByRole('button', { name: 'Einfügen', exact: true }).click();
-  await page.getByRole('menuitem', { name: label }).click();
-}
-
-/** Lage und Größe eines Feldes aus dem Eigenschaften-Panel lesen (mm). */
-async function readShape(page: Page) {
-  const value = async (label: string) =>
-    Number.parseFloat(
-      ((await page.getByLabel(`${label} in mm`).inputValue()) || '0').replace(',', '.'),
-    );
-  return {
-    x: await value('X'),
-    y: await value('Y'),
-    width: await value('Breite'),
-    height: await value('Höhe'),
-  };
-}
-
-async function setShape(page: Page, label: string, mm: number) {
-  const field = page.getByLabel(`${label} in mm`);
-  await field.fill(String(mm).replace('.', ','));
-  await field.blur();
-}
-
-/** Ein Feld am Mittelpunkt greifen und um (dx, dy) mm ziehen. */
-async function dragBy(page: Page, index: number, dx: number, dy: number, steps = 8) {
-  const item = page.locator('.sheet.is-active .item').nth(index);
-  const box = await item.boundingBox();
-  if (!box) throw new Error('Feld nicht sichtbar');
-  const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
-  await page.mouse.move(from.x + dx * PX_PER_MM, from.y + dy * PX_PER_MM, { steps });
-  await page.mouse.up();
-}
+import { expect, test } from '@playwright/test';
+import {
+  dragBy,
+  insertField,
+  PX_PER_MM,
+  readShape,
+  setShape,
+  signInWithDocument,
+} from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  // Warten, bis der Editor steht (Zoomanzeige der Menüleiste).
-  await expect(page.getByTestId('zoom')).toBeVisible();
+  await signInWithDocument(page);
 });
 
 test.describe('1.1 Seitenansicht', () => {

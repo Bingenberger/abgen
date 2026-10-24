@@ -4,6 +4,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   HOST: z.string().default('0.0.0.0'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  /** `postgres` im Betrieb, `memory` zum Ausprobieren und für Tests. */
+  STORAGE: z.enum(['postgres', 'memory']).default('postgres'),
   /** Verbindung zur PostgreSQL-Datenbank. */
   DATABASE_URL: z.string().default('postgres://abgen:abgen@localhost:5432/abgen'),
   /** Verzeichnis für Asset-Dateien, adressiert per SHA-256. */
@@ -13,6 +15,19 @@ const envSchema = z.object({
   /** Adresse, unter der der Editor erreichbar ist; vom PDF-Dienst geladen. */
   WEB_ORIGIN: z.string().default('http://127.0.0.1:5173'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
+  /** Cookies nur über HTTPS senden (im Betrieb hinter nginx: true). */
+  COOKIE_SECURE: z
+    .union([z.boolean(), z.enum(['true', 'false'])])
+    .default(false)
+    .transform((value) => value === true || value === 'true'),
+  /**
+   * Registrierung offen lassen. Unabhängig davon darf immer das erste Konto
+   * einer Instanz angelegt werden (eine Instanz pro Schule).
+   */
+  ALLOW_REGISTRATION: z
+    .union([z.boolean(), z.enum(['true', 'false'])])
+    .default(false)
+    .transform((value) => value === true || value === 'true'),
 });
 
 export type Config = z.infer<typeof envSchema>;

@@ -23,10 +23,19 @@ const GROUPS: CommandGroup[] = [
 
 export interface MenuBarProps {
   context: Partial<CommandContext>;
+  /** Anzeige des Speicherzustands (Autosave, Phase 1.7). */
+  saveState?: 'gespeichert' | 'ungespeichert' | 'speichert' | 'fehler';
 }
 
 /** Menüleiste: jeder Befehl ist hier, im Kontextmenü und per Tastatur erreichbar. */
-export function MenuBar({ context: extra }: MenuBarProps) {
+const SAVE_LABEL: Record<string, string> = {
+  gespeichert: 'Gespeichert',
+  ungespeichert: 'Nicht gespeichert',
+  speichert: 'Speichert …',
+  fehler: 'Speichern fehlgeschlagen',
+};
+
+export function MenuBar({ context: extra, saveState }: MenuBarProps) {
   // Diese Werte entscheiden, welche Befehle verfügbar sind: die Menüleiste muss
   // sich bei jeder Änderung daran neu zeichnen.
   useSelectionStore((state) => state.ids.length);
@@ -81,8 +90,11 @@ export function MenuBar({ context: extra }: MenuBarProps) {
       </nav>
 
       <div className="menubar-status">
-        <span className={dirty ? 'dirty' : 'saved'}>
-          {dirty ? 'Nicht gespeichert' : 'Gespeichert'}
+        <span
+          className={saveState === 'gespeichert' || (!saveState && !dirty) ? 'saved' : 'dirty'}
+          data-testid="save-state"
+        >
+          {saveState ? SAVE_LABEL[saveState] : dirty ? 'Nicht gespeichert' : 'Gespeichert'}
         </span>
         <span className="zoom-display" data-testid="zoom">
           {Math.round(zoom * 100)} %

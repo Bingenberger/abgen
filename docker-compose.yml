@@ -28,9 +28,12 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: '3000'
+      STORAGE: ${STORAGE:-postgres}
       DATABASE_URL: ${DATABASE_URL:-postgres://abgen:abgen@postgres:5432/abgen}
       ASSET_DIR: /app/data/assets
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
       PDF_SERVICE_URL: ${PDF_SERVICE_URL:-http://pdf:3001}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       RUN_MIGRATIONS: ${RUN_MIGRATIONS:-1}

@@ -1,0 +1,169 @@
+import { newId, type WorksheetDocument } from '@abgen/model';
+import { pagePreviewSvg } from '@abgen/render';
+import type {
+  DocumentRecord,
+  DocumentRepository,
+  DocumentSummary,
+  RevisionSummary,
+  SessionRecord,
+  Storage,
+  UserRecord,
+  UserRepository,
+} from './types.js';
+
+/**
+ * Speicher im Arbeitsspeicher – für Tests und für `STORAGE=memory` beim
+ * Ausprobieren ohne Datenbank. Nach einem Neustart ist alles weg.
+ */
+export function createMemoryStorage(): Storage {
+  const users = new Map<string, UserRecord>();
+  const sessions = new Map<string, SessionRecord>();
+  const documents = new Map<string, DocumentRecord>();
+  const revisions = new Map<
+    string,
+    { revision: number; createdAt: Date; body: WorksheetDocument }[]
+  >();
+
+  const userRepository: UserRepository = {
+    countUsers: async () => users.size,
+    findUserByEmail: async (email) =>
+      [...users.values()].find((user) => user.email === email.toLowerCase()) ?? null,
+    findUserById: async (id) => users.get(id) ?? null,
+    createUser: async (user) => {
+      const record: UserRecord = {
+        ...user,
+        email: user.email.toLowerCase(),
+        createdAt: new Date(),
+      };
+      users.set(record.id, record);
+      return record;
+    },
+    createSession: async (session) => {
+      sessions.set(session.tokenHash, session);
+    },
+    findSession: async (tokenHash) => sessions.get(tokenHash) ?? null,
+    deleteSession: async (tokenHash) => {
+      sessions.delete(tokenHash);
+    },
+    deleteExpiredSessions: async (now) => {
+      let removed = 0;
+      for (const [hash, session] of sessions) {
+        if (session.expiresAt <= now) {
+          sessions.delete(hash);
+          removed += 1;
+        }
+      }
+      return removed;
+    },
+  };
+
+  const summarize = (record: DocumentRecord): DocumentSummary => ({
+    id: record.id,
+    title: record.title,
+    output: record.output,
+    tags: record.tags,
+    updatedAt: record.updatedAt,
+    revision: record.revision,
+    preview: record.preview,
+  });
+
+  const documentRepository: DocumentRepository = {
+    list: async (ownerId, options = {}) => {
+      const query = options.query?.trim().toLowerCase();
+      return [...documents.values()]
+        .filter((record) => record.ownerId === ownerId)
+        .filter((record) =>
+          !query
+            ? true
+            : record.title.toLowerCase().includes(query) ||
+              record.tags.some((tag) => tag.toLowerCase().includes(query)),
+        )
+        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+        .slice(0, options.limit ?? 100)
+        .map(summarize);
+    },
+
+    get: async (ownerId, id) => {
+      const record = documents.get(id);
+      return record && record.ownerId === ownerId ? record : null;
+    },
+
+    create: async (ownerId, body) => {
+      const id = newId();
+      const record: DocumentRecord = {
+        id,
+        ownerId,
+        title: body.meta.title,
+        output: body.setup.output,
+        tags: body.meta.tags,
+        updatedAt: new Date(),
+        revision: 1,
+        preview: pagePreviewSvg(body),
+        body,
+      };
+      documents.set(id, record);
+      revisions.set(id, [{ revision: 1, createdAt: record.updatedAt, body }]);
+      return record;
+    },
+
+    update: async (ownerId, id, body) => {
+      const existing = documents.get(id);
+      if (!existing || existing.ownerId !== ownerId) return null;
+      const revision = existing.revision + 1;
+      const record: DocumentRecord = {
+        ...existing,
+        title: body.meta.title,
+        output: body.setup.output,
+        tags: body.meta.tags,
+        updatedAt: new Date(),
+        revision,
+        preview: pagePreviewSvg(body),
+        body,
+      };
+      documents.set(id, record);
+      revisions.set(id, [
+        ...(revisions.get(id) ?? []),
+        { revision, createdAt: record.updatedAt, body },
+      ]);
+      return record;
+    },
+
+    remove: async (ownerId, id) => {
+      const existing = documents.get(id);
+      if (!existing || existing.ownerId !== ownerId) return false;
+      documents.delete(id);
+      revisions.delete(id);
+      return true;
+    },
+
+    revisions: async (ownerId, id): Promise<RevisionSummary[]> => {
+      const record = documents.get(id);
+      if (!record || record.ownerId !== ownerId) return [];
+      return (revisions.get(id) ?? [])
+        .map((entry) => ({
+          revision: entry.revision,
+          createdAt: entry.createdAt,
+          title: entry.body.meta.title,
+        }))
+        .sort((a, b) => b.revision - a.revision);
+    },
+
+    revision: async (ownerId, id, revision) => {
+      const record = documents.get(id);
+      if (!record || record.ownerId !== ownerId) return null;
+      return (revisions.get(id) ?? []).find((entry) => entry.revision === revision)?.body ?? null;
+    },
+  };
+
+  return {
+    users: userRepository,
+    documents: documentRepository,
+    ping: async () => true,
+    close: async () => {
+      users.clear();
+      sessions.clear();
+      documents.clear();
+      revisions.clear();
+    },
+  };
+}

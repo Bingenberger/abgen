@@ -1229,3 +1229,105 @@ button.link {
   padding: 0 0.4rem;
   font-size: 0.75rem;
 }
+
+/* --- Kontoverwaltung (Vorgabe V5) --- */
+
+.accounts {
+  padding: 1.5rem;
+  overflow: auto;
+}
+
+.accounts h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+
+.account-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.account-form .field {
+  margin: 0;
+  min-width: 12rem;
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.account-table th,
+.account-table td {
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.account-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.account-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.account-actions button {
+  min-height: 2.2rem;
+  font-size: 0.8rem;
+}
+
+.handover {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: #fdf3d3;
+  border: 1px solid #e0c97a;
+  border-radius: 8px;
+  color: #3f3a2a;
+}
+
+.handover code {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.handle-tail::after {
+  border-radius: 50%;
+  border-color: #c0392b;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.grid-cell-hit {
+  position: absolute;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.grid-cell-hit:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}

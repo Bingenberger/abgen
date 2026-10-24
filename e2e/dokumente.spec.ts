@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 import {
   expectValue,
   freshEmail,
-  openLoginForm,
-  openRegisterForm,
   insertField,
+  loginAs,
   openNewDocument,
+  openRegisterForm,
   setShape,
   signIn,
   TEST_PASSWORD,
@@ -21,30 +21,24 @@ test.describe('Konten', () => {
     await page.reload();
 
     await openRegisterForm(page);
-    await page.getByLabel('Name').fill('Frau Berger');
-    await page.getByLabel('E-Mail').fill(email);
-    await page.getByLabel('Passwort').fill(TEST_PASSWORD);
-    await page.getByRole('button', { name: 'Konto anlegen' }).click();
+    const form = page.locator('form[aria-label="Konto anlegen"]');
+    await form.getByLabel('Name').fill('Frau Berger');
+    await form.getByLabel('E-Mail').fill(email);
+    await form.getByLabel('Passwort', { exact: true }).fill(TEST_PASSWORD);
+    await form.getByRole('button', { name: 'Konto anlegen' }).click();
 
     await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
     await expect(page.getByText('Frau Berger')).toBeVisible();
 
     await page.getByRole('button', { name: 'Abmelden' }).click();
-    await openLoginForm(page);
-
-    await page.getByLabel('E-Mail').fill(email);
-    await page.getByLabel('Passwort').fill(TEST_PASSWORD);
-    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    await loginAs(page, email, TEST_PASSWORD);
     await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
   });
 
   test('weist falsche Zugangsdaten verständlich ab', async ({ page }) => {
     const email = await signIn(page);
     await page.getByRole('button', { name: 'Abmelden' }).click();
-    await openLoginForm(page);
-    await page.getByLabel('E-Mail').fill(email);
-    await page.getByLabel('Passwort').fill('falsch-falsch-falsch');
-    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    await loginAs(page, email, 'falsch-falsch-falsch');
     await expect(page.getByRole('alert')).toHaveText('E-Mail-Adresse oder Passwort stimmt nicht.');
   });
 

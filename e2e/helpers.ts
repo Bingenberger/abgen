@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { ADMIN_EMAIL, ADMIN_PASSWORD } from './global-setup.js';
 
 /** mm → px bei 96 dpi (Zoom 100 %). */
 export const PX_PER_MM = 96 / 25.4;
@@ -17,7 +18,7 @@ export async function signIn(page: Page, email = freshEmail()): Promise<string> 
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   const response = await page.request.post('/api/auth/register', {
-    data: { email, password: TEST_PASSWORD, displayName: 'Testlehrkraft' },
+    data: { email, password: TEST_PASSWORD, displayName: `Testlehrkraft ${email.split('@')[0]}` },
   });
   expect(response.status(), await response.text()).toBe(201);
   await page.goto('/');
@@ -68,7 +69,7 @@ export async function readShape(page: Page) {
 }
 
 export async function setShape(page: Page, label: string, mm: number): Promise<void> {
-  const field = page.locator('.properties').getByLabel(`${label} in mm`);
+  const field = page.locator('.properties').getByLabel(`${label} in mm`, { exact: true });
   await field.fill(String(mm).replace('.', ','));
   await field.blur();
 }
@@ -172,9 +173,9 @@ export async function expectValue(
   value: number,
 ): Promise<void> {
   const unit = label === 'Drehung' ? '°' : 'mm';
-  await expect(page.locator('.properties').getByLabel(`${label} in ${unit}`)).toHaveValue(
-    String(Math.round(value * 10) / 10).replace('.', ','),
-  );
+  await expect(
+    page.locator('.properties').getByLabel(`${label} in ${unit}`, { exact: true }),
+  ).toHaveValue(String(Math.round(value * 10) / 10).replace('.', ','));
 }
 
 /** Anmeldeformular auf „Konto anlegen“ bringen (je nach Instanzzustand). */
@@ -286,4 +287,26 @@ export async function uploadTestImage(page: Page, name = 'Testbild') {
   expect([200, 201], await response.text()).toContain(response.status());
   const body = (await response.json()) as { asset: Record<string, unknown> };
   return body.asset;
+}
+
+/** Mit E-Mail und Passwort anmelden (Formular eindeutig angesprochen). */
+export async function loginAs(page: Page, email: string, password: string): Promise<void> {
+  await openLoginForm(page);
+  const form = page.locator('form[aria-label="Anmelden"]');
+  await form.getByLabel('E-Mail').fill(email);
+  await form.getByLabel('Passwort', { exact: true }).fill(password);
+  await form.getByRole('button', { name: 'Anmelden', exact: true }).click();
+}
+
+/** Als Instanzbetreuung anmelden (Konten, Vorgabe V5). */
+export async function signInAsAdmin(page: Page): Promise<string> {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  const response = await page.request.post('/api/auth/login', {
+    data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD },
+  });
+  expect(response.status(), await response.text()).toBe(200);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
+  return ADMIN_EMAIL;
 }

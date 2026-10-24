@@ -117,6 +117,22 @@ test.describe('2.2 Sprechblase', () => {
     await expect(page.locator('.item-bubble svg path').first()).toHaveAttribute('d', /L 30 /);
   });
 
+  test('verschiebt die Spitze mit dem Anfasser', async ({ page }) => {
+    await insertTool(page, 'Sprechblase');
+    await setShape(page, 'X', 20);
+    await setShape(page, 'Y', 20);
+    const handle = page.getByRole('button', { name: 'Spitze der Sprechblase verschieben' });
+    const box = (await handle.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 20 * PX_PER_MM, box.y + box.height / 2, {
+      steps: 6,
+    });
+    await page.mouse.up();
+    const tail = await page.locator('.properties').getByLabel('Spitze X in mm').inputValue();
+    expect(Number.parseFloat(tail.replace(',', '.'))).toBeCloseTo(31, 0);
+  });
+
   test('wird zur Gedankenwolke', async ({ page }) => {
     await insertTool(page, 'Sprechblase');
     await page.locator('.properties').getByLabel('Blase').selectOption('thought');
@@ -173,6 +189,18 @@ test.describe('2.8 Karofeld', () => {
     await page.getByLabel('Zeichen (ein Zeichen je Kästchen, je Zeile)').fill('12+3\n 45');
     await expect(page.locator('.item-grid svg text')).toHaveCount(6);
     await expect(page.locator('.item-grid svg text').first()).toHaveText('1');
+  });
+
+  test('setzt Punkte mit einem Klick ins Kästchen', async ({ page }) => {
+    await insertTool(page, 'Karofeld');
+    const cell = page.locator('.grid-cell-hit[data-cell="0:1"]');
+    await cell.click();
+    await expect(page.locator('.item-grid svg rect[fill="#1f5fbf"]')).toHaveCount(1);
+    await cell.click();
+    // Zweiter Klick: durchgestrichen
+    await expect(page.locator('.item-grid svg g line')).toHaveCount(2);
+    await cell.click();
+    await expect(page.locator('.item-grid svg g line')).toHaveCount(0);
   });
 
   test('zeichnet Lösungsstrich und dicken Rand', async ({ page }) => {
@@ -235,6 +263,9 @@ test.describe('2.5 Tabelle', () => {
     await cell.click();
     await expect(cell).toHaveClass(/is-marked/);
     await cell.dblclick();
+    const editor = page.locator('.cell-editor .ProseMirror');
+    await expect(editor).toBeVisible();
+    await editor.click();
     await page.keyboard.type('Tier');
     await page.keyboard.press('Escape');
     await expect(page.locator('.item-table td').first()).toContainText('Tier');

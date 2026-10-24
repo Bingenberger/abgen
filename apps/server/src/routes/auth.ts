@@ -46,10 +46,13 @@ export async function currentUser(
   return storage.users.findUserById(session.userId);
 }
 
-const publicUser = (user: UserRecord) => ({
+export const publicUser = (user: UserRecord) => ({
   id: user.id,
   email: user.email,
   displayName: user.displayName,
+  role: user.role,
+  mustChangePassword: user.mustChangePassword,
+  active: user.active,
 });
 
 /**
@@ -115,6 +118,10 @@ export const authRoutes =
         email: parsed.data.email,
         displayName: parsed.data.displayName,
         passwordHash: await hashPassword(parsed.data.password),
+        // Das erste Konto betreut die Instanz (Vorgabe V5).
+        role: count === 0 ? 'admin' : 'teacher',
+        mustChangePassword: false,
+        active: true,
       });
       const token = await startSession(user.id);
       return reply
@@ -132,6 +139,12 @@ export const authRoutes =
       }
       const user = await storage.users.findUserByEmail(parsed.data.email);
       const valid = user ? await verifyPassword(user.passwordHash, parsed.data.password) : false;
+      if (user && valid && !user.active) {
+        return reply.status(403).send({
+          error: 'Konto gesperrt',
+          message: 'Dieses Konto ist deaktiviert. Bitte an die Betreuung der Instanz wenden.',
+        });
+      }
       if (!user || !valid) {
         return reply.status(401).send({
           error: 'Anmeldung fehlgeschlagen',
@@ -146,6 +159,26 @@ export const authRoutes =
       const token = request.cookies[SESSION_COOKIE];
       if (token) await storage.users.deleteSession(hashToken(token));
       return reply.clearCookie(SESSION_COOKIE, { path: '/' }).send({ ok: true });
+    });
+
+    /** Eigenes Passwort ändern (auch nach dem Zurücksetzen). */
+    app.post('/api/auth/password', async (request, reply) => {
+      const user = await currentUser(request, storage);
+      if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
+      const parsed = z
+        .object({ current: z.string().min(1), next: z.string().min(1) })
+        .safeParse(request.body);
+      if (!parsed.success) return reply.status(400).send({ error: 'Angaben unvollständig' });
+      if (!(await verifyPassword(user.passwordHash, parsed.data.current))) {
+        return reply.status(401).send({
+          error: 'Passwort falsch',
+          message: 'Das bisherige Passwort stimmt nicht.',
+        });
+      }
+      const problem = checkPassword(parsed.data.next);
+      if (problem) return reply.status(400).send({ error: 'Passwort zu kurz', message: problem });
+      await storage.users.setPassword(user.id, await hashPassword(parsed.data.next), false);
+      return { ok: true };
     });
 
     app.get('/api/auth/state', async () => ({

@@ -22,7 +22,7 @@ const distanceOf = (a: { x: number; y: number }, b: { x: number; y: number }) =>
 
 export interface PinchZoomOptions {
   /** Art des laufenden Zeigervorgangs. */
-  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | null;
+  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | 'tail' | null;
   /** Ein begonnenes Auswahlrechteck abbrechen, wenn die Geste übernimmt. */
   cancelDrag(): void;
 }

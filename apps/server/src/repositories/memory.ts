@@ -34,6 +34,8 @@ export function createMemoryStorage(): Storage {
 
   const userRepository: UserRepository = {
     countUsers: async () => users.size,
+    listUsers: async () =>
+      [...users.values()].sort((a, b) => a.displayName.localeCompare(b.displayName, 'de-DE')),
     findUserByEmail: async (email) =>
       [...users.values()].find((user) => user.email === email.toLowerCase()) ?? null,
     findUserById: async (id) => users.get(id) ?? null,
@@ -45,6 +47,26 @@ export function createMemoryStorage(): Storage {
       };
       users.set(record.id, record);
       return record;
+    },
+    updateUser: async (id, patch) => {
+      const record = users.get(id);
+      if (!record) return null;
+      const next: UserRecord = {
+        ...record,
+        ...patch,
+        ...(patch.email ? { email: patch.email.toLowerCase() } : {}),
+      };
+      users.set(id, next);
+      return next;
+    },
+    setPassword: async (id, passwordHash, mustChangePassword) => {
+      const record = users.get(id);
+      if (record) users.set(id, { ...record, passwordHash, mustChangePassword });
+    },
+    deleteSessionsForUser: async (userId) => {
+      for (const [hash, session] of sessions) {
+        if (session.userId === userId) sessions.delete(hash);
+      }
     },
     createSession: async (session) => {
       sessions.set(session.tokenHash, session);

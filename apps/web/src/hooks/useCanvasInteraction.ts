@@ -25,7 +25,7 @@ import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
-import { applyRects, expandGroups, moveGuide } from '../state/actions.js';
+import { applyRects, expandGroups, moveGuide, setBubbleTail } from '../state/actions.js';
 import { baselineOf, itemRect } from '../state/items.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
@@ -76,7 +76,8 @@ type Drag =
       guideId: string;
       axis: 'horizontal' | 'vertical';
       key: string;
-    };
+    }
+  | { kind: 'tail'; pointerId: number; itemId: string; key: string };
 
 export interface CanvasInteraction {
   /** Zeigerereignis auf einem Feld. */
@@ -85,6 +86,8 @@ export interface CanvasInteraction {
   onHandlePointerDown(event: ReactPointerEvent, handle: ResizeHandle, item: Item): void;
   /** Zeigerereignis auf dem Dreh-Griff. */
   onRotatePointerDown(event: ReactPointerEvent, item: Item): void;
+  /** Zeigerereignis auf der Spitze einer Sprechblase (Phase 2.2). */
+  onTailPointerDown(event: ReactPointerEvent, item: Item): void;
   /** Zeigerereignis auf einer Layoutlinie. */
   onGuidePointerDown(
     event: ReactPointerEvent,
@@ -101,7 +104,7 @@ export interface CanvasInteraction {
   /** Läuft gerade ein Zeigervorgang (Verschieben, Skalieren, Drehen, Auswahl)? */
   isDragging(): boolean;
   /** Art des laufenden Vorgangs, für den Zoom mit zwei Fingern. */
-  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | null;
+  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | 'tail' | null;
   /** Bildschirmkoordinaten in Feldkoordinaten (mm) umrechnen. */
   toContentMm(clientX: number, clientY: number): Point | null;
   /** Laufenden Vorgang abbrechen (z. B. wenn eine Pinch-Geste übernimmt). */
@@ -272,6 +275,20 @@ export function useCanvasInteraction({
     useOverlayStore.getState().begin('rotate');
   };
 
+  const onTailPointerDown: CanvasInteraction['onTailPointerDown'] = (event, item) => {
+    const point = toContentMm(event.clientX, event.clientY);
+    if (!point || item.locked || item.type !== 'bubble') return;
+    event.stopPropagation();
+    beginPointer(event);
+    drag.current = {
+      kind: 'tail',
+      pointerId: event.pointerId,
+      itemId: item.id,
+      key: nextKey('tail'),
+    };
+    useOverlayStore.getState().begin('move');
+  };
+
   const onGuidePointerDown: CanvasInteraction['onGuidePointerDown'] = (event, guide) => {
     const point = toContentMm(event.clientX, event.clientY);
     if (!point) return;
@@ -398,6 +415,23 @@ export function useCanvasInteraction({
       return;
     }
 
+    if (current.kind === 'tail') {
+      const item = itemsOnPage(document_, pageIndex).find(
+        (candidate) => candidate.id === current.itemId,
+      );
+      if (item && item.type === 'bubble') {
+        setBubbleTail(
+          current.itemId,
+          {
+            x: Math.round((point.x - item.x) * 10) / 10,
+            y: Math.round((point.y - item.y) * 10) / 10,
+          },
+          current.key,
+        );
+      }
+      return;
+    }
+
     if (current.kind === 'guide') {
       const position = current.axis === 'vertical' ? point.x : point.y;
       moveGuide(current.guideId, position, current.key);
@@ -448,6 +482,7 @@ export function useCanvasInteraction({
     onItemPointerDown,
     onHandlePointerDown,
     onRotatePointerDown,
+    onTailPointerDown,
     onGuidePointerDown,
     onSheetPointerDown,
     onPointerMove,

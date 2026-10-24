@@ -32,6 +32,33 @@ function userRepository(db: Database): UserRepository {
       return row?.count ?? 0;
     },
 
+    listUsers: async () => {
+      const rows = await db.select().from(users).orderBy(users.displayName);
+      return rows.map(toUser);
+    },
+
+    updateUser: async (id, patch) => {
+      const [row] = await db
+        .update(users)
+        .set({
+          ...(patch.displayName !== undefined ? { displayName: patch.displayName } : {}),
+          ...(patch.email !== undefined ? { email: patch.email.toLowerCase() } : {}),
+          ...(patch.role !== undefined ? { role: patch.role } : {}),
+          ...(patch.active !== undefined ? { active: patch.active } : {}),
+        })
+        .where(eq(users.id, id))
+        .returning();
+      return row ? toUser(row) : null;
+    },
+
+    setPassword: async (id, passwordHash, mustChangePassword) => {
+      await db.update(users).set({ passwordHash, mustChangePassword }).where(eq(users.id, id));
+    },
+
+    deleteSessionsForUser: async (userId) => {
+      await db.delete(sessions).where(eq(sessions.userId, userId));
+    },
+
     findUserByEmail: async (email) => {
       const [row] = await db.select().from(users).where(eq(users.email, email.toLowerCase()));
       return row ? toUser(row) : null;
@@ -50,6 +77,9 @@ function userRepository(db: Database): UserRepository {
           email: user.email.toLowerCase(),
           displayName: user.displayName,
           passwordHash: user.passwordHash,
+          role: user.role,
+          mustChangePassword: user.mustChangePassword,
+          active: user.active,
         })
         .returning();
       return toUser(row!);
@@ -93,6 +123,9 @@ function toUser(row: typeof users.$inferSelect): UserRecord {
     email: row.email,
     displayName: row.displayName,
     passwordHash: row.passwordHash,
+    role: row.role === 'admin' ? 'admin' : 'teacher',
+    mustChangePassword: row.mustChangePassword,
+    active: row.active,
     createdAt: row.createdAt,
   };
 }

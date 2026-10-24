@@ -4,6 +4,10 @@ export interface ApiUser {
   id: string;
   email: string;
   displayName: string;
+  /** `admin` betreut die Instanz und verwaltet Konten (Vorgabe V5). */
+  role: 'admin' | 'teacher';
+  mustChangePassword: boolean;
+  active: boolean;
 }
 
 export interface AuthState {
@@ -78,6 +82,32 @@ export const api = {
     }),
 
   logout: () => request<{ ok: true }>('/auth/logout', { method: 'POST' }),
+
+  changePassword: (current: string, next: string) =>
+    request<{ ok: true }>('/auth/password', {
+      method: 'POST',
+      body: JSON.stringify({ current, next }),
+    }),
+
+  listUsers: () => request<{ users: ApiUser[] }>('/users'),
+
+  createUser: (email: string, displayName: string, role: 'admin' | 'teacher') =>
+    request<{ user: ApiUser; password: string }>('/users', {
+      method: 'POST',
+      body: JSON.stringify({ email, displayName, role }),
+    }),
+
+  updateUser: (
+    id: string,
+    patch: Partial<Pick<ApiUser, 'displayName' | 'email' | 'role' | 'active'>>,
+  ) =>
+    request<{ user: ApiUser }>(`/users/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    }),
+
+  resetPassword: (id: string) =>
+    request<{ password: string; user: ApiUser }>(`/users/${id}/password`, { method: 'POST' }),
 
   listDocuments: (query?: string) =>
     request<{ documents: DocumentSummary[] }>(

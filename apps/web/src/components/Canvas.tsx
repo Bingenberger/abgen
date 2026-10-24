@@ -8,7 +8,7 @@ import {
   PageFrameView,
   type RenderContext,
 } from '@abgen/render';
-import type { TableItem as TableItemType } from '@abgen/model';
+import type { GridItem as GridItemType, TableItem as TableItemType } from '@abgen/model';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -23,6 +23,7 @@ import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
 import { TextEditor, type EditableTextItem } from './TextEditor.js';
 import { TableOverlay } from './TableOverlay.js';
+import { GridOverlay } from './GridOverlay.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
 import { GuideOverlay } from './GuideOverlay.js';
 import { ContextMenu } from './ContextMenu.js';
@@ -241,6 +242,16 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
 
               {index === pageIndex
                 ? page.items
+                    .filter((item) => item.type === 'grid' && selectedIds.includes(item.id))
+                    .map((item) => (
+                      <div key={`grid-${item.id}`} style={itemStyle(item)} className="table-layer">
+                        <GridOverlay item={item as GridItemType} />
+                      </div>
+                    ))
+                : null}
+
+              {index === pageIndex
+                ? page.items
                     .filter((item) => item.type === 'table' && selectedIds.includes(item.id))
                     .map((item) => (
                       <div key={`tbl-${item.id}`} style={itemStyle(item)} className="table-layer">
@@ -257,6 +268,7 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                   rotationHint={rotationHint}
                   onHandlePointerDown={interaction.onHandlePointerDown}
                   onRotatePointerDown={interaction.onRotatePointerDown}
+                  onTailPointerDown={interaction.onTailPointerDown}
                 />
               ) : null}
             </PageSheet>

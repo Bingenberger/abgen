@@ -6,11 +6,13 @@ import { loadPersonalDictionary, useSpellStore } from './state/spellStore.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { DocumentListView } from './views/DocumentListView.js';
 import { PrintView, type PrintVariant } from './views/PrintView.js';
+import { AccountsView } from './views/AccountsView.js';
+import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
 import { EditorView } from './views/EditorView.js';
 import { FontsView } from './views/FontsView.js';
 import { LoginView } from './views/LoginView.js';
 
-type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften';
+type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften' | 'konten';
 
 /** Druckansicht über die Adresse: `?druck=<id>&variante=loesung`. */
 function printRequest(): { documentId: string; variant: PrintVariant } | null {
@@ -29,6 +31,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>('laden');
   const [user, setUser] = useState<ApiUser | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const autosave = useAutosave(screen === 'editor' && !print);
 
   const openDocument = useCallback(async (id: string) => {
@@ -58,6 +61,7 @@ export function App() {
       .then(async (result) => {
         if (cancelled) return;
         setUser(result.user);
+        if (result.user.mustChangePassword) setPasswordOpen(true);
         const id = lastDocumentId();
         if (id) await openDocument(id);
         else setScreen('liste');
@@ -108,11 +112,23 @@ export function App() {
             >
               Schriften
             </button>
+            {user.role === 'admin' ? (
+              <button
+                type="button"
+                aria-current={screen === 'konten'}
+                onClick={() => setScreen('konten')}
+              >
+                Konten
+              </button>
+            ) : null}
           </nav>
         ) : null}
         {user ? (
           <p className="account">
             <span>{user.displayName}</span>
+            <button type="button" className="link" onClick={() => setPasswordOpen(true)}>
+              Passwort
+            </button>
             <button type="button" className="link" onClick={() => void signOut()}>
               Abmelden
             </button>
@@ -132,6 +148,7 @@ export function App() {
         <LoginView
           onSignedIn={(signedIn) => {
             setUser(signedIn);
+            if (signedIn.mustChangePassword) setPasswordOpen(true);
             setScreen('liste');
           }}
         />
@@ -155,6 +172,20 @@ export function App() {
       ) : null}
 
       {screen === 'schriften' ? <FontsView /> : null}
+
+      {screen === 'konten' && user?.role === 'admin' ? <AccountsView me={user} /> : null}
+
+      <ChangePasswordDialog
+        open={passwordOpen}
+        {...(user?.mustChangePassword ? { required: true } : {})}
+        onClose={() => {
+          if (!user?.mustChangePassword) setPasswordOpen(false);
+        }}
+        onChanged={() => {
+          setUser((current) => (current ? { ...current, mustChangePassword: false } : current));
+          setPasswordOpen(false);
+        }}
+      />
     </div>
   );
 }

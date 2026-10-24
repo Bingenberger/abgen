@@ -11,6 +11,7 @@ import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
 import { assetRoutes, MAX_IMAGE_BYTES } from './routes/assets.js';
 import { dictionaryRoutes } from './routes/dictionary.js';
+import { userRoutes } from './routes/users.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
@@ -61,6 +62,7 @@ export async function buildApp({
   await app.register(documentRoutes({ storage }));
   await app.register(assetRoutes({ storage }));
   await app.register(dictionaryRoutes({ storage }));
+  await app.register(userRoutes({ storage }));
 
   // Nur selbst angelegte Speicher wieder schließen; übergebene gehören dem Aufrufer.
   if (!provided) {

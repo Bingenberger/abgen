@@ -1,11 +1,18 @@
 import type { WorksheetDocument } from '@abgen/model';
 import type { FileStore } from '../assets/store.js';
 
+export type UserRole = 'admin' | 'teacher';
+
 export interface UserRecord {
   id: string;
   email: string;
   displayName: string;
   passwordHash: string;
+  /** `admin` betreut die Instanz und verwaltet Konten (Vorgabe V5). */
+  role: UserRole;
+  /** Nach dem Zurücksetzen ist ein neues Passwort nötig. */
+  mustChangePassword: boolean;
+  active: boolean;
   createdAt: Date;
 }
 
@@ -70,9 +77,16 @@ export interface ListOptions {
 /** Zugriff auf Konten und Sitzungen. */
 export interface UserRepository {
   countUsers(): Promise<number>;
+  listUsers(): Promise<UserRecord[]>;
   findUserByEmail(email: string): Promise<UserRecord | null>;
   findUserById(id: string): Promise<UserRecord | null>;
   createUser(user: Omit<UserRecord, 'createdAt'>): Promise<UserRecord>;
+  updateUser(
+    id: string,
+    patch: Partial<Pick<UserRecord, 'displayName' | 'email' | 'role' | 'active'>>,
+  ): Promise<UserRecord | null>;
+  setPassword(id: string, passwordHash: string, mustChangePassword: boolean): Promise<void>;
+  deleteSessionsForUser(userId: string): Promise<void>;
   createSession(session: SessionRecord): Promise<void>;
   findSession(tokenHash: string): Promise<SessionRecord | null>;
   deleteSession(tokenHash: string): Promise<void>;

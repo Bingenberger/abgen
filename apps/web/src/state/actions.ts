@@ -288,6 +288,27 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Spitze einer Sprechblase setzen (Phase 2.2). */
+export function setBubbleTail(
+  id: string,
+  tail: { x: number; y: number },
+  coalesceKey?: string,
+): void {
+  const { pageIndex } = selection();
+  editor().apply(
+    'Spitze verschieben',
+    (draft) => {
+      const item = draft.pages[pageIndex]?.items.find((candidate) => candidate.id === id);
+      if (!item || item.locked || item.type !== 'bubble') return;
+      item.tail = {
+        x: Math.min(Math.max(tail.x, 0), item.width),
+        y: Math.min(Math.max(tail.y, 0), item.height * 2),
+      };
+    },
+    coalesceKey ? { coalesceKey } : undefined,
+  );
+}
+
 export function setItemProperty<K extends keyof Item>(
   ids: readonly string[],
   key: K,

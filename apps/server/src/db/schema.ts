@@ -19,6 +19,12 @@ export const users = pgTable(
     email: text().notNull(),
     passwordHash: text().notNull(),
     displayName: text().notNull(),
+    /** `admin` betreut die Instanz und verwaltet Konten (Vorgabe V5). */
+    role: text().notNull().default('teacher'),
+    /** Nach dem Zurücksetzen muss das Passwort geändert werden. */
+    mustChangePassword: boolean().notNull().default(false),
+    /** Deaktivierte Konten können sich nicht anmelden. */
+    active: boolean().notNull().default(true),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [uniqueIndex('users_email_key').on(table.email)],

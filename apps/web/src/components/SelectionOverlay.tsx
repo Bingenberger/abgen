@@ -26,6 +26,8 @@ export interface SelectionOverlayProps {
   rotationHint: number | null;
   onHandlePointerDown(event: ReactPointerEvent, handle: ResizeHandle, item: Item): void;
   onRotatePointerDown(event: ReactPointerEvent, item: Item): void;
+  /** Spitze einer Sprechblase ziehen (Phase 2.2). */
+  onTailPointerDown?(event: ReactPointerEvent, item: Item): void;
 }
 
 const HANDLE_CURSOR: Record<ResizeHandle, string> = {
@@ -50,6 +52,7 @@ export function SelectionOverlay({
   rotationHint,
   onHandlePointerDown,
   onRotatePointerDown,
+  onTailPointerDown,
 }: SelectionOverlayProps) {
   const coarse = useCoarsePointer();
   if (items.length === 0 || !hull) return null;
@@ -70,11 +73,12 @@ export function SelectionOverlay({
     1;
 
   return (
-    <div className="selection-layer" aria-hidden="true">
+    <div className="selection-layer">
       {items.map((item) => (
         <div
           key={item.id}
           className="selection-outline"
+          aria-hidden="true"
           style={{
             left: cssMm(item.x),
             top: cssMm(item.y),
@@ -89,6 +93,7 @@ export function SelectionOverlay({
       {items.length > 1 ? (
         <div
           className="selection-hull"
+          aria-hidden="true"
           style={{
             left: cssMm(hull.x),
             top: cssMm(hull.y),
@@ -140,9 +145,26 @@ export function SelectionOverlay({
         />
       ) : null}
 
+      {single && single.type === 'bubble' && !locked ? (
+        <button
+          type="button"
+          className="handle handle-tail"
+          style={{
+            left: cssMm(single.x + single.tail.x),
+            top: cssMm(single.y + single.tail.y),
+            width: `${touch}px`,
+            height: `${touch}px`,
+            ['--handle-size' as string]: `${visual}px`,
+          }}
+          aria-label="Spitze der Sprechblase verschieben"
+          onPointerDown={(event) => onTailPointerDown?.(event, single)}
+        />
+      ) : null}
+
       {rotationHint !== null ? (
         <span
           className="rotation-hint"
+          aria-hidden="true"
           style={{ left: cssMm(rect.x + rect.width / 2), top: cssMm(rect.y - 12) }}
         >
           {rotationHint.toFixed(0)}°

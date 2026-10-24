@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { createDocument, PAGE_SIZES } from '@abgen/model';
-import { boundingBox, contentBox, fitZoom, itemRectOnSheet, sheetSize } from './geometry.js';
+import {
+  boundingBox,
+  clampZoom,
+  contentBox,
+  fitZoom,
+  hitTest,
+  itemRectOnSheet,
+  marqueeHits,
+  nextZoomStep,
+  normalizeRect,
+  rotatedBounds,
+  sheetSize,
+  ZOOM_MAX,
+  ZOOM_MIN,
+} from './geometry.js';
 import { cssMm, mmToPx, ptToMm, pxToMm } from './units.js';
 
 const setup = createDocument({ seed: 1, now: new Date(0) }).setup;
@@ -69,5 +83,64 @@ describe('Einheiten', () => {
 
   it('schreibt CSS-Längen in mm', () => {
     expect(cssMm(12.345)).toBe('12.3mm');
+  });
+});
+
+describe('Treffer und Auswahlrechteck', () => {
+  const rect = { x: 10, y: 10, width: 40, height: 20 };
+
+  it('erkennt Treffer in einem ungedrehten Feld', () => {
+    expect(hitTest({ x: 20, y: 15 }, rect)).toBe(true);
+    expect(hitTest({ x: 5, y: 15 }, rect)).toBe(false);
+  });
+
+  it('erkennt Treffer in einem gedrehten Feld', () => {
+    // 90° gedreht: das Feld ist nun 20 mm breit und 40 mm hoch um dieselbe Mitte.
+    expect(hitTest({ x: 30, y: 5 }, rect, 90)).toBe(true);
+    expect(hitTest({ x: 12, y: 15 }, rect, 90)).toBe(false);
+  });
+
+  it('berücksichtigt eine Toleranz für Touch', () => {
+    expect(hitTest({ x: 8, y: 15 }, rect, 0, 3)).toBe(true);
+  });
+
+  it('liefert die Hülle eines gedrehten Feldes', () => {
+    const bounds = rotatedBounds(rect, 90);
+    expect(bounds.width).toBeCloseTo(20, 6);
+    expect(bounds.height).toBeCloseTo(40, 6);
+    expect(bounds.x).toBeCloseTo(20, 6);
+    expect(bounds.y).toBeCloseTo(0, 6);
+  });
+
+  it('wählt überschnittene Felder mit dem Auswahlrechteck', () => {
+    const items = [
+      { id: 'a', rect: { x: 0, y: 0, width: 10, height: 10 } },
+      { id: 'b', rect: { x: 50, y: 50, width: 10, height: 10 } },
+    ];
+    expect(marqueeHits({ x: 5, y: 5, width: 60, height: 60 }, items)).toEqual(['a', 'b']);
+    expect(marqueeHits({ x: 5, y: 5, width: 60, height: 60 }, items, 'contain')).toEqual(['b']);
+  });
+
+  it('versteht ein in jede Richtung gezogenes Rechteck', () => {
+    expect(normalizeRect({ x: 30, y: 30, width: -10, height: -20 })).toEqual({
+      x: 20,
+      y: 10,
+      width: 10,
+      height: 20,
+    });
+  });
+});
+
+describe('Zoomstufen', () => {
+  it('bleibt in den Grenzen', () => {
+    expect(clampZoom(100)).toBe(ZOOM_MAX);
+    expect(clampZoom(0)).toBe(ZOOM_MIN);
+  });
+
+  it('springt zur nächsten Stufe', () => {
+    expect(nextZoomStep(1, 1)).toBe(1.25);
+    expect(nextZoomStep(1, -1)).toBe(0.75);
+    expect(nextZoomStep(0.3, -1)).toBe(0.25);
+    expect(nextZoomStep(ZOOM_MAX, 1)).toBe(ZOOM_MAX);
   });
 });

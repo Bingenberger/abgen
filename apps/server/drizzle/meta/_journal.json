@@ -15,6 +15,13 @@
       "when": 1792860130827,
       "tag": "0001_konten",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792861425736,
+      "tag": "0002_erste_betreuung",
+      "breakpoints": true
     }
   ]
 }

@@ -32,9 +32,8 @@ Stand: 24.10.2026
 
 1. **Lizenz der Wörterbücher.** Die Hunspell-Wörterbücher (igerman98) stehen unter GPL-2.0
    oder GPL-3.0 und liegen unverändert neben dem Programm; sie werden zur Laufzeit geladen,
-   nicht eingebunden. igerman98 wird auch unter der OASIS-Lizenz angeboten. **Bitte
-   entscheiden**, ob die GPL-Variante im Schulbetrieb in Ordnung ist oder die OASIS-Variante
-   beschafft werden soll.
+   nicht eingebunden. Der Auftraggeber hat entschieden, es vorerst dabei zu belassen
+   (24.10.2026, siehe `docs/entscheidungen.md`, V6).
 2. **Drei Schriften fehlen weiterhin** (Anhang D): `grundschrift`, `gruschudru-basic`,
    `fibel-nord`.
 3. **Textfluss** setzt gleiche Breite und Schrift in der Kette voraus; der Text wird dafür
@@ -46,8 +45,9 @@ Stand: 24.10.2026
 6. **iPad/Safari** wird weiterhin nur in der CI geprüft (lokal fehlen die Systembibliotheken
    für WebKit); die Touch-Bedienung läuft lokal gegen das Android-Tablet-Profil.
 
-## Fragen an den Auftraggeber
+## Fragen an den Auftraggeber – beantwortet am 24.10.2026
 
-1. **Wörterbuch-Lizenz:** GPL-Variante behalten oder OASIS-Variante beschaffen (Punkt 1)?
-2. **Lineatur-Schriftgröße:** Ohne eigene Angabe füllt die Schrift das Mittelband der
-   Lineatur. Ist das die gewünschte Vorgabe, oder soll die Dokumentschrift gelten?
+1. **Wörterbuch-Lizenz:** bleibt vorerst bei der GPL-Variante (V6).
+2. **Lineatur-Schriftgröße:** Die Schrift füllt weiterhin das Mittelband (V7).
+
+Damit ist Phase 3 ohne offene Rückfragen startbar.

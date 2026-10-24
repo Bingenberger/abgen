@@ -251,3 +251,16 @@ Schulbetrieb stört, lässt sich diese Variante an der Originalquelle beziehen.
 
 Welche Tabellenzellen markiert sind, steht im Auswahl-Store, nicht im Dokument. Gespeichert
 werden nur die Wirkungen (Rahmen, Hintergrund, Verbund).
+
+### V6 – Wörterbücher bleiben vorerst in der GPL-Variante
+
+Die Hunspell-Wörterbücher (igerman98, GPL-2.0 oder GPL-3.0) bleiben wie eingebunden: als
+unveränderte Daten neben dem Programm, zur Laufzeit geladen, mit Lizenzdatei im Verzeichnis
+(siehe E30). Die OASIS-Variante wird vorerst nicht beschafft; falls die GPL später stört,
+genügt ein Austausch der Dateien in `assets/dictionaries/` – der Code bleibt gleich.
+
+### V7 – Lineaturschrift füllt das Mittelband
+
+Ohne eigene Schriftgröße wird die Schrift einer Lineatur so skaliert, dass die
+Kleinbuchstaben das Mittelband ausfüllen (wie im Schulheft). Eine am Feld gesetzte
+Schriftgröße hat weiterhin Vorrang.

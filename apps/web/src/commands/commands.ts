@@ -1,0 +1,437 @@
+import {
+  addPage,
+  alignSelection,
+  clipboardSize,
+  copySelection,
+  cutSelection,
+  deleteSelection,
+  distributeSelection,
+  duplicateSelection,
+  groupSelection,
+  insertPlaceholder,
+  matchSizeSelection,
+  orderSelection,
+  pasteClipboard,
+  removePage,
+  toggleLockSelection,
+  ungroupSelection,
+} from '../state/actions.js';
+import { useEditorStore } from '../state/editorStore.js';
+import { useSelectionStore } from '../state/selectionStore.js';
+import { useViewStore } from '../state/viewStore.js';
+
+export type CommandGroup =
+  'datei' | 'bearbeiten' | 'einfuegen' | 'anordnen' | 'ausrichten' | 'ansicht' | 'hilfe';
+
+export const COMMAND_GROUP_LABEL: Record<CommandGroup, string> = {
+  datei: 'Datei',
+  bearbeiten: 'Bearbeiten',
+  einfuegen: 'Einfügen',
+  anordnen: 'Anordnen',
+  ausrichten: 'Ausrichten und verteilen',
+  ansicht: 'Ansicht',
+  hilfe: 'Hilfe',
+};
+
+export interface CommandContext {
+  selectionCount: number;
+  canUndo: boolean;
+  canRedo: boolean;
+  clipboard: number;
+  pageCount: number;
+  /** Wird vom Editor gesetzt, z. B. um die Hilfe zu öffnen. */
+  openHelp?: () => void;
+  save?: () => void;
+}
+
+export interface Command {
+  id: string;
+  label: string;
+  group: CommandGroup;
+  /** Angezeigtes Kürzel. */
+  shortcut?: string;
+  /**
+   * Weitere Kürzel für dasselbe Befehl. Für den Zoom liegt das angezeigte
+   * Kürzel auf den Zifferntasten ohne Strg, weil Browser Strg+Ziffer und
+   * Strg+Plus für ihren eigenen Zoom abfangen.
+   */
+  aliases?: string[];
+  /** Im Kontextmenü der Zeichenfläche anzeigen. */
+  context?: boolean;
+  enabled(context: CommandContext): boolean;
+  run(context: CommandContext): void;
+}
+
+const always = () => true;
+const hasSelection = (context: CommandContext) => context.selectionCount > 0;
+const hasMultiple = (context: CommandContext) => context.selectionCount > 1;
+const hasThree = (context: CommandContext) => context.selectionCount > 2;
+
+export const COMMANDS: Command[] = [
+  // --- Datei ---
+  {
+    id: 'file.save',
+    label: 'Speichern',
+    group: 'datei',
+    shortcut: 'Mod+S',
+    enabled: (context) => !!context.save,
+    run: (context) => context.save?.(),
+  },
+
+  // --- Bearbeiten ---
+  {
+    id: 'edit.undo',
+    label: 'Rückgängig',
+    group: 'bearbeiten',
+    shortcut: 'Mod+Z',
+    enabled: (context) => context.canUndo,
+    run: () => useEditorStore.getState().undo(),
+  },
+  {
+    id: 'edit.redo',
+    label: 'Wiederherstellen',
+    group: 'bearbeiten',
+    shortcut: 'Mod+Shift+Z',
+    enabled: (context) => context.canRedo,
+    run: () => useEditorStore.getState().redo(),
+  },
+  {
+    id: 'edit.cut',
+    label: 'Ausschneiden',
+    group: 'bearbeiten',
+    shortcut: 'Mod+X',
+    context: true,
+    enabled: hasSelection,
+    run: () => cutSelection(),
+  },
+  {
+    id: 'edit.copy',
+    label: 'Kopieren',
+    group: 'bearbeiten',
+    shortcut: 'Mod+C',
+    context: true,
+    enabled: hasSelection,
+    run: () => copySelection(),
+  },
+  {
+    id: 'edit.paste',
+    label: 'Einfügen',
+    group: 'bearbeiten',
+    shortcut: 'Mod+V',
+    context: true,
+    enabled: (context) => context.clipboard > 0,
+    run: () => pasteClipboard(),
+  },
+  {
+    id: 'edit.duplicate',
+    label: 'Duplizieren',
+    group: 'bearbeiten',
+    shortcut: 'Mod+D',
+    context: true,
+    enabled: hasSelection,
+    run: () => duplicateSelection(),
+  },
+  {
+    id: 'edit.delete',
+    label: 'Löschen',
+    group: 'bearbeiten',
+    shortcut: 'Delete',
+    context: true,
+    enabled: hasSelection,
+    run: () => deleteSelection(),
+  },
+  {
+    id: 'edit.selectAll',
+    label: 'Alles auswählen',
+    group: 'bearbeiten',
+    shortcut: 'Mod+A',
+    enabled: always,
+    run: () => {
+      const { document } = useEditorStore.getState();
+      const { pageIndex, select } = useSelectionStore.getState();
+      select((document.pages[pageIndex]?.items ?? []).map((item) => item.id));
+    },
+  },
+  {
+    id: 'edit.deselect',
+    label: 'Auswahl aufheben',
+    group: 'bearbeiten',
+    shortcut: 'Escape',
+    enabled: hasSelection,
+    run: () => useSelectionStore.getState().clear(),
+  },
+  {
+    id: 'edit.lock',
+    label: 'Sperren / entsperren',
+    group: 'bearbeiten',
+    shortcut: 'Mod+L',
+    context: true,
+    enabled: hasSelection,
+    run: () => toggleLockSelection(),
+  },
+
+  // --- Einfügen ---
+  {
+    id: 'insert.placeholder',
+    label: 'Feld einfügen',
+    group: 'einfuegen',
+    shortcut: 'Mod+Shift+N',
+    context: true,
+    enabled: always,
+    run: () => insertPlaceholder(),
+  },
+  {
+    id: 'insert.page',
+    label: 'Seite hinzufügen',
+    group: 'einfuegen',
+    enabled: always,
+    run: () => addPage(),
+  },
+  {
+    id: 'insert.removePage',
+    label: 'Seite löschen',
+    group: 'einfuegen',
+    enabled: (context) => context.pageCount > 1,
+    run: () => removePage(useSelectionStore.getState().pageIndex),
+  },
+
+  // --- Anordnen ---
+  {
+    id: 'arrange.front',
+    label: 'Ganz nach vorne',
+    group: 'anordnen',
+    shortcut: 'Mod+Shift+ArrowUp',
+    context: true,
+    enabled: hasSelection,
+    run: () => orderSelection('front'),
+  },
+  {
+    id: 'arrange.forward',
+    label: 'Nach vorne',
+    group: 'anordnen',
+    shortcut: 'Mod+ArrowUp',
+    context: true,
+    enabled: hasSelection,
+    run: () => orderSelection('forward'),
+  },
+  {
+    id: 'arrange.backward',
+    label: 'Nach hinten',
+    group: 'anordnen',
+    shortcut: 'Mod+ArrowDown',
+    context: true,
+    enabled: hasSelection,
+    run: () => orderSelection('backward'),
+  },
+  {
+    id: 'arrange.back',
+    label: 'Ganz nach hinten',
+    group: 'anordnen',
+    shortcut: 'Mod+Shift+ArrowDown',
+    context: true,
+    enabled: hasSelection,
+    run: () => orderSelection('back'),
+  },
+  {
+    id: 'arrange.group',
+    label: 'Gruppieren',
+    group: 'anordnen',
+    shortcut: 'Mod+G',
+    context: true,
+    enabled: hasMultiple,
+    run: () => groupSelection(),
+  },
+  {
+    id: 'arrange.ungroup',
+    label: 'Gruppierung aufheben',
+    group: 'anordnen',
+    shortcut: 'Mod+Shift+G',
+    context: true,
+    enabled: hasSelection,
+    run: () => ungroupSelection(),
+  },
+
+  // --- Ausrichten und verteilen ---
+  {
+    id: 'align.left',
+    label: 'Links ausrichten',
+    group: 'ausrichten',
+    shortcut: 'Mod+Alt+ArrowLeft',
+    enabled: hasMultiple,
+    run: () => alignSelection('left'),
+  },
+  {
+    id: 'align.hcenter',
+    label: 'Waagerecht zentrieren',
+    group: 'ausrichten',
+    enabled: hasMultiple,
+    run: () => alignSelection('hcenter'),
+  },
+  {
+    id: 'align.right',
+    label: 'Rechts ausrichten',
+    group: 'ausrichten',
+    shortcut: 'Mod+Alt+ArrowRight',
+    enabled: hasMultiple,
+    run: () => alignSelection('right'),
+  },
+  {
+    id: 'align.top',
+    label: 'Oben ausrichten',
+    group: 'ausrichten',
+    shortcut: 'Mod+Alt+ArrowUp',
+    enabled: hasMultiple,
+    run: () => alignSelection('top'),
+  },
+  {
+    id: 'align.vcenter',
+    label: 'Senkrecht zentrieren',
+    group: 'ausrichten',
+    enabled: hasMultiple,
+    run: () => alignSelection('vcenter'),
+  },
+  {
+    id: 'align.bottom',
+    label: 'Unten ausrichten',
+    group: 'ausrichten',
+    shortcut: 'Mod+Alt+ArrowDown',
+    enabled: hasMultiple,
+    run: () => alignSelection('bottom'),
+  },
+  {
+    id: 'align.distributeX',
+    label: 'Waagerecht verteilen',
+    group: 'ausrichten',
+    enabled: hasThree,
+    run: () => distributeSelection('x'),
+  },
+  {
+    id: 'align.distributeY',
+    label: 'Senkrecht verteilen',
+    group: 'ausrichten',
+    enabled: hasThree,
+    run: () => distributeSelection('y'),
+  },
+  {
+    id: 'align.matchWidth',
+    label: 'Breite angleichen',
+    group: 'ausrichten',
+    enabled: hasMultiple,
+    run: () => matchSizeSelection('width'),
+  },
+  {
+    id: 'align.matchHeight',
+    label: 'Höhe angleichen',
+    group: 'ausrichten',
+    enabled: hasMultiple,
+    run: () => matchSizeSelection('height'),
+  },
+  {
+    id: 'align.matchBoth',
+    label: 'Größe angleichen',
+    group: 'ausrichten',
+    enabled: hasMultiple,
+    run: () => matchSizeSelection('both'),
+  },
+
+  // --- Ansicht ---
+  {
+    id: 'view.zoomIn',
+    label: 'Vergrößern',
+    group: 'ansicht',
+    shortcut: '+',
+    aliases: ['Mod++'],
+    enabled: always,
+    run: () => useViewStore.getState().zoomBy(1),
+  },
+  {
+    id: 'view.zoomOut',
+    label: 'Verkleinern',
+    group: 'ansicht',
+    shortcut: '-',
+    aliases: ['Mod+-'],
+    enabled: always,
+    run: () => useViewStore.getState().zoomBy(-1),
+  },
+  {
+    id: 'view.zoom100',
+    label: 'Originalgröße (100 %)',
+    group: 'ansicht',
+    shortcut: '0',
+    aliases: ['Mod+0'],
+    enabled: always,
+    run: () => useViewStore.getState().setZoom(1),
+  },
+  {
+    id: 'view.fitPage',
+    label: 'Seite einpassen',
+    group: 'ansicht',
+    shortcut: '9',
+    aliases: ['Mod+9'],
+    enabled: always,
+    run: () => useViewStore.getState().fitPage(useEditorStore.getState().document.setup),
+  },
+  {
+    id: 'view.toggleSnap',
+    label: 'Einrasten ein / aus',
+    group: 'ansicht',
+    shortcut: 'Mod+Shift+E',
+    enabled: always,
+    run: () => useViewStore.getState().toggleSnap(),
+  },
+  {
+    id: 'view.toggleGrid',
+    label: 'Raster ein / aus',
+    group: 'ansicht',
+    shortcut: 'Mod+Shift+R',
+    enabled: always,
+    run: () => {
+      const view = useViewStore.getState();
+      view.setGrid({ visible: !view.showGrid, snap: !view.showGrid });
+    },
+  },
+  {
+    id: 'view.toggleGuides',
+    label: 'Layoutlinien ein / aus',
+    group: 'ansicht',
+    shortcut: 'Mod+Shift+L',
+    enabled: always,
+    run: () => useViewStore.getState().toggleGuides(),
+  },
+
+  // --- Hilfe ---
+  {
+    id: 'help.shortcuts',
+    label: 'Tastenkürzel anzeigen',
+    group: 'hilfe',
+    shortcut: 'F1',
+    enabled: (context) => !!context.openHelp,
+    run: (context) => context.openHelp?.(),
+  },
+];
+
+export function commandById(id: string): Command | undefined {
+  return COMMANDS.find((command) => command.id === id);
+}
+
+export function commandsByGroup(group: CommandGroup): Command[] {
+  return COMMANDS.filter((command) => command.group === group);
+}
+
+export function contextMenuCommands(): Command[] {
+  return COMMANDS.filter((command) => command.context);
+}
+
+/** Zustand für die Freigabe der Befehle aus den Stores lesen. */
+export function readCommandContext(extra: Partial<CommandContext> = {}): CommandContext {
+  const editor = useEditorStore.getState();
+  const selection = useSelectionStore.getState();
+  return {
+    selectionCount: selection.ids.length,
+    canUndo: editor.past.length > 0,
+    canRedo: editor.future.length > 0,
+    clipboard: clipboardSize(),
+    pageCount: editor.document.pages.length,
+    ...extra,
+  };
+}

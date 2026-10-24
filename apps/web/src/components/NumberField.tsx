@@ -1,0 +1,90 @@
+import { useEffect, useRef, useState } from 'react';
+
+export interface NumberFieldProps {
+  label: string;
+  value: number | null;
+  /** Einheit zur Anzeige, z. B. „mm“. */
+  unit?: string;
+  step?: number;
+  min?: number;
+  max?: number;
+  disabled?: boolean;
+  onChange(value: number): void;
+}
+
+/**
+ * Zahlenfeld für Maße: übernimmt Änderungen beim Tippen und reagiert auf das
+ * Mausrad über dem Feld (Phase 1.6). Anzeige mit Komma, Eingabe beides.
+ */
+export function NumberField({
+  label,
+  value,
+  unit,
+  step = 0.1,
+  min,
+  max,
+  disabled,
+  onChange,
+}: NumberFieldProps) {
+  const [text, setText] = useState(format(value));
+  const input = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setText(format(value));
+  }, [value]);
+
+  // Mausrad über dem Feld ändert den Wert (Phase 1.6). Der Zuhörer wird von
+  // Hand registriert, damit das Scrollen des Panels unterbunden werden kann.
+  useEffect(() => {
+    const element = input.current;
+    if (!element || disabled || value === null) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const direction = event.deltaY < 0 ? 1 : -1;
+      const factor = event.shiftKey ? 10 : 1;
+      onChange(clamp(round1(value + direction * step * factor), min, max));
+    };
+    element.addEventListener('wheel', onWheel, { passive: false });
+    return () => element.removeEventListener('wheel', onWheel);
+  }, [disabled, max, min, onChange, step, value]);
+
+  const commit = (raw: string) => {
+    setText(raw);
+    const parsed = Number.parseFloat(raw.replace(',', '.'));
+    if (Number.isFinite(parsed)) onChange(clamp(parsed, min, max));
+  };
+
+  return (
+    <label className="number-field">
+      <span>{label}</span>
+      <span className="number-input">
+        <input
+          ref={input}
+          type="text"
+          inputMode="decimal"
+          value={text}
+          disabled={disabled}
+          onChange={(event) => commit(event.target.value)}
+          aria-label={unit ? `${label} in ${unit}` : label}
+        />
+        {unit ? <em>{unit}</em> : null}
+      </span>
+    </label>
+  );
+}
+
+function format(value: number | null): string {
+  if (value === null) return '';
+  return String(round1(value)).replace('.', ',');
+}
+
+function clamp(value: number, min?: number, max?: number): number {
+  let result = round1(value);
+  if (min !== undefined) result = Math.max(min, result);
+  if (max !== undefined) result = Math.min(max, result);
+  return result;
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}

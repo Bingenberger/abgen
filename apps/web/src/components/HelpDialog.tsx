@@ -1,0 +1,80 @@
+import { useEffect, useRef } from 'react';
+import { COMMAND_GROUP_LABEL, COMMANDS, type CommandGroup } from '../commands/commands.js';
+import { formatShortcut } from '../commands/shortcuts.js';
+
+export interface HelpDialogProps {
+  open: boolean;
+  onClose(): void;
+}
+
+const EXTRA_SHORTCUTS: { keys: string; description: string }[] = [
+  { keys: '↑ ↓ ← →', description: 'Auswahl um 1 mm verschieben' },
+  { keys: 'Umschalt + ↑ ↓ ← →', description: 'Auswahl um 5 mm verschieben' },
+  { keys: 'Tab', description: 'Zwischen überlappenden Feldern unter dem Zeiger wechseln' },
+  { keys: 'Strg + Mausrad', description: 'Zoomen (Tablet: zwei Finger)' },
+  { keys: 'Umschalt beim Ziehen', description: 'Bewegung auf eine Achse beschränken' },
+  { keys: 'Alt beim Ziehen', description: 'Einrasten vorübergehend aus (Tablet: zweiter Finger)' },
+  { keys: 'Umschalt beim Skalieren', description: 'Seitenverhältnis halten' },
+  { keys: 'Strg beim Skalieren', description: 'Symmetrisch um die Mitte skalieren' },
+];
+
+/** Tastenkürzel-Übersicht (Phase 1.4, Akzeptanz: Hilfe-Dialog). */
+export function HelpDialog({ open, onClose }: HelpDialogProps) {
+  const dialog = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (open && !element.open) element.showModal();
+    if (!open && element.open) element.close();
+  }, [open]);
+
+  const groups = [...new Set(COMMANDS.map((command) => command.group))] as CommandGroup[];
+
+  return (
+    <dialog className="help-dialog" ref={dialog} onClose={onClose} aria-label="Tastenkürzel">
+      <header>
+        <h2>Tastenkürzel</h2>
+        <button type="button" onClick={onClose} aria-label="Schließen">
+          ×
+        </button>
+      </header>
+      <div className="help-body">
+        {groups.map((group) => {
+          const commands = COMMANDS.filter(
+            (command) => command.group === group && command.shortcut,
+          );
+          if (commands.length === 0) return null;
+          return (
+            <section key={group}>
+              <h3>{COMMAND_GROUP_LABEL[group]}</h3>
+              <dl>
+                {commands.map((command) => (
+                  <div key={command.id}>
+                    <dt>{command.label}</dt>
+                    <dd>
+                      <kbd>{formatShortcut(command.shortcut!)}</kbd>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          );
+        })}
+        <section>
+          <h3>Maus, Stift und Touch</h3>
+          <dl>
+            {EXTRA_SHORTCUTS.map((entry) => (
+              <div key={entry.keys}>
+                <dt>{entry.description}</dt>
+                <dd>
+                  <kbd>{entry.keys}</kbd>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </dialog>
+  );
+}

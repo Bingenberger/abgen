@@ -1,0 +1,74 @@
+import { useEditorStore } from '../state/editorStore.js';
+import { useSelectionStore } from '../state/selectionStore.js';
+import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
+import { useViewStore } from '../state/viewStore.js';
+
+/** Seitenliste und Layoutlinien der aktuellen Seite. */
+export function PagePanel() {
+  const document_ = useEditorStore((state) => state.document);
+  const pageIndex = useSelectionStore((state) => state.pageIndex);
+  const setPage = useSelectionStore((state) => state.setPage);
+  const selectionCount = useSelectionStore((state) => state.ids.length);
+  const showGuides = useViewStore((state) => state.showGuides);
+  const page = document_.pages[pageIndex];
+
+  return (
+    <section className="pages">
+      <h2>Seiten</h2>
+      <ol className="page-list">
+        {document_.pages.map((entry, index) => (
+          <li key={entry.id}>
+            <button type="button" aria-current={index === pageIndex} onClick={() => setPage(index)}>
+              Seite {index + 1}
+              <em>{entry.items.length} Felder</em>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="button-row">
+        <button type="button" onClick={() => addPage()}>
+          Seite hinzufügen
+        </button>
+        <button
+          type="button"
+          onClick={() => removePage(pageIndex)}
+          disabled={document_.pages.length < 2}
+        >
+          Seite löschen
+        </button>
+      </div>
+
+      <h2>Layoutlinien</h2>
+      {!showGuides ? <p className="hint">Layoutlinien sind ausgeblendet.</p> : null}
+      <ul className="guide-list">
+        {(page?.guides ?? []).map((guide) => (
+          <li key={guide.id}>
+            <span>
+              {guide.axis === 'vertical' ? 'senkrecht' : 'waagerecht'} ·{' '}
+              {String(guide.position).replace('.', ',')} mm
+            </span>
+            <button
+              type="button"
+              onClick={() => toggleAnchor(guide.id)}
+              disabled={selectionCount === 0}
+              title="Auswahl an dieser Linie verankern"
+            >
+              Verankern
+            </button>
+            <button type="button" onClick={() => removeGuide(guide.id)} aria-label="Linie löschen">
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="button-row">
+        <button type="button" onClick={() => addGuide('vertical', 50)}>
+          Senkrechte Linie
+        </button>
+        <button type="button" onClick={() => addGuide('horizontal', 50)}>
+          Waagerechte Linie
+        </button>
+      </div>
+    </section>
+  );
+}

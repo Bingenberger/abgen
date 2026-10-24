@@ -35,9 +35,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --with-deps chromium webkit
       # Visuelle Regression nur auf Chromium: Screenshot-Referenzen sind plattformabhängig.
       - run: pnpm test:e2e --project=desktop-chromium
+      # Bedienung mit Touch: iPad (WebKit) und Android-Tablet (Chromium).
+      - run: pnpm test:e2e --project=ipad --project=android-tablet
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

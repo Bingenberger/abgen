@@ -1,0 +1,277 @@
+import { expect, test, type Page } from '@playwright/test';
+import { insertTool, PX_PER_MM, readShape, setShape, signInWithDocument } from './helpers.js';
+
+/** Phase 2: Grundfelder, Seitenrahmen und Seiteneinrichtung. */
+
+test.beforeEach(async ({ page }) => {
+  await signInWithDocument(page);
+});
+
+/** Text in das gerade ausgewählte Textfeld schreiben. */
+async function typeInto(page: Page, text: string) {
+  await page.locator('.item').first().dblclick();
+  const editor = page.locator('.ProseMirror');
+  await expect(editor).toBeVisible();
+  await editor.click();
+  await page.keyboard.type(text);
+  return editor;
+}
+
+test.describe('2.1 Textfeld', () => {
+  test('schreibt Text und zeigt ihn im Feld', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await typeInto(page, 'Die Maus läuft.');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.item-text .ab-text')).toContainText('Die Maus läuft.');
+  });
+
+  test('zeichnet die Auswahl fett, kursiv und unterstrichen aus', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await typeInto(page, 'Maus');
+    await page.keyboard.press('Control+a');
+    await page.getByTitle('Fett (Strg+B)').click();
+    await expect(page.locator('.ProseMirror strong')).toHaveText('Maus');
+    await page.getByTitle('Kursiv (Strg+I)').click();
+    await expect(page.locator('.ProseMirror em')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.item-text strong')).toHaveText('Maus');
+  });
+
+  test('macht aus dem Sternchen einen Malpunkt', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await typeInto(page, '3*4');
+    await expect(page.locator('.ProseMirror')).toContainText('3·4');
+  });
+
+  test('fügt Sonderzeichen ein', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await typeInto(page, '1 ');
+    await page.getByRole('button', { name: 'Sonderzeichen anzeigen' }).click();
+    await page.getByRole('button', { name: 'Zeichen ½ einfügen' }).click();
+    await expect(page.locator('.ProseMirror')).toContainText('1 ½');
+  });
+
+  test('schreibt Lösungstext, der im Druck fehlt', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await typeInto(page, '7');
+    await page.keyboard.press('Control+a');
+    await page.getByTitle('Nur auf dem Lösungsblatt sichtbar').click();
+    await page.keyboard.press('Escape');
+    // Im Editor ist der Lösungstext zu sehen …
+    await expect(page.locator('.item-text')).toContainText('7');
+  });
+
+  test('zeigt Zeilennummern', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await setShape(page, 'Breite', 40);
+    await typeInto(page, 'Erste Zeile');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Zweite Zeile');
+    await page.keyboard.press('Escape');
+    await page.locator('.item').first().click();
+    await page.getByText('Zeilennummern', { exact: true }).click();
+    const numbers = page.locator('.ab-line-numbers span');
+    await expect(numbers.first()).toHaveText('1');
+    expect(await numbers.count()).toBeGreaterThanOrEqual(2);
+  });
+
+  test('passt die Höhe an den Inhalt an', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await setShape(page, 'Höhe', 12);
+    await page.getByText('Höhe folgt dem Inhalt', { exact: true }).click();
+    await typeInto(page, 'Zeile eins');
+    for (const line of ['Zeile zwei', 'Zeile drei', 'Zeile vier']) {
+      await page.keyboard.press('Enter');
+      await page.keyboard.type(line);
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('.item').first().click();
+    const height = Number((await page.getByLabel('Höhe in mm').inputValue()).replace(',', '.'));
+    expect(height).toBeGreaterThan(20);
+  });
+
+  test('lässt Text in ein Folgefeld laufen', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await setShape(page, 'X', 10);
+    await setShape(page, 'Y', 10);
+    await setShape(page, 'Höhe', 15);
+    await insertTool(page, 'Text');
+    await setShape(page, 'X', 10);
+    await setShape(page, 'Y', 40);
+    await page.locator('.item').first().click();
+    await page.getByLabel('Textfluss weiter in').selectOption({ index: 1 });
+    await typeInto(page, 'Ein recht langer Text, der im ersten Feld nicht vollständig Platz hat.');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-flow="continued"]')).toHaveCount(1);
+  });
+});
+
+test.describe('2.2 Sprechblase', () => {
+  test('wird eingefügt und die Spitze verschoben', async ({ page }) => {
+    await insertTool(page, 'Sprechblase');
+    await expect(page.locator('.item-bubble svg')).toHaveCount(1);
+    await page.getByLabel('Spitze X in mm').fill('30');
+    await page.getByLabel('Spitze X in mm').blur();
+    await expect(page.locator('.item-bubble svg path').first()).toHaveAttribute('d', /L 30 /);
+  });
+
+  test('wird zur Gedankenwolke', async ({ page }) => {
+    await insertTool(page, 'Sprechblase');
+    await page.locator('.properties').getByLabel('Blase').selectOption('thought');
+    await expect(page.locator('.item-bubble svg ellipse')).toHaveCount(1);
+    await expect(page.locator('.item-bubble svg circle')).toHaveCount(3);
+  });
+});
+
+test.describe('2.7 Lineatur', () => {
+  test('zeichnet vier Linien je Zeile in Klasse 1', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 12);
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(4);
+  });
+
+  test('zeichnet in Klasse 4 nur die Grundlinie', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 6);
+    await page.getByLabel('Klassenstufe').selectOption('4');
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(1);
+  });
+
+  test('zeigt das Schreiblernhaus und färbt die Hauptzeile', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 12);
+    await page.getByLabel('Schreiblernhaus').selectOption('both');
+    await expect(page.locator('.item-linedText svg path')).toHaveCount(2);
+    await page.getByText('Hauptzeile hervorheben', { exact: true }).click();
+    await expect(page.locator('.item-linedText svg rect')).not.toHaveCount(0);
+  });
+
+  test('streckt die Lineatur', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 48);
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(16);
+    await page.getByLabel('Lineaturhöhe in %').fill('200');
+    await page.getByLabel('Lineaturhöhe in %').blur();
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(8);
+  });
+});
+
+test.describe('2.8 Karofeld', () => {
+  test('zeichnet Kästchen und wechselt die Darstellung', async ({ page }) => {
+    await insertTool(page, 'Karofeld');
+    await expect(page.locator('.item-grid svg rect')).toHaveCount(18);
+    await page.getByLabel('Darstellung', { exact: true }).selectOption('circles');
+    await expect(page.locator('.item-grid svg circle')).toHaveCount(18);
+    await page.getByLabel('Darstellung', { exact: true }).selectOption('iso');
+    await expect(page.locator('.item-grid svg line')).not.toHaveCount(0);
+  });
+
+  test('schreibt ein Zeichen je Kästchen', async ({ page }) => {
+    await insertTool(page, 'Karofeld');
+    await page.getByLabel('Zeichen (ein Zeichen je Kästchen, je Zeile)').fill('12+3\n 45');
+    await expect(page.locator('.item-grid svg text')).toHaveCount(6);
+    await expect(page.locator('.item-grid svg text').first()).toHaveText('1');
+  });
+
+  test('zeichnet Lösungsstrich und dicken Rand', async ({ page }) => {
+    await insertTool(page, 'Karofeld');
+    await page.getByText('Dicker Außenrand', { exact: true }).click();
+    await page.getByLabel('Lösungsstrich').selectOption('double');
+    await expect(page.locator('.item-grid svg line')).toHaveCount(2);
+  });
+});
+
+test.describe('2.3 Formen', () => {
+  test('fügt verschiedene Formen ein', async ({ page }) => {
+    await insertTool(page, 'Form');
+    await expect(page.locator('.item-shape svg rect')).toHaveCount(1);
+    await page.locator('.properties').getByLabel('Form', { exact: true }).selectOption('star');
+    await expect(page.locator('.item-shape svg polygon')).toHaveCount(1);
+    await page.getByLabel('Spitzen').fill('6');
+    await page.getByLabel('Spitzen').blur();
+    await expect(page.locator('.item-shape svg polygon')).toHaveAttribute('points', /(\d|\.)+,/);
+  });
+
+  test('setzt Linienstil und Füllung', async ({ page }) => {
+    await insertTool(page, 'Form');
+    await page.getByLabel('Linienart').selectOption('dashed');
+    await expect(page.locator('.item-shape svg rect')).toHaveAttribute('stroke-dasharray', /.+/);
+    await page.getByLabel('Füllung').selectOption('solid');
+    await expect(page.locator('.item-shape svg rect')).toHaveAttribute('fill', '#e8ecf4');
+    await page.getByLabel('Füllung').selectOption('pattern');
+    await expect(page.locator('.item-shape svg pattern')).toHaveCount(1);
+  });
+
+  test('zeichnet den Bruchkreis mit gefüllten Segmenten', async ({ page }) => {
+    await insertTool(page, 'Form');
+    await page
+      .locator('.properties')
+      .getByLabel('Form', { exact: true })
+      .selectOption('fractionCircle');
+    await page.getByLabel('Segmente').fill('8');
+    await page.getByLabel('Segmente').blur();
+    // Die Segmente liegen direkt im SVG; Pfade in <defs> gehören zu den Markern.
+    await expect(page.locator('.item-shape svg > path')).toHaveCount(8);
+  });
+});
+
+test.describe('2.5 Tabelle', () => {
+  test('fügt Zeilen und Spalten hinzu', async ({ page }) => {
+    await insertTool(page, 'Tabelle');
+    await expect(page.locator('.item-table td')).toHaveCount(6);
+    await page.getByRole('button', { name: '+ Zeile' }).click();
+    await expect(page.locator('.item-table td')).toHaveCount(9);
+    await page.getByRole('button', { name: '+ Spalte' }).click();
+    await expect(page.locator('.item-table td')).toHaveCount(12);
+    await page.getByRole('button', { name: '− Spalte' }).click();
+    await expect(page.locator('.item-table td')).toHaveCount(9);
+  });
+
+  test('verteilt Zeilen gleichmäßig', async ({ page }) => {
+    await insertTool(page, 'Tabelle');
+    await setShape(page, 'Höhe', 60);
+    await page.getByRole('button', { name: 'Zeilen verteilen' }).click();
+    const heights = await page
+      .locator('.item-table tr')
+      .evaluateAll((rows) => rows.map((row) => (row as HTMLElement).style.height));
+    expect(new Set(heights).size).toBe(1);
+    expect(heights[0]).toBe('30mm');
+  });
+});
+
+test.describe('2.6 Nummerierung', () => {
+  test('zählt fortlaufend und kennt Formate', async ({ page }) => {
+    await insertTool(page, 'Nummer');
+    await expect(page.locator('.item-numbering')).toHaveText('1.');
+    await insertTool(page, 'Nummer');
+    await setShape(page, 'Y', 40);
+    await expect(page.locator('.item-numbering').nth(1)).toHaveText('2.');
+    await page.getByLabel('Darstellung', { exact: true }).selectOption('(n)');
+    await expect(page.locator('.item-numbering').nth(1)).toHaveText('(2)');
+  });
+
+  test('lässt sich manuell überschreiben', async ({ page }) => {
+    await insertTool(page, 'Nummer');
+    await page.getByText('Fortlaufend zählen', { exact: true }).click();
+    await page.getByLabel('Text').fill('A)');
+    await expect(page.locator('.item-numbering')).toHaveText('A)');
+  });
+});
+
+test.describe('Werkzeugleiste', () => {
+  test('fügt ein Feld per Drag & Drop ein', async ({ page }) => {
+    const tool = page.getByRole('button', { name: 'Text', exact: true }).first();
+    const sheet = page.locator('.sheet.is-active .sheet-content');
+    await tool.dragTo(sheet, { targetPosition: { x: 60 * PX_PER_MM, y: 40 * PX_PER_MM } });
+    await expect(page.locator('.item')).toHaveCount(1);
+    // Das Feld liegt mittig unter der Ablegestelle (80 mm breit, 20 mm hoch).
+    const shape = await readShape(page);
+    expect(shape.x).toBeCloseTo(20, 0);
+    expect(shape.y).toBeCloseTo(30, 0);
+  });
+
+  test('fügt per Klick ein', async ({ page }) => {
+    await page.getByRole('button', { name: 'Karofeld', exact: true }).first().click();
+    await expect(page.locator('.item-grid')).toHaveCount(1);
+  });
+});

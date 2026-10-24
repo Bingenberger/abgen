@@ -23,6 +23,7 @@ export interface EditorViewProps {
 /** Editor-Kern: Menü, Seiten- und Ebenenliste, Zeichenfläche, Eigenschaften. */
 export function EditorView({ onSave, onClose, saveState, saveError }: EditorViewProps) {
   const [helpOpen, setHelpOpen] = useState(false);
+  const [textEditor, setTextEditor] = useState<unknown>(null);
   const [revisionsOpen, setRevisionsOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
@@ -84,10 +85,10 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
           <LayerPanel />
         </aside>
 
-        <Canvas onInteractionReady={onInteractionReady} />
+        <Canvas onInteractionReady={onInteractionReady} onTextEditor={setTextEditor} />
 
         <aside className="panel panel-right">
-          <PropertiesPanel />
+          <PropertiesPanel textEditor={textEditor} />
         </aside>
       </div>
 

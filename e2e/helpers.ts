@@ -178,8 +178,12 @@ export async function expectValue(
 export async function openRegisterForm(page: Page): Promise<void> {
   const form = page.locator('form[aria-label]');
   await expect(form).toBeVisible();
-  if ((await form.getAttribute('aria-label')) === 'Anmelden') {
-    await page.getByRole('button', { name: 'Neues Konto anlegen' }).click();
+  if ((await form.getAttribute('aria-label')) !== 'Konto anlegen') {
+    // Der Umschalter fehlt, wenn die Instanz noch kein Konto hat.
+    await page
+      .getByRole('button', { name: 'Neues Konto anlegen' })
+      .click({ timeout: 4000 })
+      .catch(() => undefined);
   }
   await expect(page.locator('form[aria-label="Konto anlegen"]')).toBeVisible();
 }
@@ -188,9 +192,11 @@ export async function openRegisterForm(page: Page): Promise<void> {
 export async function openLoginForm(page: Page): Promise<void> {
   const form = page.locator('form[aria-label]');
   await expect(form).toBeVisible();
-  if ((await form.getAttribute('aria-label')) === 'Konto anlegen') {
-    const toLogin = page.getByRole('button', { name: 'Ich habe schon ein Konto' });
-    if (await toLogin.isVisible()) await toLogin.click();
+  if ((await form.getAttribute('aria-label')) !== 'Anmelden') {
+    await page
+      .getByRole('button', { name: 'Ich habe schon ein Konto' })
+      .click({ timeout: 4000 })
+      .catch(() => undefined);
   }
   await expect(page.locator('form[aria-label="Anmelden"]')).toBeVisible();
 }

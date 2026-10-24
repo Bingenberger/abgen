@@ -89,14 +89,16 @@ function Leaf({ node, context, index }: { node: PMNode; context: RenderContext; 
     return <span className="ab-gap" style={{ display: 'inline-block', minWidth: width }} />;
   }
 
-  if (marks.solution && context.mode !== 'solution') {
-    // Lösungstext erscheint nur auf dem Lösungsblatt.
+  // Lösungstext erscheint auf dem Lösungsblatt und im Editor (dort markiert),
+  // nicht aber auf dem Arbeitsblatt (Anhang A.5).
+  if (marks.solution && context.mode !== 'solution' && context.mode !== 'edit') {
     return null;
   }
 
   const style: CSSProperties = { ...marks.style };
   if (marks.solution) {
     style.color = resolveColor('solution', context.document.setup);
+    if (context.mode === 'edit') style.textDecoration = 'underline dotted';
   }
   if (marks.underline) style.textDecoration = 'underline';
 
@@ -106,9 +108,11 @@ function Leaf({ node, context, index }: { node: PMNode; context: RenderContext; 
   return <span style={style}>{content}</span>;
 }
 
-function children(node: PMNode, context: RenderContext): ReactNode {
+function children(node: PMNode, context: RenderContext): ReactNode[] | null {
   if (node.type === 'text' || node.type === 'hardBreak') return null;
-  return (node.content ?? []).map((child, index) => (
+  const nodes = node.content ?? [];
+  if (nodes.length === 0) return null;
+  return nodes.map((child, index) => (
     <Leaf key={index} node={child} context={context} index={index} />
   ));
 }
@@ -124,6 +128,7 @@ function Block({ node, context }: { node: PMNode; context: RenderContext; index:
 
   switch (node.type) {
     case 'paragraph':
+      // Ein leerer Absatz braucht einen Umbruch, sonst ist er 0 hoch.
       return (
         <p className="ab-paragraph" style={style}>
           {children(node, context) ?? <br />}

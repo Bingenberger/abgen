@@ -1,0 +1,71 @@
+import { useEffect, useRef } from 'react';
+import { EditorContent, useEditor } from '@tiptap/react';
+import type { Editor } from '@tiptap/core';
+import type { Content } from '@tiptap/core';
+import type { BubbleItem, LinedTextItem, PMDoc, TextItem } from '@abgen/model';
+import { borderStyle, textBoxStyle, type RenderContext } from '@abgen/render';
+import { textExtensions } from '../text/extensions.js';
+import { setItemContent } from '../state/actions.js';
+import { useAutoHeight } from '../hooks/useAutoHeight.js';
+
+export type EditableTextItem = TextItem | BubbleItem | LinedTextItem;
+
+export interface TextEditorProps {
+  item: EditableTextItem;
+  context: RenderContext;
+  /** Wird mit dem Editor gemeldet, damit die Werkzeuge ihn bedienen können. */
+  onReady(editor: Editor | null): void;
+  onFinish(): void;
+}
+
+/**
+ * Texteingabe in einem Feld (Phase 2.1). TipTap schreibt beim Tippen in das
+ * Dokument; die Darstellung ist dieselbe wie im Druck, weil dieselben Klassen
+ * und Stile gelten.
+ */
+export function TextEditor({ item, context, onReady, onFinish }: TextEditorProps) {
+  const { style } = textBoxStyle(item, context);
+  const container = useRef<HTMLDivElement | null>(null);
+  useAutoHeight(container, item);
+
+  const editor = useEditor({
+    extensions: textExtensions(),
+    // `PMDoc` ist ProseMirror-JSON; TipTap beschreibt denselben Inhalt lockerer.
+    content: item.content as unknown as Content,
+    autofocus: 'end',
+    editorProps: {
+      attributes: {
+        class: 'ab-text-edit',
+        'aria-label': 'Textinhalt',
+      },
+      handleKeyDown: (_view, event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onFinish();
+          return true;
+        }
+        return false;
+      },
+    },
+    onUpdate: ({ editor: instance }) => {
+      setItemContent(item.id, instance.getJSON() as PMDoc);
+    },
+  });
+
+  useEffect(() => {
+    onReady(editor ?? null);
+    return () => onReady(null);
+  }, [editor, onReady]);
+
+  return (
+    <div
+      ref={container}
+      className="ab-field ab-text ab-text-editing"
+      style={{ ...style, ...borderStyle('border' in item ? item.border : undefined, context) }}
+    >
+      <div className="ab-text-body">
+        <EditorContent editor={editor} />
+      </div>
+    </div>
+  );
+}

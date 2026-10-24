@@ -8,10 +8,16 @@ import {
   type Rect,
   type ResizeHandle,
 } from '@abgen/render';
+import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 
 /** Sichtbare Größe und Trefferfläche der Anfasser in Bildschirmpixeln. */
-const HANDLE_VISUAL_PX = 12;
+const HANDLE_VISUAL_PX = 11;
 const HANDLE_TOUCH_PX = 44;
+/** Mit Maus oder Stift genügt eine kleine Fläche – flache Felder bleiben erreichbar. */
+const HANDLE_MOUSE_PX = 14;
+/** Kleinste Trefferfläche, damit Anfasser immer greifbar bleiben. */
+const HANDLE_MIN_PX = 7;
+const PX_PER_MM = 96 / 25.4;
 
 export interface SelectionOverlayProps {
   items: Item[];
@@ -45,6 +51,7 @@ export function SelectionOverlay({
   onHandlePointerDown,
   onRotatePointerDown,
 }: SelectionOverlayProps) {
+  const coarse = useCoarsePointer();
   if (items.length === 0 || !hull) return null;
   const single = items.length === 1 ? items[0]! : null;
   const rect = single
@@ -53,7 +60,14 @@ export function SelectionOverlay({
   const rotation = single?.rotation ?? 0;
   const locked = items.every((item) => item.locked);
   const visual = HANDLE_VISUAL_PX / zoom;
-  const touch = HANDLE_TOUCH_PX / zoom;
+  /**
+   * Die Trefferfläche nimmt höchstens ein Drittel der Feldkante ein, damit auch
+   * flache Felder in der Mitte anklickbar bleiben (Doppelklick zum Schreiben).
+   */
+  const limit = (Math.min(rect.width, rect.height) * PX_PER_MM) / 3;
+  const touch =
+    Math.max(HANDLE_MIN_PX, Math.min((coarse ? HANDLE_TOUCH_PX : HANDLE_MOUSE_PX) / zoom, limit)) /
+    1;
 
   return (
     <div className="selection-layer" aria-hidden="true">

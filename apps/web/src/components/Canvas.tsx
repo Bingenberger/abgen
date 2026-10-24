@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent as ReactDragEvent, WheelEvent as ReactWheelEvent } from 'react';
-import { contentBox, numberingMap, type RenderContext } from '@abgen/render';
+import { contentBox, flowChains, itemStyle, numberingMap, type RenderContext } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -13,19 +13,25 @@ import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
 import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
+import { TextEditor, type EditableTextItem } from './TextEditor.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
 import { GuideOverlay } from './GuideOverlay.js';
 import { ContextMenu } from './ContextMenu.js';
 
 export interface CanvasProps {
   onInteractionReady?(interaction: { itemsUnderPointer(): string[] }): void;
+  /** Meldet den Texteditor, damit die Werkzeuge ihn bedienen können. */
+  onTextEditor?(editor: unknown): void;
 }
 
 /** Zeichenfläche mit allen Seiten untereinander, Zoom und Zeigerbedienung. */
-export function Canvas({ onInteractionReady }: CanvasProps) {
+export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const selectedIds = useSelectionStore((state) => state.ids);
+  const editingId = useSelectionStore((state) => state.editingId);
+  const startEditing = useSelectionStore((state) => state.startEditing);
+  const stopEditing = useSelectionStore((state) => state.stopEditing);
   const setPage = useSelectionStore((state) => state.setPage);
   const zoom = useViewStore((state) => state.zoom);
   const setZoom = useViewStore((state) => state.setZoom);
@@ -83,12 +89,14 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
   };
 
   const numbers = useMemo(() => numberingMap(document_), [document_]);
+  const flow = useMemo(() => flowChains(document_), [document_]);
   const contextFor = (index: number): RenderContext => ({
     document: document_,
     pageIndex: index,
     mode: 'edit',
     assetUrl: (id) => assetUrl(document_.assets[id]),
     numbers,
+    flow,
   });
 
   /** Werkzeug aus der Werkzeugleiste auf das Blatt ziehen (Phase 2). */
@@ -162,15 +170,46 @@ export function Canvas({ onInteractionReady }: CanvasProps) {
               {page.items.length === 0 ? (
                 <p className="empty-hint">Dieses Blatt ist leer.</p>
               ) : null}
-              {page.items.map((item) => (
-                <ItemView
-                  key={item.id}
-                  item={item}
-                  context={contextFor(index)}
-                  selected={index === pageIndex && selectedIds.includes(item.id)}
-                  onPointerDown={interaction.onItemPointerDown}
-                />
-              ))}
+              {page.items.map((item) =>
+                item.id === editingId &&
+                (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') ? (
+                  <div
+                    key={item.id}
+                    style={itemStyle(item)}
+                    className="item is-editing"
+                    data-item-id={item.id}
+                    data-item-type={item.type}
+                    /* Klicks im Texteditor dürfen die Auswahl nicht aufheben. */
+                    onPointerDown={(event) => event.stopPropagation()}
+                  >
+                    <TextEditor
+                      item={item as EditableTextItem}
+                      context={contextFor(index)}
+                      onReady={(instance) => onTextEditor?.(instance)}
+                      onFinish={stopEditing}
+                    />
+                  </div>
+                ) : (
+                  <ItemView
+                    key={item.id}
+                    item={item}
+                    context={contextFor(index)}
+                    selected={index === pageIndex && selectedIds.includes(item.id)}
+                    onPointerDown={interaction.onItemPointerDown}
+                    onDoubleClick={(target) => {
+                      if (
+                        target.locked ||
+                        (target.type !== 'text' &&
+                          target.type !== 'bubble' &&
+                          target.type !== 'linedText')
+                      ) {
+                        return;
+                      }
+                      startEditing(target.id);
+                    }}
+                  />
+                ),
+              )}
 
               <GuideOverlay
                 content={{ x: 0, y: 0, width: box.width, height: box.height }}

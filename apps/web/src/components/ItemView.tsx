@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Item } from '@abgen/model';
 import { FieldContent, itemStyle, type RenderContext } from '@abgen/render';
 import { ITEM_TYPE_LABEL } from '../state/items.js';
+import { useAutoHeight } from '../hooks/useAutoHeight.js';
 
 export interface ItemViewProps {
   item: Item;
@@ -25,8 +27,12 @@ export function ItemView({
   onPointerDown,
   onDoubleClick,
 }: ItemViewProps) {
+  const element = useRef<HTMLDivElement | null>(null);
+  useAutoHeight(element, item, context.mode === 'edit');
+
   return (
     <div
+      ref={element}
       className={`item item-${item.type}${selected ? ' is-selected' : ''}${
         item.locked ? ' is-locked' : ''
       }${editing ? ' is-editing' : ''}`}

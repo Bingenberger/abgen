@@ -8,6 +8,12 @@ export interface SelectionState {
   ids: string[];
   /** Zähler für das Durchwandern überlappender Felder mit Tab. */
   cycleIndex: number;
+  /** Feld, dessen Text gerade bearbeitet wird (Phase 2.1). */
+  editingId: string | null;
+  /** Schlüssel, der alle Änderungen einer Texteingabe zu einem Undo-Schritt macht. */
+  editingKey: string | null;
+  startEditing(id: string): void;
+  stopEditing(): void;
   select(ids: readonly string[], mode?: SelectMode): void;
   toggle(id: string): void;
   clear(): void;
@@ -17,14 +23,30 @@ export interface SelectionState {
   cycle(candidates: readonly string[]): void;
 }
 
+let editCounter = 0;
+
 export const useSelectionStore = create<SelectionState>((set, get) => ({
   pageIndex: 0,
   ids: [],
   cycleIndex: 0,
+  editingId: null,
+  editingKey: null,
+
+  startEditing: (id) => {
+    editCounter += 1;
+    set({ editingId: id, editingKey: `text-${id}-${editCounter}`, ids: [id] });
+  },
+
+  stopEditing: () => set({ editingId: null, editingKey: null }),
 
   select: (ids, mode = 'replace') =>
     set((state) => {
-      if (mode === 'replace') return { ids: [...ids], cycleIndex: 0 };
+      // Eine neue Auswahl beendet die Texteingabe.
+      const editing =
+        state.editingId && ids.length === 1 && ids[0] === state.editingId
+          ? {}
+          : { editingId: null, editingKey: null };
+      if (mode === 'replace') return { ids: [...ids], cycleIndex: 0, ...editing };
       if (mode === 'add') return { ids: [...new Set([...state.ids, ...ids])] };
       const current = new Set(state.ids);
       for (const id of ids) {
@@ -35,8 +57,9 @@ export const useSelectionStore = create<SelectionState>((set, get) => ({
     }),
 
   toggle: (id) => get().select([id], 'toggle'),
-  clear: () => set({ ids: [], cycleIndex: 0 }),
-  setPage: (index) => set({ pageIndex: index, ids: [], cycleIndex: 0 }),
+  clear: () => set({ ids: [], cycleIndex: 0, editingId: null, editingKey: null }),
+  setPage: (index) =>
+    set({ pageIndex: index, ids: [], cycleIndex: 0, editingId: null, editingKey: null }),
   isSelected: (id) => get().ids.includes(id),
 
   cycle: (candidates) =>

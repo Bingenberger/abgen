@@ -196,8 +196,9 @@ export function Toolbar() {
       </ul>
 
       <label className="field">
-        <span>Form</span>
+        <span>Form für neue Felder</span>
         <select
+          aria-label="Form für neue Felder"
           value={shapeKind}
           onChange={(event) => setShapeKind(event.target.value as ShapeItem['kind'])}
         >
@@ -210,8 +211,9 @@ export function Toolbar() {
       </label>
 
       <label className="field">
-        <span>Karofeld</span>
+        <span>Karofeld-Darstellung</span>
         <select
+          aria-label="Karofeld-Darstellung"
           value={gridDisplay}
           onChange={(event) =>
             setGridDisplay(

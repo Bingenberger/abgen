@@ -1,4 +1,4 @@
-import { newId, type Asset, type Item, type WorksheetDocument } from '@abgen/model';
+import { newId, type Asset, type Item, type PMDoc, type WorksheetDocument } from '@abgen/model';
 import {
   alignItems,
   boundingBox,
@@ -236,6 +236,22 @@ export function setItemRotation(id: string, rotation: number, coalesceKey?: stri
       item.rotation = rotation;
     },
     coalesceKey ? { coalesceKey } : undefined,
+  );
+}
+
+/** Textinhalt eines Feldes setzen (Texteingabe, Phase 2.1). */
+export function setItemContent(id: string, content: PMDoc): void {
+  const { pageIndex, editingKey } = selection();
+  editor().apply(
+    'Text bearbeiten',
+    (draft) => {
+      const item = draft.pages[pageIndex]?.items.find((candidate) => candidate.id === id);
+      if (!item || item.locked) return;
+      if (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') {
+        item.content = content;
+      }
+    },
+    editingKey ? { coalesceKey: editingKey } : undefined,
   );
 }
 

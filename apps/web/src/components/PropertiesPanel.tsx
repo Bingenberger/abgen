@@ -1,25 +1,35 @@
-import { availableFonts, isRotatable, type FontId, type Item } from '@abgen/model';
+import type { Editor } from '@tiptap/core';
+import { isRotatable, type Item } from '@abgen/model';
+import { ITEM_TYPE_LABEL } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
-import { applyRects, setItemProperty, toggleLockSelection } from '../state/actions.js';
-import { ITEM_TYPE_LABEL } from '../state/items.js';
+import { applyRects, toggleLockSelection } from '../state/actions.js';
 import { NumberField } from './NumberField.js';
+import { TextTools } from './TextTools.js';
+import {
+  GridProperties,
+  ImageProperties,
+  NumberingProperties,
+  ShapeProperties,
+  TableProperties,
+  TextProperties,
+} from './properties/fields.js';
+import { common } from './properties/shared.js';
 
-/** Gemeinsamer Wert einer Eigenschaft oder `null` bei Unterschieden. */
-function common<T>(values: T[]): T | null {
-  if (values.length === 0) return null;
-  const [first] = values;
-  return values.every((value) => value === first) ? (first ?? null) : null;
+export interface PropertiesPanelProps {
+  /** Laufender Texteditor (Phase 2.1); seine Werkzeuge erscheinen im Panel. */
+  textEditor?: unknown;
 }
 
 /**
  * Eigenschaften-Panel mit den Bereichen „Feld“ (typabhängig) und „Form“
- * (Lage und Größe in mm, 0,1 mm genau) – Phase 1.6.
+ * (Lage und Größe in mm, 0,1 mm genau) – Phase 1.6, erweitert in Phase 2.
  */
-export function PropertiesPanel() {
+export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const ids = useSelectionStore((state) => state.ids);
+  const editingId = useSelectionStore((state) => state.editingId);
   const items = itemsOnPage(document_, pageIndex).filter((item) => ids.includes(item.id));
 
   if (items.length === 0) {
@@ -34,6 +44,7 @@ export function PropertiesPanel() {
 
   const single = items.length === 1 ? items[0]! : null;
   const locked = items.every((item) => item.locked);
+  const sameType = items.every((item) => item.type === items[0]!.type);
   const set = (patch: Partial<Record<'x' | 'y' | 'width' | 'height', number>>) => {
     applyRects(
       items.map((item) => ({
@@ -53,22 +64,25 @@ export function PropertiesPanel() {
     <section className="properties">
       <h2>Eigenschaften</h2>
 
+      {editingId && single && textEditor ? (
+        <fieldset>
+          <legend>Text</legend>
+          <TextTools editor={textEditor as Editor} />
+        </fieldset>
+      ) : null}
+
       <fieldset>
         <legend>Feld</legend>
         <p className="field-type">
           {single
             ? ITEM_TYPE_LABEL[single.type]
-            : `${items.length} Felder ausgewählt${
-                common(items.map((item) => item.type))
-                  ? ` (${ITEM_TYPE_LABEL[items[0]!.type]})`
-                  : ''
-              }`}
+            : `${items.length} Felder${sameType ? ` · ${ITEM_TYPE_LABEL[items[0]!.type]}` : ''}`}
         </p>
         <label className="check">
           <input type="checkbox" checked={locked} onChange={() => toggleLockSelection()} />
           <span>Gesperrt</span>
         </label>
-        <FontProperties items={items} />
+        {!locked && sameType ? <TypeProperties items={items} /> : null}
       </fieldset>
 
       <fieldset>
@@ -123,48 +137,35 @@ export function PropertiesPanel() {
   );
 }
 
-function FontProperties({ items }: { items: Item[] }) {
-  const withFont = items.filter((item) => 'font' in item || 'fontSize' in item);
-  if (withFont.length === 0) return null;
-  const ids = withFont.map((item) => item.id);
-  const fonts = withFont.map((item) => ('font' in item ? item.font?.family : undefined));
-  const sizes = withFont.map((item) => ('fontSize' in item ? item.fontSize : undefined));
-  const font = common(fonts);
-  const size = common(sizes);
-
-  return (
-    <>
-      <label className="field">
-        <span>Schrift</span>
-        <select
-          value={font ?? ''}
-          onChange={(event) =>
-            setItemProperty(
-              ids,
-              'font' as never,
-              (event.target.value ? { family: event.target.value as FontId } : undefined) as never,
-            )
-          }
-        >
-          <option value="">Dokumentschrift</option>
-          {availableFonts().map(({ id, entry }) => (
-            <option key={id} value={id}>
-              {entry.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <NumberField
-        label="Schriftgröße"
-        unit="pt"
-        step={1}
-        min={6}
-        max={200}
-        value={size ?? null}
-        onChange={(value) => setItemProperty(ids, 'fontSize' as never, value as never)}
-      />
-    </>
-  );
+/** Typabhängige Eigenschaften (Phase 2). */
+function TypeProperties({ items }: { items: Item[] }) {
+  const type = items[0]!.type;
+  switch (type) {
+    case 'text':
+    case 'bubble':
+    case 'linedText':
+      return (
+        <TextProperties
+          items={items.filter(
+            (item) => item.type === 'text' || item.type === 'bubble' || item.type === 'linedText',
+          )}
+        />
+      );
+    case 'shape':
+      return <ShapeProperties items={items.filter((item) => item.type === 'shape')} />;
+    case 'grid':
+      return <GridProperties items={items.filter((item) => item.type === 'grid')} />;
+    case 'table':
+      return <TableProperties items={items.filter((item) => item.type === 'table')} />;
+    case 'image':
+      return <ImageProperties items={items.filter((item) => item.type === 'image')} />;
+    case 'numbering':
+      return <NumberingProperties items={items.filter((item) => item.type === 'numbering')} />;
+    default:
+      return (
+        <p className="hint">Für diesen Feldtyp folgen die Einstellungen in einer späteren Phase.</p>
+      );
+  }
 }
 
 function DocumentProperties() {

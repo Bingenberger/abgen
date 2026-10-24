@@ -1001,3 +1001,89 @@ button.link {
   background: var(--surface-muted);
   border-radius: 6px;
 }
+
+/* --- Texteingabe (Phase 2.1) --- */
+
+.ab-text-editing .ProseMirror {
+  outline: none;
+  min-height: 100%;
+}
+
+.ab-text-editing .ab-gap-edit {
+  background: #fdf3d3;
+  border-bottom: 0.3mm solid currentColor;
+}
+
+.ab-text-editing .ab-solution-edit {
+  color: #c0392b;
+  text-decoration: underline dotted;
+}
+
+.text-tools {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.text-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.text-tools-row button {
+  min-height: 2.2rem;
+  min-width: 2.2rem;
+  padding: 0 0.45rem;
+  font-size: 0.8rem;
+}
+
+.text-tools-row button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.color-swatch {
+  width: 1.7rem;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  min-height: 1.7rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.special-characters h4 {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.character-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.character-grid button {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.properties textarea {
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+  font-family: ui-monospace, monospace;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.crop {
+  margin: 0.4rem 0;
+}

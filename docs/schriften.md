@@ -1,0 +1,61 @@
+# Schriften
+
+Es werden ausschließlich frei lizenzierte Schriften aus der Allowlist (Arbeitsauftrag,
+Anhang B) eingebunden. Jede Schrift liegt mit ihrer Lizenzdatei in
+`assets/fonts/<id>/`, als WOFF2 für den Editor und als TTF/OTF für die PDF-Einbettung.
+
+## Stand
+
+| ID                   | Schrift                       | Lizenz               | Status      |
+| -------------------- | ----------------------------- | -------------------- | ----------- |
+| `playwrite-de-va`    | Playwrite DE VA (+ Guides)    | OFL 1.1              | eingebunden |
+| `playwrite-de-la`    | Playwrite DE LA               | OFL 1.1              | eingebunden |
+| `playwrite-de-sas`   | Playwrite DE SAS              | OFL 1.1              | eingebunden |
+| `playwrite-de-grund` | Playwrite DE Grund            | OFL 1.1              | eingebunden |
+| `playwrite-at`       | Playwrite AT (+ Kursiv)       | OFL 1.1              | eingebunden |
+| `andika`             | Andika                        | OFL 1.1              | eingebunden |
+| `atkinson`           | Atkinson Hyperlegible         | OFL 1.1              | eingebunden |
+| `abeezee`            | ABeeZee                       | OFL 1.1              | eingebunden |
+| `opendyslexic`       | OpenDyslexic                  | OFL 1.1              | eingebunden |
+| `grundschrift`       | Grundschrift (Christian Urff) | CC BY 3.0            | **offen**   |
+| `gruschudru-basic`   | Gruschudru Basic              | OFL 1.1 laut Urheber | **offen**   |
+| `fibel-nord`         | Fibel Nord (Peter Wiegel)     | OFL                  | **offen**   |
+
+## Offene Punkte (Anhang D)
+
+- **Grundschrift:** Lizenz an der Originalquelle prüfen, Datei und `LICENSE.txt` nach
+  `assets/fonts/grundschrift/` legen. CC BY 3.0 heißt: Namensnennung im PDF-Impressum nötig –
+  `attributionRequired: true` ist in der Registry gesetzt.
+- **Gruschudru Basic:** Schriftdatei und `OFL.txt` mit dem Copyright beider Urheber
+  (Florian Emrich, Annie Olsen) stellt der Auftraggeber bereit.
+- **Fibel Nord:** Lizenz an der Originalquelle (peter-wiegel.de) prüfen und Datei mit
+  `OFL.txt` ablegen.
+- **Schweizer Schulschrift:** freie Alternative noch zu suchen.
+
+Solange eine Schrift fehlt, steht sie in `packages/model/src/fonts.ts` mit
+`status: "pending"` und einem Grund. Sie erscheint nicht in der Schriftauswahl; die
+Ansicht „Schriften“ führt sie unter „Noch nicht eingebunden“.
+
+## Arbeitsabläufe
+
+```sh
+pnpm fonts:fetch               # alle Schriften mit automatischer Quelle laden
+pnpm fonts:fetch andika        # nur eine Schrift aktualisieren
+pnpm fonts:check               # Allowlist, Dateien und Lizenzen prüfen
+```
+
+`pnpm fonts:check` läuft als erster Schritt von `pnpm build` und bricht ab, wenn
+
+- eine Lizenzdatei neben einer Schriftdatei fehlt,
+- einer eingebundenen Schrift eine WOFF2- oder TTF/OTF-Datei fehlt,
+- ein Verzeichnis unter `assets/fonts/` nicht zur Allowlist gehört.
+
+## Eine Schrift hinzufügen
+
+1. Eintrag in `FONTS` (`packages/model/src/fonts.ts`) anlegen – Name, Zweck, CSS-Familie,
+   Dateien, Lizenz.
+2. Quelle in `scripts/font-sources.mjs` ergänzen (oder Dateien manuell ablegen).
+3. `pnpm fonts:fetch <id> && pnpm fonts:check`
+4. Status auf `available` setzen, sobald Dateien und Lizenz vorliegen.
+
+Spiegel-, Radierer- und Geheimschrift sind keine Schriften, sondern Text-Effekte (Anhang A.5).

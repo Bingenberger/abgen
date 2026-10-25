@@ -20,6 +20,7 @@ import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
 import { distractorFor, equalSolutionWidth } from './solutions.js';
 import { qrMatrix } from './media.js';
+import { asciiMathToMathML } from './chart.js';
 
 const doc = createDocument({ seed: 1, now: new Date(0) });
 
@@ -513,15 +514,19 @@ describe('Nummerierung (2.6)', () => {
 
 describe('Platzhalter', () => {
   it('nennt im Editor die Phase, bleibt im Druck leer', () => {
-    const chart: Item = {
+    // Textaufgaben bekommen ihre Darstellung erst später (Anhang D).
+    const task: Item = {
       ...base,
-      type: 'chart',
-      kind: 'bar',
-      points: [{ value: 3, label: 'Hund' }],
-      legend: false,
-    };
-    expect(markup(chart, 'edit')).toContain('Diagramm · Phase 8');
-    expect(markup(chart, 'print')).not.toContain('Diagramm');
+      type: 'task',
+      kind: 'wordProblem',
+      mode: 'manual',
+      config: { range: { min: 0, max: 20 }, taskType: 'text' },
+      generator: { version: 'wordProblem@1.0.0', reseed: 0 },
+      resolved: [],
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+    } as Item;
+    expect(markup(task, 'edit')).toContain('noch nicht erzeugt');
+    expect(markup(task, 'print')).not.toContain('noch nicht erzeugt');
   });
 });
 
@@ -1065,5 +1070,131 @@ describe('QR, Link und Vorlesen (7.4/7.5)', () => {
     } as Item);
     expect(invisible).toContain('ab-audio-invisible');
     expect(invisible).not.toContain('Lies vor.');
+  });
+});
+
+describe('Weitere Mathematikfelder (8.1)', () => {
+  const task = (kind: string, resolved: Record<string, unknown>[]) =>
+    ({
+      ...base,
+      width: 70,
+      height: 70,
+      type: 'task',
+      kind,
+      mode: 'generated',
+      config: { range: { min: 0, max: 100 }, taskType: 'x' },
+      generator: { version: `${kind}@1.0.0`, reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved,
+    }) as Item;
+
+  it('zeichnet das magische Quadrat samt Zauberzahl', () => {
+    const cells = [
+      { slot: 'sum', value: 15, role: 'given' },
+      ...[0, 1, 2].flatMap((row) =>
+        [0, 1, 2].map((col) => ({
+          slot: `c${row}_${col}`,
+          value: row * 3 + col + 1,
+          role: row === 0 ? 'given' : 'solution',
+        })),
+      ),
+    ];
+    const html = markup(task('magicSquare', cells));
+    expect(html).toContain('Zauberzahl');
+    expect([...html.matchAll(/<td/g)]).toHaveLength(9);
+  });
+
+  it('zeichnet Operatorfeld und Rechenrad', () => {
+    const operator = markup(
+      task('operatorWheel', [
+        { slot: 'center', value: '+5', role: 'given' },
+        { slot: 'in0', value: 3, role: 'given' },
+        { slot: 'out0', value: 8, role: 'solution' },
+      ]),
+      'solution',
+    );
+    expect(operator).toContain('ab-operator');
+    expect(operator).toContain('+5');
+    expect(operator).toContain('>8<');
+
+    const wheel = markup(
+      task('calcWheel', [
+        { slot: 'op0', value: '+2', role: 'given' },
+        { slot: 'r0s0', value: 4, role: 'given' },
+        { slot: 'r1s0', value: 6, role: 'solution' },
+      ]),
+    );
+    expect(wheel).toContain('ab-wheel');
+    expect(wheel).toContain('+2');
+  });
+
+  it('zeichnet die Mal-Tabelle mit Summen', () => {
+    const html = markup(
+      task('multiplicationGrid', [
+        { slot: 'f.r0', value: 3, role: 'given' },
+        { slot: 'f.c0', value: 4, role: 'given' },
+        { slot: 'c0_0', value: 12, role: 'solution' },
+        { slot: 's.r0', value: 12, role: 'solution' },
+        { slot: 's.c0', value: 12, role: 'solution' },
+        { slot: 'check', value: 12, role: 'given' },
+      ]),
+    );
+    expect(html).toContain('ab-malgrid');
+    expect(html).toContain('ab-check');
+  });
+
+  it('zeichnet das Geobrett mit Gummiband', () => {
+    const html = markup(
+      task('geoboard', [
+        { slot: 'pins', value: 5, role: 'given' },
+        { slot: 'p0', value: '0,0', role: 'given' },
+        { slot: 'p1', value: '2,0', role: 'given' },
+        { slot: 'p2', value: '0,2', role: 'given' },
+        { slot: 'answer', value: 2, role: 'solution' },
+      ]),
+      'solution',
+    );
+    expect(html).toContain('ab-geoboard');
+    expect(html).toContain('<polygon');
+    expect([...html.matchAll(/<circle/g)]).toHaveLength(25);
+  });
+});
+
+describe('Diagramm und Formel (8.1)', () => {
+  it('zeichnet Säulen, Balken und Kreis', () => {
+    const chart = (kind: string) =>
+      markup({
+        ...base,
+        width: 80,
+        height: 60,
+        type: 'chart',
+        kind,
+        points: [
+          { value: 3, label: 'Hund' },
+          { value: 5, label: 'Katze' },
+        ],
+        legend: true,
+      } as Item);
+    expect(chart('column')).toContain('<rect');
+    expect(chart('bar')).toContain('Hund');
+    expect(chart('pie')).toContain('<path');
+    expect(chart('column')).toContain('ab-chart-legend');
+  });
+
+  it('übersetzt AsciiMath in MathML', () => {
+    expect(asciiMathToMathML('1/2')).toContain('<mfrac><mn>1</mn><mn>2</mn></mfrac>');
+    expect(asciiMathToMathML('x^2')).toContain('<msup>');
+    expect(asciiMathToMathML('sqrt 9')).toContain('<msqrt>');
+    expect(asciiMathToMathML('3 xx 4')).toContain('×');
+    expect(asciiMathToMathML('(1+2)/3')).toContain('<mfrac><mrow>');
+
+    const html = markup({
+      ...base,
+      type: 'formula',
+      source: '1/2 + 1/4',
+      fontSize: 16,
+    } as Item);
+    expect(html).toContain('<math');
+    expect(html).toContain('mfrac');
   });
 });

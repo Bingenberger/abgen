@@ -21,6 +21,13 @@ import {
   twentyFrameGenerator,
 } from './generators/representations.js';
 import {
+  calcWheelGenerator,
+  geoboardGenerator,
+  magicSquareGenerator,
+  multiplicationGridGenerator,
+  operatorWheelGenerator,
+} from './generators/advanced.js';
+import {
   comparisonGenerator,
   decompositionGenerator,
   partialWrittenMethodGenerator,
@@ -33,6 +40,7 @@ export * from './generators/numberHouse.js';
 export * from './generators/structures.js';
 export * from './generators/representations.js';
 export * from './generators/methods.js';
+export * from './generators/advanced.js';
 
 /** Alle Generatoren dieser Phase registrieren (Phase 3.3). */
 export function registerBuiltInGenerators(): void {
@@ -55,6 +63,12 @@ export function registerBuiltInGenerators(): void {
     partialWrittenMethodGenerator,
     decompositionGenerator,
     comparisonGenerator,
+    // Phase 8.1
+    magicSquareGenerator,
+    operatorWheelGenerator,
+    calcWheelGenerator,
+    multiplicationGridGenerator,
+    geoboardGenerator,
   ];
   for (const generator of all) {
     try {
@@ -86,6 +100,11 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'partialWrittenMethod',
   'decomposition',
   'comparison',
+  'magicSquare',
+  'operatorWheel',
+  'calcWheel',
+  'multiplicationGrid',
+  'geoboard',
 ];
 
 export function hasGenerator(kind: TaskKind): boolean {

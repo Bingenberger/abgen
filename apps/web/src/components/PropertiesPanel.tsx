@@ -12,6 +12,7 @@ import { EffectsSection } from './properties/effects.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
 import { AudioProperties, BoardSection, LinkProperties, QrProperties } from './properties/media.js';
+import { ChartProperties, FormulaProperties } from './properties/chart.js';
 import {
   GridProperties,
   ImageProperties,
@@ -170,6 +171,22 @@ function TypeProperties({ items }: { items: Item[] }) {
         <WordSearchProperties item={puzzles[0]!} />
       ) : (
         <p className="hint">Rätsel werden einzeln eingestellt.</p>
+      );
+    }
+    case 'chart': {
+      const charts = items.filter((item) => item.type === 'chart');
+      return charts.length === 1 ? (
+        <ChartProperties item={charts[0]!} />
+      ) : (
+        <p className="hint">Diagramme werden einzeln eingestellt.</p>
+      );
+    }
+    case 'formula': {
+      const formulas = items.filter((item) => item.type === 'formula');
+      return formulas.length === 1 ? (
+        <FormulaProperties item={formulas[0]!} />
+      ) : (
+        <p className="hint">Formeln werden einzeln eingestellt.</p>
       );
     }
     case 'qr': {

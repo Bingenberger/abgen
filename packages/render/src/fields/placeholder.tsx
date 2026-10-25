@@ -25,10 +25,7 @@ export const ITEM_TYPE_LABEL: Record<Item['type'], string> = {
 };
 
 /** Feldtypen, die erst in späteren Phasen gezeichnet werden. */
-export const PENDING_PHASE: Partial<Record<Item['type'], string>> = {
-  chart: 'Phase 8',
-  formula: 'Phase 8',
-};
+export const PENDING_PHASE: Partial<Record<Item['type'], string>> = {};
 
 /**
  * Platzhalter für Feldtypen, deren Darstellung in einer späteren Phase

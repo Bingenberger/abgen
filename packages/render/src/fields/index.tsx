@@ -11,6 +11,7 @@ import { TaskContent } from './task.js';
 import { LetterCloudContent, WordSearchContent } from './sprache.js';
 import { SelfCheckContent, SolutionImageContent, SolutionTextContent } from './solutions.js';
 import { AudioContent, LinkContent, QrContent } from './media.js';
+import { ChartContent, FormulaContent } from './chart.js';
 
 export * from './text.js';
 export * from './lineature.js';
@@ -24,6 +25,8 @@ export * from './sprache.js';
 export * from './solutions.js';
 export * from './media.js';
 export * from './math.js';
+export * from './advanced.js';
+export * from './chart.js';
 
 export interface FieldContentProps {
   item: Item;
@@ -70,6 +73,10 @@ export function FieldContent({ item, context }: FieldContentProps) {
       return <LinkContent item={item} context={context} />;
     case 'audio':
       return <AudioContent item={item} context={context} />;
+    case 'chart':
+      return <ChartContent item={item} context={context} />;
+    case 'formula':
+      return <FormulaContent item={item} context={context} />;
     default:
       return <PlaceholderContent item={item} context={context} />;
   }

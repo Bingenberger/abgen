@@ -182,6 +182,97 @@ export const FIELD_CSS = `
   line-height: 1;
 }
 
+/* --- Diagramm und Formel (Phase 8.1) --- */
+
+.ab-chart {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-chart svg {
+  flex: 1;
+  width: 100%;
+}
+
+.ab-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 3mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+}
+
+.ab-chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 1mm;
+}
+
+.ab-chart-swatch {
+  width: 3mm;
+  height: 3mm;
+  border-radius: 1px;
+}
+
+.ab-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Weitere Mathematikfelder (Phase 8.1) --- */
+
+.ab-magic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+}
+
+.ab-magic-sum {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.ab-operator,
+.ab-wheel {
+  width: 100%;
+  height: 100%;
+}
+
+.ab-malgrid .ab-sum,
+.ab-malgrid .ab-sum-head {
+  background: #f1f3f7;
+}
+
+.ab-malgrid .ab-check {
+  background: #e3e9f4;
+  font-weight: 600;
+}
+
+.ab-geoboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-geoboard svg {
+  flex: 1;
+  width: 100%;
+}
+
+.ab-geoboard-answer {
+  margin: 0;
+}
+
 /* --- Lösungsfelder und Selbstkontrolle (Phase 6.2/6.3) --- */
 
 .ab-solution-text {

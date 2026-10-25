@@ -172,6 +172,29 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'chart',
+    label: 'Diagramm',
+    hint: 'Säulen, Balken oder Kreis',
+    icon: icon(
+      <>
+        <path d="M5 19V9M10 19V5M15 19v-7M20 19v-4" />
+        <path d="M3 21h18" />
+      </>,
+    ),
+  },
+  {
+    type: 'formula',
+    label: 'Formel',
+    hint: 'Bruch, Potenz, Wurzel (AsciiMath)',
+    icon: icon(
+      <>
+        <path d="M5 12h6" />
+        <path d="M8 7v10" />
+        <path d="M14 8l5 8M19 8l-5 8" />
+      </>,
+    ),
+  },
+  {
     type: 'audio',
     label: 'Vorlesen',
     hint: 'Text vorlesen oder eigenen Ton abspielen',

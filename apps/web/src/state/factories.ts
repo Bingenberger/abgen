@@ -28,7 +28,9 @@ export type ToolType =
   | 'selfCheck'
   | 'qr'
   | 'link'
-  | 'audio';
+  | 'audio'
+  | 'chart'
+  | 'formula';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -53,6 +55,8 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   qr: { size: { width: 25, height: 25 } },
   link: { size: { width: 60, height: 8 } },
   audio: { size: { width: 40, height: 10 } },
+  chart: { size: { width: 90, height: 60 } },
+  formula: { size: { width: 50, height: 15 } },
 };
 
 /** Aufgabenarten mit Generator (Phasen 3 und 6, Anhang C). */
@@ -74,6 +78,11 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
   { kind: 'decomposition', label: 'Zerlegungsaufgabe' },
   { kind: 'comparison', label: 'Vergleichsaufgabe' },
+  { kind: 'magicSquare', label: 'Magisches Quadrat' },
+  { kind: 'operatorWheel', label: 'Operatorfeld' },
+  { kind: 'calcWheel', label: 'Rechenrad' },
+  { kind: 'multiplicationGrid', label: 'Mal-Tabelle mit Summen' },
+  { kind: 'geoboard', label: 'Geobrett' },
 ];
 
 /** Vorgaben je Aufgabenart. */
@@ -142,6 +151,29 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       };
     case 'comparison':
       return { range: { min: 0, max: 100 }, taskType: 'sign', count: 6, allowEqual: false };
+    case 'magicSquare':
+      return { range: { min: 1, max: 100 }, taskType: 'fill', size: 3, givenCount: 5 };
+    case 'operatorWheel':
+      return {
+        range: { min: 0, max: 100 },
+        taskType: 'out',
+        operation: 'add',
+        spokes: 6,
+        withCenter: true,
+      };
+    case 'calcWheel':
+      return {
+        range: { min: 1, max: 100 },
+        taskType: 'rings',
+        rings: 2,
+        segments: 6,
+        operation: 'add',
+        gaps: 'ring',
+      };
+    case 'multiplicationGrid':
+      return { range: { min: 1, max: 100 }, taskType: 'grid', rows: 3, cols: 3, level: 'medium' };
+    case 'geoboard':
+      return { range: { min: 0, max: 25 }, taskType: 'area', pins: 5 };
     default:
       return { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] };
   }
@@ -175,6 +207,14 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 60, height: 50 };
     case 'tenFrame':
       return { width: 60, height: 35 };
+    case 'magicSquare':
+      return { width: 55, height: 60 };
+    case 'operatorWheel':
+    case 'calcWheel':
+    case 'geoboard':
+      return { width: 70, height: 70 };
+    case 'multiplicationGrid':
+      return { width: 80, height: 60 };
     case 'twentyFrame':
       return { width: 90, height: 35 };
     default:
@@ -311,6 +351,23 @@ export function createItemOfType(
 
     case 'qr':
       return { ...base, type: 'qr', content: 'https://example.org' };
+
+    case 'chart':
+      return {
+        ...base,
+        type: 'chart',
+        kind: 'column',
+        points: [
+          { value: 3, label: 'Hund' },
+          { value: 5, label: 'Katze' },
+          { value: 2, label: 'Maus' },
+        ],
+        axes: { showX: true, showY: true },
+        legend: false,
+      };
+
+    case 'formula':
+      return { ...base, type: 'formula', source: '1/2 + 1/4', fontSize: 16 };
 
     case 'link':
       return { ...base, type: 'link', url: 'https://example.org', security: 'confirm' };

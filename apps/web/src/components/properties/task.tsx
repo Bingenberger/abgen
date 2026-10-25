@@ -807,6 +807,162 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </>
       );
 
+    case 'magicSquare':
+      return (
+        <>
+          <Select
+            label="Größe"
+            value={String(config.size ?? 3)}
+            options={[
+              { value: '3', label: '3 × 3' },
+              { value: '5', label: '5 × 5' },
+            ]}
+            onChange={(size) => set({ size: Number(size ?? 3) })}
+          />
+          <NumberField
+            label="Sichtbare Felder"
+            step={1}
+            min={1}
+            max={24}
+            value={number('givenCount', 5)}
+            onChange={(givenCount) => set({ givenCount })}
+          />
+        </>
+      );
+
+    case 'operatorWheel':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={OPERATIONS.map((operation) => ({
+              value: operation.value,
+              label: operation.label,
+            }))}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <NumberField
+            label="Strahlen"
+            step={1}
+            min={3}
+            max={10}
+            value={number('spokes', 6)}
+            onChange={(spokes) => set({ spokes })}
+          />
+          <Checkbox
+            label="Mitte zeigen"
+            checked={config.withCenter !== false}
+            onChange={(withCenter) => set({ withCenter })}
+          />
+        </>
+      );
+
+    case 'calcWheel':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Ringe"
+              step={1}
+              min={2}
+              max={3}
+              value={number('rings', 2)}
+              onChange={(rings) => set({ rings })}
+            />
+            <NumberField
+              label="Segmente"
+              step={1}
+              min={3}
+              max={12}
+              value={number('segments', 6)}
+              onChange={(segments) => set({ segments })}
+            />
+          </div>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'mul', label: 'Mal' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <Select
+            label="Lücken"
+            value={(config.gaps as string) ?? 'ring'}
+            options={[
+              { value: 'ring', label: 'ringweise' },
+              { value: 'alternating', label: 'abwechselnd' },
+            ]}
+            onChange={(gaps) => set({ gaps: gaps ?? 'ring' })}
+          />
+        </>
+      );
+
+    case 'multiplicationGrid':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Zeilen"
+              step={1}
+              min={2}
+              max={5}
+              value={number('rows', 3)}
+              onChange={(rows) => set({ rows })}
+            />
+            <NumberField
+              label="Spalten"
+              step={1}
+              min={2}
+              max={5}
+              value={number('cols', 3)}
+              onChange={(cols) => set({ cols })}
+            />
+          </div>
+          <Select
+            label="Stufe"
+            value={(config.level as string) ?? 'medium'}
+            options={[
+              { value: 'easy', label: 'leicht' },
+              { value: 'medium', label: 'mittel' },
+              { value: 'hard', label: 'schwer (Kontrollzahl gesucht)' },
+            ]}
+            onChange={(level) => set({ level: level ?? 'medium' })}
+          />
+        </>
+      );
+
+    case 'geoboard':
+      return (
+        <>
+          <NumberField
+            label="Nägel je Seite"
+            step={1}
+            min={3}
+            max={10}
+            value={number('pins', 5)}
+            onChange={(pins) => set({ pins })}
+          />
+          <Select
+            label="Aufgabe"
+            value={(config.taskType as string) ?? 'area'}
+            options={[
+              { value: 'area', label: 'Fläche' },
+              { value: 'perimeter', label: 'Umfang' },
+              { value: 'mirror', label: 'Spiegelbild ergänzen' },
+              { value: 'axis', label: 'Spiegelachse finden' },
+              { value: 'rotate', label: 'Drehung' },
+              { value: 'rightAngles', label: 'rechte Winkel' },
+              { value: 'parallels', label: 'Parallelen' },
+              { value: 'coordinates', label: 'Koordinaten' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'area' })}
+          />
+        </>
+      );
+
     default:
       return null;
   }

@@ -81,6 +81,8 @@ export interface PrintOptions {
   variants: number;
   reroll: boolean;
   bleed: boolean;
+  /** Niveau-Variante (Phase 8.2); ohne Angabe alle Felder. */
+  level?: 'basic' | 'standard' | 'advanced' | undefined;
 }
 
 export class ApiError extends Error {

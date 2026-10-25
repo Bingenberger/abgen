@@ -16,6 +16,8 @@ export const renderRequestSchema = z.object({
   jobSeed: z.number().int().default(0),
   /** 3 mm Beschnittzugabe mit Schnittmarken. */
   bleed: z.boolean().default(false),
+  /** Nur Felder dieser Niveau-Variante (Phase 8.2). */
+  level: z.enum(['basic', 'standard', 'advanced']).optional(),
   /** Kurzlebiger Token, mit dem die Seite das Dokument laden darf. */
   token: z.string().min(1),
 });
@@ -35,6 +37,7 @@ export function printUrl(origin: string, request: RenderRequest): string {
   }
   if (request.jobSeed !== 0) url.searchParams.set('reroll', String(request.jobSeed));
   if (request.bleed) url.searchParams.set('bleed', '1');
+  if (request.level) url.searchParams.set('niveau', request.level);
   url.searchParams.set('token', request.token);
   return url.toString();
 }

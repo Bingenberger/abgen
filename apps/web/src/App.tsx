@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { Differentiation } from '@abgen/model';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
@@ -17,6 +18,8 @@ import { LoginView } from './views/LoginView.js';
 
 type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften' | 'konten';
 
+const LEVELS = ['basic', 'standard', 'advanced'];
+
 export interface PrintRequest {
   documentId: string;
   mode: PrintMode;
@@ -25,6 +28,8 @@ export interface PrintRequest {
   jobSeed: number;
   bleed: boolean;
   token?: string;
+  /** Niveau-Variante (Phase 8.2). */
+  level?: Differentiation;
 }
 
 /**
@@ -56,6 +61,9 @@ export function printRequest(location = window.location): PrintRequest | null {
       : {}),
     jobSeed: Number(params.get('reroll') ?? '0') || 0,
     bleed: params.get('bleed') === '1',
+    ...(LEVELS.includes(params.get('niveau') ?? '')
+      ? { level: params.get('niveau') as Differentiation }
+      : {}),
     ...(token ? { token } : {}),
   };
 }

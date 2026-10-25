@@ -21,6 +21,17 @@ import {
   twentyFrameGenerator,
 } from './generators/representations.js';
 import {
+  baseTenBlocksGenerator,
+  crosswordGenerator,
+  matchingGenerator,
+  moneyGenerator,
+  multipleChoiceGenerator,
+  phonicsTableGenerator,
+  placeValueTableGenerator,
+  syllablePuzzleGenerator,
+  trueFalseGenerator,
+} from './generators/formats.js';
+import {
   calcWheelGenerator,
   geoboardGenerator,
   magicSquareGenerator,
@@ -41,6 +52,7 @@ export * from './generators/structures.js';
 export * from './generators/representations.js';
 export * from './generators/methods.js';
 export * from './generators/advanced.js';
+export * from './generators/formats.js';
 
 /** Alle Generatoren dieser Phase registrieren (Phase 3.3). */
 export function registerBuiltInGenerators(): void {
@@ -69,6 +81,16 @@ export function registerBuiltInGenerators(): void {
     calcWheelGenerator,
     multiplicationGridGenerator,
     geoboardGenerator,
+    // Phase 8.2
+    placeValueTableGenerator,
+    moneyGenerator,
+    baseTenBlocksGenerator,
+    trueFalseGenerator,
+    multipleChoiceGenerator,
+    matchingGenerator,
+    crosswordGenerator,
+    syllablePuzzleGenerator,
+    phonicsTableGenerator,
   ];
   for (const generator of all) {
     try {
@@ -105,6 +127,15 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'calcWheel',
   'multiplicationGrid',
   'geoboard',
+  'placeValueTable',
+  'money',
+  'baseTenBlocks',
+  'trueFalse',
+  'multipleChoice',
+  'matching',
+  'crossword',
+  'syllablePuzzle',
+  'phonicsTable',
 ];
 
 export function hasGenerator(kind: TaskKind): boolean {

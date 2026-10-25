@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { PageSetup } from '@abgen/model';
+import type { Differentiation, PageSetup } from '@abgen/model';
 import {
   clampZoom,
   DEFAULT_SNAP_SETTINGS,
@@ -18,6 +18,8 @@ export interface ViewState {
   showGrid: boolean;
   /** Layoutlinien anzeigen. */
   showGuides: boolean;
+  /** Niveau-Vorschau (Phase 8.2); `none` zeigt alle Felder. */
+  level: Differentiation;
   snap: SnapSettings;
   setZoom(zoom: number): void;
   setViewport(size: { width: number; height: number }): void;
@@ -28,6 +30,7 @@ export interface ViewState {
   toggleSnap(): void;
   setGrid(options: { visible?: boolean; step?: number; snap?: boolean }): void;
   toggleGuides(): void;
+  setLevel(level: Differentiation): void;
 }
 
 interface Persisted {
@@ -71,6 +74,7 @@ export const useViewStore = create<ViewState>((set, get) => {
     viewport: null,
     showGrid: stored.showGrid ?? false,
     showGuides: stored.showGuides ?? true,
+    level: 'none',
     snap: { ...DEFAULT_SNAP_SETTINGS, ...stored.snap },
 
     setZoom: (zoom) => {
@@ -119,6 +123,7 @@ export const useViewStore = create<ViewState>((set, get) => {
       persist();
     },
 
+    setLevel: (level) => set({ level }),
     toggleGuides: () => {
       set((state) => ({ showGuides: !state.showGuides }));
       persist();

@@ -424,6 +424,33 @@ export const letterCloudItemSchema = z.object({
 });
 export type LetterCloudItem = z.infer<typeof letterCloudItemSchema>;
 
+/**
+ * Piktogramm für Arbeitsaufträge (Phase 8.2): ein Symbol mit Beschriftung,
+ * das zeigt, was zu tun ist – schneiden, kleben, malen, lesen …
+ */
+export const pictogramItemSchema = z.object({
+  ...itemBaseShape,
+  type: z.literal('pictogram'),
+  symbol: z.enum([
+    'cut',
+    'glue',
+    'paint',
+    'read',
+    'write',
+    'listen',
+    'speak',
+    'partner',
+    'group',
+    'think',
+    'check',
+    'computer',
+  ]),
+  label: z.string().optional(),
+  /** Symbolfarbe; ohne Angabe die Textfarbe. */
+  color: colorSchema.optional(),
+});
+export type PictogramItem = z.infer<typeof pictogramItemSchema>;
+
 // ---------------------------------------------------------------------------
 // Union
 // ---------------------------------------------------------------------------
@@ -448,6 +475,7 @@ export const itemSchema = z.discriminatedUnion('type', [
   letterCloudItemSchema,
   audioItemSchema,
   linkItemSchema,
+  pictogramItemSchema,
 ]);
 export type Item = z.infer<typeof itemSchema>;
 export type ItemType = Item['type'];

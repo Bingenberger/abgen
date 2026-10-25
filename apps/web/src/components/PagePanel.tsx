@@ -1,11 +1,32 @@
 import { useEditorStore } from '../state/editorStore.js';
 import { setTeacherNote } from '../state/documentActions.js';
-import { richTextToPlain } from '@abgen/model';
+import { richTextToPlain, type Differentiation } from '@abgen/model';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
 
 /** Seitenliste und Layoutlinien der aktuellen Seite. */
+/** Niveau-Vorschau (Phase 8.2): zeigt nur Felder einer Stufe. */
+function LevelPreview() {
+  const level = useViewStore((state) => state.level);
+  const setLevel = useViewStore((state) => state.setLevel);
+  return (
+    <label className="field">
+      <span>Niveau-Vorschau</span>
+      <select
+        aria-label="Niveau-Vorschau"
+        value={level}
+        onChange={(event) => setLevel(event.target.value as Differentiation)}
+      >
+        <option value="none">alle Felder</option>
+        <option value="basic">Grundniveau ★</option>
+        <option value="standard">mittleres Niveau ★★</option>
+        <option value="advanced">erweitertes Niveau ★★★</option>
+      </select>
+    </label>
+  );
+}
+
 export function PagePanel() {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
@@ -17,6 +38,7 @@ export function PagePanel() {
   return (
     <section className="pages">
       <h2>Seiten</h2>
+      <LevelPreview />
       <ol className="page-list">
         {document_.pages.map((entry, index) => (
           <li key={entry.id}>

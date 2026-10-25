@@ -22,6 +22,7 @@ export const ITEM_TYPE_LABEL: Record<Item['type'], string> = {
   letterCloud: 'Schüttelwort',
   audio: 'Vorlesen',
   link: 'Link',
+  pictogram: 'Piktogramm',
 };
 
 /** Feldtypen, die erst in späteren Phasen gezeichnet werden. */

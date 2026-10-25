@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { attributionTexts, type FontId, type WorksheetDocument } from '@abgen/model';
+import {
+  attributionTexts,
+  type Differentiation,
+  type FontId,
+  type WorksheetDocument,
+} from '@abgen/model';
 import { variantDocument, variantLabel } from '@abgen/generators';
 import { PageView, pageCss, PRINT_CSS, type RenderMode } from '@abgen/render';
 import { api, ApiError } from '../api/client.js';
@@ -23,6 +28,8 @@ export interface PrintViewProps {
   bleed?: boolean;
   /** Freigabe- oder Render-Token statt der Anmeldung. */
   token?: string;
+  /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
+  level?: Differentiation;
 }
 
 /** Schriften und Bilder, die eine Namensnennung verlangen (Anhang B, A.8). */
@@ -97,6 +104,7 @@ export function PrintView({
   jobSeed = 0,
   bleed = false,
   token,
+  level,
 }: PrintViewProps) {
   const [document_, setDocument] = useState<WorksheetDocument | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -178,6 +186,7 @@ export function PrintView({
               pageIndex={index}
               mode={sheet.mode}
               assetUrl={(id) => assetUrl(sheet.document.assets[id])}
+              {...(level && level !== 'none' ? { level } : {})}
               overlay={
                 <>
                   {sheet.label ? (

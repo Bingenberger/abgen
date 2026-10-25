@@ -5,6 +5,7 @@ import { cssMm } from '../units.js';
 import { resolveColor, type RenderContext } from '../context.js';
 import { cellLook, cellMap, TaskCell, TaskNumber } from './task.js';
 import { ADVANCED_FIELDS } from './advanced.js';
+import { FORMAT_FIELDS } from './formats.js';
 
 /**
  * Mathematikfelder aus Phase 6.1: Punktefelder, Hundertertafel, Zahlenstrahl,
@@ -623,6 +624,7 @@ export function ComparisonField({ item, context }: FieldProps) {
 /** Welche Aufgabenarten dieses Modul zeichnet. */
 export const MATH_FIELDS: Partial<Record<TaskItem['kind'], (props: FieldProps) => ReactElement>> = {
   ...ADVANCED_FIELDS,
+  ...FORMAT_FIELDS,
   tenFrame: FrameField,
   twentyFrame: FrameField,
   hundredFrame: FrameField,

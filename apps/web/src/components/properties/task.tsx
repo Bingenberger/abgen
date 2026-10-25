@@ -963,6 +963,245 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </>
       );
 
+    case 'placeValueTable':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Stellen"
+              step={1}
+              min={2}
+              max={6}
+              value={number('places', 3)}
+              onChange={(places) => set({ places })}
+            />
+            <NumberField
+              label="Zeilen"
+              step={1}
+              min={1}
+              max={12}
+              value={number('count', 4)}
+              onChange={(count) => set({ count })}
+            />
+          </div>
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'split'}
+            options={[
+              { value: 'split', label: 'Stellen eintragen' },
+              { value: 'join', label: 'Zahl bilden' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'split' })}
+          />
+        </>
+      );
+
+    case 'money':
+      return (
+        <>
+          <NumberField
+            label="Höchstbetrag"
+            unit="ct"
+            step={10}
+            min={10}
+            max={100000}
+            value={number('maxCents', 2000)}
+            onChange={(maxCents) => set({ maxCents })}
+          />
+          <Select
+            label="Geldstücke"
+            value={(config.pieces as string) ?? 'both'}
+            options={[
+              { value: 'both', label: 'Münzen und Scheine' },
+              { value: 'coins', label: 'nur Münzen' },
+              { value: 'notes', label: 'nur Scheine' },
+            ]}
+            onChange={(pieces) => set({ pieces: pieces ?? 'both' })}
+          />
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'pay'}
+            options={[
+              { value: 'pay', label: 'passend bezahlen' },
+              { value: 'read', label: 'Betrag ablesen' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'pay' })}
+          />
+          <NumberField
+            label="Aufgaben"
+            step={1}
+            min={1}
+            max={10}
+            value={number('count', 4)}
+            onChange={(count) => set({ count })}
+          />
+        </>
+      );
+
+    case 'baseTenBlocks':
+      return (
+        <>
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'count'}
+            options={[
+              { value: 'count', label: 'Blöcke zählen' },
+              { value: 'build', label: 'Blöcke legen' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'count' })}
+          />
+          <NumberField
+            label="Aufgaben"
+            step={1}
+            min={1}
+            max={6}
+            value={number('count', 3)}
+            onChange={(count) => set({ count })}
+          />
+        </>
+      );
+
+    case 'trueFalse':
+    case 'multipleChoice':
+      return (
+        <>
+          <NumberField
+            label="Aufgaben"
+            step={1}
+            min={1}
+            max={12}
+            value={number('count', 5)}
+            onChange={(count) => set({ count })}
+          />
+          <label className="field">
+            <span>Eigene Aufgaben (je Zeile „Text | richtig“)</span>
+            <textarea
+              aria-label="Eigene Aufgaben"
+              rows={4}
+              value={((config.statements as { text: string; correct?: boolean }[]) ?? [])
+                .map((entry) => `${entry.text} | ${entry.correct === false ? 'falsch' : 'richtig'}`)
+                .join('\n')}
+              onChange={(event) =>
+                set({
+                  statements: event.target.value
+                    .split('\n')
+                    .map((line) => line.trim())
+                    .filter((line) => line.length > 0)
+                    .map((line) => {
+                      const [text, flag] = line.split('|').map((part) => part.trim());
+                      return { text: text ?? '', correct: (flag ?? 'richtig') !== 'falsch' };
+                    }),
+                })
+              }
+            />
+          </label>
+        </>
+      );
+
+    case 'matching':
+      return (
+        <>
+          <NumberField
+            label="Paare"
+            step={1}
+            min={2}
+            max={8}
+            value={number('count', 5)}
+            onChange={(count) => set({ count })}
+          />
+          <label className="field">
+            <span>Eigene Paare (je Zeile „links | rechts“)</span>
+            <textarea
+              aria-label="Eigene Paare"
+              rows={4}
+              value={((config.pairs as { left: string; right: string }[]) ?? [])
+                .map((pair) => `${pair.left} | ${pair.right}`)
+                .join('\n')}
+              onChange={(event) =>
+                set({
+                  pairs: event.target.value
+                    .split('\n')
+                    .map((line) => line.trim())
+                    .filter((line) => line.includes('|'))
+                    .map((line) => {
+                      const [left, right] = line.split('|').map((part) => part.trim());
+                      return { left: left ?? '', right: right ?? '' };
+                    }),
+                })
+              }
+            />
+          </label>
+        </>
+      );
+
+    case 'crossword':
+      return (
+        <>
+          <NumberField
+            label="Gittergröße"
+            step={1}
+            min={5}
+            max={20}
+            value={number('size', 11)}
+            onChange={(size) => set({ size })}
+          />
+          <label className="field">
+            <span>Wörter (je Zeile „Wort | Frage“)</span>
+            <textarea
+              aria-label="Wörter mit Fragen"
+              rows={5}
+              value={((config.entries as { word: string; clue: string }[]) ?? [])
+                .map((entry) => `${entry.word} | ${entry.clue}`)
+                .join('\n')}
+              onChange={(event) =>
+                set({
+                  entries: event.target.value
+                    .split('\n')
+                    .map((line) => line.trim())
+                    .filter((line) => line.length > 0)
+                    .map((line) => {
+                      const [word, clue] = line.split('|').map((part) => part.trim());
+                      return { word: word ?? '', clue: clue ?? '' };
+                    }),
+                })
+              }
+            />
+          </label>
+        </>
+      );
+
+    case 'syllablePuzzle':
+      return (
+        <label className="field">
+          <span>Wörter mit Silben („Ta=sche“)</span>
+          <textarea
+            aria-label="Wörter mit Silben"
+            rows={4}
+            value={((config.words as string[]) ?? []).join('\n')}
+            onChange={(event) =>
+              set({
+                words: event.target.value
+                  .split('\n')
+                  .map((word) => word.trim())
+                  .filter((word) => word.length > 0),
+              })
+            }
+          />
+        </label>
+      );
+
+    case 'phonicsTable':
+      return (
+        <NumberField
+          label="Spalten"
+          step={1}
+          min={3}
+          max={8}
+          value={number('cols', 6)}
+          onChange={(cols) => set({ cols })}
+        />
+      );
+
     default:
       return null;
   }

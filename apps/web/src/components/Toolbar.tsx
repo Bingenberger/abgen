@@ -172,6 +172,18 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'pictogram',
+    label: 'Piktogramm',
+    hint: 'Symbol für den Arbeitsauftrag',
+    icon: icon(
+      <>
+        <path d="M7 5l10 10M17 5L7 15" />
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="18" cy="18" r="2" />
+      </>,
+    ),
+  },
+  {
     type: 'chart',
     label: 'Diagramm',
     hint: 'Säulen, Balken oder Kreis',

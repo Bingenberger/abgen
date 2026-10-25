@@ -47,6 +47,16 @@ export const TASK_KINDS = [
   'clock',
   'geoboard',
   'wordProblem',
+  // Phase 8.2: neue Formate (Erweiterung von Anhang A.6, abwärtskompatibel)
+  'placeValueTable',
+  'money',
+  'baseTenBlocks',
+  'trueFalse',
+  'multipleChoice',
+  'matching',
+  'crossword',
+  'syllablePuzzle',
+  'phonicsTable',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });

@@ -1198,3 +1198,153 @@ describe('Diagramm und Formel (8.1)', () => {
     expect(html).toContain('mfrac');
   });
 });
+
+describe('Neue Formate (8.2)', () => {
+  const task = (kind: string, resolved: Record<string, unknown>[]) =>
+    ({
+      ...base,
+      width: 90,
+      height: 60,
+      type: 'task',
+      kind,
+      mode: 'generated',
+      config: { range: { min: 0, max: 100 }, taskType: 'x' },
+      generator: { version: `${kind}@1.0.0`, reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved,
+    }) as Item;
+
+  it('zeichnet die Stellenwerttafel mit Köpfen', () => {
+    const html = markup(
+      task('placeValueTable', [
+        { slot: 'places', value: 3, role: 'given' },
+        { slot: 'r0.number', value: 345, role: 'given' },
+        { slot: 'r0.p0', value: 5, role: 'solution' },
+        { slot: 'r0.p1', value: 4, role: 'solution' },
+        { slot: 'r0.p2', value: 3, role: 'solution' },
+      ]),
+    );
+    expect(html).toContain('ab-places');
+    expect(html).toContain('>H<');
+    expect(html).toContain('>Z<');
+    expect(html).toContain('>E<');
+  });
+
+  it('zeigt Rechengeld als Münzen und Scheine', () => {
+    const html = markup(
+      task('money', [
+        { slot: 'r0.amount', value: '3,50 €', role: 'given' },
+        { slot: 'r0.c0', value: 200, role: 'solution' },
+        { slot: 'r0.c1', value: 100, role: 'solution' },
+        { slot: 'r0.c2', value: 50, role: 'solution' },
+      ]),
+      'solution',
+    );
+    expect(html).toContain('ab-coin');
+    expect(html).toContain('2 €');
+  });
+
+  it('zeichnet Mehrsystemblöcke', () => {
+    const html = markup(
+      task('baseTenBlocks', [
+        { slot: 'r0.number', value: 123, role: 'solution' },
+        { slot: 'r0.thousands', value: 0, role: 'given' },
+        { slot: 'r0.hundreds', value: 1, role: 'given' },
+        { slot: 'r0.tens', value: 2, role: 'given' },
+        { slot: 'r0.ones', value: 3, role: 'given' },
+      ]),
+    );
+    expect([...html.matchAll(/ab-block-hundreds/g)]).toHaveLength(1);
+    expect([...html.matchAll(/ab-block-tens/g)]).toHaveLength(2);
+    expect([...html.matchAll(/ab-block-ones/g)]).toHaveLength(3);
+  });
+
+  it('kreuzt bei Richtig/Falsch nur auf dem Lösungsblatt an', () => {
+    const cells = [
+      { slot: 'r0.text', value: '3 + 4 = 7', role: 'given' },
+      { slot: 'r0.answer', value: 'richtig', role: 'solution' },
+    ];
+    expect(markup(task('trueFalse', cells), 'print')).not.toContain('is-marked');
+    expect(markup(task('trueFalse', cells), 'solution')).toContain('is-marked');
+  });
+
+  it('zeigt Multiple Choice mit drei Kästchen', () => {
+    const html = markup(
+      task('multipleChoice', [
+        { slot: 'r0.text', value: '3 + 4', role: 'given' },
+        { slot: 'r0.o0', value: '7', role: 'given' },
+        { slot: 'r0.o1', value: '8', role: 'given' },
+        { slot: 'r0.o2', value: '6', role: 'given' },
+        { slot: 'r0.answer', value: '7', role: 'solution' },
+      ]),
+      'solution',
+    );
+    expect([...html.matchAll(/ab-choice-option/g)]).toHaveLength(3);
+    expect(html).toContain('is-marked');
+  });
+
+  it('zieht die Linien beim Zuordnen nur im Lösungsblatt', () => {
+    const cells = [
+      { slot: 'l0', value: '2 + 3', role: 'given' },
+      { slot: 'r0', value: '5', role: 'given' },
+      { slot: 'match0', value: 0, role: 'solution' },
+    ];
+    expect(markup(task('matching', cells), 'print')).not.toContain('<line');
+    expect(markup(task('matching', cells), 'solution')).toContain('<line');
+  });
+
+  it('zeichnet das Kreuzworträtsel mit Nummern und Fragen', () => {
+    const html = markup(
+      task('crossword', [
+        { slot: 'size', value: 5, role: 'given' },
+        { slot: 'c0_0', value: 'H', role: 'solution' },
+        { slot: 'c0_1', value: 'U', role: 'solution' },
+        { slot: 'n0_0', value: 1, role: 'given' },
+        { slot: 'q1', value: 'waagerecht: bellt', role: 'given' },
+      ]),
+    );
+    expect([...html.matchAll(/ab-crossword-cell/g)]).toHaveLength(25);
+    expect(html).toContain('ab-crossword-number');
+    expect(html).toContain('bellt');
+    // Die Buchstaben stehen nur auf dem Lösungsblatt.
+    expect(html).not.toContain('>H<');
+  });
+
+  it('zeigt Silbenkärtchen und Schreiblinien', () => {
+    const html = markup(
+      task('syllablePuzzle', [
+        { slot: 's0', value: 'sche', role: 'given' },
+        { slot: 's1', value: 'Ta', role: 'given' },
+        { slot: 'w0', value: 'Tasche', role: 'solution' },
+      ]),
+    );
+    expect([...html.matchAll(/ab-syllable-card"/g)]).toHaveLength(2);
+    expect(html).not.toContain('Tasche');
+  });
+
+  it('zeichnet die Anlauttabelle', () => {
+    const html = markup(
+      task('phonicsTable', [
+        { slot: 'cols', value: 2, role: 'given' },
+        { slot: 'c0.letter', value: 'A', role: 'given' },
+        { slot: 'c0.word', value: 'Affe', role: 'given' },
+      ]),
+    );
+    expect(html).toContain('ab-phonics');
+    expect(html).toContain('Affe');
+  });
+
+  it('zeichnet Piktogramme mit Beschriftung', () => {
+    const html = markup({
+      ...base,
+      width: 20,
+      height: 24,
+      type: 'pictogram',
+      symbol: 'cut',
+      label: 'Ausschneiden',
+    } as Item);
+    expect(html).toContain('ab-pictogram');
+    expect(html).toContain('Ausschneiden');
+    expect(html).toContain('<path');
+  });
+});

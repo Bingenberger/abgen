@@ -30,7 +30,8 @@ export type ToolType =
   | 'link'
   | 'audio'
   | 'chart'
-  | 'formula';
+  | 'formula'
+  | 'pictogram';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -57,6 +58,7 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   audio: { size: { width: 40, height: 10 } },
   chart: { size: { width: 90, height: 60 } },
   formula: { size: { width: 50, height: 15 } },
+  pictogram: { size: { width: 16, height: 20 } },
 };
 
 /** Aufgabenarten mit Generator (Phasen 3 und 6, Anhang C). */
@@ -83,6 +85,15 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'calcWheel', label: 'Rechenrad' },
   { kind: 'multiplicationGrid', label: 'Mal-Tabelle mit Summen' },
   { kind: 'geoboard', label: 'Geobrett' },
+  { kind: 'placeValueTable', label: 'Stellenwerttafel' },
+  { kind: 'money', label: 'Rechengeld' },
+  { kind: 'baseTenBlocks', label: 'Mehrsystemblöcke' },
+  { kind: 'trueFalse', label: 'Richtig/Falsch' },
+  { kind: 'multipleChoice', label: 'Ankreuzen' },
+  { kind: 'matching', label: 'Zuordnen' },
+  { kind: 'crossword', label: 'Kreuzworträtsel' },
+  { kind: 'syllablePuzzle', label: 'Silbenrätsel' },
+  { kind: 'phonicsTable', label: 'Anlauttabelle' },
 ];
 
 /** Vorgaben je Aufgabenart. */
@@ -174,6 +185,43 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       return { range: { min: 1, max: 100 }, taskType: 'grid', rows: 3, cols: 3, level: 'medium' };
     case 'geoboard':
       return { range: { min: 0, max: 25 }, taskType: 'area', pins: 5 };
+    case 'placeValueTable':
+      return { range: { min: 100, max: 999 }, taskType: 'split', places: 3, count: 4 };
+    case 'money':
+      return {
+        range: { min: 0, max: 20 },
+        taskType: 'pay',
+        maxCents: 2000,
+        pieces: 'both',
+        count: 4,
+      };
+    case 'baseTenBlocks':
+      return { range: { min: 10, max: 999 }, taskType: 'count', count: 3 };
+    case 'trueFalse':
+      return { range: { min: 1, max: 20 }, taskType: 'check', count: 5 };
+    case 'multipleChoice':
+      return { range: { min: 1, max: 20 }, taskType: 'choice', count: 4 };
+    case 'matching':
+      return { range: { min: 1, max: 20 }, taskType: 'match', count: 5 };
+    case 'crossword':
+      return {
+        range: { min: 0, max: 10 },
+        taskType: 'fill',
+        size: 11,
+        entries: [
+          { word: 'Hund', clue: 'Er bellt.' },
+          { word: 'Nase', clue: 'Damit riecht man.' },
+          { word: 'Haus', clue: 'Darin wohnt man.' },
+        ],
+      };
+    case 'syllablePuzzle':
+      return {
+        range: { min: 0, max: 10 },
+        taskType: 'build',
+        words: ['Ta=sche', 'Blu=me', 'Som=mer'],
+      };
+    case 'phonicsTable':
+      return { range: { min: 0, max: 10 }, taskType: 'table', cols: 6 };
     default:
       return { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] };
   }
@@ -215,6 +263,23 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 70, height: 70 };
     case 'multiplicationGrid':
       return { width: 80, height: 60 };
+    case 'placeValueTable':
+      return { width: 90, height: 45 };
+    case 'money':
+      return { width: 150, height: 40 };
+    case 'baseTenBlocks':
+      return { width: 150, height: 60 };
+    case 'trueFalse':
+    case 'multipleChoice':
+      return { width: 150, height: 45 };
+    case 'matching':
+      return { width: 120, height: 60 };
+    case 'crossword':
+      return { width: 120, height: 140 };
+    case 'syllablePuzzle':
+      return { width: 150, height: 50 };
+    case 'phonicsTable':
+      return { width: 170, height: 60 };
     case 'twentyFrame':
       return { width: 90, height: 35 };
     default:
@@ -368,6 +433,9 @@ export function createItemOfType(
 
     case 'formula':
       return { ...base, type: 'formula', source: '1/2 + 1/4', fontSize: 16 };
+
+    case 'pictogram':
+      return { ...base, type: 'pictogram', symbol: 'cut', label: 'Ausschneiden' };
 
     case 'link':
       return { ...base, type: 'link', url: 'https://example.org', security: 'confirm' };

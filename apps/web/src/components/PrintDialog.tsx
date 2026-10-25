@@ -51,6 +51,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
       variants: String(options.variants),
     });
     if (options.bleed) params.set('bleed', '1');
+    if (options.level) params.set('niveau', options.level);
     window.open(`/?${params.toString()}`, '_blank', 'noopener');
   };
 
@@ -112,6 +113,27 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
             onChange={(event) => patch({ reroll: event.target.checked })}
           />
           Aufgaben für diesen Druck neu würfeln
+        </label>
+
+        <label className="field">
+          <span>Niveau-Variante</span>
+          <select
+            aria-label="Niveau-Variante"
+            value={options.level ?? 'all'}
+            onChange={(event) =>
+              patch({
+                level:
+                  event.target.value === 'all'
+                    ? undefined
+                    : (event.target.value as PrintOptions['level']),
+              })
+            }
+          >
+            <option value="all">alle Felder</option>
+            <option value="basic">Grundniveau ★</option>
+            <option value="standard">mittleres Niveau ★★</option>
+            <option value="advanced">erweitertes Niveau ★★★</option>
+          </select>
         </label>
 
         <label>

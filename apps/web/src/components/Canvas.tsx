@@ -21,6 +21,7 @@ import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
 import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
+import { matchesLevel } from '@abgen/render';
 import { TextEditor, type EditableTextItem } from './TextEditor.js';
 import { TaskEditor } from './TaskEditor.js';
 import { TableOverlay } from './TableOverlay.js';
@@ -99,6 +100,7 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
     });
   };
 
+  const level = useViewStore((state) => state.level);
   const numbers = useMemo(() => numberingMap(document_), [document_]);
   const flow = useMemo(() => flowChains(document_), [document_]);
   const contextFor = (index: number): RenderContext => ({
@@ -108,6 +110,9 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
     assetUrl: (id) => assetUrl(document_.assets[id]),
     numbers,
     flow,
+    // Niveau-Vorschau: Im Editor sind die Symbole immer zu sehen (Phase 8.2).
+    ...(level === 'none' ? {} : { level }),
+    showLevelMarks: true,
   });
 
   /** Werkzeug aus der Werkzeugleiste auf das Blatt ziehen (Phase 2). */
@@ -189,58 +194,63 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
               {page.items.length === 0 ? (
                 <p className="empty-hint">Dieses Blatt ist leer.</p>
               ) : null}
-              {page.items.map((item) =>
-                item.id === editingId && item.type === 'task' ? (
-                  <div
-                    key={item.id}
-                    style={itemStyle(item)}
-                    className="item is-editing"
-                    data-item-id={item.id}
-                    data-item-type={item.type}
-                    onPointerDown={(event) => event.stopPropagation()}
-                  >
-                    <TaskEditor item={item} context={contextFor(index)} />
-                  </div>
-                ) : item.id === editingId &&
-                  (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') ? (
-                  <div
-                    key={item.id}
-                    style={itemStyle(item)}
-                    className="item is-editing"
-                    data-item-id={item.id}
-                    data-item-type={item.type}
-                    /* Klicks im Texteditor dürfen die Auswahl nicht aufheben. */
-                    onPointerDown={(event) => event.stopPropagation()}
-                  >
-                    <TextEditor
-                      item={item as EditableTextItem}
+              {/* Niveau-Vorschau blendet andere Stufen aus (Phase 8.2). */}
+              {page.items
+                .filter((item) => matchesLevel(item, level === 'none' ? undefined : level))
+                .map((item) =>
+                  item.id === editingId && item.type === 'task' ? (
+                    <div
+                      key={item.id}
+                      style={itemStyle(item)}
+                      className="item is-editing"
+                      data-item-id={item.id}
+                      data-item-type={item.type}
+                      onPointerDown={(event) => event.stopPropagation()}
+                    >
+                      <TaskEditor item={item} context={contextFor(index)} />
+                    </div>
+                  ) : item.id === editingId &&
+                    (item.type === 'text' ||
+                      item.type === 'bubble' ||
+                      item.type === 'linedText') ? (
+                    <div
+                      key={item.id}
+                      style={itemStyle(item)}
+                      className="item is-editing"
+                      data-item-id={item.id}
+                      data-item-type={item.type}
+                      /* Klicks im Texteditor dürfen die Auswahl nicht aufheben. */
+                      onPointerDown={(event) => event.stopPropagation()}
+                    >
+                      <TextEditor
+                        item={item as EditableTextItem}
+                        context={contextFor(index)}
+                        onReady={(instance) => onTextEditor?.(instance)}
+                        onFinish={stopEditing}
+                      />
+                    </div>
+                  ) : (
+                    <ItemView
+                      key={item.id}
+                      item={item}
                       context={contextFor(index)}
-                      onReady={(instance) => onTextEditor?.(instance)}
-                      onFinish={stopEditing}
+                      selected={index === pageIndex && selectedIds.includes(item.id)}
+                      onPointerDown={interaction.onItemPointerDown}
+                      onDoubleClick={(target) => {
+                        if (
+                          target.locked ||
+                          (target.type !== 'text' &&
+                            target.type !== 'bubble' &&
+                            target.type !== 'linedText' &&
+                            target.type !== 'task')
+                        ) {
+                          return;
+                        }
+                        startEditing(target.id);
+                      }}
                     />
-                  </div>
-                ) : (
-                  <ItemView
-                    key={item.id}
-                    item={item}
-                    context={contextFor(index)}
-                    selected={index === pageIndex && selectedIds.includes(item.id)}
-                    onPointerDown={interaction.onItemPointerDown}
-                    onDoubleClick={(target) => {
-                      if (
-                        target.locked ||
-                        (target.type !== 'text' &&
-                          target.type !== 'bubble' &&
-                          target.type !== 'linedText' &&
-                          target.type !== 'task')
-                      ) {
-                        return;
-                      }
-                      startEditing(target.id);
-                    }}
-                  />
-                ),
-              )}
+                  ),
+                )}
 
               <GuideOverlay
                 content={{ x: 0, y: 0, width: box.width, height: box.height }}

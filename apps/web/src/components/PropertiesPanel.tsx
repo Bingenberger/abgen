@@ -11,7 +11,14 @@ import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
-import { AudioProperties, BoardSection, LinkProperties, QrProperties } from './properties/media.js';
+import {
+  AudioProperties,
+  BoardSection,
+  DifferentiationSection,
+  LinkProperties,
+  PictogramProperties,
+  QrProperties,
+} from './properties/media.js';
 import { ChartProperties, FormulaProperties } from './properties/chart.js';
 import {
   GridProperties,
@@ -90,6 +97,7 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
           <span>Gesperrt</span>
         </label>
         {!locked && sameType ? <TypeProperties items={items} /> : null}
+        {!locked && single ? <DifferentiationSection items={[single]} /> : null}
       </fieldset>
 
       {!locked && single ? <BoardSection items={[single]} /> : null}
@@ -171,6 +179,14 @@ function TypeProperties({ items }: { items: Item[] }) {
         <WordSearchProperties item={puzzles[0]!} />
       ) : (
         <p className="hint">Rätsel werden einzeln eingestellt.</p>
+      );
+    }
+    case 'pictogram': {
+      const pictograms = items.filter((item) => item.type === 'pictogram');
+      return pictograms.length === 1 ? (
+        <PictogramProperties item={pictograms[0]!} />
+      ) : (
+        <p className="hint">Piktogramme werden einzeln eingestellt.</p>
       );
     }
     case 'chart': {

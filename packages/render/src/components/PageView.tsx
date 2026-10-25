@@ -1,8 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Item, Page, WorksheetDocument } from '@abgen/model';
+import type { Differentiation, Item, Page, WorksheetDocument } from '@abgen/model';
 import { contentBox, sheetSize } from '../geometry.js';
 import { cssMm } from '../units.js';
 import {
+  LEVEL_MARK,
+  matchesLevel,
   flowChains,
   isVisible,
   numberingMap,
@@ -41,6 +43,10 @@ export interface PageViewProps {
   overlay?: ReactNode;
   /** Felder selbst zeichnen (Editor braucht eigene Ereignisbehandlung). */
   renderItem?: (item: Item, context: RenderContext) => ReactNode;
+  /** Nur Felder dieser Niveau-Variante zeigen (Phase 8.2). */
+  level?: Differentiation;
+  /** Differenzierungssymbole neben den Feldern zeichnen. */
+  showLevelMarks?: boolean;
 }
 
 /**
@@ -53,6 +59,8 @@ export function PageView({
   pageIndex,
   mode = 'print',
   assetUrl,
+  level,
+  showLevelMarks,
   overlay,
   renderItem,
 }: PageViewProps) {
@@ -66,6 +74,8 @@ export function PageView({
     assetUrl,
     numbers: numberingMap(doc),
     flow: flowChains(doc),
+    ...(level ? { level } : {}),
+    ...(showLevelMarks ? { showLevelMarks } : {}),
   };
   const frame = page?.frameId ? doc.frames[page.frameId] : undefined;
 
@@ -95,12 +105,25 @@ export function PageView({
 
         {(page?.items ?? [])
           .filter((item) => isVisible(item, mode))
+          .filter((item) => matchesLevel(item, context.level))
           .map((item) =>
             renderItem ? (
               renderItem(item, context)
             ) : (
-              <div key={item.id} style={itemStyle(item)} data-item-id={item.id}>
+              <div
+                key={item.id}
+                style={itemStyle(item)}
+                data-item-id={item.id}
+                data-level={item.differentiation ?? undefined}
+              >
                 <FieldContent item={item} context={context} />
+                {context.showLevelMarks &&
+                item.differentiation &&
+                item.differentiation !== 'none' ? (
+                  <span className="ab-level-mark" aria-hidden="true">
+                    {LEVEL_MARK[item.differentiation]}
+                  </span>
+                ) : null}
               </div>
             ),
           )}

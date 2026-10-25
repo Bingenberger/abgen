@@ -19,6 +19,8 @@ export const printOptionsSchema = z.object({
   bleed: z.boolean().default(false),
   /** Freigabe-Link statt Anmeldung (Phase 4.4). */
   token: z.string().min(1).optional(),
+  /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
+  level: z.enum(['basic', 'standard', 'advanced']).optional(),
 });
 
 export type PrintOptions = z.infer<typeof printOptionsSchema>;
@@ -105,6 +107,7 @@ export const printRoutes =
           variants: options.data.variants,
           jobSeed: options.data.reroll ? Date.now() % 100_000 : 0,
           bleed: options.data.bleed,
+          ...(options.data.level ? { level: options.data.level } : {}),
           token: token.token,
         });
 

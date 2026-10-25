@@ -1,5 +1,12 @@
 import { useRef, useState } from 'react';
-import type { AudioItem, Item, LinkItem, QrItem } from '@abgen/model';
+import type {
+  AudioItem,
+  Differentiation,
+  Item,
+  LinkItem,
+  PictogramItem,
+  QrItem,
+} from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
 import { Checkbox, Select } from './shared.js';
 
@@ -172,6 +179,82 @@ export function AudioProperties({ item }: { item: AudioItem }) {
         </p>
       ) : null}
     </>
+  );
+}
+
+/** Symbole für Arbeitsaufträge (Phase 8.2). */
+const PICTOGRAMS: { value: PictogramItem['symbol']; label: string }[] = [
+  { value: 'cut', label: 'Ausschneiden' },
+  { value: 'glue', label: 'Aufkleben' },
+  { value: 'paint', label: 'Anmalen' },
+  { value: 'read', label: 'Lesen' },
+  { value: 'write', label: 'Schreiben' },
+  { value: 'listen', label: 'Zuhören' },
+  { value: 'speak', label: 'Sprechen' },
+  { value: 'partner', label: 'Partnerarbeit' },
+  { value: 'group', label: 'Gruppenarbeit' },
+  { value: 'think', label: 'Nachdenken' },
+  { value: 'check', label: 'Kontrollieren' },
+  { value: 'computer', label: 'Am Gerät' },
+];
+
+export function PictogramProperties({ item }: { item: PictogramItem }) {
+  const set = <K extends keyof PictogramItem>(key: K, value: PictogramItem[K]) => {
+    setItemProperty([item.id], key as keyof Item, value as never);
+  };
+
+  return (
+    <>
+      <Select
+        label="Symbol"
+        value={item.symbol}
+        options={PICTOGRAMS.map((entry) => ({ value: entry.value, label: entry.label }))}
+        onChange={(symbol) => {
+          const next = (symbol ?? 'cut') as PictogramItem['symbol'];
+          set('symbol', next);
+          // Beschriftung mitziehen, solange sie der Vorgabe entspricht.
+          const label = PICTOGRAMS.find((entry) => entry.value === next)?.label;
+          if (label && PICTOGRAMS.some((entry) => entry.label === item.label)) {
+            set('label', label);
+          }
+        }}
+      />
+      <label className="field">
+        <span>Beschriftung</span>
+        <input
+          aria-label="Beschriftung"
+          value={item.label ?? ''}
+          onChange={(event) => set('label', event.target.value)}
+        />
+      </label>
+    </>
+  );
+}
+
+/** Differenzierungsstufe eines Feldes (Phase 8.2). */
+export function DifferentiationSection({ items }: { items: Item[] }) {
+  const item = items[0];
+  if (!item || items.length > 1) return null;
+  const level = item.differentiation ?? 'none';
+
+  return (
+    <Select
+      label="Niveau"
+      value={level}
+      options={[
+        { value: 'none', label: 'für alle' },
+        { value: 'basic', label: 'Grundniveau ★' },
+        { value: 'standard', label: 'mittleres Niveau ★★' },
+        { value: 'advanced', label: 'erweitertes Niveau ★★★' },
+      ]}
+      onChange={(value) =>
+        setItemProperty(
+          [item.id],
+          'differentiation' as keyof Item,
+          (value ?? 'none') as Differentiation as never,
+        )
+      }
+    />
   );
 }
 

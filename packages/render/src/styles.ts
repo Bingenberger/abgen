@@ -182,6 +182,235 @@ export const FIELD_CSS = `
   line-height: 1;
 }
 
+/* --- Differenzierung (Phase 8.2) --- */
+
+.ab-level-mark {
+  position: absolute;
+  top: -1mm;
+  right: -1mm;
+  font-size: 0.7em;
+  color: #6b7280;
+  letter-spacing: -0.1em;
+}
+
+/* --- Neue Formate (Phase 8.2) --- */
+
+.ab-places th,
+.ab-places td {
+  min-width: 8mm;
+}
+
+.ab-money-row,
+.ab-baseten-row,
+.ab-truefalse-row,
+.ab-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.5mm;
+}
+
+.ab-money-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm;
+}
+
+.ab-coin,
+.ab-note {
+  padding: 0.2mm 1.4mm;
+  border: 0.3mm solid currentColor;
+  font-size: 0.8em;
+}
+
+.ab-coin {
+  border-radius: 50%;
+}
+
+.ab-note {
+  border-radius: 1mm;
+}
+
+.ab-baseten-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8mm;
+}
+
+.ab-block {
+  display: inline-block;
+  border: 0.25mm solid currentColor;
+}
+
+.ab-block-ones {
+  width: 1.6mm;
+  height: 1.6mm;
+}
+
+.ab-block-tens {
+  width: 1.6mm;
+  height: 16mm;
+}
+
+.ab-block-hundreds {
+  width: 16mm;
+  height: 16mm;
+}
+
+.ab-block-thousands {
+  width: 16mm;
+  height: 16mm;
+  background: repeating-linear-gradient(45deg, currentColor 0 0.4mm, transparent 0.4mm 2mm);
+}
+
+.ab-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5mm;
+  height: 4.5mm;
+  border: 0.3mm solid currentColor;
+  margin-right: 0.8mm;
+}
+
+.ab-choice-boxes,
+.ab-choice-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6mm;
+}
+
+.ab-choice-option {
+  margin-right: 3mm;
+}
+
+.ab-choice-question {
+  min-width: 18mm;
+}
+
+.ab-matching {
+  display: grid;
+  grid-template-columns: 1fr 14mm 1fr;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-matching-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-matching-lines {
+  width: 100%;
+  height: 100%;
+}
+
+.ab-crossword {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.ab-crossword-grid {
+  display: grid;
+  gap: 0;
+}
+
+.ab-crossword-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 0.25mm solid currentColor;
+  font-size: 0.8em;
+}
+
+.ab-crossword-cell.is-empty {
+  border: none;
+}
+
+.ab-crossword-number {
+  position: absolute;
+  top: 0;
+  left: 0.3mm;
+  font-size: 0.5em;
+}
+
+.ab-crossword-clues {
+  margin: 0;
+  padding-left: 5mm;
+  font-size: 0.8em;
+}
+
+.ab-syllable-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm;
+  margin: 0 0 2mm;
+}
+
+.ab-syllable-card {
+  padding: 0.4mm 1.6mm;
+  border: 0.3mm solid currentColor;
+  border-radius: 1mm;
+}
+
+.ab-syllable-words {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.ab-syllable-words li {
+  border-bottom: 0.25mm solid currentColor;
+  margin-bottom: 1.5mm;
+}
+
+.ab-phonics {
+  display: grid;
+  gap: 0.6mm;
+  width: 100%;
+}
+
+.ab-phonics-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6mm;
+  border: 0.25mm solid currentColor;
+  font-size: 0.7em;
+}
+
+.ab-pictogram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  /* Die Beschriftung darf über den Rand hinausragen, damit sie lesbar bleibt. */
+  overflow: visible;
+}
+
+.ab-pictogram svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.ab-pictogram-label {
+  font-size: 0.6em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
 /* --- Diagramm und Formel (Phase 8.1) --- */
 
 .ab-chart {

@@ -1,6 +1,7 @@
 import {
   FONTS,
   type Color,
+  type Differentiation,
   type FontId,
   type FontRef,
   type Item,
@@ -29,6 +30,27 @@ export interface RenderContext {
   personalSyllables?: Record<string, string> | undefined;
   /** Variante für Effekte und Aufgaben mit Zufall (Phase 4.2). */
   variantIndex?: number | undefined;
+  /**
+   * Niveau-Variante (Phase 8.2): Zeigt nur Felder dieser Stufe und die ohne
+   * Angabe. `undefined` zeigt alles.
+   */
+  level?: Differentiation | undefined;
+  /** Differenzierungssymbole neben den Feldern zeichnen. */
+  showLevelMarks?: boolean | undefined;
+}
+
+/** Zeichen der Differenzierungsstufen (Anhang A.4). */
+export const LEVEL_MARK: Record<Exclude<Differentiation, 'none'>, string> = {
+  basic: '★',
+  standard: '★★',
+  advanced: '★★★',
+};
+
+/** Gehört ein Feld zur gewählten Niveau-Variante? */
+export function matchesLevel(item: Item, level: Differentiation | undefined): boolean {
+  if (!level || level === 'none') return true;
+  const own = item.differentiation;
+  return own === undefined || own === 'none' || own === level;
 }
 
 /** CSS-Familienname einer Allowlist-Schrift. */

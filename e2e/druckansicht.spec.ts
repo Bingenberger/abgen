@@ -876,3 +876,163 @@ test('Lösungsfelder und Selbstkontrolle', async ({ page }) => {
   await openPrintView(page, id, 'solution');
   await expect(page.locator('.ab-sheet')).toHaveScreenshot('loesungsfelder.png');
 });
+
+/** Phase 8: restliche Mathefelder und neue Formate. */
+test('Weitere Mathefelder', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      taskItem('it-1', 'magicSquare', { x: 0, y: 0, width: 55, height: 60 }, {}, [
+        { slot: 'sum', value: 15, role: 'given' },
+        ...[
+          [8, 1, 6],
+          [3, 5, 7],
+          [4, 9, 2],
+        ].flatMap((row, rowIndex) =>
+          row.map((value, colIndex) => ({
+            slot: `c${rowIndex}_${colIndex}`,
+            value,
+            role: rowIndex === 0 ? 'given' : 'solution',
+          })),
+        ),
+      ]),
+      taskItem('it-2', 'operatorWheel', { x: 65, y: 0, width: 60, height: 60 }, {}, [
+        { slot: 'center', value: '+5', role: 'given' },
+        ...[3, 7, 9].flatMap((value, index) => [
+          { slot: `in${index}`, value, role: 'given' },
+          { slot: `out${index}`, value: value + 5, role: 'solution' },
+        ]),
+      ]),
+      taskItem('it-3', 'multiplicationGrid', { x: 0, y: 70, width: 80, height: 55 }, {}, [
+        { slot: 'f.r0', value: 3, role: 'given' },
+        { slot: 'f.r1', value: 4, role: 'given' },
+        { slot: 'f.c0', value: 2, role: 'given' },
+        { slot: 'f.c1', value: 5, role: 'given' },
+        { slot: 'c0_0', value: 6, role: 'solution' },
+        { slot: 'c0_1', value: 15, role: 'solution' },
+        { slot: 'c1_0', value: 8, role: 'solution' },
+        { slot: 'c1_1', value: 20, role: 'solution' },
+        { slot: 's.r0', value: 21, role: 'solution' },
+        { slot: 's.r1', value: 28, role: 'solution' },
+        { slot: 's.c0', value: 14, role: 'solution' },
+        { slot: 's.c1', value: 35, role: 'solution' },
+        { slot: 'check', value: 49, role: 'given' },
+      ]),
+      taskItem('it-4', 'geoboard', { x: 90, y: 70, width: 60, height: 60 }, {}, [
+        { slot: 'pins', value: 5, role: 'given' },
+        { slot: 'p0', value: '1,1', role: 'given' },
+        { slot: 'p1', value: '3,1', role: 'given' },
+        { slot: 'p2', value: '3,3', role: 'given' },
+        { slot: 'p3', value: '1,3', role: 'given' },
+        { slot: 'answer', value: 4, role: 'solution' },
+      ]),
+      {
+        ...base,
+        id: 'it-5',
+        type: 'chart',
+        x: 0,
+        y: 135,
+        width: 85,
+        height: 50,
+        kind: 'column',
+        points: [
+          { value: 4, label: 'Hund' },
+          { value: 7, label: 'Katze' },
+          { value: 2, label: 'Maus' },
+        ],
+        axes: { showX: true, showY: true },
+        legend: false,
+      },
+      {
+        ...base,
+        id: 'it-6',
+        type: 'formula',
+        x: 95,
+        y: 140,
+        width: 60,
+        height: 18,
+        source: '1/2 + 1/4',
+        fontSize: 18,
+      },
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('mathe-endausbau.png');
+});
+
+test('Neue Formate', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      taskItem('it-1', 'placeValueTable', { x: 0, y: 0, width: 80, height: 30 }, {}, [
+        { slot: 'places', value: 3, role: 'given' },
+        { slot: 'r0.number', value: 345, role: 'given' },
+        { slot: 'r0.p0', value: 5, role: 'solution' },
+        { slot: 'r0.p1', value: 4, role: 'solution' },
+        { slot: 'r0.p2', value: 3, role: 'solution' },
+      ]),
+      taskItem('it-2', 'money', { x: 90, y: 0, width: 90, height: 25 }, {}, [
+        { slot: 'r0.amount', value: '3,50 €', role: 'given' },
+        { slot: 'r0.c0', value: 200, role: 'solution' },
+        { slot: 'r0.c1', value: 100, role: 'solution' },
+        { slot: 'r0.c2', value: 50, role: 'solution' },
+      ]),
+      taskItem('it-3', 'baseTenBlocks', { x: 0, y: 35, width: 120, height: 30 }, {}, [
+        { slot: 'r0.number', value: 123, role: 'solution' },
+        { slot: 'r0.thousands', value: 0, role: 'given' },
+        { slot: 'r0.hundreds', value: 1, role: 'given' },
+        { slot: 'r0.tens', value: 2, role: 'given' },
+        { slot: 'r0.ones', value: 3, role: 'given' },
+      ]),
+      taskItem('it-4', 'multipleChoice', { x: 0, y: 70, width: 110, height: 25 }, {}, [
+        { slot: 'r0.text', value: '7 + 8', role: 'given' },
+        { slot: 'r0.o0', value: '15', role: 'given' },
+        { slot: 'r0.o1', value: '16', role: 'given' },
+        { slot: 'r0.o2', value: '14', role: 'given' },
+        { slot: 'r0.answer', value: '15', role: 'solution' },
+      ]),
+      taskItem('it-5', 'crossword', { x: 0, y: 100, width: 70, height: 85 }, {}, [
+        { slot: 'size', value: 5, role: 'given' },
+        ...[...'HUND'].map((char, index) => ({
+          slot: `c2_${index}`,
+          value: char,
+          role: 'solution',
+        })),
+        { slot: 'n2_0', value: 1, role: 'given' },
+        { slot: 'q1', value: 'waagerecht: Er bellt.', role: 'given' },
+      ]),
+      taskItem('it-6', 'syllablePuzzle', { x: 80, y: 100, width: 100, height: 45 }, {}, [
+        { slot: 's0', value: 'sche', role: 'given' },
+        { slot: 's1', value: 'Blu', role: 'given' },
+        { slot: 's2', value: 'Ta', role: 'given' },
+        { slot: 's3', value: 'me', role: 'given' },
+        { slot: 'w0', value: 'Tasche', role: 'solution' },
+        { slot: 'w1', value: 'Blume', role: 'solution' },
+      ]),
+      {
+        ...base,
+        id: 'it-7',
+        type: 'pictogram',
+        x: 150,
+        y: 35,
+        width: 16,
+        height: 22,
+        symbol: 'cut',
+        label: 'Ausschneiden',
+      },
+      {
+        ...base,
+        id: 'it-8',
+        type: 'pictogram',
+        x: 150,
+        y: 62,
+        width: 16,
+        height: 22,
+        symbol: 'partner',
+        label: 'Zu zweit',
+      },
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('neue-formate.png');
+});

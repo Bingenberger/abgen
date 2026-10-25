@@ -39,6 +39,26 @@ Stand: 25.10.2026
   gemeinsames Bearbeiten.
 - Lint, Formatierung, Typprüfung und Build in allen sechs Paketen grün.
 
+## Prüfung am laufenden Stack (Docker)
+
+Alle vier Container wurden neu gebaut und einmal zusammen geprüft:
+
+| Prüfung                               | Ergebnis                                                        |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `/api/health`                         | `{"status":"ok","database":"ok"}`                               |
+| Lesetexte, Thema und Lesewort         | 12 Texte, 8 Themen, Filter greifen                              |
+| Wörterbuch (`Sch`, zwei Silben)       | 8 Treffer aus dem Grundwortschatz                               |
+| Bildbibliothek                        | 10 Motive, CC0, SVG über nginx mit `image/svg+xml`              |
+| Bibliothek ohne Anmeldung             | 401 – nichts ist offen                                          |
+| Blatt für die Schule freigeben        | zweite Lehrkraft sieht es in der Schulbibliothek und kopiert es |
+| Gemeinsames Bearbeiten über nginx     | Feld und Anwesenheit kommen im zweiten Fenster an               |
+| Gemeinsames Bearbeiten ohne Anmeldung | WebSocket wird mit 1008 „Kein Zugriff" geschlossen              |
+| PDF-Druck (Regression Phase 4)        | 200, `application/pdf`, eine Seite, Schriften eingebettet       |
+
+Dabei fiel ein Fehler im Web-Image auf: `docker/web.Dockerfile` baute `@abgen/text`
+nicht mit, seit der Renderer die Bibliothek nutzt. Der Filter ist ergänzt, das Image
+baut wieder.
+
 ## Entscheidungen dieser Phase
 
 Neu in `docs/entscheidungen.md`:
@@ -70,5 +90,6 @@ Neu in `docs/entscheidungen.md`:
 1. **Textaufgaben:** Welche Themen sollen die Sachaufgaben abdecken (Einkauf, Zeit, Längen,
    Geld …), und sollen sie ein- oder mehrschrittig sein? Danach bauen wir den Generator.
 2. **Bildbibliothek:** Welche Motive fehlen Ihnen am meisten? Wir zeichnen sie nach.
-3. **Schulbibliothek:** Sollen freigegebene Blätter auch gemeinsam bearbeitet werden
-   dürfen, oder nur als Kopie übernommen? Zurzeit darf beides, wer das Blatt sehen darf.
+3. **Schulbibliothek:** Zurzeit übernimmt die zweite Lehrkraft ein freigegebenes Blatt
+   als Kopie – das Original bleibt der Besitzerin. Soll sie es stattdessen auch direkt
+   öffnen und gemeinsam bearbeiten dürfen? Der Kanal dafür wäre schon offen.

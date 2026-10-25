@@ -23,7 +23,8 @@
   "dependencies": {
     "@abgen/generators": "workspace:*",
     "@abgen/model": "workspace:*",
-    "@abgen/text": "workspace:*"
+    "@abgen/text": "workspace:*",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

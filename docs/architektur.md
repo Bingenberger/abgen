@@ -57,7 +57,8 @@ Tafelbild und Serienblätter werden berechnet und nicht gespeichert.
 ## Datenbank
 
 Tabellen nach Anhang A.8: `users`, `documents`, `document_revisions`, `templates`,
-`template_favorites`, `user_settings`, `shares`, `assets`, `user_dictionaries`, `submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
+`template_favorites`, `user_settings`, `shares`, `play_codes`, `assets`, `user_dictionaries`,
+`submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
 Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
 
 ## Datenschutz
@@ -75,6 +76,19 @@ Darstellung, keine Änderung.
 ```
 Dokument-Korrekturen → persönliches Wörterbuch → Regelschicht (TeX-Muster + Sprechsilben)
 ```
+
+## Digitales Arbeitsblatt (Phase 7)
+
+```
+Lehrkraft: Teilen-Dialog → Kurzcode (play_codes) → QR-Code
+Kind:      /play/<Code> → GET /api/play/:code → Blatt im Browser (Cache, localStorage)
+           Prüfen → optional POST /api/play/:code/submission (pseudonym)
+Tafel:     /board/<id> → dasselbe Dokument, Interaktionen nur im Browser
+```
+
+Der Player zeichnet dasselbe Dokument wie der Druck und legt die Eingabefelder darüber; die
+Lage misst er am gezeichneten Blatt (siehe E53). Lösungsziele kommen aus
+`solutionTargets()` in `packages/model`.
 
 ## Austauschformat `.ablatt`
 

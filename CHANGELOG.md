@@ -5,6 +5,52 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 7 – Digitale Arbeitsblätter und Tafelbild
+
+**7.1 Player**
+
+- `/play/<Code>` zeigt dasselbe Dokument wie das Papierblatt – mit Eingabefeldern darüber.
+  Ein Blatt aus Phase 6 ist damit ohne Änderung digital lösbar.
+- PWA: Manifest, Service Worker und Browserspeicher; ein geladenes Blatt lässt sich ohne
+  Netz weiterlösen, der Stand bleibt erhalten.
+
+**7.2 Eingabearten**
+
+- Tippen, Ziehen aus der Lösungsleiste und Auswählen – je nach Lösungsziel.
+- Prüfen je Seite mit Häkchen und Kreuz, Versuche begrenzbar.
+
+**7.3 Assistenz** (PIN-geschützt)
+
+- Größere Lösungskärtchen, Lösungen sortieren oder zusammenfassen, nur noch gebrauchte
+  Lösungen zeigen, Vorlesen per Sprachausgabe, Belohnung, Versuche je Lösung.
+
+**7.4 Audio und Links**
+
+- Vorlese-Feld mit Sprachausgabe oder eigenem Ton (Upload oder Aufnahme im Browser),
+  wahlweise als unsichtbare Tippfläche.
+- Link-Feld mit drei Sicherheitsstufen (direkt öffnen, nachfragen, nur erlaubte Seiten).
+
+**7.5 Verteilen**
+
+- Kurzcode je Blatt (sechs Zeichen ohne O/0 und I/1) und QR-Code im Teilen-Dialog.
+- QR-Code-Feld für das Arbeitsblatt selbst.
+
+**7.6 Tafelbild**
+
+- `/board/<id>` in 16:9 oder 4:3, skaliert vom iPad bis zum 4K-Display.
+- Felder beweglich, beim Start unsichtbar oder per Antippen aufdeckbar; Lösungen
+  aufdecken, neue Variante würfeln, Vollbild und Zurücksetzen.
+
+**7.7 Rückmeldung**
+
+- Pseudonyme Kürzel, Ergebnisse als `submissions` mit Dokumentfassung, Übersicht im
+  Teilen-Dialog. Gesammelt wird nur, wenn die Lehrkraft es einschaltet.
+
+**Akzeptanz**
+
+- E2E-Test: ein Blatt aus Phase 6 ohne Änderung digital gelöst; Tafelbild geprüft auf
+  Tablet-Profil und mit 4K-Viewport.
+
 ### Phase 6 – Weitere Mathematik, Lösungen und Selbstkontrolle
 
 **6.1 Vierzehn neue Aufgabenarten**

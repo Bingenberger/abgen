@@ -166,6 +166,27 @@ export const userDictionaries = pgTable('user_dictionaries', {
   wordsearchTopics: jsonb().notNull().default({}),
 });
 
+/**
+ * Kurzcodes für digitale Blätter und Tafelbilder (Phase 7.5). Ein Code zeigt
+ * auf ein Dokument; er ist kurz genug, um ihn an die Tafel zu schreiben.
+ */
+export const playCodes = pgTable(
+  'play_codes',
+  {
+    code: text().primaryKey(),
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: 'cascade' }),
+    ownerId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** Abgaben der Kinder entgegennehmen (Phase 7.7). */
+    collectResults: boolean().notNull().default(false),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('play_codes_document_idx').on(table.documentId)],
+);
+
 /** Ergebnisse digitaler Blätter, nur pseudonym (Phase 7). */
 export const submissions = pgTable(
   'submissions',

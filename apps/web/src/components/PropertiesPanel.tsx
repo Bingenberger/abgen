@@ -11,6 +11,7 @@ import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
+import { AudioProperties, BoardSection, LinkProperties, QrProperties } from './properties/media.js';
 import {
   GridProperties,
   ImageProperties,
@@ -90,6 +91,8 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
         {!locked && sameType ? <TypeProperties items={items} /> : null}
       </fieldset>
 
+      {!locked && single ? <BoardSection items={[single]} /> : null}
+
       {single && hasText(single) ? <SpellcheckPanel item={single} /> : null}
 
       <fieldset>
@@ -167,6 +170,30 @@ function TypeProperties({ items }: { items: Item[] }) {
         <WordSearchProperties item={puzzles[0]!} />
       ) : (
         <p className="hint">Rätsel werden einzeln eingestellt.</p>
+      );
+    }
+    case 'qr': {
+      const codes = items.filter((item) => item.type === 'qr');
+      return codes.length === 1 ? (
+        <QrProperties item={codes[0]!} />
+      ) : (
+        <p className="hint">QR-Codes werden einzeln eingestellt.</p>
+      );
+    }
+    case 'link': {
+      const links = items.filter((item) => item.type === 'link');
+      return links.length === 1 ? (
+        <LinkProperties item={links[0]!} />
+      ) : (
+        <p className="hint">Links werden einzeln eingestellt.</p>
+      );
+    }
+    case 'audio': {
+      const sounds = items.filter((item) => item.type === 'audio');
+      return sounds.length === 1 ? (
+        <AudioProperties item={sounds[0]!} />
+      ) : (
+        <p className="hint">Vorlese-Felder werden einzeln eingestellt.</p>
       );
     }
     case 'solutionText': {

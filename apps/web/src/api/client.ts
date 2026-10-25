@@ -45,6 +45,21 @@ export interface TemplateSummary {
   updatedAt?: string;
 }
 
+export interface PlayCode {
+  code: string;
+  collectResults: boolean;
+  createdAt: string;
+}
+
+export interface SubmissionSummary {
+  pseudonymId: string;
+  documentRevision: number;
+  answers: Record<string, string | number | boolean | null>;
+  attempts: Record<string, number>;
+  completed: boolean;
+  completedAt: string | null;
+}
+
 export interface UserDictionary {
   /** Wort → Silben mit „=“ (Phase 5.1). */
   syllables: Record<string, string>;
@@ -283,6 +298,22 @@ export const api = {
       method: 'PUT',
       body: JSON.stringify(patch),
     }).then((result) => result.dictionary),
+
+  // --- Phase 7: digitale Blätter ---
+
+  createPlayCode: (id: string, collectResults: boolean) =>
+    request<PlayCode>(`/documents/${id}/play-code`, {
+      method: 'POST',
+      body: JSON.stringify({ collectResults }),
+    }),
+
+  playCodes: (id: string) => request<{ codes: PlayCode[] }>(`/documents/${id}/play-codes`),
+
+  deletePlayCode: (code: string) =>
+    request<{ ok: true }>(`/play-codes/${code}`, { method: 'DELETE' }),
+
+  submissions: (id: string) =>
+    request<{ submissions: SubmissionSummary[] }>(`/documents/${id}/submissions`),
 
   shares: (id: string) => request<{ shares: ShareSummary[] }>(`/documents/${id}/shares`),
 

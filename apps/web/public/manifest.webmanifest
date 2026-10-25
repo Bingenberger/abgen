@@ -1,0 +1,19 @@
+{
+  "name": "Arbeitsblatt-Editor",
+  "short_name": "Arbeitsblatt",
+  "description": "Arbeitsblätter gestalten, drucken und digital lösen",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f5fbf",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

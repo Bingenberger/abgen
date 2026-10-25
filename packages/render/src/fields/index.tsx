@@ -10,6 +10,7 @@ import { PlaceholderContent } from './placeholder.js';
 import { TaskContent } from './task.js';
 import { LetterCloudContent, WordSearchContent } from './sprache.js';
 import { SelfCheckContent, SolutionImageContent, SolutionTextContent } from './solutions.js';
+import { AudioContent, LinkContent, QrContent } from './media.js';
 
 export * from './text.js';
 export * from './lineature.js';
@@ -21,6 +22,7 @@ export * from './placeholder.js';
 export * from './task.js';
 export * from './sprache.js';
 export * from './solutions.js';
+export * from './media.js';
 export * from './math.js';
 
 export interface FieldContentProps {
@@ -62,6 +64,12 @@ export function FieldContent({ item, context }: FieldContentProps) {
       return <SolutionImageContent item={item} context={context} />;
     case 'selfCheck':
       return <SelfCheckContent item={item} context={context} />;
+    case 'qr':
+      return <QrContent item={item} context={context} />;
+    case 'link':
+      return <LinkContent item={item} context={context} />;
+    case 'audio':
+      return <AudioContent item={item} context={context} />;
     default:
       return <PlaceholderContent item={item} context={context} />;
   }

@@ -433,3 +433,39 @@ Buchstaben), sehen also plausibel aus und ändern sich mit.
 `setup.placeValueAll` schaltet die Stellenwertfarben für alle Zahlen ein (Phase 6.4). Die
 Farben kommen aus `setup.placeValueColors`; gefärbt wird beim Zeichnen Ziffer für Ziffer,
 das Dokument bleibt unverändert. Felder mit eigener Darstellung nutzen dieselbe Funktion.
+
+## Phase 7
+
+### E52 – Lösungsziele werden abgeleitet, nicht gespeichert
+
+`solutionTargets(document)` liest die gesuchten Zellen und die Lösungsfelder aus dem
+Dokument (Anhang A.7). Dadurch ist ein Blatt aus Phase 6 ohne Änderung digital lösbar: Es
+braucht keine zweite Beschreibung der Lösungen und keine Migration. Die Eingabeart ergibt
+sich aus dem Feld – Bilder werden ausgewählt, Lösungen mit Ablenkern gezogen, alles andere
+getippt.
+
+### E53 – Der Player misst das gezeichnete Blatt
+
+Statt die Eingabefelder im Renderer einzubauen, zeichnet der Player das Blatt wie auf
+Papier und legt die Eingaben darüber. Die Lage holt er aus dem DOM: Aufgabenzellen tragen
+`data-slot`, Felder ihre `data-item-id`. Vorteile: Der gemeinsame Renderer bleibt frei von
+Interaktion, und jede neue Aufgabenart ist sofort digital lösbar.
+
+### E54 – Der Stand bleibt im Browser
+
+Antworten, Versuche und Assistenz-Einstellungen liegen in `localStorage`, das geladene
+Blatt im Cache des Service Workers. Damit lässt sich ein Blatt ohne Netz weiterlösen. An
+den Server geht nur eine Abgabe – und auch die nur, wenn die Lehrkraft Ergebnisse sammelt,
+und nur mit dem selbst gewählten Kürzel (Rahmenbedingung 5).
+
+### E55 – Kurzcode statt langer Adresse
+
+Ein Blatt bekommt auf Wunsch einen sechsstelligen Code aus einem Alphabet ohne O/0 und I/1.
+Er steht in der Tabelle `play_codes` und zeigt auf das Dokument; `GET /api/play/:code`
+liefert das Blatt ohne Konto. Der QR-Code daneben enthält dieselbe Adresse.
+
+### E56 – Tafelbild verändert das Dokument nicht
+
+Verschieben, Aufdecken und Varianten im Tafelbild sind Sitzungszustand im Browser. Das
+Dokument bleibt, wie es ist; „Zurücksetzen“ stellt den Anfangszustand wieder her. Die
+Varianten kommen aus `variantDocument()` – dieselbe Funktion wie beim Seriendruck.

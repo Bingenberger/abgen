@@ -172,6 +172,41 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'audio',
+    label: 'Vorlesen',
+    hint: 'Text vorlesen oder eigenen Ton abspielen',
+    icon: icon(
+      <>
+        <path d="M5 10v4h3l4 3V7L8 10H5z" />
+        <path d="M16 9a4 4 0 010 6" />
+      </>,
+    ),
+  },
+  {
+    type: 'link',
+    label: 'Link',
+    hint: 'Adresse, die im digitalen Blatt anklickbar ist',
+    icon: icon(
+      <>
+        <path d="M10 14a4 4 0 005.66 0l2.83-2.83a4 4 0 00-5.66-5.66L11.5 6.5" />
+        <path d="M14 10a4 4 0 00-5.66 0L5.5 12.83a4 4 0 005.66 5.66l1.33-1.33" />
+      </>,
+    ),
+  },
+  {
+    type: 'qr',
+    label: 'QR-Code',
+    hint: 'Verweis auf das digitale Blatt',
+    icon: icon(
+      <>
+        <rect x="4" y="4" width="6" height="6" />
+        <rect x="14" y="4" width="6" height="6" />
+        <rect x="4" y="14" width="6" height="6" />
+        <path d="M14 14h3v3h-3zM19 19h1M17 19h0.01" />
+      </>,
+    ),
+  },
+  {
     type: 'numbering',
     label: 'Nummer',
     hint: 'Aufgabennummer, fortlaufend',

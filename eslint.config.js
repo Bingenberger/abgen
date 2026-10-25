@@ -38,6 +38,13 @@ export default tseslint.config(
     },
   },
   {
+    // Der Service Worker läuft in einem eigenen Kontext (Phase 7.1).
+    files: ['apps/web/public/*.js'],
+    languageOptions: {
+      globals: { ...globals.serviceworker, ...globals.browser },
+    },
+  },
+  {
     files: ['**/*.test.ts', 'e2e/**/*.ts', 'scripts/**/*.mjs'],
     rules: { 'no-console': 'off' },
   },

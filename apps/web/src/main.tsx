@@ -23,3 +23,13 @@ createRoot(container).render(
     <App />
   </StrictMode>,
 );
+
+/**
+ * Service Worker für das digitale Arbeitsblatt (Phase 7.1). Er wird nur im
+ * Betrieb registriert; in der Entwicklung stört er das Neuladen.
+ */
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+  });
+}

@@ -25,7 +25,10 @@ export type ToolType =
   | 'letterCloud'
   | 'solutionText'
   | 'solutionImage'
-  | 'selfCheck';
+  | 'selfCheck'
+  | 'qr'
+  | 'link'
+  | 'audio';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -47,6 +50,9 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   solutionText: { size: { width: 40, height: 10 } },
   solutionImage: { size: { width: 30, height: 30 } },
   selfCheck: { size: { width: 120, height: 25 } },
+  qr: { size: { width: 25, height: 25 } },
+  link: { size: { width: 60, height: 8 } },
+  audio: { size: { width: 40, height: 10 } },
 };
 
 /** Aufgabenarten mit Generator (Phasen 3 und 6, Anhang C). */
@@ -302,6 +308,15 @@ export function createItemOfType(
         display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
       };
     }
+
+    case 'qr':
+      return { ...base, type: 'qr', content: 'https://example.org' };
+
+    case 'link':
+      return { ...base, type: 'link', url: 'https://example.org', security: 'confirm' };
+
+    case 'audio':
+      return { ...base, type: 'audio', speechText: '', lang: 'de-DE', invisible: false };
 
     case 'solutionText':
       return {

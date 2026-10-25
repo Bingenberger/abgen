@@ -4,12 +4,11 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 6 (weitere Mathematik, Lösungen, Selbstkontrolle) abgeschlossen.** Auf dem
-MVP aus Phase 4 (Gestalten, PDF mit Lösungsblatt und Varianten, Vorlagen, Austausch,
-Teilen) und den Deutsch-Werkzeugen aus Phase 5 stehen jetzt 17 Aufgabenarten – vom
-Rechenpäckchen über Zahlenmauer, Rechendreieck, Zahlenstrahl und Uhr bis zum schriftlichen
-Rechnen –, dazu Lösungsfelder, Selbstkontrolle und Stellenwertfarben. Das digitale
-Arbeitsblatt und das Tafelbild folgen in Phase 7.
+Stand: **Phase 7 (digitale Arbeitsblätter und Tafelbild) abgeschlossen.** Ein Blatt lässt
+sich jetzt gestalten, als PDF drucken, als Vorlage und `.ablatt` weitergeben, unter
+`/play/<Code>` am Gerät lösen (auch offline) und unter `/board/<id>` an der Tafel zeigen.
+Dazu kommen Vorlese- und Link-Felder, QR-Codes und pseudonyme Rückmeldungen. Der Endausbau
+folgt in Phase 8.
 
 ## Voraussetzungen
 

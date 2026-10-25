@@ -138,6 +138,50 @@ export const FIELD_CSS = `
   background: #f6f8fc;
 }
 
+/* --- QR, Link und Vorlesen (Phase 7.4/7.5) --- */
+
+.ab-qr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-qr svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ab-qr-frame {
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+}
+
+.ab-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: underline;
+}
+
+.ab-audio {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-audio-invisible {
+  border: 0.3mm dashed transparent;
+}
+
+.ab-audio-icon {
+  font-size: 1.4em;
+  line-height: 1;
+}
+
 /* --- Lösungsfelder und Selbstkontrolle (Phase 6.2/6.3) --- */
 
 .ab-solution-text {

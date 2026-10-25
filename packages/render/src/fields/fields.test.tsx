@@ -19,6 +19,7 @@ import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
 import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
 import { distractorFor, equalSolutionWidth } from './solutions.js';
+import { qrMatrix } from './media.js';
 
 const doc = createDocument({ seed: 1, now: new Date(0) });
 
@@ -1014,5 +1015,55 @@ describe('Lösungsfelder und Selbstkontrolle (6.2/6.3)', () => {
   it('baut Ablenker aus der Lösung', () => {
     expect(distractorFor('12', 2)).toBe('14');
     expect(distractorFor('Haus', 1)).toBe('Huas');
+  });
+});
+
+describe('QR, Link und Vorlesen (7.4/7.5)', () => {
+  it('zeichnet einen lesbaren QR-Code', () => {
+    const matrix = qrMatrix('https://schule.example/play/ABC234');
+    expect(matrix.length).toBeGreaterThanOrEqual(21);
+    // Die drei Suchmuster sind dunkel.
+    expect(matrix[0]![0]).toBe(true);
+    expect(matrix[0]![matrix.length - 1]).toBe(true);
+    expect(matrix[matrix.length - 1]![0]).toBe(true);
+
+    const html = markup({
+      ...base,
+      type: 'qr',
+      content: 'https://schule.example/play/ABC234',
+    } as Item);
+    expect(html).toContain('ab-qr');
+    expect(html).toContain('<rect');
+  });
+
+  it('zeigt Link und Vorlesetext', () => {
+    const link = markup({
+      ...base,
+      type: 'link',
+      url: 'https://schule.example',
+      label: 'Zur Schule',
+      security: 'confirm',
+    } as Item);
+    expect(link).toContain('Zur Schule');
+    expect(link).toContain('data-security="confirm"');
+
+    const audio = markup({
+      ...base,
+      type: 'audio',
+      speechText: 'Lies vor.',
+      lang: 'de-DE',
+      invisible: false,
+    } as Item);
+    expect(audio).toContain('Lies vor.');
+
+    const invisible = markup({
+      ...base,
+      type: 'audio',
+      speechText: 'Lies vor.',
+      lang: 'de-DE',
+      invisible: true,
+    } as Item);
+    expect(invisible).toContain('ab-audio-invisible');
+    expect(invisible).not.toContain('Lies vor.');
   });
 });

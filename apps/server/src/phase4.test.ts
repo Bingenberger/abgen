@@ -9,6 +9,7 @@ import { SESSION_COOKIE } from './auth/session.js';
 import { pdfFileName } from './routes/print.js';
 import { exchangeFileName } from './routes/exchange.js';
 import { printUrl } from './pdf/service.js';
+import { newPlayCode } from './routes/play.js';
 
 const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal', STORAGE: 'memory' });
 
@@ -412,5 +413,103 @@ describe('4.4 Austausch und Freigabe', () => {
 
   it('macht aus dem Titel einen Dateinamen für den Austausch', () => {
     expect(exchangeFileName('Silben üben')).toBe('Silben-üben.ablatt');
+  });
+});
+
+describe('7.1/7.5/7.7 Digitale Blätter', () => {
+  it('legt einen Kurzcode an und gibt das Blatt ohne Anmeldung heraus', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/play-code`,
+      payload: { collectResults: true },
+      ...auth(),
+    });
+    expect(created.statusCode).toBe(201);
+    const { code } = created.json() as { code: string };
+    expect(code).toMatch(/^[A-Z2-9]{6}$/);
+
+    // Ohne Anmeldung: Der Code genügt.
+    const play = await app.inject({ method: 'GET', url: `/api/play/${code}` });
+    expect(play.statusCode).toBe(200);
+    expect(play.json()).toMatchObject({ code, collectResults: true });
+
+    const unknown = await app.inject({ method: 'GET', url: '/api/play/ZZZZZZ' });
+    expect(unknown.statusCode).toBe(404);
+  });
+
+  it('nimmt pseudonyme Abgaben entgegen und zeigt sie der Lehrkraft', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/play-code`,
+      payload: { collectResults: true },
+      ...auth(),
+    });
+    const { code } = created.json() as { code: string };
+
+    const sent = await app.inject({
+      method: 'POST',
+      url: `/api/play/${code}/submission`,
+      payload: {
+        pseudonymId: 'Hase-7',
+        answers: { 'it-1:r0.result': 7 },
+        attempts: { 'it-1:r0.result': 2 },
+        completed: true,
+      },
+    });
+    expect(sent.statusCode).toBe(201);
+
+    const list = await app.inject({
+      method: 'GET',
+      url: `/api/documents/${id}/submissions`,
+      ...auth(),
+    });
+    const { submissions } = list.json() as {
+      submissions: { pseudonymId: string; completed: boolean }[];
+    };
+    expect(submissions).toHaveLength(1);
+    expect(submissions[0]).toMatchObject({ pseudonymId: 'Hase-7', completed: true });
+  });
+
+  it('sammelt nur, wenn die Lehrkraft es möchte', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/play-code`,
+      payload: {},
+      ...auth(),
+    });
+    const { code } = created.json() as { code: string };
+    const sent = await app.inject({
+      method: 'POST',
+      url: `/api/play/${code}/submission`,
+      payload: { pseudonymId: 'Igel-3', answers: {} },
+    });
+    expect(sent.statusCode).toBe(403);
+  });
+
+  it('zieht einen Code wieder zurück', async () => {
+    const id = await createDocument();
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/play-code`,
+      payload: {},
+      ...auth(),
+    });
+    const { code } = created.json() as { code: string };
+    const removed = await app.inject({
+      method: 'DELETE',
+      url: `/api/play-codes/${code}`,
+      ...auth(),
+    });
+    expect(removed.statusCode).toBe(200);
+    expect((await app.inject({ method: 'GET', url: `/api/play/${code}` })).statusCode).toBe(404);
+  });
+
+  it('macht Codes ohne verwechselbare Zeichen', () => {
+    for (let run = 0; run < 50; run += 1) {
+      expect(newPlayCode()).not.toMatch(/[O0I1]/);
+    }
   });
 });

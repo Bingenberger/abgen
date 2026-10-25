@@ -29,6 +29,13 @@
       "when": 1792877657863,
       "tag": "0003_vorlagen_und_freigaben",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792896934692,
+      "tag": "0004_kurzcodes",
+      "breakpoints": true
     }
   ]
 }

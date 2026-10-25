@@ -109,6 +109,7 @@ export function createMemoryStorage(): Storage {
     updatedAt: record.updatedAt,
     revision: record.revision,
     preview: record.preview,
+    ...(record.sharedWithSchool ? { sharedWithSchool: true } : {}),
   });
 
   const documentRepository: DocumentRepository = {
@@ -172,6 +173,32 @@ export function createMemoryStorage(): Storage {
         { revision, createdAt: record.updatedAt, body },
       ]);
       return record;
+    },
+
+    setSchoolShare: async (ownerId, id, shared) => {
+      const existing = documents.get(id);
+      if (!existing || existing.ownerId !== ownerId) return false;
+      documents.set(id, { ...existing, sharedWithSchool: shared });
+      return true;
+    },
+
+    schoolLibrary: async (options = {}) => {
+      const query = options.query?.trim().toLowerCase();
+      return [...documents.values()]
+        .filter((record) => record.sharedWithSchool === true)
+        .filter((record) =>
+          !query
+            ? true
+            : record.title.toLowerCase().includes(query) ||
+              record.tags.some((tag) => tag.toLowerCase().includes(query)),
+        )
+        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+        .slice(0, options.limit ?? 100)
+        .map((record) => ({
+          ...summarize(record),
+          sharedWithSchool: true,
+          ownerName: users.get(record.ownerId)?.displayName ?? 'unbekannt',
+        }));
     },
 
     remove: async (ownerId, id) => {

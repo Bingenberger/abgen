@@ -18,6 +18,8 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [showTemplates, setShowTemplates] = useState(false);
+  const [school, setSchool] = useState<DocumentSummary[] | null>(null);
+  const [showSchool, setShowSchool] = useState(false);
   const fileInput = useRef<HTMLInputElement | null>(null);
 
   const load = useCallback(async (search: string) => {
@@ -34,6 +36,34 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
     const timer = setTimeout(() => void load(query), query ? 250 : 0);
     return () => clearTimeout(timer);
   }, [load, query]);
+
+  // Schulbibliothek (Phase 8.4)
+  const loadSchool = useCallback(async () => {
+    try {
+      const result = await api.schoolDocuments(query.trim() || undefined);
+      setSchool(result.documents);
+    } catch {
+      setSchool([]);
+    }
+  }, [query]);
+
+  useEffect(() => {
+    if (showSchool) void loadSchool();
+  }, [showSchool, loadSchool]);
+
+  const copyFromSchool = async (id: string) => {
+    try {
+      const copy = await api.copyDocument(id);
+      onCreated(copy.id);
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Kopieren fehlgeschlagen.');
+    }
+  };
+
+  const toggleSchoolShare = async (entry: DocumentSummary) => {
+    await api.setSchoolShare(entry.id, !entry.sharedWithSchool).catch(() => undefined);
+    await load(query);
+  };
 
   /** „Neu“ nimmt die Standardvorlage, sonst ein leeres Blatt (Phase 4.3). */
   const create = async () => {
@@ -97,6 +127,13 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
         <button type="button" onClick={() => fileInput.current?.click()}>
           Datei einlesen
         </button>
+        <button
+          type="button"
+          aria-expanded={showSchool}
+          onClick={() => setShowSchool((open) => !open)}
+        >
+          Schulbibliothek
+        </button>
         <input
           ref={fileInput}
           type="file"
@@ -111,6 +148,36 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
       </div>
 
       {showTemplates ? <TemplateGallery onCreated={onCreated} /> : null}
+
+      {showSchool ? (
+        <section className="school-library" aria-label="Schulbibliothek">
+          <h3>Schulbibliothek</h3>
+          {school === null ? <p className="hint">Wird geladen …</p> : null}
+          {school?.length === 0 ? (
+            <p className="hint">Noch hat niemand ein Blatt für die Schule freigegeben.</p>
+          ) : null}
+          <ul className="document-grid">
+            {(school ?? []).map((entry) => (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  className="document-card"
+                  onClick={() => void copyFromSchool(entry.id)}
+                  aria-label={`${entry.title} kopieren`}
+                >
+                  <span
+                    className="document-preview"
+                    /* Das Vorschaubild erzeugt der Server aus dem Dokumentmodell. */
+                    dangerouslySetInnerHTML={{ __html: entry.preview }}
+                  />
+                  <strong>{entry.title}</strong>
+                  <span className="document-meta">von {entry.ownerName ?? 'unbekannt'}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {error ? (
         <p className="error" role="alert">
@@ -144,14 +211,27 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
                 <span className="document-tags">{entry.tags.join(' · ')}</span>
               ) : null}
             </button>
-            <button
-              type="button"
-              className="document-delete"
-              onClick={() => void remove(entry.id, entry.title)}
-              aria-label={`${entry.title} löschen`}
-            >
-              Löschen
-            </button>
+            <span className="document-actions">
+              <button
+                type="button"
+                onClick={() => void toggleSchoolShare(entry)}
+                aria-label={`${entry.title} ${
+                  entry.sharedWithSchool
+                    ? 'aus der Schulbibliothek nehmen'
+                    : 'für die Schule freigeben'
+                }`}
+              >
+                {entry.sharedWithSchool ? 'Freigabe zurück' : 'Für die Schule'}
+              </button>
+              <button
+                type="button"
+                className="document-delete"
+                onClick={() => void remove(entry.id, entry.title)}
+                aria-label={`${entry.title} löschen`}
+              >
+                Löschen
+              </button>
+            </span>
           </li>
         ))}
       </ul>

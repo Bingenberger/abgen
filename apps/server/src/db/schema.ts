@@ -57,6 +57,8 @@ export const documents = pgTable(
     tags: text().array().notNull().default([]),
     /** Nummer der neuesten Revision in `document_revisions`. */
     revision: integer().notNull().default(1),
+    /** In der Schulbibliothek sichtbar (Phase 8.4). */
+    sharedWithSchool: boolean().notNull().default(false),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     body: jsonb().notNull(),

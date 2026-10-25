@@ -110,6 +110,55 @@ export const documentRoutes =
       return { id: record.id, revision: record.revision, updatedAt: record.updatedAt };
     });
 
+    /** Schulbibliothek: Blätter, die Kolleginnen freigegeben haben (Phase 8.4). */
+    app.get('/api/documents/school', async (request, reply) => {
+      const user = await requireUser(request, reply);
+      if (!user) return reply;
+      const query = listQuerySchema.safeParse(request.query);
+      const documents = await storage.documents.schoolLibrary({
+        ...(query.success && query.data.q ? { query: query.data.q } : {}),
+        ...(query.success && query.data.limit ? { limit: query.data.limit } : {}),
+      });
+      return { documents };
+    });
+
+    /** Eigenes Blatt für die Schule freigeben oder zurückziehen. */
+    app.put('/api/documents/:id/school', async (request, reply) => {
+      const user = await requireUser(request, reply);
+      if (!user) return reply;
+      const params = paramsSchema.parse(request.params);
+      const body = z.object({ shared: z.boolean() }).safeParse(request.body ?? {});
+      if (!body.success) return reply.status(400).send({ error: 'Ungültige Angabe' });
+      const ok = await storage.documents.setSchoolShare(user.id, params.id, body.data.shared);
+      if (!ok) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
+      return { shared: body.data.shared };
+    });
+
+    /** Ein Blatt der Schulbibliothek in die eigene Liste kopieren. */
+    app.post('/api/documents/:id/copy', async (request, reply) => {
+      const user = await requireUser(request, reply);
+      if (!user) return reply;
+      const params = paramsSchema.parse(request.params);
+      const source = await storage.documents.getAny(params.id);
+      if (!source) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
+      if (source.ownerId !== user.id && !source.sharedWithSchool) {
+        return reply.status(403).send({ error: 'Dieses Blatt ist nicht freigegeben.' });
+      }
+      const now = new Date().toISOString();
+      const copy = {
+        ...source.body,
+        meta: {
+          ...source.body.meta,
+          title: `${source.body.meta.title} (Kopie)`,
+          authorId: user.id,
+          createdAt: now,
+          updatedAt: now,
+        },
+      };
+      const record = await storage.documents.create(user.id, copy);
+      return reply.status(201).send({ id: record.id, title: record.title });
+    });
+
     app.delete('/api/documents/:id', async (request, reply) => {
       const user = await requireUser(request, reply);
       if (!user) return reply;

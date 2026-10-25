@@ -469,3 +469,44 @@ liefert das Blatt ohne Konto. Der QR-Code daneben enthält dieselbe Adresse.
 Verschieben, Aufdecken und Varianten im Tafelbild sind Sitzungszustand im Browser. Das
 Dokument bleibt, wie es ist; „Zurücksetzen“ stellt den Anfangszustand wieder her. Die
 Varianten kommen aus `variantDocument()` – dieselbe Funktion wie beim Seriendruck.
+
+## Phase 8
+
+### E57 – Neue Formate erweitern Anhang A, statt ihn zu umgehen
+
+Kreuzworträtsel, Silbenrätsel, Zuordnen, Ankreuzen, Richtig/Falsch, Anlauttabelle,
+Stellenwerttafel, Rechengeld und Mehrsystemblöcke sind neue Werte in `TASK_KINDS`, keine
+eigene Struktur. Damit gelten für sie Zellen, Rollen und Seeds wie für jede andere
+Aufgabenart – Lösungsblatt, Selbstkontrolle und das digitale Blatt funktionieren ohne
+Zusatzarbeit. Das Piktogramm ist ein neuer Feldtyp, weil es keine Aufgabe ist. Beide
+Erweiterungen sind abwärtskompatibel: ältere Blätter kennen sie einfach nicht.
+
+### E58 – Differenzierung ist eine Sicht, keine Kopie
+
+`item.differentiation` bleibt am Feld. Der Editor zeigt die Sterne und blendet auf Wunsch
+andere Stufen aus, die Druckansicht nimmt `?niveau=…`. So entsteht aus einem Blatt jede
+Niveau-Variante, ohne das Blatt zu vervielfältigen – und eine Änderung am gemeinsamen Teil
+wirkt überall.
+
+### E59 – Eigene Bildbibliothek unter CC0
+
+Statt Bilder aus fremden Sammlungen zu holen (Lizenz- und Datenschutzfragen, Rahmen-
+bedingung 4 und 5), liegen zehn eigene Motive in `assets/library/` – je in einer farbigen
+und einer Umrissfassung, unter CC0 mit Lizenzdatei. Die Dateien werden unter
+`/api/library/files/…` ausgeliefert, damit Entwicklungs- und Betriebs-Proxy sie ohne
+Zusatzregel finden.
+
+### E60 – Der Grundwortschatz dient doppelt
+
+Der Testkorpus aus Phase 5.1 ist zugleich das Wörterbuch der Bibliothek (Phase 8.3). Die
+Filter nach Anfangsbuchstaben, enthaltenen Buchstaben und Silbenzahl laufen über dieselbe
+Liste; eine zweite Wortsammlung wäre nur eine weitere Stelle zum Pflegen.
+
+### E61 – Gemeinsames Bearbeiten über ein Yjs-Dokument je Feld
+
+Für Phase 8.4 liegt das Dokument zusätzlich als Yjs-Dokument vor: jedes Feld einzeln in
+`items`, die Reihenfolge je Seite in `order`, alles Übrige in `meta`. Zwei Lehrkräfte, die
+verschiedene Felder bearbeiten, stören sich damit nicht. Der Server hält je Blatt ein
+Yjs-Dokument im Speicher und verteilt die Änderungen; gespeichert wird weiterhin über das
+normale Autosave. Mitarbeiten darf, wer das Blatt ohnehin öffnen dürfte – die Besitzerin
+oder, bei Freigabe, die Schule.

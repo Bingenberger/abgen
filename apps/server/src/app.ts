@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import multipart from '@fastify/multipart';
+import websocket from '@fastify/websocket';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { healthRoutes } from './routes/health.js';
@@ -16,6 +17,8 @@ import { printRoutes } from './routes/print.js';
 import { templateRoutes } from './routes/templates.js';
 import { exchangeRoutes, MAX_EXCHANGE_BYTES } from './routes/exchange.js';
 import { playRoutes } from './routes/play.js';
+import { libraryRoutes } from './routes/library.js';
+import { collabRoutes } from './routes/collab.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
@@ -31,6 +34,7 @@ export interface BuildAppOptions {
 
 const fontsDir = fileURLToPath(new URL('../../../assets/fonts', import.meta.url));
 const dictionariesDir = fileURLToPath(new URL('../../../assets/dictionaries', import.meta.url));
+const libraryDir = fileURLToPath(new URL('../../../assets/library', import.meta.url));
 
 /** Baut die API-Anwendung; `listen` erfolgt in `index.ts`. */
 export async function buildApp({
@@ -46,6 +50,8 @@ export async function buildApp({
   await app.register(cors, { origin: config.WEB_ORIGIN, credentials: true });
   await app.register(cookie);
   await app.register(multipart, { limits: { fileSize: MAX_EXCHANGE_BYTES, files: 1 } });
+  // Gemeinsames Bearbeiten (Phase 8.4)
+  await app.register(websocket);
 
   if (existsSync(fontsDir)) {
     await app.register(fastifyStatic, {
@@ -63,6 +69,15 @@ export async function buildApp({
     });
   }
 
+  if (existsSync(libraryDir)) {
+    await app.register(fastifyStatic, {
+      root: libraryDir,
+      // Unter /api/, damit Entwicklungs- und Betriebs-Proxy die Dateien finden.
+      prefix: '/api/library/files/',
+      decorateReply: false,
+    });
+  }
+
   await app.register(healthRoutes({ storage, version: SERVER_VERSION }));
   await app.register(fontRoutes);
   await app.register(authRoutes({ storage, config }));
@@ -74,6 +89,8 @@ export async function buildApp({
   await app.register(templateRoutes({ storage }));
   await app.register(exchangeRoutes({ storage, version: SERVER_VERSION }));
   await app.register(playRoutes({ storage }));
+  await app.register(libraryRoutes({ storage }));
+  await app.register(collabRoutes({ storage }));
 
   // Nur selbst angelegte Speicher wieder schließen; übergebene gehören dem Aufrufer.
   if (!provided) {

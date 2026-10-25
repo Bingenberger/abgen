@@ -153,6 +153,7 @@ function documentRepository(db: Database): DocumentRepository {
     updatedAt: row.updatedAt,
     revision: row.revision,
     preview: pagePreviewSvg(row.body as WorksheetDocument),
+    ...(row.sharedWithSchool ? { sharedWithSchool: true } : {}),
   });
 
   return {
@@ -234,6 +235,41 @@ function documentRepository(db: Database): DocumentRepository {
         await tx.insert(documentRevisions).values({ documentId: id, revision, body });
         return { ...summarize(row!), ownerId, body };
       });
+    },
+
+    setSchoolShare: async (ownerId, id, shared) => {
+      const rows = await db
+        .update(documents)
+        .set({ sharedWithSchool: shared })
+        .where(and(eq(documents.id, id), eq(documents.ownerId, ownerId)))
+        .returning({ id: documents.id });
+      return rows.length > 0;
+    },
+
+    schoolLibrary: async (options: ListOptions = {}) => {
+      const query = options.query?.trim();
+      const rows = await db
+        .select({ document: documents, ownerName: users.displayName })
+        .from(documents)
+        .innerJoin(users, eq(users.id, documents.ownerId))
+        .where(
+          query
+            ? and(
+                eq(documents.sharedWithSchool, true),
+                or(
+                  ilike(documents.title, `%${query}%`),
+                  sql`exists (select 1 from unnest(${documents.tags}) tag where tag ilike ${`%${query}%`})`,
+                ),
+              )
+            : eq(documents.sharedWithSchool, true),
+        )
+        .orderBy(desc(documents.updatedAt))
+        .limit(options.limit ?? 100);
+      return rows.map((row) => ({
+        ...summarize(row.document),
+        sharedWithSchool: true,
+        ownerName: row.ownerName,
+      }));
     },
 
     remove: async (ownerId, id) => {

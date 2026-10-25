@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fisch">
+  <path d="M12 32c8-10 24-14 34-8 6 4 6 12 0 16-10 6-26 2-34-8z" fill="#4fb3d9" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 24l8-6v28l-8-6" fill="#4fb3d9" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 30h.01" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

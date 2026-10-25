@@ -72,14 +72,16 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true },
+      // `ws` erlaubt das gemeinsame Bearbeiten über WebSocket (Phase 8.4).
+      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true, ws: true },
     },
   },
   // Auch die Vorschau (und damit die E2E-Tests) sprechen mit der API.
   preview: {
     port: 4173,
     proxy: {
-      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true },
+      // `ws` erlaubt das gemeinsame Bearbeiten über WebSocket (Phase 8.4).
+      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true, ws: true },
     },
   },
   build: {

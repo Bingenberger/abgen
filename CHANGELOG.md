@@ -5,6 +5,41 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 8 – Endausbau
+
+**8.1 Restliche Mathematikfelder**
+
+- Magisches Quadrat (3 × 3 und 5 × 5), Operatorfeld, Rechenrad mit zwei oder drei Ringen,
+  Mal-Tabelle mit Zeilen-, Spalten- und Kontrollsumme sowie Geobrett mit allen
+  Aufgabentypen (Fläche, Umfang, Spiegelbild, Spiegelachse, Drehung, rechte Winkel,
+  Parallelen, Koordinaten).
+- Diagramm als Säulen, Balken oder Kreis und ein Formelfeld, das AsciiMath in MathML
+  übersetzt (Brüche, Potenzen, Wurzeln).
+
+**8.2 Neue Formate**
+
+- Kreuzworträtsel (legt die Wörter selbst kreuzend ins Gitter), Silbenrätsel, Zuordnen per
+  Linie, Ankreuzen, Richtig/Falsch, Anlauttabelle, Stellenwerttafel, Rechengeld und
+  Mehrsystemblöcke.
+- Piktogramme für Arbeitsaufträge (zwölf Symbole) und Differenzierung: Jedes Feld kann ein
+  Niveau tragen; der Editor zeigt die Sterne und blendet auf Wunsch andere Stufen aus, der
+  Druck kennt die Niveau-Variante.
+
+**8.3 Inhalte**
+
+- Textbibliothek mit zwölf Lesetexten und Filtern nach Thema, Wortanzahl und Lesewort.
+- Wörterbuch aus dem Grundwortschatz (2016 Wörter) mit Filtern nach Anfangsbuchstaben,
+  enthaltenen Buchstaben und Silbenzahl.
+- Bildbibliothek mit zehn eigenen Motiven, je farbig und als Umriss, unter CC0.
+
+**8.4 Zusammenarbeit**
+
+- Schulbibliothek: Blätter für die Schule freigeben, in der Übersicht ansehen und als
+  eigene Kopie übernehmen (Vorlagen konnten das schon seit Phase 4.3).
+- Gemeinsames Bearbeiten über Yjs: Zwei Lehrkräfte arbeiten gleichzeitig am selben Blatt,
+  sehen einander in einer kleinen Leiste und stören sich nicht, solange sie verschiedene
+  Felder bearbeiten.
+
 ### Phase 7 – Digitale Arbeitsblätter und Tafelbild
 
 **7.1 Player**

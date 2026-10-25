@@ -55,6 +55,10 @@ export interface DocumentSummary {
   revision: number;
   /** Vorschaubild der ersten Seite als SVG. */
   preview: string;
+  /** In der Schulbibliothek sichtbar (Phase 8.4). */
+  sharedWithSchool?: boolean;
+  /** Name der Lehrkraft, die das Blatt freigegeben hat. */
+  ownerName?: string;
 }
 
 export interface DocumentRecord extends DocumentSummary {
@@ -103,6 +107,10 @@ export interface DocumentRepository {
   /** Speichert einen neuen Stand und legt eine Revision ab. */
   update(ownerId: string, id: string, body: WorksheetDocument): Promise<DocumentRecord | null>;
   remove(ownerId: string, id: string): Promise<boolean>;
+  /** Blatt für die Schulbibliothek freigeben (Phase 8.4). */
+  setSchoolShare(ownerId: string, id: string, shared: boolean): Promise<boolean>;
+  /** Alle Blätter der Schulbibliothek. */
+  schoolLibrary(options?: ListOptions): Promise<DocumentSummary[]>;
   revisions(ownerId: string, id: string): Promise<RevisionSummary[]>;
   revision(ownerId: string, id: string, revision: number): Promise<WorksheetDocument | null>;
 }

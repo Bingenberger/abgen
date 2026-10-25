@@ -24,6 +24,10 @@ export interface DocumentSummary {
   revision: number;
   /** Vorschaubild der ersten Seite als SVG. */
   preview: string;
+  /** In der Schulbibliothek sichtbar (Phase 8.4). */
+  sharedWithSchool?: boolean;
+  /** Wer das Blatt freigegeben hat. */
+  ownerName?: string;
 }
 
 export interface RevisionSummary {
@@ -222,6 +226,22 @@ export const api = {
       method: 'PUT',
       body: JSON.stringify({ document }),
     }),
+
+  // --- Phase 8.4: Schulbibliothek ---
+
+  schoolDocuments: (query?: string) =>
+    request<{ documents: DocumentSummary[] }>(
+      `/documents/school${query ? `?q=${encodeURIComponent(query)}` : ''}`,
+    ),
+
+  setSchoolShare: (id: string, shared: boolean) =>
+    request<{ shared: boolean }>(`/documents/${id}/school`, {
+      method: 'PUT',
+      body: JSON.stringify({ shared }),
+    }),
+
+  copyDocument: (id: string) =>
+    request<{ id: string; title: string }>(`/documents/${id}/copy`, { method: 'POST' }),
 
   deleteDocument: (id: string) => request<{ ok: true }>(`/documents/${id}`, { method: 'DELETE' }),
 

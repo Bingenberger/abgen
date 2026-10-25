@@ -54,6 +54,8 @@ export interface CommandContext {
   openShare?: () => void;
   /** Phase 5.1: Dialog „Silbentrennung korrigieren“. */
   openSyllables?: () => void;
+  /** Phase 8.3: Bibliothek mit Texten, Wörtern und Bildern. */
+  openLibrary?: () => void;
 }
 
 export interface Command {
@@ -118,6 +120,13 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openPrintView,
     run: (context) => context.openPrintView?.(),
+  },
+  {
+    id: 'insert.library',
+    label: 'Bibliothek …',
+    group: 'einfuegen',
+    enabled: (context) => !!context.openLibrary,
+    run: (context) => context.openLibrary?.(),
   },
   {
     id: 'file.template',

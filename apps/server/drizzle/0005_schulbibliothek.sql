@@ -1,0 +1,1 @@
+ALTER TABLE "documents" ADD COLUMN "shared_with_school" boolean DEFAULT false NOT NULL;

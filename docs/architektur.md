@@ -58,7 +58,7 @@ Tafelbild und Serienblätter werden berechnet und nicht gespeichert.
 
 Tabellen nach Anhang A.8: `users`, `documents`, `document_revisions`, `templates`,
 `template_favorites`, `user_settings`, `shares`, `play_codes`, `assets`, `user_dictionaries`,
-`submissions`. Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
+`submissions`. `documents.shared_with_school` steuert die Schulbibliothek (Phase 8.4). Dokumente liegen als `jsonb` (`body`), Asset-Dateien im
 Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
 
 ## Datenschutz
@@ -89,6 +89,20 @@ Tafel:     /board/<id> → dasselbe Dokument, Interaktionen nur im Browser
 Der Player zeichnet dasselbe Dokument wie der Druck und legt die Eingabefelder darüber; die
 Lage misst er am gezeichneten Blatt (siehe E53). Lösungsziele kommen aus
 `solutionTargets()` in `packages/model`.
+
+## Gemeinsames Bearbeiten (Phase 8.4)
+
+```
+Editor A ──┐                    ┌── Editor B
+           ├─ WebSocket /api/collab/<id> ─┤
+           └── Yjs-Dokument im Server ────┘
+```
+
+Das Dokument liegt zusätzlich als Yjs-Dokument vor: `items` (Feld-ID → JSON),
+`order` (Seite → Feldreihenfolge), `meta` (alles Übrige). Lokale Änderungen schreibt
+`writeDocument()` hinein, fremde Änderungen setzt `readDocument()` wieder zu einem
+Dokument zusammen. Der Server ist nur Vermittlung und Kurzzeitgedächtnis; gespeichert wird
+über das normale Autosave.
 
 ## Austauschformat `.ablatt`
 

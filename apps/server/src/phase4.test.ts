@@ -36,6 +36,27 @@ function upload(file: Uint8Array, name = 'blatt.ablatt') {
   };
 }
 
+/**
+ * Zweites Konto anlegen: Die Instanz lässt nur das erste Konto selbst
+ * registrieren, alle weiteren legt die Betreuung an (Vorgabe V5).
+ */
+async function addTeacher(email: string): Promise<string> {
+  const created = await app.inject({
+    method: 'POST',
+    url: '/api/users',
+    payload: { email, displayName: email.split('@')[0] },
+    ...auth(),
+  });
+  expect(created.statusCode, created.body).toBe(201);
+  const { password } = created.json() as { password: string };
+  const login = await app.inject({
+    method: 'POST',
+    url: '/api/auth/login',
+    payload: { email, password },
+  });
+  return login.cookies.find((entry) => entry.name === SESSION_COOKIE)!.value;
+}
+
 async function createDocument(document: WorksheetDocument = exampleDocument()): Promise<string> {
   const response = await app.inject({
     method: 'POST',
@@ -511,5 +532,82 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
     for (let run = 0; run < 50; run += 1) {
       expect(newPlayCode()).not.toMatch(/[O0I1]/);
     }
+  });
+});
+
+describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
+  it('filtert Lesetexte und Wörter', async () => {
+    const texts = await app.inject({
+      method: 'GET',
+      url: '/api/library/texts?topic=Tiere',
+      ...auth(),
+    });
+    expect(texts.statusCode).toBe(200);
+    const body = texts.json() as { texts: { topic: string }[]; topics: string[] };
+    expect(body.texts.length).toBeGreaterThan(0);
+    for (const entry of body.texts) expect(entry.topic).toBe('Tiere');
+    expect(body.topics).toContain('Schule');
+
+    const words = await app.inject({
+      method: 'GET',
+      url: '/api/library/words?startsWith=Sch&limit=10',
+      ...auth(),
+    });
+    const list = (words.json() as { words: string[] }).words;
+    expect(list.length).toBeGreaterThan(0);
+    for (const word of list) expect(word.toLowerCase().startsWith('sch')).toBe(true);
+  });
+
+  it('nennt die Bilder der Bibliothek mit Stilvarianten', async () => {
+    const response = await app.inject({ method: 'GET', url: '/api/library/images', ...auth() });
+    const body = response.json() as {
+      images: { id: string; styles: string[]; urls: Record<string, string> }[];
+      license: string;
+    };
+    expect(body.license).toBe('CC0-1.0');
+    expect(body.images.length).toBeGreaterThanOrEqual(10);
+    expect(body.images[0]!.styles).toContain('umriss');
+    expect(body.images[0]!.urls.farbe).toMatch(/^\/api\/library\/files\//);
+  });
+
+  it('lässt Bibliotheken nur angemeldet lesen', async () => {
+    expect((await app.inject({ method: 'GET', url: '/api/library/texts' })).statusCode).toBe(401);
+  });
+
+  it('gibt ein Blatt für die Schule frei und kopiert es', async () => {
+    const id = await createDocument();
+    const shared = await app.inject({
+      method: 'PUT',
+      url: `/api/documents/${id}/school`,
+      payload: { shared: true },
+      ...auth(),
+    });
+    expect(shared.statusCode).toBe(200);
+
+    // Eine zweite Lehrkraft sieht das Blatt in der Schulbibliothek.
+    const auth2 = { cookies: { [SESSION_COOKIE]: await addTeacher('zweite@schule.example') } };
+
+    const library = await app.inject({ method: 'GET', url: '/api/documents/school', ...auth2 });
+    const { documents } = library.json() as { documents: { id: string; ownerName: string }[] };
+    expect(documents.map((entry) => entry.id)).toContain(id);
+    expect(documents[0]!.ownerName).toBeTruthy();
+
+    const copy = await app.inject({ method: 'POST', url: `/api/documents/${id}/copy`, ...auth2 });
+    expect(copy.statusCode).toBe(201);
+    expect((copy.json() as { title: string }).title).toContain('(Kopie)');
+
+    // Eigene Liste der zweiten Lehrkraft enthält nur die Kopie.
+    const own = await app.inject({ method: 'GET', url: '/api/documents', ...auth2 });
+    expect((own.json() as { documents: unknown[] }).documents).toHaveLength(1);
+  });
+
+  it('kopiert nichts Fremdes ohne Freigabe', async () => {
+    const id = await createDocument();
+    const response = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/copy`,
+      cookies: { [SESSION_COOKIE]: await addTeacher('dritte@schule.example') },
+    });
+    expect(response.statusCode).toBe(403);
   });
 });

@@ -4,11 +4,12 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 7 (digitale Arbeitsblätter und Tafelbild) abgeschlossen.** Ein Blatt lässt
-sich jetzt gestalten, als PDF drucken, als Vorlage und `.ablatt` weitergeben, unter
-`/play/<Code>` am Gerät lösen (auch offline) und unter `/board/<id>` an der Tafel zeigen.
-Dazu kommen Vorlese- und Link-Felder, QR-Codes und pseudonyme Rückmeldungen. Der Endausbau
-folgt in Phase 8.
+Stand: **alle acht Phasen abgeschlossen.** Ein Blatt lässt sich gestalten (31 Aufgabenarten
+und über zwanzig weitere Feldtypen), als PDF mit Lösungsblatt und Varianten drucken, als
+Vorlage und `.ablatt` weitergeben, unter `/play/<Code>` am Gerät lösen (auch offline) und
+unter `/board/<id>` an der Tafel zeigen. Dazu kommen Sprechsilben und Text-Effekte,
+Lösungsfelder und Selbstkontrolle, Text-, Wörter- und Bildbibliothek, eine Schulbibliothek
+und gemeinsames Bearbeiten.
 
 ## Voraussetzungen
 

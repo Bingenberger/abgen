@@ -1,0 +1,184 @@
+import type { ReactNode } from 'react';
+import type {
+  Item,
+  SelfCheckItem,
+  SolutionImageItem,
+  SolutionTextItem,
+  WorksheetDocument,
+} from '@abgen/model';
+import { seedFor } from '@abgen/generators';
+import { cssMm } from '../units.js';
+import { fontStyle, resolveColor, type RenderContext } from '../context.js';
+
+/**
+ * Lösungsfelder und Selbstkontrolle (Phase 6.2 und 6.3). Die Lösung steht im
+ * Dokument, erscheint aber nur auf dem Lösungsblatt und im Editor; auf dem
+ * Arbeitsblatt bleibt ein Feld zum Hineinschreiben.
+ */
+
+function showsSolution(context: RenderContext): boolean {
+  return context.mode === 'solution' || context.mode === 'edit';
+}
+
+/**
+ * „Gleiche Breite pro Seite“ (Anhang C): Alle Textlösungen einer Seite werden
+ * so breit wie die breiteste – sonst verrät die Feldbreite die Antwort.
+ */
+export function equalSolutionWidth(document_: WorksheetDocument, pageIndex: number): number | null {
+  const items = (document_.pages[pageIndex]?.items ?? []).filter(
+    (item): item is SolutionTextItem => item.type === 'solutionText' && item.equalWidthOnPage,
+  );
+  if (items.length === 0) return null;
+  return Math.max(...items.map((item) => item.width));
+}
+
+export function SolutionTextContent({
+  item,
+  context,
+}: {
+  item: SolutionTextItem;
+  context: RenderContext;
+}) {
+  const { styles, setup } = context.document;
+  const width = item.equalWidthOnPage
+    ? (equalSolutionWidth(context.document, context.pageIndex) ?? item.width)
+    : item.width;
+
+  return (
+    <div
+      className={`ab-field ab-solution-text ab-solution-${item.frame}`}
+      style={{
+        ...fontStyle(item.font, styles.defaultFont),
+        fontSize: `${item.fontSize ?? styles.defaultFontSize}pt`,
+        color: resolveColor(styles.textColor, setup),
+        width: cssMm(width),
+      }}
+      data-answer={context.mode === 'edit' ? item.answer : undefined}
+    >
+      {showsSolution(context) ? (
+        <span style={{ color: resolveColor('solution', setup) }}>{item.answer}</span>
+      ) : (
+        <span className="ab-solution-blank" />
+      )}
+    </div>
+  );
+}
+
+export function SolutionImageContent({
+  item,
+  context,
+}: {
+  item: SolutionImageItem;
+  context: RenderContext;
+}) {
+  const asset = context.document.assets[item.correctAssetId];
+  const url = asset ? context.assetUrl?.(item.correctAssetId) : undefined;
+
+  return (
+    <div className="ab-field ab-solution-image">
+      {showsSolution(context) && url ? (
+        <img src={url} alt={asset?.meta.name ?? ''} />
+      ) : (
+        <span className="ab-solution-blank" />
+      )}
+    </div>
+  );
+}
+
+/** Motive der Selbstkontrolle (Anhang C). */
+export const SELF_CHECK_MOTIFS: Record<SelfCheckItem['motif'], string> = {
+  snake: 'Schlange',
+  car: 'Auto',
+  hedgehog: 'Igel',
+  rect: 'Streifen',
+};
+
+/** Lösungen der verknüpften Felder einsammeln. */
+export function linkedAnswers(item: SelfCheckItem, document_: WorksheetDocument): string[] {
+  const byId = new Map<string, Item>();
+  for (const page of document_.pages) {
+    for (const entry of page.items) byId.set(entry.id, entry);
+  }
+  const answers: string[] = [];
+  for (const id of item.linkedItemIds) {
+    const linked = byId.get(id);
+    if (!linked) continue;
+    if (linked.type === 'solutionText') answers.push(linked.answer);
+    if (linked.type === 'task') {
+      for (const cell of linked.resolved) {
+        if (cell.role === 'solution' && cell.value !== null) answers.push(String(cell.value));
+      }
+    }
+  }
+  return answers;
+}
+
+/**
+ * Selbstkontrolle: zeigt die Lösungen der verknüpften Felder gemischt mit
+ * Ablenkern. Die Reihenfolge hängt am Seed des Dokuments, bleibt also nach
+ * „Alles neu würfeln“ zu den neuen Lösungen passend.
+ */
+export function SelfCheckContent({
+  item,
+  context,
+}: {
+  item: SelfCheckItem;
+  context: RenderContext;
+}) {
+  const answers = linkedAnswers(item, context.document);
+  const rng = seedFor({
+    documentSeed: context.document.seed,
+    itemId: item.id,
+    reseed: item.reseed,
+    ...(context.variantIndex === undefined ? {} : { variantIndex: context.variantIndex }),
+  });
+
+  // Ablenker entstehen aus den Lösungen: benachbarte Zahlen oder vertauschte
+  // Ziffern – so sehen sie plausibel aus und ändern sich mit den Varianten.
+  const distractors: string[] = [];
+  for (let index = 0; index < item.distractorCount; index += 1) {
+    const source = answers.length > 0 ? answers[rng.int(0, answers.length - 1)]! : '';
+    distractors.push(distractorFor(source, rng.int(1, 9)));
+  }
+
+  const entries = rng.shuffle([...answers, ...distractors]);
+  const solutionColor = resolveColor('solution', context.document.setup);
+
+  return (
+    <div className="ab-field ab-selfcheck" data-motif={item.motif}>
+      {entries.map((entry, index) => {
+        const correct = answers.includes(entry);
+        return (
+          <span
+            key={index}
+            className={`ab-selfcheck-entry ab-motif-${item.motif}`}
+            style={correct && showsSolution(context) ? { color: solutionColor } : undefined}
+          >
+            {entry}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Ein plausibler Ablenker zu einer Lösung. */
+export function distractorFor(answer: string, offset: number): string {
+  const asNumber = Number(answer);
+  if (Number.isFinite(asNumber) && answer.trim() !== '') {
+    const changed = asNumber + (offset % 2 === 0 ? offset : -offset);
+    return String(changed < 0 ? asNumber + offset : changed);
+  }
+  if (answer.length < 2) return `${answer}?`;
+  const chars = [...answer];
+  const position = offset % (chars.length - 1);
+  [chars[position], chars[position + 1]] = [chars[position + 1]!, chars[position]!];
+  return chars.join('');
+}
+
+export function solutionFieldContent(item: Item, context: RenderContext): ReactNode | null {
+  if (item.type === 'solutionText') return <SolutionTextContent item={item} context={context} />;
+  if (item.type === 'solutionImage') return <SolutionImageContent item={item} context={context} />;
+  if (item.type === 'selfCheck') return <SelfCheckContent item={item} context={context} />;
+  return null;
+}

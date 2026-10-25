@@ -396,3 +396,40 @@ neben den Aufgabengeneratoren und ziehen ihren Seed aus
 `hash(document.seed, item.id, reseed, variantIndex)`. Wörter, für die im Raster kein Platz
 ist, meldet der Generator zurück; der Editor zeigt sie an, statt sie stillschweigend
 wegzulassen.
+
+## Phase 6
+
+### E47 – Ein Modul je Feldgruppe
+
+Die vierzehn neuen Aufgabenarten liegen in drei Dateien statt in vierzehn:
+`structures.ts` (Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle),
+`representations.ts` (Punktefelder, Hundertertafel, Zahlenstrahl, Uhr) und
+`methods.ts` (schriftlich, halbschriftlich, Zerlegung, Vergleich). Die Felder einer Gruppe
+teilen sich Hilfsfunktionen; der Vertrag aus Anhang A.6 bleibt je Generator derselbe.
+
+### E48 – Eigene Darstellung statt Zellenraster
+
+Zahlenmauer und Rechenpäckchen reichen ein Zeilenraster; Uhr, Zahlenstrahl und
+Rechendreieck brauchen Linien und Winkel. Diese Felder zeichnet `math.tsx` als SVG oder
+eigenes Markup, liest aber dieselben Zellen (`slot`, `value`, `role`). Der Renderer
+entscheidet über `MATH_FIELDS`, ob ein Feld eine eigene Darstellung hat.
+
+### E49 – Punktefelder speichern jeden Punkt
+
+Ein Zehner-, Zwanziger- oder Hunderterfeld legt für jeden Punkt eine Zelle an (`p0`, `p1`
+…) mit dem Wert `a`, `b`, `x` oder `null`. So lassen sich Punkte später auch von Hand
+setzen (Anhang C) und die Darstellung bleibt eine reine Anzeige der Zellen.
+
+### E50 – Selbstkontrolle liest die Lösungen live
+
+Das Feld „Selbstkontrolle“ speichert nur die verknüpften Feld-IDs, die Anzahl der Ablenker
+und seinen Seed. Die Lösungen holt es beim Zeichnen aus den verknüpften Feldern. Dadurch
+stimmt es nach „Alles neu würfeln“ und bei jeder Variante automatisch – ohne zweite
+Datenhaltung. Die Ablenker entstehen aus den Lösungen (Nachbarzahl oder vertauschte
+Buchstaben), sehen also plausibel aus und ändern sich mit.
+
+### E51 – Stellenwertfarben als Seitenoption
+
+`setup.placeValueAll` schaltet die Stellenwertfarben für alle Zahlen ein (Phase 6.4). Die
+Farben kommen aus `setup.placeValueColors`; gefärbt wird beim Zeichnen Ziffer für Ziffer,
+das Dokument bleibt unverändert. Felder mit eigener Darstellung nutzen dieselbe Funktion.

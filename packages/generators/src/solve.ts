@@ -159,6 +159,133 @@ function solveNumberHouse(cells: Map<string, Cell>): boolean {
  * Fehlende Zahlen eines Aufgabenfeldes ergänzen, soweit sie eindeutig sind.
  * Wird wiederholt, bis sich nichts mehr ändert (z. B. Mauer von unten nach oben).
  */
+/** Rechendreieck: Seiten aus Ecken und Ecken aus Seiten (Phase 6.1). */
+function solveNumberTriangle(cells: Map<string, Cell>, operation: 'add' | 'mul'): boolean {
+  let changed = false;
+  const corner = (index: number) => numeric(cells.get(`corner${index}`));
+  const edge = (index: number) => numeric(cells.get(`edge${index}`));
+
+  for (let index = 0; index < 3; index += 1) {
+    const a = corner(index);
+    const b = corner((index + 1) % 3);
+    if (a !== null && b !== null) {
+      changed = put(cells, `edge${index}`, operation === 'add' ? a + b : a * b) || changed;
+      continue;
+    }
+    const sum = edge(index);
+    if (sum === null) continue;
+    if (a !== null) {
+      changed =
+        put(cells, `corner${(index + 1) % 3}`, operation === 'add' ? sum - a : sum / a) || changed;
+    } else if (b !== null) {
+      changed = put(cells, `corner${index}`, operation === 'add' ? sum - b : sum / b) || changed;
+    }
+  }
+  return changed;
+}
+
+/** Zahlenkette und Pfeilbild: fehlende Glieder aus den Nachbarn (Phase 6.1). */
+function solveChain(cells: Map<string, Cell>, operation: 'add' | 'mul'): boolean {
+  let changed = false;
+  const indexes = [...cells.keys()]
+    .filter((slot) => /^n\d+$/u.test(slot))
+    .map((slot) => Number(slot.slice(1)))
+    .sort((a, b) => a - b);
+  const step = numeric(cells.get('step'));
+
+  for (const index of indexes) {
+    const current = numeric(cells.get(`n${index}`));
+    if (current === null) continue;
+
+    // Schrittweite aus zwei bekannten Nachbarn ableiten.
+    const next = numeric(cells.get(`n${index + 1}`));
+    const operator = cells.get(`op${index}`)?.value;
+    const operand = typeof operator === 'string' ? Number(operator.slice(1)) : null;
+    const sign = typeof operator === 'string' ? operator[0] : null;
+
+    if (next === null && cells.has(`n${index + 1}`)) {
+      if (operand !== null && Number.isFinite(operand) && sign) {
+        const value =
+          sign === '+'
+            ? current + operand
+            : sign === '−' || sign === '-'
+              ? current - operand
+              : sign === '·' || sign === '*'
+                ? current * operand
+                : current / operand;
+        changed = put(cells, `n${index + 1}`, value) || changed;
+      } else if (step !== null) {
+        changed =
+          put(cells, `n${index + 1}`, operation === 'add' ? current + step : current * step) ||
+          changed;
+      }
+    }
+
+    const previous = numeric(cells.get(`n${index - 1}`));
+    if (previous === null && index > 0 && cells.has(`n${index - 1}`) && step !== null) {
+      changed =
+        put(cells, `n${index - 1}`, operation === 'add' ? current - step : current / step) ||
+        changed;
+    }
+  }
+  return changed;
+}
+
+/** Rechentabelle: Felder aus den Kopfwerten (Phase 6.1). */
+function solveArithmeticTable(cells: Map<string, Cell>): boolean {
+  let changed = false;
+  const operator = cells.get('operator')?.value;
+  const rows = [...cells.keys()].filter((slot) => /^h\.r\d+$/u.test(slot));
+  const cols = [...cells.keys()].filter((slot) => /^h\.c\d+$/u.test(slot));
+
+  for (const rowSlot of rows) {
+    for (const colSlot of cols) {
+      const left = numeric(cells.get(rowSlot));
+      const top = numeric(cells.get(colSlot));
+      if (left === null || top === null) continue;
+      const row = rowSlot.slice(3);
+      const col = colSlot.slice(3);
+      const value =
+        operator === '+'
+          ? left + top
+          : operator === '−'
+            ? left - top
+            : operator === '·'
+              ? left * top
+              : operator === ':'
+                ? top === 0
+                  ? null
+                  : left / top
+                : null;
+      if (value === null || !Number.isFinite(value)) continue;
+      changed = put(cells, `c${row}_${col}`, value) || changed;
+    }
+  }
+  return changed;
+}
+
+/** Vergleichsaufgabe: Zeichen aus den beiden Zahlen (Phase 6.1). */
+function solveComparison(cells: Map<string, Cell>): boolean {
+  let changed = false;
+  const rows = new Set(
+    [...cells.keys()].filter((slot) => slot.includes('.')).map((slot) => slot.split('.')[0]!),
+  );
+  for (const row of rows) {
+    const left = numeric(cells.get(`${row}.left`));
+    const right = numeric(cells.get(`${row}.right`));
+    const sign = cells.get(`${row}.sign`);
+    if (left === null || right === null) continue;
+    if (sign && sign.value !== null && sign.value !== '') continue;
+    cells.set(`${row}.sign`, {
+      slot: `${row}.sign`,
+      value: left < right ? '<' : left > right ? '>' : '=',
+      role: sign?.role ?? 'solution',
+    });
+    changed = true;
+  }
+  return changed;
+}
+
 export function solveTask(item: TaskItem, cells: readonly Cell[] = item.resolved): Cell[] {
   const map = new Map(cells.map((cell) => [cell.slot, { ...cell }]));
   const operation = 'operation' in item.config && item.config.operation === 'mul' ? 'mul' : 'add';
@@ -168,6 +295,12 @@ export function solveTask(item: TaskItem, cells: readonly Cell[] = item.resolved
     if (item.kind === 'operations') changed = solveOperations(map) || changed;
     if (item.kind === 'numberWall') changed = solveNumberWall(map, operation) || changed;
     if (item.kind === 'numberHouse') changed = solveNumberHouse(map) || changed;
+    if (item.kind === 'numberTriangle') changed = solveNumberTriangle(map, operation) || changed;
+    if (item.kind === 'numberChain' || item.kind === 'arrowChain') {
+      changed = solveChain(map, operation) || changed;
+    }
+    if (item.kind === 'arithmeticTable') changed = solveArithmeticTable(map) || changed;
+    if (item.kind === 'comparison') changed = solveComparison(map) || changed;
     if (!changed) break;
   }
 

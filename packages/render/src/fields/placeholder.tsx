@@ -28,9 +28,6 @@ export const ITEM_TYPE_LABEL: Record<Item['type'], string> = {
 export const PENDING_PHASE: Partial<Record<Item['type'], string>> = {
   chart: 'Phase 8',
   formula: 'Phase 8',
-  solutionText: 'Phase 6',
-  solutionImage: 'Phase 6',
-  selfCheck: 'Phase 6',
   qr: 'Phase 7',
   link: 'Phase 7',
   audio: 'Phase 7',

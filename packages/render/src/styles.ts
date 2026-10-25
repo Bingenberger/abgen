@@ -138,6 +138,302 @@ export const FIELD_CSS = `
   background: #f6f8fc;
 }
 
+/* --- Lösungsfelder und Selbstkontrolle (Phase 6.2/6.3) --- */
+
+.ab-solution-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 6mm;
+  box-sizing: border-box;
+}
+
+.ab-solution-underline {
+  border-bottom: 0.3mm solid currentColor;
+}
+
+.ab-solution-box {
+  border: 0.3mm solid currentColor;
+}
+
+.ab-solution-blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-solution-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0.3mm dashed #9aa3b2;
+  box-sizing: border-box;
+}
+
+.ab-solution-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ab-selfcheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 1.5mm;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-selfcheck-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10mm;
+  padding: 0.6mm 1.4mm;
+  border: 0.3mm solid currentColor;
+}
+
+.ab-motif-snake {
+  border-radius: 50% 20% 50% 20%;
+}
+
+.ab-motif-car {
+  border-radius: 2mm 2mm 0 0;
+}
+
+.ab-motif-hedgehog {
+  border-radius: 50% 50% 0 0;
+}
+
+.ab-motif-rect {
+  border-radius: 0;
+}
+
+/* Stellenwertfarben (Phase 6.4) */
+.ab-place {
+  display: inline;
+}
+
+/* --- Mathematikfelder (Phase 6.1) --- */
+
+.ab-math {
+  width: 100%;
+}
+
+.ab-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  align-items: center;
+}
+
+.ab-frame-grid {
+  display: grid;
+  gap: 0.6mm;
+  border: 0.4mm solid currentColor;
+  padding: 0.6mm;
+}
+
+.ab-frame-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 4mm;
+  border: 0.2mm solid #9aa3b2;
+}
+
+.ab-frame-gap {
+  margin-right: 1mm;
+}
+
+.ab-dot {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  position: relative;
+}
+
+.ab-dot-crossed {
+  background: none !important;
+  border: 0.3mm solid currentColor;
+}
+
+.ab-dot-crossed::before,
+.ab-dot-crossed::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  border-top: 0.3mm solid currentColor;
+  top: 50%;
+}
+
+.ab-dot-crossed::before {
+  transform: rotate(45deg);
+}
+
+.ab-dot-crossed::after {
+  transform: rotate(-45deg);
+}
+
+.ab-frame-task {
+  display: flex;
+  gap: 1.2mm;
+  margin: 0;
+}
+
+.ab-chart {
+  display: grid;
+  gap: 0.3mm;
+}
+
+.ab-chart-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.25mm solid currentColor;
+  aspect-ratio: 1.2;
+  font-size: 0.8em;
+}
+
+.ab-numberline {
+  overflow: visible;
+}
+
+.ab-clocks {
+  display: flex;
+  gap: 4mm;
+  justify-content: center;
+}
+
+.ab-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+}
+
+.ab-clock-face {
+  width: 28mm;
+  height: 28mm;
+}
+
+.ab-clock-text {
+  margin: 0;
+}
+
+.ab-triangle {
+  width: 100%;
+  height: 100%;
+}
+
+.ab-chain-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+.ab-chain-part {
+  display: flex;
+  align-items: center;
+}
+
+.ab-chain-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1mm;
+  font-size: 0.8em;
+}
+
+.ab-chain-op {
+  line-height: 1;
+}
+
+.ab-table {
+  border-collapse: collapse;
+}
+
+.ab-table th,
+.ab-table td {
+  border: 0.3mm solid currentColor;
+  padding: 0;
+  text-align: center;
+}
+
+.ab-table th {
+  background: #f1f3f7;
+}
+
+.ab-written {
+  border-collapse: collapse;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-written td {
+  width: 6mm;
+  text-align: center;
+  padding: 0 0.4mm;
+}
+
+.ab-written .ab-carry td {
+  font-size: 0.65em;
+  color: #6b7280;
+}
+
+.ab-written-result td {
+  border-top: 0.4mm solid currentColor;
+}
+
+.ab-written-sign {
+  width: 4mm;
+  text-align: right;
+}
+
+.ab-partial-task {
+  margin: 0 0 1mm;
+}
+
+.ab-partial-steps {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.ab-decomposition-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin: 0 0 1mm;
+}
+
+.ab-decomposition-steps {
+  color: #4b5563;
+  font-size: 0.9em;
+}
+
+.ab-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.ab-comparison-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+
+.ab-comparison-side {
+  min-width: 10mm;
+  text-align: right;
+}
+
 /* --- Text-Effekte (Phase 5.2) --- */
 
 .ab-syllable {

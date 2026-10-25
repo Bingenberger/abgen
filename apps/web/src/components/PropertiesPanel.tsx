@@ -10,6 +10,7 @@ import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
 import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
+import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
 import {
   GridProperties,
   ImageProperties,
@@ -166,6 +167,22 @@ function TypeProperties({ items }: { items: Item[] }) {
         <WordSearchProperties item={puzzles[0]!} />
       ) : (
         <p className="hint">Rätsel werden einzeln eingestellt.</p>
+      );
+    }
+    case 'solutionText': {
+      const solutions = items.filter((item) => item.type === 'solutionText');
+      return solutions.length === 1 ? (
+        <SolutionTextProperties item={solutions[0]!} />
+      ) : (
+        <p className="hint">Lösungen werden einzeln eingestellt.</p>
+      );
+    }
+    case 'selfCheck': {
+      const checks = items.filter((item) => item.type === 'selfCheck');
+      return checks.length === 1 ? (
+        <SelfCheckProperties item={checks[0]!} />
+      ) : (
+        <p className="hint">Die Selbstkontrolle wird einzeln eingestellt.</p>
       );
     }
     case 'letterCloud': {

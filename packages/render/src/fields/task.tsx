@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Cell, Mm, TaskItem } from '@abgen/model';
 import { cssMm } from '../units.js';
-import { fontStyle, resolveColor, type RenderContext } from '../context.js';
+import { fontStyle, placeValueParts, resolveColor, type RenderContext } from '../context.js';
+import { MATH_FIELDS } from './math.js';
 
 /**
  * Aufgabenfelder (Phase 3.2): ein gemeinsamer Renderer, der die Zellen nach
@@ -91,8 +92,23 @@ export function TaskCell({ cell, look, context, plain, width }: TaskCellProps) {
       data-slot={cell?.slot}
       data-role={cell?.role}
     >
-      {visible ? String(cell.value ?? '') : ''}
+      {visible ? <TaskNumber value={cell.value ?? ''} context={context} /> : ''}
     </span>
+  );
+}
+
+/** Zahl mit Stellenwertfarben, sofern die Seitenoption gesetzt ist (6.4). */
+export function TaskNumber({ value, context }: { value: string | number; context: RenderContext }) {
+  const parts = placeValueParts(value, context.document.setup);
+  if (!parts) return <>{String(value)}</>;
+  return (
+    <>
+      {parts.map((part, index) => (
+        <span key={index} className="ab-place" style={{ color: part.color }}>
+          {part.text}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -248,6 +264,16 @@ export function TaskContent({ item, context }: { item: TaskItem; context: Render
       </div>
     );
   }
+  // Felder mit eigener Darstellung (Phase 6.1).
+  const special = MATH_FIELDS[item.kind];
+  if (special) {
+    return (
+      <TaskFrame item={item} context={context}>
+        {special({ item, context })}
+      </TaskFrame>
+    );
+  }
+
   switch (item.kind) {
     case 'operations':
     case 'numberWall':

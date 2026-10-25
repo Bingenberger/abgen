@@ -6,14 +6,57 @@ import { ImpossibleConfiguration } from './blocks.js';
 import { operationsGenerator, ROW_HEIGHT_MM } from './generators/operations.js';
 import { numberWallGenerator } from './generators/numberWall.js';
 import { numberHouseGenerator } from './generators/numberHouse.js';
+import {
+  arithmeticTableGenerator,
+  arrowChainGenerator,
+  numberChainGenerator,
+  numberTriangleGenerator,
+} from './generators/structures.js';
+import {
+  clockGenerator,
+  hundredChartGenerator,
+  hundredFrameGenerator,
+  numberLineGenerator,
+  tenFrameGenerator,
+  twentyFrameGenerator,
+} from './generators/representations.js';
+import {
+  comparisonGenerator,
+  decompositionGenerator,
+  partialWrittenMethodGenerator,
+  writtenMethodGenerator,
+} from './generators/methods.js';
 
 export * from './generators/operations.js';
 export * from './generators/numberWall.js';
 export * from './generators/numberHouse.js';
+export * from './generators/structures.js';
+export * from './generators/representations.js';
+export * from './generators/methods.js';
 
 /** Alle Generatoren dieser Phase registrieren (Phase 3.3). */
 export function registerBuiltInGenerators(): void {
-  for (const generator of [operationsGenerator, numberWallGenerator, numberHouseGenerator]) {
+  const all = [
+    operationsGenerator,
+    numberWallGenerator,
+    numberHouseGenerator,
+    // Phase 6.1
+    numberTriangleGenerator,
+    arrowChainGenerator,
+    numberChainGenerator,
+    arithmeticTableGenerator,
+    tenFrameGenerator,
+    twentyFrameGenerator,
+    hundredFrameGenerator,
+    hundredChartGenerator,
+    numberLineGenerator,
+    clockGenerator,
+    writtenMethodGenerator,
+    partialWrittenMethodGenerator,
+    decompositionGenerator,
+    comparisonGenerator,
+  ];
+  for (const generator of all) {
     try {
       registerGenerator(generator);
     } catch {
@@ -25,7 +68,25 @@ export function registerBuiltInGenerators(): void {
 registerBuiltInGenerators();
 
 /** Aufgabenarten, für die es in dieser Phase einen Generator gibt. */
-export const AVAILABLE_KINDS: TaskKind[] = ['operations', 'numberWall', 'numberHouse'];
+export const AVAILABLE_KINDS: TaskKind[] = [
+  'operations',
+  'numberWall',
+  'numberHouse',
+  'numberTriangle',
+  'arrowChain',
+  'numberChain',
+  'arithmeticTable',
+  'tenFrame',
+  'twentyFrame',
+  'hundredFrame',
+  'hundredChart',
+  'numberLine',
+  'clock',
+  'writtenMethod',
+  'partialWrittenMethod',
+  'decomposition',
+  'comparison',
+];
 
 export function hasGenerator(kind: TaskKind): boolean {
   return AVAILABLE_KINDS.includes(kind);

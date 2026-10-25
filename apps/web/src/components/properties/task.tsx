@@ -91,6 +91,7 @@ export function TaskProperties({ item }: { item: TaskItem }) {
       {item.kind === 'operations' ? <OperationsFields item={item} /> : null}
       {item.kind === 'numberWall' ? <NumberWallFields item={item} /> : null}
       {item.kind === 'numberHouse' ? <NumberHouseFields item={item} /> : null}
+      <Phase6Fields item={item} />
 
       <fieldset>
         <legend>Darstellung</legend>
@@ -380,4 +381,433 @@ function PatternFields({ item, slots }: { item: TaskItem; slots: string[] }) {
       <p className="hint">„x“ steht für eine beliebige Ziffer, die Länge für die Stellenzahl.</p>
     </fieldset>
   );
+}
+
+/** Einstellungen der Felder aus Phase 6.1 (Anhang C). */
+function Phase6Fields({ item }: { item: TaskItem }) {
+  const config = item.config as Record<string, unknown>;
+  const set = (patch: Record<string, unknown>) => setTaskConfig(item.id, patch as never);
+  const number = (key: string, fallback: number) =>
+    typeof config[key] === 'number' ? (config[key] as number) : fallback;
+
+  switch (item.kind) {
+    case 'numberTriangle':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'mul', label: 'Mal' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'corners'}
+            options={[
+              { value: 'corners', label: 'Seiten' },
+              { value: 'edges', label: 'Ecken' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'corners' })}
+          />
+        </>
+      );
+
+    case 'arrowChain':
+      return (
+        <>
+          <NumberField
+            label="Kästchen"
+            step={1}
+            min={2}
+            max={8}
+            value={number('boxes', 4)}
+            onChange={(boxes) => set({ boxes })}
+          />
+          <fieldset>
+            <legend>Rechenarten</legend>
+            {OPERATIONS.map((operation) => {
+              const operations = (config.operations as string[]) ?? [];
+              return (
+                <Checkbox
+                  key={operation.value}
+                  label={operation.label}
+                  checked={operations.includes(operation.value)}
+                  onChange={(checked) =>
+                    set({
+                      operations: checked
+                        ? [...operations, operation.value]
+                        : operations.filter((entry) => entry !== operation.value),
+                    })
+                  }
+                />
+              );
+            })}
+          </fieldset>
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'result'}
+            options={[
+              { value: 'result', label: 'Zahlen nach vorn' },
+              { value: 'start', label: 'Zahlen zurück' },
+              { value: 'mixed', label: 'gemischt' },
+              { value: 'operator', label: 'Pfeile' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'result' })}
+          />
+          <Checkbox
+            label="Beidseitig"
+            checked={config.twoWay === true}
+            onChange={(twoWay) => set({ twoWay })}
+          />
+        </>
+      );
+
+    case 'numberChain':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Glieder"
+              step={1}
+              min={3}
+              max={10}
+              value={number('length', 5)}
+              onChange={(length) => set({ length })}
+            />
+            <NumberField
+              label="Schrittweite"
+              step={1}
+              min={1}
+              max={100}
+              value={number('step', 2)}
+              onChange={(step) => set({ step })}
+            />
+          </div>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'mul', label: 'Mal' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'forward'}
+            options={[
+              { value: 'forward', label: 'nach vorn' },
+              { value: 'backward', label: 'rückwärts' },
+              { value: 'gaps', label: 'Lücken' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'forward' })}
+          />
+        </>
+      );
+
+    case 'arithmeticTable':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Zeilen"
+              step={1}
+              min={1}
+              max={6}
+              value={number('rows', 3)}
+              onChange={(rows) => set({ rows })}
+            />
+            <NumberField
+              label="Spalten"
+              step={1}
+              min={1}
+              max={6}
+              value={number('cols', 3)}
+              onChange={(cols) => set({ cols })}
+            />
+          </div>
+          <Select
+            label="Operator"
+            value={(config.operation as string) ?? 'add'}
+            options={OPERATIONS.map((operation) => ({
+              value: operation.value,
+              label: operation.label,
+            }))}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <NumberField
+            label="Kopfwerte verdecken"
+            step={1}
+            min={0}
+            max={12}
+            value={number('hiddenHeaders', 0)}
+            onChange={(hiddenHeaders) => set({ hiddenHeaders })}
+          />
+        </>
+      );
+
+    case 'tenFrame':
+    case 'twentyFrame':
+    case 'hundredFrame':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus (zwei Farben)' },
+              { value: 'sub', label: 'Minus (durchstreichen)' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <Select
+            label="Gesucht"
+            value={(config.taskType as string) ?? 'dots'}
+            options={[
+              { value: 'dots', label: 'Aufgabe zu den Punkten' },
+              { value: 'task', label: 'Punkte zur Aufgabe' },
+            ]}
+            onChange={(taskType) => set({ taskType: taskType ?? 'dots' })}
+          />
+        </>
+      );
+
+    case 'hundredChart':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Zeilen"
+              step={1}
+              min={1}
+              max={10}
+              value={number('rows', 10)}
+              onChange={(rows) => set({ rows })}
+            />
+            <NumberField
+              label="Spalten"
+              step={1}
+              min={1}
+              max={10}
+              value={number('cols', 10)}
+              onChange={(cols) => set({ cols })}
+            />
+          </div>
+          <NumberField
+            label="Startzahl"
+            step={1}
+            min={0}
+            max={9000}
+            value={number('start', 1)}
+            onChange={(start) => set({ start })}
+          />
+          <Select
+            label="Sichtbare Zahlen"
+            value={(config.visible as string) ?? 'random'}
+            options={[
+              { value: 'random', label: 'zufällig' },
+              { value: 'row', label: 'eine Zeile' },
+              { value: 'col', label: 'eine Spalte' },
+              { value: 'diagonal', label: 'Diagonale' },
+            ]}
+            onChange={(visible) => set({ visible: visible ?? 'random' })}
+          />
+          {(config.visible ?? 'random') === 'random' ? (
+            <NumberField
+              label="Anzahl"
+              step={1}
+              min={1}
+              max={100}
+              value={number('visibleCount', 20)}
+              onChange={(visibleCount) => set({ visibleCount })}
+            />
+          ) : null}
+        </>
+      );
+
+    case 'numberLine':
+      return (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Schrittweite"
+              step={1}
+              min={1}
+              max={100}
+              value={number('step', 1)}
+              onChange={(step) => set({ step })}
+            />
+            <NumberField
+              label="Beschriftung jede"
+              step={1}
+              min={1}
+              max={20}
+              value={number('labelEvery', 5)}
+              onChange={(labelEvery) => set({ labelEvery })}
+            />
+          </div>
+          <NumberField
+            label="Sprungbögen"
+            step={1}
+            min={0}
+            max={6}
+            value={number('jumps', 0)}
+            onChange={(jumps) => set({ jumps })}
+          />
+          <Checkbox
+            label="Kästchen an den Strichen"
+            checked={config.boxes === true}
+            onChange={(boxes) => set({ boxes })}
+          />
+        </>
+      );
+
+    case 'clock':
+      return (
+        <>
+          <Select
+            label="Vorgegeben"
+            value={(config.given as string) ?? 'hands'}
+            options={[
+              { value: 'hands', label: 'Zeiger (Uhrzeit gesucht)' },
+              { value: 'text', label: 'Uhrzeit (Zeiger gesucht)' },
+            ]}
+            onChange={(given) => set({ given: given ?? 'hands' })}
+          />
+          <Select
+            label="Uhrzeiten"
+            value={(config.restrict as string) ?? 'quarter'}
+            options={[
+              { value: 'full', label: 'volle Stunde' },
+              { value: 'half', label: 'halbe Stunde' },
+              { value: 'quarter', label: 'Viertelstunde' },
+              { value: '5min', label: '5 Minuten' },
+              { value: 'any', label: 'jede Minute' },
+            ]}
+            onChange={(restrict) => set({ restrict: restrict ?? 'quarter' })}
+          />
+          <Checkbox
+            label="Zwei Uhrzeiten"
+            checked={config.twoTimes === true}
+            onChange={(twoTimes) => set({ twoTimes })}
+          />
+        </>
+      );
+
+    case 'writtenMethod':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={OPERATIONS.map((operation) => ({
+              value: operation.value,
+              label: operation.label,
+            }))}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <NumberField
+            label="Anzahl Zahlen"
+            step={1}
+            min={2}
+            max={5}
+            value={number('operands', 2)}
+            onChange={(operands) => set({ operands })}
+          />
+          <Checkbox
+            label="Mit Übertrag"
+            checked={config.carry === true}
+            onChange={(carry) => set({ carry })}
+          />
+          <Checkbox
+            label="Division mit Rest"
+            checked={config.remainder === true}
+            onChange={(remainder) => set({ remainder })}
+          />
+        </>
+      );
+
+    case 'partialWrittenMethod':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'sub', label: 'Minus' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <Checkbox
+            label="Rechenzeichen im Rechenweg"
+            checked={config.showSigns !== false}
+            onChange={(showSigns) => set({ showSigns })}
+          />
+        </>
+      );
+
+    case 'decomposition':
+      return (
+        <>
+          <Select
+            label="Übergang"
+            value={String(config.crossing ?? 10)}
+            options={[
+              { value: '10', label: 'Zehner' },
+              { value: '100', label: 'Hunderter' },
+              { value: '1000', label: 'Tausender' },
+            ]}
+            onChange={(crossing) => set({ crossing: Number(crossing ?? 10) })}
+          />
+          <Select
+            label="Rechenart"
+            value={(config.operation as string) ?? 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'sub', label: 'Minus' },
+            ]}
+            onChange={(operation) => set({ operation: operation ?? 'add' })}
+          />
+          <NumberField
+            label="Anzahl Aufgaben"
+            step={1}
+            min={1}
+            max={12}
+            value={number('count', 4)}
+            onChange={(count) => set({ count })}
+          />
+        </>
+      );
+
+    case 'comparison':
+      return (
+        <>
+          <NumberField
+            label="Anzahl Aufgaben"
+            step={1}
+            min={1}
+            max={20}
+            value={number('count', 6)}
+            onChange={(count) => set({ count })}
+          />
+          <Checkbox
+            label="Auch „=“"
+            checked={config.allowEqual === true}
+            onChange={(allowEqual) => set({ allowEqual })}
+          />
+          <Checkbox
+            label="Mit Rechnungen"
+            checked={config.withTasks === true}
+            onChange={(withTasks) => set({ withTasks })}
+          />
+        </>
+      );
+
+    default:
+      return null;
+  }
 }

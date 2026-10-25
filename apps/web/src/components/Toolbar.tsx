@@ -149,6 +149,29 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'solutionText',
+    label: 'Textlösung',
+    hint: 'Lösungswort; erscheint nur auf dem Lösungsblatt',
+    icon: icon(
+      <>
+        <path d="M5 16h14" />
+        <path d="M8 12h8" />
+        <path d="M10 8h4" />
+      </>,
+    ),
+  },
+  {
+    type: 'selfCheck',
+    label: 'Selbstkontrolle',
+    hint: 'Lösungen mit Ablenkern zum Abhaken',
+    icon: icon(
+      <>
+        <path d="M4 12l4 4 8-9" />
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+      </>,
+    ),
+  },
+  {
     type: 'numbering',
     label: 'Nummer',
     hint: 'Aufgabennummer, fortlaufend',

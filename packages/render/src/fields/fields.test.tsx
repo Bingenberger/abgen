@@ -18,6 +18,7 @@ import { FieldContent } from './index.js';
 import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
 import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
+import { distractorFor, equalSolutionWidth } from './solutions.js';
 
 const doc = createDocument({ seed: 1, now: new Date(0) });
 
@@ -750,5 +751,268 @@ describe('Wortsuchrätsel und Schüttelwort (5.3/5.4)', () => {
     expect([...html.matchAll(/ab-cloud-piece/g)]).toHaveLength(6);
     expect(html).toContain('ab-cloud-first');
     expect(markup(item, 'solution')).toContain('Ameise');
+  });
+});
+
+describe('Mathematikfelder (6.1)', () => {
+  const task = (
+    kind: string,
+    resolved: Record<string, unknown>[],
+    extra: Record<string, unknown> = {},
+  ) =>
+    ({
+      ...base,
+      width: 80,
+      height: 60,
+      type: 'task',
+      kind,
+      mode: 'generated',
+      config: { range: { min: 0, max: 100 }, taskType: 'x' },
+      generator: { version: `${kind}@1.0.0`, reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved,
+      ...extra,
+    }) as Item;
+
+  it('zeichnet das Zwanzigerfeld mit Punkten in zwei Farben', () => {
+    const dots = Array.from({ length: 20 }, (_, index) => ({
+      slot: `p${index}`,
+      value: index < 3 ? 'a' : index < 7 ? 'b' : null,
+      role: 'given',
+    }));
+    const html = markup(
+      task('twentyFrame', [
+        ...dots,
+        { slot: 'task.first', value: 3, role: 'solution' },
+        { slot: 'task.operator', value: '+', role: 'given' },
+        { slot: 'task.second', value: 4, role: 'solution' },
+        { slot: 'task.result', value: 7, role: 'solution' },
+      ]),
+    );
+    expect([...html.matchAll(/ab-frame-cell/g)]).toHaveLength(20);
+    expect([...html.matchAll(/ab-dot/g)]).toHaveLength(7);
+  });
+
+  it('streicht abgezogene Punkte durch', () => {
+    const html = markup(
+      task('tenFrame', [
+        { slot: 'p0', value: 'a', role: 'given' },
+        { slot: 'p1', value: 'x', role: 'given' },
+      ]),
+    );
+    expect(html).toContain('ab-dot-crossed');
+  });
+
+  it('zeichnet die Hundertertafel mit Lücken', () => {
+    const cells = [
+      { slot: 'c0_0', value: 1, role: 'given' },
+      { slot: 'c0_1', value: 2, role: 'solution' },
+    ];
+    expect(markup(task('hundredChart', cells), 'print')).not.toContain('>2<');
+    expect(markup(task('hundredChart', cells), 'solution')).toContain('>2<');
+  });
+
+  it('zeichnet den Zahlenstrahl samt Sprungbogen', () => {
+    const html = markup(
+      task('numberLine', [
+        { slot: 't0', value: 0, role: 'given' },
+        { slot: 't1', value: null, role: 'blank' },
+        { slot: 't2', value: 10, role: 'solution' },
+        { slot: 'j0', value: '0→10', role: 'given' },
+      ]),
+    );
+    expect(html).toContain('<svg');
+    expect(html).toContain('<path');
+    expect(html).toContain('+10');
+  });
+
+  it('zeichnet die Uhr mit Zeigern', () => {
+    const cells = [
+      { slot: 't0.hour', value: 3, role: 'given' },
+      { slot: 't0.minute', value: 15, role: 'given' },
+      { slot: 't0.text', value: '3:15', role: 'solution' },
+    ];
+    expect(markup(task('clock', cells), 'print')).toContain('ab-clock-face');
+    expect(markup(task('clock', cells), 'solution')).toContain('3:15');
+    expect(markup(task('clock', cells), 'print')).not.toContain('3:15');
+  });
+
+  it('zeichnet das Rechendreieck', () => {
+    const html = markup(
+      task('numberTriangle', [
+        { slot: 'corner0', value: 3, role: 'given' },
+        { slot: 'edge0', value: 8, role: 'solution' },
+      ]),
+    );
+    expect(html).toContain('ab-triangle');
+    expect(html).toContain('>3<');
+  });
+
+  it('zeichnet Pfeilbild und Zahlenkette', () => {
+    const arrow = markup(
+      task('arrowChain', [
+        { slot: 'n0', value: 4, role: 'given' },
+        { slot: 'op0', value: '+3', role: 'given' },
+        { slot: 'n1', value: 7, role: 'solution' },
+      ]),
+    );
+    expect(arrow).toContain('ab-chain-arrow');
+    expect(arrow).toContain('+3');
+
+    const chain = markup(
+      task('numberChain', [
+        { slot: 'n0', value: 2, role: 'given' },
+        { slot: 'n1', value: 4, role: 'solution' },
+        { slot: 'step', value: 2, role: 'given' },
+      ]),
+    );
+    expect(chain).toContain('+2');
+  });
+
+  it('zeichnet die Rechentabelle', () => {
+    const html = markup(
+      task('arithmeticTable', [
+        { slot: 'operator', value: '+', role: 'given' },
+        { slot: 'h.r0', value: 3, role: 'given' },
+        { slot: 'h.c0', value: 4, role: 'given' },
+        { slot: 'c0_0', value: 7, role: 'solution' },
+      ]),
+    );
+    expect(html).toContain('ab-table');
+    expect(html).toContain('>+<');
+  });
+
+  it('stellt das schriftliche Rechnen stellengerecht dar', () => {
+    const html = markup(
+      task('writtenMethod', [
+        { slot: 'operator', value: '+', role: 'given' },
+        { slot: 'a0.d0', value: 1, role: 'given' },
+        { slot: 'a0.d1', value: 2, role: 'given' },
+        { slot: 'a1.d1', value: 9, role: 'given' },
+        { slot: 'c.d0', value: 1, role: 'solution' },
+        { slot: 'r.d0', value: 2, role: 'solution' },
+        { slot: 'r.d1', value: 1, role: 'solution' },
+      ]),
+      'solution',
+    );
+    expect(html).toContain('ab-written');
+    expect(html).toContain('ab-carry');
+  });
+
+  it('zeigt Zerlegung und Vergleich', () => {
+    const decomposition = markup(
+      task('decomposition', [
+        { slot: 'r0.first', value: 8, role: 'given' },
+        { slot: 'r0.operator', value: '+', role: 'given' },
+        { slot: 'r0.second', value: 5, role: 'given' },
+        { slot: 'r0.partA', value: 2, role: 'solution' },
+        { slot: 'r0.partB', value: 3, role: 'solution' },
+        { slot: 'r0.result', value: 13, role: 'solution' },
+      ]),
+    );
+    expect(decomposition).toContain('ab-decomposition');
+    expect(decomposition).toContain('____');
+
+    const comparison = markup(
+      task('comparison', [
+        { slot: 'r0.left', value: 12, role: 'given' },
+        { slot: 'r0.sign', value: '<', role: 'solution' },
+        { slot: 'r0.right', value: 20, role: 'given' },
+      ]),
+    );
+    expect(comparison).toContain('ab-comparison');
+    expect(comparison).toContain('>12<');
+  });
+
+  it('färbt mit der Seitenoption alle Ziffern nach Stellenwert', () => {
+    const coloured: WorksheetDocument = {
+      ...doc,
+      setup: {
+        ...doc.setup,
+        placeValueColors: {
+          ones: '#1f5fbf',
+          tens: '#c0392b',
+          hundreds: '#2b9e63',
+          thousands: '#8e44ad',
+        },
+        placeValueAll: true,
+      },
+    };
+    const html = markup(
+      task('arithmeticTable', [{ slot: 'h.r0', value: 123, role: 'given' }]),
+      'print',
+      coloured,
+    );
+    expect([...html.matchAll(/ab-place/g)]).toHaveLength(3);
+    expect(html).toContain('#2b9e63');
+  });
+});
+
+describe('Lösungsfelder und Selbstkontrolle (6.2/6.3)', () => {
+  const solution = (overrides: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      width: 40,
+      height: 10,
+      type: 'solutionText',
+      answer: 'Haus',
+      distractors: [],
+      frame: 'underline',
+      equalWidthOnPage: false,
+      ...overrides,
+    }) as Item;
+
+  it('zeigt die Lösung nur auf dem Lösungsblatt', () => {
+    expect(markup(solution(), 'print')).not.toContain('Haus');
+    expect(markup(solution(), 'solution')).toContain('Haus');
+    expect(markup(solution(), 'edit')).toContain('Haus');
+  });
+
+  it('kennt die drei Rahmen', () => {
+    expect(markup(solution({ frame: 'box' }))).toContain('ab-solution-box');
+    expect(markup(solution({ frame: 'none' }))).toContain('ab-solution-none');
+  });
+
+  it('gibt allen Lösungen einer Seite dieselbe Breite', () => {
+    const page = {
+      ...doc.pages[0]!,
+      items: [
+        solution({ id: 'it-1', width: 30, equalWidthOnPage: true }),
+        solution({ id: 'it-2', width: 55, answer: 'Baum', equalWidthOnPage: true }),
+      ],
+    };
+    const document_: WorksheetDocument = { ...doc, pages: [page] };
+    expect(equalSolutionWidth(document_, 0)).toBe(55);
+    const html = markup(page.items[0]!, 'print', document_);
+    expect(html).toContain('width:55mm');
+  });
+
+  it('mischt Lösungen und Ablenker in der Selbstkontrolle', () => {
+    const page = {
+      ...doc.pages[0]!,
+      items: [
+        solution({ id: 'it-1', answer: '12' }),
+        solution({ id: 'it-2', answer: '34' }),
+        {
+          ...base,
+          id: 'it-3',
+          type: 'selfCheck',
+          linkedItemIds: ['it-1', 'it-2'],
+          motif: 'snake',
+          distractorCount: 2,
+          reseed: 0,
+        } as Item,
+      ],
+    };
+    const document_: WorksheetDocument = { ...doc, pages: [page] };
+    const html = markup(page.items[2]!, 'print', document_);
+    expect([...html.matchAll(/ab-selfcheck-entry/g)]).toHaveLength(4);
+    expect(html).toContain('12');
+    expect(html).toContain('ab-motif-snake');
+  });
+
+  it('baut Ablenker aus der Lösung', () => {
+    expect(distractorFor('12', 2)).toBe('14');
+    expect(distractorFor('Haus', 1)).toBe('Huas');
   });
 });

@@ -22,7 +22,10 @@ export type ToolType =
   | 'grid'
   | 'task'
   | 'wordSearch'
-  | 'letterCloud';
+  | 'letterCloud'
+  | 'solutionText'
+  | 'solutionImage'
+  | 'selfCheck';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -41,13 +44,30 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   task: { size: { width: 60, height: 45 } },
   wordSearch: { size: { width: 90, height: 100 } },
   letterCloud: { size: { width: 80, height: 50 } },
+  solutionText: { size: { width: 40, height: 10 } },
+  solutionImage: { size: { width: 30, height: 30 } },
+  selfCheck: { size: { width: 120, height: 25 } },
 };
 
-/** Aufgabenarten, die Phase 3 anbietet (Anhang C). */
+/** Aufgabenarten mit Generator (Phasen 3 und 6, Anhang C). */
 export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'operations', label: 'Rechenpäckchen' },
   { kind: 'numberWall', label: 'Zahlenmauer' },
   { kind: 'numberHouse', label: 'Zahlenhaus' },
+  { kind: 'numberTriangle', label: 'Rechendreieck' },
+  { kind: 'arrowChain', label: 'Pfeilbild' },
+  { kind: 'numberChain', label: 'Zahlenkette' },
+  { kind: 'arithmeticTable', label: 'Rechentabelle' },
+  { kind: 'tenFrame', label: 'Zehnerfeld' },
+  { kind: 'twentyFrame', label: 'Zwanzigerfeld' },
+  { kind: 'hundredFrame', label: 'Hunderterfeld' },
+  { kind: 'hundredChart', label: 'Hundertertafel' },
+  { kind: 'numberLine', label: 'Zahlenstrahl' },
+  { kind: 'clock', label: 'Uhr' },
+  { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
+  { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
+  { kind: 'decomposition', label: 'Zerlegungsaufgabe' },
+  { kind: 'comparison', label: 'Vergleichsaufgabe' },
 ];
 
 /** Vorgaben je Aufgabenart. */
@@ -57,8 +77,102 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       return { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' };
     case 'numberHouse':
       return { range: { min: 6, max: 10 }, taskType: 'halves', floors: 3 };
+    case 'numberTriangle':
+      return { range: { min: 1, max: 20 }, taskType: 'corners', operation: 'add' };
+    case 'arrowChain':
+      return {
+        range: { min: 0, max: 100 },
+        taskType: 'result',
+        boxes: 4,
+        operations: ['add', 'sub'],
+      };
+    case 'numberChain':
+      return { range: { min: 0, max: 100 }, taskType: 'forward', length: 5, operation: 'add' };
+    case 'arithmeticTable':
+      return { range: { min: 0, max: 100 }, taskType: 'cells', operation: 'add', rows: 3, cols: 3 };
+    case 'tenFrame':
+      return { range: { min: 1, max: 10 }, taskType: 'dots', operation: 'add' };
+    case 'twentyFrame':
+      return { range: { min: 1, max: 20 }, taskType: 'dots', operation: 'add' };
+    case 'hundredFrame':
+      return { range: { min: 1, max: 100 }, taskType: 'dots', operation: 'add' };
+    case 'hundredChart':
+      return {
+        range: { min: 1, max: 100 },
+        taskType: 'fill',
+        rows: 10,
+        cols: 10,
+        visible: 'random',
+        visibleCount: 20,
+        start: 1,
+      };
+    case 'numberLine':
+      return { range: { min: 0, max: 20 }, taskType: 'labels', step: 1, labelEvery: 5, jumps: 0 };
+    case 'clock':
+      return {
+        range: { min: 0, max: 12 },
+        taskType: 'read',
+        given: 'hands',
+        restrict: 'quarter',
+        twoTimes: false,
+      };
+    case 'writtenMethod':
+      return {
+        range: { min: 100, max: 999 },
+        taskType: 'standard',
+        operation: 'add',
+        operands: 2,
+        carry: true,
+      };
+    case 'partialWrittenMethod':
+      return { range: { min: 11, max: 100 }, taskType: 'steps', operation: 'add', showSigns: true };
+    case 'decomposition':
+      return {
+        range: { min: 1, max: 100 },
+        taskType: 'steps',
+        crossing: 10,
+        count: 4,
+        operation: 'add',
+      };
+    case 'comparison':
+      return { range: { min: 0, max: 100 }, taskType: 'sign', count: 6, allowEqual: false };
     default:
       return { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] };
+  }
+}
+
+/** Standardgröße je Aufgabenart, damit das Feld gleich passt. */
+export function defaultTaskSize(kind: TaskKind): { width: number; height: number } {
+  switch (kind) {
+    case 'hundredChart':
+      return { width: 100, height: 90 };
+    case 'hundredFrame':
+      return { width: 80, height: 90 };
+    case 'numberLine':
+      return { width: 170, height: 30 };
+    case 'clock':
+      return { width: 45, height: 55 };
+    case 'numberTriangle':
+      return { width: 55, height: 55 };
+    case 'arrowChain':
+    case 'numberChain':
+      return { width: 150, height: 20 };
+    case 'arithmeticTable':
+      return { width: 70, height: 50 };
+    case 'writtenMethod':
+      return { width: 50, height: 40 };
+    case 'partialWrittenMethod':
+      return { width: 80, height: 30 };
+    case 'decomposition':
+      return { width: 120, height: 45 };
+    case 'comparison':
+      return { width: 60, height: 50 };
+    case 'tenFrame':
+      return { width: 60, height: 35 };
+    case 'twentyFrame':
+      return { width: 90, height: 35 };
+    default:
+      return { ...TOOL_DEFAULTS.task.size };
   }
 }
 
@@ -171,8 +285,14 @@ export function createItemOfType(
 
     case 'task': {
       const kind = options.taskKind ?? 'operations';
+      const size = defaultTaskSize(kind);
       return {
         ...base,
+        // Nur anpassen, wenn das Feld mit der Standardgröße eingefügt wurde.
+        ...(Math.abs(base.width - TOOL_DEFAULTS.task.size.width) < 0.5 &&
+        Math.abs(base.height - TOOL_DEFAULTS.task.size.height) < 0.5
+          ? { width: size.width, height: size.height }
+          : {}),
         type: 'task',
         kind,
         mode: 'generated',
@@ -182,6 +302,34 @@ export function createItemOfType(
         display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
       };
     }
+
+    case 'solutionText':
+      return {
+        ...base,
+        type: 'solutionText',
+        answer: '',
+        distractors: [],
+        frame: 'underline',
+        equalWidthOnPage: true,
+      };
+
+    case 'solutionImage':
+      return {
+        ...base,
+        type: 'solutionImage',
+        correctAssetId: options.assetId ?? '',
+        distractorAssetIds: [],
+      };
+
+    case 'selfCheck':
+      return {
+        ...base,
+        type: 'selfCheck',
+        linkedItemIds: [],
+        motif: 'rect',
+        distractorCount: 3,
+        reseed: 0,
+      };
 
     case 'wordSearch':
       return {

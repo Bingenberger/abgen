@@ -4,11 +4,12 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 5 (Sprache und Deutsch) abgeschlossen.** Auf dem MVP aus Phase 4 (Gestalten,
-PDF mit Lösungsblatt und Varianten, Vorlagen, Austausch, Teilen) stehen jetzt die
-Deutsch-Werkzeuge: Sprechsilben mit Korrekturmöglichkeit, Text-Effekte (Silbenfarben,
-Silbenbögen, Vokalpunkte, Lückentext, Schütteln, Wörterschlange, Nur Striche …),
-Wortsuchrätsel und Schüttelwort. Weitere Mathematik-Felder folgen in Phase 6.
+Stand: **Phase 6 (weitere Mathematik, Lösungen, Selbstkontrolle) abgeschlossen.** Auf dem
+MVP aus Phase 4 (Gestalten, PDF mit Lösungsblatt und Varianten, Vorlagen, Austausch,
+Teilen) und den Deutsch-Werkzeugen aus Phase 5 stehen jetzt 17 Aufgabenarten – vom
+Rechenpäckchen über Zahlenmauer, Rechendreieck, Zahlenstrahl und Uhr bis zum schriftlichen
+Rechnen –, dazu Lösungsfelder, Selbstkontrolle und Stellenwertfarben. Das digitale
+Arbeitsblatt und das Tafelbild folgen in Phase 7.
 
 ## Voraussetzungen
 

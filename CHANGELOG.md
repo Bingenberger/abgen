@@ -5,6 +5,47 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 6 – Weitere Mathematik, Lösungen und Selbstkontrolle
+
+**6.1 Vierzehn neue Aufgabenarten**
+
+- **Zahlvorstellung:** Zehner-, Zwanziger- und Hunderterfeld (Addition in zwei Farben oder
+  Subtraktion mit Durchstreichen), Hundertertafel (Ausschnitt, Startzahl, sichtbare Zahlen
+  zufällig, zeilen-, spalten- oder diagonalweise).
+- **Größen:** Zahlenstrahl mit Schrittweite, Beschriftung, Kästchen und Sprungbögen; Uhr
+  analog mit Uhrzeit darunter, ein oder zwei Uhrzeiten, volle/halbe/Viertelstunde/5 Minuten.
+- **Strukturen:** Rechendreieck (plus oder mal), Pfeilbild (2–8 Kästchen, Operatoren
+  wahlweise gesucht), Zahlenkette (Schrittweite, Glieder, plus oder mal), Rechentabelle
+  (Operator, Zeilen, Spalten, verdeckte Kopfwerte).
+- **Verfahren:** schriftliches Rechnen (vier Rechenarten, bis fünf Zahlen, Übertrag, Rest),
+  halbschriftliches Rechnen mit Rechenweg, Zerlegungsaufgaben am Zehner, Hunderter oder
+  Tausender, Vergleichsaufgaben mit `<`, `>` und optional `=`.
+- Für jede Art gibt es Generator-Tests (200 Läufe je Konfiguration) und eine Darstellung,
+  die Lösungen nur auf dem Lösungsblatt zeigt.
+
+**6.2 Lösungsfelder**
+
+- Textlösung mit Rahmen (Unterstrich, Kasten, keiner), alternativen Schreibweisen,
+  Ablenkern und gleicher Breite für alle Lösungen einer Seite.
+- Bildlösung mit richtigem Bild und beliebig vielen falschen.
+
+**6.3 Selbstkontrolle**
+
+- Feld mit verknüpften Lösungen, Motiv (Streifen, Schlange, Auto, Igel), Anzahl der
+  Ablenker und „Neu mischen“. Nach „Alles neu würfeln“ passt es automatisch zu den neuen
+  Zahlen.
+
+**6.4 Stellenwertfarben**
+
+- Seitenoption „Auf alle Zahlen anwenden“: Jede Ziffer bekommt die Farbe ihrer Stelle.
+
+**Akzeptanz**
+
+- Generator-Tests je Feld sowie vier neue visuelle Regressionstests
+  (`mathe-struktur.png`, `mathe-zahlvorstellung.png`, `mathe-verfahren.png`,
+  `loesungsfelder.png`).
+- E2E-Test: Die Selbstkontrolle bleibt nach „Blatt neu würfeln“ korrekt.
+
 ### Phase 5 – Sprache und Deutsch
 
 **5.1 Silbenmodul** (`packages/text`)

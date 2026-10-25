@@ -670,3 +670,209 @@ test('Wortsuchrätsel und Schüttelwort', async ({ page }) => {
   await openPrintView(page, id);
   await expect(page.locator('.ab-sheet')).toHaveScreenshot('sprachraetsel.png');
 });
+
+/** Phase 6: Mathematikfelder, Lösungsfelder und Selbstkontrolle. */
+const taskItem = (
+  id: string,
+  kind: string,
+  rect: { x: number; y: number; width: number; height: number },
+  config: Record<string, unknown>,
+  resolved: Record<string, unknown>[],
+) => ({
+  ...base,
+  id,
+  type: 'task',
+  kind,
+  mode: 'generated',
+  x: rect.x,
+  y: rect.y,
+  width: rect.width,
+  height: rect.height,
+  config: { range: { min: 0, max: 100 }, taskType: 'x', ...config },
+  generator: { version: `${kind}@1.0.0`, reseed: 0 },
+  display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+  resolved,
+});
+
+test('Strukturierte Mathefelder', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      taskItem('it-1', 'numberTriangle', { x: 0, y: 0, width: 55, height: 55 }, {}, [
+        { slot: 'corner0', value: 4, role: 'given' },
+        { slot: 'corner1', value: 6, role: 'given' },
+        { slot: 'corner2', value: 3, role: 'given' },
+        { slot: 'edge0', value: 10, role: 'solution' },
+        { slot: 'edge1', value: 9, role: 'solution' },
+        { slot: 'edge2', value: 7, role: 'solution' },
+      ]),
+      taskItem('it-2', 'arithmeticTable', { x: 70, y: 0, width: 70, height: 50 }, {}, [
+        { slot: 'operator', value: '+', role: 'given' },
+        { slot: 'h.r0', value: 3, role: 'given' },
+        { slot: 'h.r1', value: 5, role: 'given' },
+        { slot: 'h.c0', value: 4, role: 'given' },
+        { slot: 'h.c1', value: 7, role: 'given' },
+        { slot: 'c0_0', value: 7, role: 'solution' },
+        { slot: 'c0_1', value: 10, role: 'solution' },
+        { slot: 'c1_0', value: 9, role: 'solution' },
+        { slot: 'c1_1', value: 12, role: 'solution' },
+      ]),
+      taskItem('it-3', 'arrowChain', { x: 0, y: 62, width: 150, height: 20 }, {}, [
+        { slot: 'n0', value: 4, role: 'given' },
+        { slot: 'op0', value: '+5', role: 'given' },
+        { slot: 'n1', value: 9, role: 'solution' },
+        { slot: 'op1', value: '−3', role: 'given' },
+        { slot: 'n2', value: 6, role: 'solution' },
+      ]),
+      taskItem('it-4', 'numberChain', { x: 0, y: 88, width: 150, height: 20 }, {}, [
+        { slot: 'n0', value: 2, role: 'given' },
+        { slot: 'n1', value: 4, role: 'given' },
+        { slot: 'n2', value: 6, role: 'solution' },
+        { slot: 'n3', value: 8, role: 'solution' },
+        { slot: 'step', value: 2, role: 'given' },
+      ]),
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('mathe-struktur.png');
+});
+
+test('Zahlvorstellung und Größen', async ({ page }) => {
+  const dots = Array.from({ length: 20 }, (_, index) => ({
+    slot: `p${index}`,
+    value: index < 7 ? 'a' : index < 12 ? 'b' : null,
+    role: 'given',
+  }));
+  const chart = Array.from({ length: 30 }, (_, index) => ({
+    slot: `c${Math.floor(index / 10)}_${index % 10}`,
+    value: index + 1,
+    role: index % 3 === 0 ? 'given' : 'solution',
+  }));
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      taskItem('it-1', 'twentyFrame', { x: 0, y: 0, width: 90, height: 35 }, {}, [
+        ...dots,
+        { slot: 'task.first', value: 7, role: 'solution' },
+        { slot: 'task.operator', value: '+', role: 'given' },
+        { slot: 'task.second', value: 5, role: 'solution' },
+        { slot: 'task.result', value: 12, role: 'solution' },
+      ]),
+      taskItem('it-2', 'clock', { x: 100, y: 0, width: 45, height: 55 }, {}, [
+        { slot: 't0.hour', value: 7, role: 'given' },
+        { slot: 't0.minute', value: 45, role: 'given' },
+        { slot: 't0.text', value: '7:45', role: 'solution' },
+      ]),
+      taskItem('it-3', 'hundredChart', { x: 0, y: 45, width: 100, height: 30 }, {}, chart),
+      taskItem('it-4', 'numberLine', { x: 0, y: 82, width: 170, height: 32 }, {}, [
+        ...Array.from({ length: 21 }, (_, index) => ({
+          slot: `t${index}`,
+          value: index % 5 === 0 ? index : null,
+          role: index % 5 === 0 ? (index === 10 ? 'solution' : 'given') : 'blank',
+        })),
+        { slot: 'j0', value: '0→5', role: 'given' },
+        { slot: 'j1', value: '5→15', role: 'given' },
+      ]),
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('mathe-zahlvorstellung.png');
+});
+
+test('Rechenverfahren', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      taskItem('it-1', 'writtenMethod', { x: 0, y: 0, width: 50, height: 40 }, {}, [
+        { slot: 'operator', value: '+', role: 'given' },
+        { slot: 'a0.d0', value: 2, role: 'given' },
+        { slot: 'a0.d1', value: 4, role: 'given' },
+        { slot: 'a0.d2', value: 7, role: 'given' },
+        { slot: 'a1.d0', value: 1, role: 'given' },
+        { slot: 'a1.d1', value: 8, role: 'given' },
+        { slot: 'a1.d2', value: 6, role: 'given' },
+        { slot: 'c.d0', value: 1, role: 'solution' },
+        { slot: 'c.d1', value: 1, role: 'solution' },
+        { slot: 'r.d0', value: 4, role: 'solution' },
+        { slot: 'r.d1', value: 3, role: 'solution' },
+        { slot: 'r.d2', value: 3, role: 'solution' },
+      ]),
+      taskItem('it-2', 'partialWrittenMethod', { x: 60, y: 0, width: 90, height: 30 }, {}, [
+        { slot: 'task.first', value: 47, role: 'given' },
+        { slot: 'task.operator', value: '+', role: 'given' },
+        { slot: 'task.second', value: 25, role: 'given' },
+        { slot: 's0.text', value: '47 + 20 = 67', role: 'solution' },
+        { slot: 's1.text', value: '67 + 5 = 72', role: 'solution' },
+        { slot: 'task.result', value: 72, role: 'solution' },
+      ]),
+      taskItem('it-3', 'decomposition', { x: 0, y: 48, width: 120, height: 40 }, {}, [
+        { slot: 'r0.first', value: 8, role: 'given' },
+        { slot: 'r0.operator', value: '+', role: 'given' },
+        { slot: 'r0.second', value: 5, role: 'given' },
+        { slot: 'r0.partA', value: 2, role: 'solution' },
+        { slot: 'r0.partB', value: 3, role: 'solution' },
+        { slot: 'r0.middle', value: 10, role: 'solution' },
+        { slot: 'r0.result', value: 13, role: 'solution' },
+      ]),
+      taskItem('it-4', 'comparison', { x: 130, y: 48, width: 50, height: 40 }, {}, [
+        { slot: 'r0.left', value: 23, role: 'given' },
+        { slot: 'r0.sign', value: '<', role: 'solution' },
+        { slot: 'r0.right', value: 32, role: 'given' },
+        { slot: 'r1.left', value: 45, role: 'given' },
+        { slot: 'r1.sign', value: '>', role: 'solution' },
+        { slot: 'r1.right', value: 40, role: 'given' },
+      ]),
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('mathe-verfahren.png');
+});
+
+test('Lösungsfelder und Selbstkontrolle', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      {
+        ...base,
+        id: 'it-1',
+        type: 'solutionText',
+        x: 0,
+        y: 0,
+        width: 30,
+        height: 10,
+        answer: 'Haus',
+        distractors: [],
+        frame: 'underline',
+        equalWidthOnPage: true,
+      },
+      {
+        ...base,
+        id: 'it-2',
+        type: 'solutionText',
+        x: 0,
+        y: 14,
+        width: 55,
+        height: 10,
+        answer: 'Baum',
+        distractors: [],
+        frame: 'box',
+        equalWidthOnPage: true,
+      },
+      {
+        ...base,
+        id: 'it-3',
+        type: 'selfCheck',
+        x: 0,
+        y: 30,
+        width: 150,
+        height: 25,
+        linkedItemIds: ['it-1', 'it-2'],
+        motif: 'snake',
+        distractorCount: 3,
+        reseed: 0,
+      },
+    ]),
+  );
+  await openPrintView(page, id, 'solution');
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('loesungsfelder.png');
+});

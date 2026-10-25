@@ -189,6 +189,13 @@ export function PageSetupDialog({ open, onClose }: PageSetupDialogProps) {
               ))}
             </div>
           ) : null}
+          {setup.placeValueColors ? (
+            <Checkbox
+              label="Auf alle Zahlen anwenden"
+              checked={setup.placeValueAll === true}
+              onChange={(placeValueAll) => setPageSetup({ placeValueAll })}
+            />
+          ) : null}
         </fieldset>
 
         <fieldset>

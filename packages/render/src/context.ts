@@ -86,6 +86,24 @@ export function resolveColor(color: Color | null | undefined, setup: PageSetup):
   return FALLBACK_COLORS.text;
 }
 
+/**
+ * Stellenwertfarben (Phase 6.4): Ist die Seitenoption gesetzt, bekommt jede
+ * Ziffer die Farbe ihrer Stelle – Einer, Zehner, Hunderter, Tausender.
+ */
+export function placeValueParts(
+  value: string | number,
+  setup: PageSetup,
+): { text: string; color: string }[] | null {
+  if (!setup.placeValueAll || !setup.placeValueColors) return null;
+  const text = String(value);
+  if (!/^\d+$/u.test(text)) return null;
+  const order = ['ones', 'tens', 'hundreds', 'thousands'] as const;
+  return [...text].map((digit, index) => {
+    const place = order[Math.min(order.length - 1, text.length - 1 - index)]!;
+    return { text: digit, color: resolveColor(`placeValue.${place}` as Color, setup) };
+  });
+}
+
 /** Linienstärke mit dem Dokumentfaktor (`setup.lineWeight`). */
 export function lineWeight(weight: number | undefined, setup: PageSetup): Mm {
   return Math.round((weight ?? 0.3) * setup.lineWeight * 100) / 100;

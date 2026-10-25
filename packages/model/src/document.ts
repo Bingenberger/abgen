@@ -58,6 +58,8 @@ export const pageSetupSchema = z.object({
   /** `null` = Lösungen nicht einfärben. */
   solutionColor: colorSchema.nullable(),
   placeValueColors: placeValueColorsSchema.nullable(),
+  /** Stellenwertfarben auf alle Zahlen anwenden (Phase 6.4). */
+  placeValueAll: z.boolean().optional(),
   locale: localeSchema,
   handDrawn: z.boolean(),
   grid: z.object({ step: mmSchema, visible: z.boolean() }),

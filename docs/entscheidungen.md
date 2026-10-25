@@ -343,3 +343,56 @@ Das Austauschformat enthält `manifest.json`, `document.json` und die Bilder unt
 SHA-256. Beim Einlesen wird jede Datei gegen ihren Hash geprüft, bevor sie gespeichert wird;
 schon vorhandene Dateien werden wiederverwendet (gleicher Hash = gleiche Datei). Gepackt
 wird mit `fflate` (MIT) – klein und ohne native Abhängigkeiten.
+
+## Phase 5
+
+### E42 – Silben in drei Schichten, Muster aus `hyphen`
+
+Die Sprechsilben entstehen in der Reihenfolge aus Anhang A.5: Korrektur im Dokument →
+persönliches Wörterbuch → Regelschicht. Die Regelschicht setzt auf den TeX-Trennmustern
+`de-1996` auf – denselben Mustern, die Hyphenopoly verwendet, hier über das Paket `hyphen`
+(ISC). Gründe:
+
+- Die Muster sind im Paket enthalten und werden synchron ausgewertet: kein Nachladen zur
+  Laufzeit, kein WebAssembly, keine externe Adresse (Rahmenbedingung 5).
+- Die Muster trennen nach Schreibsilben („Amei-se“); die Regelschicht ergänzt die
+  Sprechsilben („A-mei-se“, „O-ma“, „Ei-er“), hält Anlautgruppen zusammen („A-pril“),
+  lässt „ck“ bei der folgenden Silbe („Zu-cker“) und trennt „gn“ im Wortinneren
+  („Mag-net“).
+- Eine kurze Ausnahmeliste im Code fängt das unbetonte „-ie“ ab („Fa-mi-li-e“ gegenüber
+  „Bat-te-rie“).
+
+### E43 – Effekte liefern Abschnitte, keinen neuen Text
+
+`applyTextEffects()` gibt Abschnitte (`Segment[]`) zurück: Text plus Darstellung (Farbe,
+Silbenbogen, Vokalpunkt, Lücke, Umriss, Deckkraft, Spiegelung). Der Renderer macht daraus
+Spans. Dadurch bleibt der Quelltext im Dokument unverändert, Effekte lassen sich stapeln
+und einzeln abschalten, und dieselbe Berechnung gilt für Editor, Druck und später den
+Player.
+
+Die Reihenfolge ist fest: erst der Wortlaut (Schütteln, Rückwärts, Schlange, Sätze,
+Groß-/Kleinschreibung), dann die Lücken, dann Farben und Markierungen, zuletzt die
+Darstellung. So ist das Ergebnis einer Kombination vorhersehbar.
+
+### E44 – Silbenbögen als Gruppe
+
+Ein Silbenbogen gehört zur ganzen Silbe, Vokalpunkte und Zeichenfarben zu einzelnen
+Buchstaben. Deshalb trägt jeder Abschnitt eine Silbennummer (`arcGroup`); der Renderer
+fasst Abschnitte mit derselben Nummer in einem Span zusammen. Nur so lassen sich Bögen und
+Punkte gleichzeitig zeichnen.
+
+### E45 – „Nur Striche“ über `-webkit-text-stroke`
+
+Der Umriss-Effekt (ersetzt die früheren Spezialschriften) nutzt `-webkit-text-stroke` mit
+einer Strichstärke in `em` und durchsichtiger Füllung. Das zeichnet Chromium im Browser und
+im PDF; im Vergleichsbild von Playwright erscheint der Umriss nicht, deshalb prüfen ihn die
+Unit-Tests des Renderers statt des visuellen Regressionstests.
+
+### E46 – Wortsuchrätsel und Schüttelwort kommen aus `packages/generators`
+
+Beide Rätsel sind keine Aufgabenfelder nach Anhang A.6, brauchen aber denselben Zufall.
+Sie liegen deshalb als eigenständige Funktionen (`buildWordSearch`, `buildLetterCloud`)
+neben den Aufgabengeneratoren und ziehen ihren Seed aus
+`hash(document.seed, item.id, reseed, variantIndex)`. Wörter, für die im Raster kein Platz
+ist, meldet der Generator zurück; der Editor zeigt sie an, statt sie stillschweigend
+wegzulassen.

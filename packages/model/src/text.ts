@@ -41,9 +41,9 @@ export interface PMLeafNode {
 
 export interface PMBlockAttrs {
   /** Ausrichtung des Absatzes. */
-  align?: 'left' | 'center' | 'right' | 'justify' | undefined;
+  align?: 'left' | 'center' | 'right' | 'justify' | null | undefined;
   /** Einzug in Stufen (je 5 mm). */
-  indent?: number | undefined;
+  indent?: number | null | undefined;
   [key: string]: unknown;
 }
 
@@ -76,8 +76,9 @@ const pmNodeSchema: z.ZodType<PMNode> = z.lazy(() =>
       type: z.enum(PM_BLOCK_TYPES),
       attrs: z
         .looseObject({
-          align: z.enum(['left', 'center', 'right', 'justify']).optional(),
-          indent: z.number().int().min(0).max(8).optional(),
+          // TipTap schreibt nicht gesetzte Attribute als `null`; beides ist erlaubt.
+          align: z.enum(['left', 'center', 'right', 'justify']).nullish(),
+          indent: z.number().int().min(0).max(8).nullish(),
         })
         .optional(),
       content: z.array(pmNodeSchema).optional(),

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Grade, LinedTextItem, Mm } from '@abgen/model';
 import { cssMm, mmToPt, ptToMm, pxToMm } from '../units.js';
 import { lineWeight, resolveColor, type RenderContext } from '../context.js';
-import { RichText, textBoxStyle } from './text.js';
+import { EffectedText, textBoxStyle } from './text.js';
 
 /**
  * Grundhöhe einer Schreibzeile je Klassenstufe in mm (Ober-, Mittel- und
@@ -271,7 +271,11 @@ export function LinedTextContent({
             marginTop: cssMm(baselineOffset),
           }}
         >
-          <RichText doc={item.content} context={context} />
+          <EffectedText
+            doc={item.content}
+            settings={{ effects: item.effects ?? [], itemId: item.id }}
+            context={context}
+          />
         </div>
       ) : null}
     </div>

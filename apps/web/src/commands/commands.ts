@@ -52,6 +52,8 @@ export interface CommandContext {
   openPrint?: () => void;
   openTemplate?: () => void;
   openShare?: () => void;
+  /** Phase 5.1: Dialog „Silbentrennung korrigieren“. */
+  openSyllables?: () => void;
 }
 
 export interface Command {
@@ -130,6 +132,15 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openShare,
     run: (context) => context.openShare?.(),
+  },
+  {
+    id: 'edit.syllables',
+    label: 'Silbentrennung korrigieren …',
+    group: 'bearbeiten',
+    shortcut: 'Mod+Alt+S',
+    context: true,
+    enabled: (context) => !!context.openSyllables,
+    run: (context) => context.openSyllables?.(),
   },
   {
     id: 'file.revisions',

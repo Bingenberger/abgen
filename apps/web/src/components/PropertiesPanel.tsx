@@ -8,6 +8,8 @@ import { NumberField } from './NumberField.js';
 import { TextTools } from './TextTools.js';
 import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
 import { TaskProperties } from './properties/task.js';
+import { EffectsSection } from './properties/effects.js';
+import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import {
   GridProperties,
   ImageProperties,
@@ -147,14 +149,33 @@ function TypeProperties({ items }: { items: Item[] }) {
   switch (type) {
     case 'text':
     case 'bubble':
-    case 'linedText':
-      return (
-        <TextProperties
-          items={items.filter(
-            (item) => item.type === 'text' || item.type === 'bubble' || item.type === 'linedText',
-          )}
-        />
+    case 'linedText': {
+      const texts = items.filter(
+        (item) => item.type === 'text' || item.type === 'bubble' || item.type === 'linedText',
       );
+      return (
+        <>
+          <TextProperties items={texts} />
+          <EffectsSection items={texts} />
+        </>
+      );
+    }
+    case 'wordSearch': {
+      const puzzles = items.filter((item) => item.type === 'wordSearch');
+      return puzzles.length === 1 ? (
+        <WordSearchProperties item={puzzles[0]!} />
+      ) : (
+        <p className="hint">Rätsel werden einzeln eingestellt.</p>
+      );
+    }
+    case 'letterCloud': {
+      const clouds = items.filter((item) => item.type === 'letterCloud');
+      return clouds.length === 1 ? (
+        <LetterCloudProperties item={clouds[0]!} />
+      ) : (
+        <p className="hint">Schüttelwörter werden einzeln eingestellt.</p>
+      );
+    }
     case 'shape':
       return <ShapeProperties items={items.filter((item) => item.type === 'shape')} />;
     case 'grid':

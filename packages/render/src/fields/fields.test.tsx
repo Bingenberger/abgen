@@ -643,3 +643,112 @@ describe('Aufgabenfelder (3.2)', () => {
     expect(markup(task({ resolved: [] }), 'print')).not.toContain('Aufgabe');
   });
 });
+
+describe('Text-Effekte (5.2)', () => {
+  it('färbt die Silben und lässt den Quelltext stehen', () => {
+    const item = textItem({
+      content: emptyRichText('Ameise'),
+      effects: [{ type: 'syllableColors', palette: ['#ff0000', '#0000ff'] }],
+    });
+    const html = markup(item);
+    expect(html).toContain('color:#ff0000');
+    expect(html).toContain('color:#0000ff');
+    expect(item.content.content[0]).toMatchObject({
+      content: [{ type: 'text', text: 'Ameise' }],
+    });
+  });
+
+  it('zeichnet Silbenbögen und Vokalpunkte', () => {
+    expect(
+      markup(textItem({ content: emptyRichText('Oma'), effects: [{ type: 'syllableArcs' }] })),
+    ).toContain('ab-syllable');
+    expect(
+      markup(textItem({ content: emptyRichText('Esel'), effects: [{ type: 'vowelDots' }] })),
+    ).toContain('ab-vowel-dot');
+  });
+
+  it('macht Lücken und hängt die Lösungswörter an', () => {
+    const html = markup(
+      textItem({
+        content: emptyRichText('Die Oma backt Kuchen'),
+        effects: [
+          {
+            type: 'cloze',
+            mode: 'word',
+            placement: 'manual',
+            minWordLength: 5,
+            gapStyle: 'line',
+            appendSolutions: { order: 'alpha', separator: ' – ' },
+            reseed: 0,
+          },
+        ],
+      }),
+    );
+    expect(html).toContain('ab-gap-line');
+    expect(html).toContain('ab-solution-words');
+    expect(html).toContain('Kuchen');
+  });
+
+  it('kombiniert Effekte', () => {
+    const html = markup(
+      textItem({
+        content: emptyRichText('Oma'),
+        effects: [{ type: 'case', to: 'upper' }, { type: 'strokesOnly' }, { type: 'mirror' }],
+      }),
+    );
+    expect(html).toContain('OMA');
+    expect(html).toContain('ab-outline');
+    expect(html).toContain('ab-mirrored');
+  });
+
+  it('ohne Effekte bleibt die Darstellung unverändert', () => {
+    expect(markup(textItem({ content: emptyRichText('Oma'), effects: [] }))).toContain('Oma');
+  });
+});
+
+describe('Wortsuchrätsel und Schüttelwort (5.3/5.4)', () => {
+  const wordSearch = (overrides: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      width: 80,
+      height: 80,
+      type: 'wordSearch',
+      cols: 8,
+      rows: 8,
+      difficulty: 'easy',
+      words: ['Hund', 'Maus'],
+      umlauts: 'keep',
+      case: 'upper',
+      appendWords: true,
+      highlightFirst: true,
+      reseed: 0,
+      ...overrides,
+    }) as Item;
+
+  it('zeichnet ein Raster mit allen Feldern und die Wortliste', () => {
+    const html = markup(wordSearch());
+    expect([...html.matchAll(/ab-wordsearch-cell/g)]).toHaveLength(64);
+    expect(html).toContain('ab-wordsearch-words');
+    expect(html).toContain('ab-wordsearch-first');
+  });
+
+  it('hebt die Lösung nur auf dem Lösungsblatt hervor', () => {
+    expect(markup(wordSearch(), 'print')).not.toContain('ab-found');
+    expect(markup(wordSearch(), 'solution')).toContain('ab-found');
+  });
+
+  it('verteilt die Buchstaben des Schüttelworts', () => {
+    const item = {
+      ...base,
+      type: 'letterCloud',
+      text: 'Ameise',
+      highlightFirst: true,
+      colorVariant: 'syllables',
+      reseed: 0,
+    } as Item;
+    const html = markup(item);
+    expect([...html.matchAll(/ab-cloud-piece/g)]).toHaveLength(6);
+    expect(html).toContain('ab-cloud-first');
+    expect(markup(item, 'solution')).toContain('Ameise');
+  });
+});

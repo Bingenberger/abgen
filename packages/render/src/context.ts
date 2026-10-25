@@ -25,6 +25,10 @@ export interface RenderContext {
   numbers?: ReadonlyMap<string, string> | undefined;
   /** Textfluss-Ketten (Feld-ID → Versatz im Fließtext). */
   flow?: ReadonlyMap<string, FlowSlice> | undefined;
+  /** Persönliches Silbenwörterbuch der Lehrkraft (Phase 5.1). */
+  personalSyllables?: Record<string, string> | undefined;
+  /** Variante für Effekte und Aufgaben mit Zufall (Phase 4.2). */
+  variantIndex?: number | undefined;
 }
 
 /** CSS-Familienname einer Allowlist-Schrift. */

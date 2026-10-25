@@ -126,6 +126,29 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    type: 'wordSearch',
+    label: 'Wortsuche',
+    hint: 'Wortsuchrätsel mit eigener Wortliste',
+    icon: icon(
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="1.5" />
+        <path d="M4 9h16M4 14h16M9 4v16M14 4v16" />
+      </>,
+    ),
+  },
+  {
+    type: 'letterCloud',
+    label: 'Schüttelwort',
+    hint: 'Buchstaben verteilt in Motiv oder Reihe',
+    icon: icon(
+      <>
+        <path d="M6 9l2 4 2-4" />
+        <path d="M14 15l2-4 2 4" />
+        <path d="M5 17h3M16 7h3" />
+      </>,
+    ),
+  },
+  {
     type: 'numbering',
     label: 'Nummer',
     hint: 'Aufgabennummer, fortlaufend',

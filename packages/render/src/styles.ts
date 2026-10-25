@@ -138,6 +138,127 @@ export const FIELD_CSS = `
   background: #f6f8fc;
 }
 
+/* --- Text-Effekte (Phase 5.2) --- */
+
+.ab-syllable {
+  display: inline-block;
+  border-bottom: 0.3mm solid currentColor;
+  border-radius: 0 0 50% 50%;
+  padding-bottom: 0.4mm;
+}
+
+.ab-vowel-dot {
+  position: relative;
+}
+
+.ab-vowel-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.2em;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.ab-outline {
+  /* Nur Striche: Umriss in der Textfarbe, Fläche bleibt leer.
+     Die Farbe setzt der Renderer, damit sie auch im Druck sicher steht. */
+  -webkit-text-stroke-width: 0.05em;
+}
+
+.ab-mirrored {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.ab-gap-line {
+  border-bottom: 0.3mm solid currentColor;
+}
+
+.ab-gap-box {
+  border: 0.3mm solid currentColor;
+  min-height: 1em;
+}
+
+.ab-gap-dots {
+  border-bottom: 0.3mm dotted currentColor;
+}
+
+.ab-solution-words {
+  margin: 1mm 0 0;
+  font-size: 0.85em;
+}
+
+.ab-write-line {
+  margin: 2mm 0 0;
+  border-bottom: 0.3mm solid currentColor;
+  min-height: 6mm;
+}
+
+/* --- Wortsuchrätsel und Schüttelwort (Phase 5.3/5.4) --- */
+
+.ab-wordsearch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.ab-wordsearch-grid {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  flex: 1;
+}
+
+.ab-wordsearch-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.ab-wordsearch-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 3mm;
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.ab-wordsearch-first {
+  color: #6b7280;
+}
+
+.ab-lettercloud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-cloud-piece {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.ab-cloud-first {
+  text-decoration: underline;
+}
+
+.ab-cloud-solution {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9em;
+}
+
 /* --- Aufgabenfelder (Phase 3.2) --- */
 
 .ab-task {

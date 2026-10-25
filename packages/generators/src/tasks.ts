@@ -89,3 +89,6 @@ export function generateTask(
 
 /** Zeilenhöhe der Rechenpäckchen – auch für die Darstellung. */
 export { ROW_HEIGHT_MM };
+
+export * from './generators/wordSearch.js';
+export * from './generators/letterCloud.js';

@@ -556,3 +556,117 @@ test('Impressum nennt Lizenzen mit Namensnennung', async ({ page }) => {
   await openPrintView(page, id);
   await expect(page.getByTestId('impressum')).toContainText('Grundschrift von Christian Urff');
 });
+
+/** Phase 5: Text-Effekte, Wortsuchrätsel und Schüttelwort. */
+test('Text-Effekte', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      {
+        ...base,
+        id: 'it-1',
+        type: 'text',
+        x: 0,
+        y: 0,
+        width: 180,
+        height: 18,
+        padding: 1,
+        content: richText('Die Ameise und die Biene sitzen auf der Blume.'),
+        effects: [{ type: 'syllableColors', palette: ['#c0392b', '#1f5fbf', '#2b9e63'] }],
+      },
+      {
+        ...base,
+        id: 'it-2',
+        type: 'text',
+        x: 0,
+        y: 24,
+        width: 180,
+        height: 18,
+        padding: 1,
+        content: richText('Die Ameise und die Biene sitzen auf der Blume.'),
+        effects: [{ type: 'syllableArcs' }, { type: 'vowelDots' }],
+      },
+      {
+        ...base,
+        id: 'it-3',
+        type: 'text',
+        x: 0,
+        y: 48,
+        width: 180,
+        height: 24,
+        padding: 1,
+        content: richText('Die Ameise und die Biene sitzen auf der Blume.'),
+        effects: [
+          {
+            type: 'cloze',
+            mode: 'word',
+            placement: 'manual',
+            minWordLength: 5,
+            gapStyle: 'line',
+            appendSolutions: { order: 'alpha', separator: ' · ' },
+            reseed: 0,
+          },
+        ],
+      },
+      {
+        ...base,
+        id: 'it-4',
+        type: 'text',
+        x: 0,
+        y: 78,
+        width: 180,
+        height: 18,
+        padding: 1,
+        content: richText('Die Ameise schläft.'),
+        // Radierer: ausgeblasster Text zum Nachspuren. „Nur Striche“ nutzt
+        // `-webkit-text-stroke`; das zeichnet Playwright im Vergleichsbild
+        // nicht mit, deshalb steht es nur in den Unit-Tests.
+        effects: [{ type: 'eraser', strength: 0.6 }],
+      },
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('text-effekte.png');
+});
+
+test('Wortsuchrätsel und Schüttelwort', async ({ page }) => {
+  const id = await createDocumentViaApi(
+    page,
+    testDocument([
+      {
+        ...base,
+        id: 'it-1',
+        type: 'wordSearch',
+        x: 0,
+        y: 0,
+        width: 90,
+        height: 100,
+        cols: 10,
+        rows: 10,
+        difficulty: 'medium',
+        words: ['Hund', 'Katze', 'Maus', 'Pferd'],
+        umlauts: 'keep',
+        case: 'upper',
+        appendWords: true,
+        highlightFirst: true,
+        reseed: 0,
+      },
+      {
+        ...base,
+        id: 'it-2',
+        type: 'letterCloud',
+        x: 100,
+        y: 0,
+        width: 80,
+        height: 60,
+        text: 'Schmetterling',
+        motif: 'circle',
+        highlightFirst: true,
+        colorVariant: 'syllables',
+        reseed: 0,
+      },
+    ]),
+  );
+  await openPrintView(page, id);
+  await expect(page.locator('.ab-sheet')).toHaveScreenshot('sprachraetsel.png');
+});

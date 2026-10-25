@@ -6,6 +6,7 @@ import { PageSetupDialog } from '../components/PageSetupDialog.js';
 import { PrintDialog } from '../components/PrintDialog.js';
 import { ShareDialog } from '../components/ShareDialog.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
+import { SyllableDialog } from '../components/SyllableDialog.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
@@ -35,6 +36,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [printOpen, setPrintOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [syllablesOpen, setSyllablesOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
   const document_ = useEditorStore((state) => state.document);
@@ -53,6 +55,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       openPageSetup: () => setSetupOpen(true),
       openFrame: () => setFrameOpen(true),
       openTemplate: () => setTemplateOpen(true),
+      openSyllables: () => setSyllablesOpen(true),
       ...(remoteId
         ? {
             openPrintView: () => window.open(`/?druck=${remoteId}`, '_blank', 'noopener'),
@@ -139,6 +142,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         onClose={() => setTemplateOpen(false)}
       />
       <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
+      <SyllableDialog open={syllablesOpen} onClose={() => setSyllablesOpen(false)} />
     </div>
   );
 }

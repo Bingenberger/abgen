@@ -5,6 +5,50 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Phase 5 – Sprache und Deutsch
+
+**5.1 Silbenmodul** (`packages/text`)
+
+- Sprechsilben in drei Stufen: Korrektur im Dokument, persönliches Wörterbuch, Regelschicht
+  über den TeX-Trennmustern (`de-1996`, dieselben wie bei Hyphenopoly, als reines JavaScript).
+- Die Regelschicht macht aus Schreibsilben Sprechsilben: „A-mei-se“, „O-ma“, „Ei-er“,
+  „A-pril“, „Zu-cker“, „Mag-net“.
+- Testkorpus mit 2016 Wörtern des Grundwortschatzes (Grundwörter, Zusammensetzungen,
+  Vor- und Nachsilben); das Modul trifft ihn vollständig.
+- Dialog „Silbentrennung korrigieren“ mit `=`-Schreibweise – für dieses Blatt oder dauerhaft
+  im eigenen Wörterbuch.
+
+**5.2 Text-Effekte** (nicht-destruktiv)
+
+- Silbenfarben, Silbenbögen, Vokalpunkte.
+- Zeichen markieren: Vokale, Umlaute, Konsonanten, erster und letzter Buchstabe, eigene Zeichen.
+- Lückentext in allen Modi (ganzes Wort, Wortanfang, Wortinneres, Wortende, Buchstabe,
+  Buchstabengruppe), zufällig oder für alle passenden Wörter, Lücke als Linie, Kästchen oder
+  Punkte, Lösungswörter wahlweise angehängt.
+- Schütteln (Buchstaben, Wortinneres, Wortfolge), Rückwärts, Wörterschlange, Sätze mischen –
+  mit Schreiblinie zum Aufschreiben.
+- Groß-/Kleinschreibung, Spiegeln, Radierer, Nur Striche (ersetzen die Spezialschriften).
+- Effekte lassen sich stapeln, umsortieren und einzeln entfernen; der Quelltext bleibt
+  immer unverändert.
+
+**5.3 Wortsuchrätsel**
+
+- Rastergröße, drei Schwierigkeiten (nur vorwärts, auch schräg, auch rückwärts), eigene
+  Wortliste und gespeicherte Themenlisten, Umlaute behalten oder ausschreiben,
+  Schreibweise, Suchwörter anfügen, Anfangsbuchstaben hervorheben.
+- Wörter, für die kein Platz ist, meldet der Editor; das Lösungsblatt hebt die Treffer hervor.
+
+**5.4 Schüttelwort**
+
+- Buchstaben oder Buchstabengruppen verteilt in Kreis, Herz, Stern, Wolke oder in einer
+  Reihe, Anfangsbuchstabe hervorhebbar, Farben einfarbig, nach Silben oder bunt.
+
+**Akzeptanz**
+
+- Silbenmodul: 100 % Treffer auf dem Testkorpus (Vorgabe: mindestens 98 %).
+- Effekte sind kombinierbar, abschaltbar und lassen den Quelltext unverändert –
+  geprüft in Unit- und E2E-Tests sowie zwei neuen visuellen Regressionstests.
+
 ### Phase 4 – PDF, Vorlagen, Austausch (MVP)
 
 **4.1 PDF-Dienst**

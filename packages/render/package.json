@@ -21,7 +21,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@abgen/model": "workspace:*"
+    "@abgen/generators": "workspace:*",
+    "@abgen/model": "workspace:*",
+    "@abgen/text": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

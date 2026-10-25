@@ -11,6 +11,14 @@ import type {
 } from '@abgen/model';
 import { cssMm } from '../units.js';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
+import {
+  EffectExtras,
+  EffectProvider,
+  runEffects,
+  Segments,
+  useEffects,
+  type EffectSettings,
+} from './effects.js';
 
 /** Einzugsstufe in mm (Phase 2.1). */
 export const INDENT_STEP_MM = 5;
@@ -72,6 +80,7 @@ function collectMarks(marks: Mark[] | undefined, context: RenderContext): MarkSt
 }
 
 function Leaf({ node, context, index }: { node: PMNode; context: RenderContext; index: number }) {
+  const effects = useEffects();
   if (node.type === 'hardBreak') return <br />;
   if (node.type !== 'text') return <Block node={node} context={context} index={index} />;
 
@@ -102,10 +111,54 @@ function Leaf({ node, context, index }: { node: PMNode; context: RenderContext; 
   }
   if (marks.underline) style.textDecoration = 'underline';
 
+  // Text-Effekte (Phase 5.2): verändern nur die Darstellung, nie das Dokument.
   let content: ReactNode = node.text;
+  if (effects && effects.effects.length > 0) {
+    content = (
+      <Segments result={runEffects(node.text, effects, context, index)} context={context} />
+    );
+  }
   if (marks.bold) content = <strong>{content}</strong>;
   if (marks.italic) content = <em>{content}</em>;
   return <span style={style}>{content}</span>;
+}
+
+/** Alle Textknoten eines Dokuments – für Lösungswörter und Schreiblinie. */
+function textNodes(doc: PMDoc): string[] {
+  const out: string[] = [];
+  const walk = (nodes: PMNode[] | undefined) => {
+    for (const node of nodes ?? []) {
+      if (node.type === 'text') out.push(node.text);
+      else if (node.type !== 'hardBreak') walk(node.content);
+    }
+  };
+  walk(doc.content);
+  return out;
+}
+
+/**
+ * Text mit Effekten: Die Abschnitte entstehen in `Leaf`, hier kommen nur die
+ * Zugaben dazu (angehängte Lösungswörter, Schreiblinie).
+ */
+export function EffectedText({
+  doc,
+  settings,
+  context,
+}: {
+  doc: PMDoc;
+  settings: EffectSettings | null;
+  context: RenderContext;
+}) {
+  if (!settings || settings.effects.length === 0) {
+    return <RichText doc={doc} context={context} />;
+  }
+  const results = textNodes(doc).map((text, index) => runEffects(text, settings, context, index));
+  return (
+    <EffectProvider value={settings}>
+      <RichText doc={doc} context={context} />
+      <EffectExtras results={results} effects={settings.effects} context={context} />
+    </EffectProvider>
+  );
 }
 
 function children(node: PMNode, context: RenderContext): ReactNode[] | null {
@@ -228,7 +281,11 @@ export function TextContent({ item, context }: { item: TextItem; context: Render
         ref={body}
         style={flow ? { marginTop: cssMm(-flow.shift) } : undefined}
       >
-        <RichText doc={source ? source.content : item.content} context={context} />
+        <EffectedText
+          doc={source ? source.content : item.content}
+          settings={{ effects: item.effects ?? [], itemId: item.id }}
+          context={context}
+        />
       </div>
     </div>
   );
@@ -381,7 +438,11 @@ export function BubbleContent({ item, context }: { item: BubbleItem; context: Re
         className="ab-bubble-text"
         style={{ ...style, height: cssMm(bodyHeight), width: cssMm(width) }}
       >
-        <RichText doc={item.content} context={context} />
+        <EffectedText
+          doc={item.content}
+          settings={{ effects: item.effects ?? [], itemId: item.id }}
+          context={context}
+        />
       </div>
     </div>
   );

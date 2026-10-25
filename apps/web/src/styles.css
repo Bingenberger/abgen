@@ -1518,3 +1518,60 @@ button.link {
 .templates-head h3 {
   margin: 0;
 }
+
+/* --- Phase 5: Text-Effekte und Sprachrätsel --- */
+
+.effects .effect-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.effect-list li {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.effect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.effect-head span {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.effect-head button {
+  font-size: 0.72rem;
+}
+
+.palette {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.palette input[type='color'] {
+  width: 2rem;
+  height: 1.6rem;
+  padding: 0;
+}
+
+.topics {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.properties textarea {
+  font: inherit;
+  width: 100%;
+  resize: vertical;
+}

@@ -12,7 +12,17 @@ import type { Rect } from '@abgen/render';
 
 /** Feldtypen, die die Werkzeugleiste anbietet (Phase 2 und 3). */
 export type ToolType =
-  'text' | 'bubble' | 'linedText' | 'table' | 'numbering' | 'image' | 'shape' | 'grid' | 'task';
+  | 'text'
+  | 'bubble'
+  | 'linedText'
+  | 'table'
+  | 'numbering'
+  | 'image'
+  | 'shape'
+  | 'grid'
+  | 'task'
+  | 'wordSearch'
+  | 'letterCloud';
 
 export interface ToolDefaults {
   /** Standardgröße in mm. */
@@ -29,6 +39,8 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   shape: { size: { width: 40, height: 30 } },
   grid: { size: { width: 60, height: 30 } },
   task: { size: { width: 60, height: 45 } },
+  wordSearch: { size: { width: 90, height: 100 } },
+  letterCloud: { size: { width: 80, height: 50 } },
 };
 
 /** Aufgabenarten, die Phase 3 anbietet (Anhang C). */
@@ -170,6 +182,31 @@ export function createItemOfType(
         display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
       };
     }
+
+    case 'wordSearch':
+      return {
+        ...base,
+        type: 'wordSearch',
+        cols: 10,
+        rows: 10,
+        difficulty: 'easy',
+        words: ['Hund', 'Katze', 'Maus', 'Pferd'],
+        umlauts: 'keep',
+        case: 'upper',
+        appendWords: true,
+        highlightFirst: false,
+        reseed: 0,
+      };
+
+    case 'letterCloud':
+      return {
+        ...base,
+        type: 'letterCloud',
+        text: 'Ameise',
+        highlightFirst: true,
+        colorVariant: 'none',
+        reseed: 0,
+      };
 
     case 'grid':
       return {

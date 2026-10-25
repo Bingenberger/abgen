@@ -4,11 +4,11 @@ Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern:
 Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
-Stand: **Phase 4 (PDF, Vorlagen, Austausch) abgeschlossen – der MVP steht.** Eine Lehrkraft
-kann ein Blatt mit Kopfzeile, Text, Bild und Aufgabenfeldern gestalten, es als PDF mit
-Lösungsblatt und mehreren Varianten drucken, als Vorlage ablegen, als `.ablatt` weitergeben
-und per privatem Link teilen. Aufgabenarten: Rechenpäckchen, Zahlenmauer, Zahlenhaus; weitere
-folgen in den Phasen 5 und 6.
+Stand: **Phase 5 (Sprache und Deutsch) abgeschlossen.** Auf dem MVP aus Phase 4 (Gestalten,
+PDF mit Lösungsblatt und Varianten, Vorlagen, Austausch, Teilen) stehen jetzt die
+Deutsch-Werkzeuge: Sprechsilben mit Korrekturmöglichkeit, Text-Effekte (Silbenfarben,
+Silbenbögen, Vokalpunkte, Lückentext, Schütteln, Wörterschlange, Nur Striche …),
+Wortsuchrätsel und Schüttelwort. Weitere Mathematik-Felder folgen in Phase 6.
 
 ## Voraussetzungen
 
@@ -73,7 +73,7 @@ Für den Betrieb hinter dem nginx des Servers liegt eine Beispielkonfiguration i
 | `apps/server`         | API, Dokumentspeicher, PDF-Dienst                          |
 | `packages/model`      | Dokumentmodell, Zod-Schemas, Migrationen, Schrift-Registry |
 | `packages/generators` | Aufgabengeneratoren, seedbarer PRNG                        |
-| `packages/text`       | Silben und Text-Effekte                                    |
+| `packages/text`       | Sprechsilben mit Testkorpus, Text-Effekte                  |
 | `packages/render`     | gemeinsamer Renderer für Editor, Druck und PDF             |
 | `assets/fonts`        | Schriften der Allowlist mit Lizenzdateien                  |
 | `docs/`               | Auftrag, Architektur, Entscheidungen, Schriften            |

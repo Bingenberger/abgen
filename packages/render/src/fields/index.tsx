@@ -8,6 +8,7 @@ import { TableContent } from './table.js';
 import { ImageContent } from './image.js';
 import { PlaceholderContent } from './placeholder.js';
 import { TaskContent } from './task.js';
+import { LetterCloudContent, WordSearchContent } from './sprache.js';
 
 export * from './text.js';
 export * from './lineature.js';
@@ -17,6 +18,7 @@ export * from './table.js';
 export * from './image.js';
 export * from './placeholder.js';
 export * from './task.js';
+export * from './sprache.js';
 
 export interface FieldContentProps {
   item: Item;
@@ -47,7 +49,12 @@ export function FieldContent({ item, context }: FieldContentProps) {
       return <ImageContent item={item} context={context} />;
     case 'task':
       return <TaskContent item={item} context={context} />;
+    case 'wordSearch':
+      return <WordSearchContent item={item} context={context} />;
+    case 'letterCloud':
+      return <LetterCloudContent item={item} context={context} />;
     default:
       return <PlaceholderContent item={item} context={context} />;
   }
 }
+export * from './effects.js';

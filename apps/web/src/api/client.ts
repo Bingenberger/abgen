@@ -45,6 +45,15 @@ export interface TemplateSummary {
   updatedAt?: string;
 }
 
+export interface UserDictionary {
+  /** Wort → Silben mit „=“ (Phase 5.1). */
+  syllables: Record<string, string>;
+  /** Eigene Wörter für die Rechtschreibprüfung. */
+  spelling: string[];
+  /** Eigene Themenlisten für das Wortsuchrätsel. */
+  wordsearchTopics: Record<string, string[]>;
+}
+
 export interface ShareSummary {
   tokenHash: string;
   createdAt: string;
@@ -264,6 +273,16 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(title ? { templateId, title } : { templateId }),
     }),
+
+  /** Persönliches Wörterbuch: Silben, eigene Wörter, Wortsuch-Themen. */
+  dictionary: () =>
+    request<{ dictionary: UserDictionary }>('/dictionary').then((result) => result.dictionary),
+
+  saveDictionary: (patch: Partial<UserDictionary>) =>
+    request<{ dictionary: UserDictionary }>('/dictionary', {
+      method: 'PUT',
+      body: JSON.stringify(patch),
+    }).then((result) => result.dictionary),
 
   shares: (id: string) => request<{ shares: ShareSummary[] }>(`/documents/${id}/shares`),
 

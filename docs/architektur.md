@@ -65,6 +65,17 @@ Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
 Keine Tracker, keine externen CDNs zur Laufzeit; Schriften und Bibliotheken sind lokal
 gebündelt. Ergebnisse von Kindern (ab Phase 7) werden nur pseudonym gespeichert.
 
+## Sprache (Phase 5)
+
+`packages/text` liefert die Sprechsilben (`syllables()`) und die Text-Effekte
+(`applyTextEffects()`). Beide arbeiten auf reinem Text und geben Abschnitte zurück; der
+Renderer macht daraus Spans. Der Quelltext im Dokument bleibt unberührt – Effekte sind
+Darstellung, keine Änderung.
+
+```
+Dokument-Korrekturen → persönliches Wörterbuch → Regelschicht (TeX-Muster + Sprechsilben)
+```
+
 ## Austauschformat `.ablatt`
 
 Ein ZIP mit `manifest.json` (Format, Version, Titel), `document.json` (das Dokument nach

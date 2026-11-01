@@ -1,4 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  PlusIcon,
+  UploadSimpleIcon,
+  SquaresFourIcon,
+  BooksIcon,
+  MagnifyingGlassIcon,
+  TrashIcon,
+  ShareNetworkIcon,
+  FileTextIcon,
+  ArrowRightIcon,
+} from '@phosphor-icons/react';
 import { createDocument } from '@abgen/model';
 import { api, ApiError, type DocumentSummary } from '../api/client.js';
 import { TemplateGallery } from './TemplateGallery.js';
@@ -103,9 +114,26 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
 
   return (
     <main className="documents">
+      <div className="workspace-intro">
+        <span className="eyebrow">DEIN ARBEITSBEREICH</span>
+        <h2>
+          Gute Ideen werden
+          <br />
+          gute Arbeitsblätter.
+        </h2>
+        <p>Gestalte Lernmaterial, das zu deiner Klasse passt.</p>
+        <span className="intro-art" aria-hidden="true">
+          <FileTextIcon weight="duotone" />
+          <span className="intro-spark">✦</span>
+        </span>
+      </div>
       <div className="documents-head">
-        <h2>Meine Arbeitsblätter</h2>
+        <div className="documents-heading">
+          <h2>Meine Arbeitsblätter</h2>
+          <span className="count-badge">{documents?.length ?? '…'}</span>
+        </div>
         <label className="field search">
+          <MagnifyingGlassIcon size={19} aria-hidden="true" />
           <span className="visually-hidden">Suche nach Titel oder Tag</span>
           <input
             type="search"
@@ -114,25 +142,25 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
-        <button type="button" onClick={() => void create()}>
-          Neues Arbeitsblatt
+        <button type="button" className="primary" onClick={() => void create()}>
+          <PlusIcon size={19} weight="bold" aria-hidden="true" /> Neues Arbeitsblatt
         </button>
         <button
           type="button"
           aria-expanded={showTemplates}
           onClick={() => setShowTemplates((open) => !open)}
         >
-          Aus Vorlage …
+          <SquaresFourIcon size={19} aria-hidden="true" /> Aus Vorlage …
         </button>
         <button type="button" onClick={() => fileInput.current?.click()}>
-          Datei einlesen
+          <UploadSimpleIcon size={19} aria-hidden="true" /> Datei einlesen
         </button>
         <button
           type="button"
           aria-expanded={showSchool}
           onClick={() => setShowSchool((open) => !open)}
         >
-          Schulbibliothek
+          <BooksIcon size={19} aria-hidden="true" /> Schulbibliothek
         </button>
         <input
           ref={fileInput}
@@ -187,11 +215,24 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
 
       {documents === null ? <p className="hint">Wird geladen …</p> : null}
       {documents?.length === 0 ? (
-        <p className="hint">
-          {query
-            ? 'Dazu gibt es kein Arbeitsblatt.'
-            : 'Noch keine Arbeitsblätter. Lege das erste an.'}
-        </p>
+        <div className="empty-state">
+          <span className="empty-icon">
+            <FileTextIcon size={34} weight="duotone" aria-hidden="true" />
+          </span>
+          <h3>
+            {query ? 'Dazu gibt es kein Arbeitsblatt.' : 'Hier beginnt dein nächstes Arbeitsblatt'}
+          </h3>
+          <p>
+            {query
+              ? 'Versuche einen anderen Titel oder Tag.'
+              : 'Starte mit einem leeren Blatt oder nutze eine Vorlage für deine nächste Unterrichtsidee.'}
+          </p>
+          {!query ? (
+            <button className="primary" type="button" onClick={() => void create()}>
+              Erstes Blatt gestalten <ArrowRightIcon size={18} aria-hidden="true" />
+            </button>
+          ) : null}
+        </div>
       ) : null}
 
       <ul className="document-grid">
@@ -221,6 +262,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
                     : 'für die Schule freigeben'
                 }`}
               >
+                <ShareNetworkIcon size={16} aria-hidden="true" />
                 {entry.sharedWithSchool ? 'Freigabe zurück' : 'Für die Schule'}
               </button>
               <button
@@ -229,7 +271,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
                 onClick={() => void remove(entry.id, entry.title)}
                 aria-label={`${entry.title} löschen`}
               >
-                Löschen
+                <TrashIcon size={17} aria-hidden="true" /> Löschen
               </button>
             </span>
           </li>

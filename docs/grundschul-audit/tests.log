@@ -1,0 +1,78 @@
+$ pnpm -r --if-present test
+Scope: 6 of 7 workspace projects
+packages/model test$ vitest run
+packages/model test: 
+packages/model test:  RUN  v5.0.5 /home/foerster_schule/ABGen/packages/model
+packages/model test: 
+packages/model test: 
+packages/model test:  Test Files  6 passed (6)
+packages/model test:       Tests  45 passed (45)
+packages/model test:    Start at  20:13:06
+packages/model test:    Duration  406ms (import 70%, tests 15%, transform 12%, worker 3%)
+packages/model test: 
+packages/model test: Done
+packages/generators test$ vitest run
+packages/text test$ vitest run
+packages/text test: 
+packages/text test:  RUN  v5.0.5 /home/foerster_schule/ABGen/packages/text
+packages/text test: 
+packages/generators test: 
+packages/generators test:  RUN  v5.0.5 /home/foerster_schule/ABGen/packages/generators
+packages/generators test: 
+packages/text test: 
+packages/text test:  Test Files  4 passed (4)
+packages/text test:       Tests  36 passed (36)
+packages/text test:    Start at  20:13:06
+packages/text test:    Duration  1.19s (import 54%, tests 25%, transform 18%, worker 3%)
+packages/text test: 
+packages/text test: Done
+packages/generators test: 
+packages/generators test:  Test Files  10 passed (10)
+packages/generators test:       Tests  128 passed (128)
+packages/generators test:    Start at  20:13:06
+packages/generators test:    Duration  1.32s (tests 44%, import 35%, transform 17%, worker 4%)
+packages/generators test: 
+packages/generators test: Done
+packages/render test$ vitest run
+packages/render test: 
+packages/render test:  RUN  v5.0.5 /home/foerster_schule/ABGen/packages/render
+packages/render test: 
+packages/render test: 
+packages/render test:  Test Files  6 passed (6)
+packages/render test:       Tests  160 passed (160)
+packages/render test:    Start at  20:13:09
+packages/render test:    Duration  2.20s (environment 88%, import 5%, tests 4%, transform 2%, worker 1%)
+packages/render test: 
+packages/render test: Done
+apps/server test$ vitest run
+apps/web test$ vitest run
+apps/server test: 
+apps/server test:  RUN  v5.0.5 /home/foerster_schule/ABGen/apps/server
+apps/server test: 
+apps/web test: 
+apps/web test:  RUN  v5.0.5 /home/foerster_schule/ABGen/apps/web
+apps/web test: 
+apps/server test: (node:543) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: (node:546) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: (node:542) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: (node:545) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: (node:544) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: 
+apps/server test:  Test Files  5 passed (5)
+apps/server test:       Tests  60 passed (60)
+apps/server test:    Start at  20:13:11
+apps/server test:    Duration  9.14s (import 56%, tests 25%, transform 18%)
+apps/server test: 
+apps/server test: Done
+apps/web test: 
+apps/web test:  Test Files  12 passed (12)
+apps/web test:       Tests  75 passed (75)
+apps/web test:    Start at  20:13:11
+apps/web test:    Duration  11.11s (environment 67%, import 24%, transform 6%, tests 2%, worker 1%)
+apps/web test: 
+apps/web test: Done

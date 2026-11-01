@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import type { SolutionTargetWithPage } from '@abgen/model';
-import { isCorrect, targetKey } from '@abgen/model';
+import type { SolutionTargetWithPage, WorksheetDocument } from '@abgen/model';
+import { evaluateAnswers, isCorrect, targetKey } from '@abgen/model';
 
 /**
  * Zustand des digitalen Arbeitsblatts (Phase 7.1–7.3): Antworten, Versuche,
@@ -50,13 +50,17 @@ export interface PlayerState {
   pseudonym: string;
   pageIndex: number;
 
-  start(code: string): void;
+  revision: number | null;
+  start(code: string, revision?: number): void;
   setAnswer(key: string, value: AnswerValue): void;
   setPage(index: number): void;
   setPseudonym(name: string): void;
   setSettings(patch: Partial<AssistanceSettings>): void;
   /** Eine Seite prüfen; gibt zurück, wie viele Ziele richtig sind. */
-  check(targets: SolutionTargetWithPage[]): { correct: number; total: number };
+  check(
+    targets: SolutionTargetWithPage[],
+    document?: WorksheetDocument,
+  ): { correct: number; total: number };
   reset(): void;
 }
 
@@ -67,6 +71,7 @@ interface StoredState {
   attempts: Record<string, number>;
   settings: AssistanceSettings;
   pseudonym: string;
+  revision?: number | null;
 }
 
 /** Stand aus dem Browserspeicher holen (Offline-Betrieb, Phase 7.1). */
@@ -82,7 +87,10 @@ export function loadStored(code: string): StoredState | null {
 function save(code: string | null, state: StoredState): void {
   if (!code) return;
   try {
-    localStorage.setItem(storageKey(code), JSON.stringify(state));
+    localStorage.setItem(
+      storageKey(code),
+      JSON.stringify({ ...state, revision: usePlayerStore.getState().revision }),
+    );
   } catch {
     // Kein Speicher (privates Fenster): Dann bleibt der Stand eben nur im Tab.
   }
@@ -96,11 +104,14 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   settings: { ...DEFAULT_ASSISTANCE },
   pseudonym: '',
   pageIndex: 0,
+  revision: null,
 
-  start(code) {
-    const stored = loadStored(code);
+  start(code, revision) {
+    const previous = loadStored(code);
+    const stored = revision !== undefined && previous?.revision !== revision ? null : previous;
     set({
       code,
+      revision: revision ?? null,
       answers: stored?.answers ?? {},
       attempts: stored?.attempts ?? {},
       checked: {},
@@ -128,7 +139,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   },
 
   setPseudonym(name) {
-    set({ pseudonym: name });
+    if (name !== get().pseudonym)
+      set({ pseudonym: name, answers: {}, attempts: {}, checked: {}, pageIndex: 0 });
     save(get().code, {
       answers: get().answers,
       attempts: get().attempts,
@@ -148,17 +160,18 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     });
   },
 
-  check(targets) {
+  check(targets, document) {
     const { answers, attempts } = get();
     const checked = { ...get().checked };
     const nextAttempts = { ...attempts };
     let correct = 0;
+    const evaluated = document ? evaluateAnswers(document, answers) : null;
 
     for (const target of targets) {
       const key = targetKey(target);
       const answer = answers[key];
       if (answer === undefined || answer === null || answer === '') continue;
-      const right = isCorrect(target, answer);
+      const right = evaluated?.[key] ?? isCorrect(target, answer);
       checked[key] = right;
       if (right) correct += 1;
       else nextAttempts[key] = (nextAttempts[key] ?? 0) + 1;

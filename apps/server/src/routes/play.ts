@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
+import { evaluateAnswers, solutionTargets, targetKey } from '@abgen/model';
 import { currentUser } from './auth.js';
 import type { Storage } from '../repositories/index.js';
 
@@ -29,6 +30,7 @@ const submissionSchema = z.object({
   answers: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
   attempts: z.record(z.string(), z.number().int().nonnegative()).default({}),
   completed: z.boolean().default(false),
+  documentRevision: z.number().int().positive().optional(),
 });
 
 export interface PlayRoutesOptions {
@@ -129,14 +131,30 @@ export const playRoutes =
       const record = await storage.documents.getAny(entry.documentId);
       if (!record) return reply.status(404).send({ error: 'Blatt nicht gefunden' });
 
+      if (
+        parsed.data.documentRevision !== undefined &&
+        parsed.data.documentRevision !== record.revision
+      ) {
+        return reply
+          .status(409)
+          .send({
+            error: 'Das Blatt wurde geändert.',
+            message:
+              'Die Lehrkraft hat das Blatt geändert. Bitte lade das Blatt neu. Deine bisherige Abgabe bleibt auf diesem Gerät gespeichert.',
+          });
+      }
+      const targets = solutionTargets(record.body);
+      const completed =
+        targets.length > 0 &&
+        Object.values(evaluateAnswers(record.body, parsed.data.answers)).every(Boolean);
       const saved = await storage.play.saveSubmission({
         documentId: entry.documentId,
         documentRevision: record.revision,
         pseudonymId: parsed.data.pseudonymId,
         answers: parsed.data.answers,
         attempts: parsed.data.attempts,
-        completed: parsed.data.completed,
-        completedAt: parsed.data.completed ? new Date() : null,
+        completed,
+        completedAt: completed ? new Date() : null,
       });
       return reply.status(201).send({ id: saved.id, completed: saved.completed });
     });
@@ -147,15 +165,36 @@ export const playRoutes =
       if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
       const params = paramsSchema.parse(request.params);
       const entries = await storage.play.submissions(user.id, params.id);
+      const document = await storage.documents.get(user.id, params.id);
+      const targets = document ? solutionTargets(document.body) : [];
       return {
-        submissions: entries.map((entry) => ({
-          pseudonymId: entry.pseudonymId,
-          documentRevision: entry.documentRevision,
-          answers: entry.answers,
-          attempts: entry.attempts,
-          completed: entry.completed,
-          completedAt: entry.completedAt,
-        })),
+        submissions: entries.map((entry) => {
+          const checked =
+            document && entry.documentRevision === document.revision
+              ? evaluateAnswers(document.body, entry.answers)
+              : null;
+          return {
+            pseudonymId: entry.pseudonymId,
+            documentRevision: entry.documentRevision,
+            answers: entry.answers,
+            attempts: entry.attempts,
+            completed: entry.completed,
+            completedAt: entry.completedAt,
+            currentRevision: document?.revision,
+            correct: checked ? Object.values(checked).filter(Boolean).length : null,
+            total: entry.documentRevision === document?.revision ? targets.length : null,
+            details:
+              entry.documentRevision === document?.revision
+                ? targets.map((target) => ({
+                    label: target.label,
+                    page: target.pageIndex + 1,
+                    answer: entry.answers[targetKey(target)] ?? '',
+                    correct: checked?.[targetKey(target)] ?? false,
+                    attempts: entry.attempts[targetKey(target)] ?? 0,
+                  }))
+                : [],
+          };
+        }),
       };
     });
   };

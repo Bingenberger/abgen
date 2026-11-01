@@ -144,7 +144,7 @@ test.describe('4.3 Vorlagen', () => {
     await signIn(page);
     await page.getByRole('button', { name: 'Aus Vorlage …' }).click();
     const gallery = page.getByRole('region', { name: 'Vorlagen' });
-    await expect(gallery.locator('.document-card')).toHaveCount(6);
+    await expect(gallery.locator('.document-card')).toHaveCount(9);
 
     // Nach Kategorie einschränken.
     await gallery.getByLabel('Kategorie').selectOption('Spiele');

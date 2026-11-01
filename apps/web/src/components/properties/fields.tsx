@@ -37,7 +37,7 @@ import {
   Select,
   StrokeFields,
 } from './shared.js';
-import { SHAPE_KINDS, GRID_DISPLAYS } from '../Toolbar.js';
+import { SHAPE_KINDS, GRID_DISPLAYS } from '../choices/catalog.js';
 
 /** Schrift und Größe eines Feldes. */
 function FontFields({ items }: { items: Item[] }) {
@@ -289,7 +289,12 @@ export function ShapeProperties({ items }: { items: ShapeItem[] }) {
       <Select
         label="Form"
         value={common(items.map((item) => item.kind))}
-        options={SHAPE_KINDS.map((entry) => ({ value: entry.kind, label: entry.label }))}
+        options={SHAPE_KINDS.map((entry) => ({
+          value: entry.kind,
+          label: entry.label,
+          icon: entry.icon,
+        }))}
+        presentation="choices"
         onChange={(value) => set('kind', (value ?? 'rect') as ShapeItem['kind'])}
       />
 
@@ -436,7 +441,11 @@ export function GridProperties({ items }: { items: GridItem[] }) {
       <Select
         label="Darstellung"
         value={common(items.map((item) => item.display))}
-        options={GRID_DISPLAYS.map((entry) => ({ value: entry.display, label: entry.label }))}
+        options={GRID_DISPLAYS.map((entry) => ({
+          value: entry.display,
+          label: entry.label,
+          icon: entry.icon,
+        }))}
         onChange={(value) => set('display', (value ?? 'squares') as GridItem['display'])}
       />
       <div className="grid-two">

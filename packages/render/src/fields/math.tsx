@@ -68,6 +68,7 @@ export function FrameField({ item, context }: FieldProps) {
           return (
             <span
               key={index}
+              data-slot={cell?.slot}
               className={`ab-frame-cell${index % 5 === 4 && index % size.cols !== size.cols - 1 ? ' ab-frame-gap' : ''}`}
             >
               {value === null ? null : (
@@ -81,15 +82,15 @@ export function FrameField({ item, context }: FieldProps) {
         })}
       </div>
       <p className="ab-frame-task">
-        <span>
+        <span data-slot="task.first">
           <Value cell={cells.get('task.first')} context={context} />
         </span>
         <span>{text(cells.get('task.operator'), context)}</span>
-        <span>
+        <span data-slot="task.second">
           <Value cell={cells.get('task.second')} context={context} />
         </span>
         <span>=</span>
-        <span style={solutionStyle(cells.get('task.result'), context)}>
+        <span data-slot="task.result" style={solutionStyle(cells.get('task.result'), context)}>
           {text(cells.get('task.result'), context) ? (
             <Value cell={cells.get('task.result')} context={context} />
           ) : (
@@ -110,7 +111,10 @@ export function HundredChartField({ item, context }: FieldProps) {
   const cols = new Set(cells.map((cell) => cell.slot.split('_')[1])).size || 10;
 
   return (
-    <div className="ab-math ab-chart" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+    <div
+      className="ab-math ab-chart"
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+    >
       {cells.map((cell) => (
         <span key={cell.slot} className="ab-chart-cell" data-slot={cell.slot}>
           {/* Der Rahmen bleibt schwarz; nur die Zahl steht in der Lösungsfarbe. */}
@@ -163,6 +167,14 @@ export function NumberLineField({ item, context }: FieldProps) {
         const label = text(cell, context);
         return (
           <g key={cell.slot}>
+            <rect
+              data-slot={cell.slot}
+              x={x(index) - 3}
+              y={baseY + 4}
+              width={6}
+              height={6}
+              fill="transparent"
+            />
             <line
               x1={x(index)}
               y1={baseY - (long ? 3 : 1.6)}
@@ -310,9 +322,23 @@ export function ClockField({ item, context }: FieldProps) {
                 </>
               ) : null}
             </svg>
-            <p className="ab-clock-text" style={solutionStyle(textCell, context)}>
+            <p
+              data-slot={textCell?.slot}
+              className="ab-clock-text"
+              style={solutionStyle(textCell, context)}
+            >
               {text(textCell, context) || '____'}
             </p>
+            {context.mode === 'digital' && !showHands ? (
+              <div className="ab-clock-inputs">
+                <label>
+                  Stunde <span data-slot={hourCell?.slot} />
+                </label>
+                <label>
+                  Minute <span data-slot={minuteCell?.slot} />
+                </label>
+              </div>
+            ) : null}
           </div>
         );
       })}
@@ -344,7 +370,7 @@ export function NumberTriangleField({ item, context }: FieldProps) {
     const visible = cell?.role !== 'solution' || showsSolution(context);
     const fill = cell?.role === 'solution' ? solutionColor : stroke;
     return (
-      <g key={slot}>
+      <g key={slot} data-slot={slot}>
         {shape === 'circle' ? (
           <circle
             cx={position.x}
@@ -407,7 +433,7 @@ export function ChainField({ item, context }: FieldProps) {
             <TaskCell cell={cell} look={{ ...look, frameAll: true }} context={context} />
             {index < numbers.length - 1 ? (
               <span className="ab-chain-arrow">
-                <span className="ab-chain-op">
+                <span data-slot={cells.get(`op${index}`)?.slot} className="ab-chain-op">
                   {text(cells.get(`op${index}`), context) || (step ? `+${String(step.value)}` : '')}
                 </span>
                 <span aria-hidden="true">→</span>
@@ -484,7 +510,7 @@ export function WrittenMethodField({ item, context }: FieldProps) {
       {Array.from({ length: places }, (_, place) => {
         const cell = map.get(`${prefix}.d${place}`);
         return (
-          <td key={place} style={solutionStyle(cell, context)}>
+          <td data-slot={cell?.slot} key={place} style={solutionStyle(cell, context)}>
             {text(cell, context)}
           </td>
         );
@@ -504,7 +530,7 @@ export function WrittenMethodField({ item, context }: FieldProps) {
           {Array.from({ length: places }, (_, place) => {
             const cell = map.get(`r.d${place}`);
             return (
-              <td key={place} style={solutionStyle(cell, context)}>
+              <td data-slot={cell?.slot} key={place} style={solutionStyle(cell, context)}>
                 {text(cell, context)}
               </td>
             );
@@ -513,6 +539,7 @@ export function WrittenMethodField({ item, context }: FieldProps) {
         {remainder ? (
           <tr>
             <td
+              data-slot={remainder.slot}
               className="ab-written-sign"
               colSpan={places + 1}
               style={solutionStyle(remainder, context)}
@@ -541,13 +568,13 @@ export function PartialWrittenField({ item, context }: FieldProps) {
       <p className="ab-partial-task">
         {text(cells.get('task.first'), context)} {text(cells.get('task.operator'), context)}{' '}
         {text(cells.get('task.second'), context)} ={' '}
-        <span style={solutionStyle(cells.get('task.result'), context)}>
+        <span data-slot="task.result" style={solutionStyle(cells.get('task.result'), context)}>
           {text(cells.get('task.result'), context) || '____'}
         </span>
       </p>
       <ol className="ab-partial-steps">
         {steps.map((cell) => (
-          <li key={cell.slot} style={solutionStyle(cell, context)}>
+          <li data-slot={cell.slot} key={cell.slot} style={solutionStyle(cell, context)}>
             {text(cell, context) || ' '}
           </li>
         ))}
@@ -574,16 +601,25 @@ export function DecompositionField({ item, context }: FieldProps) {
             {text(map.get(`${row}.first`), context)} {text(map.get(`${row}.operator`), context)}{' '}
             {text(map.get(`${row}.second`), context)} ={' '}
           </span>
-          <span style={solutionStyle(map.get(`${row}.result`), context)}>
+          <span
+            data-slot={`${row}.result`}
+            style={solutionStyle(map.get(`${row}.result`), context)}
+          >
             {text(map.get(`${row}.result`), context) || '____'}
           </span>
           <span className="ab-decomposition-steps">
-            {text(map.get(`${row}.second`), context)} ={' '}
-            <span style={solutionStyle(map.get(`${row}.partA`), context)}>
+            Zerlegung: {text(map.get(`${row}.second`), context)} ={' '}
+            <span
+              data-slot={`${row}.partA`}
+              style={solutionStyle(map.get(`${row}.partA`), context)}
+            >
               {text(map.get(`${row}.partA`), context) || '__'}
             </span>{' '}
             +{' '}
-            <span style={solutionStyle(map.get(`${row}.partB`), context)}>
+            <span
+              data-slot={`${row}.partB`}
+              style={solutionStyle(map.get(`${row}.partB`), context)}
+            >
               {text(map.get(`${row}.partB`), context) || '__'}
             </span>
           </span>

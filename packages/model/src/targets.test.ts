@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDocument } from './factory.js';
 import type { Item, WorksheetDocument } from './index.js';
-import { isCorrect, solutionBar, solutionTargets, targetKey } from './targets.js';
+import { evaluateAnswers, isCorrect, solutionBar, solutionTargets, targetKey } from './targets.js';
 
 const base = { x: 0, y: 0, width: 40, height: 10, rotation: 0, locked: false };
 
@@ -97,5 +97,77 @@ describe('Lösungsziele (A.7)', () => {
       'Haus',
       'Maus',
     ]);
+  });
+
+  it('bewertet Rechtschreibung auf Wunsch genau und Zahlen mit Dezimalkomma', () => {
+    expect(
+      isCorrect({ itemId: 'x', input: 'typed', expected: 'Hund', caseSensitive: true }, 'hund'),
+    ).toBe(false);
+    expect(isCorrect({ itemId: 'x', input: 'typed', expected: 3 }, '3,0')).toBe(true);
+    expect(isCorrect({ itemId: 'x', input: 'typed', expected: 0 }, '   ')).toBe(false);
+  });
+  it('akzeptiert wertgleiche Bezahlungen und Uhrzeiten statt nur einer Schreibweise', () => {
+    const payment = {
+      itemId: 'x',
+      input: 'typed' as const,
+      expected: '2,50 €',
+      format: 'payment' as const,
+      denominations: [50, 100, 200],
+    };
+    expect(isCorrect(payment, '2 € + 50 ct')).toBe(true);
+    expect(isCorrect(payment, '1 € + 1 € + 50 ct')).toBe(true);
+    expect(isCorrect(payment, '2,50 €')).toBe(false);
+    expect(isCorrect(payment, '2 € + 20 ct')).toBe(false);
+    expect(
+      isCorrect({ itemId: 'x', input: 'typed', expected: '3:15', format: 'time' }, '15:15 Uhr'),
+    ).toBe(true);
+  });
+  it('zählt Kreuzungsbuchstaben alter Rätsel nicht doppelt', () => {
+    const document = sheet([
+      task('x', [
+        { slot: 'c0_0', value: 'A', role: 'solution' },
+        { slot: 'c0_0', value: 'A', role: 'solution' },
+      ]),
+    ]);
+    expect(solutionTargets(document)).toHaveLength(1);
+  });
+  it('akzeptiert alternative vollständige Zahlenmauern und freie Reihenfolge bei Silbenwörtern', () => {
+    const wall = task('wall', [
+      { slot: 'r0c0', value: 6, role: 'solution' },
+      { slot: 'r0c1', value: 1, role: 'given' },
+      { slot: 'r0c2', value: 6, role: 'solution' },
+      { slot: 'r1c0', value: 7, role: 'solution' },
+      { slot: 'r1c1', value: 7, role: 'solution' },
+      { slot: 'r2c0', value: 14, role: 'solution' },
+    ]);
+    if (wall.type !== 'task') throw new Error('Aufgabe erwartet');
+    wall.kind = 'numberWall';
+    expect(
+      Object.values(
+        evaluateAnswers(sheet([wall]), {
+          'wall:r0c0': '1',
+          'wall:r0c2': '1',
+          'wall:r1c0': '2',
+          'wall:r1c1': '2',
+          'wall:r2c0': '4',
+        }),
+      ).every(Boolean),
+    ).toBe(true);
+    const syllables = task('words', [
+      { slot: 'w0', value: 'Tasche', role: 'solution' },
+      { slot: 'w1', value: 'Blume', role: 'solution' },
+    ]);
+    if (syllables.type !== 'task') throw new Error('Aufgabe erwartet');
+    syllables.kind = 'syllablePuzzle';
+    expect(
+      Object.values(
+        evaluateAnswers(sheet([syllables]), { 'words:w0': 'Blume', 'words:w1': 'Tasche' }),
+      ).every(Boolean),
+    ).toBe(true);
+    expect(
+      Object.values(
+        evaluateAnswers(sheet([syllables]), { 'words:w0': 'Blume', 'words:w1': 'Blume' }),
+      ).every(Boolean),
+    ).toBe(false);
   });
 });

@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react';
+import { ProhibitIcon, PaletteIcon } from '@phosphor-icons/react';
+import { IconChoices, type IconOption } from '../choices/IconChoices.js';
+import { propertyIcon } from '../choices/propertyIcons.js';
 import type { Border, Color, Item, Stroke } from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
 import { NumberField } from '../NumberField.js';
@@ -30,8 +33,10 @@ export function Checkbox({
   label,
   checked,
   onChange,
+  icon,
 }: {
   label: string;
+  icon?: ReactNode;
   checked: boolean;
   onChange(value: boolean): void;
 }) {
@@ -42,6 +47,11 @@ export function Checkbox({
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
       />
+      {icon ? (
+        <span className="check-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <span>{label}</span>
     </label>
   );
@@ -54,14 +64,38 @@ export function Select({
   onChange,
   allowEmpty,
   emptyLabel,
+  presentation,
 }: {
   label: string;
   value: string | null;
-  options: { value: string; label: string }[];
+  options: IconOption[];
   onChange(value: string | null): void;
   allowEmpty?: boolean;
   emptyLabel?: string;
+  presentation?: 'select' | 'choices';
 }) {
+  if (
+    presentation === 'choices' ||
+    (presentation !== 'select' &&
+      options.length <= 8 &&
+      label !== 'Schrift' &&
+      label !== 'Textfluss weiter in')
+  ) {
+    const choices = options.map((option) => ({
+      ...option,
+      icon: option.icon ?? propertyIcon(label, option.value),
+    }));
+    if (allowEmpty)
+      choices.unshift({ value: '', label: emptyLabel ?? 'ohne', icon: <ProhibitIcon /> });
+    return (
+      <IconChoices
+        label={label}
+        value={allowEmpty && value === null ? '' : value}
+        options={choices}
+        onChange={(next) => onChange(next || null)}
+      />
+    );
+  }
   return (
     <label className="field">
       <span>{label}</span>
@@ -106,15 +140,45 @@ export function ColorField({
   onChange(value: Color | null): void;
   allowEmpty?: boolean;
 }) {
+  const selected = PALETTE.find((entry) => entry.value === value);
+  const choices = [...PALETTE];
+  if (value && !selected) choices.push({ value, label: 'Eigene Farbe' });
   return (
-    <Select
-      label={label}
-      value={value ?? null}
-      options={PALETTE}
-      onChange={(next) => onChange(next)}
-      allowEmpty={allowEmpty}
-      emptyLabel="ohne"
-    />
+    <div className="color-choices">
+      <span className="choice-label">
+        {label}
+        <em>{selected?.label ?? (value ? 'Eigene Farbe' : 'ohne')}</em>
+      </span>
+      <IconChoices
+        className="swatch-choices"
+        label={label}
+        value={value ?? ''}
+        options={[
+          ...(allowEmpty ? [{ value: '', label: 'ohne', icon: <ProhibitIcon /> }] : []),
+          ...choices.map((entry) => ({
+            value: entry.value,
+            label: entry.label,
+            icon: (
+              <span
+                className={`color-choice-swatch ${entry.value === 'solution' ? 'is-solution' : ''}`}
+                style={{ background: entry.value === 'solution' ? '#c0392b' : entry.value }}
+              />
+            ),
+          })),
+        ]}
+        onChange={(next) => onChange(next || null)}
+      />
+      <label className="custom-color">
+        <PaletteIcon size={15} aria-hidden="true" />
+        <span>Eigene Farbe</span>
+        <input
+          type="color"
+          aria-label={`${label}: eigene Farbe`}
+          value={value && /^#[0-9a-f]{6}$/i.test(value) ? value : '#1a1a1a'}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </label>
+    </div>
   );
 }
 

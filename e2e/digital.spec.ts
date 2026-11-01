@@ -184,7 +184,7 @@ test.describe('7.5/7.7 Verteilen und Rückmeldung', () => {
     await page.getByLabel('Dein Kürzel').fill('Igel-3');
     await page.locator('.player-answer input').first().fill('7');
     await page.getByRole('button', { name: 'Prüfen' }).click();
-    await expect(page.getByRole('status')).toBeVisible();
+    await expect(page.getByRole('status').first()).toBeVisible();
 
     await expect
       .poll(async () => {

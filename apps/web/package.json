@@ -16,6 +16,7 @@
     "@abgen/model": "workspace:*",
     "@abgen/render": "workspace:*",
     "@abgen/text": "workspace:*",
+    "@phosphor-icons/react": "^2.1.10",
     "@tiptap/core": "^3.32.0",
     "@tiptap/extension-bold": "^3.32.0",
     "@tiptap/extension-document": "^3.32.0",

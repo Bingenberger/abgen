@@ -1,3 +1,4 @@
+import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   createDocumentViaApi,
@@ -12,8 +13,7 @@ import {
 /** Phase 3: Aufgaben-Framework, erste Aufgabenfelder und Lösungsblatt. */
 
 async function insertTask(page: Page, kind: string) {
-  await page.getByLabel('Aufgabenart für neue Felder').selectOption(kind);
-  await insertFromToolbar(page, 'Aufgabe');
+  await insertFromToolbar(page, 'Aufgabe', kind);
   await expect(page.locator('.item-task')).toHaveCount(1);
 }
 
@@ -93,7 +93,7 @@ test.describe('3.2 Aufgabenfelder im Editor', () => {
 
   test('füllt Zellen von Hand und ergänzt die Lösungen', async ({ page }) => {
     await insertTask(page, 'numberWall');
-    await page.locator('.properties').getByLabel('Modus').selectOption('manual');
+    await chooseProperty(page.locator('.properties'), 'Modus', 'manual');
     await page.locator('.item-task').first().dblclick();
 
     const inputs = page.locator('.ab-task-input');
@@ -191,8 +191,7 @@ test.describe('3.4 Lösungsblatt', () => {
     await signInWithDocument(page);
     const kinds = ['operations', 'numberWall', 'numberHouse'];
     for (const [index, kind] of kinds.entries()) {
-      await page.getByLabel('Aufgabenart für neue Felder').selectOption(kind);
-      await insertFromToolbar(page, 'Aufgabe');
+      await insertFromToolbar(page, 'Aufgabe', kind);
       await expect(page.locator('.item-task')).toHaveCount(index + 1);
       await setShape(page, 'Y', 20 + index * 60);
     }

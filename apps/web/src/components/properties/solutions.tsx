@@ -40,6 +40,12 @@ export function SolutionTextProperties({ item }: { item: SolutionTextItem }) {
         />
       </label>
 
+      <Checkbox
+        label="Groß- und Kleinschreibung beachten"
+        checked={item.caseSensitive === true}
+        onChange={(value) => set('caseSensitive', value)}
+      />
+
       <label className="field">
         <span>Ablenker (mit Komma getrennt)</span>
         <input

@@ -3,8 +3,8 @@ import { documentFromStarter, STARTER_TEMPLATES } from './starters.js';
 import { parseDocument } from './validate.js';
 
 describe('Startvorlagen', () => {
-  it('liefert sechs Vorlagen mit eindeutigen Kennungen', () => {
-    expect(STARTER_TEMPLATES).toHaveLength(6);
+  it('liefert neun Vorlagen mit eindeutigen Kennungen', () => {
+    expect(STARTER_TEMPLATES).toHaveLength(9);
     const ids = STARTER_TEMPLATES.map((template) => template.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

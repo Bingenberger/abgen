@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Gemeinsamer Renderer und Geometrie für Editor, PDF und Player",
+  "description": "Gemeinsamer Renderer und Geometrie f\u00fcr Editor, PDF und Player",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./styles": {
+      "types": "./dist/styles.d.ts",
+      "default": "./dist/styles.js"
     }
   },
   "main": "./dist/index.js",

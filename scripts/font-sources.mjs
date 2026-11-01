@@ -17,6 +17,16 @@ const googleFont = (dir, files, license = 'OFL.txt') => ({
 });
 
 export const FONT_SOURCES = {
+  grundschrift: {
+    license: {
+      name: 'LICENSE.txt',
+      url: 'https://raw.githubusercontent.com/christianurff/grundschrift/0545c85000d24fef9eb939832dc8427afad8ad5d/LICENSE.md',
+    },
+    files: {
+      'Grundschrift-Regular.otf':
+        'https://raw.githubusercontent.com/christianurff/grundschrift/0545c85000d24fef9eb939832dc8427afad8ad5d/Grundschrift-Regular.otf',
+    },
+  },
   'playwrite-de-va': {
     ...googleFont('playwritedeva', ['PlaywriteDEVA[wght].ttf']),
     extra: googleFont('playwritedevaguides', ['PlaywriteDEVAGuides-Regular.ttf']),
@@ -63,7 +73,7 @@ export const FONT_SOURCES = {
  * prüfen bzw. Datei vom Auftraggeber erhalten.
  */
 export const MANUAL_FONTS = {
-  grundschrift: 'https://www.christian-urff.de/ (CC BY 3.0, Namensnennung nötig)',
   'gruschudru-basic': 'Datei und OFL.txt stellt der Auftraggeber bereit',
-  'fibel-nord': 'https://www.peter-wiegel.de/FibelNord.html (Lizenz an der Quelle prüfen)',
+  'fibel-nord':
+    'https://www.peter-wiegel.de/Fonts/FibelNordTT.zip (eingebunden; Zuordnung siehe assets/fonts/fibel-nord/SOURCE.txt)',
 };

@@ -5,7 +5,7 @@
  * ein Blatt auch ohne Netz weitergelöst werden kann. Gespeichert wird nur,
  * was ohnehin im Browser liegt – keine Konten, keine Namen.
  */
-const CACHE = 'abgen-v1';
+const CACHE = 'abgen-v2';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -33,6 +33,23 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Nach einem Deployment die neue HTML-Datei mit ihren aktuellen Chunk-Namen laden.
+  // Offline bleibt der zuletzt geladene Programmeinstieg verfügbar.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            void caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match('/index.html').then((hit) => hit ?? Response.error())),
+    );
+    return;
+  }
 
   // Blätter, Schriften und Bilder: erst Netz, dann Cache.
   const cacheable =

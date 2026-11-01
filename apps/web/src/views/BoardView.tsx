@@ -34,6 +34,8 @@ export function BoardView({ documentId, token }: BoardViewProps) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [moved, setMoved] = useState<Record<string, Placement>>({});
   const [scale, setScale] = useState(1);
+  const [focusedId, setFocusedId] = useState('');
+  const focused = document_?.pages[pageIndex]?.items.find((item) => item.id === focusedId);
   const stage = useRef<HTMLDivElement | null>(null);
   const drag = useRef<{ id: string; x: number; y: number; start: Placement } | null>(null);
 
@@ -58,14 +60,14 @@ export function BoardView({ documentId, token }: BoardViewProps) {
   const fit = useCallback(() => {
     const element = stage.current;
     if (!element || !document_) return;
-    const sheet = sheetSize(document_.setup);
+    const sheet = focused ?? sheetSize(document_.setup);
     const box = element.getBoundingClientRect();
     const next = Math.min(
       box.width / ((sheet.width / 25.4) * 96),
       box.height / ((sheet.height / 25.4) * 96),
     );
     setScale(Number.isFinite(next) && next > 0 ? next : 1);
-  }, [document_]);
+  }, [document_, focused]);
 
   useEffect(() => {
     fit();
@@ -130,6 +132,7 @@ export function BoardView({ documentId, token }: BoardViewProps) {
     setMoved({});
     setShowSolutions(false);
     setVariantIndex(0);
+    setFocusedId('');
   };
 
   const fullscreen = () => {
@@ -184,6 +187,23 @@ export function BoardView({ documentId, token }: BoardViewProps) {
             <option value="4:3">4 : 3</option>
           </select>
         </label>
+        <label className="field">
+          <span className="visually-hidden">Aufgabe groß zeigen</span>
+          <select
+            aria-label="Aufgabe groß zeigen"
+            value={focusedId}
+            onChange={(event) => setFocusedId(event.target.value)}
+          >
+            <option value="">Ganzes Blatt</option>
+            {shown.pages[pageIndex]?.items
+              .filter((item) => !item.hidden?.board)
+              .map((item, index) => (
+                <option key={item.id} value={item.id}>
+                  Feld {index + 1} groß zeigen
+                </option>
+              ))}
+          </select>
+        </label>
         <button type="button" onClick={fullscreen}>
           Vollbild
         </button>
@@ -200,40 +220,62 @@ export function BoardView({ documentId, token }: BoardViewProps) {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
-          <PageView
-            document={shown}
-            pageIndex={pageIndex}
-            mode={showSolutions ? 'solution' : 'board'}
-            assetUrl={(id) => assetUrl(shown.assets[id])}
-            renderItem={(item, context) => {
-              if (!visible(item)) return null;
-              const placement = moved[item.id];
-              return (
-                <div
-                  key={item.id}
-                  className={item.board?.movable ? 'board-item is-movable' : 'board-item'}
-                  data-item-id={item.id}
-                  style={{
-                    position: 'absolute',
-                    left: `${item.x}mm`,
-                    top: `${item.y}mm`,
-                    width: `${item.width}mm`,
-                    height: `${item.height}mm`,
-                    transform: [
-                      placement ? `translate(${placement.dx}px, ${placement.dy}px)` : '',
-                      item.rotation ? `rotate(${item.rotation}deg)` : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' '),
-                  }}
-                  onPointerDown={(event) => startDrag(event, item)}
-                  onClick={() => toggle(item)}
-                >
-                  <FieldContent item={item} context={context} />
-                </div>
-              );
-            }}
-          />
+          {focused ? (
+            <div
+              style={{
+                width: `${focused.width}mm`,
+                height: `${focused.height}mm`,
+                background: 'white',
+              }}
+            >
+              <FieldContent
+                item={
+                  shown.pages[pageIndex]?.items.find((item) => item.id === focusedId) ?? focused
+                }
+                context={{
+                  document: shown,
+                  pageIndex,
+                  mode: showSolutions ? 'solution' : 'board',
+                  assetUrl: (id) => assetUrl(shown.assets[id]),
+                }}
+              />
+            </div>
+          ) : (
+            <PageView
+              document={shown}
+              pageIndex={pageIndex}
+              mode={showSolutions ? 'solution' : 'board'}
+              assetUrl={(id) => assetUrl(shown.assets[id])}
+              renderItem={(item, context) => {
+                if (!visible(item)) return null;
+                const placement = moved[item.id];
+                return (
+                  <div
+                    key={item.id}
+                    className={item.board?.movable ? 'board-item is-movable' : 'board-item'}
+                    data-item-id={item.id}
+                    style={{
+                      position: 'absolute',
+                      left: `${item.x}mm`,
+                      top: `${item.y}mm`,
+                      width: `${item.width}mm`,
+                      height: `${item.height}mm`,
+                      transform: [
+                        placement ? `translate(${placement.dx}px, ${placement.dy}px)` : '',
+                        item.rotation ? `rotate(${item.rotation}deg)` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' '),
+                    }}
+                    onPointerDown={(event) => startDrag(event, item)}
+                    onClick={() => toggle(item)}
+                  >
+                    <FieldContent item={item} context={context} />
+                  </div>
+                );
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

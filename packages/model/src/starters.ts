@@ -1,6 +1,7 @@
 import { newId } from './common.js';
 import { createDocument, defaultFrame, type NewDocumentOptions } from './factory.js';
 import type { Item, TableCell } from './items.js';
+import type { TaskConfig, TaskKind } from './task.js';
 import { emptyRichText } from './text.js';
 import type { WorksheetDocument } from './document.js';
 
@@ -19,7 +20,7 @@ export interface StarterTemplate {
 }
 
 function base(x: number, y: number, width: number, height: number) {
-  return { id: newId(), x, y, width, height, rotation: 0, locked: false };
+  return { id: newId(), x, y: y + 12, width, height, rotation: 0, locked: false };
 }
 
 function text(
@@ -91,6 +92,37 @@ function card(x: number, y: number, width: number, height: number): Item {
   };
 }
 
+function task(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  kind: TaskKind,
+  config: TaskConfig,
+): Item {
+  return {
+    ...base(x, y, width, height),
+    type: 'task',
+    kind,
+    mode: 'generated',
+    config,
+    generator: { version: `${kind}@1.0.0`, reseed: 0 },
+    resolved: [],
+    display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+  };
+}
+function answer(x: number, y: number, solution: string, accept: string[] = []): Item {
+  return {
+    ...base(x, y, 100, 10),
+    type: 'solutionText',
+    answer: solution,
+    accept,
+    distractors: [],
+    frame: 'underline',
+    equalWidthOnPage: true,
+  };
+}
+
 /** Setzt die Felder auf ein frisches Dokument. */
 function sheet(options: NewDocumentOptions, items: Item[]): WorksheetDocument {
   const document = createDocument(options);
@@ -99,6 +131,114 @@ function sheet(options: NewDocumentOptions, items: Item[]): WorksheetDocument {
 }
 
 export const STARTER_TEMPLATES: StarterTemplate[] = [
+  {
+    id: 'zehneruebergang-20',
+    title: 'Über den Zehner bis 20',
+    category: 'Mathematik',
+    description: 'Zehnerübergang mit Beispiel, Zerlegungshilfe und Entdeckerfrage. Klasse 1/2.',
+    build: (options = {}) =>
+      sheet({ title: 'Über den Zehner bis 20', ...options }, [
+        text(0, 0, 180, 12, 'Rechne über die 10.', 18),
+        text(
+          0,
+          15,
+          180,
+          24,
+          'Beispiel: 8 + 5 = 13. Zerlege 5 in 2 und 3. Erst 8 + 2 = 10, dann 10 + 3 = 13.',
+          14,
+        ),
+        text(0, 43, 180, 10, 'Zerlege die zweite Zahl. Rechne dann aus.', 14),
+        task(0, 57, 170, 90, 'decomposition', {
+          range: { min: 1, max: 20 },
+          taskType: 'steps',
+          crossing: 10,
+          count: 4,
+          operation: 'add',
+        }),
+        text(
+          0,
+          155,
+          180,
+          20,
+          'Entdecke: Erfinde zwei weitere Aufgaben mit dem Ergebnis 13. Erkläre deinen Rechenweg.',
+          14,
+        ),
+        lined(0, 181, 180, 52, 2),
+      ]),
+  },
+  {
+    id: 'uhrzeiten-lesen',
+    title: 'Uhrzeiten lesen',
+    category: 'Mathematik',
+    description: 'Ganze und halbe Stunden mit Einführung und passenden Antwortfeldern. Klasse 2.',
+    build: (options = {}) =>
+      sheet({ title: 'Uhrzeiten lesen', ...options }, [
+        text(0, 0, 180, 12, 'Wie spät ist es?', 18),
+        text(
+          0,
+          16,
+          180,
+          24,
+          'Der kurze Zeiger zeigt die Stunde. Der lange Zeiger zeigt die Minuten. Schreibe zum Beispiel 3:00 oder 3:30.',
+          14,
+        ),
+        task(0, 45, 165, 60, 'clock', {
+          range: { min: 0, max: 12 },
+          taskType: 'read',
+          given: 'hands',
+          restrict: 'full',
+          twoTimes: true,
+        }),
+        task(0, 113, 165, 60, 'clock', {
+          range: { min: 0, max: 12 },
+          taskType: 'read',
+          given: 'hands',
+          restrict: 'half',
+          twoTimes: true,
+        }),
+        text(
+          0,
+          182,
+          180,
+          22,
+          'Erzähle: Um wie viel Uhr beginnt dein Schultag? Zeichne eine passende Uhr.',
+          14,
+        ),
+        lined(0, 210, 180, 36, 2),
+      ]),
+  },
+  {
+    id: 'lesen-regen',
+    title: 'Lesen und verstehen: Im Regen',
+    category: 'Deutsch',
+    description:
+      'Kurzer Lesetext mit zwei überprüfbaren Fragen und einer offenen Erzählaufgabe. Klasse 1/2.',
+    build: (options = {}) =>
+      sheet({ title: 'Im Regen', ...options }, [
+        text(0, 0, 180, 12, 'Lies die Geschichte.', 18),
+        text(
+          0,
+          17,
+          180,
+          40,
+          'Mia geht mit ihrem Hund in den Park. Es regnet. Mia hat einen roten Schirm. Der Hund springt in eine Pfütze. Mia lacht.',
+          16,
+        ),
+        text(0, 65, 180, 12, 'Welche Farbe hat Mias Schirm?', 14),
+        answer(0, 80, 'rot', ['Rot', 'einen roten Schirm', 'roten']),
+        text(0, 103, 180, 12, 'Wohin geht Mia mit dem Hund?', 14),
+        answer(0, 118, 'in den Park', ['Park', 'den Park']),
+        text(
+          0,
+          143,
+          180,
+          25,
+          'Erzähle oder schreibe: Was könnte als Nächstes passieren? Für diese Frage gibt es viele gute Ideen.',
+          14,
+        ),
+        lined(0, 176, 180, 65, 2),
+      ]),
+  },
   {
     id: 'leeres-a4',
     title: 'Leeres A4',
@@ -113,7 +253,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     description: 'Überschrift, Rechenpäckchen, Zahlenmauer und Zahlenhaus.',
     build: (options = {}) =>
       sheet({ title: 'Mathe-Übungsblatt', ...options }, [
-        text(0, 0, 180, 10, 'Rechne und male die Lösungen aus.', 16),
+        text(0, 0, 180, 10, 'Rechne. Schreibe die fehlenden Zahlen auf.', 16),
         {
           ...base(0, 16, 60, 60),
           type: 'task',
@@ -150,10 +290,10 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     id: 'lineaturblatt',
     title: 'Lineaturblatt',
     category: 'Deutsch',
-    description: 'Schreiblineatur Klasse 1 über das ganze Blatt.',
+    description: 'Wörter zum Abschreiben mit Schreiblineatur für Klasse 1.',
     build: (options = {}) =>
       sheet({ title: 'Lineaturblatt', ...options }, [
-        text(0, 0, 180, 10, 'Schreibe die Wörter ab.', 16),
+        text(0, 0, 180, 10, 'Schreibe ab: Mama · Oma · Lama', 16),
         lined(0, 14, 180, 60, 1),
         lined(0, 80, 180, 60, 1),
         lined(0, 146, 180, 60, 1),

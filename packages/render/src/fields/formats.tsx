@@ -2,6 +2,7 @@ import type { Cell, PictogramItem, TaskItem } from '@abgen/model';
 import { formatCents, PLACE_NAMES } from '@abgen/generators';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
 import { cellLook, cellMap, TaskCell } from './task.js';
+import { PhonicsPicture } from './phonicsPictures.js';
 
 /**
  * Neue Formate (Phase 8.2): Stellenwerttafel, Rechengeld, Mehrsystemblöcke,
@@ -94,11 +95,19 @@ export function MoneyField({ item, context }: FieldProps) {
           .filter((cell) => new RegExp(`^${row}\\.c\\d+$`, 'u').test(cell.slot))
           .sort((a, b) => a.slot.localeCompare(b.slot));
         const amount = cells.get(`${row}.amount`);
+        const pay = amount?.role === 'given';
         return (
           <p className="ab-money-row" key={row}>
-            <span className="ab-money-amount" style={{ color: ink(amount, context) }}>
+            <span
+              data-slot={!pay ? amount?.slot : undefined}
+              className="ab-money-amount"
+              style={{ color: ink(amount, context) }}
+            >
               {text(amount, context) || '____'}
             </span>
+            {pay && context.mode === 'digital' ? (
+              <span data-slot={amount?.slot} className="ab-payment-slot" />
+            ) : null}
             <span className="ab-money-pieces">
               {pieces.map((piece) =>
                 piece.role === 'solution' && !showsSolution(context) ? null : (
@@ -112,6 +121,7 @@ export function MoneyField({ item, context }: FieldProps) {
                 ),
               )}
             </span>
+            {pay && context.mode === 'print' ? <span>Bezahle: ____________________</span> : null}
           </p>
         );
       })}
@@ -151,7 +161,19 @@ export function BaseTenField({ item, context }: FieldProps) {
               {blocks(visible('tens'), 'tens')}
               {blocks(visible('ones'), 'ones')}
             </span>
-            <span style={{ color: ink(number, context) }}>{text(number, context) || '____'}</span>
+            <span data-slot={number?.slot} style={{ color: ink(number, context) }}>
+              {text(number, context) || '____'}
+            </span>
+            {context.mode === 'digital' && number?.role === 'given' ? (
+              <span className="ab-clock-inputs">
+                {(['thousands', 'hundreds', 'tens', 'ones'] as const).map((name, index) => (
+                  <label key={name}>
+                    {['T', 'H', 'Z', 'E'][index]}
+                    <span data-slot={`${row}.${name}`} />
+                  </label>
+                ))}
+              </span>
+            ) : null}
           </p>
         );
       })}
@@ -175,7 +197,7 @@ export function TrueFalseField({ item, context }: FieldProps) {
         return (
           <p className="ab-truefalse-row" key={row}>
             <span>{text(cells.get(`${row}.text`), context)}</span>
-            <span className="ab-choice-boxes">
+            <span data-slot={answer?.slot} className="ab-choice-boxes">
               <span className={shown === 'richtig' ? 'ab-box is-marked' : 'ab-box'}>
                 {shown === 'richtig' ? '✓' : ''}
               </span>
@@ -206,7 +228,10 @@ export function MultipleChoiceField({ item, context }: FieldProps) {
         return (
           <p className="ab-choice-row" key={row}>
             <span className="ab-choice-question">{text(cells.get(`${row}.text`), context)}</span>
-            {options.map((option) => {
+            {context.mode === 'digital' ? (
+              <span data-slot={`${row}.answer`} className="ab-digital-choice-slot" />
+            ) : null}
+            {(context.mode === 'digital' ? [] : options).map((option) => {
               const marked = answer !== '' && String(option.value) === answer;
               return (
                 <span className="ab-choice-option" key={option.slot}>
@@ -246,26 +271,34 @@ export function MatchingField({ item, context }: FieldProps) {
           <li key={cell.slot}>{String(cell.value)}</li>
         ))}
       </ul>
-      <svg className="ab-matching-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {showsSolution(context)
-          ? matches.map((match) => {
-              const from = Number(match.slot.replace('match', ''));
-              const to = Number(match.value);
-              return (
-                <line
-                  key={match.slot}
-                  x1={2}
-                  y1={rowHeight * (from + 0.5)}
-                  x2={98}
-                  y2={rowHeight * (to + 0.5)}
-                  stroke={solutionColor}
-                  strokeWidth={0.8}
-                  vectorEffect="non-scaling-stroke"
-                />
-              );
-            })
-          : null}
-      </svg>
+      {context.mode === 'digital' ? (
+        <div className="ab-matching-answers">
+          {left.map((cell) => (
+            <span key={cell.slot} data-slot={`match${cell.slot.slice(1)}`} />
+          ))}
+        </div>
+      ) : (
+        <svg className="ab-matching-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {showsSolution(context)
+            ? matches.map((match) => {
+                const from = Number(match.slot.replace('match', ''));
+                const to = Number(match.value);
+                return (
+                  <line
+                    key={match.slot}
+                    x1={2}
+                    y1={rowHeight * (from + 0.5)}
+                    x2={98}
+                    y2={rowHeight * (to + 0.5)}
+                    stroke={solutionColor}
+                    strokeWidth={0.8}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                );
+              })
+            : null}
+        </svg>
+      )}
       <ul className="ab-matching-side">
         {right.map((cell) => (
           <li key={cell.slot}>{String(cell.value)}</li>
@@ -296,7 +329,7 @@ export function CrosswordField({ item, context }: FieldProps) {
           const number = cells.get(`n${row}_${col}`);
           if (!letter) return <span key={index} className="ab-crossword-cell is-empty" />;
           return (
-            <span key={index} className="ab-crossword-cell">
+            <span key={index} data-slot={letter.slot} className="ab-crossword-cell">
               {number ? <span className="ab-crossword-number">{String(number.value)}</span> : null}
               <span style={{ color: ink(letter, context) }}>{text(letter, context)}</span>
             </span>
@@ -335,7 +368,7 @@ export function SyllablePuzzleField({ item, context }: FieldProps) {
       </p>
       <ol className="ab-syllable-words">
         {words.map((cell) => (
-          <li key={cell.slot} style={{ color: ink(cell, context) }}>
+          <li data-slot={cell.slot} key={cell.slot} style={{ color: ink(cell, context) }}>
             {text(cell, context) || ' '}
           </li>
         ))}
@@ -359,8 +392,12 @@ export function PhonicsTableField({ item, context }: FieldProps) {
         const index = entry.slot.split('.')[0]!;
         return (
           <span className="ab-phonics-cell" key={entry.slot}>
-            <strong>{String(entry.value)}</strong>
+            <strong>
+              {String(entry.value)} {String(entry.value).toLocaleLowerCase('de-DE')}
+            </strong>
+            <PhonicsPicture word={String(cells.get(`${index}.word`)?.value ?? '')} />
             <span>{text(cells.get(`${index}.word`), context)}</span>
+            {entry.value === 'Ch' ? <small>ch am Wortende</small> : null}
           </span>
         );
       })}

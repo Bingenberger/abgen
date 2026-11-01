@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent as ReactDragEvent, WheelEvent as ReactWheelEvent } from 'react';
 import {
   contentBox,
@@ -22,22 +22,30 @@ import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
 import { ItemView } from './ItemView.js';
 import { matchesLevel } from '@abgen/render';
-import { TextEditor, type EditableTextItem } from './TextEditor.js';
+import type { EditableTextItem } from './TextEditor.js';
 import { TaskEditor } from './TaskEditor.js';
-import { TableOverlay } from './TableOverlay.js';
+
 import { GridOverlay } from './GridOverlay.js';
 import { SelectionOverlay } from './SelectionOverlay.js';
 import { GuideOverlay } from './GuideOverlay.js';
 import { ContextMenu } from './ContextMenu.js';
 
+const TextEditor = lazy(() =>
+  import('./TextEditor.js').then((module) => ({ default: module.TextEditor })),
+);
+const TableOverlay = lazy(() =>
+  import('./TableOverlay.js').then((module) => ({ default: module.TableOverlay })),
+);
+
 export interface CanvasProps {
+  onOpenCatalog?(type: 'shape' | 'task' | 'grid'): void;
   onInteractionReady?(interaction: { itemsUnderPointer(): string[] }): void;
   /** Meldet den Texteditor, damit die Werkzeuge ihn bedienen können. */
   onTextEditor?(editor: unknown): void;
 }
 
 /** Zeichenfläche mit allen Seiten untereinander, Zoom und Zeigerbedienung. */
-export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
+export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: CanvasProps) {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const selectedIds = useSelectionStore((state) => state.ids);
@@ -156,7 +164,7 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
       }}
       aria-label="Zeichenfläche"
     >
-      <div className="canvas-pages" style={{ transform: `scale(${zoom})` }}>
+      <div className="canvas-pages" style={{ zoom }}>
         {document_.pages.map((page, index) => (
           <div
             key={page.id}
@@ -222,12 +230,14 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                       /* Klicks im Texteditor dürfen die Auswahl nicht aufheben. */
                       onPointerDown={(event) => event.stopPropagation()}
                     >
-                      <TextEditor
-                        item={item as EditableTextItem}
-                        context={contextFor(index)}
-                        onReady={(instance) => onTextEditor?.(instance)}
-                        onFinish={stopEditing}
-                      />
+                      <Suspense fallback={<span className="hint">Texteditor wird geladen …</span>}>
+                        <TextEditor
+                          item={item as EditableTextItem}
+                          context={contextFor(index)}
+                          onReady={(instance) => onTextEditor?.(instance)}
+                          onFinish={stopEditing}
+                        />
+                      </Suspense>
                     </div>
                   ) : (
                     <ItemView
@@ -278,7 +288,9 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
                     .filter((item) => item.type === 'table' && selectedIds.includes(item.id))
                     .map((item) => (
                       <div key={`tbl-${item.id}`} style={itemStyle(item)} className="table-layer">
-                        <TableOverlay item={item as TableItemType} context={contextFor(index)} />
+                        <Suspense fallback={null}>
+                          <TableOverlay item={item as TableItemType} context={contextFor(index)} />
+                        </Suspense>
                       </div>
                     ))
                 : null}
@@ -299,7 +311,14 @@ export function Canvas({ onInteractionReady, onTextEditor }: CanvasProps) {
         ))}
       </div>
 
-      {menu ? <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} /> : null}
+      {menu ? (
+        <ContextMenu
+          x={menu.x}
+          y={menu.y}
+          {...(onOpenCatalog ? { onOpenCatalog } : {})}
+          onClose={() => setMenu(null)}
+        />
+      ) : null}
     </div>
   );
 }

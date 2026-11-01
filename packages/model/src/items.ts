@@ -362,6 +362,7 @@ export const solutionTextItemSchema = z.object({
   type: z.literal('solutionText'),
   answer: z.string(),
   accept: z.array(z.string()).optional(),
+  caseSensitive: z.boolean().optional(),
   distractors: z.array(z.string()).default([]),
   frame: z.enum(['underline', 'box', 'none']),
   equalWidthOnPage: z.boolean(),

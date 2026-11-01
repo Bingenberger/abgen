@@ -62,6 +62,16 @@ export interface SubmissionSummary {
   attempts: Record<string, number>;
   completed: boolean;
   completedAt: string | null;
+  currentRevision?: number;
+  correct?: number | null;
+  total?: number | null;
+  details?: {
+    label: string;
+    page: number;
+    answer: string | number | boolean | null;
+    correct: boolean;
+    attempts: number;
+  }[];
 }
 
 export interface UserDictionary {
@@ -84,6 +94,7 @@ export interface PrintOptions {
   mode: 'worksheet' | 'solution' | 'both';
   variants: number;
   reroll: boolean;
+  jobSeed?: number;
   bleed: boolean;
   /** Niveau-Variante (Phase 8.2); ohne Angabe alle Felder. */
   level?: 'basic' | 'standard' | 'advanced' | undefined;

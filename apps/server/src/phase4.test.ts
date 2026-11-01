@@ -103,7 +103,7 @@ describe('4.1/4.2 PDF-Druck', () => {
     const response = await app.inject({
       method: 'POST',
       url: `/api/documents/${id}/pdf`,
-      payload: { mode: 'both', variants: 3, reroll: true, bleed: true },
+      payload: { mode: 'both', variants: 3, reroll: true, jobSeed: 4711, bleed: true },
       ...auth(),
     });
 
@@ -117,7 +117,7 @@ describe('4.1/4.2 PDF-Druck', () => {
       variants: 3,
       bleed: true,
     });
-    expect(renderCalls[0]!.body.jobSeed).not.toBe(0);
+    expect(renderCalls[0]!.body.jobSeed).toBe(4711);
   });
 
   it('druckt ohne „neu würfeln“ das gespeicherte Blatt', async () => {
@@ -200,7 +200,7 @@ describe('4.3 Vorlagen', () => {
     const response = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
     expect(response.statusCode).toBe(200);
     const { templates } = response.json() as { templates: { id: string; builtIn: boolean }[] };
-    expect(templates.filter((template) => template.builtIn)).toHaveLength(6);
+    expect(templates.filter((template) => template.builtIn)).toHaveLength(9);
     expect(templates.map((template) => template.id)).toContain('mathe-uebungsblatt');
   });
 
@@ -490,7 +490,49 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
       submissions: { pseudonymId: string; completed: boolean }[];
     };
     expect(submissions).toHaveLength(1);
-    expect(submissions[0]).toMatchObject({ pseudonymId: 'Hase-7', completed: true });
+    // Das Beispielblatt enthält keine bewertbaren Ziele: Ein Client darf keinen Abschluss erfinden.
+    expect(submissions[0]).toMatchObject({ pseudonymId: 'Hase-7', completed: false });
+  });
+
+  it('prüft den Abschluss über alle Seiten und weist veraltete Fassungen zurück', async () => {
+    const document = exampleDocument();
+    const item = (id: string, answer: string) => ({
+      id,
+      type: 'solutionText' as const,
+      x: 0,
+      y: 20,
+      width: 40,
+      height: 10,
+      rotation: 0,
+      locked: false,
+      answer,
+      distractors: [],
+      frame: 'box' as const,
+      equalWidthOnPage: false,
+    });
+    document.pages = [
+      { id: 'p1', guides: [], items: [item('a', '3')] },
+      { id: 'p2', guides: [], items: [item('b', '4')] },
+    ];
+    const id = await createDocument(document);
+    const created = await app.inject({
+      method: 'POST',
+      url: `/api/documents/${id}/play-code`,
+      payload: { collectResults: true },
+      ...auth(),
+    });
+    const { code } = created.json() as { code: string };
+    const submit = (answers: Record<string, string>, revision = 1) =>
+      app.inject({
+        method: 'POST',
+        url: `/api/play/${code}/submission`,
+        payload: { pseudonymId: 'Hase-7', answers, completed: true, documentRevision: revision },
+      });
+    const first = await submit({ a: '3' });
+    expect(first.json()).toMatchObject({ completed: false });
+    const both = await submit({ a: '3', b: '4' });
+    expect(both.json()).toMatchObject({ completed: true });
+    expect((await submit({ a: '3', b: '4' }, 999)).statusCode).toBe(409);
   });
 
   it('sammelt nur, wenn die Lehrkraft es möchte', async () => {

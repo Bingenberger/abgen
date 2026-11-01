@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { TaskItem } from '@abgen/model';
 import {
   cellLook,
@@ -29,6 +30,7 @@ export function TaskEditor({ item, context }: TaskEditorProps) {
   const layout = taskLayout(item);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const { styles, setup } = context.document;
+  if (layout.rows.length === 0) return <TaskCellDialog item={item} onClose={stopEditing} />;
 
   let index = -1;
 
@@ -122,5 +124,54 @@ export function TaskEditor({ item, context }: TaskEditorProps) {
         ))}
       </div>
     </div>
+  );
+}
+
+function TaskCellDialog({ item, onClose }: { item: TaskItem; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  return createPortal(
+    <dialog
+      ref={dialog}
+      className="help-dialog"
+      aria-label="Aufgabenzellen bearbeiten"
+      onClose={onClose}
+    >
+      <header>
+        <h2>Aufgabenzellen bearbeiten</h2>
+        <button type="button" aria-label="Schließen" onClick={onClose}>
+          ×
+        </button>
+      </header>
+      <p>
+        Vorgaben und Lösungen bearbeiten. Die Lösungen dieser Aufgabenart werden bei eigenen
+        Änderungen nicht automatisch neu berechnet.
+      </p>
+      <div className="task-cell-list">
+        {item.resolved.map((cell, index) => (
+          <label className="field" key={cell.slot}>
+            <span>
+              Zelle {index + 1} · {cell.role === 'solution' ? 'Lösung' : 'Vorgabe'}
+            </span>
+            <input
+              aria-label={`Zelle ${index + 1}`}
+              value={String(cell.value ?? '')}
+              onChange={(event) => setTaskCell(item.id, cell.slot, event.target.value)}
+            />
+            <button type="button" onClick={() => toggleCellRole(item.id, cell.slot)}>
+              Als {cell.role === 'solution' ? 'Vorgabe' : 'Lücke'}
+            </button>
+          </label>
+        ))}
+      </div>
+      <footer>
+        <button type="button" onClick={onClose}>
+          Fertig
+        </button>
+      </footer>
+    </dialog>,
+    document.body,
   );
 }

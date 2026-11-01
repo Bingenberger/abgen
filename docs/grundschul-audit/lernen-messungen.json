@@ -1,0 +1,40 @@
+{
+  "submissions": {
+    "submissions": [
+      {
+        "pseudonymId": "Hase-7",
+        "documentRevision": 1,
+        "answers": {
+          "antwort-eins": "3"
+        },
+        "attempts": {},
+        "completed": true,
+        "completedAt": "2026-10-26T19:16:44.159Z"
+      }
+    ]
+  },
+  "feedbackAfterReset": "Alles richtig!",
+  "spelling": {
+    "expected": "Hund",
+    "lowercaseAccepted": true
+  },
+  "portrait": {
+    "viewport": 768,
+    "width": 768
+  },
+  "offlineFeedback": "Alles richtig!",
+  "afterReconnect": {
+    "submissions": [
+      {
+        "pseudonymId": "Hase-7",
+        "documentRevision": 1,
+        "answers": {
+          "antwort-eins": "3"
+        },
+        "attempts": {},
+        "completed": true,
+        "completedAt": "2026-10-26T19:16:44.159Z"
+      }
+    ]
+  }
+}

@@ -201,8 +201,27 @@ export function ShareDialog({ open, documentId, onClose }: ShareDialogProps) {
                 <li key={entry.pseudonymId}>
                   <span>
                     {entry.pseudonymId} · {entry.completed ? 'fertig' : 'in Arbeit'} ·{' '}
-                    {Object.keys(entry.answers).length} Antworten
+                    {entry.total !== null && entry.total !== undefined
+                      ? `${entry.correct} von ${entry.total} richtig`
+                      : `${Object.keys(entry.answers).length} Antworten (ältere Fassung)`}
                   </span>
+                  <details>
+                    <summary>Antworten ansehen</summary>
+                    <p>
+                      Fassung {entry.documentRevision}
+                      {entry.completedAt ? ` · Abgeschlossen ${formatDate(entry.completedAt)}` : ''}
+                    </p>
+                    <ul>
+                      {entry.details?.map((detail, index) => (
+                        <li key={index}>
+                          Seite {detail.page} · {detail.label}:{' '}
+                          {String(detail.answer) || 'noch leer'} ·{' '}
+                          {detail.correct ? 'richtig' : 'noch nicht richtig'} · {detail.attempts}{' '}
+                          Fehlversuche
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 </li>
               ))}
             </ul>

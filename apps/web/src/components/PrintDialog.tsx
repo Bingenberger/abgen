@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { api, ApiError, saveBlob, type PrintOptions } from '../api/client.js';
+import { openPrintPreview } from '../api/printPreview.js';
+import { layoutWarnings } from '../api/layoutCheck.js';
+import { api, saveBlob, type PrintOptions } from '../api/client.js';
 
 export interface PrintDialogProps {
   open: boolean;
@@ -17,13 +19,24 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
   const [options, setOptions] = useState<PrintOptions>(DEFAULTS);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const jobSeed = useRef(1);
+  const [warnings, setWarnings] = useState<string[]>([]);
 
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
     if (open && !element.open) element.showModal();
     if (!open && element.open) element.close();
-    if (open) setError(null);
+    if (open) {
+      setError(null);
+      setWarnings([]);
+      void document.fonts.ready.then(() =>
+        requestAnimationFrame(() => {
+          if (element?.open) setWarnings(layoutWarnings());
+        }),
+      );
+      jobSeed.current = Math.floor(Math.random() * 2147483646) + 1;
+    }
   }, [open]);
 
   const patch = (next: Partial<PrintOptions>) => setOptions((current) => ({ ...current, ...next }));
@@ -34,16 +47,21 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
     setError(null);
     try {
       await onBeforePrint?.();
-      saveBlob(await api.printPdf(documentId, options));
+      saveBlob(
+        await api.printPdf(documentId, {
+          ...options,
+          ...(options.reroll ? { jobSeed: jobSeed.current } : {}),
+        }),
+      );
       onClose();
     } catch (cause) {
-      setError(cause instanceof ApiError ? cause.message : 'Das PDF ließ sich nicht erzeugen.');
+      setError(cause instanceof Error ? cause.message : 'Das PDF ließ sich nicht erzeugen.');
     } finally {
       setBusy(false);
     }
   };
 
-  const preview = () => {
+  const preview = async () => {
     if (!documentId) return;
     const params = new URLSearchParams({
       druck: documentId,
@@ -52,7 +70,16 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
     });
     if (options.bleed) params.set('bleed', '1');
     if (options.level) params.set('niveau', options.level);
-    window.open(`/?${params.toString()}`, '_blank', 'noopener');
+    if (options.reroll) params.set('reroll', String(jobSeed.current));
+    setBusy(true);
+    setError(null);
+    try {
+      await openPrintPreview(`/?${params.toString()}`, onBeforePrint);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Die Vorschau ließ sich nicht öffnen.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -65,6 +92,16 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
       </header>
 
       <div className="print-body">
+        {warnings.length ? (
+          <div role="status">
+            <p>Bitte vor dem Drucken prüfen:</p>
+            <ul>
+              {warnings.map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {error ? (
           <p className="error" role="alert">
             {error}
@@ -148,12 +185,14 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
         <p className="hint">
           {options.variants > 1
             ? `Es entstehen ${options.variants} Blätter mit denselben Aufgabenarten, aber anderen Zahlen.`
-            : 'Das Blatt wird genau so gedruckt, wie es im Editor steht.'}
+            : options.reroll
+              ? 'Neue Zahlen für diesen Druck. Vorschau und PDF verwenden dieselben Aufgaben.'
+              : 'Das Blatt wird genau so gedruckt, wie es im Editor steht.'}
         </p>
       </div>
 
       <footer>
-        <button type="button" onClick={preview}>
+        <button type="button" disabled={busy} onClick={() => void preview()}>
           Vorschau
         </button>
         <button type="button" className="primary" disabled={busy} onClick={() => void print()}>

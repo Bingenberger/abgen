@@ -252,7 +252,7 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
     case 'decomposition':
       return { width: 120, height: 45 };
     case 'comparison':
-      return { width: 60, height: 50 };
+      return { width: 60, height: 60 };
     case 'tenFrame':
       return { width: 60, height: 35 };
     case 'magicSquare':
@@ -268,18 +268,18 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
     case 'money':
       return { width: 150, height: 40 };
     case 'baseTenBlocks':
-      return { width: 150, height: 60 };
+      return { width: 150, height: 120 };
     case 'trueFalse':
     case 'multipleChoice':
-      return { width: 150, height: 45 };
+      return { width: 170, height: 70 };
     case 'matching':
       return { width: 120, height: 60 };
     case 'crossword':
-      return { width: 120, height: 140 };
+      return { width: 120, height: 150 };
     case 'syllablePuzzle':
       return { width: 150, height: 50 };
     case 'phonicsTable':
-      return { width: 170, height: 60 };
+      return { width: 170, height: 190 };
     case 'twentyFrame':
       return { width: 90, height: 35 };
     default:

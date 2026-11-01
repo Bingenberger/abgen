@@ -1,20 +1,48 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import {
+  BookOpenIcon,
+  FilesIcon,
+  TextAaIcon,
+  UsersIcon,
+  KeyIcon,
+  SignOutIcon,
+} from '@phosphor-icons/react';
 import type { Differentiation } from '@abgen/model';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
-import { loadPersonalDictionary, useSpellStore } from './state/spellStore.js';
 import { useSelectionStore } from './state/selectionStore.js';
-import { DocumentListView } from './views/DocumentListView.js';
-import { PrintView, type PrintMode } from './views/PrintView.js';
-import { ShareView } from './views/ShareView.js';
-import { PlayerView } from './views/PlayerView.js';
-import { BoardView } from './views/BoardView.js';
-import { AccountsView } from './views/AccountsView.js';
 import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
-import { EditorView } from './views/EditorView.js';
-import { FontsView } from './views/FontsView.js';
-import { LoginView } from './views/LoginView.js';
+
+import type { PrintMode } from './views/PrintView.js';
+
+const DocumentListView = lazy(() =>
+  import('./views/DocumentListView.js').then((module) => ({ default: module.DocumentListView })),
+);
+const PrintView = lazy(() =>
+  import('./views/PrintView.js').then((module) => ({ default: module.PrintView })),
+);
+const ShareView = lazy(() =>
+  import('./views/ShareView.js').then((module) => ({ default: module.ShareView })),
+);
+const PlayerView = lazy(() =>
+  import('./views/PlayerView.js').then((module) => ({ default: module.PlayerView })),
+);
+const BoardView = lazy(() =>
+  import('./views/BoardView.js').then((module) => ({ default: module.BoardView })),
+);
+const AccountsView = lazy(() =>
+  import('./views/AccountsView.js').then((module) => ({ default: module.AccountsView })),
+);
+const EditorView = lazy(() =>
+  import('./views/EditorView.js').then((module) => ({ default: module.EditorView })),
+);
+const FontsView = lazy(() =>
+  import('./views/FontsView.js').then((module) => ({ default: module.FontsView })),
+);
+const LoginView = lazy(() =>
+  import('./views/LoginView.js').then((module) => ({ default: module.LoginView })),
+);
 
 type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften' | 'konten';
 
@@ -102,6 +130,20 @@ export function boardRequest(
 }
 
 export function App() {
+  return (
+    <Suspense
+      fallback={
+        <p className="hint" role="status">
+          Ansicht wird geladen …
+        </p>
+      }
+    >
+      <AppContent />
+    </Suspense>
+  );
+}
+
+function AppContent() {
   const play = playRequest();
   const board = boardRequest();
   const share = shareRequest();
@@ -117,8 +159,12 @@ export function App() {
       const result = await api.getDocument(id);
       useEditorStore.getState().load(result.document, result.id);
       // Rechtschreibprüfung für den Sprachraum des Dokuments vorbereiten.
-      void useSpellStore.getState().load(result.document.setup.locale);
-      void loadPersonalDictionary();
+      void import('./state/spellStore.js')
+        .then(({ useSpellStore, loadPersonalDictionary }) => {
+          void useSpellStore.getState().load(result.document.setup.locale);
+          void loadPersonalDictionary();
+        })
+        .catch(() => undefined);
       useSelectionStore.getState().setPage(0);
       rememberDocument(id);
       setScreen('editor');
@@ -152,19 +198,31 @@ export function App() {
     };
   }, [openDocument, print, share, play, board]);
 
-  const signOut = async () => {
-    await autosave.saveNow().catch(() => undefined);
-    await api.logout().catch(() => undefined);
-    rememberDocument(null);
-    setUser(null);
-    setScreen('anmelden');
+  const navigate = async (target: Screen) => {
+    try {
+      await autosave.saveNow();
+      if (target === 'liste') rememberDocument(null);
+      setError(null);
+      setScreen(target);
+    } catch {
+      setError('Deine Änderungen konnten nicht gespeichert werden. Bitte versuche es erneut.');
+    }
   };
 
-  const toList = () => {
-    void autosave.saveNow();
-    rememberDocument(null);
-    setScreen('liste');
+  const signOut = async () => {
+    try {
+      await autosave.saveNow();
+      await api.logout();
+      rememberDocument(null);
+      setUser(null);
+      setError(null);
+      setScreen('anmelden');
+    } catch {
+      setError('Abmelden fehlgeschlagen. Deine Sitzung bleibt geöffnet. Bitte versuche es erneut.');
+    }
   };
+
+  const toList = () => void navigate('liste');
 
   if (play) {
     return <PlayerView code={play.code} />;
@@ -188,42 +246,65 @@ export function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Arbeitsblatt-Editor</h1>
+        <div className="brand">
+          <span className="brand-mark">
+            <BookOpenIcon size={25} weight="duotone" aria-hidden="true" />
+          </span>
+          <div>
+            <h1>Arbeitsblatt-Editor</h1>
+            <span className="brand-caption">Raum für gute Lernideen</span>
+          </div>
+        </div>
         {user ? (
           <nav aria-label="Ansicht">
             <button
               type="button"
               aria-current={screen === 'liste' || screen === 'editor'}
-              onClick={() => (screen === 'editor' ? undefined : setScreen('liste'))}
+              onClick={() => void navigate('liste')}
             >
-              Arbeitsblätter
+              <FilesIcon size={19} aria-hidden="true" /> Arbeitsblätter
             </button>
             <button
               type="button"
               aria-current={screen === 'schriften'}
-              onClick={() => setScreen('schriften')}
+              onClick={() => void navigate('schriften')}
             >
-              Schriften
+              <TextAaIcon size={19} aria-hidden="true" /> Schriften
             </button>
             {user.role === 'admin' ? (
               <button
                 type="button"
                 aria-current={screen === 'konten'}
-                onClick={() => setScreen('konten')}
+                onClick={() => void navigate('konten')}
               >
-                Konten
+                <UsersIcon size={19} aria-hidden="true" /> Konten
               </button>
             ) : null}
           </nav>
         ) : null}
         {user ? (
           <p className="account">
-            <span>{user.displayName}</span>
-            <button type="button" className="link" onClick={() => setPasswordOpen(true)}>
-              Passwort
+            <span className="account-avatar" aria-hidden="true">
+              {user.displayName.trim().charAt(0).toUpperCase()}
+            </span>
+            <span className="account-name">{user.displayName}</span>
+            <button
+              type="button"
+              className="account-action"
+              title="Passwort ändern"
+              onClick={() => setPasswordOpen(true)}
+            >
+              <KeyIcon size={19} aria-hidden="true" />
+              <span className="visually-hidden">Passwort</span>
             </button>
-            <button type="button" className="link" onClick={() => void signOut()}>
-              Abmelden
+            <button
+              type="button"
+              className="account-action"
+              title="Abmelden"
+              onClick={() => void signOut()}
+            >
+              <SignOutIcon size={19} aria-hidden="true" />
+              <span className="visually-hidden">Abmelden</span>
             </button>
           </p>
         ) : null}
@@ -257,7 +338,7 @@ export function App() {
 
       {screen === 'editor' ? (
         <EditorView
-          onSave={() => void autosave.saveNow()}
+          onSave={autosave.saveNow}
           onClose={toList}
           saveState={autosave.state}
           saveError={autosave.error}

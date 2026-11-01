@@ -1,0 +1,28 @@
+[WebServer] $ tsx watch src/index.ts
+[WebServer] (node:106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:124) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+[WebServer] $ tsx watch src/pdf/index.ts
+[WebServer] (node:175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --host 127.0.0.1 --port 4173 --strictPort
+[WebServer] (node:244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 2 workers
+
+(node:290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:289) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [android-tablet] › e2e/unterricht.spec.ts:12:1 › Leere und beschriebene Lineaturen bleiben beim Laden und Zoomen stabil (2.1s)
+  ✓  3 [android-tablet] › e2e/unterricht.spec.ts:110:1 › Editor, Bildauswahl und Druckvorschau bleiben bedienbar (2.6s)
+  ✓  2 [android-tablet] › e2e/unterricht.spec.ts:58:1 › Unterrichtsvorlagen sind ohne Überlagerung und Beschnitt druckbar (5.5s)
+  ✓  5 [android-tablet] › e2e/unterricht.spec.ts:241:1 › Mehrseitiges Blatt, Kinderwechsel und Offline-Abgabe bleiben eindeutig (2.2s)
+  ✓  4 [android-tablet] › e2e/unterricht.spec.ts:161:1 › Alle 31 Standardformate haben erreichbare digitale Antworten und sind richtig lösbar (29.0s)
+
+  5 passed (39.5s)

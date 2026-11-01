@@ -207,6 +207,7 @@ export function PictogramProperties({ item }: { item: PictogramItem }) {
     <>
       <Select
         label="Symbol"
+        presentation="choices"
         value={item.symbol}
         options={PICTOGRAMS.map((entry) => ({ value: entry.value, label: entry.label }))}
         onChange={(symbol) => {

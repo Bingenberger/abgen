@@ -1,4 +1,11 @@
 import { useEffect, useState } from 'react';
+import {
+  BookOpenIcon,
+  ArrowRightIcon,
+  PencilLineIcon,
+  PrinterIcon,
+  DevicesIcon,
+} from '@phosphor-icons/react';
 import { api, ApiError, type ApiUser } from '../api/client.js';
 
 export interface LoginViewProps {
@@ -56,8 +63,42 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
 
   return (
     <main className="login">
+      <section className="login-story">
+        <span className="eyebrow">FÜR KLEINE KÖPFE. FÜR GROSSE IDEEN.</span>
+        <h2>
+          Mehr Freude
+          <br />
+          am Lernen.
+          <br />
+          <span>Schon beim Gestalten.</span>
+        </h2>
+        <p>
+          Dein Platz für Arbeitsblätter, die neugierig machen. Vom ersten Einfall bis zur fertigen
+          Unterrichtsstunde.
+        </p>
+        <div className="login-features">
+          <span>
+            <PencilLineIcon size={21} aria-hidden="true" /> Frei gestalten
+          </span>
+          <span>
+            <PrinterIcon size={21} aria-hidden="true" /> Schön drucken
+          </span>
+          <span>
+            <DevicesIcon size={21} aria-hidden="true" /> Digital entdecken
+          </span>
+        </div>
+      </section>
       <form onSubmit={submit} aria-label={mode === 'register' ? 'Konto anlegen' : 'Anmelden'}>
+        <span className="login-symbol">
+          <BookOpenIcon size={29} weight="duotone" aria-hidden="true" />
+        </span>
+        <span className="eyebrow">DEIN ARBEITSBEREICH WARTET</span>
         <h2>{mode === 'register' ? 'Konto anlegen' : 'Anmelden'}</h2>
+        <p className="login-subtitle">
+          {mode === 'register'
+            ? 'Ein eigener Zugang für deine Unterrichtsideen.'
+            : 'Schön, dass du da bist. Lass uns etwas gestalten.'}
+        </p>
         {first ? (
           <p className="hint">
             Diese Instanz ist neu. Das erste Konto gehört der Person, die sie betreut.
@@ -106,8 +147,9 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
           </p>
         ) : null}
 
-        <button type="submit" disabled={busy}>
+        <button className="primary" type="submit" disabled={busy}>
           {busy ? 'Bitte warten …' : mode === 'register' ? 'Konto anlegen' : 'Anmelden'}
+          <ArrowRightIcon size={19} aria-hidden="true" />
         </button>
 
         {!first ? (

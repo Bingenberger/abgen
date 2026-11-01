@@ -42,6 +42,7 @@ export interface CommandContext {
   pageCount: number;
   /** Wird vom Editor gesetzt, z. B. um die Hilfe zu öffnen. */
   openHelp?: () => void;
+  openInsertCatalog?: (type: 'shape' | 'task' | 'grid') => void;
   save?: () => void;
   openRevisions?: () => void;
   closeDocument?: () => void;
@@ -290,7 +291,8 @@ export const COMMANDS: Command[] = [
     group: 'einfuegen',
     shortcut: 'Mod+Shift+Q',
     enabled: always,
-    run: () => insertItem('grid'),
+    run: (context) =>
+      context.openInsertCatalog ? context.openInsertCatalog('grid') : insertItem('grid'),
   },
   {
     id: 'insert.table',
@@ -307,7 +309,8 @@ export const COMMANDS: Command[] = [
     shortcut: 'Mod+Shift+F',
     context: true,
     enabled: always,
-    run: () => insertItem('shape'),
+    run: (context) =>
+      context.openInsertCatalog ? context.openInsertCatalog('shape') : insertItem('shape'),
   },
   {
     id: 'insert.task',
@@ -316,7 +319,8 @@ export const COMMANDS: Command[] = [
     shortcut: 'Mod+Shift+R',
     context: true,
     enabled: always,
-    run: () => insertItem('task'),
+    run: (context) =>
+      context.openInsertCatalog ? context.openInsertCatalog('task') : insertItem('task'),
   },
   {
     id: 'insert.numbering',

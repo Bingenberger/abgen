@@ -15,6 +15,7 @@ export const printOptionsSchema = z.object({
   variants: z.coerce.number().int().min(1).max(26).default(1),
   /** Für jeden Druckauftrag neu würfeln statt das gespeicherte Blatt zu drucken. */
   reroll: z.boolean().default(false),
+  jobSeed: z.number().int().min(1).max(2147483647).optional(),
   /** 3 mm Beschnittzugabe für den Profidruck. */
   bleed: z.boolean().default(false),
   /** Freigabe-Link statt Anmeldung (Phase 4.4). */
@@ -105,7 +106,7 @@ export const printRoutes =
           documentId: params.id,
           mode: options.data.mode,
           variants: options.data.variants,
-          jobSeed: options.data.reroll ? Date.now() % 100_000 : 0,
+          jobSeed: options.data.reroll ? (options.data.jobSeed ?? Date.now() % 100_000) : 0,
           bleed: options.data.bleed,
           ...(options.data.level ? { level: options.data.level } : {}),
           token: token.token,

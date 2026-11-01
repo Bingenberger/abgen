@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SolutionTargetWithPage, WorksheetDocument } from '@abgen/model';
 import { targetKey } from '@abgen/model';
 import { attemptsLeft, usePlayerStore } from '../../state/playerStore.js';
+import { assetUrl } from '../../api/assets.js';
 
 /**
  * Eingabefelder über dem Blatt (Phase 7.2). Die Lage misst der Player am
@@ -67,6 +68,11 @@ export function AnswerLayer({
   const settings = usePlayerStore((state) => state.settings);
   const setAnswer = usePlayerStore((state) => state.setAnswer);
   const frame = useRef<number | null>(null);
+  const [imageTarget, setImageTarget] = useState<TargetBox | null>(null);
+  const imageDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (imageTarget) imageDialog.current?.showModal();
+  }, [imageTarget]);
 
   const measure = useCallback(() => {
     const root = sheetRef.current;
@@ -98,7 +104,7 @@ export function AnswerLayer({
         const locked = left === 0 && state !== true;
 
         return (
-          <label
+          <div
             key={box.key}
             className={`player-answer${state === true ? ' is-right' : ''}${
               state === false ? ' is-wrong' : ''
@@ -108,6 +114,7 @@ export function AnswerLayer({
               top: `${box.top}px`,
               width: `${Math.max(box.width, 28)}px`,
               height: `${Math.max(box.height, 24)}px`,
+              fontSize: `${Math.min(22, Math.max(14, box.height * 0.65))}px`,
             }}
             onDragOver={(event) => {
               if (box.target.input === 'typed') return;
@@ -120,25 +127,88 @@ export function AnswerLayer({
               if (dropped) setAnswer(box.key, dropped);
             }}
           >
-            <span className="visually-hidden">
+            <span id={`answer-description-${box.key}`} className="visually-hidden">
               Lösung für {box.target.label || box.target.itemId}
             </span>
-            <input
-              value={value === null || value === undefined ? '' : String(value)}
-              readOnly={box.target.input !== 'typed'}
-              disabled={locked}
-              inputMode={typeof box.target.expected === 'number' ? 'numeric' : 'text'}
-              aria-label={`Lösung ${box.target.slot ?? box.target.itemId}`}
-              onChange={(event) => setAnswer(box.key, event.target.value)}
-            />
+            {box.target.input === 'choice' && typeof box.target.expected === 'object' ? (
+              <button
+                type="button"
+                disabled={locked}
+                aria-label={`Bild wählen: ${box.target.label}`}
+                onClick={() => setImageTarget(box)}
+              >
+                {typeof value === 'string' && document_.assets[value] ? (
+                  <img
+                    alt={document_.assets[value]?.meta.name ?? 'Ausgewähltes Bild'}
+                    src={assetUrl(document_.assets[value])}
+                    style={{ maxWidth: '100%', maxHeight: '100%' }}
+                  />
+                ) : (
+                  'Bild wählen'
+                )}
+              </button>
+            ) : box.target.options ? (
+              <select
+                aria-describedby={`answer-description-${box.key}`}
+                disabled={locked}
+                value={String(value ?? '')}
+                aria-label={`Lösung ${box.target.slot ?? box.target.itemId}`}
+                onChange={(event) => setAnswer(box.key, event.target.value)}
+              >
+                <option value="">Wähle …</option>
+                {box.target.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                value={value === null || value === undefined ? '' : String(value)}
+                disabled={locked}
+                inputMode={typeof box.target.expected === 'number' ? 'decimal' : 'text'}
+                aria-label={`Lösung ${box.target.slot ?? box.target.itemId}`}
+                aria-describedby={`answer-description-${box.key}`}
+                title={box.target.label}
+                placeholder={box.target.format === 'payment' ? 'z. B. 2 € + 50 ct' : undefined}
+                onChange={(event) => setAnswer(box.key, event.target.value)}
+                onFocus={() => {
+                  sheetRef.current?.setAttribute('data-active-answer', box.key);
+                }}
+              />
+            )}
             {state === true ? <span className="player-mark">✓</span> : null}
             {state === false ? <span className="player-mark">✗</span> : null}
-          </label>
+          </div>
         );
       })}
       {/* Nur zur Kontrolle im Test: Wie viele Felder stehen bereit? */}
       <span hidden data-answer-count={boxes.length} />
       <span hidden data-document={document_.id} />
+      {imageTarget ? (
+        <dialog
+          ref={imageDialog}
+          onClose={() => setImageTarget(null)}
+          className="player-image-picker"
+          aria-label="Bild auswählen"
+        >
+          <button type="button" autoFocus onClick={() => setImageTarget(null)}>
+            Schließen
+          </button>
+          {imageTarget.target.options?.map((option) => (
+            <button
+              type="button"
+              key={option.value}
+              onClick={() => {
+                setAnswer(imageTarget.key, option.value);
+                setImageTarget(null);
+              }}
+            >
+              <img src={assetUrl(document_.assets[option.value])} alt={option.label} />
+            </button>
+          ))}
+        </dialog>
+      ) : null}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Locator } from '@playwright/test';
 import { ADMIN_EMAIL, ADMIN_PASSWORD } from './global-setup.js';
 
 /** mm → px bei 96 dpi (Zoom 100 %). */
@@ -40,10 +40,20 @@ export async function signInWithDocument(page: Page): Promise<void> {
 /** Feld über das Einfügen-Menü anlegen (Phase 2: ein Eintrag je Feldtyp). */
 export async function insertTool(page: Page, label: string): Promise<void> {
   await page.getByRole('button', { name: 'Einfügen', exact: true }).click();
-  // Der zugängliche Name enthält auch das Tastenkürzel, daher über den Text.
   await page
     .locator('.menu[open] .menu-items button', { has: page.getByText(label, { exact: true }) })
     .click();
+  const catalogs: Record<string, { title: string; value: string }> = {
+    Form: { title: 'Formen einfügen', value: 'rect' },
+    Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
+    Karofeld: { title: 'Raster einfügen', value: 'squares' },
+  };
+  const catalog = catalogs[label];
+  if (catalog)
+    await page
+      .getByRole('dialog', { name: catalog.title, exact: true })
+      .locator(`[data-catalog-value="${catalog.value}"]`)
+      .click();
 }
 
 /** Form einfügen – das einfachste Feld für die Bedienungstests. */
@@ -312,6 +322,34 @@ export async function signInAsAdmin(page: Page): Promise<string> {
 }
 
 /** Feld über die Werkzeugleiste einfügen (nutzt deren Einstellungen). */
-export async function insertFromToolbar(page: Page, label: string): Promise<void> {
+export async function insertFromToolbar(
+  page: Page,
+  label: string,
+  variant?: string,
+): Promise<void> {
+  const mobileTools = page.getByRole('button', { name: 'Felder', exact: true });
+  if (await mobileTools.isVisible()) await mobileTools.click();
   await page.locator('.toolbar').getByRole('button', { name: label, exact: true }).click();
+  const defaults: Record<string, { title: string; value: string }> = {
+    Form: { title: 'Formen einfügen', value: 'rect' },
+    Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
+    Karofeld: { title: 'Raster einfügen', value: 'squares' },
+  };
+  const catalog = defaults[label];
+  if (catalog)
+    await page
+      .getByRole('dialog', { name: catalog.title, exact: true })
+      .locator(`[data-catalog-value="${variant ?? catalog.value}"]`)
+      .click();
+}
+
+/** Visible properties use radio tiles; long lists still use a native select. */
+export async function chooseProperty(
+  scope: Page | Locator,
+  label: string,
+  value: string,
+): Promise<void> {
+  const choices = scope.getByRole('radiogroup', { name: label, exact: true });
+  if (await choices.count()) await choices.locator(`[data-choice-value="${value}"]`).click();
+  else await scope.getByLabel(label, { exact: true }).selectOption(value);
 }

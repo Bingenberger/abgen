@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.js';
-import { FIELD_CSS } from '@abgen/render';
+import { FIELD_CSS } from '@abgen/render/styles';
 import { installFontFaces } from './fonts/fontFaces.js';
 import './styles.css';
+import './workspace.css';
 
 installFontFaces();
 

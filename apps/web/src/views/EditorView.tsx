@@ -1,4 +1,21 @@
 import { useCallback, useMemo, useState } from 'react';
+import {
+  ArrowLeftIcon,
+  ArrowCounterClockwiseIcon,
+  ArrowClockwiseIcon,
+  PrinterIcon,
+  ShareNetworkIcon,
+  MinusIcon,
+  PlusIcon,
+  CornersOutIcon,
+  CursorClickIcon,
+  SlidersHorizontalIcon,
+  SquaresFourIcon,
+} from '@phosphor-icons/react';
+import { openPrintPreview } from '../api/printPreview.js';
+import { FieldCatalog, type CatalogType } from '../components/choices/FieldCatalog.js';
+import { insertItem } from '../state/actions.js';
+import { useViewStore } from '../state/viewStore.js';
 import { Canvas } from '../components/Canvas.js';
 import { RevisionDialog } from '../components/RevisionDialog.js';
 import { FrameDialog } from '../components/FrameDialog.js';
@@ -21,7 +38,7 @@ import { useSelectionStore } from '../state/selectionStore.js';
 
 export interface EditorViewProps {
   /** Speichern wird von der Dokumentverwaltung bereitgestellt (Phase 1.7). */
-  onSave?: () => void;
+  onSave?: () => Promise<void>;
   /** Zurück zur Dokumentliste. */
   onClose?: () => void;
   saveState?: 'gespeichert' | 'ungespeichert' | 'speichert' | 'fehler';
@@ -31,6 +48,12 @@ export interface EditorViewProps {
 /** Editor-Kern: Menü, Seiten- und Ebenenliste, Zeichenfläche, Eigenschaften. */
 export function EditorView({ onSave, onClose, saveState, saveError }: EditorViewProps) {
   const [helpOpen, setHelpOpen] = useState(false);
+  const [insertCatalog, setInsertCatalog] = useState<CatalogType | null>(null);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [mobilePanel, setMobilePanel] = useState<'canvas' | 'tools' | 'properties'>('canvas');
+  const zoom = useViewStore((state) => state.zoom);
+  const zoomBy = useViewStore((state) => state.zoomBy);
+  const fitPage = useViewStore((state) => state.fitPage);
   const [textEditor, setTextEditor] = useState<unknown>(null);
   const [revisionsOpen, setRevisionsOpen] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
@@ -52,7 +75,8 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const context = useMemo(
     () => ({
       openHelp: () => setHelpOpen(true),
-      ...(onSave ? { save: onSave } : {}),
+      openInsertCatalog: setInsertCatalog,
+      ...(onSave ? { save: () => void onSave().catch(() => undefined) } : {}),
       ...(onClose ? { closeDocument: onClose } : {}),
       ...(remoteId ? { openRevisions: () => setRevisionsOpen(true) } : {}),
       openPageSetup: () => setSetupOpen(true),
@@ -62,7 +86,14 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       openLibrary: () => setLibraryOpen(true),
       ...(remoteId
         ? {
-            openPrintView: () => window.open(`/?druck=${remoteId}`, '_blank', 'noopener'),
+            openPrintView: () => {
+              setPreviewError(null);
+              void openPrintPreview(`/?druck=${remoteId}`, onSave).catch((cause: unknown) => {
+                setPreviewError(
+                  cause instanceof Error ? cause.message : 'Die Vorschau ließ sich nicht öffnen.',
+                );
+              });
+            },
             openPrint: () => setPrintOpen(true),
             openShare: () => setShareOpen(true),
           }
@@ -85,11 +116,21 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   return (
     <div
       className="editor"
+      data-panel={mobilePanel}
       data-history={historySteps}
       data-redo={redoSteps}
       data-selection={selectedCount}
     >
       <div className="editor-top">
+        <button
+          type="button"
+          className="icon-button back-button"
+          aria-label="Zur Übersicht"
+          title="Zur Übersicht"
+          onClick={onClose}
+        >
+          <ArrowLeftIcon size={20} aria-hidden="true" />
+        </button>
         <label className="document-title">
           <span className="visually-hidden">Titel</span>
           <input
@@ -103,29 +144,137 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             }
           />
         </label>
+        <div className="editor-quick-actions">
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Rückgängig"
+            title="Rückgängig (Strg+Z)"
+            disabled={historySteps === 0}
+            onClick={() => useEditorStore.getState().undo()}
+          >
+            <ArrowCounterClockwiseIcon size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Wiederholen"
+            title="Wiederholen (Strg+Umschalt+Z)"
+            disabled={redoSteps === 0}
+            onClick={() => useEditorStore.getState().redo()}
+          >
+            <ArrowClockwiseIcon size={20} aria-hidden="true" />
+          </button>
+          <span className="action-divider" />
+          {remoteId ? (
+            <>
+              <button type="button" onClick={() => setShareOpen(true)}>
+                <ShareNetworkIcon size={18} aria-hidden="true" /> Teilen
+              </button>
+              <button type="button" className="primary" onClick={() => setPrintOpen(true)}>
+                <PrinterIcon size={18} aria-hidden="true" /> Drucken
+              </button>
+            </>
+          ) : null}
+        </div>
         <MenuBar context={context} {...(saveState ? { saveState } : {})} />
       </div>
 
+      <div className="mobile-panel-tabs" aria-label="Editorbereich">
+        <button
+          type="button"
+          aria-pressed={mobilePanel === 'tools'}
+          onClick={() => setMobilePanel('tools')}
+        >
+          <SquaresFourIcon size={18} aria-hidden="true" /> Felder
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobilePanel === 'canvas'}
+          onClick={() => setMobilePanel('canvas')}
+        >
+          <CursorClickIcon size={18} aria-hidden="true" /> Arbeitsblatt
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobilePanel === 'properties'}
+          onClick={() => setMobilePanel('properties')}
+        >
+          <SlidersHorizontalIcon size={18} aria-hidden="true" /> Eigenschaften
+        </button>
+      </div>
       <div className="editor-body">
         <aside className="panel panel-left">
-          <Toolbar />
+          <Toolbar onInsert={() => setMobilePanel('canvas')} />
           <PagePanel />
           <LayerPanel />
         </aside>
 
-        <Canvas onInteractionReady={onInteractionReady} onTextEditor={setTextEditor} />
+        <div className="canvas-workspace">
+          <Canvas
+            onInteractionReady={onInteractionReady}
+            onTextEditor={setTextEditor}
+            onOpenCatalog={setInsertCatalog}
+          />
+          <div className="canvas-controls">
+            <span>
+              {document_.pages.length} {document_.pages.length === 1 ? 'Seite' : 'Seiten'}
+            </span>
+            <div className="zoom-controls">
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Verkleinern"
+                onClick={() => zoomBy(-1)}
+              >
+                <MinusIcon size={17} aria-hidden="true" />
+              </button>
+              <output aria-label="Zoom" data-testid="zoom">
+                {Math.round(zoom * 100)} %
+              </output>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Vergrößern"
+                onClick={() => zoomBy(1)}
+              >
+                <PlusIcon size={17} aria-hidden="true" />
+              </button>
+              <span className="action-divider" />
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Seite einpassen"
+                title="Seite einpassen"
+                onClick={() => fitPage(document_.setup)}
+              >
+                <CornersOutIcon size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
 
         <aside className="panel panel-right">
           <PropertiesPanel textEditor={textEditor} />
         </aside>
       </div>
 
-      {saveError ? (
+      {saveError || previewError ? (
         <p className="save-error" role="alert">
-          {saveError}
+          {saveError || previewError}
         </p>
       ) : null}
 
+      {insertCatalog ? (
+        <FieldCatalog
+          type={insertCatalog}
+          onClose={() => setInsertCatalog(null)}
+          onChoose={(options) => {
+            insertItem(insertCatalog, options);
+            setMobilePanel('canvas');
+          }}
+        />
+      ) : null}
       <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
       <RevisionDialog
         open={revisionsOpen}

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import type { Editor } from '@tiptap/core';
 import { isRotatable, type Item } from '@abgen/model';
 import { ITEM_TYPE_LABEL } from '@abgen/render';
@@ -5,7 +6,7 @@ import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { applyRects, toggleLockSelection } from '../state/actions.js';
 import { NumberField } from './NumberField.js';
-import { TextTools } from './TextTools.js';
+
 import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
 import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
@@ -29,6 +30,10 @@ import {
   TextProperties,
 } from './properties/fields.js';
 import { common } from './properties/shared.js';
+
+const TextTools = lazy(() =>
+  import('./TextTools.js').then((module) => ({ default: module.TextTools })),
+);
 
 export interface PropertiesPanelProps {
   /** Laufender Texteditor (Phase 2.1); seine Werkzeuge erscheinen im Panel. */
@@ -81,7 +86,9 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
       {editingId && single && textEditor ? (
         <fieldset>
           <legend>Text</legend>
-          <TextTools editor={textEditor as Editor} />
+          <Suspense fallback={<p className="hint">Textwerkzeuge werden geladen …</p>}>
+            <TextTools editor={textEditor as Editor} />
+          </Suspense>
         </fieldset>
       ) : null}
 

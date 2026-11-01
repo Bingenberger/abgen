@@ -64,7 +64,16 @@ export const writtenMethodGenerator: TaskGenerator<WrittenMethodConfig> = {
 
       // Übertrag ja/nein wie eingestellt (nur bei Addition sicher prüfbar).
       if (operation === 'add') {
-        const hasCarry = values.reduce((carry, value) => carry + (value % 10), 0) >= 10;
+        let incoming = 0;
+        let hasCarry = false;
+        for (let place = 1; place <= config.range.max; place *= 10) {
+          const sum = values.reduce(
+            (total, value) => total + (Math.floor(value / place) % 10),
+            incoming,
+          );
+          incoming = Math.floor(sum / 10);
+          hasCarry ||= incoming > 0;
+        }
         if (config.carry !== hasCarry) return null;
       }
       return { values, result };
@@ -91,8 +100,10 @@ export const writtenMethodGenerator: TaskGenerator<WrittenMethodConfig> = {
       let carry = 0;
       for (let place = places - 1; place >= 0; place -= 1) {
         const sum =
-          task.values.reduce((total, value) => total + (digitsOf(value, places)[place] ?? 0), 0) +
-          carry;
+          task.values.reduce(
+            (total, value) => total + Math.max(0, digitsOf(value, places)[place] ?? 0),
+            0,
+          ) + carry;
         carry = Math.floor(sum / 10);
         if (carry > 0 && place > 0) {
           cells.push({ slot: `c.d${place - 1}`, value: carry, role: 'solution' });

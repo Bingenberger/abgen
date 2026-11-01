@@ -3,15 +3,16 @@ import { contextMenuCommands, readCommandContext } from '../commands/commands.js
 import { formatShortcut } from '../commands/shortcuts.js';
 
 export interface ContextMenuProps {
+  onOpenCatalog?(type: 'shape' | 'task' | 'grid'): void;
   x: number;
   y: number;
   onClose(): void;
 }
 
 /** Kontextmenü der Zeichenfläche – dieselben Befehle wie Menü und Tastatur. */
-export function ContextMenu({ x, y, onClose }: ContextMenuProps) {
+export function ContextMenu({ x, y, onClose, onOpenCatalog }: ContextMenuProps) {
   const element = useRef<HTMLDivElement | null>(null);
-  const context = readCommandContext();
+  const context = readCommandContext(onOpenCatalog ? { openInsertCatalog: onOpenCatalog } : {});
 
   useEffect(() => {
     const close = (event: Event) => {

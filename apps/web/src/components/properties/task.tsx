@@ -1,9 +1,19 @@
+import { useState } from 'react';
+import {
+  MathOperationsIcon,
+  CaretRightIcon,
+  ShuffleIcon,
+  PlusIcon,
+  MinusIcon,
+  XIcon,
+  DivideIcon,
+} from '@phosphor-icons/react';
+import { FieldCatalog } from '../choices/FieldCatalog.js';
 import type {
   NumberHouseConfig,
   NumberWallConfig,
   OperationsConfig,
   TaskItem,
-  TaskKind,
   Operation,
 } from '@abgen/model';
 import { TASK_KINDS } from '../../state/factories.js';
@@ -33,17 +43,38 @@ const CROSSINGS = [
 
 /** Einstellungen eines Aufgabenfeldes (Phase 3.2, Anhang C). */
 export function TaskProperties({ item }: { item: TaskItem }) {
+  const [choosingKind, setChoosingKind] = useState(false);
   const warnings = taskWarnings(item.id);
   const config = item.config as Record<string, unknown>;
 
   return (
     <>
-      <Select
-        label="Aufgabenart"
-        value={item.kind}
-        options={TASK_KINDS.map((entry) => ({ value: entry.kind, label: entry.label }))}
-        onChange={(value) => setTaskKind(item.id, (value ?? 'operations') as TaskKind)}
-      />
+      <div className="task-kind-picker">
+        <span className="choice-label">Aufgabenart</span>
+        <button
+          type="button"
+          className="task-kind-current"
+          aria-label="Aufgabenart ändern"
+          aria-haspopup="dialog"
+          onClick={() => setChoosingKind(true)}
+        >
+          <MathOperationsIcon size={22} aria-hidden="true" />
+          <span>
+            {TASK_KINDS.find((entry) => entry.kind === item.kind)?.label}
+            <small>Andere Aufgabenart wählen</small>
+          </span>
+          <CaretRightIcon size={16} aria-hidden="true" />
+        </button>
+      </div>
+      {choosingKind ? (
+        <FieldCatalog
+          type="task"
+          purpose="change"
+          selected={item.kind}
+          onClose={() => setChoosingKind(false)}
+          onChoose={(options) => setTaskKind(item.id, options.taskKind!)}
+        />
+      ) : null}
 
       <Select
         label="Modus"
@@ -139,7 +170,7 @@ export function TaskProperties({ item }: { item: TaskItem }) {
 
       <div className="button-row">
         <button type="button" onClick={() => regenerateTask(item.id, { reroll: true })}>
-          Neu würfeln
+          <ShuffleIcon size={17} aria-hidden="true" /> Neu würfeln
         </button>
       </div>
 
@@ -154,8 +185,9 @@ export function TaskProperties({ item }: { item: TaskItem }) {
       ) : null}
 
       <p className="hint">
-        Doppelklick auf das Feld schreibt in die Kästchen; Eingabe springt zum nächsten, Esc zurück
-        zum Feld.
+        {['operations', 'numberWall', 'numberHouse'].includes(item.kind)
+          ? 'Doppelklick schreibt in die Kästchen; Eingabe springt zum nächsten, Esc zurück zum Feld.'
+          : 'Doppelklick öffnet die Liste der Vorgaben und Lösungen zum Bearbeiten.'}
       </p>
     </>
   );
@@ -169,20 +201,27 @@ function OperationsFields({ item }: { item: TaskItem }) {
     <>
       <fieldset>
         <legend>Rechenarten</legend>
-        {OPERATIONS.map((operation) => (
-          <Checkbox
-            key={operation.value}
-            label={operation.label}
-            checked={operations.includes(operation.value)}
-            onChange={(checked) =>
-              setTaskConfig(item.id, {
-                operations: checked
-                  ? [...operations, operation.value]
-                  : operations.filter((entry) => entry !== operation.value),
-              } as Partial<OperationsConfig>)
-            }
-          />
-        ))}
+        <div className="operation-choices">
+          {OPERATIONS.map((operation) => (
+            <Checkbox
+              key={operation.value}
+              label={operation.label}
+              icon={
+                { add: <PlusIcon />, sub: <MinusIcon />, mul: <XIcon />, div: <DivideIcon /> }[
+                  operation.value
+                ]
+              }
+              checked={operations.includes(operation.value)}
+              onChange={(checked) =>
+                setTaskConfig(item.id, {
+                  operations: checked
+                    ? [...operations, operation.value]
+                    : operations.filter((entry) => entry !== operation.value),
+                } as Partial<OperationsConfig>)
+              }
+            />
+          ))}
+        </div>
       </fieldset>
 
       <Select
@@ -241,7 +280,7 @@ function OperationsFields({ item }: { item: TaskItem }) {
 
       {operations.includes('mul') || operations.includes('div') ? (
         <label className="field">
-          <span>Einmaleins-Reihen (mit Komma getrennt)</span>
+          <span>Einmaleins-Reihen (bei Geteilt: Divisoren; mit Komma getrennt)</span>
           <input
             type="text"
             value={(config.timesTables ?? []).join(', ')}
@@ -434,6 +473,11 @@ function Phase6Fields({ item }: { item: TaskItem }) {
                 <Checkbox
                   key={operation.value}
                   label={operation.label}
+                  icon={
+                    { add: <PlusIcon />, sub: <MinusIcon />, mul: <XIcon />, div: <DivideIcon /> }[
+                      operation.value
+                    ]
+                  }
                   checked={operations.includes(operation.value)}
                   onChange={(checked) =>
                     set({
@@ -1061,8 +1105,55 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </>
       );
 
-    case 'trueFalse':
     case 'multipleChoice':
+      return (
+        <>
+          <NumberField
+            label="Aufgaben"
+            step={1}
+            min={1}
+            max={10}
+            value={number('count', 4)}
+            onChange={(count) => set({ count })}
+          />
+          <label className="field">
+            <span>Eigene Fragen: Frage | Auswahl mit Semikolon | richtige Antwort</span>
+            <textarea
+              key={item.id + JSON.stringify(config.statements)}
+              aria-label="Eigene Ankreuzfragen"
+              rows={5}
+              defaultValue={(
+                (config.statements as { text: string; options?: string[]; answer?: string }[]) ?? []
+              )
+                .map(
+                  (entry) =>
+                    `${entry.text} | ${(entry.options ?? []).join('; ')} | ${entry.answer ?? ''}`,
+                )
+                .join('\n')}
+              placeholder="Wie viele Beine hat ein Hund? | 2; 4; 6 | 4"
+              onBlur={(event) =>
+                set({
+                  statements: event.target.value
+                    .split('\n')
+                    .filter((line) => line.trim())
+                    .map((line) => {
+                      const [text, options, answer] = line.split('|').map((part) => part.trim());
+                      return {
+                        text: text ?? '',
+                        options: (options ?? '')
+                          .split(';')
+                          .map((part) => part.trim())
+                          .filter(Boolean),
+                        answer: answer ?? '',
+                      };
+                    }),
+                })
+              }
+            />
+          </label>
+        </>
+      );
+    case 'trueFalse':
       return (
         <>
           <NumberField
@@ -1076,12 +1167,13 @@ function Phase6Fields({ item }: { item: TaskItem }) {
           <label className="field">
             <span>Eigene Aufgaben (je Zeile „Text | richtig“)</span>
             <textarea
+              key={item.id + JSON.stringify(item.config)}
               aria-label="Eigene Aufgaben"
               rows={4}
-              value={((config.statements as { text: string; correct?: boolean }[]) ?? [])
+              defaultValue={((config.statements as { text: string; correct?: boolean }[]) ?? [])
                 .map((entry) => `${entry.text} | ${entry.correct === false ? 'falsch' : 'richtig'}`)
                 .join('\n')}
-              onChange={(event) =>
+              onBlur={(event) =>
                 set({
                   statements: event.target.value
                     .split('\n')
@@ -1112,12 +1204,13 @@ function Phase6Fields({ item }: { item: TaskItem }) {
           <label className="field">
             <span>Eigene Paare (je Zeile „links | rechts“)</span>
             <textarea
+              key={item.id + JSON.stringify(item.config)}
               aria-label="Eigene Paare"
               rows={4}
-              value={((config.pairs as { left: string; right: string }[]) ?? [])
+              defaultValue={((config.pairs as { left: string; right: string }[]) ?? [])
                 .map((pair) => `${pair.left} | ${pair.right}`)
                 .join('\n')}
-              onChange={(event) =>
+              onBlur={(event) =>
                 set({
                   pairs: event.target.value
                     .split('\n')
@@ -1148,12 +1241,13 @@ function Phase6Fields({ item }: { item: TaskItem }) {
           <label className="field">
             <span>Wörter (je Zeile „Wort | Frage“)</span>
             <textarea
+              key={item.id + JSON.stringify(item.config)}
               aria-label="Wörter mit Fragen"
               rows={5}
-              value={((config.entries as { word: string; clue: string }[]) ?? [])
+              defaultValue={((config.entries as { word: string; clue: string }[]) ?? [])
                 .map((entry) => `${entry.word} | ${entry.clue}`)
                 .join('\n')}
-              onChange={(event) =>
+              onBlur={(event) =>
                 set({
                   entries: event.target.value
                     .split('\n')
@@ -1175,10 +1269,11 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         <label className="field">
           <span>Wörter mit Silben („Ta=sche“)</span>
           <textarea
+            key={item.id + JSON.stringify(item.config)}
             aria-label="Wörter mit Silben"
             rows={4}
-            value={((config.words as string[]) ?? []).join('\n')}
-            onChange={(event) =>
+            defaultValue={((config.words as string[]) ?? []).join('\n')}
+            onBlur={(event) =>
               set({
                 words: event.target.value
                   .split('\n')

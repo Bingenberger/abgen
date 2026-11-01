@@ -69,16 +69,18 @@ function drawTask(rng: Rng, config: OperationsConfig, operation: Operation): Tas
 
     // Division: Dividend aus dem Produkt, optional mit Rest.
     if (factorB === 0) return null;
-    const remainder = config.remainder === true ? rng.int(0, Math.max(0, factorB - 1)) : 0;
+    const divisor = tables.length > 0 ? factorA : factorB;
+    const quotient = tables.length > 0 ? factorB : factorA;
+    const remainder = config.remainder === true ? rng.int(0, Math.max(0, divisor - 1)) : 0;
     const dividend = product + remainder;
     if (!inRange(dividend, range)) return null;
     if (patterns.a && !matchesPattern(dividend, patterns.a)) return null;
-    if (patterns.result && !matchesPattern(factorA, patterns.result)) return null;
+    if (patterns.result && !matchesPattern(quotient, patterns.result)) return null;
     return {
       a: dividend,
-      b: factorB,
+      b: divisor,
       operation,
-      result: factorA,
+      result: quotient,
       ...(remainder > 0 ? { remainder } : {}),
     };
   }

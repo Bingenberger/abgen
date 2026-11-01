@@ -1,0 +1,13 @@
+$ pnpm -r --if-present typecheck
+packages/model typecheck$ tsc -p tsconfig.json --noEmit
+packages/model typecheck: Done
+packages/generators typecheck$ tsc -p tsconfig.json --noEmit
+packages/text typecheck$ tsc -p tsconfig.json --noEmit
+packages/text typecheck: Done
+packages/generators typecheck: Done
+packages/render typecheck$ tsc -p tsconfig.json --noEmit
+packages/render typecheck: Done
+apps/server typecheck$ tsc -p tsconfig.json --noEmit
+apps/web typecheck$ tsc -p tsconfig.json --noEmit
+apps/server typecheck: Done
+apps/web typecheck: Done

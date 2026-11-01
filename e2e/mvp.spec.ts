@@ -36,8 +36,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
 
   // Drei Aufgabenfelder
   for (const [index, kind] of ['operations', 'numberWall', 'numberHouse'].entries()) {
-    await page.getByLabel('Aufgabenart für neue Felder').selectOption(kind);
-    await insertFromToolbar(page, 'Aufgabe');
+    await insertFromToolbar(page, 'Aufgabe', kind);
     await expect(page.locator('.item-task')).toHaveCount(index + 1);
   }
 

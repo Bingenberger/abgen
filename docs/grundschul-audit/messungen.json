@@ -1,0 +1,589 @@
+{
+  "date": "2026-10-26",
+  "records": [
+    {
+      "kind": "operations",
+      "label": "Rechenpäckchen",
+      "id": "01a179a2-f181-7977-9aa8-d79671ae9c7f",
+      "code": "6EL8M4",
+      "targets": 5,
+      "inputs": 5,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 227,
+          "scrollWidth": 227,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "numberWall",
+      "label": "Zahlenmauer",
+      "id": "01a179a2-fa64-78bc-8481-0412bb0e3e99",
+      "code": "LL6ZMZ",
+      "targets": 3,
+      "inputs": 3,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 227,
+          "scrollWidth": 227,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "numberHouse",
+      "label": "Zahlenhaus",
+      "id": "01a179a3-01e0-78d4-b465-5ad8f94ce81b",
+      "code": "VUQ9Q7",
+      "targets": 3,
+      "inputs": 3,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 227,
+          "scrollWidth": 227,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "numberTriangle",
+      "label": "Rechendreieck",
+      "id": "01a179a3-0a4e-7d67-84e5-3758543e0eb2",
+      "code": "3YDM96",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 208,
+          "scrollWidth": 208,
+          "height": 208,
+          "scrollHeight": 208
+        }
+      ]
+    },
+    {
+      "kind": "arrowChain",
+      "label": "Pfeilbild",
+      "id": "01a179a3-129d-7ce2-bf9c-2d8bbe2e1953",
+      "code": "9DCX26",
+      "targets": 3,
+      "inputs": 3,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 76,
+          "scrollHeight": 76
+        }
+      ]
+    },
+    {
+      "kind": "numberChain",
+      "label": "Zahlenkette",
+      "id": "01a179a3-1a75-7f05-9631-5c90434b8217",
+      "code": "VQX9LZ",
+      "targets": 3,
+      "inputs": 3,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 76,
+          "scrollHeight": 76
+        }
+      ]
+    },
+    {
+      "kind": "arithmeticTable",
+      "label": "Rechentabelle",
+      "id": "01a179a3-2275-7c7c-ae72-65c0b9b11b60",
+      "code": "3PT2TD",
+      "targets": 9,
+      "inputs": 9,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 265,
+          "scrollWidth": 265,
+          "height": 189,
+          "scrollHeight": 189
+        }
+      ]
+    },
+    {
+      "kind": "tenFrame",
+      "label": "Zehnerfeld",
+      "id": "01a179a3-2aa1-7f23-b5cb-92be2f68e53e",
+      "code": "53VW3L",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 227,
+          "scrollWidth": 227,
+          "height": 132,
+          "scrollHeight": 132
+        }
+      ]
+    },
+    {
+      "kind": "twentyFrame",
+      "label": "Zwanzigerfeld",
+      "id": "01a179a3-32ae-70b4-a4d9-4f6f9ef29544",
+      "code": "6J5SZ6",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 340,
+          "scrollWidth": 340,
+          "height": 132,
+          "scrollHeight": 132
+        }
+      ]
+    },
+    {
+      "kind": "hundredFrame",
+      "label": "Hunderterfeld",
+      "id": "01a179a3-3b77-74ef-a2d4-7af3a1af8e47",
+      "code": "2NHL5J",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 302,
+          "scrollWidth": 302,
+          "height": 340,
+          "scrollHeight": 340
+        }
+      ]
+    },
+    {
+      "kind": "hundredChart",
+      "label": "Hundertertafel",
+      "id": "01a179a3-439d-750c-baf8-29c08ee287e3",
+      "code": "KBB2HD",
+      "targets": 80,
+      "inputs": 80,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 378,
+          "scrollWidth": 378,
+          "height": 340,
+          "scrollHeight": 340
+        }
+      ]
+    },
+    {
+      "kind": "numberLine",
+      "label": "Zahlenstrahl",
+      "id": "01a179a3-4af0-7559-8b87-c609381ac9ec",
+      "code": "E2TB2T",
+      "targets": 2,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 643,
+          "scrollWidth": 643,
+          "height": 113,
+          "scrollHeight": 113
+        }
+      ]
+    },
+    {
+      "kind": "clock",
+      "label": "Uhr",
+      "id": "01a179a3-5306-7f26-a0c4-293fe5b8ef1d",
+      "code": "UM8JE5",
+      "targets": 1,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 170,
+          "scrollWidth": 170,
+          "height": 208,
+          "scrollHeight": 208
+        }
+      ]
+    },
+    {
+      "kind": "writtenMethod",
+      "label": "Schriftliches Rechnen",
+      "id": "01a179a3-5a0b-710b-81bb-d41fee657fa9",
+      "code": "9HXN2B",
+      "targets": 5,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 189,
+          "scrollWidth": 189,
+          "height": 151,
+          "scrollHeight": 151
+        }
+      ]
+    },
+    {
+      "kind": "partialWrittenMethod",
+      "label": "Halbschriftliches Rechnen",
+      "id": "01a179a3-6209-732e-88b3-c78eefa44ff7",
+      "code": "2YQ6YK",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 302,
+          "scrollWidth": 302,
+          "height": 113,
+          "scrollHeight": 113
+        }
+      ]
+    },
+    {
+      "kind": "decomposition",
+      "label": "Zerlegungsaufgabe",
+      "id": "01a179a3-6a21-7378-921d-9b38b348f461",
+      "code": "JPNSXA",
+      "targets": 16,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 454,
+          "scrollWidth": 454,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "comparison",
+      "label": "Vergleichsaufgabe",
+      "id": "01a179a3-7270-79b6-af7d-146dddaefcdd",
+      "code": "83JK7M",
+      "targets": 6,
+      "inputs": 6,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 227,
+          "scrollWidth": 227,
+          "height": 189,
+          "scrollHeight": 189
+        }
+      ]
+    },
+    {
+      "kind": "magicSquare",
+      "label": "Magisches Quadrat",
+      "id": "01a179a3-7ac1-7dc0-ae20-afca050ad80f",
+      "code": "DRD47Y",
+      "targets": 4,
+      "inputs": 4,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 208,
+          "scrollWidth": 208,
+          "height": 227,
+          "scrollHeight": 227
+        }
+      ]
+    },
+    {
+      "kind": "operatorWheel",
+      "label": "Operatorfeld",
+      "id": "01a179a3-82cb-7f1f-975d-743317131f4a",
+      "code": "4JGDYQ",
+      "targets": 6,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 265,
+          "scrollWidth": 265,
+          "height": 265,
+          "scrollHeight": 265
+        }
+      ]
+    },
+    {
+      "kind": "calcWheel",
+      "label": "Rechenrad",
+      "id": "01a179a3-8bbf-7d60-bfe6-1c0b9ecbfcb7",
+      "code": "WZ43YF",
+      "targets": 6,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 265,
+          "scrollWidth": 265,
+          "height": 265,
+          "scrollHeight": 265
+        }
+      ]
+    },
+    {
+      "kind": "multiplicationGrid",
+      "label": "Mal-Tabelle mit Summen",
+      "id": "01a179a3-9498-7ddd-a946-7eedb0f57c31",
+      "code": "NS9FZF",
+      "targets": 15,
+      "inputs": 15,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 302,
+          "scrollWidth": 302,
+          "height": 227,
+          "scrollHeight": 227
+        }
+      ]
+    },
+    {
+      "kind": "geoboard",
+      "label": "Geobrett",
+      "id": "01a179a3-9ba9-7978-ad7a-ea30dd1b1fcd",
+      "code": "ZZSMUZ",
+      "targets": 1,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 265,
+          "scrollWidth": 265,
+          "height": 265,
+          "scrollHeight": 265
+        }
+      ]
+    },
+    {
+      "kind": "placeValueTable",
+      "label": "Stellenwerttafel",
+      "id": "01a179a3-a528-7164-9bf6-7eecd1c95392",
+      "code": "BB9LRG",
+      "targets": 12,
+      "inputs": 12,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 340,
+          "scrollWidth": 340,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "money",
+      "label": "Rechengeld",
+      "id": "01a179a3-adcf-7f6d-8f2d-e5c9580248c4",
+      "code": "5CH4KA",
+      "targets": 18,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 151,
+          "scrollHeight": 151
+        }
+      ]
+    },
+    {
+      "kind": "baseTenBlocks",
+      "label": "Mehrsystemblöcke",
+      "id": "01a179a3-b532-7721-b61c-804fa2e6e955",
+      "code": "LKM98H",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 227,
+          "scrollHeight": 227
+        }
+      ]
+    },
+    {
+      "kind": "trueFalse",
+      "label": "Richtig/Falsch",
+      "id": "01a179a3-bd22-7c4e-8234-1dc662ad1360",
+      "code": "V6MU5T",
+      "targets": 5,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "multipleChoice",
+      "label": "Ankreuzen",
+      "id": "01a179a3-c5b9-71d7-9388-dcf8cc35c177",
+      "code": "YFEL2Z",
+      "targets": 4,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 170,
+          "scrollHeight": 170
+        }
+      ]
+    },
+    {
+      "kind": "matching",
+      "label": "Zuordnen",
+      "id": "01a179a3-cbe3-7f4e-802f-68a37f1be24e",
+      "code": "Z7LAMJ",
+      "targets": 5,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 454,
+          "scrollWidth": 454,
+          "height": 227,
+          "scrollHeight": 227
+        }
+      ]
+    },
+    {
+      "kind": "crossword",
+      "label": "Kreuzworträtsel",
+      "id": "01a179a3-d435-7d37-bdc8-9dd3e8e3a61d",
+      "code": "ZM9T2F",
+      "targets": 12,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 454,
+          "scrollWidth": 454,
+          "height": 529,
+          "scrollHeight": 529
+        }
+      ]
+    },
+    {
+      "kind": "syllablePuzzle",
+      "label": "Silbenrätsel",
+      "id": "01a179a3-dce9-75c3-99c0-ad5a2f1e9c65",
+      "code": "YNEU2S",
+      "targets": 3,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 567,
+          "scrollWidth": 567,
+          "height": 189,
+          "scrollHeight": 189
+        }
+      ]
+    },
+    {
+      "kind": "phonicsTable",
+      "label": "Anlauttabelle",
+      "id": "01a179a3-e5d8-7511-bc8e-2144a315e9b0",
+      "code": "7VU7VD",
+      "targets": 0,
+      "inputs": 0,
+      "warnings": [],
+      "geometry": [
+        {
+          "width": 643,
+          "scrollWidth": 643,
+          "height": 227,
+          "scrollHeight": 227
+        }
+      ]
+    }
+  ],
+  "sharedDevice": {
+    "answerAfterChangingPseudonym": "999"
+  },
+  "submissions": {
+    "submissions": [
+      {
+        "pseudonymId": "Hase-7",
+        "documentRevision": 1,
+        "answers": {
+          "audit-operations:r0.result": "999"
+        },
+        "attempts": {},
+        "completed": false,
+        "completedAt": null
+      },
+      {
+        "pseudonymId": "Igel-2",
+        "documentRevision": 1,
+        "answers": {
+          "audit-operations:r0.result": "999"
+        },
+        "attempts": {
+          "audit-operations:r0.result": 1
+        },
+        "completed": false,
+        "completedAt": null
+      }
+    ]
+  },
+  "tablet": {
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "scrollHeight": 1465
+  },
+  "normalization": [
+    {
+      "answer": "3",
+      "correct": true
+    },
+    {
+      "answer": "03",
+      "correct": true
+    },
+    {
+      "answer": "3,0",
+      "correct": false
+    },
+    {
+      "answer": "3.0",
+      "correct": true
+    },
+    {
+      "answer": " 3 ",
+      "correct": true
+    }
+  ],
+  "errors": []
+}

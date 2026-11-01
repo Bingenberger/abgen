@@ -116,6 +116,10 @@ export interface SolutionTarget {
   expected: string | number | { assetId: string };
   accept?: string[];
   input: 'dragDrop' | 'typed' | 'choice';
+  caseSensitive?: boolean;
+  format?: 'money' | 'time' | 'payment';
+  denominations?: number[];
+  options?: { value: string; label: string; assetId?: string }[];
 }
 
 export const submissionSchema = z.object({

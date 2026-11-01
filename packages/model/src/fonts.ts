@@ -150,21 +150,19 @@ export const FONTS: Record<FontId, FontEntry> = {
       {
         style: 'regular',
         woff2: 'Grundschrift-Regular.woff2',
-        print: 'Grundschrift-Regular.ttf',
+        print: 'Grundschrift-Regular.otf',
         weight: 400,
       },
     ],
     license: {
       spdx: 'CC-BY-3.0',
       author: 'Christian Urff',
-      sourceUrl: 'https://www.christian-urff.de/',
+      sourceUrl: 'https://urff.app/grundschrift/',
       file: 'LICENSE.txt',
       attributionRequired: true,
       attributionText: 'Grundschrift von Christian Urff, CC BY 3.0',
     },
-    status: 'pending',
-    pendingReason:
-      'Lizenz und Download an der Originalquelle prüfen (Anhang B/D). Datei und LICENSE.txt nach assets/fonts/grundschrift/ legen.',
+    status: 'available',
   },
   'gruschudru-basic': {
     name: 'Gruschudru Basic',
@@ -203,14 +201,12 @@ export const FONTS: Record<FontId, FontEntry> = {
     ],
     license: {
       spdx: 'OFL-1.1',
-      author: 'Peter Wiegel u. a.',
-      sourceUrl: 'https://www.peter-wiegel.de/FibelNord.html',
+      author: 'Peter Wiegel',
+      sourceUrl: 'https://www.peter-wiegel.de/Fibel.html',
       file: 'OFL.txt',
       attributionRequired: false,
     },
-    status: 'pending',
-    pendingReason:
-      'Lizenz an der Originalquelle prüfen und Datei mit OFL.txt ablegen (Anhang B/D).',
+    status: 'available',
   },
   andika: {
     name: 'Andika',

@@ -660,8 +660,9 @@ export const FIELD_CSS = `
   align-items: center;
   justify-content: center;
   border: 0.25mm solid currentColor;
-  aspect-ratio: 1.2;
-  font-size: 0.8em;
+  min-width: 0;
+  min-height: 0;
+  font-size: 0.7em;
 }
 
 .ab-numberline {
@@ -779,7 +780,11 @@ export const FIELD_CSS = `
 .ab-decomposition-steps {
   color: #4b5563;
   font-size: 0.9em;
+  margin-left: 6mm;
 }
+
+.ab-decomposition-row > span[data-slot] { display: inline-block; min-width: 12mm; }
+.ab-decomposition-steps span[data-slot] { display: inline-block; min-width: 9mm; }
 
 .ab-comparison {
   display: flex;
@@ -943,10 +948,13 @@ export const FIELD_CSS = `
 
 .ab-task-row {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 1mm;
 }
+
+.ab-task-rows { gap: 0; }
 
 .ab-task-cell {
   display: flex;
@@ -956,6 +964,16 @@ export const FIELD_CSS = `
   text-align: center;
   line-height: 1;
 }
+
+.ab-mode-digital [data-slot] { min-height: 6mm; }
+.ab-digital-choice-slot { display: inline-block; width: 34mm; height: 9mm; }
+.ab-mode-digital .ab-matching { grid-template-columns: 1fr 36mm 1fr; }
+.ab-matching-answers { display: flex; flex-direction: column; justify-content: space-around; }
+.ab-matching-answers span { display: block; width: 34mm; height: 8mm; }
+.ab-payment-slot { display: inline-block; width: 90mm; min-height: 9mm; font-size: 0.6em; }
+.ab-phonics-cell svg { width: 14mm; height: 14mm; flex: none; }
+.ab-clock-inputs { display: flex; gap: 2mm; font-size: 0.65em; }
+.ab-clock-inputs span { display: inline-block; min-width: 12mm; min-height: 7mm; }
 
 .ab-task-box {
   border: 0.3mm solid currentColor;

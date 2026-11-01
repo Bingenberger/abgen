@@ -60,4 +60,26 @@ describe('Player-Zustand (7.2)', () => {
     store.reset();
     expect(usePlayerStore.getState().answers).toEqual({});
   });
+
+  it('trennt Kinder und übernimmt keine Antworten beim Kürzelwechsel', () => {
+    const store = usePlayerStore.getState();
+    store.setPseudonym('Hase-7');
+    store.setAnswer('it-1', '999');
+    store.check([target()]);
+    store.setPseudonym('Igel-2');
+    expect(usePlayerStore.getState()).toMatchObject({
+      answers: {},
+      attempts: {},
+      checked: {},
+      pageIndex: 0,
+      pseudonym: 'Igel-2',
+    });
+  });
+  it('übernimmt keine Antworten in eine geänderte Blattfassung', () => {
+    const store = usePlayerStore.getState();
+    store.start('ABC234', 1);
+    store.setAnswer('it-1', '7');
+    store.start('ABC234', 2);
+    expect(usePlayerStore.getState().answers).toEqual({});
+  });
 });

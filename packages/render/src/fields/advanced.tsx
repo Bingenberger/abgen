@@ -71,6 +71,7 @@ export function OperatorWheelField({ item, context }: FieldProps) {
   return (
     <svg className="ab-math ab-operator" viewBox="0 0 100 100">
       <circle cx={50} cy={50} r={14} fill="#fff" stroke={stroke} strokeWidth={0.8} />
+      <rect data-slot="center" x={39} y={44} width={22} height={12} fill="transparent" />
       <text x={50} y={53} textAnchor="middle" fontSize={8} fill={ink(cells.get('center'), context)}>
         {text(cells.get('center'), context)}
       </text>
@@ -82,6 +83,22 @@ export function OperatorWheelField({ item, context }: FieldProps) {
         const output = cells.get(`out${index}`);
         return (
           <g key={index}>
+            <rect
+              data-slot={input?.slot}
+              x={inner.x - 7}
+              y={inner.y - 7}
+              width={14}
+              height={14}
+              fill="transparent"
+            />
+            <rect
+              data-slot={output?.slot}
+              x={outer.x - 7}
+              y={outer.y - 5}
+              width={14}
+              height={10}
+              fill="transparent"
+            />
             <line
               x1={50 + Math.cos(angle) * 15}
               y1={50 + Math.sin(angle) * 15}
@@ -171,16 +188,27 @@ export function CalcWheelField({ item, context }: FieldProps) {
           const radius = 11 + ring * 15;
           const cell = cells.get(`r${ring}s${segment}`);
           return (
-            <text
-              key={`${ring}-${segment}`}
-              x={50 + Math.cos(angle) * radius}
-              y={50 + Math.sin(angle) * radius + 2}
-              textAnchor="middle"
-              fontSize={5.5}
-              fill={ink(cell, context)}
-            >
-              {text(cell, context)}
-            </text>
+            <g key={`${ring}-${segment}`}>
+              <rect
+                data-slot={cell?.slot}
+                x={50 + Math.cos(angle) * radius - 5}
+                y={50 + Math.sin(angle) * radius - 4}
+                width={10}
+                height={8}
+                fill="transparent"
+              />
+              <text
+                key={`${ring}-${segment}`}
+                data-slot={cell?.slot}
+                x={50 + Math.cos(angle) * radius}
+                y={50 + Math.sin(angle) * radius + 2}
+                textAnchor="middle"
+                fontSize={5.5}
+                fill={ink(cell, context)}
+              >
+                {text(cell, context)}
+              </text>
+            </g>
           );
         }),
       )}
@@ -339,9 +367,30 @@ export function GeoboardField({ item, context }: FieldProps) {
         ) : null}
       </svg>
       {answer ? (
-        <p className="ab-geoboard-answer" style={{ color: ink(answer, context) }}>
+        <p
+          data-slot="answer"
+          className="ab-geoboard-answer"
+          style={{ color: ink(answer, context) }}
+        >
           {text(answer, context) || '____'}
         </p>
+      ) : null}
+      {context.mode === 'digital' ? (
+        <div className="ab-clock-inputs">
+          {item.resolved
+            .filter(
+              (cell) =>
+                cell.role === 'solution' &&
+                cell.slot !== 'answer' &&
+                !(item.config.taskType === 'axis' && /^m\d+$/.test(cell.slot)),
+            )
+            .map((cell, index) => (
+              <label key={cell.slot}>
+                {cell.slot === 'axis' ? 'Spiegelachse' : `Punkt ${index + 1} (x,y)`}
+                <span data-slot={cell.slot} />
+              </label>
+            ))}
+        </div>
       ) : null}
     </div>
   );

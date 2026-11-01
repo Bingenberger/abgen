@@ -1,5 +1,13 @@
 import { useEffect, useRef } from 'react';
 import {
+  CheckCircleIcon,
+  CircleNotchIcon,
+  WarningCircleIcon,
+  CircleIcon,
+  MagnetIcon,
+  CaretDownIcon,
+} from '@phosphor-icons/react';
+import {
   COMMAND_GROUP_LABEL,
   commandsByGroup,
   readCommandContext,
@@ -67,6 +75,7 @@ export function MenuBar({ context: extra, saveState }: MenuBarProps) {
           <details key={group} className="menu">
             <summary role="button" aria-haspopup="menu">
               {COMMAND_GROUP_LABEL[group]}
+              <CaretDownIcon size={11} aria-hidden="true" />
             </summary>
             <div className="menu-items" role="menu">
               {commandsByGroup(group).map((command) => (
@@ -93,14 +102,22 @@ export function MenuBar({ context: extra, saveState }: MenuBarProps) {
         <span
           className={saveState === 'gespeichert' || (!saveState && !dirty) ? 'saved' : 'dirty'}
           data-testid="save-state"
+          role="status"
         >
+          {saveState === 'speichert' ? (
+            <CircleNotchIcon className="spin" size={15} aria-hidden="true" />
+          ) : saveState === 'fehler' ? (
+            <WarningCircleIcon size={15} aria-hidden="true" />
+          ) : (saveState && saveState !== 'gespeichert') || (!saveState && dirty) ? (
+            <CircleIcon size={15} aria-hidden="true" />
+          ) : (
+            <CheckCircleIcon size={15} aria-hidden="true" />
+          )}
           {saveState ? SAVE_LABEL[saveState] : dirty ? 'Nicht gespeichert' : 'Gespeichert'}
         </span>
-        <span className="zoom-display" data-testid="zoom">
-          {Math.round(zoom * 100)} %
-        </span>
+        <span className="zoom-display">{Math.round(zoom * 100)} %</span>
         <span className={snapEnabled ? 'snap-on' : 'snap-off'} data-testid="snap-state">
-          Einrasten {snapEnabled ? 'ein' : 'aus'}
+          <MagnetIcon size={15} aria-hidden="true" /> Einrasten {snapEnabled ? 'ein' : 'aus'}
         </span>
       </div>
     </div>

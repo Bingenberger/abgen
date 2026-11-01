@@ -123,8 +123,9 @@ export const moneyGenerator: TaskGenerator<MoneyConfig> = {
 
     const cells: Cell[] = [];
     for (let row = 0; row < count; row += 1) {
+      const unit = pieces === 'notes' ? 500 : 10;
       const amount = attempt(() => {
-        const draw = rng.int(1, Math.max(1, Math.floor(maxCents / 10))) * 10;
+        const draw = rng.int(1, Math.max(1, Math.floor(maxCents / unit))) * unit;
         return draw <= maxCents && draw > 0 ? draw : null;
       }, 'Mit diesem Betrag lässt sich keine Aufgabe bilden');
 
@@ -150,6 +151,11 @@ export const moneyGenerator: TaskGenerator<MoneyConfig> = {
     const problems = checkBaseConfig(config);
     if ((config.maxCents ?? 1000) < 10) {
       problems.push(warn('maxCents', 'Der Höchstbetrag ist zu klein.'));
+    }
+    if (config.pieces === 'notes' && (config.maxCents ?? config.range.max * 100) < 500) {
+      problems.push(
+        warn('maxCents', 'Für Scheine muss der Höchstbetrag mindestens 5 € sein.', 'error'),
+      );
     }
     return problems;
   },
@@ -329,7 +335,25 @@ export const multipleChoiceGenerator: TaskGenerator<ChoiceConfig> = {
   },
 
   validate(config) {
-    return checkBaseConfig(config);
+    const problems = checkBaseConfig(config);
+    for (const entry of config.statements ?? []) {
+      if (
+        !entry.text.trim() ||
+        !entry.options ||
+        new Set(entry.options).size < 2 ||
+        !entry.answer ||
+        !entry.options.includes(entry.answer)
+      ) {
+        problems.push(
+          warn(
+            'statements',
+            'Jede Frage braucht mindestens zwei verschiedene Auswahlantworten und eine richtige Antwort aus dieser Auswahl.',
+            'error',
+          ),
+        );
+      }
+    }
+    return problems;
   },
 };
 
@@ -531,7 +555,7 @@ export const crosswordGenerator: TaskGenerator<CrosswordConfig> = {
     for (const word of missing) {
       cells.push({ slot: `missing.${word}`, value: word, role: 'blank' });
     }
-    return cells;
+    return [...new Map(cells.map((cell) => [cell.slot, cell])).values()];
   },
 
   validate(config) {
@@ -612,7 +636,7 @@ export const PHONICS_WORDS: Record<string, string> = {
   F: 'Fisch',
   G: 'Gabel',
   H: 'Hund',
-  I: 'Igel',
+  I: 'Insel',
   J: 'Jacke',
   K: 'Katze',
   L: 'Lampe',
@@ -637,7 +661,7 @@ export const PHONICS_WORDS: Record<string, string> = {
   Ei: 'Eis',
   Eu: 'Eule',
   Sch: 'Schule',
-  Ch: 'Chor',
+  Ch: 'Buch',
 };
 
 /**

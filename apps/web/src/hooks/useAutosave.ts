@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import type { WorksheetDocument } from '@abgen/model';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError } from '../api/client.js';
 import { useEditorStore } from '../state/editorStore.js';
 
@@ -45,49 +44,66 @@ export function useAutosave(enabled: boolean): Autosave {
   const [state, setState] = useState<SaveState>('gespeichert');
   const [error, setError] = useState<string | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
-  const saving = useRef(false);
-  const latest = useRef<WorksheetDocument>(document_);
-  latest.current = document_;
+  // Alle Aufrufer warten auf dieselbe Warteschlange, auch während eines Autosaves.
+  const saving = useRef<Promise<void> | null>(null);
 
-  const save = useRef(async () => {
-    if (saving.current) return;
-    const store = useEditorStore.getState();
-    if (!store.dirty || !store.remoteId) return;
-    saving.current = true;
-    setState('speichert');
-    try {
-      await api.saveDocument(store.remoteId, latest.current);
-      // Nur als gespeichert melden, wenn seither nichts Neues passiert ist.
-      if (useEditorStore.getState().document === latest.current) {
-        useEditorStore.getState().markSaved();
-        setState('gespeichert');
-      } else {
-        setState('ungespeichert');
+  const save = useCallback((): Promise<void> => {
+    if (saving.current) return saving.current;
+
+    const flush = async () => {
+      while (true) {
+        const { dirty, remoteId: id, document: snapshot } = useEditorStore.getState();
+        if (!dirty || !id) return;
+        setState('speichert');
+        try {
+          await api.saveDocument(id, snapshot);
+        } catch (cause) {
+          // Eine Antwort für ein inzwischen geschlossenes Blatt gehört nicht zum neuen Blatt.
+          if (useEditorStore.getState().remoteId === id) {
+            setState('fehler');
+            setError(cause instanceof ApiError ? cause.message : 'Speichern fehlgeschlagen.');
+          }
+          throw cause;
+        }
+
+        const current = useEditorStore.getState();
+        if (current.remoteId === id) {
+          setError(null);
+          setLastSavedAt(new Date());
+          if (current.document === snapshot) {
+            current.markSaved();
+            setState('gespeichert');
+            return;
+          }
+        }
+        // Änderungen während der Anfrage sofort nachspeichern. Ein explizites Speichern
+        // (etwa vor dem Druck) ist erst fertig, wenn auch diese Änderungen gesichert sind.
       }
-      setError(null);
-      setLastSavedAt(new Date());
-    } catch (cause) {
-      setState('fehler');
-      setError(cause instanceof ApiError ? cause.message : 'Speichern fehlgeschlagen.');
-    } finally {
-      saving.current = false;
-    }
-  });
+    };
+
+    saving.current = flush().finally(() => {
+      saving.current = null;
+    });
+    return saving.current;
+  }, []);
 
   useEffect(() => {
     if (!enabled || !dirty || !remoteId) {
       if (!dirty) setState((current) => (current === 'fehler' ? current : 'gespeichert'));
       return;
     }
-    setState('ungespeichert');
-    const timer = setTimeout(() => void save.current(), AUTOSAVE_DELAY_MS);
+    if (!saving.current) setState('ungespeichert');
+    const timer = setTimeout(() => {
+      // Hintergrundfehler werden im Editor angezeigt; explizite Aufrufer erhalten sie als Rejection.
+      void save().catch(() => undefined);
+    }, AUTOSAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [dirty, document_, enabled, remoteId]);
+  }, [dirty, document_, enabled, remoteId, save]);
 
   return {
     state,
     error,
-    saveNow: () => save.current(),
+    saveNow: save,
     lastSavedAt,
   };
 }

@@ -17,19 +17,28 @@ Anhang B) eingebunden. Jede Schrift liegt mit ihrer Lizenzdatei in
 | `atkinson`           | Atkinson Hyperlegible         | OFL 1.1              | eingebunden |
 | `abeezee`            | ABeeZee                       | OFL 1.1              | eingebunden |
 | `opendyslexic`       | OpenDyslexic                  | OFL 1.1              | eingebunden |
-| `grundschrift`       | Grundschrift (Christian Urff) | CC BY 3.0            | **offen**   |
+| `grundschrift`       | Grundschrift (Christian Urff) | CC BY 3.0            | eingebunden |
 | `gruschudru-basic`   | Gruschudru Basic              | OFL 1.1 laut Urheber | **offen**   |
-| `fibel-nord`         | Fibel Nord (Peter Wiegel)     | OFL                  | **offen**   |
+| `fibel-nord`         | Fibel Nord (Peter Wiegel)     | OFL 1.1              | eingebunden |
+
+## Ergänzte Originalquellen (26.10.2026)
+
+- **Grundschrift:** Die [Urheberseite](https://urff.app/grundschrift/) verweist auf
+  [Christian Urffs Repository](https://github.com/christianurff/grundschrift).
+  Regular liegt unverändert als OTF und zusätzlich als lokal erzeugtes WOFF2 vor.
+  `LICENSE.txt` enthält die mitgelieferte CC-BY-3.0-Erklärung. Die verpflichtende
+  Namensnennung erfolgt im PDF-Impressum. `pnpm fonts:fetch grundschrift` lädt
+  die auf einen Commit festgelegte Version erneut.
+- **Fibel Nord:** Die [Urheberseite](https://www.peter-wiegel.de/Fibel.html)
+  verlinkt `Fonts/FibelNordTT.zip`. Die darin enthaltene reguläre TTF und die
+  mitgelieferte OFL 1.1 sind unverändert eingebunden; WOFF2 wird lokal erzeugt.
+  Die genaue Dateizuordnung und die SHA-256-Prüfsumme des Originalarchivs stehen
+  in `assets/fonts/fibel-nord/SOURCE.txt`.
 
 ## Offene Punkte (Anhang D)
 
-- **Grundschrift:** Lizenz an der Originalquelle prüfen, Datei und `LICENSE.txt` nach
-  `assets/fonts/grundschrift/` legen. CC BY 3.0 heißt: Namensnennung im PDF-Impressum nötig –
-  `attributionRequired: true` ist in der Registry gesetzt.
 - **Gruschudru Basic:** Schriftdatei und `OFL.txt` mit dem Copyright beider Urheber
   (Florian Emrich, Annie Olsen) stellt der Auftraggeber bereit.
-- **Fibel Nord:** Lizenz an der Originalquelle (peter-wiegel.de) prüfen und Datei mit
-  `OFL.txt` ablegen.
 - **Schweizer Schulschrift:** vom Auftraggeber zurückgestellt (24.10.2026, siehe
   `docs/entscheidungen.md`, V3). `locale: "de-CH"` bleibt nutzbar, nur ohne eigene Schrift.
 

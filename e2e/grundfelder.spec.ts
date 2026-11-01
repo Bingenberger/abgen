@@ -1,5 +1,13 @@
+import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
-import { insertTool, PX_PER_MM, readShape, setShape, signInWithDocument } from './helpers.js';
+import {
+  insertFromToolbar,
+  insertTool,
+  PX_PER_MM,
+  readShape,
+  setShape,
+  signInWithDocument,
+} from './helpers.js';
 
 /** Phase 2: Grundfelder, Seitenrahmen und Seiteneinrichtung. */
 
@@ -135,7 +143,7 @@ test.describe('2.2 Sprechblase', () => {
 
   test('wird zur Gedankenwolke', async ({ page }) => {
     await insertTool(page, 'Sprechblase');
-    await page.locator('.properties').getByLabel('Blase').selectOption('thought');
+    await chooseProperty(page.locator('.properties'), 'Blase', 'thought');
     await expect(page.locator('.item-bubble svg ellipse')).toHaveCount(1);
     await expect(page.locator('.item-bubble svg circle')).toHaveCount(3);
   });
@@ -151,14 +159,14 @@ test.describe('2.7 Lineatur', () => {
   test('zeichnet in Klasse 4 nur die Grundlinie', async ({ page }) => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 6);
-    await page.getByLabel('Klassenstufe').selectOption('4');
+    await chooseProperty(page, 'Klassenstufe', '4');
     await expect(page.locator('.item-linedText svg line')).toHaveCount(1);
   });
 
   test('zeigt das Schreiblernhaus und färbt die Hauptzeile', async ({ page }) => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 12);
-    await page.getByLabel('Schreiblernhaus').selectOption('both');
+    await chooseProperty(page, 'Schreiblernhaus', 'both');
     await expect(page.locator('.item-linedText svg path')).toHaveCount(2);
     await page.getByText('Hauptzeile hervorheben', { exact: true }).click();
     await expect(page.locator('.item-linedText svg rect')).not.toHaveCount(0);
@@ -178,9 +186,9 @@ test.describe('2.8 Karofeld', () => {
   test('zeichnet Kästchen und wechselt die Darstellung', async ({ page }) => {
     await insertTool(page, 'Karofeld');
     await expect(page.locator('.item-grid svg rect')).toHaveCount(18);
-    await page.getByLabel('Darstellung', { exact: true }).selectOption('circles');
+    await chooseProperty(page, 'Darstellung', 'circles');
     await expect(page.locator('.item-grid svg circle')).toHaveCount(18);
-    await page.getByLabel('Darstellung', { exact: true }).selectOption('iso');
+    await chooseProperty(page, 'Darstellung', 'iso');
     await expect(page.locator('.item-grid svg line')).not.toHaveCount(0);
   });
 
@@ -206,7 +214,7 @@ test.describe('2.8 Karofeld', () => {
   test('zeichnet Lösungsstrich und dicken Rand', async ({ page }) => {
     await insertTool(page, 'Karofeld');
     await page.getByText('Dicker Außenrand', { exact: true }).click();
-    await page.getByLabel('Lösungsstrich').selectOption('double');
+    await chooseProperty(page, 'Lösungsstrich', 'double');
     await expect(page.locator('.item-grid svg line')).toHaveCount(2);
   });
 });
@@ -215,7 +223,7 @@ test.describe('2.3 Formen', () => {
   test('fügt verschiedene Formen ein', async ({ page }) => {
     await insertTool(page, 'Form');
     await expect(page.locator('.item-shape svg rect')).toHaveCount(1);
-    await page.locator('.properties').getByLabel('Form', { exact: true }).selectOption('star');
+    await chooseProperty(page.locator('.properties'), 'Form', 'star');
     await expect(page.locator('.item-shape svg polygon')).toHaveCount(1);
     await page.getByLabel('Spitzen').fill('6');
     await page.getByLabel('Spitzen').blur();
@@ -224,20 +232,17 @@ test.describe('2.3 Formen', () => {
 
   test('setzt Linienstil und Füllung', async ({ page }) => {
     await insertTool(page, 'Form');
-    await page.getByLabel('Linienart').selectOption('dashed');
+    await chooseProperty(page, 'Linienart', 'dashed');
     await expect(page.locator('.item-shape svg rect')).toHaveAttribute('stroke-dasharray', /.+/);
-    await page.getByLabel('Füllung').selectOption('solid');
+    await chooseProperty(page, 'Füllung', 'solid');
     await expect(page.locator('.item-shape svg rect')).toHaveAttribute('fill', '#e8ecf4');
-    await page.getByLabel('Füllung').selectOption('pattern');
+    await chooseProperty(page, 'Füllung', 'pattern');
     await expect(page.locator('.item-shape svg pattern')).toHaveCount(1);
   });
 
   test('zeichnet den Bruchkreis mit gefüllten Segmenten', async ({ page }) => {
     await insertTool(page, 'Form');
-    await page
-      .locator('.properties')
-      .getByLabel('Form', { exact: true })
-      .selectOption('fractionCircle');
+    await chooseProperty(page.locator('.properties'), 'Form', 'fractionCircle');
     await page.getByLabel('Segmente').fill('8');
     await page.getByLabel('Segmente').blur();
     // Die Segmente liegen direkt im SVG; Pfade in <defs> gehören zu den Markern.
@@ -275,7 +280,7 @@ test.describe('2.5 Tabelle', () => {
     await insertTool(page, 'Tabelle');
     await page.locator('.table-cell-hit[data-cell="0:0"]').click();
     await page.locator('.table-cell-hit[data-cell="0:1"]').click({ modifiers: ['Shift'] });
-    await page.locator('.properties').getByLabel('Hintergrund').selectOption('#fdf3d3');
+    await chooseProperty(page.locator('.properties'), 'Hintergrund', '#fdf3d3');
     await expect(page.locator('.item-table td').first()).toHaveCSS(
       'background-color',
       'rgb(253, 243, 211)',
@@ -303,7 +308,7 @@ test.describe('2.6 Nummerierung', () => {
     await insertTool(page, 'Nummer');
     await setShape(page, 'Y', 40);
     await expect(page.locator('.item-numbering').nth(1)).toHaveText('2.');
-    await page.getByLabel('Darstellung', { exact: true }).selectOption('(n)');
+    await chooseProperty(page, 'Darstellung', '(n)');
     await expect(page.locator('.item-numbering').nth(1)).toHaveText('(2)');
   });
 
@@ -328,7 +333,7 @@ test.describe('Werkzeugleiste', () => {
   });
 
   test('fügt per Klick ein', async ({ page }) => {
-    await page.getByRole('button', { name: 'Karofeld', exact: true }).first().click();
+    await insertFromToolbar(page, 'Karofeld');
     await expect(page.locator('.item-grid')).toHaveCount(1);
   });
 });
@@ -374,11 +379,11 @@ test.describe('2.10 Seiteneinrichtung', () => {
     const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
     await expect(dialog).toBeVisible();
 
-    await dialog.getByLabel('Format').selectOption('A5');
+    await chooseProperty(dialog, 'Format', 'A5');
     const sheet = page.getByTestId('seite-1');
     expect((await sheet.boundingBox())!.width).toBeCloseTo((148 / 25.4) * 96, 0);
 
-    await dialog.getByLabel('Ausrichtung').selectOption('landscape');
+    await chooseProperty(dialog, 'Ausrichtung', 'landscape');
     expect((await sheet.boundingBox())!.width).toBeCloseTo((210 / 25.4) * 96, 0);
 
     await dialog.getByLabel('Oben in mm').fill('25');
@@ -393,8 +398,8 @@ test.describe('2.10 Seiteneinrichtung', () => {
     await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
     const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
     await dialog.getByText('Stellenwertfarben verwenden', { exact: true }).click();
-    await expect(dialog.getByLabel('Einer')).toBeVisible();
-    await expect(dialog.getByLabel('Tausender')).toBeVisible();
+    await expect(dialog.getByRole('radiogroup', { name: 'Einer', exact: true })).toBeVisible();
+    await expect(dialog.getByRole('radiogroup', { name: 'Tausender', exact: true })).toBeVisible();
   });
 });
 

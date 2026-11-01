@@ -1,11 +1,11 @@
+import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import { insertFromToolbar, openPrintView, signInWithDocument } from './helpers.js';
 
 /** Phase 6: weitere Mathematikfelder, Lösungsfelder und Selbstkontrolle. */
 
 async function insertTask(page: Page, kind: string, index = 0) {
-  await page.getByLabel('Aufgabenart für neue Felder').selectOption(kind);
-  await insertFromToolbar(page, 'Aufgabe');
+  await insertFromToolbar(page, 'Aufgabe', kind);
   await expect(page.locator('.item-task')).toHaveCount(index + 1);
 }
 
@@ -46,7 +46,7 @@ test.describe('6.1 Mathematikfelder', () => {
   test('stellt die Uhr ein und zeigt die Uhrzeit nur im Lösungsblatt', async ({ page }) => {
     await insertTask(page, 'clock');
     const properties = page.locator('.properties');
-    await properties.getByLabel('Uhrzeiten', { exact: true }).selectOption('full');
+    await chooseProperty(properties, 'Uhrzeiten', 'full');
     await properties.getByLabel('Zwei Uhrzeiten').check();
     await expect(page.locator('.ab-clock')).toHaveCount(2);
 
@@ -78,7 +78,7 @@ test.describe('6.1 Mathematikfelder', () => {
     await expect(page.locator('.ab-frame-cell')).toHaveCount(20);
     await expect(page.locator('.ab-dot').first()).toBeVisible();
 
-    await page.locator('.properties').getByLabel('Rechenart').selectOption('sub');
+    await chooseProperty(page.locator('.properties'), 'Rechenart', 'sub');
     await expect(page.locator('.ab-dot-crossed').first()).toBeVisible();
   });
 

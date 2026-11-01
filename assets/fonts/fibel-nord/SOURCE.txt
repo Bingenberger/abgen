@@ -1,0 +1,7 @@
+Originalquelle: https://www.peter-wiegel.de/Fibel.html
+Download: https://www.peter-wiegel.de/Fonts/FibelNordTT.zip
+Abgerufen: 2026-10-26
+SHA-256 des ZIP: 1dc9381415433ea44f47bbf6241ba838339861b0436fafe0ce6514d767127bdb
+Fibel Nord.ttf wird unverändert als FibelNord-Regular.ttf abgelegt.
+Open Font License.txt wird unverändert als OFL.txt mitgeliefert.
+WOFF2 wird mit wawoff2 aus der Originaldatei erzeugt.

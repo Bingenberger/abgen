@@ -1,0 +1,31 @@
+import {createRng, moneyGenerator, writtenMethodGenerator, numberWallGenerator, operationsGenerator} from '/home/foerster_schule/ABGen/packages/generators/src/index.ts';
+const cap={width:150,height:40,maxTasks:4};
+const findings:any={};
+for(let seed=0;seed<100;seed++){
+ const cells=moneyGenerator.generate({range:{min:0,max:20},maxCents:2000,pieces:'notes',taskType:'read',count:1},createRng(seed),cap);
+ const amount=cells.find(x=>x.slot==='r0.amount')?.value;
+ const sum=cells.filter(x=>/^r0\.c\d+$/.test(x.slot)).reduce((s,x)=>s+Number(x.value),0);
+ const formatted=sum%100?`${Math.floor(sum/100)},${String(sum%100).padStart(2,'0')} €`:`${sum/100} €`;
+ if(amount!==formatted){findings.moneyNotes={seed,cells,displayedSum:formatted};break;}
+}
+for(let seed=0;seed<100;seed++){
+ const cells=writtenMethodGenerator.generate({range:{min:100,max:999},taskType:'standard',operation:'add',operands:2,carry:false},createRng(seed),cap);
+ const num=(prefix:string)=>Number(cells.filter(x=>x.slot.startsWith(prefix)).sort((a,b)=>a.slot.localeCompare(b.slot)).map(x=>x.value).join(''));
+ const a=num('a0.'),b=num('a1.');
+ if(Math.floor(a/10)%10+Math.floor(b/10)%10>=10){findings.carryFalse={seed,a,b,result:a+b,cells};break;}
+}
+for(let seed=0;seed<100;seed++){
+ const cells=numberWallGenerator.generate({range:{min:1,max:20},taskType:'mixed',levels:3,operation:'add'},createRng(seed),cap);
+ const given=cells.filter(x=>x.role==='given');
+ const solutions=[];
+ for(let a=1;a<=20;a++)for(let b=1;b<=20;b++)for(let c=1;c<=20;c++){
+  const values:any={r0c0:a,r0c1:b,r0c2:c,r1c0:a+b,r1c1:b+c,r2c0:a+2*b+c};
+  if(values.r2c0<=20&&given.every(x=>values[x.slot]===x.value))solutions.push([a,b,c]);
+ }
+ if(solutions.length>1){findings.wallAmbiguous={seed,cells,possibleBaseRows:solutions.slice(0,5),solutionCount:solutions.length};break;}
+}
+for(let seed=0;seed<100;seed++){
+ const cells=operationsGenerator.generate({range:{min:1,max:100},taskType:'result',operations:['div'],timesTables:[7]},createRng(seed),cap);
+ if(cells.some(x=>x.slot.endsWith('second')&&x.value!==7)){findings.divisionTimesTable7={seed,cells};break;}
+}
+console.log(JSON.stringify(findings,null,2));

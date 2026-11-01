@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { WorksheetDocument } from '@abgen/model';
-import { solutionBar, solutionTargets, targetKey } from '@abgen/model';
+import {
+  evaluateAnswers,
+  isCorrect,
+  richTextToPlain,
+  solutionBar,
+  solutionTargets,
+  targetKey,
+} from '@abgen/model';
 import { FIELD_CSS, PageView } from '@abgen/render';
 import { assetUrl } from '../api/assets.js';
 import { AnswerLayer } from '../components/player/AnswerLayer.js';
 import { AssistanceDialog } from '../components/player/AssistanceDialog.js';
 import { usePlayerStore } from '../state/playerStore.js';
+import { flushSubmissions, pendingSubmissions, queueSubmission } from '../api/submissions.js';
 
 /**
  * Digitales Arbeitsblatt (Phase 7.1–7.3). Es zeigt dasselbe Dokument wie das
@@ -27,6 +35,10 @@ async function loadSheet(code: string): Promise<PlaySheet> {
   try {
     const response = await fetch(`/api/play/${encodeURIComponent(code)}`);
     if (!response.ok) {
+      if (response.status === 404 || response.status === 403) {
+        localStorage.removeItem(cacheKey(code));
+        throw new Error('Dieses Blatt wurde zurückgezogen.');
+      }
       const problem = (await response.json().catch(() => ({}))) as { error?: string };
       throw new Error(problem.error ?? 'Blatt nicht gefunden');
     }
@@ -39,7 +51,14 @@ async function loadSheet(code: string): Promise<PlaySheet> {
     return sheet;
   } catch (error) {
     // Offline: das zuletzt geladene Blatt nehmen (Phase 7.1, PWA).
-    const cached = localStorage.getItem(cacheKey(code));
+    if (error instanceof Error && error.message === 'Dieses Blatt wurde zurückgezogen.')
+      throw error;
+    let cached: string | null = null;
+    try {
+      cached = localStorage.getItem(cacheKey(code));
+    } catch {
+      /* Onlinefehler bleibt sichtbar. */
+    }
     if (cached) return JSON.parse(cached) as PlaySheet;
     throw error;
   }
@@ -51,6 +70,8 @@ export function PlayerView({ code }: { code: string }) {
   const [message, setMessage] = useState<string | null>(null);
   const [reward, setReward] = useState(false);
   const [assistanceOpen, setAssistanceOpen] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState('');
+  const rewardTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
 
   const start = usePlayerStore((state) => state.start);
@@ -58,20 +79,89 @@ export function PlayerView({ code }: { code: string }) {
   const setPage = usePlayerStore((state) => state.setPage);
   const settings = usePlayerStore((state) => state.settings);
   const answers = usePlayerStore((state) => state.answers);
-  const attempts = usePlayerStore((state) => state.attempts);
   const check = usePlayerStore((state) => state.check);
   const reset = usePlayerStore((state) => state.reset);
   const pseudonym = usePlayerStore((state) => state.pseudonym);
   const setPseudonym = usePlayerStore((state) => state.setPseudonym);
 
   useEffect(() => {
-    start(code);
+    let active = true;
+    setSheet(null);
+    setError(null);
     void loadSheet(code)
-      .then(setSheet)
-      .catch((cause: unknown) =>
-        setError(cause instanceof Error ? cause.message : 'Blatt nicht ladbar.'),
+      .then((value) => {
+        if (active) {
+          start(code, value.revision);
+          setSheet(value);
+        }
+      })
+      .catch(
+        (cause: unknown) =>
+          active && setError(cause instanceof Error ? cause.message : 'Blatt nicht ladbar.'),
       );
+    return () => {
+      active = false;
+    };
   }, [code, start]);
+
+  useEffect(() => {
+    setMessage(null);
+    setReward(false);
+    setSubmissionStatus(
+      pseudonym && Object.keys(answers).length
+        ? 'Auf diesem Gerät gespeichert. Zum Abgeben auf Prüfen tippen.'
+        : '',
+    );
+    if (rewardTimer.current) clearTimeout(rewardTimer.current);
+  }, [pageIndex, pseudonym, answers]);
+
+  useEffect(() => {
+    let active = true;
+    const sync = async () => {
+      const pending = pendingSubmissions();
+      if (!pending.length) return;
+      const name = usePlayerStore.getState().pseudonym.trim();
+      const snapshot = usePlayerStore.getState().answers;
+      const relevant = pending.some(
+        (entry) =>
+          entry.code === code &&
+          entry.pseudonymId === name &&
+          JSON.stringify(entry.answers) === JSON.stringify(snapshot),
+      );
+      const current = () =>
+        active &&
+        relevant &&
+        usePlayerStore.getState().pseudonym.trim() === name &&
+        usePlayerStore.getState().answers === snapshot;
+      if (current()) setSubmissionStatus('Lokal gespeichert. Wird übertragen …');
+      try {
+        await flushSubmissions();
+        if (current())
+          setSubmissionStatus(
+            pendingSubmissions().some((entry) => entry.code === code && entry.pseudonymId === name)
+              ? 'Lokal gespeichert. Übertragung steht noch aus.'
+              : 'Bei der Lehrkraft angekommen.',
+          );
+      } catch (cause) {
+        if (current())
+          setSubmissionStatus(
+            pendingSubmissions().some((entry) => entry.code === code && entry.pseudonymId === name)
+              ? `Lokal gespeichert. ${navigator.onLine ? (cause instanceof Error ? cause.message : 'Übertragung steht noch aus.') : 'Wird bei Verbindung automatisch übertragen.'}`
+              : 'Bei der Lehrkraft angekommen.',
+          );
+      }
+    };
+    void sync();
+    window.addEventListener('online', sync);
+    window.addEventListener('abgen-submission', sync);
+    const timer = setInterval(() => void sync(), 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener('online', sync);
+      window.removeEventListener('abgen-submission', sync);
+    };
+  }, [code]);
 
   // Die Felder brauchen denselben Stil wie auf dem Papier.
   useEffect(() => {
@@ -90,17 +180,18 @@ export function PlayerView({ code }: { code: string }) {
 
   const bar = useMemo(() => {
     if (!sheet) return [];
-    const entries = solutionBar(sheet.document, pageIndex, {
+    let entries = solutionBar(sheet.document, pageIndex, {
       sorted: settings.sortedSolutions,
-      unique: settings.groupedSolutions,
     });
-    if (!settings.onlyValidSolutions) return entries;
-    const used = new Set(
-      pageTargets
-        .map((target) => answers[targetKey(target)])
-        .filter((value): value is string => typeof value === 'string'),
-    );
-    return entries.filter((entry) => !used.has(entry));
+    if (settings.onlyValidSolutions) {
+      entries = [...entries];
+      for (const target of pageTargets) {
+        if (!isCorrect(target, answers[targetKey(target)])) continue;
+        const index = entries.indexOf(String(target.expected));
+        if (index >= 0) entries.splice(index, 1);
+      }
+    }
+    return settings.groupedSolutions ? [...new Set(entries)] : entries;
   }, [sheet, pageIndex, settings, answers, pageTargets]);
 
   const speak = useCallback(
@@ -117,7 +208,11 @@ export function PlayerView({ code }: { code: string }) {
   );
 
   const onCheck = async () => {
-    const result = check(pageTargets);
+    if (pageTargets.length === 0) {
+      setMessage('Auf dieser Seite gibt es nichts zu prüfen.');
+      return;
+    }
+    const result = check(pageTargets, sheet?.document);
     const complete = result.correct === result.total && result.total > 0;
     setMessage(
       complete
@@ -126,19 +221,36 @@ export function PlayerView({ code }: { code: string }) {
     );
     if (complete && settings.reward) {
       setReward(true);
-      setTimeout(() => setReward(false), 2000);
+      rewardTimer.current = setTimeout(() => setReward(false), 2000);
     }
     if (complete) speak('Alles richtig!');
-    if (sheet?.collectResults) await send(complete);
+    if (sheet?.collectResults) await send();
   };
 
-  const send = async (completed: boolean) => {
-    if (!sheet?.collectResults || !pseudonym.trim()) return;
-    await fetch(`/api/play/${encodeURIComponent(code)}/submission`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pseudonymId: pseudonym.trim(), answers, attempts, completed }),
-    }).catch(() => undefined);
+  const send = async () => {
+    if (!sheet?.collectResults) return;
+    const current = usePlayerStore.getState();
+    if (!current.pseudonym.trim()) {
+      setSubmissionStatus('Trage dein Kürzel ein, damit deine Lehrkraft die Antworten erhält.');
+      return;
+    }
+    try {
+      queueSubmission({
+        code,
+        documentRevision: sheet.revision,
+        pseudonymId: current.pseudonym.trim(),
+        answers: current.answers,
+        attempts: current.attempts,
+        completed:
+          targets.length > 0 &&
+          Object.values(evaluateAnswers(sheet.document, current.answers)).every(Boolean),
+      });
+      window.dispatchEvent(new Event('abgen-submission'));
+    } catch {
+      setSubmissionStatus(
+        'Die Abgabe konnte auf diesem Gerät nicht gespeichert werden. Bitte zeige sie deiner Lehrkraft.',
+      );
+    }
   };
 
   if (error) {
@@ -180,6 +292,19 @@ export function PlayerView({ code }: { code: string }) {
           </button>
         </span>
         <span className="player-actions">
+          <button
+            type="button"
+            onClick={() =>
+              speak(
+                (sheet.document.pages[pageIndex]?.items ?? [])
+                  .filter((item) => item.type === 'text' && !item.hidden?.digital)
+                  .map((item) => (item.type === 'text' ? richTextToPlain(item.content) : ''))
+                  .join('. '),
+              )
+            }
+          >
+            Aufträge vorlesen
+          </button>
           <button type="button" className="primary" onClick={() => void onCheck()}>
             Prüfen
           </button>
@@ -193,15 +318,33 @@ export function PlayerView({ code }: { code: string }) {
       </header>
 
       {sheet.collectResults ? (
-        <label className="field player-name">
-          <span>Dein Kürzel</span>
-          <input
-            aria-label="Dein Kürzel"
-            value={pseudonym}
-            placeholder="z. B. Hase-7"
-            onChange={(event) => setPseudonym(event.target.value)}
-          />
-        </label>
+        <div className="player-identity">
+          <label className="field player-name">
+            <span>Dein Kürzel</span>
+            <input
+              aria-label="Dein Kürzel"
+              value={pseudonym}
+              placeholder="z. B. Hase-7"
+              onChange={(event) => setPseudonym(event.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              setPseudonym('');
+              reset();
+              setSubmissionStatus('');
+            }}
+          >
+            Nächstes Kind
+          </button>
+        </div>
+      ) : null}
+
+      {submissionStatus ? (
+        <p className="player-message" role="status">
+          {submissionStatus}
+        </p>
       ) : null}
 
       {message ? (
@@ -243,7 +386,11 @@ export function PlayerView({ code }: { code: string }) {
               className="player-chip"
               draggable
               onDragStart={(event) => event.dataTransfer.setData('text/plain', entry)}
-              onClick={() => speak(entry)}
+              onClick={() => {
+                const key = sheetRef.current?.getAttribute('data-active-answer');
+                if (key) usePlayerStore.getState().setAnswer(key, entry);
+                speak(entry);
+              }}
             >
               {entry}
             </button>

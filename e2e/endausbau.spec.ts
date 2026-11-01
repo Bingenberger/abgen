@@ -1,3 +1,4 @@
+import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   createDocumentViaApi,
@@ -11,8 +12,7 @@ import {
 /** Phase 8: restliche Mathefelder, neue Formate und Differenzierung. */
 
 async function insertTask(page: Page, kind: string, index = 0) {
-  await page.getByLabel('Aufgabenart für neue Felder').selectOption(kind);
-  await insertFromToolbar(page, 'Aufgabe');
+  await insertFromToolbar(page, 'Aufgabe', kind);
   await expect(page.locator('.item-task')).toHaveCount(index + 1);
 }
 
@@ -38,7 +38,7 @@ test.describe('8.1 Restliche Mathefelder', () => {
   test('stellt das magische Quadrat ein', async ({ page }) => {
     await insertTask(page, 'magicSquare');
     await expect(page.locator('.ab-magic td')).toHaveCount(9);
-    await page.locator('.properties').getByLabel('Größe').selectOption('5');
+    await chooseProperty(page.locator('.properties'), 'Größe', '5');
     await expect(page.locator('.ab-magic td')).toHaveCount(25);
     await expect(page.locator('.ab-magic-sum')).toContainText('Zauberzahl');
   });
@@ -49,14 +49,14 @@ test.describe('8.1 Restliche Mathefelder', () => {
     await properties.getByLabel('Nägel je Seite').fill('6');
     await properties.getByLabel('Nägel je Seite').blur();
     await expect(page.locator('.ab-geoboard circle')).toHaveCount(36);
-    await properties.getByLabel('Aufgabe', { exact: true }).selectOption('mirror');
+    await chooseProperty(properties, 'Aufgabe', 'mirror');
     await expect(page.locator('.ab-geoboard line')).toHaveCount(1);
   });
 
   test('zeichnet Diagramm und Formel', async ({ page }) => {
     await insertFromToolbar(page, 'Diagramm');
     await expect(page.locator('.item-chart svg rect')).not.toHaveCount(0);
-    await page.locator('.properties').getByLabel('Art', { exact: true }).selectOption('pie');
+    await chooseProperty(page.locator('.properties'), 'Art', 'pie');
     await expect(page.locator('.item-chart svg path')).not.toHaveCount(0);
 
     await page.locator('.sheet.is-active').click({ position: { x: 60, y: 300 } });
@@ -96,6 +96,10 @@ test.describe('8.2 Neue Formate', () => {
     await properties
       .getByLabel('Wörter mit Fragen')
       .fill('Maus | Sie piept.\nHaus | Darin wohnt man.');
+    await expect(properties.getByLabel('Wörter mit Fragen')).toHaveValue(
+      'Maus | Sie piept.\nHaus | Darin wohnt man.',
+    );
+    await properties.getByLabel('Wörter mit Fragen').blur();
     await expect(page.locator('.ab-crossword-clues li')).toHaveCount(2);
     await expect(page.locator('.ab-crossword-clues')).toContainText('piept');
   });
@@ -117,7 +121,7 @@ test.describe('8.2 Neue Formate', () => {
   test('setzt ein Piktogramm für den Arbeitsauftrag', async ({ page }) => {
     await insertFromToolbar(page, 'Piktogramm');
     await expect(page.locator('.item-pictogram')).toHaveCount(1);
-    await page.locator('.properties').getByLabel('Symbol').selectOption('paint');
+    await chooseProperty(page.locator('.properties'), 'Symbol', 'paint');
     await expect(page.locator('.ab-pictogram')).toHaveAttribute('data-symbol', 'paint');
     await expect(page.locator('.item-pictogram')).toContainText('Anmalen');
   });
@@ -127,12 +131,12 @@ test.describe('8.2 Differenzierung', () => {
   test('zeigt Niveau-Symbole und blendet andere Stufen aus', async ({ page }) => {
     await signInWithDocument(page);
     await insertFromToolbar(page, 'Text');
-    await page.locator('.properties').getByLabel('Niveau').selectOption('basic');
+    await chooseProperty(page.locator('.properties'), 'Niveau', 'basic');
     await expect(page.locator('.ab-level-mark')).toHaveText('★');
 
     await page.locator('.sheet.is-active').click({ position: { x: 60, y: 300 } });
     await insertFromToolbar(page, 'Text');
-    await page.locator('.properties').getByLabel('Niveau').selectOption('advanced');
+    await chooseProperty(page.locator('.properties'), 'Niveau', 'advanced');
     await expect(page.locator('.item')).toHaveCount(2);
 
     // Vorschau auf das Grundniveau: Das erweiterte Feld verschwindet.

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Grade, LinedTextItem, Mm } from '@abgen/model';
 import { cssMm, mmToPt, ptToMm, pxToMm } from '../units.js';
 import { lineWeight, resolveColor, type RenderContext } from '../context.js';
+import { richTextToPlain } from '@abgen/model';
 import { EffectedText, textBoxStyle } from './text.js';
 
 /**
@@ -97,30 +98,30 @@ function useBaselineOffset(
   deps: unknown[],
 ): Mm {
   const [offset, setOffset] = useState(0);
-  // Der angewandte Wert liegt zusätzlich in einer Ref, damit zwei schnelle
-  // Messungen denselben Versatz nicht doppelt aufaddieren.
-  const applied = useRef(0);
-
   useEffect(() => {
     const element = ref.current;
     if (!element || typeof window === 'undefined') return;
+    let active = true;
     const measure = () => {
+      if (!active) return;
+      const text = element.querySelector<HTMLElement>('.ab-lined-text');
       const paragraph = element.querySelector<HTMLElement>('.ab-paragraph, .ab-list li');
-      if (!paragraph) return;
+      if (!paragraph || !text) return;
       // Messzeichen in die erste Zeile setzen: Ein leeres Inline-Element auf der
       // Grundlinie verrät, wo diese liegt. Es wird sofort wieder entfernt.
       const probe = document.createElement('span');
       probe.className = 'ab-baseline-probe';
       paragraph.insertBefore(probe, paragraph.firstChild);
-      const actual = pxToMm(
-        probe.getBoundingClientRect().top - element.getBoundingClientRect().top,
-      );
+      const bounds = element.getBoundingClientRect();
+      const scale = element.offsetWidth > 0 ? bounds.width / element.offsetWidth : 1;
+      const actual = pxToMm((probe.getBoundingClientRect().top - bounds.top) / (scale || 1));
       probe.remove();
-      // Der Versatz darf negativ sein: große Schriften ragen über die Zeile.
-      const next = Math.round((applied.current + (targetMm - actual)) * 10) / 10;
-      if (Math.abs(next - applied.current) < 0.1) return;
-      applied.current = next;
-      setOffset(next);
+      // Die tatsächlich gezeichnete Verschiebung verwenden. Mehrere Messungen
+      // vor einem React-Commit dürfen denselben Versatz nicht mehrfach addieren.
+      const rendered = pxToMm(Number.parseFloat(window.getComputedStyle(text).marginTop) || 0);
+      const next = Math.round((rendered + targetMm - actual) * 10) / 10;
+      if (Number.isFinite(next))
+        setOffset((current) => (Math.abs(next - current) < 0.1 ? current : next));
     };
     measure();
     // Nach dem Laden der Schrift ändern sich die Maße noch einmal.
@@ -129,10 +130,11 @@ function useBaselineOffset(
     observer.observe(element);
     const text = element.querySelector('.ab-lined-text');
     if (text) observer.observe(text);
-    return () => observer.disconnect();
-    // `offset` ist Teil der Abhängigkeiten, damit nach dem Verschieben erneut
-    // gemessen wird – nach ein bis zwei Durchläufen steht die Grundlinie.
-  }, [ref, targetMm, deps, offset]);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [ref, targetMm, ...deps]);
 
   return offset;
 }
@@ -251,7 +253,7 @@ export function LinedTextContent({
         ))}
       </svg>
 
-      {item.content.content.length > 0 ? (
+      {richTextToPlain(item.content).trim().length > 0 ? (
         <div
           className="ab-lined-text"
           style={{

@@ -54,6 +54,7 @@ export function wallRoles(
   wall: Wall,
   taskType: NumberWallTaskType,
   rng: Rng,
+  operation: 'add' | 'mul' = 'add',
 ): Map<string, 'given' | 'solution'> {
   const roles = new Map<string, 'given' | 'solution'>();
   const slot = (row: number, col: number) => `r${row}c${col}`;
@@ -85,13 +86,38 @@ export function wallRoles(
     return roles;
   }
 
-  // gemischt: einzelne Zellen tauschen die Rolle, die Mauer bleibt lösbar.
+  // Nur Vorgaben entfernen, wenn sämtliche Steine weiterhin eindeutig ableitbar sind.
+  const inferable = () => {
+    const known = new Set([...roles].filter(([, role]) => role === 'given').map(([key]) => key));
+    for (let pass = 0; pass < wall.rows.flat().length; pass += 1) {
+      for (let row = 0; row < levels - 1; row += 1) {
+        for (let col = 0; col < wall.rows[row]!.length - 1; col += 1) {
+          const a = slot(row, col),
+            b = slot(row, col + 1),
+            top = slot(row + 1, col);
+          if (known.has(a) && known.has(b)) known.add(top);
+          // Bei Null ist die Umkehrung einer Multiplikation nicht eindeutig.
+          const multiplication = operation === 'mul';
+          if (known.has(top) && known.has(a) && (!multiplication || wall.rows[row]![col] !== 0))
+            known.add(b);
+          if (known.has(top) && known.has(b) && (!multiplication || wall.rows[row]![col + 1] !== 0))
+            known.add(a);
+        }
+      }
+    }
+    return known.size === roles.size;
+  };
+  // Zusätzliche obere Vorgaben ermöglichen Rückwärtsrechnen.
+  roles.set(slot(levels - 1, 0), 'given');
   const total = wall.rows.flat().length;
   const swaps = Math.max(1, Math.round(total / 4));
   for (let index = 0; index < swaps; index += 1) {
     const row = rng.int(0, levels - 1);
     const col = rng.int(0, wall.rows[row]!.length - 1);
-    roles.set(slot(row, col), roles.get(slot(row, col)) === 'given' ? 'solution' : 'given');
+    const key = slot(row, col);
+    const previous = roles.get(key)!;
+    roles.set(key, previous === 'given' ? 'solution' : 'given');
+    if (!inferable()) roles.set(key, previous);
   }
   // Mindestens eine vorgegebene Zahl, sonst ist nichts zu rechnen.
   if (![...roles.values()].includes('given')) roles.set(slot(0, 0), 'given');
@@ -104,7 +130,12 @@ export const numberWallGenerator: TaskGenerator<NumberWallConfig> = {
 
   generate(config, rng, _capacity: Capacity): Cell[] {
     const wall = attempt(() => drawWall(rng, config), 'Zahlenmauer');
-    const roles = wallRoles(wall, (config.taskType as NumberWallTaskType) ?? 'base', rng);
+    const roles = wallRoles(
+      wall,
+      (config.taskType as NumberWallTaskType) ?? 'base',
+      rng,
+      config.operation,
+    );
     const cells: Cell[] = [];
     for (const [row, values] of wall.rows.entries()) {
       for (const [col, value] of values.entries()) {

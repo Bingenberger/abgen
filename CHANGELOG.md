@@ -5,6 +5,66 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Verlässliche Unterrichtsabläufe nach dem Grundschul-Audit
+
+- Geldaufgaben passen zu den erlaubten Stückelungen; Additionen ohne Übertrag prüfen
+  alle Stellen. Gemischte Zahlenmauern behalten eindeutige Vorgaben. Bei Divisionen
+  steuert die Einmaleins-Auswahl den Divisor.
+- Alle 31 Standardformate besitzen die benötigten digitalen Antwortflächen. Auswahl-
+  und Bildantworten lassen sich per Tippen bedienen; Kreuzungsbuchstaben werden nur
+  einmal gezählt. Geldbeträge, Bezahlungen, Uhrzeiten, alternative Zahlenmauern und
+  Silbenwörter in freier Reihenfolge werden passend geprüft. Großschreibung ist für
+  Textlösungen einstellbar.
+- Kinderwechsel trennen Antworten und Versuche. Der Abschluss gilt für das gesamte
+  Blatt, und Fehlversuche werden mit dem aktuellen Stand abgegeben. Offline-Abgaben
+  bleiben bis zur Bestätigung gespeichert und werden bei Wiederverbindung nachgesendet.
+  Veraltete Blattfassungen werden erkannt; die Rückmeldeübersicht zeigt Einzelantworten.
+- Startvorlagen halten Abstand zur Kopfzeile; Rechenzeilen werden vollständig gezeigt.
+  Drei zusätzliche Vorlagen führen Zehnerübergang, Uhrzeiten und Leseverständnis ein.
+  Die Lauttabelle zeigt druckbare Bilder und Groß-/Kleinbuchstaben.
+- Die Grundlinienmessung von Schreiblineaturen addiert Verschiebungen nicht mehr
+  mehrfach auf. Leere Lineaturen benötigen keine Textmessung; gefüllte bleiben auch
+  beim Laden von Schriften und beim Zoomen stabil.
+- Der Druckdialog weist auf gemessene Überlagerungen und abgeschnittene Inhalte hin.
+  Neu gewürfelte Vorschau und PDF verwenden denselben Seed. Die Tafelansicht bietet
+  die Vergrößerung einzelner Felder; Aufgabenanweisungen lassen sich vorlesen.
+- Eigene Aufgabenlisten werden erst nach der Eingabe übernommen, sodass Zeilenumbrüche
+  erhalten bleiben. Ankreuzfragen besitzen eigene Auswahl- und Lösungseinstellungen;
+  weitere Aufgabenarten lassen sich über einen Zellen-Dialog manuell bearbeiten.
+
+Details, Prüfungen und Grenzen: `docs/grundschul-audit/UMSETZUNG.md`.
+
+### Direkte Auswahl beim Einfügen und Bearbeiten
+
+- Formen, Raster und Aufgaben werden in einer Galerie mit tatsächlichen Vorschauen
+  ausgewählt und unmittelbar eingefügt. Aufgaben lassen sich nach Themen filtern und
+  durchsuchen; die Werkzeugsuche bietet passende Formen und Aufgaben direkt an.
+- Menü, Tastenkürzel und Kontextmenü öffnen dieselbe Auswahl. Die vorherigen Dropdowns
+  für den nächsten Einfügevorgang entfallen. Escape verwirft die Auswahl und gibt den
+  Fokus an den Auslöser zurück.
+- Der Eigenschaftsbereich zeigt kurze Auswahlen als beschriftete Icon-Schalter und Farben
+  als Palette mit eigener Farbwahl. Formen und Aufgabentypen lassen sich nachträglich
+  visuell ändern. Lange Listen wie Schriften und Textfluss-Ziele bleiben auswählbar.
+- Regressionstests für Galerie, Suche, Einfügen, Abbrechen, Farbwahl, mobile Bedienung
+  und Tastatursteuerung der Schalter ergänzt; bestehende Bedienungstests angepasst.
+
+### Zuverlässigkeit und Ladezeit (26.10.2026)
+
+- Autosave speichert einen festen Dokumentstand und sichert Änderungen während laufender
+  Anfragen anschließend nach. Gleichzeitige Aufrufer warten auf dieselbe Warteschlange;
+  Speicherfehler bleiben sichtbar und werden an explizite Aufrufer weitergegeben.
+- PDF-Export und Druckvorschau warten auf erfolgreiches Speichern. Bei einem Speicherfehler
+  entsteht kein PDF aus einem veralteten Stand; die Vorschau schließt ihr leeres Fenster.
+  Der Editor bleibt beim Verlassen oder Abmelden nach einem Speicherfehler geöffnet.
+- Ansichten, Texteditor und Tabelleneditor werden bei Bedarf geladen. Die gemeinsame
+  Darstellung hat einen eigenen CSS-Einstieg ohne das Laden aller Renderer. Der Service
+  Worker aktualisiert HTML aus dem Netz und hält den Offline-Neustart des Players vor.
+- Grundschrift von Christian Urff und Fibel Nord von Peter Wiegel liegen mit ihren
+  Original-Lizenzen lokal vor. Elf der zwölf Allowlist-Schriften sind eingebunden;
+  für Gruschudru Basic fehlen weiterhin die vom Auftraggeber bereitzustellenden Dateien.
+- Regressionstests für verzögerte und fehlgeschlagene Speicheranfragen, PDF-Reihenfolge,
+  Druckvorschau und Offline-Neustart ergänzt.
+
 ### Phase 8 – Endausbau
 
 **8.1 Restliche Mathematikfelder**

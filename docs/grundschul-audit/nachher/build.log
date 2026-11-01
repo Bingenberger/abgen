@@ -1,0 +1,47 @@
+$ pnpm fonts:check && pnpm -r --if-present build
+$ node scripts/check-fonts.mjs
+Schriften geprüft: 11 von 12 eingebunden.
+  Hinweis: gruschudru-basic (Gruschudru Basic): noch nicht eingebunden – Schriftdatei und OFL.txt mit Copyright beider Urheber stellt der Auftraggeber bereit (Anhang B/D).
+packages/model build$ tsc -p tsconfig.json
+packages/model build: Done
+packages/generators build$ tsc -p tsconfig.json
+packages/text build$ tsc -p tsconfig.json && node ../../scripts/copy-corpus.mjs
+packages/text build: Done
+packages/generators build: Done
+packages/render build$ tsc -p tsconfig.json
+packages/render build: Done
+apps/server build$ tsc -p tsconfig.json
+apps/web build$ tsc -p tsconfig.json --noEmit && vite build
+apps/server build: Done
+apps/web build: vite v8.3.5 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 4914 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                             0.73 kB │ gzip:   0.39 kB
+apps/web build: dist/assets/index-eqFcYUmS.css             46.29 kB │ gzip:  10.21 kB
+apps/web build: dist/assets/rolldown-runtime-XKyaHtl9.js    0.72 kB │ gzip:   0.42 kB
+apps/web build: dist/assets/ShareView-CohyZUOs.js           1.10 kB │ gzip:   0.63 kB │ map:     3.00 kB
+apps/web build: dist/assets/TextEditor-_LctPUxU.js          1.11 kB │ gzip:   0.67 kB │ map:     3.86 kB
+apps/web build: dist/assets/NumberField-CITHFiHu.js         1.22 kB │ gzip:   0.71 kB │ map:     4.73 kB
+apps/web build: dist/assets/ArrowRight.es-BevHrM5L.js       1.62 kB │ gzip:   0.66 kB │ map:     3.48 kB
+apps/web build: dist/assets/FontsView-DxRtiD7m.js           1.73 kB │ gzip:   0.79 kB │ map:     4.74 kB
+apps/web build: dist/assets/TableOverlay-C3ZbdWtP.js        2.23 kB │ gzip:   1.18 kB │ map:     8.64 kB
+apps/web build: dist/assets/PrintView-5q2Nb4Lt.js           2.96 kB │ gzip:   1.38 kB │ map:    11.43 kB
+apps/web build: dist/assets/Printer.es-BDP6GKCA.js          3.05 kB │ gzip:   1.13 kB │ map:     4.94 kB
+apps/web build: dist/assets/AccountsView-BXfLo7kR.js        3.92 kB │ gzip:   1.39 kB │ map:    11.11 kB
+apps/web build: dist/assets/BoardView-CzLKAgOP.js           4.78 kB │ gzip:   2.01 kB │ map:    16.73 kB
+apps/web build: dist/assets/TextTools-CgC6JC8v.js           4.97 kB │ gzip:   1.63 kB │ map:    14.10 kB
+apps/web build: dist/assets/LoginView-whoUrcgA.js           9.52 kB │ gzip:   3.11 kB │ map:    19.48 kB
+apps/web build: dist/assets/SquaresFour.es-BXMT65bo.js      9.55 kB │ gzip:   2.20 kB │ map:    17.15 kB
+apps/web build: dist/assets/spellStore-C_7Q0Xob.js         10.84 kB │ gzip:   4.55 kB │ map:    54.67 kB
+apps/web build: dist/assets/PlayerView-VOupsusZ.js         16.78 kB │ gzip:   5.80 kB │ map:    60.53 kB
+apps/web build: dist/assets/dist-BJVpeN36.js               18.04 kB │ gzip:   6.04 kB │ map:   117.02 kB
+apps/web build: dist/assets/DocumentListView-BS0NXFV_.js   20.56 kB │ gzip:   5.73 kB │ map:    46.48 kB
+apps/web build: dist/assets/extensions-BVUoyMHy.js        344.30 kB │ gzip: 105.00 kB │ map: 1,570.80 kB
+apps/web build: dist/assets/index-DAzGk-Be.js             414.39 kB │ gzip: 125.75 kB │ map: 1,902.21 kB
+apps/web build: dist/assets/assets-BW0M7lwY.js            435.32 kB │ gzip: 150.67 kB │ map: 2,160.27 kB
+apps/web build: dist/assets/EditorView-B_9nl0eH.js        460.12 kB │ gzip: 118.86 kB │ map: 1,616.80 kB
+apps/web build: 
+apps/web build: ✓ built in 2.03s
+apps/web build: Done

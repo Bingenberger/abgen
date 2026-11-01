@@ -150,7 +150,12 @@ export function setTaskDisplay(itemId: string, patch: Record<string, unknown>): 
 export function setTaskCell(itemId: string, slot: string, value: string): void {
   const found = findTask(itemId);
   if (!found) return;
-  const parsed = value.trim() === '' ? null : Number.parseFloat(value.replace(',', '.'));
+  const parsed =
+    value.trim() === ''
+      ? null
+      : /^[-+]?\d+(?:[.,]\d+)?$/.test(value.trim())
+        ? Number(value.replace(',', '.'))
+        : Number.NaN;
   const next: Cell['value'] =
     parsed === null || Number.isNaN(parsed) ? value.trim() || null : parsed;
 
@@ -165,7 +170,19 @@ export function setTaskCell(itemId: string, slot: string, value: string): void {
       if (cell) cell.value = next;
       else item.resolved.push({ slot, value: next, role: 'given' });
 
-      if (item.mode === 'manual') {
+      if (
+        item.mode === 'manual' &&
+        [
+          'operations',
+          'numberWall',
+          'numberHouse',
+          'numberTriangle',
+          'numberChain',
+          'arrowChain',
+          'arithmeticTable',
+          'comparison',
+        ].includes(item.kind)
+      ) {
         // Berechnete Zellen verwerfen und neu ableiten, damit eine Änderung
         // unten auch oben ankommt (Phase 3.2).
         for (const entry of item.resolved) {

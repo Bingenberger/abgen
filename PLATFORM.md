@@ -115,8 +115,20 @@ geprüfte Kompatibilitätsmatrizen.
 
 ## Noch nicht abgenommen
 
-Plattformanbindung mit zehn Apps, lokaler TLS-Domainwechsel samt Rückfall,
-Dashboard-Lebenszyklus für abgen und Zielserver-/Lastmessung sind separat offen.
+Der lokale Zehn-App-Pilot ist separat mit dem Standalone-Compose und ergänzenden
+Overrides geprüft: eigenes PostgreSQL 18, privater PDF-Dienst, nur Proxy-TLS am
+Host-Loopback, exakte öffentliche WEB_ORIGIN und sichere Cookies. Der Installationsplan
+bindet auch PDF- und PostgreSQL-Image-IDs. Zwei unveränderte Läufe behalten
+Container, Schlüssel und Checkpoints. Ein ausgefallener PDF-Dienst degradiert den
+Appstatus und die Gesamtreadiness. Stop drainiert offene Räume, stoppt API/PDF
+und erhält die Datenbank; Start führt keine Migration oder Einrichtung erneut aus.
+Ein lokaler Domainwechsel und erzwungener Rückfall erhalten Fachzeilen und
+bestehende Freigaben/Kinder-Codes. Neue Links und der native dynamische Kinder-QR
+verwenden die aktuelle Origin. Statisch im Dokument eingetragene QR-Zieladressen
+bleiben Benutzerdaten und werden nicht umgeschrieben.
+Das eigene Dashboard wurde mit TOTP, ausdrücklicher Kachelfreigabe und begrenztem
+Unix-Steuerdienst geprüft; dessen Sitzung eröffnet keinen nativen abgen-Zugang.
+Zielserver-/Lastmessung und Produktionsabnahme stehen weiter aus.
 Keine Ubuntu-24.04-Abnahme, keine öffentlichen DNS-/ACME-Änderungen, kein Offsite-
 Transport und keine bestätigten RPO/RTO-Ziele. Die vollständige native Playwright-
 Suite und visuelle/Offline-Abnahme wurden nicht ausgeführt. Schriftinventar:

@@ -40,7 +40,7 @@ export const useSpellStore = create<SpellState>((set, get) => ({
     try {
       await fetch('/api/dictionary', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'X-Abgen-Request': '1', 'Content-Type': 'application/json' },
         credentials: 'same-origin',
         body: JSON.stringify({ spelling: [...next] }),
       });

@@ -12,6 +12,7 @@ export interface ApiUser {
 
 export interface AuthState {
   needsFirstAccount: boolean;
+  localSetupRequired?: boolean;
   registrationOpen: boolean;
 }
 
@@ -114,7 +115,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`/api${path}`, {
     credentials: 'same-origin',
-    headers: init.body ? { 'Content-Type': 'application/json' } : {},
+    headers: { 'X-Abgen-Request': '1', ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
     ...init,
   });
   if (!response.ok) {
@@ -139,7 +140,7 @@ async function download(
 ): Promise<{ blob: Blob; fileName: string }> {
   const response = await fetch(`/api${path}`, {
     credentials: 'same-origin',
-    headers: init.body ? { 'Content-Type': 'application/json' } : {},
+    headers: { 'X-Abgen-Request': '1', ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
     ...init,
   });
   if (!response.ok) {
@@ -273,6 +274,7 @@ export const api = {
     const response = await fetch('/api/documents/import', {
       method: 'POST',
       credentials: 'same-origin',
+      headers: { 'X-Abgen-Request': '1' },
       body,
     });
     if (!response.ok) {

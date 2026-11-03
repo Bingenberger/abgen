@@ -128,7 +128,7 @@ export const userRoutes =
         ...(parsed.data.active !== undefined ? { active: parsed.data.active } : {}),
       });
       if (!user) return reply.status(404).send({ error: 'Konto nicht gefunden' });
-      if (parsed.data.active === false) await storage.users.deleteSessionsForUser(id);
+      if (parsed.data.active === false || parsed.data.role !== undefined) await storage.users.deleteSessionsForUser(id);
       return { user: publicUser(user) };
     });
 

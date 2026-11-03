@@ -1,3 +1,5 @@
+import { activeCollaboration, snapshotBody } from '../platform/collab-state.js';
+import { credentialVersion } from '../platform/private.js';
 import { newId, type WorksheetDocument } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
 import { createMemoryFileStore } from '../assets/store.js';
@@ -29,6 +31,7 @@ import type {
  * Ausprobieren ohne Datenbank. Nach einem Neustart ist alles weg.
  */
 export function createMemoryStorage(): Storage {
+  const collabStates = new Map<string, Uint8Array>();
   const users = new Map<string, UserRecord>();
   const sessions = new Map<string, SessionRecord>();
   const documents = new Map<string, DocumentRecord>();
@@ -83,7 +86,10 @@ export function createMemoryStorage(): Storage {
       }
     },
     createSession: async (session) => {
+      const user = users.get(session.userId);
+      if (!user || !user.active || credentialVersion(user) !== session.version) return false;
       sessions.set(session.tokenHash, session);
+      return true;
     },
     findSession: async (tokenHash) => sessions.get(tokenHash) ?? null,
     deleteSession: async (tokenHash) => {
@@ -99,6 +105,12 @@ export function createMemoryStorage(): Storage {
       }
       return removed;
     },
+  };
+
+  const hydrated = (record: DocumentRecord): DocumentRecord => {
+    const snapshot = collabStates.get(record.id);
+    const body = (snapshot ? snapshotBody(snapshot) : null) ?? record.body;
+    return { ...record, body, title: body.meta.title, output: body.setup.output, tags: body.meta.tags };
   };
 
   const summarize = (record: DocumentRecord): DocumentSummary => ({
@@ -130,10 +142,13 @@ export function createMemoryStorage(): Storage {
 
     get: async (ownerId, id) => {
       const record = documents.get(id);
-      return record && record.ownerId === ownerId ? record : null;
+      return record && record.ownerId === ownerId ? hydrated(record) : null;
     },
 
-    getAny: async (id) => documents.get(id) ?? null,
+    getAny: async (id) => {
+      const record = documents.get(id);
+      return record ? hydrated(record) : null;
+    },
 
     create: async (ownerId, body) => {
       const id = newId();
@@ -168,6 +183,7 @@ export function createMemoryStorage(): Storage {
         body,
       };
       documents.set(id, record);
+      if (!activeCollaboration.has(id)) collabStates.delete(id);
       revisions.set(id, [
         ...(revisions.get(id) ?? []),
         { revision, createdAt: record.updatedAt, body },
@@ -205,6 +221,7 @@ export function createMemoryStorage(): Storage {
       const existing = documents.get(id);
       if (!existing || existing.ownerId !== ownerId) return false;
       documents.delete(id);
+      collabStates.delete(id);
       revisions.delete(id);
       return true;
     },
@@ -399,6 +416,15 @@ export function createMemoryStorage(): Storage {
   };
 
   return {
+    ready: async () => true,
+    collab: {
+      load: async (id) => collabStates.get(id)?.slice() ?? null,
+      save: async (id, snapshot) => {
+        if (snapshot.byteLength > 4 * 1024 * 1024) throw new Error('Collaboration snapshot too large');
+        if (!documents.has(id)) throw new Error('Document no longer exists');
+        collabStates.set(id, snapshot.slice());
+      },
+    },
     users: userRepository,
     documents: documentRepository,
     shares: shareRepository,
@@ -409,6 +435,7 @@ export function createMemoryStorage(): Storage {
     files,
     ping: async () => true,
     close: async () => {
+      collabStates.clear();
       users.clear();
       sessions.clear();
       documents.clear();

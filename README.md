@@ -46,25 +46,41 @@ Der PDF-Druck braucht den PDF-Dienst (Chromium). In der Entwicklung läuft er mi
 pnpm --filter @abgen/server dev:pdf   # Dienst auf :3001
 ```
 
-Ohne Datenbank ausprobieren (nichts wird gespeichert):
-
-```sh
-STORAGE=memory ALLOW_REGISTRATION=true pnpm dev
-```
-
 ## Betrieb
 
+Der eigenständige Betrieb benötigt keine Schulplattform. Die API liefert den gebauten Editor
+mit aus; PostgreSQL und Chromium laufen in eigenen privaten Containern.
+
 ```sh
-cp .env.example .env    # Passwörter und Adressen anpassen
-docker compose up --build
+python3 prepare_secrets.py
+export ABGEN_SECRETS_DIR="$PWD/.private"
+cp .env.example .env
+docker compose build app pdf
+docker compose up -d postgres app pdf
+# Anfangs: Liveness 200, Readiness 503 bis zum expliziten Migrationsschritt.
+docker compose exec -T app node apps/server/dist/db/migrate.js
+docker compose exec app node apps/server/dist/setup.js person@example.org "Eigener Name"
 ```
 
-Danach ist der Editor unter `http://localhost:8080` erreichbar (Port über `WEB_PORT`).
-Der PDF-Export läuft über den Container `pdf`; die API spricht ihn über `PDF_SERVICE_URL` an.
-Die Container: `web` (nginx mit dem gebauten Editor), `server` (API, spielt Migrationen ein),
-`pdf` (Chromium für den PDF-Export ab Phase 4) und `postgres`.
-Für den Betrieb hinter dem nginx des Servers liegt eine Beispielkonfiguration in
-[`nginx/abgen.conf.example`](nginx/abgen.conf.example).
+Die Einrichtung verlangt ein echtes Terminal und ein verdeckt eingegebenes persönliches
+Passwort. Sie legt genau die erste Administration an; vorhandene Konten werden nicht
+übernommen oder ersetzt. Die öffentliche Erstanmeldung bleibt auch bei eingeschalteter
+Registrierung geschlossen. Danach kann die Administration Lehrkräfte anlegen.
+`ALLOW_REGISTRATION=true` öffnet nach der lokalen Einrichtung ausschließlich Lehrkraftkonten.
+
+Der Editor ist unter `http://localhost:8080` erreichbar (`WEB_PORT` und `WEB_ORIGIN` zusammen
+anpassen). Compose veröffentlicht nur diesen Port auf Host-Loopback. Für externe Zugriffe
+einen eigenen TLS-Proxy verwenden und `COOKIE_SECURE=true` sowie die exakte öffentliche
+`WEB_ORIGIN` setzen. Native Variablennamen bleiben erhalten; Datenbankzugänge stammen aus
+privaten Dateien. `RUN_MIGRATIONS` löst keine Startmigration mehr aus.
+
+Gemeinsame Bearbeitung wird vor dem Versand an andere Teilnehmer in PostgreSQL gespeichert.
+Der API-Prozess läuft einmal; mehrere API-Replikate werden nicht unterstützt.
+Der separate PDF-Dienst bekommt keine Datenbank-Zugangsdaten, verarbeitet einen Auftrag
+gleichzeitig und lehnt weitere mit 429 ab. Er lädt die Druckansicht über den privaten
+DNS-Alias `abgen-web`, einschließlich lokal ausgelieferter Schriften.
+
+[PLATFORM.md](PLATFORM.md) beschreibt Sicherung, Wiederherstellung, Abschalten und Grenzen.
 
 ## Verzeichnisse
 

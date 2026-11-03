@@ -21,6 +21,7 @@ export interface SessionRecord {
   userId: string;
   createdAt: Date;
   expiresAt: Date;
+  version?: string | undefined;
 }
 
 export interface AssetRecord {
@@ -91,7 +92,7 @@ export interface UserRepository {
   ): Promise<UserRecord | null>;
   setPassword(id: string, passwordHash: string, mustChangePassword: boolean): Promise<void>;
   deleteSessionsForUser(userId: string): Promise<void>;
-  createSession(session: SessionRecord): Promise<void>;
+  createSession(session: SessionRecord): Promise<boolean>;
   findSession(tokenHash: string): Promise<SessionRecord | null>;
   deleteSession(tokenHash: string): Promise<void>;
   deleteExpiredSessions(now: Date): Promise<number>;
@@ -221,7 +222,13 @@ export interface DictionaryRepository {
   save(userId: string, dictionary: UserDictionary): Promise<UserDictionary>;
 }
 
+export interface CollabRepository {
+  load(documentId: string): Promise<Uint8Array | null>;
+  save(documentId: string, snapshot: Uint8Array): Promise<void>;
+}
 export interface Storage {
+  collab: CollabRepository;
+  ready(): Promise<boolean>;
   users: UserRepository;
   documents: DocumentRepository;
   shares: ShareRepository;

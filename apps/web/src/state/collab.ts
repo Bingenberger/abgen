@@ -1,5 +1,5 @@
 import * as Y from 'yjs';
-import type { Item, Page, WorksheetDocument } from '@abgen/model';
+import { readCollaborativeDocument, writeCollaborativeDocument, type WorksheetDocument } from '@abgen/model';
 import { useEditorStore } from './editorStore.js';
 
 /**
@@ -40,61 +40,8 @@ function frame(type: number, payload: Uint8Array): ArrayBuffer {
   return out.buffer;
 }
 
-/** Dokument in das Yjs-Dokument schreiben (nur geänderte Felder). */
-export function writeDocument(doc: Y.Doc, document_: WorksheetDocument, origin: unknown): void {
-  const items = doc.getMap<string>('items');
-  const order = doc.getMap<string>('order');
-  const meta = doc.getMap<string>('meta');
-
-  doc.transact(() => {
-    const seen = new Set<string>();
-    for (const page of document_.pages) {
-      for (const item of page.items) {
-        seen.add(item.id);
-        const json = JSON.stringify(item);
-        if (items.get(item.id) !== json) items.set(item.id, json);
-      }
-      const ids = JSON.stringify(page.items.map((item) => item.id));
-      if (order.get(page.id) !== ids) order.set(page.id, ids);
-    }
-    for (const key of [...items.keys()]) {
-      if (!seen.has(key)) items.delete(key);
-    }
-
-    // Alles, was nicht Feld ist: Seiten (ohne Felder), Einrichtung, Stile …
-    const rest = {
-      ...document_,
-      pages: document_.pages.map((page) => ({ ...page, items: [] })),
-    };
-    const json = JSON.stringify(rest);
-    if (meta.get('document') !== json) meta.set('document', json);
-  }, origin);
-}
-
-/** Dokument aus dem Yjs-Dokument zusammensetzen. */
-export function readDocument(doc: Y.Doc): WorksheetDocument | null {
-  const meta = doc.getMap<string>('meta');
-  const raw = meta.get('document');
-  if (!raw) return null;
-
-  const base = JSON.parse(raw) as WorksheetDocument;
-  const items = doc.getMap<string>('items');
-  const order = doc.getMap<string>('order');
-
-  const pages: Page[] = base.pages.map((page) => {
-    const ids = order.get(page.id);
-    const list: string[] = ids ? (JSON.parse(ids) as string[]) : [];
-    return {
-      ...page,
-      items: list
-        .map((id) => items.get(id))
-        .filter((entry): entry is string => typeof entry === 'string')
-        .map((entry) => JSON.parse(entry) as Item),
-    };
-  });
-
-  return { ...base, pages };
-}
+export const writeDocument = writeCollaborativeDocument;
+export const readDocument = readCollaborativeDocument;
 
 export interface StartCollabOptions {
   documentId: string;
@@ -125,6 +72,9 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
   const socket = new WebSocket(address);
   socket.binaryType = 'arraybuffer';
 
+  const initialDocument = useEditorStore.getState().document;
+  let pendingDocument: WorksheetDocument | null = null;
+  let synchronized = false;
   let applyingRemote = false;
   let stopped = false;
 
@@ -133,7 +83,6 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
   };
 
   socket.addEventListener('open', () => {
-    options.onStatus?.('verbunden');
     send(MESSAGE_STATE, Y.encodeStateVector(doc));
     // Eigenen Stand anbieten und sich vorstellen.
     send(MESSAGE_UPDATE, Y.encodeStateAsUpdate(doc));
@@ -156,6 +105,35 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
     }
     if (type === MESSAGE_UPDATE) {
       Y.applyUpdate(doc, payload, 'remote');
+      if (!synchronized) {
+        synchronized = true;
+        const pending = pendingDocument;
+        if (pending) {
+          const before = new Y.Doc(); const desired = new Y.Doc();
+          try {
+            writeDocument(before, initialDocument, 'initial');
+            writeDocument(desired, pending, 'pending');
+            doc.transact(() => {
+              for (const name of ['items', 'order', 'meta']) {
+                const old = before.getMap<string>(name), next = desired.getMap<string>(name), target = doc.getMap<string>(name);
+                for (const key of new Set([...old.keys(), ...next.keys()])) {
+                  if (old.get(key) === next.get(key)) continue;
+                  const value = next.get(key);
+                  if (value === undefined) target.delete(key); else target.set(key, value);
+                }
+              }
+            }, 'local');
+            const merged = readDocument(doc);
+            if (merged) {
+              applyingRemote = true;
+              try { useEditorStore.getState().load(merged, useEditorStore.getState().remoteId); }
+              finally { applyingRemote = false; }
+            }
+          } finally { before.destroy(); desired.destroy(); }
+          pendingDocument = null;
+        }
+        options.onStatus?.('verbunden');
+      }
       return;
     }
     if (type === MESSAGE_PRESENCE) {
@@ -183,10 +161,11 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
   });
 
   // Den eigenen Stand hineinschreiben und auf Änderungen hören.
-  writeDocument(doc, useEditorStore.getState().document, 'local');
+  // Initial content arrives from the durable server room before local edits are sent.
   const unsubscribe = useEditorStore.subscribe((state, previous) => {
     if (stopped || applyingRemote) return;
     if (state.document === previous.document) return;
+    if (!synchronized) { pendingDocument = state.document; return; }
     writeDocument(doc, state.document, 'local');
   });
 

@@ -85,7 +85,7 @@ export function AudioProperties({ item }: { item: AudioItem }) {
     body.set('license.spdx', 'own');
     body.set('license.author', 'Aufnahme im Unterricht');
     body.set('license.attributionRequired', 'false');
-    const response = await fetch('/api/assets', {
+    const response = await fetch('/api/assets', { headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       credentials: 'same-origin',
       body,

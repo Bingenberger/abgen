@@ -1,3 +1,4 @@
+import { initialAccount } from './testing/fixtures.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { unzipSync, zipSync } from 'fflate';
@@ -32,7 +33,7 @@ function upload(file: Uint8Array, name = 'blatt.ablatt') {
   const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
   return {
     payload: Buffer.concat([head, Buffer.from(file), tail]),
-    headers: { 'content-type': `multipart/form-data; boundary=${boundary}` },
+    headers: { 'X-Abgen-Request': '1', 'content-type': `multipart/form-data; boundary=${boundary}` },
   };
 }
 
@@ -41,7 +42,7 @@ function upload(file: Uint8Array, name = 'blatt.ablatt') {
  * registrieren, alle weiteren legt die Betreuung an (Vorgabe V5).
  */
 async function addTeacher(email: string): Promise<string> {
-  const created = await app.inject({
+  const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
     method: 'POST',
     url: '/api/users',
     payload: { email, displayName: email.split('@')[0] },
@@ -49,7 +50,7 @@ async function addTeacher(email: string): Promise<string> {
   });
   expect(created.statusCode, created.body).toBe(201);
   const { password } = created.json() as { password: string };
-  const login = await app.inject({
+  const login = await app.inject({ headers: { 'X-Abgen-Request': '1' },
     method: 'POST',
     url: '/api/auth/login',
     payload: { email, password },
@@ -58,7 +59,7 @@ async function addTeacher(email: string): Promise<string> {
 }
 
 async function createDocument(document: WorksheetDocument = exampleDocument()): Promise<string> {
-  const response = await app.inject({
+  const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
     method: 'POST',
     url: '/api/documents',
     payload: { document },
@@ -84,11 +85,7 @@ beforeEach(async () => {
       return renderResponse();
     },
   });
-  const registered = await app.inject({
-    method: 'POST',
-    url: '/api/auth/register',
-    payload: { email: 'druck@schule.example', password: 'Arbeitsblatt-2026', displayName: 'D' },
-  });
+  const registered = await initialAccount(app, storage, { email: 'druck@schule.example', password: 'Arbeitsblatt-2026', displayName: 'D' });
   cookie = registered.cookies.find((entry) => entry.name === SESSION_COOKIE)!.value;
 });
 
@@ -100,7 +97,7 @@ afterEach(async () => {
 describe('4.1/4.2 PDF-Druck', () => {
   it('schickt die Druckeinstellungen an den Dienst und liefert das PDF', async () => {
     const id = await createDocument();
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/pdf`,
       payload: { mode: 'both', variants: 3, reroll: true, jobSeed: 4711, bleed: true },
@@ -122,18 +119,18 @@ describe('4.1/4.2 PDF-Druck', () => {
 
   it('druckt ohne „neu würfeln“ das gespeicherte Blatt', async () => {
     const id = await createDocument();
-    await app.inject({ method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
+    await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
     expect(renderCalls[0]!.body.jobSeed).toBe(0);
     expect(renderCalls[0]!.body.mode).toBe('worksheet');
   });
 
   it('gibt dem Dienst einen Token, der danach wieder verfällt', async () => {
     const id = await createDocument();
-    await app.inject({ method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
+    await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'POST', url: `/api/documents/${id}/pdf`, payload: {}, ...auth() });
     const token = renderCalls[0]!.body.token as string;
     expect(token).toBeTypeOf('string');
     // Nach dem Druck ist der Token verbraucht.
-    const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}?token=${token}` });
     expect(loaded.statusCode).toBe(404);
   });
 
@@ -144,7 +141,7 @@ describe('4.1/4.2 PDF-Druck', () => {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/pdf`,
       payload: {},
@@ -156,7 +153,7 @@ describe('4.1/4.2 PDF-Druck', () => {
 
   it('lässt Fremde nicht drucken', async () => {
     const id = await createDocument();
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/pdf`,
       payload: {},
@@ -197,7 +194,7 @@ describe('4.1/4.2 PDF-Druck', () => {
 
 describe('4.3 Vorlagen', () => {
   it('listet die mitgelieferten Startvorlagen', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/templates', ...auth() });
     expect(response.statusCode).toBe(200);
     const { templates } = response.json() as { templates: { id: string; builtIn: boolean }[] };
     expect(templates.filter((template) => template.builtIn)).toHaveLength(9);
@@ -205,7 +202,7 @@ describe('4.3 Vorlagen', () => {
   });
 
   it('legt ein Blatt aus einer Startvorlage mit fertigen Aufgaben an', async () => {
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/documents/from-template',
       payload: { templateId: 'mathe-uebungsblatt', title: 'Üben bis 20' },
@@ -213,7 +210,7 @@ describe('4.3 Vorlagen', () => {
     });
     expect(response.statusCode).toBe(201);
     const { id } = response.json() as { id: string };
-    const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}`, ...auth() });
+    const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}`, ...auth() });
     const document = (loaded.json() as { document: WorksheetDocument }).document;
     expect(document.meta.title).toBe('Üben bis 20');
     const tasks = document.pages[0]!.items.filter((item) => item.type === 'task');
@@ -226,7 +223,7 @@ describe('4.3 Vorlagen', () => {
   it('zwei Blätter aus derselben Vorlage haben andere Zahlen', async () => {
     const ids = await Promise.all(
       [1, 2].map(async () => {
-        const response = await app.inject({
+        const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
           method: 'POST',
           url: '/api/documents/from-template',
           payload: { templateId: 'mathe-uebungsblatt' },
@@ -237,7 +234,7 @@ describe('4.3 Vorlagen', () => {
     );
     const [first, second] = await Promise.all(
       ids.map(async (id) => {
-        const loaded = await app.inject({ method: 'GET', url: `/api/documents/${id}`, ...auth() });
+        const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}`, ...auth() });
         return JSON.stringify(
           (loaded.json() as { document: WorksheetDocument }).document.pages[0]!.items.filter(
             (item) => item.type === 'task',
@@ -249,7 +246,7 @@ describe('4.3 Vorlagen', () => {
   });
 
   it('speichert ein Blatt als eigene Vorlage und legt daraus ein Blatt an', async () => {
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/templates',
       payload: {
@@ -263,11 +260,11 @@ describe('4.3 Vorlagen', () => {
     expect(created.statusCode).toBe(201);
     const { id } = created.json() as { id: string };
 
-    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const list = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/templates', ...auth() });
     const { templates } = list.json() as { templates: { id: string; title: string }[] };
     expect(templates.find((template) => template.id === id)?.title).toBe('Mein Kopfrechenblatt');
 
-    const document = await app.inject({
+    const document = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/documents/from-template',
       payload: { templateId: id },
@@ -277,20 +274,20 @@ describe('4.3 Vorlagen', () => {
   });
 
   it('merkt sich Favoriten und die Standardvorlage', async () => {
-    await app.inject({
+    await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'PUT',
       url: '/api/templates/bingo/favorite',
       payload: { favorite: true },
       ...auth(),
     });
-    await app.inject({
+    await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'PUT',
       url: '/api/templates/default',
       payload: { templateId: 'lineaturblatt' },
       ...auth(),
     });
 
-    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const list = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/templates', ...auth() });
     const body = list.json() as {
       templates: { id: string; favorite: boolean; isDefault: boolean }[];
       defaultTemplateId: string | null;
@@ -303,16 +300,16 @@ describe('4.3 Vorlagen', () => {
   });
 
   it('löscht eine eigene Vorlage', async () => {
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/templates',
       payload: { title: 'Weg damit', document: exampleDocument() },
       ...auth(),
     });
     const { id } = created.json() as { id: string };
-    const removed = await app.inject({ method: 'DELETE', url: `/api/templates/${id}`, ...auth() });
+    const removed = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'DELETE', url: `/api/templates/${id}`, ...auth() });
     expect(removed.statusCode).toBe(200);
-    const list = await app.inject({ method: 'GET', url: '/api/templates', ...auth() });
+    const list = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/templates', ...auth() });
     const { templates } = list.json() as { templates: { id: string }[] };
     expect(templates.some((template) => template.id === id)).toBe(false);
   });
@@ -321,7 +318,7 @@ describe('4.3 Vorlagen', () => {
 describe('4.4 Austausch und Freigabe', () => {
   it('schreibt ein .ablatt mit Manifest und Dokument', async () => {
     const id = await createDocument();
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: `/api/documents/${id}/export`,
       ...auth(),
@@ -343,13 +340,13 @@ describe('4.4 Austausch und Freigabe', () => {
 
   it('liest ein .ablatt wieder ein', async () => {
     const id = await createDocument();
-    const exported = await app.inject({
+    const exported = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: `/api/documents/${id}/export`,
       ...auth(),
     });
 
-    const imported = await app.inject({
+    const imported = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/documents/import',
       ...upload(new Uint8Array(exported.rawPayload)),
@@ -357,13 +354,13 @@ describe('4.4 Austausch und Freigabe', () => {
     });
     expect(imported.statusCode).toBe(201);
 
-    const list = await app.inject({ method: 'GET', url: '/api/documents', ...auth() });
+    const list = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents', ...auth() });
     const { documents } = list.json() as { documents: { id: string }[] };
     expect(documents).toHaveLength(2);
   });
 
   it('weist eine beschädigte Datei verständlich ab', async () => {
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/documents/import',
       ...upload(new TextEncoder().encode('kein zip')),
@@ -375,7 +372,7 @@ describe('4.4 Austausch und Freigabe', () => {
 
   it('weist ein Archiv ohne Arbeitsblatt ab', async () => {
     const zip = zipSync({ 'manifest.json': new TextEncoder().encode('{}') });
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/api/documents/import',
       ...upload(zip),
@@ -386,7 +383,7 @@ describe('4.4 Austausch und Freigabe', () => {
 
   it('gibt ein Blatt per Link frei: Lesen und Drucken ohne Anmeldung', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/shares`,
       payload: {},
@@ -396,10 +393,10 @@ describe('4.4 Austausch und Freigabe', () => {
     const { token, url } = created.json() as { token: string; url: string };
     expect(url).toContain(token);
 
-    const read = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    const read = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}?token=${token}` });
     expect(read.statusCode).toBe(200);
 
-    const pdf = await app.inject({
+    const pdf = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/pdf`,
       payload: { token },
@@ -407,13 +404,13 @@ describe('4.4 Austausch und Freigabe', () => {
     expect(pdf.statusCode).toBe(200);
 
     // Ohne Token bleibt das Blatt fremd.
-    const denied = await app.inject({ method: 'GET', url: `/api/documents/${id}` });
+    const denied = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}` });
     expect(denied.statusCode).toBe(401);
   });
 
   it('nimmt eine Freigabe wieder zurück', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/shares`,
       payload: {},
@@ -421,14 +418,14 @@ describe('4.4 Austausch und Freigabe', () => {
     });
     const { token, tokenHash } = created.json() as { token: string; tokenHash: string };
 
-    const removed = await app.inject({
+    const removed = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'DELETE',
       url: `/api/documents/${id}/shares/${tokenHash}`,
       ...auth(),
     });
     expect(removed.statusCode).toBe(200);
 
-    const read = await app.inject({ method: 'GET', url: `/api/documents/${id}?token=${token}` });
+    const read = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}?token=${token}` });
     expect(read.statusCode).toBe(404);
   });
 
@@ -440,7 +437,7 @@ describe('4.4 Austausch und Freigabe', () => {
 describe('7.1/7.5/7.7 Digitale Blätter', () => {
   it('legt einen Kurzcode an und gibt das Blatt ohne Anmeldung heraus', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/play-code`,
       payload: { collectResults: true },
@@ -451,17 +448,17 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
     expect(code).toMatch(/^[A-Z2-9]{6}$/);
 
     // Ohne Anmeldung: Der Code genügt.
-    const play = await app.inject({ method: 'GET', url: `/api/play/${code}` });
+    const play = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/play/${code}` });
     expect(play.statusCode).toBe(200);
     expect(play.json()).toMatchObject({ code, collectResults: true });
 
-    const unknown = await app.inject({ method: 'GET', url: '/api/play/ZZZZZZ' });
+    const unknown = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/play/ZZZZZZ' });
     expect(unknown.statusCode).toBe(404);
   });
 
   it('nimmt pseudonyme Abgaben entgegen und zeigt sie der Lehrkraft', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/play-code`,
       payload: { collectResults: true },
@@ -469,7 +466,7 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
     });
     const { code } = created.json() as { code: string };
 
-    const sent = await app.inject({
+    const sent = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/play/${code}/submission`,
       payload: {
@@ -481,7 +478,7 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
     });
     expect(sent.statusCode).toBe(201);
 
-    const list = await app.inject({
+    const list = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: `/api/documents/${id}/submissions`,
       ...auth(),
@@ -515,7 +512,7 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
       { id: 'p2', guides: [], items: [item('b', '4')] },
     ];
     const id = await createDocument(document);
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/play-code`,
       payload: { collectResults: true },
@@ -523,7 +520,7 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
     });
     const { code } = created.json() as { code: string };
     const submit = (answers: Record<string, string>, revision = 1) =>
-      app.inject({
+      app.inject({ headers: { 'X-Abgen-Request': '1' },
         method: 'POST',
         url: `/api/play/${code}/submission`,
         payload: { pseudonymId: 'Hase-7', answers, completed: true, documentRevision: revision },
@@ -537,14 +534,14 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
 
   it('sammelt nur, wenn die Lehrkraft es möchte', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/play-code`,
       payload: {},
       ...auth(),
     });
     const { code } = created.json() as { code: string };
-    const sent = await app.inject({
+    const sent = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/play/${code}/submission`,
       payload: { pseudonymId: 'Igel-3', answers: {} },
@@ -554,20 +551,20 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
 
   it('zieht einen Code wieder zurück', async () => {
     const id = await createDocument();
-    const created = await app.inject({
+    const created = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/play-code`,
       payload: {},
       ...auth(),
     });
     const { code } = created.json() as { code: string };
-    const removed = await app.inject({
+    const removed = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'DELETE',
       url: `/api/play-codes/${code}`,
       ...auth(),
     });
     expect(removed.statusCode).toBe(200);
-    expect((await app.inject({ method: 'GET', url: `/api/play/${code}` })).statusCode).toBe(404);
+    expect((await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/play/${code}` })).statusCode).toBe(404);
   });
 
   it('macht Codes ohne verwechselbare Zeichen', () => {
@@ -579,7 +576,7 @@ describe('7.1/7.5/7.7 Digitale Blätter', () => {
 
 describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
   it('filtert Lesetexte und Wörter', async () => {
-    const texts = await app.inject({
+    const texts = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: '/api/library/texts?topic=Tiere',
       ...auth(),
@@ -590,7 +587,7 @@ describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
     for (const entry of body.texts) expect(entry.topic).toBe('Tiere');
     expect(body.topics).toContain('Schule');
 
-    const words = await app.inject({
+    const words = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: '/api/library/words?startsWith=Sch&limit=10',
       ...auth(),
@@ -601,7 +598,7 @@ describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
   });
 
   it('nennt die Bilder der Bibliothek mit Stilvarianten', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/library/images', ...auth() });
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/library/images', ...auth() });
     const body = response.json() as {
       images: { id: string; styles: string[]; urls: Record<string, string> }[];
       license: string;
@@ -613,12 +610,12 @@ describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
   });
 
   it('lässt Bibliotheken nur angemeldet lesen', async () => {
-    expect((await app.inject({ method: 'GET', url: '/api/library/texts' })).statusCode).toBe(401);
+    expect((await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/library/texts' })).statusCode).toBe(401);
   });
 
   it('gibt ein Blatt für die Schule frei und kopiert es', async () => {
     const id = await createDocument();
-    const shared = await app.inject({
+    const shared = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'PUT',
       url: `/api/documents/${id}/school`,
       payload: { shared: true },
@@ -629,23 +626,23 @@ describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
     // Eine zweite Lehrkraft sieht das Blatt in der Schulbibliothek.
     const auth2 = { cookies: { [SESSION_COOKIE]: await addTeacher('zweite@schule.example') } };
 
-    const library = await app.inject({ method: 'GET', url: '/api/documents/school', ...auth2 });
+    const library = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents/school', ...auth2 });
     const { documents } = library.json() as { documents: { id: string; ownerName: string }[] };
     expect(documents.map((entry) => entry.id)).toContain(id);
     expect(documents[0]!.ownerName).toBeTruthy();
 
-    const copy = await app.inject({ method: 'POST', url: `/api/documents/${id}/copy`, ...auth2 });
+    const copy = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'POST', url: `/api/documents/${id}/copy`, ...auth2 });
     expect(copy.statusCode).toBe(201);
     expect((copy.json() as { title: string }).title).toContain('(Kopie)');
 
     // Eigene Liste der zweiten Lehrkraft enthält nur die Kopie.
-    const own = await app.inject({ method: 'GET', url: '/api/documents', ...auth2 });
+    const own = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents', ...auth2 });
     expect((own.json() as { documents: unknown[] }).documents).toHaveLength(1);
   });
 
   it('kopiert nichts Fremdes ohne Freigabe', async () => {
     const id = await createDocument();
-    const response = await app.inject({
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/copy`,
       cookies: { [SESSION_COOKIE]: await addTeacher('dritte@schule.example') },

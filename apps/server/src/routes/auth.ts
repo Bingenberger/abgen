@@ -1,3 +1,4 @@
+import { credentialVersion } from '../platform/private.js';
 import { newId } from '@abgen/model';
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -18,11 +19,11 @@ const credentialsSchema = z.object({
     .trim()
     .toLowerCase()
     .pipe(z.email({ error: 'Bitte eine E-Mail-Adresse angeben.' })),
-  password: z.string().min(1, { error: 'Bitte ein Passwort angeben.' }),
+  password: z.string().min(1, { error: 'Bitte ein Passwort angeben.' }).max(128),
 });
 
 const registerSchema = credentialsSchema.extend({
-  displayName: z.string().trim().min(1, { error: 'Bitte einen Namen angeben.' }),
+  displayName: z.string().trim().min(1, { error: 'Bitte einen Namen angeben.' }).max(120),
 });
 
 export interface AuthOptions {
@@ -43,7 +44,8 @@ export async function currentUser(
     await storage.users.deleteSession(session.tokenHash);
     return null;
   }
-  return storage.users.findUserById(session.userId);
+  const user = await storage.users.findUserById(session.userId);
+  return user?.active && session.version === credentialVersion(user) ? user : null;
 }
 
 export const publicUser = (user: UserRecord) => ({
@@ -64,15 +66,17 @@ export const authRoutes =
   async (app) => {
     const cookieOptions = sessionCookieOptions(config.COOKIE_SECURE);
 
-    const startSession = async (userId: string): Promise<string> => {
+    const startSession = async (user: UserRecord): Promise<string> => {
       const { token, hash } = createSessionToken();
       const now = new Date();
-      await storage.users.createSession({
+      const created = await storage.users.createSession({
         tokenHash: hash,
-        userId,
+        userId: user.id,
+        version: credentialVersion(user),
         createdAt: now,
         expiresAt: sessionExpiry(now),
       });
+      if (!created) throw Object.assign(new Error('Credentials changed'), { statusCode: 401 });
       return token;
     };
 
@@ -96,8 +100,8 @@ export const authRoutes =
         });
       }
       const count = await storage.users.countUsers();
-      // Das erste Konto darf immer angelegt werden; danach nur, wenn erlaubt.
-      if (count > 0 && !config.ALLOW_REGISTRATION) {
+      // The first administrator is created only by the local terminal command.
+      if (count === 0 || !config.ALLOW_REGISTRATION) {
         return reply.status(403).send({
           error: 'Registrierung geschlossen',
           message: 'Neue Konten legt die Schulverwaltung an.',
@@ -119,11 +123,11 @@ export const authRoutes =
         displayName: parsed.data.displayName,
         passwordHash: await hashPassword(parsed.data.password),
         // Das erste Konto betreut die Instanz (Vorgabe V5).
-        role: count === 0 ? 'admin' : 'teacher',
+        role: 'teacher',
         mustChangePassword: false,
         active: true,
       });
-      const token = await startSession(user.id);
+      const token = await startSession(user);
       return reply
         .setCookie(SESSION_COOKIE, token, cookieOptions)
         .status(201)
@@ -151,7 +155,7 @@ export const authRoutes =
           message: 'E-Mail-Adresse oder Passwort stimmt nicht.',
         });
       }
-      const token = await startSession(user.id);
+      const token = await startSession(user);
       return reply.setCookie(SESSION_COOKIE, token, cookieOptions).send({ user: publicUser(user) });
     });
 
@@ -166,7 +170,7 @@ export const authRoutes =
       const user = await currentUser(request, storage);
       if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
       const parsed = z
-        .object({ current: z.string().min(1), next: z.string().min(1) })
+        .object({ current: z.string().min(1).max(128), next: z.string().min(1).max(128) })
         .safeParse(request.body);
       if (!parsed.success) return reply.status(400).send({ error: 'Angaben unvollständig' });
       if (!(await verifyPassword(user.passwordHash, parsed.data.current))) {
@@ -178,12 +182,16 @@ export const authRoutes =
       const problem = checkPassword(parsed.data.next);
       if (problem) return reply.status(400).send({ error: 'Passwort zu kurz', message: problem });
       await storage.users.setPassword(user.id, await hashPassword(parsed.data.next), false);
-      return { ok: true };
+      const updated = await storage.users.findUserById(user.id);
+      if (!updated?.active) return reply.code(401).send({ error: 'Nicht angemeldet' });
+      const token = await startSession(updated);
+      return reply.setCookie(SESSION_COOKIE, token, cookieOptions).send({ ok: true });
     });
 
     app.get('/api/auth/state', async () => ({
       /** Zeigt der Oberfläche, ob ein erstes Konto angelegt werden muss. */
-      needsFirstAccount: (await storage.users.countUsers()) === 0,
+      needsFirstAccount: false,
+      localSetupRequired: (await storage.users.countUsers()) === 0,
       registrationOpen: config.ALLOW_REGISTRATION,
     }));
   };

@@ -12,3 +12,5 @@ export * from './example.js';
 export * from './factory.js';
 export * from './starters.js';
 export * from './targets.js';
+
+export { readDocument as readCollaborativeDocument, writeDocument as writeCollaborativeDocument } from './collaboration.js';

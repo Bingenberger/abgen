@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { LogController, type FastifyInstance } from 'fastify';
 import { chromium, type Browser } from 'playwright';
 import { z } from 'zod';
 import type { Config } from '../config.js';
@@ -25,7 +25,7 @@ export const renderRequestSchema = z.object({
 export type RenderRequest = z.infer<typeof renderRequestSchema>;
 
 /** Wartezeit, bis die Druckansicht fertig gezeichnet ist. */
-const RENDER_TIMEOUT_MS = 60_000;
+const RENDER_TIMEOUT_MS = 45_000;
 
 /** Baut die Adresse der Druckansicht (Arbeitsauftrag 4.1). */
 export function printUrl(origin: string, request: RenderRequest): string {
@@ -53,7 +53,7 @@ function browserPool() {
   const open = async (): Promise<Browser> => {
     if (browser?.isConnected()) return browser;
     starting ??= chromium
-      .launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] })
+      .launch({ timeout: 10000, args: ['--font-render-hinting=none', '--disable-lcd-text', '--disable-dev-shm-usage'] })
       .then((started) => {
         browser = started;
         starting = null;
@@ -81,73 +81,57 @@ function browserPool() {
  * Editors und druckt sie – gleiche Darstellung wie am Bildschirm (Phase 4.1).
  */
 export async function buildPdfService(config: Config): Promise<FastifyInstance> {
-  const app = Fastify({ logger: { level: config.LOG_LEVEL }, bodyLimit: 1024 * 1024 });
+  const app = Fastify({
+    logController: new LogController({ disableRequestLogging: true }),
+    logger: { level: config.LOG_LEVEL, serializers: { req: request => ({ method: request.method }) } },
+    bodyLimit: 16 * 1024,
+  });
   const pool = browserPool();
-
-  app.get('/health', async () => ({
-    status: 'ok',
-    renderer: 'chromium',
-    ready: pool.ready(),
-  }));
-
+  let active = false;
+  app.get('/health', async () => ({ status: 'ok', renderer: 'chromium', ready: pool.ready(), active }));
+  app.get('/health/live', async () => ({ status: 'ok' }));
+  app.get('/health/ready', async () => ({ status: active ? 'busy' : 'ready', renderer: pool.ready() ? 'warm' : 'cold' }));
+  app.setErrorHandler((_error, _request, reply) => reply.code(503).send({ error: 'PDF-Dienst derzeit nicht verfügbar' }));
   app.post('/render', async (request, reply) => {
     const parsed = renderRequestSchema.safeParse(request.body);
-    if (!parsed.success) {
-      return reply.status(400).send({
-        error: 'Ungültige Anfrage',
-        issues: parsed.error.issues.map((issue) => ({
-          path: issue.path.join('.'),
-          message: issue.message,
-        })),
-      });
-    }
-
-    const browser = await pool.open();
-    const context = await browser.newContext();
+    if (!parsed.success) return reply.code(400).send({ error: 'Ungültige Anfrage' });
+    if (active) return reply.code(429).send({ error: 'PDF-Dienst belegt; später erneut versuchen' });
+    active = true;
+    let context: Awaited<ReturnType<Browser['newContext']>> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const page = await context.newPage();
-      const url = printUrl(config.WEB_ORIGIN, parsed.data);
-      const response = await page.goto(url, {
-        waitUntil: 'load',
-        timeout: RENDER_TIMEOUT_MS,
+      const browser = await pool.open();
+      context = await browser.newContext();
+      const expected = new URL(config.WEB_ORIGIN).origin;
+      await context.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.origin === expected || url.protocol === 'data:' || url.protocol === 'blob:') await route.continue();
+        else await route.abort();
       });
-      if (!response || !response.ok()) {
-        return reply.status(502).send({
-          error: 'Druckansicht nicht erreichbar',
-          message: `Die Seite antwortete mit ${response?.status() ?? 'keiner Antwort'}.`,
-        });
-      }
-
-      // Die Druckansicht meldet sich, sobald alle Blätter stehen.
-      await page.waitForSelector('[data-print-ready]', {
-        state: 'attached',
-        timeout: RENDER_TIMEOUT_MS,
+      const render = async () => {
+        const page = await context!.newPage();
+        const response = await page.goto(printUrl(config.WEB_ORIGIN, parsed.data), { waitUntil: 'load', timeout: RENDER_TIMEOUT_MS });
+        if (!response?.ok()) throw new Error('Print view unavailable');
+        await page.waitForSelector('[data-print-ready]', { state: 'attached', timeout: RENDER_TIMEOUT_MS });
+        if (await page.locator('[role="alert"]').count()) throw new Error('Print view failed');
+        await page.evaluate('document.fonts.ready');
+        const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
+        if (pdf.byteLength > 64 * 1024 * 1024) throw new Error('Output limit');
+        return pdf;
+      };
+      const deadline = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => { void context?.close(); reject(new Error('Render deadline')); }, RENDER_TIMEOUT_MS);
       });
-      const failed = await page.locator('[role="alert"]').count();
-      if (failed > 0) {
-        const message = await page.locator('[role="alert"]').first().innerText();
-        return reply.status(404).send({ error: 'Blatt nicht ladbar', message });
-      }
-      await page.evaluate('document.fonts.ready');
-
-      const pdf = await page.pdf({
-        printBackground: true,
-        preferCSSPageSize: true,
-        displayHeaderFooter: false,
-      });
-
-      return reply
-        .header('Content-Type', 'application/pdf')
-        .header('Content-Length', String(pdf.byteLength))
-        .send(pdf);
+      const pdf = await Promise.race([render(), deadline]);
+      return reply.type('application/pdf').header('Content-Length', String(pdf.byteLength)).send(pdf);
+    } catch {
+      return reply.code(503).send({ error: 'PDF konnte derzeit nicht erzeugt werden' });
     } finally {
-      await context.close().catch(() => undefined);
+      if (timer) clearTimeout(timer);
+      await context?.close().catch(() => undefined);
+      active = false;
     }
   });
-
-  app.addHook('onClose', async () => {
-    await pool.close();
-  });
-
+  app.addHook('onClose', async () => { await pool.close(); });
   return app;
 }

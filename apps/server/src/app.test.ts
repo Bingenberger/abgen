@@ -26,7 +26,7 @@ describe('API', () => {
   });
 
   it('meldet den Zustand, auch ohne Datenbank', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/health' });
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/health' });
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
       status: 'degraded',
@@ -36,7 +36,7 @@ describe('API', () => {
   });
 
   it('liefert die Schrift-Allowlist mit Lizenzangaben', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/fonts' });
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/fonts' });
     expect(response.statusCode).toBe(200);
     const body = response.json() as {
       available: { id: string; license: { spdx: string } }[];
@@ -48,7 +48,7 @@ describe('API', () => {
   });
 
   it('antwortet auf unbekannte Adressen auf Deutsch', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/gibtsnicht' });
+    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/gibtsnicht' });
     expect(response.statusCode).toBe(404);
     expect(response.json()).toMatchObject({ error: 'Nicht gefunden' });
   });
@@ -56,7 +56,7 @@ describe('API', () => {
 
 describe('Konfiguration', () => {
   it('setzt Vorgabewerte', () => {
-    expect(loadConfig({}).PORT).toBe(3000);
+    expect(loadConfig({ STORAGE: 'memory' }).PORT).toBe(3000);
   });
 
   it('meldet falsche Werte verständlich', () => {
@@ -68,12 +68,12 @@ describe('Konfiguration', () => {
 describe('PDF-Dienst', () => {
   it('meldet seinen Zustand und prüft die Anfrage', async () => {
     const app = await buildPdfService(config);
-    const health = await app.inject({ method: 'GET', url: '/health' });
+    const health = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/health' });
     // Chromium startet erst beim ersten Auftrag.
     expect(health.json()).toMatchObject({ status: 'ok', renderer: 'chromium', ready: false });
 
     // Ohne Token darf nichts gerendert werden.
-    const invalid = await app.inject({
+    const invalid = await app.inject({ headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: '/render',
       payload: { documentId: 'doc-01' },
@@ -81,7 +81,7 @@ describe('PDF-Dienst', () => {
     expect(invalid.statusCode).toBe(400);
     expect(invalid.json()).toMatchObject({ error: 'Ungültige Anfrage' });
 
-    const empty = await app.inject({ method: 'POST', url: '/render', payload: {} });
+    const empty = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'POST', url: '/render', payload: {} });
     expect(empty.statusCode).toBe(400);
     await app.close();
   });

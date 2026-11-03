@@ -28,8 +28,11 @@ export default defineConfig({
   webServer: [
     {
       // API mit Speicher im Arbeitsspeicher: keine Datenbank für die Tests nötig.
-      command: 'pnpm --filter @abgen/server dev',
+      command: 'node apps/server/dist/testing/server.js',
       env: {
+        NODE_ENV: 'test',
+        ABGEN_FIXTURE_EMAIL: 'instanzbetreuung@schule.example',
+        ABGEN_FIXTURE_PASSWORD: 'Arbeitsblatt-2026',
         STORAGE: 'memory',
         ALLOW_REGISTRATION: 'true',
         LOG_LEVEL: 'warn',

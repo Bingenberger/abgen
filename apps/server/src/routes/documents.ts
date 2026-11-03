@@ -1,3 +1,4 @@
+import { closeCollaboration } from '../platform/collab-state.js';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { documentSchema, formatIssues, checkReferences, migrate } from '@abgen/model';
@@ -193,6 +194,7 @@ export const documentRoutes =
       const params = revisionParamsSchema.parse(request.params);
       const body = await storage.documents.revision(user.id, params.id, params.revision);
       if (!body) return reply.status(404).send({ error: 'Revision nicht gefunden' });
+      await closeCollaboration.get(params.id)?.();
       const record = await storage.documents.update(user.id, params.id, body);
       if (!record) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
       return {

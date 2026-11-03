@@ -39,7 +39,7 @@ export function flushSubmissions(): Promise<void> {
     for (const entry of pendingSubmissions()) {
       const response = await fetch(`/api/play/${encodeURIComponent(entry.code)}/submission`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'X-Abgen-Request': '1', 'Content-Type': 'application/json' },
         body: JSON.stringify(entry),
       });
       if (!response.ok) {

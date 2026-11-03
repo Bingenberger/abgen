@@ -12,7 +12,7 @@ export interface LoginViewProps {
   onSignedIn(user: ApiUser): void;
 }
 
-/** Anmeldung mit E-Mail und Passwort; das erste Konto wird hier angelegt. */
+/** Lokale Anmeldung; die erste Betreuung richtet ihren Zugang am Server ein. */
 export function LoginView({ onSignedIn }: LoginViewProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -20,17 +20,17 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [first, setFirst] = useState(false);
-  // Das Formular erscheint erst, wenn klar ist, ob ein erstes Konto fehlt –
-  // sonst würde es unter der Hand von „Anmelden“ auf „Konto anlegen“ springen.
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [localSetup, setLocalSetup] = useState(false);
+  // Den ausdrücklich freigegebenen Registrierungszustand zuerst laden.
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     void api
       .authState()
       .then((state) => {
-        setFirst(state.needsFirstAccount);
-        if (state.needsFirstAccount) setMode('register');
+        setRegistrationOpen(state.registrationOpen && !state.localSetupRequired);
+        setLocalSetup(state.localSetupRequired === true);
       })
       .catch(() => setError('Der Server ist nicht erreichbar.'))
       .finally(() => setReady(true));
@@ -99,11 +99,8 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
             ? 'Ein eigener Zugang für deine Unterrichtsideen.'
             : 'Schön, dass du da bist. Lass uns etwas gestalten.'}
         </p>
-        {first ? (
-          <p className="hint">
-            Diese Instanz ist neu. Das erste Konto gehört der Person, die sie betreut.
-          </p>
-        ) : null}
+        {localSetup ? <p className="hint" role="status">Die Schulverwaltung richtet den ersten Zugang lokal ein.</p> : null}
+
 
         {mode === 'register' ? (
           <label className="field">
@@ -152,7 +149,7 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
           <ArrowRightIcon size={19} aria-hidden="true" />
         </button>
 
-        {!first ? (
+        {registrationOpen ? (
           <button
             type="button"
             className="link"

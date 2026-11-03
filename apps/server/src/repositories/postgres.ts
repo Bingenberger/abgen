@@ -1,3 +1,6 @@
+import { activeCollaboration, snapshotBody } from '../platform/collab-state.js';
+import { credentialVersion } from '../platform/private.js';
+import { databaseReady } from '../db/migrate.js';
 import { and, desc, eq, ilike, lte, or, sql } from 'drizzle-orm';
 import { newId, type WorksheetDocument } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
@@ -23,6 +26,7 @@ import type {
   DictionaryRepository,
   UserDictionary,
   DocumentRepository,
+  DocumentRecord,
   DocumentSummary,
   ListOptions,
   PlayCodeRecord,
@@ -100,11 +104,14 @@ function userRepository(db: Database): UserRepository {
     },
 
     createSession: async (session) => {
-      await db.insert(sessions).values({
-        tokenHash: session.tokenHash,
-        userId: session.userId,
-        createdAt: session.createdAt,
-        expiresAt: session.expiresAt,
+      return db.transaction(async (tx) => {
+        const [user] = await tx.select().from(users).where(eq(users.id, session.userId)).for('update');
+        if (!user || !user.active || credentialVersion(toUser(user)) !== session.version) return false;
+        await tx.insert(sessions).values({
+          tokenHash: session.tokenHash, userId: session.userId,
+          createdAt: session.createdAt, expiresAt: session.expiresAt, version: session.version,
+        });
+        return true;
       });
     },
 
@@ -113,6 +120,7 @@ function userRepository(db: Database): UserRepository {
       return row
         ? {
             tokenHash: row.tokenHash,
+            version: row.version ?? undefined,
             userId: row.userId,
             createdAt: row.createdAt,
             expiresAt: row.expiresAt,
@@ -142,6 +150,15 @@ function toUser(row: typeof users.$inferSelect): UserRecord {
     active: row.active,
     createdAt: row.createdAt,
   };
+}
+
+async function hydratedDocument(db: Database, row: typeof documents.$inferSelect): Promise<DocumentRecord> {
+  const result = await db.$client.query<{ snapshot: Buffer }>('SELECT snapshot FROM collab_state WHERE document_id=$1', [row.id]);
+  const snapshot = result.rows[0]?.snapshot;
+  const body = (snapshot ? snapshotBody(snapshot) : null) ?? row.body as WorksheetDocument;
+  return { id: row.id, ownerId: row.ownerId, title: body.meta.title, output: body.setup.output,
+    tags: body.meta.tags, updatedAt: row.updatedAt, revision: row.revision, body,
+    preview: pagePreviewSvg(body), sharedWithSchool: row.sharedWithSchool };
 }
 
 function documentRepository(db: Database): DocumentRepository {
@@ -183,14 +200,12 @@ function documentRepository(db: Database): DocumentRepository {
         .select()
         .from(documents)
         .where(and(eq(documents.id, id), eq(documents.ownerId, ownerId)));
-      return row ? { ...summarize(row), ownerId, body: row.body as WorksheetDocument } : null;
+      return row ? hydratedDocument(db, row) : null;
     },
 
     getAny: async (id) => {
       const [row] = await db.select().from(documents).where(eq(documents.id, id));
-      return row
-        ? { ...summarize(row), ownerId: row.ownerId, body: row.body as WorksheetDocument }
-        : null;
+      return row ? hydratedDocument(db, row) : null;
     },
 
     create: async (ownerId, body) => {
@@ -232,6 +247,8 @@ function documentRepository(db: Database): DocumentRepository {
           })
           .where(eq(documents.id, id))
           .returning();
+        if (!activeCollaboration.has(id))
+          await tx.execute(sql`DELETE FROM collab_state WHERE document_id = ${id}`);
         await tx.insert(documentRevisions).values({ documentId: id, revision, body });
         return { ...summarize(row!), ownerId, body };
       });
@@ -676,6 +693,17 @@ function playRepository(db: Database): PlayRepository {
 export function createPostgresStorage(databaseUrl: string, assetDir: string): Storage {
   const { db, pool } = createDatabase(databaseUrl);
   return {
+    ready: () => databaseReady(pool),
+    collab: {
+      load: async (id) => {
+        const result = await pool.query<{ snapshot: Buffer }>('SELECT snapshot FROM collab_state WHERE document_id=$1', [id]);
+        return result.rows[0]?.snapshot ?? null;
+      },
+      save: async (id, snapshot) => {
+        if (snapshot.byteLength > 4 * 1024 * 1024) throw new Error('Collaboration snapshot too large');
+        await pool.query('INSERT INTO collab_state(document_id,snapshot) VALUES($1,$2) ON CONFLICT(document_id) DO UPDATE SET snapshot=EXCLUDED.snapshot,updated_at=now()', [id, Buffer.from(snapshot)]);
+      },
+    },
     users: userRepository(db),
     documents: documentRepository(db),
     shares: shareRepository(db),

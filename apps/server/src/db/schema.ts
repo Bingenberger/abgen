@@ -34,6 +34,7 @@ export const users = pgTable(
 export const sessions = pgTable(
   'sessions',
   {
+    version: text(),
     tokenHash: text().primaryKey(),
     userId: uuid()
       .notNull()

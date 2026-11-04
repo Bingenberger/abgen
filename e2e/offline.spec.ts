@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { createDocumentViaApi, signIn, testDocument } from './helpers.js';
+import { API_HEADERS, createDocumentViaApi, signIn, testDocument } from './helpers.js';
 
 test('lädt den aufgeteilten Player nach einem Offline-Neustart und behält Antworten', async ({
   page,
@@ -25,7 +25,10 @@ test('lädt den aufgeteilten Player nach einem Offline-Neustart und behält Antw
       },
     ]),
   );
-  const response = await page.request.post(`/api/documents/${id}/play-code`, { data: {} });
+  const response = await page.request.post(`/api/documents/${id}/play-code`, {
+    headers: API_HEADERS,
+    data: {},
+  });
   expect(response.status()).toBe(201);
   const { code } = (await response.json()) as { code: string };
   await page.evaluate(async () => {

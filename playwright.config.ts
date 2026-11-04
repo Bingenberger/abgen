@@ -22,8 +22,13 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'ipad', use: { ...devices['iPad (gen 7) landscape'] } },
-    { name: 'android-tablet', use: { ...devices['Galaxy Tab S4 landscape'] } },
+    // Tablets prüfen die Bedienung; die Screenshot-Referenzen stammen aus Chromium (Desktop).
+    { name: 'ipad', use: { ...devices['iPad (gen 7) landscape'] }, ignoreSnapshots: true },
+    {
+      name: 'android-tablet',
+      use: { ...devices['Galaxy Tab S4 landscape'] },
+      ignoreSnapshots: true,
+    },
   ],
   webServer: [
     {

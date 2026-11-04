@@ -148,7 +148,8 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
     body.set('license.spdx', 'CC0-1.0');
     body.set('license.author', 'Bildbibliothek');
     body.set('license.attributionRequired', 'false');
-    const response = await fetch('/api/assets', { headers: { 'X-Abgen-Request': '1' },
+    const response = await fetch('/api/assets', {
+      headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       credentials: 'same-origin',
       body,

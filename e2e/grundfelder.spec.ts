@@ -35,8 +35,9 @@ test.describe('2.1 Textfeld', () => {
 
   test('zeichnet die Auswahl fett, kursiv und unterstrichen aus', async ({ page }) => {
     await insertTool(page, 'Text');
-    await typeInto(page, 'Maus');
-    await page.keyboard.press('Control+a');
+    const editor = await typeInto(page, 'Maus');
+    // Strg+A markiert im mobilen WebKit (iPad) nicht; daher direkt markieren.
+    await editor.selectText();
     await page.getByTitle('Fett (Strg+B)').click();
     await expect(page.locator('.ProseMirror strong')).toHaveText('Maus');
     await page.getByTitle('Kursiv (Strg+I)').click();

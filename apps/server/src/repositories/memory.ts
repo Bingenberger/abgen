@@ -110,7 +110,13 @@ export function createMemoryStorage(): Storage {
   const hydrated = (record: DocumentRecord): DocumentRecord => {
     const snapshot = collabStates.get(record.id);
     const body = (snapshot ? snapshotBody(snapshot) : null) ?? record.body;
-    return { ...record, body, title: body.meta.title, output: body.setup.output, tags: body.meta.tags };
+    return {
+      ...record,
+      body,
+      title: body.meta.title,
+      output: body.setup.output,
+      tags: body.meta.tags,
+    };
   };
 
   const summarize = (record: DocumentRecord): DocumentSummary => ({
@@ -420,7 +426,8 @@ export function createMemoryStorage(): Storage {
     collab: {
       load: async (id) => collabStates.get(id)?.slice() ?? null,
       save: async (id, snapshot) => {
-        if (snapshot.byteLength > 4 * 1024 * 1024) throw new Error('Collaboration snapshot too large');
+        if (snapshot.byteLength > 4 * 1024 * 1024)
+          throw new Error('Collaboration snapshot too large');
         if (!documents.has(id)) throw new Error('Document no longer exists');
         collabStates.set(id, snapshot.slice());
       },

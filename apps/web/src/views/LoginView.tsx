@@ -99,8 +99,11 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
             ? 'Ein eigener Zugang für deine Unterrichtsideen.'
             : 'Schön, dass du da bist. Lass uns etwas gestalten.'}
         </p>
-        {localSetup ? <p className="hint" role="status">Die Schulverwaltung richtet den ersten Zugang lokal ein.</p> : null}
-
+        {localSetup ? (
+          <p className="hint" role="status">
+            Die Schulverwaltung richtet den ersten Zugang lokal ein.
+          </p>
+        ) : null}
 
         {mode === 'register' ? (
           <label className="field">

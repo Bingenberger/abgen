@@ -1,5 +1,9 @@
 import * as Y from 'yjs';
-import { readCollaborativeDocument, writeCollaborativeDocument, type WorksheetDocument } from '@abgen/model';
+import {
+  readCollaborativeDocument,
+  writeCollaborativeDocument,
+  type WorksheetDocument,
+} from '@abgen/model';
 import { useEditorStore } from './editorStore.js';
 
 /**
@@ -109,27 +113,37 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
         synchronized = true;
         const pending = pendingDocument;
         if (pending) {
-          const before = new Y.Doc(); const desired = new Y.Doc();
+          const before = new Y.Doc();
+          const desired = new Y.Doc();
           try {
             writeDocument(before, initialDocument, 'initial');
             writeDocument(desired, pending, 'pending');
             doc.transact(() => {
               for (const name of ['items', 'order', 'meta']) {
-                const old = before.getMap<string>(name), next = desired.getMap<string>(name), target = doc.getMap<string>(name);
+                const old = before.getMap<string>(name),
+                  next = desired.getMap<string>(name),
+                  target = doc.getMap<string>(name);
                 for (const key of new Set([...old.keys(), ...next.keys()])) {
                   if (old.get(key) === next.get(key)) continue;
                   const value = next.get(key);
-                  if (value === undefined) target.delete(key); else target.set(key, value);
+                  if (value === undefined) target.delete(key);
+                  else target.set(key, value);
                 }
               }
             }, 'local');
             const merged = readDocument(doc);
             if (merged) {
               applyingRemote = true;
-              try { useEditorStore.getState().load(merged, useEditorStore.getState().remoteId); }
-              finally { applyingRemote = false; }
+              try {
+                useEditorStore.getState().load(merged, useEditorStore.getState().remoteId);
+              } finally {
+                applyingRemote = false;
+              }
             }
-          } finally { before.destroy(); desired.destroy(); }
+          } finally {
+            before.destroy();
+            desired.destroy();
+          }
           pendingDocument = null;
         }
         options.onStatus?.('verbunden');
@@ -165,7 +179,10 @@ export function startCollaboration(options: StartCollabOptions): CollabHandle {
   const unsubscribe = useEditorStore.subscribe((state, previous) => {
     if (stopped || applyingRemote) return;
     if (state.document === previous.document) return;
-    if (!synchronized) { pendingDocument = state.document; return; }
+    if (!synchronized) {
+      pendingDocument = state.document;
+      return;
+    }
     writeDocument(doc, state.document, 'local');
   });
 

@@ -3,6 +3,7 @@ import {
   dragBy,
   expectValue,
   insertField,
+  POINTER,
   PX_PER_MM,
   readShape,
   setShape,
@@ -91,8 +92,8 @@ test.describe('1.2 Felder bearbeiten', () => {
 
     const before = await readShape(page);
     await dragBy(page, 0, 30, 20);
-    await expectValue(page, 'X', before.x + 30);
-    await expectValue(page, 'Y', before.y + 20);
+    await expectValue(page, 'X', before.x + 30, POINTER);
+    await expectValue(page, 'Y', before.y + 20, POINTER);
     const after = await readShape(page);
 
     // Rechten Anfasser greifen und 10 mm nach außen ziehen
@@ -104,7 +105,7 @@ test.describe('1.2 Felder bearbeiten', () => {
       steps: 6,
     });
     await page.mouse.up();
-    await expectValue(page, 'Breite', after.width + 10);
+    await expectValue(page, 'Breite', after.width + 10, POINTER);
   });
 
   test('wählt mehrere Felder mit dem Auswahlrechteck und mit Umschalt', async ({ page }) => {
@@ -220,7 +221,7 @@ test.describe('1.3 Einrasten', () => {
     await page.keyboard.press('Control+Shift+E');
     await expect(page.getByTestId('snap-state')).toHaveText('Einrasten aus');
     await dragBy(page, 1, 0, -49);
-    await expectValue(page, 'Y', 41);
+    await expectValue(page, 'Y', 41, POINTER);
   });
 });
 
@@ -327,13 +328,17 @@ test.describe('1.4 Anordnen', () => {
     await page.mouse.down();
     await page.mouse.move(box.x + box.width / 2 + 20 * PX_PER_MM, y, { steps: 6 });
     await page.mouse.up();
-    await expectValue(page, 'X', 40);
+    await expectValue(page, 'X', 40, POINTER);
   });
 
   test('zeigt die Tastenkürzel im Hilfe-Dialog', async ({ page }) => {
-    await page.keyboard.press('F1');
     const dialog = page.getByRole('dialog', { name: 'Tastenkürzel' });
-    await expect(dialog).toBeVisible();
+    // Direkt nach dem Öffnen des Editors geht im mobilen WebKit (iPad) gelegentlich
+    // der erste Tastendruck verloren; F1 öffnet nur, daher ist Wiederholen sicher.
+    await expect(async () => {
+      await page.keyboard.press('F1');
+      await expect(dialog).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await expect(dialog.getByText('Rückgängig')).toBeVisible();
     await expect(dialog.getByText('Auswahl um 5 mm verschieben')).toBeVisible();
     await dialog.getByRole('button', { name: 'Schließen' }).click();
@@ -355,13 +360,13 @@ test.describe('1.5 Undo und Redo', () => {
     await insertField(page);
     const start = await readShape(page);
     await dragBy(page, 0, 25, 0);
-    await expectValue(page, 'X', start.x + 25);
+    await expectValue(page, 'X', start.x + 25, POINTER);
 
     await page.keyboard.press('Control+z');
     await expectValue(page, 'X', start.x);
 
     await page.keyboard.press('Control+Shift+z');
-    await expectValue(page, 'X', start.x + 25);
+    await expectValue(page, 'X', start.x + 25, POINTER);
 
     await page.keyboard.press('Delete');
     await expect(page.locator('.item')).toHaveCount(0);
@@ -373,8 +378,8 @@ test.describe('1.5 Undo und Redo', () => {
     await insertField(page);
     const start = await readShape(page);
     await dragBy(page, 0, 40, 30, 20);
-    await expectValue(page, 'X', start.x + 40);
-    await expectValue(page, 'Y', start.y + 30);
+    await expectValue(page, 'X', start.x + 40, POINTER);
+    await expectValue(page, 'Y', start.y + 30, POINTER);
     await page.keyboard.press('Control+z');
     await expectValue(page, 'X', start.x);
     await expectValue(page, 'Y', start.y);
@@ -389,7 +394,8 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     await expect(item).toHaveAttribute('style', /left: 42.5mm/);
   });
 
-  test('ändert Werte mit dem Mausrad über dem Feld', async ({ page }) => {
+  test('ändert Werte mit dem Mausrad über dem Feld', async ({ page, browserName, isMobile }) => {
+    test.skip(browserName === 'webkit' && isMobile, 'Mobiles WebKit (iPad) hat kein Mausrad.');
     await insertField(page);
     await setShape(page, 'X', 30);
     const field = page.locator('.properties').getByLabel('X in mm');

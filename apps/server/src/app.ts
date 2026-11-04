@@ -48,7 +48,10 @@ export async function buildApp({
     logController: new LogController({ disableRequestLogging: true }),
     bodyLimit: 2 * 1024 * 1024,
     requestTimeout: 15000,
-    logger: { level: config.LOG_LEVEL, serializers: { req: request => ({ method: request.method }) } },
+    logger: {
+      level: config.LOG_LEVEL,
+      serializers: { req: (request) => ({ method: request.method }) },
+    },
   });
 
   let checkedAt = 0;
@@ -56,15 +59,28 @@ export async function buildApp({
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Referrer-Policy', 'no-referrer').header('X-Content-Type-Options', 'nosniff');
     const path = request.url.split('?')[0] ?? '/';
-    if (path === '/api/health/live' || path === '/api/health/ready' || path === '/api/health') return;
-    const safeInternalRender = ['GET', 'HEAD'].includes(request.method) &&
-      !path.startsWith('/api/collab/') && !!config.INTERNAL_WEB_ORIGIN &&
+    if (path === '/api/health/live' || path === '/api/health/ready' || path === '/api/health')
+      return;
+    const safeInternalRender =
+      ['GET', 'HEAD'].includes(request.method) &&
+      !path.startsWith('/api/collab/') &&
+      !!config.INTERNAL_WEB_ORIGIN &&
       request.headers.origin === config.INTERNAL_WEB_ORIGIN;
-    if (request.headers.origin && request.headers.origin !== config.WEB_ORIGIN && !safeInternalRender)
+    if (
+      request.headers.origin &&
+      request.headers.origin !== config.WEB_ORIGIN &&
+      !safeInternalRender
+    )
       return reply.code(403).send({ error: 'Origin nicht zulässig' });
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method) && request.headers['x-abgen-request'] !== '1')
+    if (
+      !['GET', 'HEAD', 'OPTIONS'].includes(request.method) &&
+      request.headers['x-abgen-request'] !== '1'
+    )
       return reply.code(403).send({ error: 'Anfrage nicht zulässig' });
-    if (Date.now() - checkedAt > 1000) { healthy = await storage.ready(); checkedAt = Date.now(); }
+    if (Date.now() - checkedAt > 1000) {
+      healthy = await storage.ready();
+      checkedAt = Date.now();
+    }
     if (!healthy) return reply.code(503).send({ error: 'Datenbank/Migration nicht bereit' });
   });
   app.get('/api/health/live', async () => ({ status: 'ok' }));
@@ -74,11 +90,18 @@ export async function buildApp({
   });
   app.setErrorHandler((error, _request, reply) => {
     const status = (error as { statusCode?: number }).statusCode;
-    return reply.code(status && status >= 400 && status < 500 ? status : 503)
+    return reply
+      .code(status && status >= 400 && status < 500 ? status : 503)
       .send({ error: 'Anfrage konnte nicht ausgeführt werden' });
   });
 
-  await app.register(cors, { origin: [config.WEB_ORIGIN, ...(config.INTERNAL_WEB_ORIGIN ? [config.INTERNAL_WEB_ORIGIN] : [])], credentials: true });
+  await app.register(cors, {
+    origin: [
+      config.WEB_ORIGIN,
+      ...(config.INTERNAL_WEB_ORIGIN ? [config.INTERNAL_WEB_ORIGIN] : []),
+    ],
+    credentials: true,
+  });
   await app.register(cookie);
   await app.register(multipart, { limits: { fileSize: MAX_EXCHANGE_BYTES, files: 1 } });
   // Gemeinsames Bearbeiten (Phase 8.4)
@@ -109,12 +132,27 @@ export async function buildApp({
     });
   }
 
-  await app.register(healthRoutes({ storage, version: SERVER_VERSION,
-    ...(config.STORAGE === 'postgres' ? { pdf: async () => {
-      try { return (await fetch(config.PDF_SERVICE_URL + '/health/ready', { signal: AbortSignal.timeout(500) })).ok; }
-      catch { return false; }
-    } } : {}),
-  }));
+  await app.register(
+    healthRoutes({
+      storage,
+      version: SERVER_VERSION,
+      ...(config.STORAGE === 'postgres'
+        ? {
+            pdf: async () => {
+              try {
+                return (
+                  await fetch(config.PDF_SERVICE_URL + '/health/ready', {
+                    signal: AbortSignal.timeout(500),
+                  })
+                ).ok;
+              } catch {
+                return false;
+              }
+            },
+          }
+        : {}),
+    }),
+  );
   await app.register(fontRoutes);
   await app.register(authRoutes({ storage, config }));
   await app.register(documentRoutes({ storage }));
@@ -141,8 +179,19 @@ export async function buildApp({
 
   app.setNotFoundHandler(async (request, reply) => {
     const path = request.url.split('?')[0] ?? '/';
-    if (existsSync(webRoot) && path !== '/api' && !path.startsWith('/api/') && !path.split('/').some(part => part.includes('.'))) {
-      return reply.type('text/html; charset=utf-8').send(await import('node:fs/promises').then(fs => fs.readFile(resolve(webRoot, 'index.html'))));
+    if (
+      existsSync(webRoot) &&
+      path !== '/api' &&
+      !path.startsWith('/api/') &&
+      !path.split('/').some((part) => part.includes('.'))
+    ) {
+      return reply
+        .type('text/html; charset=utf-8')
+        .send(
+          await import('node:fs/promises').then((fs) =>
+            fs.readFile(resolve(webRoot, 'index.html')),
+          ),
+        );
     }
     return reply.status(404).send({ error: 'Nicht gefunden' });
   });

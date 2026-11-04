@@ -27,20 +27,20 @@ Belege: [Messwerte aller Aufgabenarten](messungen.json), [fachliche Gegenbeispie
 
 Priorität P1 bedeutet: vor breiter Verwendung der betroffenen Funktion beheben. P2 bedeutet: wichtig für Alltagstauglichkeit und Qualität. „Praktisch bestätigt“ bezeichnet einen eigenen Browser- oder Generatorversuch; „Codebefund“ eine nachvollziehbare Implementierungsgrenze ohne vollständigen Praxistest.
 
-| Befund | Priorität / Nachweis | Folge für Lehrkraft und Kind |
-| --- | --- | --- |
-| 19 Aufgabenarten haben digitale Lösungsziele, aber keine Eingabefelder | P1, praktisch bestätigt | Kinder können Aufgaben sehen und prüfen, aber keine Antwort abgeben. |
-| Mathevorlage überlagert Name/Datum; letzte Rechenzeile ist abgeschnitten | P1, Editor, Druckansicht und echtes PDF | Schon mitgeliefertes Material muss vor dem Kopieren repariert werden. |
-| Geldaufgaben mit „nur Scheine“ können falsche Lösungen enthalten | P1, Generatorversuch | Ein richtig zählendes Kind würde eine falsche Musterlösung erhalten. |
-| Gemischte Zahlenmauern können viele gültige Lösungen besitzen | P1, Generatorversuch und Vergleichslogik | Eigene richtige Lösungen werden digital als falsch gewertet. |
-| „Mit Übertrag“ ausgeschaltet verhindert nicht alle Überträge | P1, Generatorversuch | Gezielte Förderung ohne Übergang ist nicht zuverlässig einstellbar. |
-| Ein Kinderkürzelwechsel übernimmt Antworten und Versuche | P1, Browser und gespeicherte Abgaben | Ergebnisse können dem falschen Kind zugeordnet werden. |
-| Eine vollständig richtige Seite meldet ein mehrseitiges Blatt als fertig | P1, Browser und gespeicherte Abgabe | Die Lehrkraft erhält eine irreführende Fertigmeldung. |
-| Offline-Abgaben werden nicht automatisch nachgesendet | P1 bei Ergebnissammlung, Browser und Code | Lernarbeit bleibt lokal, die Lehrkraft sieht einen veralteten Stand. |
+| Befund                                                                            | Priorität / Nachweis                      | Folge für Lehrkraft und Kind                                                     |
+| --------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------- |
+| 19 Aufgabenarten haben digitale Lösungsziele, aber keine Eingabefelder            | P1, praktisch bestätigt                   | Kinder können Aufgaben sehen und prüfen, aber keine Antwort abgeben.             |
+| Mathevorlage überlagert Name/Datum; letzte Rechenzeile ist abgeschnitten          | P1, Editor, Druckansicht und echtes PDF   | Schon mitgeliefertes Material muss vor dem Kopieren repariert werden.            |
+| Geldaufgaben mit „nur Scheine“ können falsche Lösungen enthalten                  | P1, Generatorversuch                      | Ein richtig zählendes Kind würde eine falsche Musterlösung erhalten.             |
+| Gemischte Zahlenmauern können viele gültige Lösungen besitzen                     | P1, Generatorversuch und Vergleichslogik  | Eigene richtige Lösungen werden digital als falsch gewertet.                     |
+| „Mit Übertrag“ ausgeschaltet verhindert nicht alle Überträge                      | P1, Generatorversuch                      | Gezielte Förderung ohne Übergang ist nicht zuverlässig einstellbar.              |
+| Ein Kinderkürzelwechsel übernimmt Antworten und Versuche                          | P1, Browser und gespeicherte Abgaben      | Ergebnisse können dem falschen Kind zugeordnet werden.                           |
+| Eine vollständig richtige Seite meldet ein mehrseitiges Blatt als fertig          | P1, Browser und gespeicherte Abgabe       | Die Lehrkraft erhält eine irreführende Fertigmeldung.                            |
+| Offline-Abgaben werden nicht automatisch nachgesendet                             | P1 bei Ergebnissammlung, Browser und Code | Lernarbeit bleibt lokal, die Lehrkraft sieht einen veralteten Stand.             |
 | Anlauttabelle enthält nur Buchstaben und Wörter; Standardhöhe schneidet Zeilen ab | P1 für Nutzung als Erstlesehilfe, Browser | Kinder brauchen zum Benutzen der vermeintlichen Lesehilfe bereits Lesefähigkeit. |
-| Doppelklick-Zelleneditor unterstützt nur drei Aufgabenarten | P2, Codebefund | Der allgemeine Hinweis zur manuellen Eingabe verspricht mehr als verfügbar ist. |
-| Rückmeldungen und Lösungskriterien sind zu wenig auf das Lernziel abgestimmt | P2, Browser und Code | Richtige Schreibweisen bzw. alternative Wege werden unangemessen bewertet. |
-| Rückmeldeübersicht zeigt fast nur „fertig/in Arbeit“ und Anzahl Antworten | P2, Codebefund | Förderentscheidungen erfordern weiterhin manuelle Nacharbeit. |
+| Doppelklick-Zelleneditor unterstützt nur drei Aufgabenarten                       | P2, Codebefund                            | Der allgemeine Hinweis zur manuellen Eingabe verspricht mehr als verfügbar ist.  |
+| Rückmeldungen und Lösungskriterien sind zu wenig auf das Lernziel abgestimmt      | P2, Browser und Code                      | Richtige Schreibweisen bzw. alternative Wege werden unangemessen bewertet.       |
+| Rückmeldeübersicht zeigt fast nur „fertig/in Arbeit“ und Anzahl Antworten         | P2, Codebefund                            | Förderentscheidungen erfordern weiterhin manuelle Nacharbeit.                    |
 
 **3. Fachliche Qualität Mathematik**
 
@@ -62,39 +62,39 @@ Außerdem sind offene Bezahlaufgaben fachlich mehrdeutig: Für denselben Betrag 
 
 Die Tabelle zeigt gezählte Lösungsziele und tatsächlich angelegte Eingabefelder im jeweiligen Standardfall. Gleiche Zahlen bedeuten nur, dass Felder vorhanden sind; sie belegen noch keine vollständig geeignete Bedienung, richtige Aufgabenstellung oder korrekte Bewertung.
 
-| Aufgabenart | Lösungsziele | Eingabefelder |
-| --- | ---: | ---: |
-| Rechenpäckchen | 5 | 5 |
-| Zahlenmauer | 3 | 3 |
-| Zahlenhaus | 3 | 3 |
-| Rechendreieck | 3 | **0** |
-| Pfeilbild | 3 | 3 |
-| Zahlenkette | 3 | 3 |
-| Rechentabelle | 9 | 9 |
-| Zehnerfeld | 3 | **0** |
-| Zwanzigerfeld | 3 | **0** |
-| Hunderterfeld | 3 | **0** |
-| Hundertertafel | 80 | 80 |
-| Zahlenstrahl | 2 | **0** |
-| Uhr | 1 | **0** |
-| Schriftliches Rechnen | 5 | **0** |
-| Halbschriftliches Rechnen | 3 | **0** |
-| Zerlegungsaufgabe | 16 | **0** |
-| Vergleichsaufgabe | 6 | 6 |
-| Magisches Quadrat | 4 | 4 |
-| Operatorfeld | 6 | **0** |
-| Rechenrad | 6 | **0** |
-| Mal-Tabelle mit Summen | 15 | 15 |
-| Geobrett | 1 | **0** |
-| Stellenwerttafel | 12 | 12 |
-| Rechengeld | 18 | **0** |
-| Mehrsystemblöcke | 3 | **0** |
-| Richtig/Falsch | 5 | **0** |
-| Ankreuzen | 4 | **0** |
-| Zuordnen | 5 | **0** |
-| Kreuzworträtsel | 12 | **0** |
-| Silbenrätsel | 3 | **0** |
-| Anlauttabelle | 0 | 0, als Nachschlagehilfe erwartbar |
+| Aufgabenart               | Lösungsziele |                     Eingabefelder |
+| ------------------------- | -----------: | --------------------------------: |
+| Rechenpäckchen            |            5 |                                 5 |
+| Zahlenmauer               |            3 |                                 3 |
+| Zahlenhaus                |            3 |                                 3 |
+| Rechendreieck             |            3 |                             **0** |
+| Pfeilbild                 |            3 |                                 3 |
+| Zahlenkette               |            3 |                                 3 |
+| Rechentabelle             |            9 |                                 9 |
+| Zehnerfeld                |            3 |                             **0** |
+| Zwanzigerfeld             |            3 |                             **0** |
+| Hunderterfeld             |            3 |                             **0** |
+| Hundertertafel            |           80 |                                80 |
+| Zahlenstrahl              |            2 |                             **0** |
+| Uhr                       |            1 |                             **0** |
+| Schriftliches Rechnen     |            5 |                             **0** |
+| Halbschriftliches Rechnen |            3 |                             **0** |
+| Zerlegungsaufgabe         |           16 |                             **0** |
+| Vergleichsaufgabe         |            6 |                                 6 |
+| Magisches Quadrat         |            4 |                                 4 |
+| Operatorfeld              |            6 |                             **0** |
+| Rechenrad                 |            6 |                             **0** |
+| Mal-Tabelle mit Summen    |           15 |                                15 |
+| Geobrett                  |            1 |                             **0** |
+| Stellenwerttafel          |           12 |                                12 |
+| Rechengeld                |           18 |                             **0** |
+| Mehrsystemblöcke          |            3 |                             **0** |
+| Richtig/Falsch            |            5 |                             **0** |
+| Ankreuzen                 |            4 |                             **0** |
+| Zuordnen                  |            5 |                             **0** |
+| Kreuzworträtsel           |           12 |                             **0** |
+| Silbenrätsel              |            3 |                             **0** |
+| Anlauttabelle             |            0 | 0, als Nachschlagehilfe erwartbar |
 
 **Ursache:** Der Player leitet Ziele aus sämtlichen Lösungszellen ab, findet die Eingabepositionen aber nur an Elementen mit passender `data-slot`-Kennung. Vielen spezialisierten Zeichnungen fehlen diese Anker. Betroffen sind **19 von 30 Aufgabenarten mit Lösungszielen**. Bei Richtig/Falsch und Ankreuzen sind die sichtbaren Kästchen zudem bloß Zeichnungen. Es fehlen echte Auswahlhandlungen. Quellen: [AnswerLayer.tsx](../../apps/web/src/components/player/AnswerLayer.tsx), `measureTargets`, [targets.ts](../../packages/model/src/targets.ts), `solutionTargets`, und die spezialisierten Renderer in [formats.tsx](../../packages/render/src/fields/formats.tsx) bzw. [math.tsx](../../packages/render/src/fields/math.tsx).
 
@@ -172,16 +172,16 @@ Der Offline-Ladepfad verwendet außerdem einen lokal vorhandenen Bogen bei belie
 
 **10. Konkrete Alltagsszenarien**
 
-| Vorhaben einer Lehrkraft | Gegenwärtige Einschätzung | Was für einen sicheren Ablauf fehlt |
-| --- | --- | --- |
-| In der Pause ein Matheblatt aus Vorlage kopieren | Nach Sichtkontrolle und Reparatur möglich | Fehlerfreie Kopfzeile, vollständige letzte Zeile, passende Anweisung |
-| Gezieltes Rechnen ohne Übertrag für eine Fördergruppe | Betroffene Generatorvorgabe unzuverlässig | Prüfung aller Stellen |
-| Stationenlernen mit Uhr, Geld und Silben am Tablet | In den geprüften Standardfällen nicht selbstständig lösbar | Eingabeflächen und passende Bedienhandlungen |
-| Zwei Kinder nacheinander am Klassentablet | Ergebniszuordnung gefährdet | Klarer Kinderwechsel mit getrenntem Antwortstand |
-| Wochenaufgabe mit zwei Seiten und Rückmeldung | Fertigstatus irreführend | Abschlussprüfung über das gesamte Blatt |
-| Hausaufgabe bei unzuverlässigem WLAN | Lokal weiterbearbeitbar, Rückmeldung unsicher | Nachsenden und sichtbarer Abgabestatus |
-| Offene Zahlenmauern entdecken lassen | Auf Papier didaktisch nutzbar | Aufgabenauftrag offen formulieren, digitale Beziehungsprüfung |
-| Eigene, sorgfältig geprüfte Vorlagen im Kollegium teilen | Vielversprechend | Auffindbarkeit, klare Fassungen und fachliche Materialpflege |
+| Vorhaben einer Lehrkraft                                 | Gegenwärtige Einschätzung                                  | Was für einen sicheren Ablauf fehlt                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
+| In der Pause ein Matheblatt aus Vorlage kopieren         | Nach Sichtkontrolle und Reparatur möglich                  | Fehlerfreie Kopfzeile, vollständige letzte Zeile, passende Anweisung |
+| Gezieltes Rechnen ohne Übertrag für eine Fördergruppe    | Betroffene Generatorvorgabe unzuverlässig                  | Prüfung aller Stellen                                                |
+| Stationenlernen mit Uhr, Geld und Silben am Tablet       | In den geprüften Standardfällen nicht selbstständig lösbar | Eingabeflächen und passende Bedienhandlungen                         |
+| Zwei Kinder nacheinander am Klassentablet                | Ergebniszuordnung gefährdet                                | Klarer Kinderwechsel mit getrenntem Antwortstand                     |
+| Wochenaufgabe mit zwei Seiten und Rückmeldung            | Fertigstatus irreführend                                   | Abschlussprüfung über das gesamte Blatt                              |
+| Hausaufgabe bei unzuverlässigem WLAN                     | Lokal weiterbearbeitbar, Rückmeldung unsicher              | Nachsenden und sichtbarer Abgabestatus                               |
+| Offene Zahlenmauern entdecken lassen                     | Auf Papier didaktisch nutzbar                              | Aufgabenauftrag offen formulieren, digitale Beziehungsprüfung        |
+| Eigene, sorgfältig geprüfte Vorlagen im Kollegium teilen | Vielversprechend                                           | Auffindbarkeit, klare Fassungen und fachliche Materialpflege         |
 
 **11. Empfohlene Reihenfolge und überprüfbare Abnahmekriterien**
 

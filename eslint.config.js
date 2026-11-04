@@ -45,6 +45,15 @@ export default tseslint.config(
     },
   },
   {
+    // Abnahmeskripte der Schulplattform: Der Runner stellt `fixture` bereit,
+    // `page.evaluate` läuft im Browser.
+    files: ['contract_tests/**/*.mjs'],
+    languageOptions: {
+      globals: { ...globals.browser, fixture: 'readonly' },
+    },
+    rules: { 'no-console': 'off' },
+  },
+  {
     files: ['**/*.test.ts', 'e2e/**/*.ts', 'scripts/**/*.mjs'],
     rules: { 'no-console': 'off' },
   },

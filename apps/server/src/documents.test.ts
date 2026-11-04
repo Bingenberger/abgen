@@ -16,7 +16,8 @@ let cookie: string;
 const auth = () => ({ cookies: { [SESSION_COOKIE]: cookie } });
 
 async function createRemote(document: WorksheetDocument) {
-  const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+  const response = await app.inject({
+    headers: { 'X-Abgen-Request': '1' },
     method: 'POST',
     url: '/api/documents',
     payload: { document },
@@ -28,7 +29,11 @@ async function createRemote(document: WorksheetDocument) {
 beforeEach(async () => {
   storage = createMemoryStorage();
   app = await buildApp({ config, storage });
-  const registered = await initialAccount(app, storage, { email: 'a@b.example', password: 'Arbeitsblatt-2026', displayName: 'A' });
+  const registered = await initialAccount(app, storage, {
+    email: 'a@b.example',
+    password: 'Arbeitsblatt-2026',
+    displayName: 'A',
+  });
   cookie = registered.cookies.find((entry) => entry.name === SESSION_COOKIE)!.value;
 });
 
@@ -45,7 +50,12 @@ describe('Dokumente speichern und laden', () => {
     const { id, revision } = created.json() as { id: string; revision: number };
     expect(revision).toBe(1);
 
-    const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}`, ...auth() });
+    const loaded = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: `/api/documents/${id}`,
+      ...auth(),
+    });
     expect(loaded.statusCode).toBe(200);
     const body = loaded.json() as { document: WorksheetDocument };
     expect(body.document).toStrictEqual(document);
@@ -66,7 +76,8 @@ describe('Dokumente speichern und laden', () => {
     const { id } = (await createRemote(document)).json() as { id: string };
 
     for (const title of ['Zweit', 'Dritt']) {
-      const response = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+      const response = await app.inject({
+        headers: { 'X-Abgen-Request': '1' },
         method: 'PUT',
         url: `/api/documents/${id}`,
         payload: { document: { ...document, meta: { ...document.meta, title } } },
@@ -75,7 +86,8 @@ describe('Dokumente speichern und laden', () => {
       expect(response.statusCode).toBe(200);
     }
 
-    const revisions = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    const revisions = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: `/api/documents/${id}/revisions`,
       ...auth(),
@@ -89,14 +101,16 @@ describe('Dokumente speichern und laden', () => {
   it('springt auf eine frühere Revision zurück', async () => {
     const document = createDocument({ title: 'Erst', seed: 1, now: new Date(0) });
     const { id } = (await createRemote(document)).json() as { id: string };
-    await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'PUT',
       url: `/api/documents/${id}`,
       payload: { document: { ...document, meta: { ...document.meta, title: 'Zweit' } } },
       ...auth(),
     });
 
-    const restored = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    const restored = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'POST',
       url: `/api/documents/${id}/revisions/1/restore`,
       ...auth(),
@@ -104,13 +118,23 @@ describe('Dokumente speichern und laden', () => {
     expect(restored.statusCode).toBe(200);
     expect(restored.json()).toMatchObject({ restoredFrom: 1, revision: 3 });
 
-    const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}`, ...auth() });
+    const loaded = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: `/api/documents/${id}`,
+      ...auth(),
+    });
     expect((loaded.json() as { document: WorksheetDocument }).document.meta.title).toBe('Erst');
   });
 
   it('liefert die Dokumentliste mit Vorschaubild', async () => {
     await createRemote(exampleDocument());
-    const response = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents', ...auth() });
+    const response = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: '/api/documents',
+      ...auth(),
+    });
     const documents = (response.json() as { documents: { title: string; preview: string }[] })
       .documents;
     expect(documents).toHaveLength(1);
@@ -125,27 +149,43 @@ describe('Dokumente speichern und laden', () => {
     withTags.meta.tags = ['Deutsch', 'Silben'];
     await createRemote(withTags);
 
-    const byTitle = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    const byTitle = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: '/api/documents?q=zahlen',
       ...auth(),
     });
     expect((byTitle.json() as { documents: unknown[] }).documents).toHaveLength(1);
 
-    const byTag = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents?q=deutsch', ...auth() });
+    const byTag = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: '/api/documents?q=deutsch',
+      ...auth(),
+    });
     const found = (byTag.json() as { documents: { title: string }[] }).documents;
     expect(found.map((entry) => entry.title)).toEqual(['Silben üben']);
 
-    const nothing = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: '/api/documents?q=physik', ...auth() });
+    const nothing = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: '/api/documents?q=physik',
+      ...auth(),
+    });
     expect((nothing.json() as { documents: unknown[] }).documents).toHaveLength(0);
   });
 
   it('zeigt Dokumente anderer Konten nicht', async () => {
     const { id } = (await createRemote(exampleDocument())).json() as { id: string };
-    const other = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}` });
+    const other = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: `/api/documents/${id}`,
+    });
     expect(other.statusCode).toBe(401);
 
-    const foreign = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    const foreign = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: `/api/documents/${id}`,
       cookies: { [SESSION_COOKIE]: 'ungültig' },
@@ -155,13 +195,19 @@ describe('Dokumente speichern und laden', () => {
 
   it('löscht ein Dokument', async () => {
     const { id } = (await createRemote(exampleDocument())).json() as { id: string };
-    const removed = await app.inject({ headers: { 'X-Abgen-Request': '1' },
+    const removed = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
       method: 'DELETE',
       url: `/api/documents/${id}`,
       ...auth(),
     });
     expect(removed.statusCode).toBe(200);
-    const loaded = await app.inject({ headers: { 'X-Abgen-Request': '1' }, method: 'GET', url: `/api/documents/${id}`, ...auth() });
+    const loaded = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: `/api/documents/${id}`,
+      ...auth(),
+    });
     expect(loaded.statusCode).toBe(404);
   });
 });

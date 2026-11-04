@@ -7,7 +7,7 @@ import {
 } from '../packages/model/src/index.js';
 import { generateTask } from '../packages/generators/src/index.js';
 import { defaultTaskConfig, defaultTaskSize, TASK_KINDS } from '../apps/web/src/state/factories.js';
-import { createDocumentViaApi, signIn, uploadTestImage } from './helpers.js';
+import { API_HEADERS, createDocumentViaApi, signIn, uploadTestImage } from './helpers.js';
 
 test('Leere und beschriebene Lineaturen bleiben beim Laden und Zoomen stabil', async ({ page }) => {
   await signIn(page);
@@ -66,6 +66,7 @@ test('Unterrichtsvorlagen sind ohne Überlagerung und Beschnitt druckbar', async
     'lesen-regen',
   ]) {
     const response = await page.request.post('/api/documents/from-template', {
+      headers: API_HEADERS,
       data: { templateId },
     });
     expect(response.status()).toBe(201);
@@ -99,6 +100,7 @@ test('Unterrichtsvorlagen sind ohne Überlagerung und Beschnitt druckbar', async
     expect(problems, templateId).toEqual([]);
     if (templateId === 'mathe-uebungsblatt') {
       const pdf = await page.request.post(`/api/documents/${id}/pdf`, {
+        headers: API_HEADERS,
         data: { mode: 'both', variants: 2, reroll: true, jobSeed: 4711, bleed: false },
       });
       expect(pdf.status()).toBe(200);
@@ -114,6 +116,7 @@ test('Editor, Bildauswahl und Druckvorschau bleiben bedienbar', async ({ page })
     if (message.type() === 'error') errors.push(message.text());
   });
   const response = await page.request.post('/api/documents/from-template', {
+    headers: API_HEADERS,
     data: { templateId: 'mathe-uebungsblatt' },
   });
   const { id } = (await response.json()) as { id: string };
@@ -145,6 +148,7 @@ test('Editor, Bildauswahl und Druckvorschau bleiben bedienbar', async ({ page })
   const imageId = await createDocumentViaApi(page, document);
   const { code } = (await (
     await page.request.post(`/api/documents/${imageId}/play-code`, {
+      headers: API_HEADERS,
       data: { collectResults: false },
     })
   ).json()) as { code: string };
@@ -190,7 +194,10 @@ test('Alle 31 Standardformate haben erreichbare digitale Antworten und sind rich
     document.pages[0]!.items = [item];
     const id = await createDocumentViaApi(page, document);
     const { code } = (await (
-      await page.request.post(`/api/documents/${id}/play-code`, { data: { collectResults: false } })
+      await page.request.post(`/api/documents/${id}/play-code`, {
+        headers: API_HEADERS,
+        data: { collectResults: false },
+      })
     ).json()) as { code: string };
     await page.goto(`/play/${code}`);
     await expect(page.getByTestId('player')).toBeVisible();
@@ -262,7 +269,10 @@ test('Mehrseitiges Blatt, Kinderwechsel und Offline-Abgabe bleiben eindeutig', a
   document.pages.push({ id: 'zweite-seite', items: [solution('antwort-zwei', '4')], guides: [] });
   const id = await createDocumentViaApi(page, document);
   const { code } = (await (
-    await page.request.post(`/api/documents/${id}/play-code`, { data: { collectResults: true } })
+    await page.request.post(`/api/documents/${id}/play-code`, {
+      headers: API_HEADERS,
+      data: { collectResults: true },
+    })
   ).json()) as { code: string };
   await page.goto(`/play/${code}`);
   await page.getByLabel('Dein Kürzel').fill('Hase-7');

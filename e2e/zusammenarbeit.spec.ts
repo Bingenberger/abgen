@@ -61,9 +61,14 @@ test.describe('8.3 Bibliothek', () => {
 });
 
 test.describe('8.4 Schulbibliothek', () => {
-  test('gibt ein Blatt frei und kopiert es als zweite Lehrkraft', async ({ page, browser }) => {
+  test('gibt ein Blatt frei und kopiert es als zweite Lehrkraft', async ({
+    page,
+    browser,
+  }, testInfo) => {
+    // Die Schulbibliothek ist für alle Tests gemeinsam: Titel je Projekt und Lauf eindeutig.
+    const title = `Blatt für alle ${testInfo.project.name} ${Date.now()}`;
     await signInWithDocument(page);
-    await page.getByLabel('Titel').fill('Blatt für alle');
+    await page.getByLabel('Titel').fill(title);
     await insertFromToolbar(page, 'Text');
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
@@ -80,11 +85,11 @@ test.describe('8.4 Schulbibliothek', () => {
     await signIn(other);
     await other.getByRole('button', { name: 'Schulbibliothek' }).click();
     const library = other.getByRole('region', { name: 'Schulbibliothek' });
-    await expect(library.getByText('Blatt für alle')).toBeVisible();
+    await expect(library.getByText(title, { exact: true })).toBeVisible();
 
-    await library.getByRole('button', { name: /Blatt für alle kopieren/ }).click();
+    await library.getByRole('button', { name: `${title} kopieren` }).click();
     await expect(other.getByTestId('zoom')).toBeVisible();
-    await expect(other.getByLabel('Titel')).toHaveValue('Blatt für alle (Kopie)');
+    await expect(other.getByLabel('Titel')).toHaveValue(`${title} (Kopie)`);
     await second.close();
   });
 });

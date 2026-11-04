@@ -57,13 +57,17 @@ test.describe('Schriften', () => {
         failed.push(`${response.status()} ${response.url()}`);
       }
     });
-    const loaded = await page.evaluate(async () => {
-      await document.fonts.ready;
-      return [...document.fonts].filter((face) => face.status === 'loaded').map((f) => f.family);
-    });
+    // Erst wenn die Textproben stehen, fordert der Browser die Schriftdateien an.
+    await expect(page.locator('.font-sample').first()).toBeVisible();
+    const loadedFamilies = () =>
+      page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].filter((face) => face.status === 'loaded').map((f) => f.family);
+      });
+    await expect.poll(async () => new Set(await loadedFamilies()).size).toBeGreaterThanOrEqual(9);
+    const loaded = await loadedFamilies();
     expect(failed, failed.join('\n')).toHaveLength(0);
     expect(loaded).toContain('Andika');
     expect(loaded).toContain('Playwrite DE Grund');
-    expect(new Set(loaded).size).toBeGreaterThanOrEqual(9);
   });
 });

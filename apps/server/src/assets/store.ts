@@ -33,12 +33,22 @@ export function createFileStore(directory: string): FileStore {
       const temporary = join(parent, '.' + randomUUID() + '.tmp');
       try {
         const handle = await open(temporary, 'wx', 0o600);
-        try { await handle.writeFile(data); await handle.sync(); }
-        finally { await handle.close(); }
+        try {
+          await handle.writeFile(data);
+          await handle.sync();
+        } finally {
+          await handle.close();
+        }
         await rename(temporary, file);
         const directoryHandle = await open(parent, 'r');
-        try { await directoryHandle.sync(); } finally { await directoryHandle.close(); }
-      } finally { await unlink(temporary).catch(() => undefined); }
+        try {
+          await directoryHandle.sync();
+        } finally {
+          await directoryHandle.close();
+        }
+      } finally {
+        await unlink(temporary).catch(() => undefined);
+      }
     },
     read: async (hash) => {
       const file = pathOf(hash);

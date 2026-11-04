@@ -8,16 +8,22 @@ let counter = 0;
 
 export function freshEmail(): string {
   counter += 1;
-  return `test-${Date.now()}-${counter}@schule.example`;
+  // Prozess-ID und Zufall: Parallele Worker dürfen nie dieselbe Adresse erzeugen.
+  const unique = `${Date.now()}-${process.pid}-${counter}-${Math.random().toString(36).slice(2, 8)}`;
+  return `test-${unique}@schule.example`;
 }
 
 export const TEST_PASSWORD = 'Arbeitsblatt-2026';
+
+/** Der Server nimmt schreibende API-Anfragen nur mit diesem Header an (wie der Webclient). */
+export const API_HEADERS = { 'X-Abgen-Request': '1' };
 
 /** Konto anlegen und anmelden; der Cookie gilt auch im Browserkontext. */
 export async function signIn(page: Page, email = freshEmail()): Promise<string> {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   const response = await page.request.post('/api/auth/register', {
+    headers: API_HEADERS,
     data: { email, password: TEST_PASSWORD, displayName: `Testlehrkraft ${email.split('@')[0]}` },
   });
   expect(response.status(), await response.text()).toBe(201);
@@ -160,7 +166,7 @@ export async function openDocumentWithItems(page: Page, count: number): Promise<
     };
     const response = await fetch('/api/documents', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'X-Abgen-Request': '1', 'Content-Type': 'application/json' },
       body: JSON.stringify({ document: document_ }),
     });
     const body = (await response.json()) as { id: string };
@@ -181,12 +187,26 @@ export async function expectValue(
   page: Page,
   label: 'X' | 'Y' | 'Breite' | 'Höhe' | 'Drehung',
   value: number,
+  { tolerance = 0 }: { tolerance?: number } = {},
 ): Promise<void> {
   const unit = label === 'Drehung' ? '°' : 'mm';
-  await expect(
-    page.locator('.properties').getByLabel(`${label} in ${unit}`, { exact: true }),
-  ).toHaveValue(String(Math.round(value * 10) / 10).replace('.', ','));
+  const field = page.locator('.properties').getByLabel(`${label} in ${unit}`, { exact: true });
+  if (tolerance === 0) {
+    await expect(field).toHaveValue(String(Math.round(value * 10) / 10).replace('.', ','));
+    return;
+  }
+  await expect
+    .poll(async () => Math.abs(Number((await field.inputValue()).replace(',', '.')) - value), {
+      message: `${label} ≈ ${value} ${unit} (± ${tolerance})`,
+    })
+    .toBeLessThanOrEqual(tolerance);
 }
+
+/**
+ * Toleranz für Werte, die durch Ziehen mit dem Zeiger entstehen: Mobiles WebKit
+ * (iPad) rundet Mauskoordinaten auf ganze CSS-Pixel (1 px ≈ 0,26 mm).
+ */
+export const POINTER = { tolerance: 0.3 } as const;
 
 /** Anmeldeformular auf „Konto anlegen“ bringen (je nach Instanzzustand). */
 export async function openRegisterForm(page: Page): Promise<void> {
@@ -258,7 +278,10 @@ export function testDocument(items: unknown[], overrides: Record<string, unknown
 
 /** Dokument über die API anlegen und die ID zurückgeben. */
 export async function createDocumentViaApi(page: Page, document: unknown): Promise<string> {
-  const response = await page.request.post('/api/documents', { data: { document } });
+  const response = await page.request.post('/api/documents', {
+    headers: API_HEADERS,
+    data: { document },
+  });
   expect(response.status(), await response.text()).toBe(201);
   const body = (await response.json()) as { id: string };
   return body.id;
@@ -286,6 +309,7 @@ export const TEST_PNG = Buffer.from(
 /** Bild mit Lizenzangaben hochladen und das Asset zurückgeben. */
 export async function uploadTestImage(page: Page, name = 'Testbild') {
   const response = await page.request.post('/api/assets', {
+    headers: API_HEADERS,
     multipart: {
       name,
       'license.spdx': 'CC0-1.0',
@@ -313,6 +337,7 @@ export async function signInAsAdmin(page: Page): Promise<string> {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   const response = await page.request.post('/api/auth/login', {
+    headers: API_HEADERS,
     data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD },
   });
   expect(response.status(), await response.text()).toBe(200);

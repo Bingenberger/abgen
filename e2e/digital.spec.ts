@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  API_HEADERS,
   createDocumentViaApi,
   insertFromToolbar,
   signIn,
@@ -64,6 +65,7 @@ function digitalSheet() {
 
 async function playCode(page: Page, documentId: string, collectResults = false): Promise<string> {
   const response = await page.request.post(`/api/documents/${documentId}/play-code`, {
+    headers: API_HEADERS,
     data: { collectResults },
   });
   expect(response.status()).toBe(201);

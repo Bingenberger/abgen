@@ -9,6 +9,10 @@ function gate() {
   return { promise, release };
 }
 
+// Die Tests fangen Speicheranfragen mit page.route ab. Im mobilen WebKit (iPad)
+// greift das nicht, solange der Service Worker der App die Seite kontrolliert.
+test.use({ serviceWorkers: 'block' });
+
 test.beforeEach(async ({ page }) => {
   await signInWithDocument(page);
 });

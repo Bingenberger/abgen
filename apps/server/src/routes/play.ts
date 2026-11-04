@@ -135,13 +135,11 @@ export const playRoutes =
         parsed.data.documentRevision !== undefined &&
         parsed.data.documentRevision !== record.revision
       ) {
-        return reply
-          .status(409)
-          .send({
-            error: 'Das Blatt wurde geändert.',
-            message:
-              'Die Lehrkraft hat das Blatt geändert. Bitte lade das Blatt neu. Deine bisherige Abgabe bleibt auf diesem Gerät gespeichert.',
-          });
+        return reply.status(409).send({
+          error: 'Das Blatt wurde geändert.',
+          message:
+            'Die Lehrkraft hat das Blatt geändert. Bitte lade das Blatt neu. Deine bisherige Abgabe bleibt auf diesem Gerät gespeichert.',
+        });
       }
       const targets = solutionTargets(record.body);
       const completed =

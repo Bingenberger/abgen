@@ -39,8 +39,14 @@ export class ConfigError extends Error {
 }
 
 /** Liest und prüft die Umgebungsvariablen (siehe .env.example). */
-export function loadConfig(env: NodeJS.ProcessEnv = process.env, role: 'server' | 'pdf' = 'server'): Config {
-  const projected = { ...env, DATABASE_URL: role === 'server' ? privateValue(env, 'DATABASE_URL') : '' };
+export function loadConfig(
+  env: NodeJS.ProcessEnv = process.env,
+  role: 'server' | 'pdf' = 'server',
+): Config {
+  const projected = {
+    ...env,
+    DATABASE_URL: role === 'server' ? privateValue(env, 'DATABASE_URL') : '',
+  };
   const result = envSchema.safeParse(projected);
   if (!result.success) {
     const details = result.error.issues

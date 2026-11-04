@@ -53,7 +53,10 @@ function browserPool() {
   const open = async (): Promise<Browser> => {
     if (browser?.isConnected()) return browser;
     starting ??= chromium
-      .launch({ timeout: 10000, args: ['--font-render-hinting=none', '--disable-lcd-text', '--disable-dev-shm-usage'] })
+      .launch({
+        timeout: 10000,
+        args: ['--font-render-hinting=none', '--disable-lcd-text', '--disable-dev-shm-usage'],
+      })
       .then((started) => {
         browser = started;
         starting = null;
@@ -83,19 +86,33 @@ function browserPool() {
 export async function buildPdfService(config: Config): Promise<FastifyInstance> {
   const app = Fastify({
     logController: new LogController({ disableRequestLogging: true }),
-    logger: { level: config.LOG_LEVEL, serializers: { req: request => ({ method: request.method }) } },
+    logger: {
+      level: config.LOG_LEVEL,
+      serializers: { req: (request) => ({ method: request.method }) },
+    },
     bodyLimit: 16 * 1024,
   });
   const pool = browserPool();
   let active = false;
-  app.get('/health', async () => ({ status: 'ok', renderer: 'chromium', ready: pool.ready(), active }));
+  app.get('/health', async () => ({
+    status: 'ok',
+    renderer: 'chromium',
+    ready: pool.ready(),
+    active,
+  }));
   app.get('/health/live', async () => ({ status: 'ok' }));
-  app.get('/health/ready', async () => ({ status: active ? 'busy' : 'ready', renderer: pool.ready() ? 'warm' : 'cold' }));
-  app.setErrorHandler((_error, _request, reply) => reply.code(503).send({ error: 'PDF-Dienst derzeit nicht verfügbar' }));
+  app.get('/health/ready', async () => ({
+    status: active ? 'busy' : 'ready',
+    renderer: pool.ready() ? 'warm' : 'cold',
+  }));
+  app.setErrorHandler((_error, _request, reply) =>
+    reply.code(503).send({ error: 'PDF-Dienst derzeit nicht verfügbar' }),
+  );
   app.post('/render', async (request, reply) => {
     const parsed = renderRequestSchema.safeParse(request.body);
     if (!parsed.success) return reply.code(400).send({ error: 'Ungültige Anfrage' });
-    if (active) return reply.code(429).send({ error: 'PDF-Dienst belegt; später erneut versuchen' });
+    if (active)
+      return reply.code(429).send({ error: 'PDF-Dienst belegt; später erneut versuchen' });
     active = true;
     let context: Awaited<ReturnType<Browser['newContext']>> | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -103,27 +120,44 @@ export async function buildPdfService(config: Config): Promise<FastifyInstance> 
       const browser = await pool.open();
       context = await browser.newContext();
       const expected = new URL(config.WEB_ORIGIN).origin;
-      await context.route('**/*', async route => {
+      await context.route('**/*', async (route) => {
         const url = new URL(route.request().url());
-        if (url.origin === expected || url.protocol === 'data:' || url.protocol === 'blob:') await route.continue();
+        if (url.origin === expected || url.protocol === 'data:' || url.protocol === 'blob:')
+          await route.continue();
         else await route.abort();
       });
       const render = async () => {
         const page = await context!.newPage();
-        const response = await page.goto(printUrl(config.WEB_ORIGIN, parsed.data), { waitUntil: 'load', timeout: RENDER_TIMEOUT_MS });
+        const response = await page.goto(printUrl(config.WEB_ORIGIN, parsed.data), {
+          waitUntil: 'load',
+          timeout: RENDER_TIMEOUT_MS,
+        });
         if (!response?.ok()) throw new Error('Print view unavailable');
-        await page.waitForSelector('[data-print-ready]', { state: 'attached', timeout: RENDER_TIMEOUT_MS });
+        await page.waitForSelector('[data-print-ready]', {
+          state: 'attached',
+          timeout: RENDER_TIMEOUT_MS,
+        });
         if (await page.locator('[role="alert"]').count()) throw new Error('Print view failed');
         await page.evaluate('document.fonts.ready');
-        const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
+        const pdf = await page.pdf({
+          printBackground: true,
+          preferCSSPageSize: true,
+          displayHeaderFooter: false,
+        });
         if (pdf.byteLength > 64 * 1024 * 1024) throw new Error('Output limit');
         return pdf;
       };
       const deadline = new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => { void context?.close(); reject(new Error('Render deadline')); }, RENDER_TIMEOUT_MS);
+        timer = setTimeout(() => {
+          void context?.close();
+          reject(new Error('Render deadline'));
+        }, RENDER_TIMEOUT_MS);
       });
       const pdf = await Promise.race([render(), deadline]);
-      return reply.type('application/pdf').header('Content-Length', String(pdf.byteLength)).send(pdf);
+      return reply
+        .type('application/pdf')
+        .header('Content-Length', String(pdf.byteLength))
+        .send(pdf);
     } catch {
       return reply.code(503).send({ error: 'PDF konnte derzeit nicht erzeugt werden' });
     } finally {
@@ -132,6 +166,8 @@ export async function buildPdfService(config: Config): Promise<FastifyInstance> 
       active = false;
     }
   });
-  app.addHook('onClose', async () => { await pool.close(); });
+  app.addHook('onClose', async () => {
+    await pool.close();
+  });
   return app;
 }

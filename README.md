@@ -12,6 +12,7 @@ Lösungsfelder und Selbstkontrolle, Text-, Wörter- und Bildbibliothek, eine Sch
 und gemeinsames Bearbeiten.
 
 <!-- schulplattform:installation -->
+
 ## Installation
 
 ### Im Rahmen der Schulplattform
@@ -42,6 +43,7 @@ Statt selbst zu bauen, kann das veröffentlichte Image verwendet werden (dann `d
 docker pull ghcr.io/bingenberger/abgen:0.1.0 && docker tag ghcr.io/bingenberger/abgen:0.1.0 abgen:0.1.0-dev
 docker pull ghcr.io/bingenberger/abgen-pdf:0.1.0 && docker tag ghcr.io/bingenberger/abgen-pdf:0.1.0 abgen-pdf:0.1.0-dev
 ```
+
 <!-- /schulplattform:installation -->
 
 ## Voraussetzungen

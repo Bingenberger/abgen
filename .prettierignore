@@ -6,3 +6,6 @@ apps/server/drizzle/
 docs/ARBEITSAUFTRAG.md
 playwright-report/
 test-results/
+
+# Von der Schulplattform verwaltet (templates/release/app-release-workflow.yml)
+.github/workflows/release-image.yml

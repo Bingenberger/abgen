@@ -19,9 +19,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
+      # Die Workspace-Pakete werden über dist/ aufgelöst: erst bauen, dann prüfen.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
 
   e2e:
     name: E2E und visuelle Regression

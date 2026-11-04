@@ -29,7 +29,12 @@ export async function uploadImage(file: File, fields: UploadFields): Promise<Upl
   }
   body.append('file', file);
 
-  const response = await fetch('/api/assets', { headers: { 'X-Abgen-Request': '1' }, method: 'POST', body, credentials: 'same-origin' });
+  const response = await fetch('/api/assets', {
+    headers: { 'X-Abgen-Request': '1' },
+    method: 'POST',
+    body,
+    credentials: 'same-origin',
+  });
   if (!response.ok) {
     const problem = (await response.json().catch(() => ({}))) as {
       message?: string;

@@ -6,7 +6,12 @@ const config = loadConfig(process.env, 'pdf');
 buildPdfService(config)
   .then((app) => {
     for (const signal of ['SIGTERM', 'SIGINT'] as const)
-      process.once(signal, () => { void app.close().then(() => process.exit(0)).catch(() => process.exit(1)); });
+      process.once(signal, () => {
+        void app
+          .close()
+          .then(() => process.exit(0))
+          .catch(() => process.exit(1));
+      });
     return app.listen({ host: config.HOST, port: config.PORT });
   })
   .catch(() => {

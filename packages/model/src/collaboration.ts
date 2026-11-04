@@ -10,7 +10,11 @@ export interface CollaborativeDoc {
 }
 
 /** Dokument in das Yjs-Dokument schreiben (nur geänderte Felder). */
-export function writeDocument(doc: CollaborativeDoc, document_: WorksheetDocument, origin: unknown): void {
+export function writeDocument(
+  doc: CollaborativeDoc,
+  document_: WorksheetDocument,
+  origin: unknown,
+): void {
   const items = doc.getMap<string>('items');
   const order = doc.getMap<string>('order');
   const meta = doc.getMap<string>('meta');
@@ -64,4 +68,3 @@ export function readDocument(doc: CollaborativeDoc): WorksheetDocument | null {
 
   return { ...base, pages };
 }
-

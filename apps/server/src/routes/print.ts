@@ -92,8 +92,10 @@ export const printRoutes =
       const record = await storage.documents.getAny(params.id);
       if (!record) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
 
-      const pages = record.body.pages.length * options.data.variants * (options.data.mode === 'both' ? 2 : 1);
-      if (pages > 80) return reply.code(413).send({ error: 'Druckauftrag umfasst zu viele Seiten' });
+      const pages =
+        record.body.pages.length * options.data.variants * (options.data.mode === 'both' ? 2 : 1);
+      if (pages > 80)
+        return reply.code(413).send({ error: 'Druckauftrag umfasst zu viele Seiten' });
 
       const token = createShareToken();
       await storage.shares.create({
@@ -117,10 +119,12 @@ export const printRoutes =
 
         if (!response.ok) {
           const detail = (await response.json().catch(() => ({}))) as { message?: string };
-          return reply.status(response.status === 429 ? 429 : response.status === 503 ? 503 : 502).send({
-            error: 'PDF konnte nicht erzeugt werden',
-            message: detail.message ?? 'Der PDF-Dienst antwortete nicht wie erwartet.',
-          });
+          return reply
+            .status(response.status === 429 ? 429 : response.status === 503 ? 503 : 502)
+            .send({
+              error: 'PDF konnte nicht erzeugt werden',
+              message: detail.message ?? 'Der PDF-Dienst antwortete nicht wie erwartet.',
+            });
         }
 
         const pdf = Buffer.from(await response.arrayBuffer());

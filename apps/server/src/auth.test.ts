@@ -11,17 +11,30 @@ const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal', STORAGE: 'memo
 let app: FastifyInstance;
 let storage: Storage;
 const credentials = { email: 'a@b.example', password: 'Arbeitsblatt-2026', displayName: 'A' };
-const register = (payload: Record<string, string>) => app.inject({
-  method: 'POST', url: '/api/auth/register', headers: { 'X-Abgen-Request': '1' }, payload,
-});
-const login = (payload: Record<string, string>) => app.inject({
-  method: 'POST', url: '/api/auth/login', headers: { 'X-Abgen-Request': '1' }, payload,
-});
+const register = (payload: Record<string, string>) =>
+  app.inject({
+    method: 'POST',
+    url: '/api/auth/register',
+    headers: { 'X-Abgen-Request': '1' },
+    payload,
+  });
+const login = (payload: Record<string, string>) =>
+  app.inject({
+    method: 'POST',
+    url: '/api/auth/login',
+    headers: { 'X-Abgen-Request': '1' },
+    payload,
+  });
 const sessionCookie = (response: Awaited<ReturnType<typeof register>>) =>
-  response.cookies.find(cookie => cookie.name === SESSION_COOKIE)?.value ?? '';
+  response.cookies.find((cookie) => cookie.name === SESSION_COOKIE)?.value ?? '';
 
-beforeEach(async () => { storage = createMemoryStorage(); app = await buildApp({ config, storage }); });
-afterEach(async () => { await app.close(); });
+beforeEach(async () => {
+  storage = createMemoryStorage();
+  app = await buildApp({ config, storage });
+});
+afterEach(async () => {
+  await app.close();
+});
 
 describe('Passwörter', () => {
   it('werden mit Argon2id gehasht und geprüft', async () => {
@@ -52,7 +65,7 @@ describe('Anmeldung', () => {
     const response = await initialAccount(app, storage, credentials);
     expect(response.statusCode).toBe(200);
     expect(response.json()).toMatchObject({ user: { role: 'admin', email: credentials.email } });
-    const cookie = response.cookies.find(entry => entry.name === SESSION_COOKIE);
+    const cookie = response.cookies.find((entry) => entry.name === SESSION_COOKIE);
     expect(cookie?.httpOnly).toBe(true);
     expect(cookie?.sameSite?.toLowerCase()).toBe('lax');
   });
@@ -74,20 +87,54 @@ describe('Anmeldung', () => {
   it('meldet an und ab und widerruft ein kopiertes Cookie', async () => {
     await initialAccount(app, storage, credentials);
     const cookie = sessionCookie(await login(credentials));
-    expect((await app.inject({ method: 'GET', url: '/api/auth/me', cookies: { [SESSION_COOKIE]: cookie } })).statusCode).toBe(200);
-    await app.inject({ method: 'POST', url: '/api/auth/logout', headers: { 'X-Abgen-Request': '1' }, cookies: { [SESSION_COOKIE]: cookie } });
-    expect((await app.inject({ method: 'GET', url: '/api/auth/me', cookies: { [SESSION_COOKIE]: cookie } })).statusCode).toBe(401);
+    expect(
+      (
+        await app.inject({
+          method: 'GET',
+          url: '/api/auth/me',
+          cookies: { [SESSION_COOKIE]: cookie },
+        })
+      ).statusCode,
+    ).toBe(200);
+    await app.inject({
+      method: 'POST',
+      url: '/api/auth/logout',
+      headers: { 'X-Abgen-Request': '1' },
+      cookies: { [SESSION_COOKIE]: cookie },
+    });
+    expect(
+      (
+        await app.inject({
+          method: 'GET',
+          url: '/api/auth/me',
+          cookies: { [SESSION_COOKIE]: cookie },
+        })
+      ).statusCode,
+    ).toBe(401);
   });
   it('weist falsche Zugangsdaten mit derselben Meldung ab', async () => {
     await initialAccount(app, storage, credentials);
     const wrong = await login({ ...credentials, password: 'Arbeitsblatt-2027' });
     const unknown = await login({ ...credentials, email: 'x@b.example' });
-    expect(wrong.statusCode).toBe(401); expect(unknown.statusCode).toBe(401);
+    expect(wrong.statusCode).toBe(401);
+    expect(unknown.statusCode).toBe(401);
     expect(wrong.json()).toEqual(unknown.json());
   });
   it('lehnt mutations ohne Request-Header und mit fremder Origin ab', async () => {
-    expect((await app.inject({ method: 'POST', url: '/api/auth/login', payload: credentials })).statusCode).toBe(403);
-    expect((await app.inject({ method: 'POST', url: '/api/auth/login', headers: { 'X-Abgen-Request': '1', Origin: 'https://foreign.invalid' }, payload: credentials })).statusCode).toBe(403);
+    expect(
+      (await app.inject({ method: 'POST', url: '/api/auth/login', payload: credentials }))
+        .statusCode,
+    ).toBe(403);
+    expect(
+      (
+        await app.inject({
+          method: 'POST',
+          url: '/api/auth/login',
+          headers: { 'X-Abgen-Request': '1', Origin: 'https://foreign.invalid' },
+          payload: credentials,
+        })
+      ).statusCode,
+    ).toBe(403);
   });
   it('lässt ohne Anmeldung nicht an Dokumente', async () => {
     expect((await app.inject({ method: 'GET', url: '/api/documents' })).statusCode).toBe(401);

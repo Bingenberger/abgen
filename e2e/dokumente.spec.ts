@@ -28,7 +28,9 @@ test.describe('Konten', () => {
     await form.getByRole('button', { name: 'Konto anlegen' }).click();
 
     await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
-    await expect(page.getByText('Frau Berger')).toBeVisible();
+    // Unter 1150 px zeigt die Kopfzeile nur die Initiale; der Name bleibt im Konto-Bereich.
+    await expect(page.locator('.account')).toContainText('Frau Berger');
+    await expect(page.locator('.account-avatar')).toHaveText('F');
 
     await page.getByRole('button', { name: 'Abmelden' }).click();
     await loginAs(page, email, TEST_PASSWORD);
@@ -130,7 +132,8 @@ test.describe('Autosave und Fassungen', () => {
     const dialog = page.getByRole('dialog', { name: 'Fassungen' });
     await expect(dialog).toBeVisible();
     const entries = dialog.locator('.revision-list li');
-    expect(await entries.count()).toBeGreaterThanOrEqual(3);
+    // Die Liste lädt nach dem Öffnen nach: wiederholt prüfen statt einmal zählen.
+    await expect.poll(() => entries.count()).toBeGreaterThanOrEqual(3);
     await expect(entries.first()).toContainText('aktuell');
 
     // Auf die erste Fassung zurückspringen: Titel und Feld sind wieder wie zuvor.

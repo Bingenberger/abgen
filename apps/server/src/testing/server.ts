@@ -11,11 +11,23 @@ async function main(): Promise<void> {
   if (!email || !password) throw new Error('Explicit synthetic credentials required');
   const config = loadConfig({ ...process.env, STORAGE: 'memory', ALLOW_REGISTRATION: 'true' });
   const storage = createMemoryStorage();
-  await storage.users.createUser({ id: newId(), email, displayName: 'Synthetic instance operator',
-    passwordHash: await hashPassword(password), role: 'admin', active: true, mustChangePassword: false });
+  await storage.users.createUser({
+    id: newId(),
+    email,
+    displayName: 'Synthetic instance operator',
+    passwordHash: await hashPassword(password),
+    role: 'admin',
+    active: true,
+    mustChangePassword: false,
+  });
   const app = await buildApp({ config, storage });
   for (const signal of ['SIGINT', 'SIGTERM'] as const)
-    process.once(signal, () => { void app.close().then(() => process.exit(0)); });
+    process.once(signal, () => {
+      void app.close().then(() => process.exit(0));
+    });
   await app.listen({ host: config.HOST, port: config.PORT });
 }
-void main().catch(() => { console.error('Explicit synthetic test fixture could not start.'); process.exitCode = 1; });
+void main().catch(() => {
+  console.error('Explicit synthetic test fixture could not start.');
+  process.exitCode = 1;
+});

@@ -105,11 +105,19 @@ function userRepository(db: Database): UserRepository {
 
     createSession: async (session) => {
       return db.transaction(async (tx) => {
-        const [user] = await tx.select().from(users).where(eq(users.id, session.userId)).for('update');
-        if (!user || !user.active || credentialVersion(toUser(user)) !== session.version) return false;
+        const [user] = await tx
+          .select()
+          .from(users)
+          .where(eq(users.id, session.userId))
+          .for('update');
+        if (!user || !user.active || credentialVersion(toUser(user)) !== session.version)
+          return false;
         await tx.insert(sessions).values({
-          tokenHash: session.tokenHash, userId: session.userId,
-          createdAt: session.createdAt, expiresAt: session.expiresAt, version: session.version,
+          tokenHash: session.tokenHash,
+          userId: session.userId,
+          createdAt: session.createdAt,
+          expiresAt: session.expiresAt,
+          version: session.version,
         });
         return true;
       });
@@ -152,13 +160,28 @@ function toUser(row: typeof users.$inferSelect): UserRecord {
   };
 }
 
-async function hydratedDocument(db: Database, row: typeof documents.$inferSelect): Promise<DocumentRecord> {
-  const result = await db.$client.query<{ snapshot: Buffer }>('SELECT snapshot FROM collab_state WHERE document_id=$1', [row.id]);
+async function hydratedDocument(
+  db: Database,
+  row: typeof documents.$inferSelect,
+): Promise<DocumentRecord> {
+  const result = await db.$client.query<{ snapshot: Buffer }>(
+    'SELECT snapshot FROM collab_state WHERE document_id=$1',
+    [row.id],
+  );
   const snapshot = result.rows[0]?.snapshot;
-  const body = (snapshot ? snapshotBody(snapshot) : null) ?? row.body as WorksheetDocument;
-  return { id: row.id, ownerId: row.ownerId, title: body.meta.title, output: body.setup.output,
-    tags: body.meta.tags, updatedAt: row.updatedAt, revision: row.revision, body,
-    preview: pagePreviewSvg(body), sharedWithSchool: row.sharedWithSchool };
+  const body = (snapshot ? snapshotBody(snapshot) : null) ?? (row.body as WorksheetDocument);
+  return {
+    id: row.id,
+    ownerId: row.ownerId,
+    title: body.meta.title,
+    output: body.setup.output,
+    tags: body.meta.tags,
+    updatedAt: row.updatedAt,
+    revision: row.revision,
+    body,
+    preview: pagePreviewSvg(body),
+    sharedWithSchool: row.sharedWithSchool,
+  };
 }
 
 function documentRepository(db: Database): DocumentRepository {
@@ -696,12 +719,19 @@ export function createPostgresStorage(databaseUrl: string, assetDir: string): St
     ready: () => databaseReady(pool),
     collab: {
       load: async (id) => {
-        const result = await pool.query<{ snapshot: Buffer }>('SELECT snapshot FROM collab_state WHERE document_id=$1', [id]);
+        const result = await pool.query<{ snapshot: Buffer }>(
+          'SELECT snapshot FROM collab_state WHERE document_id=$1',
+          [id],
+        );
         return result.rows[0]?.snapshot ?? null;
       },
       save: async (id, snapshot) => {
-        if (snapshot.byteLength > 4 * 1024 * 1024) throw new Error('Collaboration snapshot too large');
-        await pool.query('INSERT INTO collab_state(document_id,snapshot) VALUES($1,$2) ON CONFLICT(document_id) DO UPDATE SET snapshot=EXCLUDED.snapshot,updated_at=now()', [id, Buffer.from(snapshot)]);
+        if (snapshot.byteLength > 4 * 1024 * 1024)
+          throw new Error('Collaboration snapshot too large');
+        await pool.query(
+          'INSERT INTO collab_state(document_id,snapshot) VALUES($1,$2) ON CONFLICT(document_id) DO UPDATE SET snapshot=EXCLUDED.snapshot,updated_at=now()',
+          [id, Buffer.from(snapshot)],
+        );
       },
     },
     users: userRepository(db),

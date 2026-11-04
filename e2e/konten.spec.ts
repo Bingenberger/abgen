@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ADMIN_PASSWORD } from './global-setup.js';
-import { freshEmail, loginAs, signInAsAdmin } from './helpers.js';
+import { freshEmail, loginAs, signIn, signInAsAdmin, TEST_PASSWORD } from './helpers.js';
 
 /** Vorgabe V5: Die betreuende Person verwaltet Konten und Passwörter. */
 
@@ -82,10 +81,11 @@ test('setzt ein Passwort zurück und sperrt ein Konto', async ({ page }) => {
 });
 
 test('ändert das eigene Passwort über die Kopfzeile', async ({ page }) => {
-  const email = await signInAsAdmin(page);
+  // Eigenes Konto: Die übrigen Tests laufen parallel mit dem Betreuungskonto.
+  const email = await signIn(page);
   await page.getByRole('button', { name: 'Passwort' }).click();
   const dialog = page.getByRole('dialog', { name: 'Passwort ändern' });
-  await dialog.getByLabel('Bisheriges Passwort').fill(ADMIN_PASSWORD);
+  await dialog.getByLabel('Bisheriges Passwort').fill(TEST_PASSWORD);
   await dialog.getByLabel('Neues Passwort (mindestens 10 Zeichen)').fill('Zahlenmauern-2026');
   await dialog.getByRole('button', { name: 'Passwort ändern' }).click();
   await expect(dialog).toBeHidden();

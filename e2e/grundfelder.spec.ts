@@ -294,6 +294,51 @@ test.describe('Lineatur ohne Text', () => {
     expect(after.x).toBeCloseTo(before.x, 0);
   });
 
+  test('rastet beim Ziehen mit der Lineatur ein, nicht mit dem Text darauf', async ({ page }) => {
+    // Altes Blatt: Der umgewandelte Text ragt etwas über die Oberkante der Lineatur.
+    const id = await createDocumentViaApi(
+      page,
+      testDocument([
+        {
+          id: 'zeile',
+          type: 'linedText',
+          x: 10,
+          y: 12,
+          width: 160,
+          height: 36,
+          rotation: 0,
+          locked: false,
+          grade: 1,
+          lineHeightPercent: 100,
+          ratio: '1:2:1',
+          highlightMainRow: false,
+          content: {
+            type: 'doc',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Mama' }] }],
+          },
+          effects: [],
+        },
+      ]),
+    );
+    await page.evaluate((value) => localStorage.setItem('abgen.lastDocument', value), id);
+    await page.goto('/');
+    await expect(page.locator('[data-item-id="zeile-text"]')).toContainText('Mama');
+    const textTop = await page.locator('[data-item-id="zeile-text"]').boundingBox();
+    const linedBox = (await page.locator('[data-item-id="zeile"]').boundingBox())!;
+    expect(textTop!.y).toBeLessThan(linedBox.y);
+
+    // Lineatur 11 mm nach oben ziehen: Ihre Oberkante landet 1 mm unter dem Rand
+    // und rastet dort ein (der Text darüber darf das Einrasten nicht bestimmen).
+    const grab = { x: linedBox.x + 6, y: linedBox.y + linedBox.height / 2 };
+    await page.mouse.move(grab.x, grab.y);
+    await page.mouse.down();
+    await page.mouse.move(grab.x, grab.y - 11 * PX_PER_MM, { steps: 8 });
+    await page.mouse.up();
+    // Die Lineatur bleibt nach dem Ziehen ausgewählt (der Text liegt über ihr).
+    await expect(page.locator('.properties')).toContainText('Lineatur');
+    expect((await readShape(page)).y).toBeCloseTo(0, 1);
+  });
+
   test('wandelt ein altes Blatt mit Lineatur-Text um', async ({ page }) => {
     const document = testDocument([
       {

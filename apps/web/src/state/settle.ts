@@ -3,6 +3,9 @@ import { fontStyle, lineatureTargets, snapTextToLineature } from '@abgen/render'
 import type { TextItem, WorksheetDocument } from '@abgen/model';
 import { baselineOffsetFor } from '../text/baseline.js';
 
+/** Zeilenabstand ohne Angabe (Druck-CSS: `line-height: 1.3`). */
+const DEFAULT_LINE_HEIGHT_PERCENT = 130;
+
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
@@ -29,15 +32,17 @@ export function settlePendingTextsNow(document_: WorksheetDocument): WorksheetDo
         if (item.type !== 'text' || item.pendingLineatureFit !== true) continue;
         delete item.pendingLineatureFit;
         if (item.rotation !== 0) continue;
+        // Schrift und Zeilenabstand hat die Migration festgelegt (auch eigene Größen):
+        // gemessen wird mit ihnen, korrigiert wird nur die Lage.
+        const measure = baselineOffsetFor(item, document_);
+        const fontSizePt = item.fontSize ?? document_.styles.defaultFontSize;
+        const lineHeightPercent = item.lineHeightPercent ?? DEFAULT_LINE_HEIGHT_PERCENT;
         const fit = snapTextToLineature({
           rect: { x: item.x, y: item.y, width: item.width, height: item.height },
           targets: lineatureTargets(page.items, [item.id]),
-          baselineOffset: baselineOffsetFor(item, document_),
+          baselineOffset: () => measure(fontSizePt, lineHeightPercent),
         });
-        if (!fit) continue;
-        item.y = round1(fit.y);
-        item.fontSize = fit.fontSizePt;
-        item.lineHeightPercent = fit.lineHeightPercent;
+        if (fit) item.y = round1(fit.y);
       }
     }
   });

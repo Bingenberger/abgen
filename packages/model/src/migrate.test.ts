@@ -149,3 +149,72 @@ describe('Migration 1→2: Lineatur ohne Text', () => {
     expect(documentSchema.safeParse(result.document).success).toBe(true);
   });
 });
+
+describe('Migration 1→2: Gutachten I1–I3', () => {
+  const base = {
+    id: 'l1',
+    type: 'linedText',
+    x: 10,
+    y: 50,
+    width: 170,
+    height: 48,
+    rotation: 0,
+    locked: false,
+    grade: 1,
+    lineHeightPercent: 100,
+    ratio: '1:2:1',
+    highlightMainRow: false,
+    content: emptyRichText('Mama'),
+    effects: [],
+  };
+  function upgrade(item: Record<string, unknown>) {
+    const document = structuredClone(createDocument({ seed: 1, now: new Date(0) })) as Record<
+      string,
+      unknown
+    > & { pages: { items: unknown[] }[] };
+    document.schemaVersion = 1;
+    document.pages[0]!.items = [item];
+    return (migrate(document).document as WorksheetDocument).pages[0]!.items;
+  }
+
+  it('hält bei ratio "font" mit kleiner Schrift die Zeilenhöhe (I1)', () => {
+    const [lined] = upgrade({ ...base, ratio: 'font', fontSize: 16, content: emptyRichText('') });
+    const before = ((16 * 25.4) / 72) * 2;
+    expect(lineatureGeometry(lined as LinedTextItem).rowHeight).toBeCloseTo(before, 1);
+    expect(
+      documentSchema.safeParse({
+        ...createDocument(),
+        pages: [{ ...createDocument().pages[0]!, items: [lined] }],
+      }).success,
+    ).toBe(true);
+  });
+
+  it('übernimmt Tafel-Verhalten und Verankerung (I2)', () => {
+    const [, text] = upgrade({
+      ...base,
+      board: { visibleAtStart: false, toggleOnTap: true },
+      anchors: [{ guideId: 'g1' }],
+    });
+    expect(text).toMatchObject({
+      board: { visibleAtStart: false, toggleOnTap: true },
+      anchors: [{ guideId: 'g1' }],
+    });
+  });
+
+  it('dreht den Text mit der Lineatur um deren Mitte (I3)', () => {
+    const [lined, text] = upgrade({ ...base, rotation: 180 }) as TextItem[];
+    const center = (item: { x: number; y: number; width: number; height: number }) => ({
+      x: item.x + item.width / 2,
+      y: item.y + item.height / 2,
+    });
+    const [plain, plainText] = upgrade(base) as TextItem[];
+    // Unverdreht liegt die Textmitte um (dx, dy) neben der Lineaturmitte; gedreht um 180° gegenüber.
+    const dx = center(plainText!).x - center(plain!).x;
+    const dy = center(plainText!).y - center(plain!).y;
+    expect(center(text!).x - center(lined!).x).toBeCloseTo(-dx, 1);
+    expect(center(text!).y - center(lined!).y).toBeCloseTo(-dy, 1);
+    expect(text!.rotation).toBe(180);
+    // Gedreht wächst das Feld nicht mit (sonst wandert die Drehmitte).
+    expect(text!.autoHeight).toBe(false);
+  });
+});

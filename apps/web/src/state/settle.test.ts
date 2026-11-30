@@ -80,3 +80,17 @@ describe('Umgewandelte Textfelder einmessen', () => {
     expect((after.pages[0]!.items[0] as TextItem).y).toBe(51);
   });
 });
+
+describe('Einmessen behält die eigene Schrift (Gutachten C1)', () => {
+  it('ändert bei eigener Schriftgröße nur die Lage', async () => {
+    const own = text({ fontSize: 20, lineHeightPercent: 169.92 });
+    const before = withItems([lined, own]);
+    const after = await settlePendingTexts(before);
+    const settled = after.pages[0]!.items[1] as TextItem;
+    expect(settled.fontSize).toBe(20);
+    expect(settled.lineHeightPercent).toBe(169.92);
+    // Grundlinie (mit eigener Schrift gemessen) auf der ersten Schreiblinie (50 + 9).
+    const offset = baselineOffsetFor(own, before)(20, 169.92);
+    expect(Math.abs(settled.y + offset - 59)).toBeLessThanOrEqual(0.051);
+  });
+});

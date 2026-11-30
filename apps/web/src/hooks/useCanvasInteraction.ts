@@ -64,6 +64,11 @@ type Drag =
       /** Bildschirmposition beim Greifen: Erst ab einigen Pixeln wird verschoben. */
       client: { x: number; y: number };
       moved: boolean;
+      /**
+       * Textfelder auf einer gegriffenen Lineatur: Sie fahren mit, zählen aber
+       * nicht zur Hülle – eingerastet wird mit der Lineatur selbst.
+       */
+      riders: Map<string, Rect>;
       /** Antippen eines schon gewählten Textfelds öffnet die Texteingabe. */
       tapToEdit: string | null;
     }
@@ -248,9 +253,10 @@ export function useCanvasInteraction({
     if (startRects.size === 0) return;
     // Textfelder auf einer gegriffenen Lineatur fahren mit (ein Undo-Schritt).
     const pageItems = itemsOnPage(document_, pageIndex);
+    const riders = new Map<string, Rect>();
     for (const id of ridersOf(pageItems, [...startRects.keys()])) {
       const rider = pageItems.find((candidate) => candidate.id === id);
-      if (rider) startRects.set(id, itemRect(rider));
+      if (rider) riders.set(id, itemRect(rider));
     }
     drag.current = {
       kind: 'move',
@@ -260,6 +266,7 @@ export function useCanvasInteraction({
       key: nextKey('move'),
       client: { x: event.clientX, y: event.clientY },
       moved: false,
+      riders,
       tapToEdit,
     };
     useOverlayStore.getState().begin('move');
@@ -395,7 +402,7 @@ export function useCanvasInteraction({
           rect: moved,
           ...(baseline === undefined ? {} : { baseline: baseline + delta.y }),
         },
-        context: snapContext(document_, ids),
+        context: snapContext(document_, [...ids, ...current.riders.keys()]),
         pointerType,
         zoom,
         axisLock: event.shiftKey ? dominant(raw) : null,
@@ -426,10 +433,10 @@ export function useCanvasInteraction({
         ];
       }
       applyRects(
-        ids.map((id) => {
-          const start = current.startRects.get(id)!;
-          return { id, rect: { ...start, x: start.x + total.x, y: start.y + total.y } };
-        }),
+        [...current.startRects.entries(), ...current.riders.entries()].map(([id, start]) => ({
+          id,
+          rect: { ...start, x: start.x + total.x, y: start.y + total.y },
+        })),
         'Verschieben',
         current.key,
       );

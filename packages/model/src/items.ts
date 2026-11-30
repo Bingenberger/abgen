@@ -129,7 +129,8 @@ export const linedTextItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('linedText'),
   grade: gradeSchema,
-  lineHeightPercent: z.number().min(100).max(300),
+  /** Unter 100 % nur aus der Umwandlung von „nach Schriftgröße“ (Schemaversion 1). */
+  lineHeightPercent: z.number().min(40).max(300),
   ratio: z.enum(['auto', '1:1:1', '1:2:1']),
   /** Füllfarbe der Hauptzeile. */
   rowFill: colorSchema.optional(),

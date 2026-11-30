@@ -72,7 +72,7 @@ export function migrateLineatureText(doc: Raw): Raw {
         lined.ratio = 'auto';
         lined.lineHeightPercent = Math.min(
           300,
-          Math.max(100, Math.round((rowHeight / GRADE_ROW_HEIGHT[grade]) * 10000) / 100),
+          Math.max(40, Math.round((rowHeight / GRADE_ROW_HEIGHT[grade]) * 10000) / 100),
         );
       }
 
@@ -97,16 +97,33 @@ export function migrateLineatureText(doc: Raw): Raw {
       const id = `${String(item.id)}-text`;
       renamed.set(String(item.id), id);
 
+      // Lage wie ungedreht; bei gedrehter Lineatur die Mitte um deren Mitte mitdrehen.
+      const textWidth = Math.max(5, width - insetStart - insetEnd + 2 * TEXT_PADDING);
+      const height = item.height as number;
+      let x = (item.x as number) + insetStart - TEXT_PADDING;
+      let y = firstBaseline - estimatedBaselineOffset(fontSizePt, lineHeightPercent, TEXT_PADDING);
+      const rotation = typeof item.rotation === 'number' ? item.rotation : 0;
+      if (rotation !== 0) {
+        const linedCenter = {
+          x: (item.x as number) + width / 2,
+          y: (item.y as number) + height / 2,
+        };
+        const dx = x + textWidth / 2 - linedCenter.x;
+        const dy = y + height / 2 - linedCenter.y;
+        const angle = (rotation * Math.PI) / 180;
+        const cx = linedCenter.x + dx * Math.cos(angle) - dy * Math.sin(angle);
+        const cy = linedCenter.y + dx * Math.sin(angle) + dy * Math.cos(angle);
+        x = cx - textWidth / 2;
+        y = cy - height / 2;
+      }
       const text: Raw = {
         id,
         type: 'text',
-        x: round1((item.x as number) + insetStart - TEXT_PADDING),
-        y: round1(
-          firstBaseline - estimatedBaselineOffset(fontSizePt, lineHeightPercent, TEXT_PADDING),
-        ),
-        width: round1(Math.max(5, width - insetStart - insetEnd + 2 * TEXT_PADDING)),
-        height: item.height,
-        rotation: item.rotation ?? 0,
+        x: round1(x),
+        y: round1(y),
+        width: round1(textWidth),
+        height,
+        rotation,
         locked: item.locked ?? false,
         content: item.content ?? { type: 'doc', content: [{ type: 'paragraph' }] },
         effects: Array.isArray(item.effects) ? item.effects : [],
@@ -114,11 +131,15 @@ export function migrateLineatureText(doc: Raw): Raw {
         fontSize: fontSizePt,
         lineHeightPercent,
         padding: TEXT_PADDING,
-        autoHeight: true,
+        // Gedreht wächst das Feld nicht mit, sonst wandert seine Drehmitte.
+        autoHeight: rotation === 0,
         pendingLineatureFit: true,
         ...(item.groupId ? { groupId: item.groupId } : {}),
         ...(item.hidden ? { hidden: item.hidden } : {}),
         ...(item.differentiation ? { differentiation: item.differentiation } : {}),
+        // Tafel-Verhalten (z. B. Aufdecken) und Verankerung an Layoutlinien gelten auch für den Text.
+        ...(item.board ? { board: item.board } : {}),
+        ...(Array.isArray(item.anchors) ? { anchors: item.anchors } : {}),
       };
       items.push(text);
 

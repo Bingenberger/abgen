@@ -27,6 +27,13 @@ Serverseitig gespeicherte Sitzungen sind gehasht, zeitlich begrenzt und an aktue
 Zugangsdaten gebunden. Logout, Sperrung, Rollen- und Passwortwechsel widerrufen
 betroffene Sitzungen. Ein eigener Passwortwechsel rotiert das aktuelle Cookie.
 
+Die Bildsuche („Bild einfügen“: ARASAAC, BildWort, Schulgalerie) läuft über den
+API-Container. Er braucht dafür ausgehende HTTPS-Verbindungen zu `api.arasaac.org`,
+`static.arasaac.org`, `symbole.urff.app`, `bilder.bildwort.app` und zur Schulgalerie
+(`GALLERY_ORIGIN`, Vorgabe `https://bilder.gsndk.de`; leer schaltet sie ab, einen
+Zugangsschlüssel liest `GALLERY_TOKEN_FILE`). Browser sprechen diese Dienste nie an;
+gewählte Bilder liegen danach mit ihrer Lizenz im eigenen Bildlager.
+
 Native Namen wie `WEB_PORT`, `WEB_ORIGIN`, `COOKIE_SECURE`, `STORAGE`,
 `ASSET_DIR`, `PDF_SERVICE_URL` und `DATABASE_URL` bleiben erhalten.
 Für native Starts außerhalb Compose sind `DATABASE_URL` oder alternativ

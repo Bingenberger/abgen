@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Bilder aus ARASAAC, BildWort und der Schulgalerie
+
+- „Bild einfügen“ hat die Reiter Hochladen, ARASAAC, BildWort (symbole.urff.app) und
+  Schulgalerie (bilder.gsndk.de). Ein Klick auf ein Suchergebnis übernimmt das Bild ins
+  eigene Bildlager; Lizenz und Bildnachweis setzt der Server aus der Quelle (ARASAAC
+  CC BY-NC-SA 4.0, BildWort CC BY 4.0, Schulgalerie CC0) – sie erscheinen im PDF.
+- Suche, Vorschauen und Übernahme laufen über den Server; der Browser spricht keine
+  fremden Dienste an. Nur feste Bildadressen der jeweiligen Sammlung werden geladen
+  (Zeit- und Größengrenze, keine Umleitungen). Bei BildWort wird die Fassung des Symbols
+  gemerkt; Suchen aus abgen landen nicht in deren Redaktionsliste.
+- Neue Einstellungen `GALLERY_ORIGIN` und `GALLERY_TOKEN_FILE`.
+
 ### Zwei A5-Seiten auf ein A4-Blatt
 
 - Bei A5-Blättern bietet der Druckdialog „Auf A4-Bögen“: einzeln, „zwei auf A4 – jede

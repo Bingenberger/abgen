@@ -17,6 +17,10 @@ const envSchema = z.object({
   WEB_ORIGIN: z.string().default('http://127.0.0.1:5173'),
   INTERNAL_WEB_ORIGIN: z.string().default(''),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
+  /** Schulgalerie für die Bildsuche (JSON-API v1); leer schaltet sie ab. */
+  GALLERY_ORIGIN: z.string().default('https://bilder.gsndk.de'),
+  /** Datei mit dem Zugangsschlüssel einer nicht öffentlichen Galerie (optional). */
+  GALLERY_TOKEN_FILE: z.string().default(''),
   /** Cookies nur über HTTPS senden (im Betrieb hinter nginx: true). */
   COOKIE_SECURE: z
     .union([z.boolean(), z.enum(['true', 'false'])])

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Asset, License } from '@abgen/model';
-import { uploadImage } from '../api/assets.js';
+import { uploadImage, type ImageSource } from '../api/assets.js';
+import { IMAGE_SOURCE_INFO, ImageSearchPanel } from './ImageSearchPanel.js';
 
 /** Lizenzen, die für mitgelieferte und eigene Bilder in Frage kommen. */
 export const LICENSE_OPTIONS: { spdx: string; label: string; attributionRequired: boolean }[] = [
@@ -67,6 +68,8 @@ export function ImageUploadDialog({
   const [sourceUrl, setSourceUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Hochladen oder eine Bildsammlung. */
+  const [tab, setTab] = useState<'upload' | ImageSource>('upload');
 
   useEffect(() => {
     const element = dialog.current;
@@ -79,6 +82,8 @@ export function ImageUploadDialog({
   useEffect(() => {
     if (!open) return;
     if (initialFiles?.length) {
+      // Hineingezogene Dateien: immer der Reiter „Hochladen“.
+      setTab('upload');
       setFiles(initialFiles);
       setName(initialFiles.length === 1 ? baseName(initialFiles[0]!) : '');
     }
@@ -162,93 +167,123 @@ export function ImageUploadDialog({
           ×
         </button>
       </header>
-      <form onSubmit={submit} className="upload-body">
-        <label className="field">
-          <span>Bilddatei (PNG, JPG, SVG, WebP)</span>
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/svg+xml,image/webp"
-            multiple
-            required={files.length === 0}
-            onChange={(event) => setFiles([...(event.target.files ?? [])])}
+      {initialFiles?.length ? null : (
+        <div className="image-tabs" role="tablist" aria-label="Bildquelle">
+          {(['upload', 'arasaac', 'bildwort', 'galerie'] as const).map((entry) => (
+            <button
+              key={entry}
+              type="button"
+              role="tab"
+              aria-selected={tab === entry}
+              onClick={() => setTab(entry)}
+            >
+              {entry === 'upload' ? 'Hochladen' : IMAGE_SOURCE_INFO[entry].label}
+            </button>
+          ))}
+        </div>
+      )}
+      {tab !== 'upload' ? (
+        <div className="upload-body">
+          <ImageSearchPanel
+            key={tab}
+            source={tab}
+            onPicked={(asset) => {
+              onUploaded([asset]);
+              onClose();
+            }}
           />
-        </label>
-
-        {preview ? <img className="upload-preview" src={preview} alt="Vorschau" /> : null}
-        {files.length > 1 ? (
-          <p className="hint" role="status">
-            {files.length} Bilder – sie heißen wie ihre Dateien und bekommen dieselbe Lizenz.
-          </p>
-        ) : null}
-
-        {files.length > 1 ? null : (
+        </div>
+      ) : (
+        <form onSubmit={submit} className="upload-body">
           <label className="field">
-            <span>Name</span>
+            <span>Bilddatei (PNG, JPG, SVG, WebP)</span>
             <input
-              type="text"
-              value={name}
-              required
-              onChange={(event) => setName(event.target.value)}
+              type="file"
+              accept="image/png,image/jpeg,image/svg+xml,image/webp"
+              multiple
+              required={files.length === 0}
+              onChange={(event) => setFiles([...(event.target.files ?? [])])}
             />
           </label>
-        )}
 
-        <label className="field">
-          <span>Schlagwörter (mit Komma getrennt)</span>
-          <input type="text" value={tags} onChange={(event) => setTags(event.target.value)} />
-        </label>
+          {preview ? <img className="upload-preview" src={preview} alt="Vorschau" /> : null}
+          {files.length > 1 ? (
+            <p className="hint" role="status">
+              {files.length} Bilder – sie heißen wie ihre Dateien und bekommen dieselbe Lizenz.
+            </p>
+          ) : null}
 
-        <label className="field">
-          <span>Lizenz</span>
-          <select value={spdx} onChange={(event) => setSpdx(event.target.value)}>
-            {LICENSE_OPTIONS.map((entry) => (
-              <option key={entry.spdx} value={entry.spdx}>
-                {entry.label}
-              </option>
-            ))}
-          </select>
-        </label>
+          {files.length > 1 ? null : (
+            <label className="field">
+              <span>Name</span>
+              <input
+                type="text"
+                value={name}
+                required
+                onChange={(event) => setName(event.target.value)}
+              />
+            </label>
+          )}
 
-        <label className="field">
-          <span>Urheber{option.attributionRequired || spdx === 'own' ? '' : ' (freiwillig)'}</span>
-          <input
-            type="text"
-            value={author}
-            required={option.attributionRequired || spdx === 'own'}
-            onChange={(event) => setAuthor(event.target.value)}
-          />
-        </label>
+          <label className="field">
+            <span>Schlagwörter (mit Komma getrennt)</span>
+            <input type="text" value={tags} onChange={(event) => setTags(event.target.value)} />
+          </label>
 
-        <label className="field">
-          <span>Quelle (Adresse, freiwillig)</span>
-          <input
-            type="url"
-            value={sourceUrl}
-            onChange={(event) => setSourceUrl(event.target.value)}
-          />
-        </label>
+          <label className="field">
+            <span>Lizenz</span>
+            <select value={spdx} onChange={(event) => setSpdx(event.target.value)}>
+              {LICENSE_OPTIONS.map((entry) => (
+                <option key={entry.spdx} value={entry.spdx}>
+                  {entry.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        {option.attributionRequired ? (
-          <p className="hint">
-            Diese Lizenz verlangt eine Namensnennung. Sie erscheint im Impressum des PDF.
-          </p>
-        ) : null}
+          <label className="field">
+            <span>
+              Urheber{option.attributionRequired || spdx === 'own' ? '' : ' (freiwillig)'}
+            </span>
+            <input
+              type="text"
+              value={author}
+              required={option.attributionRequired || spdx === 'own'}
+              onChange={(event) => setAuthor(event.target.value)}
+            />
+          </label>
 
-        {error ? (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        ) : null}
+          <label className="field">
+            <span>Quelle (Adresse, freiwillig)</span>
+            <input
+              type="url"
+              value={sourceUrl}
+              onChange={(event) => setSourceUrl(event.target.value)}
+            />
+          </label>
 
-        <div className="button-row">
-          <button type="submit" disabled={busy}>
-            {busy ? 'Wird hochgeladen …' : 'Einfügen'}
-          </button>
-          <button type="button" onClick={onClose}>
-            Abbrechen
-          </button>
-        </div>
-      </form>
+          {option.attributionRequired ? (
+            <p className="hint">
+              Diese Lizenz verlangt eine Namensnennung. Sie erscheint im Impressum des PDF.
+            </p>
+          ) : null}
+
+          {error ? (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          <div className="button-row">
+            <button type="submit" disabled={busy}>
+              {busy ? 'Wird hochgeladen …' : 'Einfügen'}
+            </button>
+            <button type="button" onClick={onClose}>
+              Abbrechen
+            </button>
+          </div>
+        </form>
+      )}
     </dialog>
   );
 }

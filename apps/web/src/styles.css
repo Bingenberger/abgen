@@ -1796,3 +1796,76 @@ button.link {
   border: 2px solid var(--border);
   border-radius: 999px;
 }
+
+/* --- Bild einfügen: Reiter und Bildsuche --- */
+
+.image-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border, #d9dde5);
+}
+
+.image-tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.image-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--accent, #1f5fbf);
+  font-weight: 600;
+}
+
+.image-search-bar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.image-search-bar input {
+  flex: 1;
+}
+
+.image-search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  max-height: 50vh;
+  margin: 0.5rem 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.image-search-results button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--border, #d9dde5);
+  border-radius: 8px;
+}
+
+.image-search-results button[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.image-search-results img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.image-search-results span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

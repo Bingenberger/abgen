@@ -26,6 +26,7 @@ services:
       WEB_ORIGIN: '${WEB_ORIGIN:-http://localhost:8080}'
       COOKIE_SECURE: '${COOKIE_SECURE:-false}'
       ALLOW_REGISTRATION: '${ALLOW_REGISTRATION:-false}'
+      GALLERY_ORIGIN: '${GALLERY_ORIGIN:-https://bilder.gsndk.de}'
       INTERNAL_WEB_ORIGIN: http://abgen-web:3000
       PDF_SERVICE_URL: http://pdf:3001
       LOG_LEVEL: warn

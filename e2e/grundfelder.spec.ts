@@ -12,6 +12,7 @@ import {
   signInWithDocument,
   TEST_PNG,
   testDocument,
+  uploadTestImage,
 } from './helpers.js';
 
 /** Phase 2: Grundfelder, Seitenrahmen und Seiteneinrichtung. */
@@ -495,6 +496,73 @@ test.describe('Bilder hineinziehen und einfügen', () => {
     await expect(dialog.getByLabel(/^Urheber/)).toHaveValue('Frau Beispiel');
     await dialog.getByRole('button', { name: 'Abbrechen' }).click();
     await expect(page.locator('.item-image')).toHaveCount(2);
+  });
+});
+
+test.describe('Bildsuche in Sammlungen', () => {
+  test('sucht in ARASAAC, zeigt Vorschauen über den eigenen Server und fügt das Bild ein', async ({
+    page,
+  }) => {
+    const asset = await uploadTestImage(page, 'Hund');
+    const external: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (!['127.0.0.1', 'localhost'].includes(url.hostname)) external.push(request.url());
+    });
+    await page.route('**/api/images/search?*', (route) =>
+      route.fulfill({
+        json: {
+          items: [
+            {
+              id: '7202',
+              title: 'Hund',
+              thumb: 'https://static.arasaac.org/pictograms/7202/7202_300.png',
+              full: 'https://static.arasaac.org/pictograms/7202/7202_500.png',
+            },
+          ],
+          page: 1,
+          more: false,
+        },
+      }),
+    );
+    await page.route('**/api/images/preview?*', (route) =>
+      route.fulfill({ body: TEST_PNG, contentType: 'image/png' }),
+    );
+    let imported: Record<string, unknown> | null = null;
+    await page.route('**/api/images/import', async (route) => {
+      imported = route.request().postDataJSON() as Record<string, unknown>;
+      await route.fulfill({ status: 201, json: { asset } });
+    });
+
+    await insertFromToolbar(page, 'Bild');
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await dialog.getByRole('tab', { name: 'ARASAAC' }).click();
+    await expect(dialog).toContainText('CC BY-NC-SA 4.0');
+    await dialog.getByLabel('In ARASAAC suchen').fill('Hund');
+    await dialog.getByRole('button', { name: 'Suchen' }).click();
+    const tile = dialog.getByRole('button', { name: 'Hund' });
+    await expect(tile.locator('img')).toHaveAttribute('src', /^\/api\/images\/preview\?/);
+    await tile.click();
+
+    await expect(page.locator('.item-image')).toHaveCount(1);
+    await expect(dialog).toBeHidden();
+    expect(imported).toMatchObject({
+      source: 'arasaac',
+      id: '7202',
+      url: 'https://static.arasaac.org/pictograms/7202/7202_500.png',
+    });
+    expect(external).toEqual([]);
+  });
+
+  test('bietet BildWort und die Schulgalerie an', async ({ page }) => {
+    await insertFromToolbar(page, 'Bild');
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await dialog.getByRole('tab', { name: 'BildWort' }).click();
+    await expect(dialog).toContainText('symbole.urff.app');
+    await dialog.getByRole('tab', { name: 'Schulgalerie' }).click();
+    await expect(dialog).toContainText('gemeinfrei');
+    await dialog.getByRole('tab', { name: 'Hochladen' }).click();
+    await expect(dialog.getByLabel('Bilddatei (PNG, JPG, SVG, WebP)')).toBeVisible();
   });
 });
 

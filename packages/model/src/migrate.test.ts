@@ -145,7 +145,7 @@ describe('Migration 1→2: Lineatur ohne Text', () => {
 
   it('das Ergebnis besteht das Schema 2', () => {
     const result = migrate(v1([lineature({ writingHouse: 'both' })]));
-    expect(result.steps).toEqual(['1→2']);
+    expect(result.steps[0]).toBe('1→2');
     expect(documentSchema.safeParse(result.document).success).toBe(true);
   });
 });
@@ -216,5 +216,134 @@ describe('Migration 1→2: Gutachten I1–I3', () => {
     expect(text!.rotation).toBe(180);
     // Gedreht wächst das Feld nicht mit (sonst wandert die Drehmitte).
     expect(text!.autoHeight).toBe(false);
+  });
+});
+
+describe('Migration 2→3: ohne digitales Blatt', () => {
+  const base = { x: 10, y: 10, width: 20, height: 10, rotation: 0, locked: false };
+  const shape = (id: string, extra: Record<string, unknown> = {}) => ({
+    ...base,
+    id,
+    type: 'shape',
+    kind: 'rect',
+    stroke: { color: '#000000', weight: 0.3 },
+    fill: { kind: 'none' },
+    params: {},
+    ...extra,
+  });
+
+  function v2(
+    items: Record<string, unknown>[],
+    extra: (doc: Record<string, unknown>) => void = () => undefined,
+  ) {
+    const document = structuredClone(createDocument({ seed: 1, now: new Date(0) })) as Record<
+      string,
+      unknown
+    > & { pages: Record<string, unknown>[] };
+    document.schemaVersion = 2;
+    document.pages[0]!.items = items;
+    extra(document);
+    return document;
+  }
+  const upgraded = (doc: unknown) => migrate(doc).document as WorksheetDocument;
+
+  it('entfernt Vorlesen- und Link-Felder samt Verweisen', () => {
+    const doc = upgraded(
+      v2(
+        [
+          shape('s1', { groupId: 'g1' }),
+          {
+            ...base,
+            id: 'a1',
+            type: 'audio',
+            speechText: 'Hallo',
+            lang: 'de',
+            invisible: false,
+            groupId: 'g1',
+          },
+          {
+            ...base,
+            id: 'k1',
+            type: 'link',
+            url: 'https://example.org',
+            security: 'open',
+            groupId: 'g2',
+          },
+          shape('s2', { groupId: 'g2' }),
+          shape('s3', { groupId: 'g3' }),
+          {
+            ...base,
+            id: 'a2',
+            type: 'audio',
+            speechText: 'Nur ich',
+            lang: 'de',
+            invisible: false,
+            groupId: 'g3',
+          },
+        ],
+        (document) => {
+          document.groups = {
+            g1: { id: 'g1', memberIds: ['s1', 'a1'] },
+            g2: { id: 'g2', memberIds: ['k1', 's2'] },
+            g3: { id: 'g3', memberIds: ['a2', 's3'] },
+          };
+        },
+      ),
+    );
+    expect(doc.pages[0]!.items.map((item) => item.id)).toEqual(['s1', 's2', 's3']);
+    expect(doc.groups.g1?.memberIds).toEqual(['s1']);
+    expect(doc.groups.g2?.memberIds).toEqual(['s2']);
+    expect(checkReferences(doc)).toEqual([]);
+  });
+
+  it('löscht eine Gruppe, die nur aus digitalen Feldern bestand', () => {
+    const doc = upgraded(
+      v2(
+        [
+          {
+            ...base,
+            id: 'a1',
+            type: 'audio',
+            speechText: 'x',
+            lang: 'de',
+            invisible: false,
+            groupId: 'g1',
+          },
+        ],
+        (document) => {
+          document.groups = { g1: { id: 'g1', memberIds: ['a1'] } };
+        },
+      ),
+    );
+    expect(doc.groups).toEqual({});
+  });
+
+  it('macht aus output "digital" "paper"', () => {
+    const doc = upgraded(
+      v2([], (document) => {
+        (document.setup as Record<string, unknown>).output = 'digital';
+      }),
+    );
+    expect(doc.setup.output).toBe('paper');
+  });
+
+  it('entfernt hidden.digital und page.digital, behält hidden.paper und board', () => {
+    const doc = upgraded(
+      v2([shape('s1', { hidden: { paper: true, digital: true, board: false } })], (document) => {
+        (document.pages as Record<string, unknown>[])[0]!.digital = { isCoverPage: true };
+      }),
+    );
+    const item = doc.pages[0]!.items[0]!;
+    expect(item.hidden).toEqual({ paper: true, board: false });
+    expect(doc.pages[0]).not.toHaveProperty('digital');
+  });
+
+  it('das Ergebnis besteht das Schema 3', () => {
+    const result = migrate(
+      v2([{ ...base, id: 'a1', type: 'audio', speechText: 'x', lang: 'de', invisible: false }]),
+    );
+    expect(result.steps).toEqual(['2→3']);
+    expect((result.document as WorksheetDocument).schemaVersion).toBe(3);
+    expect(documentSchema.safeParse(result.document).success).toBe(true);
   });
 });

@@ -12,7 +12,6 @@ export * from './migrate.js';
 export * from './example.js';
 export * from './factory.js';
 export * from './starters.js';
-export * from './targets.js';
 
 export {
   readDocument as readCollaborativeDocument,

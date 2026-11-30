@@ -292,7 +292,7 @@ interface DocumentMeta {
 }
 
 interface PageSetup {
-  output: "paper" | "digital" | "board";
+  output: "paper" | "board"; // seit Schemaversion 3 ohne "digital"
   size: { width: Mm; height: Mm };   // A4 = 210 × 297
   orientation: "portrait" | "landscape";
   margins: { top: Mm; right: Mm; bottom: Mm; left: Mm };
@@ -328,7 +328,6 @@ interface Page {
   items: Item[];                     // Reihenfolge = Ebenen, hinten → vorne
   guides: LayoutGuide[];
   teacherNote?: RichText;            // wird nie gedruckt
-  digital?: { isCoverPage?: boolean };
 }
 
 interface LayoutGuide { id: Id; axis: "horizontal" | "vertical"; position: Mm; printable: boolean }
@@ -368,7 +367,7 @@ interface ItemBase {
   locked: boolean;
   groupId?: Id;
   anchors?: { guideId: Id }[];
-  hidden?: { paper?: boolean; digital?: boolean; board?: boolean };
+  hidden?: { paper?: boolean; board?: boolean };
   board?: BoardInteraction;
   differentiation?: "none" | "basic" | "standard" | "advanced";
 }
@@ -403,7 +402,7 @@ Typspezifische Kernfelder (vom Agenten als Interfaces auszuformulieren):
 | `image` | `assetId`, `crop`, `flip`, `recolor?`, `whiteToTransparent`, `opacity`, `style: "color" \| "bw" \| "outline"`, `border?` |
 | `shape` | `kind` (line, arrow, arc, rect, roundRect, diamond, ellipse, polygon, star, pyramid, fractionCircle), `stroke`, `fill: none \| solid \| pattern \| grid`, Formparameter |
 | `grid` | `cellWidth`, `cellHeight`, `display: "squares" \| "circles" \| "octagons" \| "dots" \| "iso"`, `cells: GridCell[]` |
-| `qr`, `link`, `audio` | `content` / `url` / `speechText` + `lang`, `security`, `soundAssetId` |
+| `qr` | `content` (Adresse oder Text; seit Schemaversion 3 ohne `link` und `audio`) |
 | `chart` | `kind: "bar" \| "column" \| "pie"`, `points: {value, label, color}[]`, Achsen, Legende |
 | `formula` | `source: string` (AsciiMath), `fontSize` |
 | `wordSearch` | `cols`, `rows`, `difficulty`, `words: string[]`, `umlauts`, `case`, `appendWords`, `highlightFirst`, `reseed` |

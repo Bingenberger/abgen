@@ -91,15 +91,6 @@ export function checkReferences(doc: WorksheetDocument): ValidationProblem[] {
           requireAsset(assetId, `${base}.distractorAssetIds[${i}]`),
         );
       }
-      if (item.type === 'audio') {
-        if (item.soundAssetId) requireAsset(item.soundAssetId, `${base}.soundAssetId`);
-        if (!item.soundAssetId && !item.speechText) {
-          problems.push({
-            path: `${base}.speechText`,
-            message: 'Vorlesefeld braucht einen Text oder eine Audiodatei',
-          });
-        }
-      }
       if (item.type === 'task' && item.mode === 'generated' && item.resolved.length === 0) {
         problems.push({
           path: `${base}.resolved`,

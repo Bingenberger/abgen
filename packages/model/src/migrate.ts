@@ -1,5 +1,6 @@
 import { CURRENT_SCHEMA_VERSION } from './document.js';
 import { migrateLineatureText } from './migrateLineature.js';
+import { migrateDigital } from './migrateDigital.js';
 
 export interface MigrationResult {
   document: unknown;
@@ -16,6 +17,8 @@ export type Migration = (doc: Record<string, unknown>) => Record<string, unknown
 export const MIGRATIONS: Record<number, Migration> = {
   /** 1→2: Lineatur ohne Text; Text darauf wird ein eigenes Textfeld. */
   1: migrateLineatureText,
+  /** 2→3: ohne digitales Arbeitsblatt (Vorlesen, Link, digitale Angaben). */
+  2: migrateDigital,
 };
 
 /** Gelesenes Dokument (Datenbank, Datei, gemeinsamer Stand) auf die aktuelle Version heben. */

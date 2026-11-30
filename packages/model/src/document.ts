@@ -13,7 +13,7 @@ import { fontRefSchema } from './fonts.js';
 import { pageFrameSchema, pageSchema } from './page.js';
 
 /** Aktuelle Schemaversion; Erhöhung nur zusammen mit einer Migration. */
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
 /** Papierformate in mm (Hochformat). */
 export const PAGE_SIZES = {
@@ -46,7 +46,7 @@ export const placeValueColorsSchema = z.object({
 export type PlaceValueColors = z.infer<typeof placeValueColorsSchema>;
 
 export const pageSetupSchema = z.object({
-  output: z.enum(['paper', 'digital', 'board']),
+  output: z.enum(['paper', 'board']),
   size: z.object({ width: mmSchema, height: mmSchema }),
   orientation: z.enum(['portrait', 'landscape']),
   margins: z.object({ top: mmSchema, right: mmSchema, bottom: mmSchema, left: mmSchema }),

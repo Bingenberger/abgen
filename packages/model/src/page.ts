@@ -69,6 +69,5 @@ export const pageSchema = z.object({
   guides: z.array(layoutGuideSchema).default([]),
   /** Lehrerhinweis, wird nie gedruckt. */
   teacherNote: richTextSchema.optional(),
-  digital: z.object({ isCoverPage: z.boolean().optional() }).optional(),
 });
 export type Page = z.infer<typeof pageSchema>;

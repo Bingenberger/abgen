@@ -39,7 +39,6 @@ const itemBaseShape = {
   hidden: z
     .object({
       paper: z.boolean().optional(),
-      digital: z.boolean().optional(),
       board: z.boolean().optional(),
     })
     .optional(),
@@ -282,28 +281,6 @@ export const qrItemSchema = z.object({
 });
 export type QrItem = z.infer<typeof qrItemSchema>;
 
-export const linkItemSchema = z.object({
-  ...itemBaseShape,
-  type: z.literal('link'),
-  url: z.url({ error: 'Bitte eine vollständige Adresse angeben (https://…)' }),
-  label: z.string().optional(),
-  security: z.enum(['open', 'confirm', 'allowlist']),
-});
-export type LinkItem = z.infer<typeof linkItemSchema>;
-
-export const audioItemSchema = z.object({
-  ...itemBaseShape,
-  type: z.literal('audio'),
-  /** Vorlesetext (Sprachsynthese) … */
-  speechText: z.string().optional(),
-  /** … oder eine hinterlegte Audiodatei. */
-  soundAssetId: idSchema.optional(),
-  lang: z.string().min(2),
-  /** Unsichtbare Tippfläche auf dem digitalen Blatt. */
-  invisible: z.boolean().default(false),
-});
-export type AudioItem = z.infer<typeof audioItemSchema>;
-
 export const chartItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('chart'),
@@ -475,8 +452,6 @@ export const itemSchema = z.discriminatedUnion('type', [
   selfCheckItemSchema,
   wordSearchItemSchema,
   letterCloudItemSchema,
-  audioItemSchema,
-  linkItemSchema,
   pictogramItemSchema,
 ]);
 export type Item = z.infer<typeof itemSchema>;

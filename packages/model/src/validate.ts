@@ -120,10 +120,10 @@ export function checkReferences(doc: WorksheetDocument): ValidationProblem[] {
             path: `${base}.flowTo`,
             message: `Zielfeld "${item.flowTo}" für den Textfluss fehlt`,
           });
-        } else if (target !== 'text' && target !== 'bubble' && target !== 'linedText') {
+        } else if (target !== 'text' && target !== 'bubble') {
           problems.push({
             path: `${base}.flowTo`,
-            message: 'Textfluss ist nur in Text-, Blasen- oder Lineaturfelder möglich',
+            message: 'Textfluss ist nur in Text- oder Blasenfelder möglich',
           });
         }
       }

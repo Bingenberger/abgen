@@ -106,6 +106,11 @@ export const textItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('text'),
   ...textShape,
+  /**
+   * Aus einer beschriebenen Lineatur umgewandelt (Migration 1→2): Der Editor
+   * misst das Feld beim Öffnen genau auf die Schreiblinie ein und entfernt die Angabe.
+   */
+  pendingLineatureFit: z.literal(true).optional(),
 });
 export type TextItem = z.infer<typeof textItemSchema>;
 
@@ -125,7 +130,7 @@ export const linedTextItemSchema = z.object({
   type: z.literal('linedText'),
   grade: gradeSchema,
   lineHeightPercent: z.number().min(100).max(300),
-  ratio: z.enum(['auto', 'font', '1:1:1', '1:2:1']),
+  ratio: z.enum(['auto', '1:1:1', '1:2:1']),
   /** Füllfarbe der Hauptzeile. */
   rowFill: colorSchema.optional(),
   /** Füllfarbe des Zeilenzwischenraums. */
@@ -134,14 +139,7 @@ export const linedTextItemSchema = z.object({
   writingHouse: z.enum(['left', 'right', 'both']).optional(),
   /** Schreiblernhaus bunt (Vorgabe) oder schwarz-weiß als Umrisszeichnung. */
   writingHouseStyle: z.enum(['color', 'mono']).optional(),
-  content: richTextSchema,
-  effects: z.array(textEffectSchema).default([]),
-  font: fontRefSchema.optional(),
-  fontSize: z.number().positive().optional(),
-  /** Innenabstand in mm. */
-  padding: mmSchema.optional(),
-  /** Höhe folgt der Zeilenzahl. */
-  autoHeight: z.boolean().optional(),
+  // Seit Schemaversion 2 trägt die Lineatur keinen Text; Text darauf ist ein Textfeld.
 });
 export type LinedTextItem = z.infer<typeof linedTextItemSchema>;
 

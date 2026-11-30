@@ -397,7 +397,7 @@ Typspezifische Kernfelder (vom Agenten als Interfaces auszuformulieren):
 | Typ | Kernfelder |
 | --- | --- |
 | `text`, `bubble` | `content: RichText`, `effects: TextEffect[]`, `border`, `lineNumbers?`, `flowTo?: Id`; Bubble: `shape: "speech" \| "thought"`, `tail: {x, y}`, `fillBackground` |
-| `linedText` | `grade: 1–4`, `lineHeightPercent: 100–300`, `ratio: "auto" \| "font" \| "1:1:1" \| "1:2:1"`, `rowFill?`, `gapFill?`, `highlightMainRow`, `writingHouse?: "left" \| "right" \| "both"`, `writingHouseStyle?: "color" \| "mono"`, `content`, `effects` |
+| `linedText` | `grade: 1–4`, `lineHeightPercent: 100–300`, `ratio: "auto" \| "1:1:1" \| "1:2:1"`, `rowFill?`, `gapFill?`, `highlightMainRow`, `writingHouse?: "left" \| "right" \| "both"`, `writingHouseStyle?: "color" \| "mono"` – seit Schemaversion 2 ohne Text; Text darauf ist ein `text`-Feld |
 | `table` | `rows`, `cols` (mm), `cells[r][c]: { content, fill?, borders, span? }`, `padding` |
 | `numbering` | `auto: boolean`, `value?: string` |
 | `image` | `assetId`, `crop`, `flip`, `recolor?`, `whiteToTransparent`, `opacity`, `style: "color" \| "bw" \| "outline"`, `border?` |

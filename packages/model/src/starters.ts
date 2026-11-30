@@ -76,8 +76,6 @@ function lined(x: number, y: number, width: number, height: number, grade: 1 | 2
     lineHeightPercent: 100,
     ratio: '1:1:1',
     highlightMainRow: false,
-    content: emptyRichText(''),
-    effects: [],
   };
 }
 

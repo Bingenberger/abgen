@@ -1,4 +1,5 @@
 import { CURRENT_SCHEMA_VERSION } from './document.js';
+import { migrateLineatureText } from './migrateLineature.js';
 
 export interface MigrationResult {
   document: unknown;
@@ -12,7 +13,15 @@ export type Migration = (doc: Record<string, unknown>) => Record<string, unknown
  * Schrittweise Migrationen: `MIGRATIONS[n]` führt von Version `n` auf `n + 1`.
  * Neue Schemaversionen werden hier angehängt, nie rückwirkend geändert.
  */
-export const MIGRATIONS: Record<number, Migration> = {};
+export const MIGRATIONS: Record<number, Migration> = {
+  /** 1→2: Lineatur ohne Text; Text darauf wird ein eigenes Textfeld. */
+  1: migrateLineatureText,
+};
+
+/** Gelesenes Dokument (Datenbank, Datei, gemeinsamer Stand) auf die aktuelle Version heben. */
+export function upgradeDocument(raw: unknown): unknown {
+  return migrate(raw).document;
+}
 
 export class MigrationError extends Error {
   constructor(message: string) {

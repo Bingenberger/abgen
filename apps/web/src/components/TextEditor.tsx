@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import type { Content } from '@tiptap/core';
-import type { BubbleItem, LinedTextItem, PMDoc, TextItem } from '@abgen/model';
+import type { BubbleItem, PMDoc, TextItem } from '@abgen/model';
 import { borderStyle, textBoxStyle, type RenderContext } from '@abgen/render';
 import { textExtensions } from '../text/extensions.js';
 import { useSpellStore } from '../state/spellStore.js';
 import { setItemContent } from '../state/actions.js';
 import { useAutoHeight } from '../hooks/useAutoHeight.js';
 
-export type EditableTextItem = TextItem | BubbleItem | LinedTextItem;
+export type EditableTextItem = TextItem | BubbleItem;
 
 export interface TextEditorProps {
   item: EditableTextItem;

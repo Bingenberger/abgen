@@ -4,6 +4,8 @@ import { DEFAULT_SNAP_SETTINGS } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { useViewStore } from './viewStore.js';
+import { baselineOf } from './items.js';
+import { COMMANDS, readCommandContext } from '../commands/commands.js';
 import {
   applyRects,
   insertItem,
@@ -145,5 +147,21 @@ describe('An Lineatur einrasten', () => {
     insertItem('text');
     const text = items()[1] as Extract<Item, { type: 'text' }>;
     expect(text.fontSize).toBeUndefined();
+  });
+});
+
+describe('Lineatur ohne Text', () => {
+  it('Eingabetaste öffnet keine Lineatur', () => {
+    const id = insertItem('linedText');
+    selection().select([id]);
+    const command = COMMANDS.find((entry) => entry.id === 'edit.writeText')!;
+    expect(command.enabled(readCommandContext())).toBe(false);
+  });
+
+  it('baselineOf liefert die erste Schreiblinie der Lineatur', () => {
+    insertItem('linedText', { rect: { x: 10, y: 50, width: 170, height: 48 } });
+    const lined = items()[0]!;
+    // Klasse 1, 1 : 1 : 1 → Grundlinie nach 8 mm.
+    expect(baselineOf(lined, 16)).toBe(58);
   });
 });

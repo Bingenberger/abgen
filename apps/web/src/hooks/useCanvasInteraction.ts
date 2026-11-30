@@ -44,7 +44,7 @@ const TOUCH_TOLERANCE_MM = 1.5;
 /** Bewegung in Bildschirmpixeln, bis aus Antippen ein Verschieben wird. */
 const DRAG_START_PX = 4;
 
-const WRITABLE: readonly Item['type'][] = ['text', 'bubble', 'linedText'];
+const WRITABLE: readonly Item['type'][] = ['text', 'bubble'];
 
 /**
  * Jeder Ziehvorgang bekommt einen eigenen Schlüssel, damit seine Änderungen zu

@@ -441,7 +441,7 @@ export function setItemContent(id: string, content: PMDoc): void {
     (draft) => {
       const item = draft.pages[pageIndex]?.items.find((candidate) => candidate.id === id);
       if (!item || item.locked) return;
-      if (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') {
+      if (item.type === 'text' || item.type === 'bubble') {
         item.content = content;
       }
     },
@@ -467,7 +467,7 @@ export function replaceWord(itemId: string, word: string, replacement: string): 
         walk(child);
       }
     };
-    if (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') {
+    if (item.type === 'text' || item.type === 'bubble') {
       walk(item.content as unknown as { content?: unknown[] });
     }
     if (item.type === 'table') {

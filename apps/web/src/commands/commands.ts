@@ -88,9 +88,7 @@ function writableSelection(): string | null {
     .getState()
     .document.pages[pageIndex]?.items.find((candidate) => candidate.id === ids[0]);
   if (!item || item.locked) return null;
-  return item.type === 'text' || item.type === 'bubble' || item.type === 'linedText'
-    ? item.id
-    : null;
+  return item.type === 'text' || item.type === 'bubble' ? item.id : null;
 }
 const hasMultiple = (context: CommandContext) => context.selectionCount > 1;
 const hasThree = (context: CommandContext) => context.selectionCount > 2;

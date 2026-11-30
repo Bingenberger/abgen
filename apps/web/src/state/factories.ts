@@ -359,8 +359,6 @@ export function createItemOfType(
         lineHeightPercent: 100,
         ratio: '1:1:1',
         highlightMainRow: false,
-        content: emptyRichText(''),
-        effects: [],
       };
 
     case 'table': {

@@ -8,7 +8,7 @@ import { unknownWords } from '../text/spellcheck.js';
 
 /** Text eines Feldes, auch aus Tabellenzellen. */
 function itemText(item: Item): string {
-  if (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') {
+  if (item.type === 'text' || item.type === 'bubble') {
     return richTextToPlain(item.content);
   }
   if (item.type === 'table') {
@@ -21,7 +21,7 @@ function itemText(item: Item): string {
 }
 
 export function hasText(item: Item): boolean {
-  return ['text', 'bubble', 'linedText', 'table'].includes(item.type);
+  return ['text', 'bubble', 'table'].includes(item.type);
 }
 
 /** Tipppause, nach der das Panel den Text prüft. */
@@ -42,8 +42,8 @@ function useSettled<T>(value: T, delay: number): T {
 }
 
 /**
- * Rechtschreibprüfung für das ausgewählte Feld (Text, Lineatur, Tabelle und
- * Sprechblase – Akzeptanz Phase 2).
+ * Rechtschreibprüfung für das ausgewählte Feld (Text, Tabelle und Sprechblase –
+ * Akzeptanz Phase 2).
  */
 export function SpellcheckPanel({ item }: { item: Item }) {
   const locale = useEditorStore((state) => state.document.setup.locale);

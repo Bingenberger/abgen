@@ -160,10 +160,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
   const onItemDoubleClick = useCallback((target: Item) => {
     if (
       target.locked ||
-      (target.type !== 'text' &&
-        target.type !== 'bubble' &&
-        target.type !== 'linedText' &&
-        target.type !== 'task')
+      (target.type !== 'text' && target.type !== 'bubble' && target.type !== 'task')
     ) {
       return;
     }
@@ -264,10 +261,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
                     >
                       <TaskEditor item={item} context={contextFor(index)} />
                     </div>
-                  ) : item.id === editingId &&
-                    (item.type === 'text' ||
-                      item.type === 'bubble' ||
-                      item.type === 'linedText') ? (
+                  ) : item.id === editingId && (item.type === 'text' || item.type === 'bubble') ? (
                     <div
                       key={item.id}
                       style={itemStyle(item)}

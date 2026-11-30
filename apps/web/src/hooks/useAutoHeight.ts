@@ -10,7 +10,7 @@ const MIN_HEIGHT_MM = 6;
 
 function hasAutoHeight(item: Item): boolean {
   return (
-    (item.type === 'text' || item.type === 'bubble' || item.type === 'linedText') &&
+    (item.type === 'text' || item.type === 'bubble') &&
     item.autoHeight === true &&
     // Läuft der Text in ein Folgefeld weiter, bleibt die Höhe fest.
     !('flowTo' in item && item.flowTo)

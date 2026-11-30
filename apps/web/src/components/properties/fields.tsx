@@ -73,8 +73,8 @@ function FontFields({ items }: { items: Item[] }) {
   );
 }
 
-/** Text, Sprechblase und Lineatur (Phase 2.1, 2.2, 2.7). */
-export function TextProperties({ items }: { items: (TextItem | BubbleItem | LinedTextItem)[] }) {
+/** Text und Sprechblase (Phase 2.1, 2.2). */
+export function TextProperties({ items }: { items: (TextItem | BubbleItem)[] }) {
   const set = propertySetter(items);
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
@@ -84,8 +84,7 @@ export function TextProperties({ items }: { items: (TextItem | BubbleItem | Line
   const flowTargets = itemsOnPage(document_, pageIndex).filter(
     (item) => item.type === 'text' && item.id !== first.id,
   );
-  // Lineaturen kennen weder Ausrichtung noch Rahmen.
-  const textLike = items.filter((item): item is TextItem | BubbleItem => item.type !== 'linedText');
+  const textLike = items;
   const setTextLike = propertySetter(textLike);
 
   return (
@@ -204,16 +203,12 @@ export function TextProperties({ items }: { items: (TextItem | BubbleItem | Line
           />
         </>
       ) : null}
-
-      {first.type === 'linedText' ? (
-        <LineatureProperties items={items.filter((item) => item.type === 'linedText')} />
-      ) : null}
     </>
   );
 }
 
-/** Schreiblineatur (Phase 2.7). */
-function LineatureProperties({ items }: { items: LinedTextItem[] }) {
+/** Schreiblineatur (Phase 2.7) – nur Linien; Text darauf ist ein eigenes Textfeld. */
+export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
   const set = propertySetter(items);
   return (
     <>
@@ -237,7 +232,6 @@ function LineatureProperties({ items }: { items: LinedTextItem[] }) {
         value={common(items.map((item) => item.ratio))}
         options={[
           { value: 'auto', label: 'automatisch' },
-          { value: 'font', label: 'nach Schriftgröße' },
           { value: '1:1:1', label: '1 : 1 : 1' },
           { value: '1:2:1', label: '1 : 2 : 1' },
         ]}

@@ -27,6 +27,7 @@ import {
   NumberingProperties,
   ShapeProperties,
   TableProperties,
+  LineatureProperties,
   TextProperties,
 } from './properties/fields.js';
 import { common } from './properties/shared.js';
@@ -167,12 +168,11 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
 function TypeProperties({ items }: { items: Item[] }) {
   const type = items[0]!.type;
   switch (type) {
+    case 'linedText':
+      return <LineatureProperties items={items.filter((item) => item.type === 'linedText')} />;
     case 'text':
-    case 'bubble':
-    case 'linedText': {
-      const texts = items.filter(
-        (item) => item.type === 'text' || item.type === 'bubble' || item.type === 'linedText',
-      );
+    case 'bubble': {
+      const texts = items.filter((item) => item.type === 'text' || item.type === 'bubble');
       return (
         <>
           <TextProperties items={texts} />

@@ -27,6 +27,7 @@ import { TASK_KINDS, type CreateItemOptions, type ToolType } from '../state/fact
 import { FieldCatalog, type CatalogType } from './choices/FieldCatalog.js';
 import { SHAPE_KINDS, GRID_DISPLAYS } from './choices/catalog.js';
 import { ImageUploadDialog } from './ImageUploadDialog.js';
+import { insertUploadedImages } from '../state/imageImport.js';
 
 export const TOOL_MIME = 'application/x-abgen-tool';
 
@@ -254,8 +255,8 @@ export function Toolbar({ onInsert }: { onInsert?: () => void }) {
       <ImageUploadDialog
         open={uploadOpen}
         onClose={() => setUploadOpen(false)}
-        onUploaded={(asset) => {
-          insertItem('image', { assetId: asset.id, asset });
+        onUploaded={(assets) => {
+          insertUploadedImages(assets);
           onInsert?.();
         }}
       />

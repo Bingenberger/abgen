@@ -18,6 +18,7 @@ import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
 import { insertItem, selectionBounds } from '../state/actions.js';
+import { useImageImportStore } from '../state/imageImport.js';
 import { assetUrl } from '../api/assets.js';
 import { TOOL_MIME } from './Toolbar.js';
 import type { CreateItemOptions, ToolType } from '../state/factories.js';
@@ -169,6 +170,16 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
 
   /** Werkzeug aus der Werkzeugleiste auf das Blatt ziehen (Phase 2). */
   const onDrop = (event: ReactDragEvent<HTMLDivElement>) => {
+    // Bilddateien aus anderen Apps: erst Lizenz bestätigen, dann an der Ablegestelle einfügen.
+    if (event.dataTransfer.files.length > 0) {
+      // Immer abfangen: Sonst öffnete der Browser z. B. ein PDF und verließe den Editor.
+      event.preventDefault();
+      const position = interaction.toContentMm(event.clientX, event.clientY);
+      useImageImportStore
+        .getState()
+        .request(event.dataTransfer.files, ...(position ? [position] : []));
+      return;
+    }
     const raw = event.dataTransfer.getData(TOOL_MIME);
     if (!raw) return;
     event.preventDefault();
@@ -228,7 +239,10 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
               active={index === pageIndex}
               onPointerDown={interaction.onSheetPointerDown}
               onDragOver={(event) => {
-                if (event.dataTransfer.types.includes(TOOL_MIME)) {
+                if (
+                  event.dataTransfer.types.includes(TOOL_MIME) ||
+                  event.dataTransfer.types.includes('Files')
+                ) {
                   event.preventDefault();
                   event.dataTransfer.dropEffect = 'copy';
                 }

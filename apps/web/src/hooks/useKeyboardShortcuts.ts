@@ -9,6 +9,7 @@ import {
   pasteClipboard,
 } from '../state/actions.js';
 import { useSelectionStore } from '../state/selectionStore.js';
+import { useImageImportStore } from '../state/imageImport.js';
 
 const NUDGE: Record<string, { x: number; y: number }> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -137,6 +138,12 @@ export function useKeyboardShortcuts(options: KeyboardOptions = {}): void {
     const onPaste = (event: ClipboardEvent) => {
       if (ignored(event.target)) return;
       cancelPending();
+      // Bilder aus der Zwischenablage: Lizenz bestätigen, dann in der sichtbaren Mitte.
+      const files = event.clipboardData?.files;
+      if (files && files.length > 0 && useImageImportStore.getState().request(files)) {
+        event.preventDefault();
+        return;
+      }
       const text = event.clipboardData?.getData('text/plain') ?? '';
       if (text && text !== CLIPBOARD_MARKER) {
         if (insertPlainText(text)) event.preventDefault();

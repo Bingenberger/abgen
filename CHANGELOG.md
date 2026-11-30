@@ -5,6 +5,16 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Bilder hineinziehen und einfügen
+
+- Bilddateien (PNG, JPG, SVG, WebP) lassen sich auf das Blatt ziehen oder mit Strg+V
+  einfügen. Der Dialog „Bild einfügen“ öffnet sich mit Vorschau und Dateinamen; nach dem
+  Bestätigen der Lizenz liegt das Bild mittig an der Ablegestelle (bei Strg+V in der
+  sichtbaren Mitte). Mehrere Bilder bekommen dieselbe Lizenz und liegen versetzt.
+- Der zuletzt angegebene Urheber wird beim nächsten Bild vorgeschlagen.
+- Andere hineingezogene Dateien (z. B. PDF) öffnet der Browser nicht mehr anstelle des
+  Editors.
+
 ### Lineatur ohne Text (Schemaversion 2)
 
 - Die Lineatur trägt nur noch Linien; Text darauf ist ein eigenes Textfeld, das auf den

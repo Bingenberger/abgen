@@ -25,6 +25,8 @@ import { ShareDialog } from '../components/ShareDialog.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
 import { LibraryDialog } from '../components/LibraryDialog.js';
+import { ImageUploadDialog } from '../components/ImageUploadDialog.js';
+import { insertUploadedImages, useImageImportStore } from '../state/imageImport.js';
 import { CollabBar } from '../components/CollabBar.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
@@ -73,6 +75,8 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const selectedCount = useSelectionStore((state) => state.ids.length);
+  const importFiles = useImageImportStore((state) => state.files);
+  const clearImport = useImageImportStore((state) => state.clear);
 
   // Leere Textfelder verschwinden, sobald man aufhört zu schreiben.
   useEffect(() => watchTextEditing(), []);
@@ -302,6 +306,13 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
       <SyllableDialog open={syllablesOpen} onClose={() => setSyllablesOpen(false)} />
       <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      {/* Hineingezogene oder eingefügte Bilder: Lizenz bestätigen, dann einfügen. */}
+      <ImageUploadDialog
+        open={importFiles.length > 0}
+        initialFiles={importFiles}
+        onClose={clearImport}
+        onUploaded={(assets) => insertUploadedImages(assets, useImageImportStore.getState().at)}
+      />
       {remoteId ? <CollabBar documentId={remoteId} /> : null}
     </div>
   );

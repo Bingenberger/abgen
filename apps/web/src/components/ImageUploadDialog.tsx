@@ -19,16 +19,46 @@ export const LICENSE_OPTIONS: { spdx: string; label: string; attributionRequired
 export interface ImageUploadDialogProps {
   open: boolean;
   onClose(): void;
-  onUploaded(asset: Asset): void;
+  /** Alle hochgeladenen Bilder, in der Reihenfolge der Dateien. */
+  onUploaded(assets: Asset[]): void;
+  /** Schon gewählte Dateien (hineingezogen oder eingefügt). */
+  initialFiles?: File[];
 }
+
+/** Zuletzt angegebener Urheber – beim nächsten Bild vorausgefüllt. */
+const AUTHOR_KEY = 'abgen.imageAuthor';
+
+function rememberedAuthor(): string {
+  try {
+    return localStorage.getItem(AUTHOR_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function rememberAuthor(author: string): void {
+  try {
+    if (author) localStorage.setItem(AUTHOR_KEY, author);
+  } catch {
+    // Privater Modus o. ä.: dann eben nicht merken.
+  }
+}
+
+const baseName = (file: File) => file.name.replace(/\.[^.]+$/, '');
 
 /**
  * Bild hochladen. Jedes Asset braucht Lizenzangaben (Rahmenbedingung 4), daher
  * fragt der Dialog Name, Lizenz und Urheber ab.
  */
-export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDialogProps) {
+export function ImageUploadDialog({
+  open,
+  onClose,
+  onUploaded,
+  initialFiles,
+}: ImageUploadDialogProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const file = files[0] ?? null;
   const [preview, setPreview] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [tags, setTags] = useState('');
@@ -45,6 +75,16 @@ export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDial
     if (!open && element.open) element.close();
   }, [open]);
 
+  // Hineingezogene oder eingefügte Bilder übernehmen; den letzten Urheber vorschlagen.
+  useEffect(() => {
+    if (!open) return;
+    if (initialFiles?.length) {
+      setFiles(initialFiles);
+      setName(initialFiles.length === 1 ? baseName(initialFiles[0]!) : '');
+    }
+    setAuthor((current) => current || rememberedAuthor());
+  }, [open, initialFiles]);
+
   useEffect(() => {
     if (!file) {
       setPreview(null);
@@ -52,15 +92,15 @@ export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDial
     }
     const url = URL.createObjectURL(file);
     setPreview(url);
-    if (!name) setName(file.name.replace(/\.[^.]+$/, ''));
+    if (!name && files.length === 1) setName(baseName(file));
     return () => URL.revokeObjectURL(url);
-  }, [file, name]);
+  }, [file, files.length, name]);
 
   const option = LICENSE_OPTIONS.find((entry) => entry.spdx === spdx) ?? LICENSE_OPTIONS[0]!;
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!file) {
+    if (files.length === 0) {
       setError('Bitte eine Bilddatei auswählen.');
       return;
     }
@@ -71,14 +111,28 @@ export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDial
       attributionRequired: option.attributionRequired,
       ...(author ? { author } : {}),
       ...(sourceUrl ? { sourceUrl } : {}),
-      ...(option.attributionRequired && author
-        ? { attributionText: `${name} von ${author} (${spdx})` }
-        : {}),
     };
     try {
-      const asset = await uploadImage(file, { name, license, ...(tags ? { tags } : {}) });
-      onUploaded(asset);
-      setFile(null);
+      const assets: Asset[] = [];
+      for (const entry of files) {
+        // Mehrere Bilder heißen wie ihre Datei; ein einzelnes wie im Feld „Name“.
+        const title = files.length === 1 ? name : baseName(entry);
+        assets.push(
+          await uploadImage(entry, {
+            name: title,
+            license: {
+              ...license,
+              ...(option.attributionRequired && author
+                ? { attributionText: `${title} von ${author} (${spdx})` }
+                : {}),
+            },
+            ...(tags ? { tags } : {}),
+          }),
+        );
+      }
+      rememberAuthor(author);
+      onUploaded(assets);
+      setFiles([]);
       setName('');
       setTags('');
       setAuthor('');
@@ -95,7 +149,11 @@ export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDial
     <dialog
       className="help-dialog upload-dialog"
       ref={dialog}
-      onClose={onClose}
+      // Ein verspätetes „close“ des vorigen Schließens darf den gerade wieder
+      // geöffneten Dialog nicht schließen (schnelles zweites Einfügen).
+      onClose={() => {
+        if (!dialog.current?.open) onClose();
+      }}
       aria-label="Bild einfügen"
     >
       <header>
@@ -110,22 +168,30 @@ export function ImageUploadDialog({ open, onClose, onUploaded }: ImageUploadDial
           <input
             type="file"
             accept="image/png,image/jpeg,image/svg+xml,image/webp"
-            required
-            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+            multiple
+            required={files.length === 0}
+            onChange={(event) => setFiles([...(event.target.files ?? [])])}
           />
         </label>
 
         {preview ? <img className="upload-preview" src={preview} alt="Vorschau" /> : null}
+        {files.length > 1 ? (
+          <p className="hint" role="status">
+            {files.length} Bilder – sie heißen wie ihre Dateien und bekommen dieselbe Lizenz.
+          </p>
+        ) : null}
 
-        <label className="field">
-          <span>Name</span>
-          <input
-            type="text"
-            value={name}
-            required
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
+        {files.length > 1 ? null : (
+          <label className="field">
+            <span>Name</span>
+            <input
+              type="text"
+              value={name}
+              required
+              onChange={(event) => setName(event.target.value)}
+            />
+          </label>
+        )}
 
         <label className="field">
           <span>Schlagwörter (mit Komma getrennt)</span>

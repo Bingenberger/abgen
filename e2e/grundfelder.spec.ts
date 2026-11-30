@@ -10,6 +10,7 @@ import {
   readShape,
   setShape,
   signInWithDocument,
+  TEST_PNG,
   testDocument,
 } from './helpers.js';
 
@@ -390,6 +391,76 @@ test.describe('Lineatur ohne Text', () => {
     };
     const text = body.document.pages[0]!.items.find((item) => item.id === 'alt-text')!;
     expect(text.pendingLineatureFit).toBeUndefined();
+  });
+});
+
+test.describe('Bilder hineinziehen und einfügen', () => {
+  /** Bilddatei im Browser bauen und als Ziehen-und-Ablegen bzw. Einfügen auslösen. */
+  async function sendImage(
+    page: Page,
+    how: 'drop' | 'paste',
+    names: string[],
+    at?: { x: number; y: number },
+  ) {
+    await page.evaluate(
+      ({ how, names, base64, at }) => {
+        const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+        const data = new DataTransfer();
+        for (const name of names) data.items.add(new File([bytes], name, { type: 'image/png' }));
+        if (how === 'paste') {
+          window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data }));
+          return;
+        }
+        const target = document.querySelector('.sheet.is-active .sheet-content')!;
+        const box = target.getBoundingClientRect();
+        const point = { clientX: box.left + at!.x, clientY: box.top + at!.y };
+        target.dispatchEvent(
+          new DragEvent('dragover', {
+            dataTransfer: data,
+            bubbles: true,
+            cancelable: true,
+            ...point,
+          }),
+        );
+        target.dispatchEvent(
+          new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, ...point }),
+        );
+      },
+      { how, names, base64: TEST_PNG.toString('base64'), at },
+    );
+  }
+
+  test('ein hineingezogenes Bild fragt die Lizenz ab und landet an der Ablegestelle', async ({
+    page,
+  }) => {
+    await sendImage(page, 'drop', ['apfel.png'], { x: 60 * PX_PER_MM, y: 50 * PX_PER_MM });
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Name', { exact: true })).toHaveValue('apfel');
+    await expect(dialog.getByRole('img', { name: 'Vorschau' })).toBeVisible();
+    await dialog.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await dialog.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(1);
+    const shape = await readShape(page);
+    expect(shape.x + shape.width / 2).toBeCloseTo(60, 0);
+    expect(shape.y + shape.height / 2).toBeCloseTo(50, 0);
+  });
+
+  test('Strg+V mit Bildern fügt alle mit gemeinsamer Lizenz ein und merkt sich den Urheber', async ({
+    page,
+  }) => {
+    await sendImage(page, 'paste', ['eins.png', 'zwei.png']);
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await expect(dialog).toContainText('2 Bilder');
+    await dialog.getByLabel(/^Urheber/).fill('Frau Beispiel');
+    await dialog.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(2);
+
+    // Beim nächsten Bild steht der Urheber schon da.
+    await sendImage(page, 'paste', ['drei.png']);
+    await expect(dialog.getByLabel(/^Urheber/)).toHaveValue('Frau Beispiel');
+    await dialog.getByRole('button', { name: 'Abbrechen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(2);
   });
 });
 

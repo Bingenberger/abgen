@@ -333,3 +333,31 @@ export function editFromItem(item: Pick<ImageItem, 'crop' | 'flip' | 'edit'>): E
   if (horizontal) steps.push({ type: 'flip' });
   return { steps, effects: {} };
 }
+
+/** Höchstzahl der Schritte und Punkte je Strich (wie im Dokumentschema). */
+export const MAX_EDIT_STEPS = 200;
+export const MAX_STROKE_POINTS = 4000;
+
+/** Kann noch ein Schritt dazukommen, ohne dass das Dokument ungültig wird? */
+export function canAddStep(edit: Edit): boolean {
+  return edit.steps.length < MAX_EDIT_STEPS;
+}
+
+/**
+ * Pinselstrich ausdünnen: Punkte näher als ein Viertel des Pinselradius fallen
+ * weg (der Strich sieht gleich aus), höchstens 4000 Punkte; Anfang und Ende bleiben.
+ */
+export function thinStroke(pts: readonly [number, number][], r: number): [number, number][] {
+  if (pts.length === 0) return [];
+  const gap = r / 4;
+  const kept: [number, number][] = [pts[0]!];
+  for (const point of pts.slice(1, -1)) {
+    const last = kept[kept.length - 1]!;
+    if (Math.hypot(point[0] - last[0], point[1] - last[1]) >= gap) kept.push(point);
+  }
+  if (pts.length > 1) kept.push(pts[pts.length - 1]!);
+  if (kept.length <= MAX_STROKE_POINTS) return kept;
+  // Gleichmäßig auswählen, Anfang und Ende inklusive.
+  const step = (kept.length - 1) / (MAX_STROKE_POINTS - 1);
+  return Array.from({ length: MAX_STROKE_POINTS }, (_, i) => kept[Math.round(i * step)]!);
+}

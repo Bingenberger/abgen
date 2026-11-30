@@ -52,6 +52,11 @@ export const phoneUploadRoutes =
       const result = store.add(token, { data, mime: upload.mimetype });
       if (result === 'unknown')
         return reply.status(404).send({ error: 'Dieser Link ist abgelaufen.' });
+      if (result === 'busy') {
+        return reply
+          .status(503)
+          .send({ error: 'Der Server ist gerade ausgelastet. Bitte gleich noch einmal senden.' });
+      }
       if (result === 'full') {
         return reply.status(429).send({ error: 'Über diesen Link gehen höchstens 20 Bilder.' });
       }

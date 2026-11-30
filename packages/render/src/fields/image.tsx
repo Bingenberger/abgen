@@ -33,6 +33,11 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
     height: '100%',
     objectFit: 'fill',
     opacity: item.opacity,
+    ...(item.flip.horizontal || item.flip.vertical
+      ? {
+          transform: `scale(${item.flip.horizontal ? -1 : 1}, ${item.flip.vertical ? -1 : 1})`,
+        }
+      : {}),
     ...(filters.length > 0 ? { filter: filters.join(' ') } : {}),
     // Weiß transparent: multiplizieren lässt weiße Flächen verschwinden.
     ...(item.whiteToTransparent ? { mixBlendMode: 'multiply' as const } : {}),
@@ -40,6 +45,9 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
 
   // Zuschnitt: Das Bild wird so vergrößert und verschoben, dass genau der
   // gewählte Ausschnitt das Feld füllt (der Rahmen schneidet den Rest ab).
+  // Gespiegelt wird das Bild selbst (um seine Mitte); der Versatz kommt dann von
+  // der gegenüberliegenden Seite. Kein Zwischen-Element mit Transformation –
+  // sonst mischte „Weiß transparent“ nicht mehr mit Hintergrund und Einfärben.
   const { top, right, bottom, left } = item.crop;
   const visibleWidth = Math.max(1 - left - right, 0.01);
   const visibleHeight = Math.max(1 - top - bottom, 0.01);
@@ -50,8 +58,8 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
           position: 'absolute',
           width: percent(1 / visibleWidth),
           height: percent(1 / visibleHeight),
-          left: percent(-left / visibleWidth),
-          top: percent(-top / visibleHeight),
+          left: percent(-(item.flip.horizontal ? right : left) / visibleWidth),
+          top: percent(-(item.flip.vertical ? bottom : top) / visibleHeight),
         }
       : {};
 
@@ -66,21 +74,7 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
       }}
     >
       {url ? (
-        // Spiegeln am Rahmen, nicht am vergrößerten Bild: So bleibt der Ausschnitt gleich.
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            ...(item.flip.horizontal || item.flip.vertical
-              ? {
-                  transform: `scale(${item.flip.horizontal ? -1 : 1}, ${item.flip.vertical ? -1 : 1})`,
-                }
-              : {}),
-          }}
-        >
-          <img src={url} alt={asset?.meta.name ?? ''} style={{ ...style, ...cropped }} />
-        </div>
+        <img src={url} alt={asset?.meta.name ?? ''} style={{ ...style, ...cropped }} />
       ) : (
         <span className="ab-image-missing">Bild fehlt</span>
       )}

@@ -6,10 +6,12 @@ import { findItem, useEditorStore } from '../state/editorStore.js';
 import { useImageEditStore } from '../state/imageEditStore.js';
 import {
   applyEffects,
+  canAddStep,
   editFromItem,
   MAX_SIDE,
   pixelate,
   render,
+  thinStroke,
   toggleEffect,
   type Edit,
   type Pixels,
@@ -210,7 +212,11 @@ function ImageEditor({ item, source, initial, onClose }: ImageEditorProps) {
     setHistory((past) => [...past.slice(-29), edit]);
     setEdit(next);
   }
-  const push = (step: EditStep) => commit({ ...edit, steps: [...edit.steps, step] });
+  // Mehr Schritte nähme der Server nicht an – das Blatt ließe sich nicht mehr speichern.
+  const room = canAddStep(edit);
+  const push = (step: EditStep) => {
+    if (room) commit({ ...edit, steps: [...edit.steps, step] });
+  };
   function undo() {
     const previous = history[history.length - 1];
     if (!previous) return;
@@ -314,10 +320,13 @@ function ImageEditor({ item, source, initial, onClose }: ImageEditorProps) {
       push({
         type: 'pixel',
         r: brush,
-        pts: current.pts.map(([x, y]) => [
-          Math.round(x * 10000) / 10000,
-          Math.round(y * 10000) / 10000,
-        ]),
+        pts: thinStroke(
+          current.pts.map(([x, y]) => [
+            Math.round(x * 10000) / 10000,
+            Math.round(y * 10000) / 10000,
+          ]),
+          brush,
+        ),
       });
     } else if (current.kind === 'bar') {
       const rect = barRect;
@@ -362,7 +371,7 @@ function ImageEditor({ item, source, initial, onClose }: ImageEditorProps) {
     <button
       type="button"
       aria-pressed={tool === id}
-      disabled={!working}
+      disabled={!working || (!room && tool !== id)}
       onClick={() => chooseTool(id)}
     >
       {label}
@@ -389,21 +398,21 @@ function ImageEditor({ item, source, initial, onClose }: ImageEditorProps) {
         {toolButton('crop', 'Zuschneiden')}
         <button
           type="button"
-          disabled={!working || tool === 'crop'}
+          disabled={!working || tool === 'crop' || !room}
           onClick={() => push({ type: 'rotate', dir: -1 })}
         >
           ⟲ Links drehen
         </button>
         <button
           type="button"
-          disabled={!working || tool === 'crop'}
+          disabled={!working || tool === 'crop' || !room}
           onClick={() => push({ type: 'rotate', dir: 1 })}
         >
           ⟳ Rechts drehen
         </button>
         <button
           type="button"
-          disabled={!working || tool === 'crop'}
+          disabled={!working || tool === 'crop' || !room}
           onClick={() => push({ type: 'flip' })}
         >
           ⇋ Spiegeln
@@ -417,6 +426,11 @@ function ImageEditor({ item, source, initial, onClose }: ImageEditorProps) {
       </div>
 
       <div className="editor-sub">
+        {!room ? (
+          <span className="hint" role="status">
+            Sehr viele Bearbeitungsschritte – bitte übernehmen und bei Bedarf erneut bearbeiten.
+          </span>
+        ) : null}
         {tool === 'crop' ? (
           <>
             <span role="group" aria-label="Seitenverhältnis" className="editor-choices">

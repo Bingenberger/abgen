@@ -501,6 +501,27 @@ describe('Bild (2.4)', () => {
     expect(html).not.toContain('clip-path');
   });
 
+  it('spiegelt am Bild selbst, damit „Weiß transparent“ mit dem Hintergrund mischt', () => {
+    const html = renderToStaticMarkup(
+      <FieldContent
+        item={{
+          ...image,
+          crop: { top: 0, right: 0.2, bottom: 0, left: 0 },
+          flip: { horizontal: true, vertical: false },
+          whiteToTransparent: true,
+        }}
+        context={{ ...context('print', doc), assetUrl: () => '/assets/a.png' }}
+      />,
+    );
+    // Kein Zwischen-Element mit eigener Transformation (das würde das Mischen isolieren).
+    expect(html).not.toMatch(/<div[^>]*transform/);
+    expect(html).toMatch(
+      /<img[^>]*transform:scale\(-1, 1\)[^>]*mix-blend-mode:multiply|<img[^>]*mix-blend-mode:multiply[^>]*transform:scale\(-1, 1\)/,
+    );
+    // Gespiegelt zeigt das Feld den Ausschnitt links vom rechten Rand: Versatz aus „rechts“.
+    expect(html).toContain('left:-25%');
+  });
+
   it('schneidet oben zu', () => {
     const html = croppedHtml({ top: 0.5, right: 0, bottom: 0, left: 0 });
     expect(html).toContain('height:200%');

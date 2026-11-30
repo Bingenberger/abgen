@@ -11,6 +11,9 @@ import {
   resultSize,
   rotate,
   toggleEffect,
+  thinStroke,
+  canAddStep,
+  MAX_EDIT_STEPS,
   type Pixels,
 } from './edit.js';
 
@@ -127,5 +130,34 @@ describe('Bildbearbeitung: Ausgangspunkt eines Feldes', () => {
       effects: { gray: 100 },
     };
     expect(editFromItem({ ...item, edit })).toEqual({ steps: edit.steps, effects: edit.effects });
+  });
+});
+
+describe('Bildbearbeitung: Grenzen, die das Dokument speicherbar halten', () => {
+  it('dünnt einen langen Pinselstrich aus und kappt ihn bei 4000 Punkten', () => {
+    const dense = Array.from({ length: 20000 }, (_, i) => [i / 20000, 0.5] as [number, number]);
+    const thin = thinStroke(dense, 0.0001);
+    expect(thin.length).toBeLessThanOrEqual(4000);
+    expect(thin[0]).toEqual(dense[0]);
+    expect(thin.at(-1)).toEqual(dense.at(-1));
+  });
+
+  it('lässt nahe beieinander liegende Punkte weg', () => {
+    const pts: [number, number][] = [
+      [0.1, 0.1],
+      [0.1001, 0.1],
+      [0.2, 0.1],
+    ];
+    expect(thinStroke(pts, 0.04)).toEqual([
+      [0.1, 0.1],
+      [0.2, 0.1],
+    ]);
+  });
+
+  it('erlaubt höchstens 200 Schritte', () => {
+    const steps = Array.from({ length: MAX_EDIT_STEPS }, () => ({ type: 'flip' as const }));
+    expect(canAddStep({ steps: steps.slice(1), effects: {} })).toBe(true);
+    expect(canAddStep({ steps, effects: {} })).toBe(false);
+    expect(MAX_EDIT_STEPS).toBe(200);
   });
 });

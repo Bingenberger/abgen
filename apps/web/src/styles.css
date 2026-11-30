@@ -2049,3 +2049,7 @@ button.link {
   border: 2px dashed var(--accent, #2563eb);
   border-radius: 12px;
 }
+
+.upload-phone {
+  padding: 1rem 1rem 0;
+}

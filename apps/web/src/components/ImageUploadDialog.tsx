@@ -183,6 +183,21 @@ export function ImageUploadDialog({
           ))}
         </div>
       )}
+      {/* Nur im offenen Dialog, aber über Reiterwechsel hinweg: Der Link gilt 15 Minuten,
+          ein Smartphone kann ihn schon geöffnet haben. */}
+      {open && !initialFiles?.length ? (
+        <div className="upload-phone" hidden={tab !== 'upload'}>
+          <PhoneUpload
+            onFiles={(received) =>
+              setFiles((current) => {
+                const next = [...current, ...received];
+                if (next.length === 1) setName(baseName(next[0]!));
+                return next;
+              })
+            }
+          />
+        </div>
+      ) : null}
       {tab !== 'upload' ? (
         <div className="upload-body">
           <ImageSearchPanel
@@ -196,18 +211,6 @@ export function ImageUploadDialog({
         </div>
       ) : (
         <form onSubmit={submit} className="upload-body">
-          {/* Nur im offenen Dialog: Der Link gilt 15 Minuten und wird abgefragt. */}
-          {open && !initialFiles?.length ? (
-            <PhoneUpload
-              onFiles={(received) =>
-                setFiles((current) => {
-                  const next = [...current, ...received];
-                  if (next.length === 1) setName(baseName(next[0]!));
-                  return next;
-                })
-              }
-            />
-          ) : null}
           <label className="field">
             <span>Bilddatei (PNG, JPG, SVG, WebP)</span>
             <input

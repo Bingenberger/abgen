@@ -691,6 +691,17 @@ test.describe('Bilder vom Smartphone', () => {
     await expect(page.locator('.item-image')).toHaveCount(1);
   });
 
+  test('der Smartphone-Link bleibt beim Wechsel der Reiter derselbe', async ({ page }) => {
+    await insertFromToolbar(page, 'Bild');
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    const link = dialog.getByRole('group', { name: 'Vom Smartphone' }).getByRole('link');
+    const first = await link.getAttribute('href');
+    expect(first).toMatch(/\/handy\//);
+    await dialog.getByRole('tab', { name: 'ARASAAC' }).click();
+    await dialog.getByRole('tab', { name: 'Hochladen' }).click();
+    await expect(link).toHaveAttribute('href', first!);
+  });
+
   test('ein abgelaufener Link sagt das auf dem Smartphone', async ({ browser }) => {
     const handy = await browser.newContext();
     const mobile = await handy.newPage();

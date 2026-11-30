@@ -202,4 +202,20 @@ describe('Speicher für Bilder vom Smartphone', () => {
     );
     expect(PHONE_UPLOAD_TTL_MS).toBe(15 * 60 * 1000);
   });
+
+  it('hält je Person höchstens drei Links offen, ohne fremde zu verdrängen', () => {
+    const store = new PhoneUploadStore();
+    const other = store.create('u2', 0).token;
+    const own = [1, 2, 3, 4].map((at) => store.create('u1', at).token);
+    expect(store.exists(own[0]!, 10)).toBeNull();
+    expect(own.slice(1).every((token) => store.exists(token, 10))).toBe(true);
+    expect(store.exists(other, 10)).not.toBeNull();
+  });
+
+  it('nimmt keine Bilder mehr an, wenn der Speicher voll ist', () => {
+    const store = new PhoneUploadStore({ maxBytes: 10 });
+    const { token } = store.create('u1', 0);
+    expect(store.add(token, { data: Buffer.alloc(8), mime: 'image/jpeg' }, 1)).toBe(1);
+    expect(store.add(token, { data: Buffer.alloc(8), mime: 'image/jpeg' }, 2)).toBe('busy');
+  });
 });

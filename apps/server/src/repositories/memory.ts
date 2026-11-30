@@ -1,4 +1,5 @@
 import { activeCollaboration, snapshotBody } from '../platform/collab-state.js';
+import { storedDocument } from './upgrade.js';
 import { credentialVersion } from '../platform/private.js';
 import { newId, type WorksheetDocument } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
@@ -109,7 +110,7 @@ export function createMemoryStorage(): Storage {
 
   const hydrated = (record: DocumentRecord): DocumentRecord => {
     const snapshot = collabStates.get(record.id);
-    const body = (snapshot ? snapshotBody(snapshot) : null) ?? record.body;
+    const body = (snapshot ? snapshotBody(snapshot) : null) ?? storedDocument(record.body);
     return {
       ...record,
       body,
@@ -247,7 +248,8 @@ export function createMemoryStorage(): Storage {
     revision: async (ownerId, id, revision) => {
       const record = documents.get(id);
       if (!record || record.ownerId !== ownerId) return null;
-      return (revisions.get(id) ?? []).find((entry) => entry.revision === revision)?.body ?? null;
+      const body = (revisions.get(id) ?? []).find((entry) => entry.revision === revision)?.body;
+      return body ? storedDocument(body) : null;
     },
   };
 
@@ -324,7 +326,9 @@ export function createMemoryStorage(): Storage {
     get: async (userId, id) => {
       const record = templates.get(id);
       if (!record) return null;
-      return record.ownerId === userId || record.scope === 'school' ? record : null;
+      return record.ownerId === userId || record.scope === 'school'
+        ? { ...record, body: storedDocument(record.body) }
+        : null;
     },
 
     create: async (ownerId, input) => {

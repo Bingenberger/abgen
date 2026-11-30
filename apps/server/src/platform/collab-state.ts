@@ -1,6 +1,7 @@
 import * as Y from 'yjs';
 import {
   readCollaborativeDocument,
+  upgradeDocument,
   writeCollaborativeDocument,
   type WorksheetDocument,
 } from '@abgen/model';
@@ -16,7 +17,9 @@ export function snapshotBody(snapshot: Uint8Array): WorksheetDocument | null {
   const doc = new Y.Doc();
   try {
     Y.applyUpdate(doc, snapshot);
-    return readCollaborativeDocument(doc);
+    const body = readCollaborativeDocument(doc);
+    // Ein gemeinsamer Stand kann noch im alten Format vorliegen.
+    return body ? (upgradeDocument(body) as WorksheetDocument) : null;
   } finally {
     doc.destroy();
   }

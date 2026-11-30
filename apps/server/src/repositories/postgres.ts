@@ -1,8 +1,9 @@
 import { activeCollaboration, snapshotBody } from '../platform/collab-state.js';
+import { storedDocument } from './upgrade.js';
 import { credentialVersion } from '../platform/private.js';
 import { databaseReady } from '../db/migrate.js';
 import { and, desc, eq, ilike, lte, or, sql } from 'drizzle-orm';
-import { newId, type WorksheetDocument } from '@abgen/model';
+import { newId } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
 import { createDatabase, type Database } from '../db/client.js';
 import {
@@ -169,7 +170,7 @@ async function hydratedDocument(
     [row.id],
   );
   const snapshot = result.rows[0]?.snapshot;
-  const body = (snapshot ? snapshotBody(snapshot) : null) ?? (row.body as WorksheetDocument);
+  const body = (snapshot ? snapshotBody(snapshot) : null) ?? storedDocument(row.body);
   return {
     id: row.id,
     ownerId: row.ownerId,
@@ -192,7 +193,7 @@ function documentRepository(db: Database): DocumentRepository {
     tags: row.tags,
     updatedAt: row.updatedAt,
     revision: row.revision,
-    preview: pagePreviewSvg(row.body as WorksheetDocument),
+    preview: pagePreviewSvg(storedDocument(row.body)),
     ...(row.sharedWithSchool ? { sharedWithSchool: true } : {}),
   });
 
@@ -334,7 +335,7 @@ function documentRepository(db: Database): DocumentRepository {
       return rows.map((row) => ({
         revision: row.revision,
         createdAt: row.createdAt,
-        title: (row.body as WorksheetDocument).meta.title,
+        title: storedDocument(row.body).meta.title,
       }));
     },
 
@@ -350,7 +351,7 @@ function documentRepository(db: Database): DocumentRepository {
             eq(documentRevisions.revision, revision),
           ),
         );
-      return row ? (row.body as WorksheetDocument) : null;
+      return row ? storedDocument(row.body) : null;
     },
   };
 }
@@ -516,7 +517,7 @@ function templateRepository(db: Database): TemplateRepository {
     category: row.category,
     scope: (row.scope === 'school' ? 'school' : 'private') as TemplateScope,
     updatedAt: row.updatedAt,
-    preview: pagePreviewSvg(row.body as WorksheetDocument),
+    preview: pagePreviewSvg(storedDocument(row.body)),
   });
 
   return {
@@ -539,7 +540,7 @@ function templateRepository(db: Database): TemplateRepository {
             or(eq(templates.ownerId, userId), eq(templates.scope, 'school')),
           ),
         );
-      return row ? { ...summarize(row), body: row.body as WorksheetDocument } : null;
+      return row ? { ...summarize(row), body: storedDocument(row.body) } : null;
     },
 
     create: async (ownerId, input) => {
@@ -564,7 +565,7 @@ function templateRepository(db: Database): TemplateRepository {
         .set({ ...patch, updatedAt: new Date() })
         .where(and(eq(templates.id, id), eq(templates.ownerId, ownerId)))
         .returning();
-      return row ? { ...summarize(row), body: row.body as WorksheetDocument } : null;
+      return row ? { ...summarize(row), body: storedDocument(row.body) } : null;
     },
 
     remove: async (ownerId, id) => {

@@ -4,7 +4,7 @@ import {
   ArrowRightIcon,
   PencilLineIcon,
   PrinterIcon,
-  DevicesIcon,
+  PresentationChartIcon,
 } from '@phosphor-icons/react';
 import { api, ApiError, type ApiUser } from '../api/client.js';
 
@@ -84,7 +84,7 @@ export function LoginView({ onSignedIn }: LoginViewProps) {
             <PrinterIcon size={21} aria-hidden="true" /> Schön drucken
           </span>
           <span>
-            <DevicesIcon size={21} aria-hidden="true" /> Digital entdecken
+            <PresentationChartIcon size={21} aria-hidden="true" /> An der Tafel besprechen
           </span>
         </div>
       </section>

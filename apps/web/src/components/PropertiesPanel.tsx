@@ -13,10 +13,8 @@ import { EffectsSection } from './properties/effects.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
 import {
-  AudioProperties,
   BoardSection,
   DifferentiationSection,
-  LinkProperties,
   PictogramProperties,
   QrProperties,
 } from './properties/media.js';
@@ -218,22 +216,6 @@ function TypeProperties({ items }: { items: Item[] }) {
         <QrProperties item={codes[0]!} />
       ) : (
         <p className="hint">QR-Codes werden einzeln eingestellt.</p>
-      );
-    }
-    case 'link': {
-      const links = items.filter((item) => item.type === 'link');
-      return links.length === 1 ? (
-        <LinkProperties item={links[0]!} />
-      ) : (
-        <p className="hint">Links werden einzeln eingestellt.</p>
-      );
-    }
-    case 'audio': {
-      const sounds = items.filter((item) => item.type === 'audio');
-      return sounds.length === 1 ? (
-        <AudioProperties item={sounds[0]!} />
-      ) : (
-        <p className="hint">Vorlese-Felder werden einzeln eingestellt.</p>
       );
     }
     case 'solutionText': {

@@ -6,7 +6,7 @@ import { attempt, checkBaseConfig, drawNumber, fitCount, warn } from '../blocks.
 /**
  * Neue Formate (Phase 8.2). Sie folgen demselben Vertrag wie die übrigen
  * Aufgabenarten: Zellen mit `slot`, `value` und `role`. Dadurch funktionieren
- * Lösungsblatt, Selbstkontrolle und das digitale Blatt ohne Zusatzarbeit.
+ * Lösungsblatt und Selbstkontrolle ohne Zusatzarbeit.
  */
 
 // ---------------------------------------------------------------------------

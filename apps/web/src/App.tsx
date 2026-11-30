@@ -26,9 +26,6 @@ const PrintView = lazy(() =>
 const ShareView = lazy(() =>
   import('./views/ShareView.js').then((module) => ({ default: module.ShareView })),
 );
-const PlayerView = lazy(() =>
-  import('./views/PlayerView.js').then((module) => ({ default: module.PlayerView })),
-);
 const BoardView = lazy(() =>
   import('./views/BoardView.js').then((module) => ({ default: module.BoardView })),
 );
@@ -108,13 +105,15 @@ export function shareRequest(
   return token && documentId ? { documentId, token } : null;
 }
 
-/** Digitales Blatt über die Adresse: `/play/<code>` oder `?spielen=<code>`. */
-export function playRequest(location = window.location): { code: string } | null {
-  if (typeof window === 'undefined') return null;
-  const path = /^\/play\/([A-Za-z0-9-]{4,12})$/.exec(location.pathname);
-  const params = new URLSearchParams(location.search);
-  const code = path?.[1] ?? params.get('spielen');
-  return code ? { code: code.toUpperCase() } : null;
+/**
+ * Adressen des früheren digitalen Arbeitsblatts (`/play/<Code>`, `?spielen=<Code>`).
+ * abgen erstellt nur noch Material zum Drucken; solche Links zeigen einen Hinweis.
+ */
+export function isRetiredPlayAddress(
+  location: Pick<Location, 'pathname' | 'search'> = window.location,
+): boolean {
+  if (/^\/play\/[A-Za-z0-9-]{4,12}\/?$/.test(location.pathname)) return true;
+  return new URLSearchParams(location.search).has('spielen');
 }
 
 /** Tafelbild über die Adresse: `/board/<id>` oder `?tafel=<id>`. */
@@ -145,7 +144,7 @@ export function App() {
 }
 
 function AppContent() {
-  const play = playRequest();
+  const play = typeof window !== 'undefined' && isRetiredPlayAddress();
   const board = boardRequest();
   const share = shareRequest();
   const print = printRequest();
@@ -230,7 +229,15 @@ function AppContent() {
   const toList = () => void navigate('liste');
 
   if (play) {
-    return <PlayerView code={play.code} />;
+    return (
+      <main className="retired-play">
+        <h1>Digitale Arbeitsblätter gibt es hier nicht mehr</h1>
+        <p>
+          Dieses Werkzeug erstellt Arbeitsblätter zum Drucken. Interaktive Arbeitsblätter und Hefte
+          gibt es im Grundschulbuch der Schule.
+        </p>
+      </main>
+    );
   }
 
   if (board) {

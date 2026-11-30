@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDocument } from '@abgen/model';
 import { contentBox, sheetSize } from '@abgen/render';
+import { isRetiredPlayAddress } from './App.js';
 
 // Oberflächentests laufen als E2E mit Playwright (siehe e2e/). Hier wird
 // geprüft, dass die Vorgaben für das leere Blatt stimmen.
@@ -19,5 +20,19 @@ describe('Leeres Dokument im Editor', () => {
     expect(doc.pages).toHaveLength(1);
     expect(doc.pages[0]!.items).toEqual([]);
     expect(Object.values(doc.frames)[0]!.name).toBe('Standard');
+  });
+});
+
+describe('Alte Adressen des digitalen Arbeitsblatts', () => {
+  const at = (pathname: string, search = '') => ({ pathname, search }) as Location;
+
+  it('erkennt /play/<Code> und ?spielen=<Code>', () => {
+    expect(isRetiredPlayAddress(at('/play/ABC234'))).toBe(true);
+    expect(isRetiredPlayAddress(at('/', '?spielen=ABC234'))).toBe(true);
+  });
+
+  it('lässt andere Adressen in Ruhe', () => {
+    expect(isRetiredPlayAddress(at('/'))).toBe(false);
+    expect(isRetiredPlayAddress(at('/board/abc'))).toBe(false);
   });
 });

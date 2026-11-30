@@ -105,6 +105,12 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             },
             openPrint: () => setPrintOpen(true),
             openShare: () => setShareOpen(true),
+            openBoard: () => {
+              // Vorher speichern, damit die Tafel den aktuellen Stand zeigt.
+              void (onSave?.() ?? Promise.resolve())
+                .catch(() => undefined)
+                .then(() => window.open(`/board/${remoteId}`, '_blank', 'noopener'));
+            },
           }
         : {}),
     }),

@@ -26,11 +26,13 @@ createRoot(container).render(
 );
 
 /**
- * Service Worker für das digitale Arbeitsblatt (Phase 7.1). Er wird nur im
- * Betrieb registriert; in der Entwicklung stört er das Neuladen.
+ * Früher lief hier ein Service Worker für das digitale Arbeitsblatt (Offline).
+ * Vorhandene Registrierungen werden abgemeldet; `public/sw.js` ist nur noch ein
+ * Abschalter für Geräte, die ihn bereits haben.
  */
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
-  });
+if ('serviceWorker' in navigator) {
+  void navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) => Promise.all(registrations.map((entry) => entry.unregister())))
+    .catch(() => undefined);
 }

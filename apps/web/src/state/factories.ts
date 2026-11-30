@@ -27,8 +27,6 @@ export type ToolType =
   | 'solutionImage'
   | 'selfCheck'
   | 'qr'
-  | 'link'
-  | 'audio'
   | 'chart'
   | 'formula'
   | 'pictogram';
@@ -54,8 +52,6 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   solutionImage: { size: { width: 30, height: 30 } },
   selfCheck: { size: { width: 120, height: 25 } },
   qr: { size: { width: 25, height: 25 } },
-  link: { size: { width: 60, height: 8 } },
-  audio: { size: { width: 40, height: 10 } },
   chart: { size: { width: 90, height: 60 } },
   formula: { size: { width: 50, height: 15 } },
   pictogram: { size: { width: 16, height: 20 } },
@@ -441,12 +437,6 @@ export function createItemOfType(
 
     case 'pictogram':
       return { ...base, type: 'pictogram', symbol: 'cut', label: 'Ausschneiden' };
-
-    case 'link':
-      return { ...base, type: 'link', url: 'https://example.org', security: 'confirm' };
-
-    case 'audio':
-      return { ...base, type: 'audio', speechText: '', lang: 'de-DE', invisible: false };
 
     case 'solutionText':
       return {

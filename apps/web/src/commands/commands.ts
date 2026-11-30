@@ -53,6 +53,8 @@ export interface CommandContext {
   openPrint?: () => void;
   openTemplate?: () => void;
   openShare?: () => void;
+  /** Tafelbild des gespeicherten Blatts in einem neuen Fenster. */
+  openBoard?: () => void;
   /** Phase 5.1: Dialog „Silbentrennung korrigieren“. */
   openSyllables?: () => void;
   /** Phase 8.3: Bibliothek mit Texten, Wörtern und Bildern. */
@@ -153,6 +155,13 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openShare,
     run: (context) => context.openShare?.(),
+  },
+  {
+    id: 'file.board',
+    label: 'Tafelbild öffnen',
+    group: 'datei',
+    enabled: (context) => !!context.openBoard,
+    run: (context) => context.openBoard?.(),
   },
   {
     id: 'edit.syllables',

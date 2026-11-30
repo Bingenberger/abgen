@@ -1,7 +1,7 @@
 {
   "name": "Arbeitsblatt-Editor",
   "short_name": "Arbeitsblatt",
-  "description": "Arbeitsblätter gestalten, drucken und digital lösen",
+  "description": "Arbeitsblätter gestalten und drucken",
   "lang": "de",
   "start_url": "/",
   "scope": "/",

@@ -11,8 +11,8 @@ import {
 } from '@abgen/model';
 
 /**
- * Ausgabeart: Der Editor zeichnet dasselbe Dokument wie Druck, Lösungsblatt,
- * digitales Blatt und Tafelbild (Anhang A.1, Grundsatz 1).
+ * Ausgabeart: Der Editor zeichnet dasselbe Dokument wie Druck, Lösungsblatt
+ * und Tafelbild (Anhang A.1, Grundsatz 1).
  */
 export type RenderMode = 'edit' | 'print' | 'solution' | 'board';
 

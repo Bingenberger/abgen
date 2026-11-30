@@ -137,9 +137,7 @@ function settleOnLineature(item: Item, document_: WorksheetDocument, pageIndex: 
   }
   const fit = snapTextToLineature({
     rect: itemRect(item),
-    targets: lineatureTargets(itemsOnPage(document_, pageIndex), document_.styles.defaultFontSize, [
-      item.id,
-    ]),
+    targets: lineatureTargets(itemsOnPage(document_, pageIndex), [item.id]),
     baselineOffset: baselineOffsetFor(item, document_),
   });
   if (!fit) return;

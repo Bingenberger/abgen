@@ -1,7 +1,14 @@
-import type { Item, LinedTextItem, Mm } from '@abgen/model';
+import {
+  lineatureFontSizePt,
+  lineatureGeometry,
+  lineHeightForRow,
+  type Item,
+  type LinedTextItem,
+  type Mm,
+} from '@abgen/model';
 import type { Rect } from './geometry.js';
-import { ptToMm } from './units.js';
-import { lineatureFontSizePt, lineatureGeometry } from './fields/lineature.js';
+
+export { lineHeightForRow } from '@abgen/model';
 
 /**
  * Textfelder auf einer Lineatur (Einrasten „An Lineatur“): Die Grundlinie der
@@ -23,7 +30,6 @@ export interface LineatureTarget {
 /** Lineaturen der Seite, auf denen Text einrasten kann (nicht gedreht). */
 export function lineatureTargets(
   items: readonly Item[],
-  defaultFontSize: number,
   exclude: readonly string[] = [],
 ): LineatureTarget[] {
   return items
@@ -32,24 +38,16 @@ export function lineatureTargets(
         item.type === 'linedText' && item.rotation === 0 && !exclude.includes(item.id),
     )
     .map((item) => {
-      const geometry = lineatureGeometry(item, {
-        fontSizePt: item.fontSize ?? defaultFontSize,
-      });
+      const geometry = lineatureGeometry(item);
       return {
         id: item.id,
         rect: { x: item.x, y: item.y, width: item.width, height: item.height },
         baselines: geometry.rows.map((row) => round2(item.y + row.baseline)),
         rowHeight: geometry.rowHeight,
-        fontSizePt: item.fontSize ?? lineatureFontSizePt(geometry),
+        fontSizePt: lineatureFontSizePt(geometry),
       };
     })
     .filter((target) => target.baselines.length > 0 && target.rowHeight > 0);
-}
-
-/** Zeilenabstand in Prozent der Schriftgröße, damit eine Textzeile genau eine Schreibzeile hoch ist. */
-export function lineHeightForRow(rowHeight: Mm, fontSizePt: number): number {
-  const percent = (rowHeight / ptToMm(fontSizePt)) * 100;
-  return Math.min(400, Math.max(80, Math.round(percent * 100) / 100));
 }
 
 export interface LineatureFit {

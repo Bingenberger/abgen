@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import type {
-  BubbleItem,
-  LinedTextItem,
-  Mark,
-  NumberingItem,
-  PMDoc,
-  PMNode,
-  TextItem,
-} from '@abgen/model';
+import type { BubbleItem, Mark, NumberingItem, PMDoc, PMNode, TextItem } from '@abgen/model';
 import { cssMm } from '../units.js';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
 import {
@@ -221,10 +213,7 @@ export interface TextBoxStyle {
 }
 
 /** Gemeinsame Textkasten-Eigenschaften für Text, Sprechblase und Lineatur. */
-export function textBoxStyle(
-  item: TextItem | BubbleItem | LinedTextItem,
-  context: RenderContext,
-): TextBoxStyle {
+export function textBoxStyle(item: TextItem | BubbleItem, context: RenderContext): TextBoxStyle {
   const { styles, setup } = context.document;
   const padding = 'padding' in item && item.padding !== undefined ? item.padding : 1;
   const style: CSSProperties = {

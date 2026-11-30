@@ -224,9 +224,15 @@ describe('Lineatur (2.7)', () => {
     lineHeightPercent: 100,
     ratio: '1:2:1',
     highlightMainRow: false,
-    content: emptyRichText(''),
-    effects: [],
     ...overrides,
+  });
+
+  it('zeichnet keinen Text in die Lineatur', () => {
+    // Auch ein altes Feld mit Inhalt (vor Schemaversion 2) zeigt nur Linien.
+    const legacy = { ...lined(), content: emptyRichText('Mama') } as LinedTextItem;
+    const html = markup(legacy);
+    expect(html).not.toContain('ab-lined-text');
+    expect(html).not.toContain('Mama');
   });
 
   it('teilt die Zeile in Ober-, Mittel- und Unterband', () => {

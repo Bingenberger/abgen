@@ -611,11 +611,7 @@ function lineatureFit(
     return null;
   }
   const pageIndex = useSelectionStore.getState().pageIndex;
-  const targets = lineatureTargets(
-    itemsOnPage(document_, pageIndex),
-    document_.styles.defaultFontSize,
-    [item.id],
-  );
+  const targets = lineatureTargets(itemsOnPage(document_, pageIndex), [item.id]);
   const fit = snapTextToLineature({
     rect,
     targets,

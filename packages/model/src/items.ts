@@ -191,6 +191,52 @@ export type NumberingItem = z.infer<typeof numberingItemSchema>;
 // Bild, Form, Raster
 // ---------------------------------------------------------------------------
 
+/** Effekte des Bildeditors, in der Reihenfolge, in der sie wirken. */
+export const EFFECT_IDS = [
+  'bright',
+  'contrast',
+  'vivid',
+  'pale',
+  'scan',
+  'gray',
+  'sepia',
+  'warm',
+  'cold',
+  'invert',
+] as const;
+export type EffectId = (typeof EFFECT_IDS)[number];
+
+const unit = z.number().min(0).max(1);
+const editRectShape = { x: unit, y: unit, w: unit, h: unit };
+
+/** Ein Schritt des Bildeditors; Lagen relativ (0–1) zum Bild an dieser Stelle. */
+export const editStepSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('rotate'), dir: z.union([z.literal(1), z.literal(-1)]) }),
+  z.object({ type: z.literal('flip') }),
+  z.object({ type: z.literal('crop'), ...editRectShape }),
+  z.object({ type: z.literal('bar'), ...editRectShape }),
+  z.object({
+    type: z.literal('pixel'),
+    r: z.number().positive().max(0.5),
+    pts: z
+      .array(z.tuple([z.number(), z.number()]))
+      .min(1)
+      .max(4000),
+  }),
+]);
+export type EditStep = z.infer<typeof editStepSchema>;
+
+/**
+ * Bearbeitung eines Bildes: Das Feld zeigt das Ergebnis als eigenes Bild; Ausgangsbild
+ * und Schritte erlauben, ohne Verlust erneut beim Original anzufangen.
+ */
+export const imageEditSchema = z.object({
+  sourceAssetId: idSchema,
+  steps: z.array(editStepSchema).max(200),
+  effects: z.partialRecord(z.enum(EFFECT_IDS), z.number().min(0).max(100)),
+});
+export type ImageEdit = z.infer<typeof imageEditSchema>;
+
 export const imageItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('image'),
@@ -208,6 +254,7 @@ export const imageItemSchema = z.object({
   opacity: z.number().min(0).max(1),
   style: z.enum(['color', 'bw', 'outline']),
   border: borderSchema.optional(),
+  edit: imageEditSchema.optional(),
 });
 export type ImageItem = z.infer<typeof imageItemSchema>;
 

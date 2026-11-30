@@ -483,6 +483,29 @@ describe('Bild (2.4)', () => {
     expect(html).toContain('scale(-1, 1)');
     expect(html).toContain('opacity:0.5');
   });
+
+  const croppedHtml = (crop: ImageItem['crop']) =>
+    renderToStaticMarkup(
+      <FieldContent
+        item={{ ...image, crop }}
+        context={{ ...context('print', doc), assetUrl: () => '/assets/a.png' }}
+      />,
+    );
+
+  it('schneidet einseitig zu, ohne das Bild zu verschieben', () => {
+    const html = croppedHtml({ top: 0, right: 0, bottom: 0, left: 0.2 });
+    expect(html).toContain('width:125%');
+    expect(html).toContain('left:-25%');
+    expect(html).toContain('height:100%');
+    expect(html).toContain('top:0%');
+    expect(html).not.toContain('clip-path');
+  });
+
+  it('schneidet oben zu', () => {
+    const html = croppedHtml({ top: 0.5, right: 0, bottom: 0, left: 0 });
+    expect(html).toContain('height:200%');
+    expect(html).toContain('top:-100%');
+  });
 });
 
 describe('Nummerierung (2.6)', () => {

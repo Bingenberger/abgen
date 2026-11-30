@@ -33,17 +33,25 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
     height: '100%',
     objectFit: 'fill',
     opacity: item.opacity,
-    transform: `scale(${item.flip.horizontal ? -1 : 1}, ${item.flip.vertical ? -1 : 1})`,
     ...(filters.length > 0 ? { filter: filters.join(' ') } : {}),
     // Weiß transparent: multiplizieren lässt weiße Flächen verschwinden.
     ...(item.whiteToTransparent ? { mixBlendMode: 'multiply' as const } : {}),
   };
 
-  const cropped =
-    item.crop.top || item.crop.right || item.crop.bottom || item.crop.left
+  // Zuschnitt: Das Bild wird so vergrößert und verschoben, dass genau der
+  // gewählte Ausschnitt das Feld füllt (der Rahmen schneidet den Rest ab).
+  const { top, right, bottom, left } = item.crop;
+  const visibleWidth = Math.max(1 - left - right, 0.01);
+  const visibleHeight = Math.max(1 - top - bottom, 0.01);
+  const percent = (value: number) => `${Math.round(value * 1e4) / 100}%`;
+  const cropped: CSSProperties =
+    top || right || bottom || left
       ? {
-          clipPath: `inset(${item.crop.top * 100}% ${item.crop.right * 100}% ${item.crop.bottom * 100}% ${item.crop.left * 100}%)`,
-          transform: `${style.transform ?? ''} scale(${1 / Math.max(1 - item.crop.left - item.crop.right, 0.01)}, ${1 / Math.max(1 - item.crop.top - item.crop.bottom, 0.01)})`,
+          position: 'absolute',
+          width: percent(1 / visibleWidth),
+          height: percent(1 / visibleHeight),
+          left: percent(-left / visibleWidth),
+          top: percent(-top / visibleHeight),
         }
       : {};
 
@@ -53,11 +61,26 @@ export function ImageContent({ item, context }: { item: ImageItem; context: Rend
       style={{
         ...border,
         overflow: 'hidden',
+        position: 'relative',
         background: item.recolor ? resolveColor(item.recolor, setup) : undefined,
       }}
     >
       {url ? (
-        <img src={url} alt={asset?.meta.name ?? ''} style={{ ...style, ...cropped }} />
+        // Spiegeln am Rahmen, nicht am vergrößerten Bild: So bleibt der Ausschnitt gleich.
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            ...(item.flip.horizontal || item.flip.vertical
+              ? {
+                  transform: `scale(${item.flip.horizontal ? -1 : 1}, ${item.flip.vertical ? -1 : 1})`,
+                }
+              : {}),
+          }}
+        >
+          <img src={url} alt={asset?.meta.name ?? ''} style={{ ...style, ...cropped }} />
+        </div>
       ) : (
         <span className="ab-image-missing">Bild fehlt</span>
       )}

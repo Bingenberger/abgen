@@ -13,6 +13,7 @@ import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
 import { assetRoutes } from './routes/assets.js';
 import { imageSearchRoutes } from './routes/imageSearch.js';
+import { phoneUploadRoutes } from './routes/phoneUploads.js';
 import { dictionaryRoutes } from './routes/dictionary.js';
 import { userRoutes } from './routes/users.js';
 import { printRoutes } from './routes/print.js';
@@ -158,6 +159,7 @@ export async function buildApp({
   await app.register(documentRoutes({ storage }));
   await app.register(assetRoutes({ storage }));
   await app.register(imageSearchRoutes({ storage, config }));
+  await app.register(phoneUploadRoutes({ storage }));
   await app.register(dictionaryRoutes({ storage }));
   await app.register(userRoutes({ storage }));
   await app.register(printRoutes({ storage, config, ...(renderPdf ? { renderPdf } : {}) }));

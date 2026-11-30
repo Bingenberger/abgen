@@ -247,7 +247,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
   }
   const upgraded = (doc: unknown) => migrate(doc).document as WorksheetDocument;
 
-  it('entfernt Vorlesen- und Link-Felder samt Verweisen', () => {
+  it('entfernt nie gedruckte Vorlesen- und Link-Felder samt Verweisen', () => {
     const doc = upgraded(
       v2(
         [
@@ -258,7 +258,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
             type: 'audio',
             speechText: 'Hallo',
             lang: 'de',
-            invisible: false,
+            invisible: true,
             groupId: 'g1',
           },
           {
@@ -267,6 +267,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
             type: 'link',
             url: 'https://example.org',
             security: 'open',
+            hidden: { paper: true },
             groupId: 'g2',
           },
           shape('s2', { groupId: 'g2' }),
@@ -277,7 +278,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
             type: 'audio',
             speechText: 'Nur ich',
             lang: 'de',
-            invisible: false,
+            invisible: true,
             groupId: 'g3',
           },
         ],
@@ -296,7 +297,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
     expect(checkReferences(doc)).toEqual([]);
   });
 
-  it('löscht eine Gruppe, die nur aus digitalen Feldern bestand', () => {
+  it('löscht eine Gruppe, die nur aus entfernten Feldern bestand', () => {
     const doc = upgraded(
       v2(
         [
@@ -306,7 +307,7 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
             type: 'audio',
             speechText: 'x',
             lang: 'de',
-            invisible: false,
+            invisible: true,
             groupId: 'g1',
           },
         ],
@@ -345,5 +346,72 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
     expect(result.steps).toEqual(['2→3']);
     expect((result.document as WorksheetDocument).schemaVersion).toBe(3);
     expect(documentSchema.safeParse(result.document).success).toBe(true);
+  });
+});
+
+describe('Migration 2→3: Gedrucktes bleibt (Gutachten 1)', () => {
+  const base = { x: 10, y: 10, width: 60, height: 10, rotation: 0, locked: false };
+  function upgrade(items: Record<string, unknown>[]) {
+    const document = structuredClone(createDocument({ seed: 1, now: new Date(0) })) as Record<
+      string,
+      unknown
+    > & { pages: Record<string, unknown>[] };
+    document.schemaVersion = 2;
+    document.pages[0]!.items = items;
+    const doc = migrate(document).document as WorksheetDocument;
+    expect(documentSchema.safeParse(doc).success).toBe(true);
+    return doc.pages[0]!.items;
+  }
+
+  it('macht aus einem Link-Feld ein Textfeld mit unterstrichener Beschriftung', () => {
+    const [text] = upgrade([
+      {
+        ...base,
+        id: 'k1',
+        type: 'link',
+        url: 'https://example.org/video',
+        label: 'Erklärvideo',
+        security: 'open',
+        groupId: undefined,
+      },
+    ]) as TextItem[];
+    expect(text).toMatchObject({ id: 'k1', type: 'text', x: 10, y: 10, width: 60, height: 10 });
+    expect(richTextToPlain(text!.content)).toBe('Erklärvideo');
+    const marks = (text!.content.content[0] as { content: { marks?: { type: string }[] }[] })
+      .content[0]!.marks!;
+    expect(marks.map((mark) => mark.type)).toEqual(expect.arrayContaining(['underline', 'color']));
+  });
+
+  it('nimmt ohne Beschriftung die Adresse', () => {
+    const [text] = upgrade([
+      { ...base, id: 'k1', type: 'link', url: 'https://example.org', security: 'open' },
+    ]) as TextItem[];
+    expect(richTextToPlain(text!.content)).toBe('https://example.org');
+  });
+
+  it('macht aus einem sichtbaren Vorlese-Feld ein Textfeld mit ▶ und Vorlesetext', () => {
+    const [text] = upgrade([
+      { ...base, id: 'a1', type: 'audio', speechText: 'Lies vor.', lang: 'de', invisible: false },
+    ]) as TextItem[];
+    expect(text!.type).toBe('text');
+    expect(richTextToPlain(text!.content)).toBe('▶ Lies vor.');
+  });
+
+  it('entfernt nur, was nie gedruckt wurde (unsichtbar, ohne Text, auf Papier ausgeblendet)', () => {
+    const items = upgrade([
+      { ...base, id: 'a1', type: 'audio', speechText: 'x', lang: 'de', invisible: true },
+      { ...base, id: 'a2', type: 'audio', soundAssetId: 'snd', lang: 'de', invisible: false },
+      {
+        ...base,
+        id: 'k1',
+        type: 'link',
+        url: 'https://example.org',
+        security: 'open',
+        hidden: { paper: true },
+      },
+    ]);
+    // Ein Vorlese-Feld nur mit Ton druckte „▶“: das bleibt als Text erhalten.
+    expect(items.map((item) => item.id)).toEqual(['a2']);
+    expect(richTextToPlain((items[0] as TextItem).content)).toBe('▶');
   });
 });

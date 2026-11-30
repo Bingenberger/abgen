@@ -6,6 +6,7 @@ import {
   createDocument,
   CURRENT_SCHEMA_VERSION,
   emptyRichText,
+  parseDocument,
   writeCollaborativeDocument,
   type WorksheetDocument,
 } from '@abgen/model';
@@ -99,5 +100,53 @@ describe('Gespeicherte Dokumente im alten Format', () => {
     const body = snapshotBody(Y.encodeStateAsUpdate(doc));
     expect(body?.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(body?.pages[0]!.items.some((item) => item.id === 'l1-text')).toBe(true);
+  });
+});
+
+describe('Gespeicherte Dokumente der Version 2 mit digitalen Feldern', () => {
+  function versionTwo(): WorksheetDocument {
+    const document = structuredClone(createDocument({ seed: 5, now: new Date(0) })) as unknown as {
+      schemaVersion: number;
+      groups: Record<string, unknown>;
+      pages: { items: unknown[] }[];
+    };
+    document.schemaVersion = 2;
+    const base = { x: 0, y: 10, width: 60, height: 10, rotation: 0, locked: false };
+    document.pages[0]!.items = [
+      {
+        ...base,
+        id: 'a1',
+        type: 'audio',
+        speechText: 'Lies vor.',
+        lang: 'de',
+        invisible: false,
+        groupId: 'g1',
+      },
+      {
+        ...base,
+        id: 'k1',
+        type: 'link',
+        url: 'https://example.org',
+        label: 'Video',
+        security: 'open',
+        groupId: 'g1',
+      },
+      { ...base, id: 'a2', type: 'audio', speechText: 'leise', lang: 'de', invisible: true },
+    ];
+    document.groups = { g1: { id: 'g1', memberIds: ['a1', 'k1'] } };
+    return document as unknown as WorksheetDocument;
+  }
+
+  it('liefert sie gültig in der aktuellen Version mit dem gedruckten Inhalt als Text', async () => {
+    const record = await storage.documents.create(ownerId, versionTwo());
+    const response = await get(`/api/documents/${record.id}`);
+    expect(response.statusCode).toBe(200);
+    const { document } = response.json() as { document: WorksheetDocument };
+    expect(document.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
+    expect(() => parseDocument(document)).not.toThrow();
+    expect(document.pages[0]!.items.map((item) => [item.id, item.type])).toEqual([
+      ['a1', 'text'],
+      ['k1', 'text'],
+    ]);
   });
 });

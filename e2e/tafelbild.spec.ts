@@ -134,6 +134,31 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await expect(dialog).not.toContainText('Rückmeldung');
   });
 
+  test('„Tafelbild öffnen“ öffnet das Fenster sofort, auch wenn das Speichern dauert', async ({
+    page,
+  }) => {
+    await signInWithDocument(page);
+    await page.keyboard.press('Control+s');
+    await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
+    await page.getByLabel('Titel').fill('Langsam gespeichert');
+
+    // Speichern anhalten: Popup-Blocker erlauben ein Fenster nur direkt im Klick.
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/api/documents/*', async (route) => {
+      if (route.request().method() === 'PUT') await held;
+      await route.continue();
+    });
+
+    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    const opened = page.context().waitForEvent('page', { timeout: 3_000 });
+    await page.getByRole('menuitem', { name: 'Tafelbild öffnen' }).click();
+    const board = await opened;
+    release();
+    await expect(board).toHaveURL(/\/board\//);
+    await expect(board.getByTestId('tafelbild')).toBeVisible();
+  });
+
   test('„Tafelbild öffnen“ im Datei-Menü öffnet das Tafelbild', async ({ page }) => {
     await signInWithDocument(page);
     await page.keyboard.press('Control+s');

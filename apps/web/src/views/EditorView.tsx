@@ -106,10 +106,17 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             openPrint: () => setPrintOpen(true),
             openShare: () => setShareOpen(true),
             openBoard: () => {
-              // Vorher speichern, damit die Tafel den aktuellen Stand zeigt.
+              // Das Fenster gleich im Klick öffnen (sonst greift der Popup-Blocker) und
+              // erst nach dem Speichern auf das Tafelbild lenken: Es zeigt den aktuellen Stand.
+              const url = `/board/${remoteId}`;
+              const target = window.open('', '_blank');
+              if (target) target.opener = null;
               void (onSave?.() ?? Promise.resolve())
                 .catch(() => undefined)
-                .then(() => window.open(`/board/${remoteId}`, '_blank', 'noopener'));
+                .then(() => {
+                  if (target) target.location.href = url;
+                  else window.open(url, '_blank', 'noopener');
+                });
             },
           }
         : {}),

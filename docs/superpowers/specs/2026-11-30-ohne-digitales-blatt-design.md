@@ -14,7 +14,8 @@ abgen wird ein Werkzeug für gedrucktes Arbeitsmaterial. Interaktive Arbeitsblä
   Abgaben, Rückmeldeübersicht, Spielcodes im Teilen-Dialog, Offline-Betrieb, die Server-
   Routen `/api/play…` und die Antwortauswertung (`targets.ts`: `solutionTargets`,
   `evaluateAnswers`), soweit nur der Spieler sie nutzt.
-- Aus dem Datenmodell (Schemaversion 3): Feldtypen `audio` („Vorlesen“) und `link`,
+- Aus dem Datenmodell (Schemaversion 3): Feldtypen `audio` („Vorlesen“) und `link` (ihr
+  gedruckter Inhalt wird zu Textfeldern),
   `hidden.digital`, `page.digital`, Ausgabe `setup.output: "digital"` (wird `"paper"`).
   Alte Dokumente werden beim Lesen umgewandelt (Migration 2→3).
 - Der Service Worker des Spielers wird durch einen ersetzt, der sich abmeldet und seine
@@ -31,8 +32,10 @@ abgen wird ein Werkzeug für gedrucktes Arbeitsmaterial. Interaktive Arbeitsblä
 
 ## Anti-Ziele
 
-- Kein gedrucktes Blatt darf sich durch die Umwandlung ändern (Vorlesen und Link erscheinen
-  im Druck ohnehin nicht).
+- Kein gedrucktes Blatt darf sich durch die Umwandlung ändern. Link-Felder druckten ihre
+  Beschriftung bzw. Adresse, Vorlese-Felder „▶ Vorlesetext“ (außer unsichtbar): Diese
+  werden zu Textfeldern mit demselben Inhalt; nur nie Gedrucktes entfällt (Korrektur nach
+  der Gesamtprüfung).
 - Kein Gerät darf nach dem Update in einer alten, zwischengespeicherten App hängen bleiben.
 
 ## Ansätze

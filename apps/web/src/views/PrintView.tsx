@@ -9,6 +9,7 @@ import { variantDocument, variantLabel } from '@abgen/generators';
 import { PageView, pageCss, PRINT_CSS, type RenderMode } from '@abgen/render';
 import { api, ApiError } from '../api/client.js';
 import { assetUrl } from '../api/assets.js';
+import { settlePendingTexts } from '../state/settle.js';
 
 export type PrintVariant = 'worksheet' | 'solution';
 /** „beides“ druckt hinter jedes Arbeitsblatt sein Lösungsblatt. */
@@ -112,7 +113,8 @@ export function PrintView({
   useEffect(() => {
     void api
       .getDocument(documentId, token)
-      .then((result) => setDocument(result.document))
+      // Aus Lineaturen umgewandelte Texte genau einmessen (Schemaversion 2).
+      .then(async (result) => setDocument(await settlePendingTexts(result.document)))
       .catch((cause: unknown) =>
         setError(cause instanceof ApiError ? cause.message : 'Dokument nicht ladbar.'),
       );

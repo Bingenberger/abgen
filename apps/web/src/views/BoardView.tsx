@@ -4,6 +4,7 @@ import { variantDocument } from '@abgen/generators';
 import { FIELD_CSS, FieldContent, PageView, sheetSize } from '@abgen/render';
 import { api, ApiError } from '../api/client.js';
 import { assetUrl } from '../api/assets.js';
+import { settlePendingTexts } from '../state/settle.js';
 
 /**
  * Tafelbild (Phase 7.6): dasselbe Dokument auf dem großen Display. Felder
@@ -42,7 +43,8 @@ export function BoardView({ documentId, token }: BoardViewProps) {
   useEffect(() => {
     void api
       .getDocument(documentId, token)
-      .then((result) => setDocument(result.document))
+      // Aus Lineaturen umgewandelte Texte genau einmessen (Schemaversion 2).
+      .then(async (result) => setDocument(await settlePendingTexts(result.document)))
       .catch((cause: unknown) =>
         setError(cause instanceof ApiError ? cause.message : 'Blatt nicht ladbar.'),
       );

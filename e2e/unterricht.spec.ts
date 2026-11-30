@@ -9,9 +9,15 @@ import { generateTask } from '../packages/generators/src/index.js';
 import { defaultTaskConfig, defaultTaskSize, TASK_KINDS } from '../apps/web/src/state/factories.js';
 import { API_HEADERS, createDocumentViaApi, signIn, uploadTestImage } from './helpers.js';
 
-test('Leere und beschriebene Lineaturen bleiben beim Laden und Zoomen stabil', async ({ page }) => {
+test('Umgewandelte beschriebene Lineaturen sitzen beim Laden und Zoomen auf der Grundlinie', async ({
+  page,
+}) => {
   await signIn(page);
-  const document = createDocument({ seed: 4711 });
+  // Altes Format (Schemaversion 1): Lineatur mit eigenem Text.
+  const document = createDocument({ seed: 4711 }) as unknown as Record<string, unknown> & {
+    pages: { items: unknown[] }[];
+  };
+  document.schemaVersion = 1;
   document.pages[0]!.items = ['Mama', ''].map((text, index) => ({
     id: index === 0 ? 'filled' : 'empty',
     type: 'linedText' as const,
@@ -33,26 +39,27 @@ test('Leere und beschriebene Lineaturen bleiben beim Laden und Zoomen stabil', a
   await page.goto('/');
   await expect(page.getByTestId('zoom')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+  // Der Text liegt jetzt in einem eigenen Textfeld über der Lineatur.
+  await expect(page.locator('[data-item-id="filled-text"]')).toContainText('Mama');
+  await expect(page.locator('[data-item-id="empty-text"]')).toHaveCount(0);
   const distance = () =>
-    page.locator('[data-item-id="filled"]').evaluate((item) => {
-      const paragraph = item.querySelector('.ab-paragraph')!;
+    page.evaluate(() => {
+      const paragraph = document.querySelector('[data-item-id="filled-text"] .ab-paragraph')!;
       const probe = document.createElement('span');
       probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
       paragraph.prepend(probe);
-      const baseline = item.querySelector('svg line[y1="9"]')!.getBoundingClientRect().top;
+      const baseline = document
+        .querySelector('[data-item-id="filled"] svg line[y1="9"]')!
+        .getBoundingClientRect().top;
       const error = Math.abs(probe.getBoundingClientRect().top - baseline);
       probe.remove();
       return error;
     });
   await expect.poll(distance).toBeLessThan(2);
-  await expect(page.locator('[data-item-id="empty"] .ab-lined-text')).toHaveCount(0);
+  await expect(page.locator('.ab-lined-text')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vergrößern', exact: true }).click();
   await page.getByRole('button', { name: 'Vergrößern', exact: true }).click();
   await expect.poll(distance).toBeLessThan(2);
-  const overflow = await page
-    .locator('.ab-lined')
-    .evaluateAll((fields) => fields.map((field) => field.scrollHeight));
-  expect(overflow.every((height) => height < 500)).toBe(true);
 });
 
 test('Unterrichtsvorlagen sind ohne Überlagerung und Beschnitt druckbar', async ({

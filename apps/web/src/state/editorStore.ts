@@ -1,4 +1,4 @@
-import { applyPatches, enablePatches, produceWithPatches, type Patch } from 'immer';
+import { applyPatches, enablePatches, produce, produceWithPatches, type Patch } from 'immer';
 import { create } from 'zustand';
 import { createDocument, type Item, type Page, type WorksheetDocument } from '@abgen/model';
 
@@ -28,6 +28,11 @@ export interface EditorState {
     recipe: (draft: WorksheetDocument) => void,
     options?: { coalesceKey?: string },
   ): void;
+  /**
+   * Abgeleitete Anpassung ohne Schritt in der Historie (z. B. „Höhe folgt dem
+   * Inhalt“): Sie folgt aus dem Inhalt und ist keine eigene Handlung.
+   */
+  applyDerived(recipe: (draft: WorksheetDocument) => void): void;
   undo(): void;
   redo(): void;
   /**
@@ -82,6 +87,12 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     }
 
     set({ document: next, past, future: [], dirty: true });
+  },
+
+  applyDerived: (recipe) => {
+    const current = get().document;
+    const next = produce(current, recipe);
+    if (next !== current) set({ document: next, dirty: true });
   },
 
   undo: () => {

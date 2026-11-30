@@ -104,6 +104,18 @@ Das Dokument liegt zusätzlich als Yjs-Dokument vor: `items` (Feld-ID → JSON),
 Dokument zusammen. Der Server ist nur Vermittlung und Kurzzeitgedächtnis; gespeichert wird
 über das normale Autosave.
 
+## Schemaversionen und Migration
+
+`packages/model/src/migrate.ts` hebt Dokumente schrittweise auf `CURRENT_SCHEMA_VERSION`
+(`MIGRATIONS[n]`: Version n → n + 1). Der Server migriert beim Speichern (`parseBody`) und
+beim Lesen (`storedDocument` in den Repositories, `snapshotBody` für den gemeinsamen
+Stand); der Editor zusätzlich gemeinsame Stände aus Yjs.
+
+- **1 → 2 (Lineatur ohne Text):** Eine beschriebene Lineatur wird zu Lineatur plus
+  Textfeld `<id>-text`. Die Migration schätzt die erste Grundlinie und setzt
+  `pendingLineatureFit`; Editor, Druckansicht und Tafelbild messen sie mit der echten
+  Schrift nach (`apps/web/src/state/settle.ts`).
+
 ## Austauschformat `.ablatt`
 
 Ein ZIP mit `manifest.json` (Format, Version, Titel), `document.json` (das Dokument nach

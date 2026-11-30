@@ -1,6 +1,8 @@
 import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  API_HEADERS,
+  createDocumentViaApi,
   dragBy,
   insertFromToolbar,
   insertTool,
@@ -8,6 +10,7 @@ import {
   readShape,
   setShape,
   signInWithDocument,
+  testDocument,
 } from './helpers.js';
 
 /** Phase 2: Grundfelder, Seitenrahmen und Seiteneinrichtung. */
@@ -250,6 +253,98 @@ test.describe('Text-Ablauf', () => {
     await dragBy(page, 1, 0, 53);
     const y = (await readShape(page)).y;
     expect(y).toBeCloseTo(63, 0);
+  });
+});
+
+test.describe('Lineatur ohne Text', () => {
+  test('Doppelklick auf eine Lineatur öffnet keinen Texteditor', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await page.locator('.item-linedText').dblclick();
+    await expect(page.locator('.ProseMirror')).toHaveCount(0);
+  });
+
+  test('Text fährt beim Ziehen der Lineatur mit', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'X', 10);
+    await setShape(page, 'Y', 60);
+    await setShape(page, 'Höhe', 48);
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type('Haus');
+    await page.keyboard.press('Escape');
+    await page.locator('.item-text').click();
+    await setShape(page, 'X', 30);
+    await setShape(page, 'Y', 62);
+    const before = await readShape(page);
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+
+    // Die Lineatur am linken Ende greifen (dort liegt kein Text; rechts verdecken auf
+    // Tablets Bedienleisten das Blatt) und 20 mm nach unten ziehen.
+    const lined = (await page.locator('.item-linedText').boundingBox())!;
+    const grab = { x: lined.x + 6, y: lined.y + lined.height / 2 };
+    await page.mouse.move(grab.x, grab.y);
+    await page.mouse.down();
+    await page.mouse.move(grab.x, grab.y + 20 * PX_PER_MM, { steps: 8 });
+    await page.mouse.up();
+
+    await page.locator('.item-text').click();
+    const after = await readShape(page);
+    expect(after.y - before.y).toBeCloseTo(20, 0);
+    expect(after.x).toBeCloseTo(before.x, 0);
+  });
+
+  test('wandelt ein altes Blatt mit Lineatur-Text um', async ({ page }) => {
+    const document = testDocument([
+      {
+        id: 'alt',
+        type: 'linedText',
+        x: 0,
+        y: 40,
+        width: 170,
+        height: 36,
+        rotation: 0,
+        locked: false,
+        grade: 1,
+        lineHeightPercent: 100,
+        ratio: '1:1:1',
+        highlightMainRow: false,
+        content: {
+          type: 'doc',
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Mama' }] }],
+        },
+        effects: [],
+      },
+    ]);
+    const id = await createDocumentViaApi(page, document);
+    await page.evaluate((value) => localStorage.setItem('abgen.lastDocument', value), id);
+    await page.goto('/');
+    await expect(page.locator('[data-item-id="alt-text"]')).toContainText('Mama');
+    await expect(page.getByRole('button', { name: 'Rückgängig', exact: true })).toBeDisabled();
+
+    // Grundlinie der Schrift auf einer Grundlinie der Lineatur (1:1:1 → dritte Linie je Zeile).
+    const gap = await page.evaluate(() => {
+      const paragraph = document.querySelector('[data-item-id="alt-text"] .ab-paragraph')!;
+      const probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0';
+      paragraph.prepend(probe);
+      const top = probe.getBoundingClientRect().top;
+      probe.remove();
+      const lines = [...document.querySelectorAll('[data-item-id="alt"] svg line')]
+        .filter((_, index) => index % 4 === 2)
+        .map((line) => line.getBoundingClientRect().top + line.getBoundingClientRect().height / 2);
+      return Math.min(...lines.map((line) => Math.abs(line - top)));
+    });
+    expect(gap).toBeLessThan(0.4 * PX_PER_MM);
+
+    // Die eingemessene Lage wird gespeichert – auch der Druck hat sie dann.
+    await expect(page.getByTestId('save-state')).toHaveText(/Gespeichert/, { timeout: 15_000 });
+    const stored = await page.request.get(`/api/documents/${id}`, { headers: API_HEADERS });
+    const body = (await stored.json()) as {
+      document: { pages: { items: { id: string; pendingLineatureFit?: boolean }[] }[] };
+    };
+    const text = body.document.pages[0]!.items.find((item) => item.id === 'alt-text')!;
+    expect(text.pendingLineatureFit).toBeUndefined();
   });
 });
 

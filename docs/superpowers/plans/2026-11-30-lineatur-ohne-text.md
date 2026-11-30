@@ -32,11 +32,13 @@
 ### Task 1: Modell – Geometrie ins Modell, Schema 2, Migration 1→2
 
 **Files:**
+
 - Create: `packages/model/src/lineature.ts`, `packages/model/src/lineature.test.ts`
 - Modify: `packages/model/src/items.ts` (linedText ohne Text, `pendingLineatureFit` am Textfeld), `packages/model/src/document.ts` (`CURRENT_SCHEMA_VERSION = 2`), `packages/model/src/migrate.ts`, `packages/model/src/validate.ts:123` (Textfluss nur in `text`/`bubble`), `packages/model/src/starters.ts`, `packages/model/src/example.ts`, `packages/model/src/index.ts`, `docs/ARBEITSAUFTRAG.md:400`
 - Test: `packages/model/src/migrate.test.ts`
 
 **Interfaces:**
+
 - Produces (in `@abgen/model`):
   - `GRADE_ROW_HEIGHT: Record<Grade, Mm>` (1:12, 2:10, 3:8, 4:6)
   - `interface LineatureRow { top; ascender; xHeight; baseline; descender; height }`, `interface LineatureGeometry { rows; rowHeight; zones: [number, number, number] }`
@@ -62,10 +64,12 @@
 ### Task 2: Server – Dokumente beim Lesen anheben
 
 **Files:**
+
 - Modify: `apps/server/src/repositories/postgres.ts` (Zeilen mit `row.body as WorksheetDocument` und `snapshotBody`), `apps/server/src/repositories/memory.ts:112,250`, `apps/server/src/platform/collab-state.ts` (`snapshotBody`)
 - Test: `apps/server/src/documents.test.ts`
 
 **Interfaces:**
+
 - Consumes: `upgradeDocument(raw: unknown): unknown` (Task 1)
 - Produces: alle Repository-Lesewege (`get`, Revisionen, Vorlagen, Schulbibliothek, Freigaben, Vorschaubild) liefern Version-2-Dokumente.
 
@@ -78,9 +82,11 @@
 ### Task 3: Darstellung – Lineatur zeichnet nur Linien
 
 **Files:**
+
 - Modify: `packages/render/src/fields/lineature.tsx` (Text, `useBaselineOffset`, Schrift-Option entfernen; Geometrie aus `@abgen/model` re-exportieren), `packages/render/src/lineatureSnap.ts` (`lineatureTargets` ohne `item.fontSize`, `lineHeightForRow` re-exportieren), `packages/render/src/fields/text.tsx` (`textBoxStyle` nur `TextItem | BubbleItem`), `packages/render/src/fields/placeholder.tsx`, `packages/render/src/fields/fields.test.tsx`, `packages/render/src/lineatureSnap.test.ts`
 
 **Interfaces:**
+
 - Consumes: Geometrie-API aus Task 1.
 - Produces: `LinedTextContent({ item, context })` zeichnet nur SVG; `lineatureTargets(items, exclude?)` (Parameter `defaultFontSize` entfällt).
 
@@ -93,6 +99,7 @@
 ### Task 4: Editor – kein Schreiben mehr in Lineaturen
 
 **Files:**
+
 - Modify: `apps/web/src/components/Canvas.tsx` (Bearbeiten nur `text`/`bubble`/`task`), `apps/web/src/components/TextEditor.tsx` (`EditableTextItem = TextItem | BubbleItem`), `apps/web/src/commands/commands.ts` (`writableSelection`), `apps/web/src/hooks/useCanvasInteraction.ts` (`WRITABLE`), `apps/web/src/components/SpellcheckPanel.tsx`, `apps/web/src/components/PropertiesPanel.tsx:172`, `apps/web/src/components/properties/fields.tsx` (Lineatur-Panel ohne Text-Abschnitt, Linienverhältnis ohne „nach Schriftgröße“), `apps/web/src/hooks/useAutoHeight.ts`, `apps/web/src/state/actions.ts` (`setItemContent`, `replaceWord`), `apps/web/src/state/factories.ts`, `apps/web/src/state/items.ts` (`baselineOf` für Lineatur = erste Schreiblinie aus der Geometrie), Textfluss-Auswahl („Textfluss weiter in“) ohne Lineaturen
 - Test: `apps/web/src/state/textFlow.test.ts`, `apps/web/src/state/actions.test.ts`
 
@@ -105,11 +112,13 @@
 ### Task 5: Editor – umgewandelte Textfelder genau einmessen
 
 **Files:**
+
 - Create: `apps/web/src/state/settle.ts`
 - Modify: `apps/web/src/App.tsx` (`openDocument`), `apps/web/src/state/collab.ts` (beide `load(...)`-Stellen), `apps/web/src/text/baseline.ts` (Schrift vor dem Messen laden)
 - Test: `apps/web/src/state/settle.test.ts`
 
 **Interfaces:**
+
 - Consumes: `snapTextToLineature`, `lineatureTargets` (Task 3), `baselineOffsetFor` (`apps/web/src/text/baseline.ts`)
 - Produces: `settlePendingTexts(document: WorksheetDocument): Promise<WorksheetDocument>` – lädt je betroffener Schrift `document.fonts.load(...)`, setzt `y`/`fontSize`/`lineHeightPercent` aus dem Einrasten, entfernt `pendingLineatureFit`; gibt dasselbe Objekt zurück, wenn nichts zu tun ist. Läuft **vor** `useEditorStore.load(...)`, also ohne Undo-Eintrag.
 
@@ -122,10 +131,12 @@
 ### Task 6: Editor – Textfelder fahren mit der Lineatur mit
 
 **Files:**
+
 - Modify: `apps/web/src/state/items.ts` (neu `ridersOf`), `apps/web/src/hooks/useCanvasInteraction.ts` (Mitfahrer in `startRects` beim Verschieben), `apps/web/src/state/actions.ts` (`moveSelectionBy` nimmt Mitfahrer mit)
 - Test: `apps/web/src/state/actions.test.ts`
 
 **Interfaces:**
+
 - Produces: `ridersOf(items: readonly Item[], movingIds: readonly string[]): string[]` – nicht gesperrte `text`-Felder, die in der Ebenenfolge über einer bewegten Lineatur liegen, nicht selbst bewegt werden und deren Rechteck in der Lineatur liegt (Toleranz 1 mm seitlich, 3 mm oben/unten, wie im Grundschulbuch).
 
 - [ ] **Step 1: Tests:** `nimmt Text auf der Lineatur mit` (Pfeiltaste 5 mm → Text +5 mm); `lässt gesperrten Text liegen`; `bewegt mitgewählten Text nur einmal`; `lässt Text unter der Lineatur (Ebene darunter) liegen`.
@@ -137,6 +148,7 @@
 ### Task 7: E2E, Dokumentation, Gesamtprüfung
 
 **Files:**
+
 - Modify: `e2e/unterricht.spec.ts:12-40`, `e2e/druckansicht.spec.ts:168-191` (Fixtures ohne Lineatur-Text; der beschriebene Fall wird ein Textfeld), `e2e/grundfelder.spec.ts` (neue Tests), `CHANGELOG.md`, `docs/architektur.md` (Absatz Migration)
 - Screenshot `e2e/__screenshots__/druckansicht.spec.ts/lineatur.png` neu aufnehmen.
 

@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Lineatur ohne Text (Schemaversion 2)
+
+- Die Lineatur trägt nur noch Linien; Text darauf ist ein eigenes Textfeld, das auf den
+  Schreiblinien einrastet. Schrift, Effekte, Rechtschreibung und Textfluss gehören zum
+  Textfeld; das Linienverhältnis „nach Schriftgröße“ entfällt.
+- Verschiebt man eine Lineatur (Ziehen, Pfeiltasten), fahren die Textfelder darauf mit;
+  gesperrte bleiben liegen.
+- Alte Blätter werden automatisch umgewandelt (Migration 1→2, auch beim Lesen aus
+  Datenbank, Revisionen, Vorlagen und gemeinsamem Bearbeitungsstand): Lineatur mit Text
+  → Lineatur plus Textfeld darüber mit gleicher Schrift und gleichen Zeilen. Editor,
+  Druckansicht und Tafelbild messen solche Texte beim ersten Anzeigen genau auf die
+  Grundlinie ein; der Editor speichert die gemessene Lage einmal nach.
+- „Höhe folgt dem Inhalt“ legt keine Schritte mehr in „Rückgängig“ an.
+
 ### Textfelder wie im Grundschulbuch
 
 - Neue Felder landen in der Mitte des sichtbaren Teils der Seite (auf ganze Millimeter,

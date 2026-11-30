@@ -239,9 +239,7 @@ export function finishTextEditing(id: string, editingKey: string | null): void {
   if (!freshTexts.delete(id)) return;
   const found = findItem(editor().document, id);
   if (!found || found.item.locked || !isEmptyText(found.item)) return;
-  editor().discardTrailing(
-    [`insert-${id}`, `autoheight-${id}`, editingKey].filter((key): key is string => !!key),
-  );
+  editor().discardTrailing([`insert-${id}`, editingKey].filter((key): key is string => !!key));
   if (findItem(editor().document, id)) return;
   const current = selection();
   if (current.ids.includes(id)) {
@@ -399,6 +397,16 @@ export function setItemRect(id: string, rect: Rect, coalesceKey?: string): void 
 }
 
 /** Mehrere Felder in einem Schritt setzen – ein Ziehvorgang = ein Undo-Schritt. */
+/** Höhe eines Feldes anpassen, ohne Schritt in der Historie („Höhe folgt dem Inhalt“). */
+export function setDerivedHeight(id: string, height: number): void {
+  editor().applyDerived((draft) => {
+    for (const page of draft.pages) {
+      const item = page.items.find((candidate) => candidate.id === id);
+      if (item && !item.locked) item.height = round1(height);
+    }
+  });
+}
+
 export function applyRects(
   entries: readonly { id: string; rect?: Rect; rotation?: number }[],
   label: string,

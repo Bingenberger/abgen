@@ -85,3 +85,17 @@ describe('Historie (Phase 1.5)', () => {
     expect(useEditorStore.getState().remoteId).toBe('doc-1');
   });
 });
+
+describe('Abgeleitete Änderungen', () => {
+  it('ändern das Dokument ohne Schritt in „Rückgängig“', () => {
+    const store = useEditorStore.getState();
+    store.load(createDocument({ seed: 1, now: new Date(0) }));
+    useEditorStore.getState().applyDerived((draft) => {
+      draft.meta.title = 'Neu';
+    });
+    const state = useEditorStore.getState();
+    expect(state.document.meta.title).toBe('Neu');
+    expect(state.past).toHaveLength(0);
+    expect(state.dirty).toBe(true);
+  });
+});

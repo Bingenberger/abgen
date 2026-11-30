@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { Item } from '@abgen/model';
 import { pxToMm } from '@abgen/render';
-import { applyRects } from '../state/actions.js';
+import { setDerivedHeight } from '../state/actions.js';
 
 /** Unterschied, ab dem die Höhe nachgezogen wird (mm). */
 const THRESHOLD_MM = 0.3;
@@ -35,20 +35,17 @@ export function useAutoHeight(
     const padding = 'padding' in item && item.padding !== undefined ? item.padding : 1;
 
     const measure = () => {
-      const body = container.querySelector<HTMLElement>('.ab-text-body, .ab-lined-text');
+      const body = container.querySelector<HTMLElement>('.ab-text-body');
       if (!body) return;
       const needed = Math.max(MIN_HEIGHT_MM, pxToMm(body.scrollHeight) + padding * 2);
       if (Math.abs(needed - item.height) <= THRESHOLD_MM) return;
-      applyRects(
-        [{ id: item.id, rect: { x: item.x, y: item.y, width: item.width, height: needed } }],
-        'Höhe anpassen',
-        `autoheight-${item.id}`,
-      );
+      // Ohne Rückgängig-Schritt: Die Höhe folgt nur dem Inhalt.
+      setDerivedHeight(item.id, needed);
     };
 
     measure();
     const observer = new ResizeObserver(measure);
-    const body = container.querySelector<HTMLElement>('.ab-text-body, .ab-lined-text');
+    const body = container.querySelector<HTMLElement>('.ab-text-body');
     if (body) observer.observe(body);
     return () => observer.disconnect();
   }, [active, element, item]);

@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Bildeditor und Fotos vom Smartphone
+
+- Doppelklick auf ein Bild (oder „Bild bearbeiten …“ in den Eigenschaften) öffnet den
+  Bildeditor: Zuschneiden mit Rahmen (Frei, Quadrat, 4:3, 3:4, 16:9), links/rechts drehen,
+  spiegeln, Verpixeln mit dem Pinsel, Balken, Effekte (Arbeitsblatt, Schwarzweiß, Heller,
+  Kontrast u. a.) und Rückgängig. Das Ergebnis wird als neues Bild mit der Lizenz des
+  Ausgangsbildes gespeichert; das Feld merkt sich Original und Schritte, erneutes Bearbeiten
+  beginnt verlustfrei beim Original. Verpixelte Stellen sind im PDF wirklich unkenntlich.
+- Die Zahlenfelder „Zuschnitt in %“ und die Spiegeln-Schalter entfallen.
+- Einseitig zugeschnittene Bilder älterer Blätter verrutschen nicht mehr.
+- Im Reiter „Hochladen“ steht ein QR-Code: Fotos vom Smartphone erscheinen nach wenigen
+  Sekunden im Dialog, die Lizenz wird wie gewohnt bestätigt. Der Link gilt 15 Minuten.
+
 ### Bilder aus ARASAAC, BildWort und der Schulgalerie
 
 - „Bild einfügen“ hat die Reiter Hochladen, ARASAAC, BildWort (symbole.urff.app) und

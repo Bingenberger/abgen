@@ -1048,7 +1048,7 @@ describe('Lösungsfelder und Selbstkontrolle (6.2/6.3)', () => {
   });
 });
 
-describe('QR, Link und Vorlesen (7.4/7.5)', () => {
+describe('QR-Code (7.4)', () => {
   it('zeichnet einen lesbaren QR-Code', () => {
     const matrix = qrMatrix('https://schule.example/play/ABC234');
     expect(matrix.length).toBeGreaterThanOrEqual(21);
@@ -1064,37 +1064,6 @@ describe('QR, Link und Vorlesen (7.4/7.5)', () => {
     } as Item);
     expect(html).toContain('ab-qr');
     expect(html).toContain('<rect');
-  });
-
-  it('zeigt Link und Vorlesetext', () => {
-    const link = markup({
-      ...base,
-      type: 'link',
-      url: 'https://schule.example',
-      label: 'Zur Schule',
-      security: 'confirm',
-    } as Item);
-    expect(link).toContain('Zur Schule');
-    expect(link).toContain('data-security="confirm"');
-
-    const audio = markup({
-      ...base,
-      type: 'audio',
-      speechText: 'Lies vor.',
-      lang: 'de-DE',
-      invisible: false,
-    } as Item);
-    expect(audio).toContain('Lies vor.');
-
-    const invisible = markup({
-      ...base,
-      type: 'audio',
-      speechText: 'Lies vor.',
-      lang: 'de-DE',
-      invisible: true,
-    } as Item);
-    expect(invisible).toContain('ab-audio-invisible');
-    expect(invisible).not.toContain('Lies vor.');
   });
 });
 

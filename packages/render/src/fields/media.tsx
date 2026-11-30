@@ -1,12 +1,8 @@
 import qrcode from 'qrcode-generator';
-import type { AudioItem, LinkItem, QrItem } from '@abgen/model';
+import type { QrItem } from '@abgen/model';
 import { lineWeight, resolveColor, type RenderContext } from '../context.js';
 
-/**
- * QR-Code, Link und Vorlese-Feld (Phase 7.4/7.5). Auf Papier zeigt der
- * QR-Code auf das digitale Blatt; im Player sind Link und Vorlese-Feld
- * anklickbar.
- */
+/** QR-Code zu einer Adresse oder einem Text (Phase 7.4), etwa zu einem Erklärvideo. */
 
 /** Module eines QR-Codes als Matrix aus true/false. */
 export function qrMatrix(content: string): boolean[][] {
@@ -51,39 +47,6 @@ export function QrContent({ item, context }: { item: QrItem; context: RenderCont
             borderColor: resolveColor(item.border.color, context.document.setup),
           }}
         />
-      ) : null}
-    </div>
-  );
-}
-
-export function LinkContent({ item, context }: { item: LinkItem; context: RenderContext }) {
-  const label = item.label ?? item.url;
-  const color = resolveColor('accent', context.document.setup);
-
-  // Auf Papier steht die Adresse; im Player ist das Feld anklickbar.
-  return (
-    <div className="ab-field ab-link" data-security={item.security}>
-      <span style={{ color }}>{label}</span>
-    </div>
-  );
-}
-
-export function AudioContent({ item, context }: { item: AudioItem; context: RenderContext }) {
-  const color = resolveColor('accent', context.document.setup);
-  const invisible = item.invisible && context.mode !== 'edit';
-
-  return (
-    <div
-      className={invisible ? 'ab-field ab-audio ab-audio-invisible' : 'ab-field ab-audio'}
-      data-lang={item.lang}
-    >
-      {invisible ? null : (
-        <span className="ab-audio-icon" style={{ color }} aria-hidden="true">
-          ▶
-        </span>
-      )}
-      {item.speechText && !invisible ? (
-        <span className="ab-audio-text">{item.speechText}</span>
       ) : null}
     </div>
   );

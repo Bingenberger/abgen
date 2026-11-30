@@ -329,16 +329,6 @@ export function ClockField({ item, context }: FieldProps) {
             >
               {text(textCell, context) || '____'}
             </p>
-            {context.mode === 'digital' && !showHands ? (
-              <div className="ab-clock-inputs">
-                <label>
-                  Stunde <span data-slot={hourCell?.slot} />
-                </label>
-                <label>
-                  Minute <span data-slot={minuteCell?.slot} />
-                </label>
-              </div>
-            ) : null}
           </div>
         );
       })}

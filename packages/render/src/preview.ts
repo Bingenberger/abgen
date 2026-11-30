@@ -20,8 +20,6 @@ const ITEM_FILL: Partial<Record<ItemType, string>> = {
   solutionImage: '#f0dcd7',
   selfCheck: '#f0dcd7',
   qr: '#dcdcdc',
-  link: '#dcdcdc',
-  audio: '#dcdcdc',
 };
 
 export interface PreviewOptions {

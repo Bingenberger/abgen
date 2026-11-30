@@ -105,9 +105,6 @@ export function MoneyField({ item, context }: FieldProps) {
             >
               {text(amount, context) || '____'}
             </span>
-            {pay && context.mode === 'digital' ? (
-              <span data-slot={amount?.slot} className="ab-payment-slot" />
-            ) : null}
             <span className="ab-money-pieces">
               {pieces.map((piece) =>
                 piece.role === 'solution' && !showsSolution(context) ? null : (
@@ -164,16 +161,6 @@ export function BaseTenField({ item, context }: FieldProps) {
             <span data-slot={number?.slot} style={{ color: ink(number, context) }}>
               {text(number, context) || '____'}
             </span>
-            {context.mode === 'digital' && number?.role === 'given' ? (
-              <span className="ab-clock-inputs">
-                {(['thousands', 'hundreds', 'tens', 'ones'] as const).map((name, index) => (
-                  <label key={name}>
-                    {['T', 'H', 'Z', 'E'][index]}
-                    <span data-slot={`${row}.${name}`} />
-                  </label>
-                ))}
-              </span>
-            ) : null}
           </p>
         );
       })}
@@ -228,10 +215,7 @@ export function MultipleChoiceField({ item, context }: FieldProps) {
         return (
           <p className="ab-choice-row" key={row}>
             <span className="ab-choice-question">{text(cells.get(`${row}.text`), context)}</span>
-            {context.mode === 'digital' ? (
-              <span data-slot={`${row}.answer`} className="ab-digital-choice-slot" />
-            ) : null}
-            {(context.mode === 'digital' ? [] : options).map((option) => {
+            {options.map((option) => {
               const marked = answer !== '' && String(option.value) === answer;
               return (
                 <span className="ab-choice-option" key={option.slot}>
@@ -271,34 +255,26 @@ export function MatchingField({ item, context }: FieldProps) {
           <li key={cell.slot}>{String(cell.value)}</li>
         ))}
       </ul>
-      {context.mode === 'digital' ? (
-        <div className="ab-matching-answers">
-          {left.map((cell) => (
-            <span key={cell.slot} data-slot={`match${cell.slot.slice(1)}`} />
-          ))}
-        </div>
-      ) : (
-        <svg className="ab-matching-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {showsSolution(context)
-            ? matches.map((match) => {
-                const from = Number(match.slot.replace('match', ''));
-                const to = Number(match.value);
-                return (
-                  <line
-                    key={match.slot}
-                    x1={2}
-                    y1={rowHeight * (from + 0.5)}
-                    x2={98}
-                    y2={rowHeight * (to + 0.5)}
-                    stroke={solutionColor}
-                    strokeWidth={0.8}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                );
-              })
-            : null}
-        </svg>
-      )}
+      <svg className="ab-matching-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {showsSolution(context)
+          ? matches.map((match) => {
+              const from = Number(match.slot.replace('match', ''));
+              const to = Number(match.value);
+              return (
+                <line
+                  key={match.slot}
+                  x1={2}
+                  y1={rowHeight * (from + 0.5)}
+                  x2={98}
+                  y2={rowHeight * (to + 0.5)}
+                  stroke={solutionColor}
+                  strokeWidth={0.8}
+                  vectorEffect="non-scaling-stroke"
+                />
+              );
+            })
+          : null}
+      </svg>
       <ul className="ab-matching-side">
         {right.map((cell) => (
           <li key={cell.slot}>{String(cell.value)}</li>

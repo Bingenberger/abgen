@@ -375,23 +375,6 @@ export function GeoboardField({ item, context }: FieldProps) {
           {text(answer, context) || '____'}
         </p>
       ) : null}
-      {context.mode === 'digital' ? (
-        <div className="ab-clock-inputs">
-          {item.resolved
-            .filter(
-              (cell) =>
-                cell.role === 'solution' &&
-                cell.slot !== 'answer' &&
-                !(item.config.taskType === 'axis' && /^m\d+$/.test(cell.slot)),
-            )
-            .map((cell, index) => (
-              <label key={cell.slot}>
-                {cell.slot === 'axis' ? 'Spiegelachse' : `Punkt ${index + 1} (x,y)`}
-                <span data-slot={cell.slot} />
-              </label>
-            ))}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -14,7 +14,7 @@ import {
  * Ausgabeart: Der Editor zeichnet dasselbe Dokument wie Druck, Lösungsblatt,
  * digitales Blatt und Tafelbild (Anhang A.1, Grundsatz 1).
  */
-export type RenderMode = 'edit' | 'print' | 'solution' | 'digital' | 'board';
+export type RenderMode = 'edit' | 'print' | 'solution' | 'board';
 
 export interface RenderContext {
   document: WorksheetDocument;
@@ -135,7 +135,6 @@ export function lineWeight(weight: number | undefined, setup: PageSetup): Mm {
 export function isVisible(item: Item, mode: RenderMode): boolean {
   if (!item.hidden) return true;
   if (mode === 'board') return !item.hidden.board;
-  if (mode === 'digital') return !item.hidden.digital;
   return !item.hidden.paper;
 }
 

@@ -10,7 +10,7 @@ import { PlaceholderContent } from './placeholder.js';
 import { TaskContent } from './task.js';
 import { LetterCloudContent, WordSearchContent } from './sprache.js';
 import { SelfCheckContent, SolutionImageContent, SolutionTextContent } from './solutions.js';
-import { AudioContent, LinkContent, QrContent } from './media.js';
+import { QrContent } from './media.js';
 import { ChartContent, FormulaContent } from './chart.js';
 import { PictogramContent } from './formats.js';
 
@@ -71,10 +71,6 @@ export function FieldContent({ item, context }: FieldContentProps) {
       return <SelfCheckContent item={item} context={context} />;
     case 'qr':
       return <QrContent item={item} context={context} />;
-    case 'link':
-      return <LinkContent item={item} context={context} />;
-    case 'audio':
-      return <AudioContent item={item} context={context} />;
     case 'chart':
       return <ChartContent item={item} context={context} />;
     case 'formula':

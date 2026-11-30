@@ -138,7 +138,7 @@ export const FIELD_CSS = `
   background: #f6f8fc;
 }
 
-/* --- QR, Link und Vorlesen (Phase 7.4/7.5) --- */
+/* --- QR-Code (Phase 7.4) --- */
 
 .ab-qr {
   position: relative;
@@ -155,31 +155,6 @@ export const FIELD_CSS = `
   position: absolute;
   inset: 0;
   border-style: solid;
-}
-
-.ab-link {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  text-decoration: underline;
-}
-
-.ab-audio {
-  display: flex;
-  align-items: center;
-  gap: 1.5mm;
-  width: 100%;
-  height: 100%;
-}
-
-.ab-audio-invisible {
-  border: 0.3mm dashed transparent;
-}
-
-.ab-audio-icon {
-  font-size: 1.4em;
-  line-height: 1;
 }
 
 /* --- Differenzierung (Phase 8.2) --- */
@@ -965,15 +940,7 @@ export const FIELD_CSS = `
   line-height: 1;
 }
 
-.ab-mode-digital [data-slot] { min-height: 6mm; }
-.ab-digital-choice-slot { display: inline-block; width: 34mm; height: 9mm; }
-.ab-mode-digital .ab-matching { grid-template-columns: 1fr 36mm 1fr; }
-.ab-matching-answers { display: flex; flex-direction: column; justify-content: space-around; }
-.ab-matching-answers span { display: block; width: 34mm; height: 8mm; }
-.ab-payment-slot { display: inline-block; width: 90mm; min-height: 9mm; font-size: 0.6em; }
 .ab-phonics-cell svg { width: 14mm; height: 14mm; flex: none; }
-.ab-clock-inputs { display: flex; gap: 2mm; font-size: 0.65em; }
-.ab-clock-inputs span { display: inline-block; min-width: 12mm; min-height: 7mm; }
 
 .ab-task-box {
   border: 0.3mm solid currentColor;

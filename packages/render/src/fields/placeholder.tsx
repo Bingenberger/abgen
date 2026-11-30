@@ -20,8 +20,6 @@ export const ITEM_TYPE_LABEL: Record<Item['type'], string> = {
   selfCheck: 'Selbstkontrolle',
   wordSearch: 'Wortsuchrätsel',
   letterCloud: 'Schüttelwort',
-  audio: 'Vorlesen',
-  link: 'Link',
   pictogram: 'Piktogramm',
 };
 

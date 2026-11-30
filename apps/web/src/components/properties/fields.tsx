@@ -274,6 +274,17 @@ function LineatureProperties({ items }: { items: LinedTextItem[] }) {
           set('writingHouse', (value ?? undefined) as LinedTextItem['writingHouse'])
         }
       />
+      {items.some((item) => item.writingHouse) ? (
+        <Select
+          label="Haus-Farbe"
+          value={common(items.map((item) => item.writingHouseStyle ?? 'color'))}
+          options={[
+            { value: 'color', label: 'bunt' },
+            { value: 'mono', label: 'schwarz-weiß' },
+          ]}
+          onChange={(value) => set('writingHouseStyle', value === 'mono' ? 'mono' : undefined)}
+        />
+      ) : null}
     </>
   );
 }

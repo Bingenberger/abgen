@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeftIcon,
   ArrowCounterClockwiseIcon,
@@ -14,7 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import { openPrintPreview } from '../api/printPreview.js';
 import { FieldCatalog, type CatalogType } from '../components/choices/FieldCatalog.js';
-import { insertItem } from '../state/actions.js';
+import { insertItem, watchTextEditing } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
 import { Canvas } from '../components/Canvas.js';
 import { RevisionDialog } from '../components/RevisionDialog.js';
@@ -65,12 +65,17 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [libraryOpen, setLibraryOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
-  const document_ = useEditorStore((state) => state.document);
-  const title = document_.meta.title;
+  // Nur das abonnieren, was hier gebraucht wird: Beim Tippen ändert sich das
+  // Dokument mit jedem Zeichen, die Oberfläche drumherum aber nicht.
+  const title = useEditorStore((state) => state.document.meta.title);
+  const pageCount = useEditorStore((state) => state.document.pages.length);
   const setTitle = useEditorStore((state) => state.apply);
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const selectedCount = useSelectionStore((state) => state.ids.length);
+
+  // Leere Textfelder verschwinden, sobald man aufhört zu schreiben.
+  useEffect(() => watchTextEditing(), []);
 
   const context = useMemo(
     () => ({
@@ -218,7 +223,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
           />
           <div className="canvas-controls">
             <span>
-              {document_.pages.length} {document_.pages.length === 1 ? 'Seite' : 'Seiten'}
+              {pageCount} {pageCount === 1 ? 'Seite' : 'Seiten'}
             </span>
             <div className="zoom-controls">
               <button
@@ -246,7 +251,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
                 className="icon-button"
                 aria-label="Seite einpassen"
                 title="Seite einpassen"
-                onClick={() => fitPage(document_.setup)}
+                onClick={() => fitPage(useEditorStore.getState().document.setup)}
               >
                 <CornersOutIcon size={18} aria-hidden="true" />
               </button>
@@ -291,7 +296,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       />
       <TemplateDialog
         open={templateOpen}
-        document={document_}
+        document={useEditorStore.getState().document}
         onClose={() => setTemplateOpen(false)}
       />
       <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />

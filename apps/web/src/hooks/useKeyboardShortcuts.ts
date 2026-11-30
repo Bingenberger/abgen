@@ -2,7 +2,12 @@ import { useEffect, useRef } from 'react';
 import { arrowStep } from '@abgen/render';
 import { COMMANDS, readCommandContext, type CommandContext } from '../commands/commands.js';
 import { matchesShortcut } from '../commands/shortcuts.js';
-import { moveSelectionBy } from '../state/actions.js';
+import {
+  clipboardSize,
+  insertPlainText,
+  moveSelectionBy,
+  pasteClipboard,
+} from '../state/actions.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 
 const NUDGE: Record<string, { x: number; y: number }> = {
@@ -19,6 +24,15 @@ function isTextEntry(target: EventTarget | null): boolean {
     ['input', 'textarea', 'select'].includes(target.tagName.toLowerCase())
   );
 }
+
+/**
+ * Steht in der Zwischenablage des Geräts, nachdem Felder kopiert wurden:
+ * „Einfügen“ nimmt dann die Felder des Editors statt eines Textes.
+ */
+export const CLIPBOARD_MARKER = 'abgen:felder';
+
+/** Wartezeit auf das Einfügen-Ereignis des Browsers, bevor die Felder kommen. */
+const PASTE_FALLBACK_MS = 120;
 
 export interface KeyboardOptions extends Partial<CommandContext> {
   /** Felder unter dem Zeiger – für Tab zwischen überlappenden Feldern. */
@@ -37,11 +51,29 @@ export function useKeyboardShortcuts(options: KeyboardOptions = {}): void {
   current.current = options;
 
   useEffect(() => {
+    let pendingPaste: number | null = null;
+    let markClipboard = false;
+    const cancelPending = () => {
+      if (pendingPaste !== null) window.clearTimeout(pendingPaste);
+      pendingPaste = null;
+    };
+    const ignored = (target: EventTarget | null) =>
+      isTextEntry(target) || !!document.querySelector('dialog[open]');
+
     const handler = (event: KeyboardEvent) => {
       const textEntry = isTextEntry(event.target);
       if (textEntry && event.key !== 'Escape') return;
       // Ein geöffneter Dialog bringt seine eigene Tastaturbedienung mit.
       if (document.querySelector('dialog[open]')) return;
+      // Die Eingabetaste gehört einem fokussierten Knopf, Link o. Ä.
+      if (
+        event.key === 'Enter' &&
+        event.target instanceof HTMLElement &&
+        event.target !== document.body &&
+        !event.target.closest('.canvas')
+      ) {
+        return;
+      }
 
       const context = readCommandContext(current.current);
 
@@ -68,15 +100,64 @@ export function useKeyboardShortcuts(options: KeyboardOptions = {}): void {
           (entry): entry is string => !!entry,
         );
         if (!shortcuts.some((shortcut) => matchesShortcut(event, shortcut))) continue;
+        // Einfügen entscheidet das Einfügen-Ereignis (Text aus einer anderen App
+        // oder Felder des Editors). Bleibt es aus, kommen die Felder trotzdem.
+        if (command.id === 'edit.paste') {
+          cancelPending();
+          if (clipboardSize() > 0) {
+            pendingPaste = window.setTimeout(() => {
+              pendingPaste = null;
+              pasteClipboard();
+            }, PASTE_FALLBACK_MS);
+          }
+          return;
+        }
         // Nicht verfügbare Befehle überlassen die Taste dem Browser.
         if (!command.enabled(context)) return;
+        // Kopieren und Ausschneiden: Das Ereignis des Browsers folgt und
+        // markiert die Zwischenablage des Geräts.
+        if (command.id === 'edit.copy' || command.id === 'edit.cut') {
+          markClipboard = true;
+          command.run(context);
+          return;
+        }
         event.preventDefault();
         command.run(context);
         return;
       }
     };
 
+    const onCopy = (event: ClipboardEvent) => {
+      if (!markClipboard || ignored(event.target)) return;
+      markClipboard = false;
+      event.clipboardData?.setData('text/plain', CLIPBOARD_MARKER);
+      event.preventDefault();
+    };
+
+    const onPaste = (event: ClipboardEvent) => {
+      if (ignored(event.target)) return;
+      cancelPending();
+      const text = event.clipboardData?.getData('text/plain') ?? '';
+      if (text && text !== CLIPBOARD_MARKER) {
+        if (insertPlainText(text)) event.preventDefault();
+        return;
+      }
+      if (clipboardSize() > 0) {
+        event.preventDefault();
+        pasteClipboard();
+      }
+    };
+
     window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener('copy', onCopy);
+    window.addEventListener('cut', onCopy);
+    window.addEventListener('paste', onPaste);
+    return () => {
+      cancelPending();
+      window.removeEventListener('keydown', handler);
+      window.removeEventListener('copy', onCopy);
+      window.removeEventListener('cut', onCopy);
+      window.removeEventListener('paste', onPaste);
+    };
   }, []);
 }

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Item } from '@abgen/model';
 import { FieldContent, itemStyle, LEVEL_MARK, type RenderContext } from '@abgen/render';
@@ -54,3 +54,37 @@ export function ItemView({
     </div>
   );
 }
+
+/** Felder, deren Darstellung von anderen Feldern abhängt (Lösungen, Selbstkontrolle). */
+const DEPENDENT: readonly Item['type'][] = ['solutionText', 'solutionImage', 'selfCheck'];
+
+/**
+ * Darf das Feld unverändert bleiben? Beim Tippen ändert sich nur ein Feld; alle
+ * anderen behalten ihre Darstellung. Bezugsgrößen, die das Feld liest, werden
+ * verglichen – die Rückrufe müssen dafür stabil sein (siehe Canvas).
+ */
+function sameItemView(previous: ItemViewProps, next: ItemViewProps): boolean {
+  if (previous.item !== next.item) return false;
+  if (previous.selected !== next.selected || previous.editing !== next.editing) return false;
+  const a = previous.context;
+  const b = next.context;
+  if (a.mode !== b.mode || a.pageIndex !== b.pageIndex) return false;
+  if (a.level !== b.level || a.showLevelMarks !== b.showLevelMarks) return false;
+  if (a.variantIndex !== b.variantIndex || a.personalSyllables !== b.personalSyllables) {
+    return false;
+  }
+  // Alles außer Seiten und Metadaten kann die Darstellung beeinflussen (Seite
+  // einrichten, Stile, Bilder, Silbenkorrekturen, Seed …). Unveränderte Teile
+  // bleiben dank Immer dieselben Objekte.
+  for (const key of Object.keys(b.document) as (keyof typeof b.document)[]) {
+    if (key === 'pages' || key === 'meta') continue;
+    if (a.document[key] !== b.document[key]) return false;
+  }
+  const id = next.item.id;
+  if (a.numbers?.get(id) !== b.numbers?.get(id)) return false;
+  if (a.flow?.has(id) || b.flow?.has(id)) return false;
+  return !DEPENDENT.includes(next.item.type);
+}
+
+/** `ItemView`, das sich nur neu zeichnet, wenn sich an diesem Feld etwas ändert. */
+export const MemoItemView = memo(ItemView, sameItemView);

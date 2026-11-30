@@ -38,9 +38,6 @@ export function lastDocumentId(): string | null {
  * dabei serverseitig eine Revision an.
  */
 export function useAutosave(enabled: boolean): Autosave {
-  const dirty = useEditorStore((state) => state.dirty);
-  const document_ = useEditorStore((state) => state.document);
-  const remoteId = useEditorStore((state) => state.remoteId);
   const [state, setState] = useState<SaveState>('gespeichert');
   const [error, setError] = useState<string | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
@@ -87,18 +84,38 @@ export function useAutosave(enabled: boolean): Autosave {
     return saving.current;
   }, []);
 
+  // Der Speicher wird direkt beobachtet statt abonniert: Sonst zeichnete jeder
+  // Tastendruck die ganze App neu, nur um den Zeitgeber neu zu stellen.
   useEffect(() => {
-    if (!enabled || !dirty || !remoteId) {
-      if (!dirty) setState((current) => (current === 'fehler' ? current : 'gespeichert'));
-      return;
-    }
-    if (!saving.current) setState('ungespeichert');
-    const timer = setTimeout(() => {
-      // Hintergrundfehler werden im Editor angezeigt; explizite Aufrufer erhalten sie als Rejection.
-      void save().catch(() => undefined);
-    }, AUTOSAVE_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [dirty, document_, enabled, remoteId, save]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      clearTimeout(timer);
+      const { dirty, remoteId } = useEditorStore.getState();
+      if (!enabled || !dirty || !remoteId) {
+        if (!dirty) setState((current) => (current === 'fehler' ? current : 'gespeichert'));
+        return;
+      }
+      if (!saving.current) setState('ungespeichert');
+      timer = setTimeout(() => {
+        // Hintergrundfehler werden im Editor angezeigt; explizite Aufrufer erhalten sie als Rejection.
+        void save().catch(() => undefined);
+      }, AUTOSAVE_DELAY_MS);
+    };
+    schedule();
+    const unsubscribe = useEditorStore.subscribe((current, previous) => {
+      if (
+        current.document !== previous.document ||
+        current.dirty !== previous.dirty ||
+        current.remoteId !== previous.remoteId
+      ) {
+        schedule();
+      }
+    });
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+    };
+  }, [enabled, save]);
 
   return {
     state,

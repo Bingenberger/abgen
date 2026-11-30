@@ -63,11 +63,13 @@ export function textExtensions(spellcheck?: SpellcheckOptions) {
   return [
     ...(spellcheck ? [Spellcheck.configure(spellcheck)] : []),
     Document,
-    AbsatzParagraph,
+    // Dieselben Klassen wie im Druck (`packages/render`): Im Schreibmodus steht der
+    // Text damit genau dort, wo er danach steht – ohne Absatzabstände des Browsers.
+    AbsatzParagraph.configure({ HTMLAttributes: { class: 'ab-paragraph' } }),
     Text,
     HardBreak,
-    BulletList,
-    OrderedList,
+    BulletList.configure({ HTMLAttributes: { class: 'ab-list' } }),
+    OrderedList.configure({ HTMLAttributes: { class: 'ab-list' } }),
     ListItem,
     Bold,
     Italic,

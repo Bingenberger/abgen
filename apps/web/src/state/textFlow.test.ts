@@ -1,0 +1,149 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createDocument, emptyRichText, richTextToPlain, type Item } from '@abgen/model';
+import { DEFAULT_SNAP_SETTINGS } from '@abgen/render';
+import { useEditorStore, itemsOnPage } from './editorStore.js';
+import { useSelectionStore } from './selectionStore.js';
+import { useViewStore } from './viewStore.js';
+import {
+  applyRects,
+  insertItem,
+  insertPlainText,
+  setItemContent,
+  watchTextEditing,
+} from './actions.js';
+
+const doc = () => useEditorStore.getState().document;
+const items = () => itemsOnPage(doc(), useSelectionStore.getState().pageIndex);
+const selection = () => useSelectionStore.getState();
+
+let unwatch: () => void = () => undefined;
+
+beforeEach(() => {
+  useEditorStore.getState().load(createDocument({ seed: 1, now: new Date(0) }));
+  selection().setPage(0);
+  useViewStore.setState({ snap: { ...DEFAULT_SNAP_SETTINGS }, visibleCenter: null });
+  unwatch = watchTextEditing();
+});
+
+afterEach(() => unwatch());
+
+describe('Textfeld einfügen', () => {
+  it('beginnt sofort mit dem Schreiben und wächst mit dem Inhalt', () => {
+    const id = insertItem('text');
+    expect(selection().editingId).toBe(id);
+    const item = items()[0]!;
+    expect(item.type === 'text' && item.autoHeight).toBe(true);
+  });
+
+  it('landet in der Mitte des sichtbaren Bereichs', () => {
+    useViewStore.setState({ visibleCenter: () => ({ x: 90, y: 150 }) });
+    insertItem('text');
+    const item = items()[0]!;
+    expect(item.x + item.width / 2).toBeCloseTo(90, 0);
+    expect(item.y + item.height / 2).toBeCloseTo(150, 0);
+  });
+
+  it('legt ein zweites Feld nicht deckungsgleich auf das erste', () => {
+    useViewStore.setState({ visibleCenter: () => ({ x: 90, y: 150 }) });
+    insertItem('shape');
+    insertItem('shape');
+    const [first, second] = items();
+    expect(second!.x).toBeGreaterThan(first!.x);
+    expect(second!.y).toBeGreaterThan(first!.y);
+  });
+
+  it('bleibt im Inhaltsbereich, auch wenn die Mitte am Rand liegt', () => {
+    useViewStore.setState({ visibleCenter: () => ({ x: 500, y: -40 }) });
+    insertItem('text');
+    const item = items()[0]!;
+    expect(item.y).toBe(0);
+    expect(item.x).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('Ende der Texteingabe', () => {
+  it('entfernt ein leer gebliebenes neues Feld spurlos', () => {
+    const before = useEditorStore.getState().past.length;
+    insertItem('text');
+    selection().stopEditing();
+    expect(items()).toHaveLength(0);
+    expect(selection().ids).toEqual([]);
+    expect(useEditorStore.getState().past.length).toBe(before);
+  });
+
+  it('behält ein Feld mit Text', () => {
+    const id = insertItem('text');
+    setItemContent(id, emptyRichText('Die Maus'));
+    selection().clear();
+    expect(items()).toHaveLength(1);
+  });
+
+  it('behält ein leeres Feld, an dem etwas eingestellt wurde (z. B. als Folgefeld)', () => {
+    const id = insertItem('text');
+    applyRects([{ id, rect: { x: 10, y: 40, width: 80, height: 30 } }], 'Größe ändern');
+    selection().stopEditing();
+    expect(items()).toHaveLength(1);
+  });
+
+  it('behält ein bestehendes Feld, das später geleert wird', () => {
+    const id = insertItem('text');
+    setItemContent(id, emptyRichText('Haus'));
+    selection().stopEditing();
+    selection().startEditing(id);
+    setItemContent(id, emptyRichText(''));
+    selection().stopEditing();
+    expect(items()).toHaveLength(1);
+  });
+
+  it('lässt leere Lineaturen stehen – sie sind Schreibzeilen', () => {
+    const id = insertItem('linedText');
+    selection().startEditing(id);
+    selection().stopEditing();
+    expect(items()).toHaveLength(1);
+  });
+});
+
+describe('Text aus anderen Apps', () => {
+  it('wird zu einem Textfeld mit einem Absatz je Zeile', () => {
+    insertPlainText('Erste Zeile\r\n\r\nDritte Zeile');
+    const item = items()[0] as Extract<Item, { type: 'text' }>;
+    expect(item.type).toBe('text');
+    expect(item.content.content).toHaveLength(3);
+    expect(richTextToPlain(item.content)).toBe('Erste Zeile\n\nDritte Zeile');
+    expect(selection().editingId).toBeNull();
+  });
+
+  it('übergeht leeren Text', () => {
+    expect(insertPlainText('  \n ')).toBeNull();
+    expect(items()).toHaveLength(0);
+  });
+});
+
+describe('An Lineatur einrasten', () => {
+  function lineatureAt(y: number) {
+    insertItem('linedText', { rect: { x: 10, y, width: 170, height: 48 } });
+  }
+
+  it('setzt ein neues Textfeld über einer Lineatur auf eine Schreibzeile', () => {
+    lineatureAt(60);
+    // Klasse 1: 12 mm Zeilen, Grundlinien bei 69, 81, 93, 105.
+    useViewStore.setState({ visibleCenter: () => ({ x: 60, y: 80 }) });
+    insertItem('text');
+    const text = items()[1] as Extract<Item, { type: 'text' }>;
+    expect(text.fontSize).toBeDefined();
+    expect(text.lineHeightPercent).toBeDefined();
+    const lineMm = ((text.fontSize! * 25.4) / 72) * (text.lineHeightPercent! / 100);
+    expect(lineMm).toBeCloseTo(12, 1);
+  });
+
+  it('lässt den Text frei, wenn das Einrasten an der Lineatur aus ist', () => {
+    lineatureAt(60);
+    useViewStore.setState({
+      snap: { ...DEFAULT_SNAP_SETTINGS, lineature: false },
+      visibleCenter: () => ({ x: 60, y: 80 }),
+    });
+    insertItem('text');
+    const text = items()[1] as Extract<Item, { type: 'text' }>;
+    expect(text.fontSize).toBeUndefined();
+  });
+});

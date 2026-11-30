@@ -30,6 +30,11 @@ export interface EditorState {
   ): void;
   undo(): void;
   redo(): void;
+  /**
+   * Letzte Schritte mit diesen Schlüsseln zurücknehmen und aus der Historie
+   * streichen – etwa ein eingefügtes Textfeld, das leer geblieben ist.
+   */
+  discardTrailing(keys: readonly string[]): void;
   canUndo(): boolean;
   canRedo(): boolean;
   /** Dokument ersetzen (Laden, Neu); löscht die Historie. */
@@ -101,6 +106,19 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       future: future.slice(1),
       dirty: true,
     });
+  },
+
+  discardTrailing: (keys) => {
+    let { past, document } = get();
+    let changed = false;
+    while (past.length > 0) {
+      const entry = past[past.length - 1]!;
+      if (!entry.key || !keys.includes(entry.key)) break;
+      document = applyPatches(document, entry.inverse);
+      past = past.slice(0, -1);
+      changed = true;
+    }
+    if (changed) set({ document, past, future: [], dirty: true });
   },
 
   canUndo: () => get().past.length > 0,

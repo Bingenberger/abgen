@@ -1,6 +1,7 @@
 import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  dragBy,
   insertFromToolbar,
   insertTool,
   PX_PER_MM,
@@ -86,8 +87,10 @@ test.describe('2.1 Textfeld', () => {
 
   test('passt die Höhe an den Inhalt an', async ({ page }) => {
     await insertTool(page, 'Text');
-    await setShape(page, 'Höhe', 12);
-    await page.getByText('Höhe folgt dem Inhalt', { exact: true }).click();
+    // Neue Textfelder wachsen von sich aus mit dem Inhalt.
+    await expect(
+      page.locator('.properties').getByRole('checkbox', { name: 'Höhe folgt dem Inhalt' }),
+    ).toBeChecked();
     await typeInto(page, 'Zeile eins');
     for (const line of ['Zeile zwei', 'Zeile drei', 'Zeile vier']) {
       await page.keyboard.press('Enter');
@@ -114,6 +117,139 @@ test.describe('2.1 Textfeld', () => {
     await typeInto(page, 'Ein recht langer Text, der im ersten Feld nicht vollständig Platz hat.');
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-flow="continued"]')).toHaveCount(1);
+  });
+});
+
+test.describe('Text-Ablauf', () => {
+  test('schreibt sofort nach dem Einfügen', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type('Der Hund bellt.');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.item-text .ab-text')).toContainText('Der Hund bellt.');
+  });
+
+  test('ein leer gebliebenes neues Textfeld verschwindet wieder', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+    await expect(page.locator('.item-text')).toHaveCount(0);
+  });
+
+  test('antippen oder Eingabetaste öffnet ein gewähltes Textfeld zum Schreiben', async ({
+    page,
+  }) => {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type('Ball');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ProseMirror')).toHaveCount(0);
+
+    const item = page.locator('.item-text').first();
+    await item.click();
+    await expect(page.locator('.ProseMirror')).toHaveCount(0);
+    await page.waitForTimeout(400); // kein Doppelklick
+    await item.click();
+    await expect(page.locator('.ProseMirror')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await item.click();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ProseMirror')).toBeVisible();
+  });
+
+  test('fügt Text aus einer anderen App als neues Textfeld ein', async ({ page }) => {
+    await page.evaluate(() => {
+      const data = new DataTransfer();
+      data.setData('text/plain', 'Aus dem Netz\nZweite Zeile');
+      window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data }));
+    });
+    await expect(page.locator('.item-text')).toHaveCount(1);
+    await expect(page.locator('.item-text .ab-paragraph')).toHaveText([
+      'Aus dem Netz',
+      'Zweite Zeile',
+    ]);
+  });
+
+  test('rastet Text auf den Schreiblinien einer Lineatur ein', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'X', 10);
+    await setShape(page, 'Y', 60);
+    await setShape(page, 'Breite', 170);
+    await setShape(page, 'Höhe', 48);
+
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type('Haus');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Maus');
+    await page.keyboard.press('Escape');
+    await page.locator('.item-text').first().click();
+    await setShape(page, 'X', 30);
+    await setShape(page, 'Y', 10);
+    await dragBy(page, 1, 0, 52);
+
+    const gaps = await page.evaluate(() => {
+      const paragraphs = [
+        ...document.querySelectorAll('.sheet.is-active .item-text .ab-paragraph'),
+      ];
+      const baselines = paragraphs.map((paragraph) => {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;width:0;height:0';
+        paragraph.insertBefore(probe, paragraph.firstChild);
+        const top = probe.getBoundingClientRect().top;
+        probe.remove();
+        return top;
+      });
+      // Klasse 1: je Zeile Ober-, Mittel-, Grund- und Unterlinie; die Grundlinie ist die dritte.
+      const lines = [...document.querySelectorAll('.sheet.is-active .item-linedText svg line')]
+        .filter((_, index) => index % 4 === 2)
+        .map((line) => {
+          const rect = line.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        });
+      return baselines.map((y) => Math.min(...lines.map((line) => Math.abs(line - y))));
+    });
+    expect(gaps).toHaveLength(2);
+    // Beide Textzeilen stehen auf einer Grundlinie (weniger als 0,4 mm daneben).
+    for (const gap of gaps) expect(gap).toBeLessThan(0.4 * PX_PER_MM);
+
+    // Beim Schreiben steht der Text genau dort, wo er danach steht.
+    const baselines = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.sheet.is-active .item-text p')].map((paragraph) => {
+          const probe = document.createElement('span');
+          probe.style.cssText = 'display:inline-block;width:0;height:0';
+          paragraph.insertBefore(probe, paragraph.firstChild);
+          const top = probe.getBoundingClientRect().top;
+          probe.remove();
+          return top;
+        }),
+      );
+    const viewing = await baselines();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    const writing = await baselines();
+    expect(writing).toHaveLength(2);
+    writing.forEach((top, index) => expect(Math.abs(top - viewing[index]!)).toBeLessThan(0.5));
+  });
+
+  test('lässt Text frei, wenn „An Lineatur einrasten“ aus ist', async ({ page }) => {
+    await page.getByRole('button', { name: 'Ansicht', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'An Lineatur einrasten ein / aus' }).click();
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Y', 60);
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type('Haus');
+    await page.keyboard.press('Escape');
+    await page.locator('.item-text').first().click();
+    await setShape(page, 'Y', 10);
+    await dragBy(page, 1, 0, 53);
+    const y = (await readShape(page)).y;
+    expect(y).toBeCloseTo(63, 0);
   });
 });
 
@@ -168,7 +304,8 @@ test.describe('2.7 Lineatur', () => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 12);
     await chooseProperty(page, 'Schreiblernhaus', 'both');
-    await expect(page.locator('.item-linedText svg path')).toHaveCount(2);
+    // Je Haus ein rotes Dach.
+    await expect(page.locator('.item-linedText svg path[fill="#f07167"]')).toHaveCount(2);
     await page.getByText('Hauptzeile hervorheben', { exact: true }).click();
     await expect(page.locator('.item-linedText svg rect')).not.toHaveCount(0);
   });

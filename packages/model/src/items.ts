@@ -132,6 +132,8 @@ export const linedTextItemSchema = z.object({
   gapFill: colorSchema.optional(),
   highlightMainRow: z.boolean(),
   writingHouse: z.enum(['left', 'right', 'both']).optional(),
+  /** Schreiblernhaus bunt (Vorgabe) oder schwarz-weiß als Umrisszeichnung. */
+  writingHouseStyle: z.enum(['color', 'mono']).optional(),
   content: richTextSchema,
   effects: z.array(textEffectSchema).default([]),
   font: fontRefSchema.optional(),

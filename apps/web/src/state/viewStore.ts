@@ -21,6 +21,12 @@ export interface ViewState {
   /** Niveau-Vorschau (Phase 8.2); `none` zeigt alle Felder. */
   level: Differentiation;
   snap: SnapSettings;
+  /**
+   * Mitte des sichtbaren Teils der aktuellen Seite in Feldkoordinaten (mm);
+   * von der Zeichenfläche gemeldet, damit neue Felder nicht außer Sicht landen.
+   */
+  visibleCenter: (() => { x: number; y: number } | null) | null;
+  setVisibleCenter(provider: (() => { x: number; y: number } | null) | null): void;
   setZoom(zoom: number): void;
   setViewport(size: { width: number; height: number }): void;
   /** Zoom so setzen, dass das Blatt vollständig sichtbar ist. */
@@ -76,6 +82,9 @@ export const useViewStore = create<ViewState>((set, get) => {
     showGuides: stored.showGuides ?? true,
     level: 'none',
     snap: { ...DEFAULT_SNAP_SETTINGS, ...stored.snap },
+    visibleCenter: null,
+
+    setVisibleCenter: (provider) => set({ visibleCenter: provider }),
 
     setZoom: (zoom) => {
       set({ zoom: clampZoom(zoom) });

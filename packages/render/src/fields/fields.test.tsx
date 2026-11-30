@@ -266,7 +266,26 @@ describe('Lineatur (2.7)', () => {
 
   it('zeichnet das Schreiblernhaus', () => {
     const html = markup(lined({ writingHouse: 'both', height: 12 }));
-    expect(html.match(/<path/g)?.length).toBe(2);
+    // Je Haus ein rotes Dach.
+    expect(html.match(/fill="#f07167"/g)?.length).toBe(2);
+  });
+
+  it('tönt mit Zeilenhaus Himmel, Haus und Keller', () => {
+    const html = markup(lined({ writingHouse: 'left', height: 12 }));
+    for (const color of ['#dbeefc', '#fff4c2', '#efe3d6']) expect(html).toContain(color);
+  });
+
+  it('zeichnet das Haus schwarz-weiß ohne getönte Bänder', () => {
+    const html = markup(lined({ writingHouse: 'left', writingHouseStyle: 'mono', height: 12 }));
+    expect(html).not.toContain('#f07167');
+    for (const color of ['#dbeefc', '#fff4c2', '#efe3d6']) expect(html).not.toContain(color);
+    expect(html).toContain('stroke-dasharray="0.8 0.6"');
+  });
+
+  it('lässt eigene Bandfarben vor den Hausfarben gelten', () => {
+    const html = markup(lined({ writingHouse: 'left', rowFill: '#ff0000', height: 12 }));
+    expect(html).toContain('#ff0000');
+    expect(html).not.toContain('#fff4c2');
   });
 
   it('färbt die Hauptzeile ein', () => {

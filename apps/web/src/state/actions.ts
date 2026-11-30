@@ -1,7 +1,17 @@
-import { newId, type Asset, type Item, type PMDoc, type WorksheetDocument } from '@abgen/model';
+import {
+  newId,
+  richTextToPlain,
+  type Asset,
+  type Item,
+  type PMDoc,
+  type WorksheetDocument,
+} from '@abgen/model';
 import {
   alignItems,
   boundingBox,
+  contentBox,
+  lineatureTargets,
+  snapTextToLineature,
   distributeItems,
   matchSize,
   moveInOrder,
@@ -13,8 +23,10 @@ import {
   type Rect,
   type ZOrderCommand,
 } from '@abgen/render';
-import { useEditorStore, itemsOnPage } from './editorStore.js';
+import { findItem, useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
+import { useViewStore } from './viewStore.js';
+import { baselineOffsetFor } from '../text/baseline.js';
 import { assignRect, itemRect } from './items.js';
 import { regenerateTask } from './taskActions.js';
 import {
@@ -67,35 +79,216 @@ export interface InsertOptions extends CreateItemOptions {
   asset?: Asset;
 }
 
+/** Versatz, wenn ein neues Feld genau auf einem vorhandenen landen würde. */
+const CASCADE_STEP = 5;
+
+/** Felder, in die man nach dem Einfügen sofort schreibt. */
+const WRITE_ON_INSERT: readonly ToolType[] = ['text'];
+
+/** Frisch eingefügte Textfelder: Bleiben sie leer, verschwinden sie spurlos. */
+const freshTexts = new Set<string>();
+
+/** Mitte des sichtbaren Teils der Seite, sonst links oben im Inhaltsbereich. */
+function defaultCenter(size: { width: number; height: number }): { x: number; y: number } {
+  const center = useViewStore.getState().visibleCenter?.();
+  if (!center) return { x: 10 + size.width / 2, y: 10 + size.height / 2 };
+  // Auf ganze Millimeter, damit Lage und Maße glatte Werte zeigen.
+  return {
+    x: Math.round(center.x - size.width / 2) + size.width / 2,
+    y: Math.round(center.y - size.height / 2) + size.height / 2,
+  };
+}
+
+/** Lage im Inhaltsbereich halten und nicht deckungsgleich auf ein anderes Feld legen. */
+function placeFree(rect: Rect, pageIndex: number, cascade: boolean): Rect {
+  const box = contentBox(editor().document.setup, pageIndex);
+  const clamp = (value: number, size: number, limit: number) =>
+    round1(Math.max(0, Math.min(value, limit - size)));
+  let next = {
+    ...rect,
+    x: clamp(rect.x, rect.width, box.width),
+    y: clamp(rect.y, rect.height, box.height),
+  };
+  if (!cascade) return next;
+  const items = itemsOnPage(editor().document, pageIndex);
+  for (let step = 0; step < 20; step += 1) {
+    const taken = items.some(
+      (item) => Math.abs(item.x - next.x) < 1 && Math.abs(item.y - next.y) < 1,
+    );
+    if (!taken) break;
+    next = {
+      ...next,
+      x: clamp(next.x + CASCADE_STEP, next.width, box.width),
+      y: clamp(next.y + CASCADE_STEP, next.height, box.height),
+    };
+  }
+  return next;
+}
+
 /**
- * Neues Feld einfügen (Phase 2). Ohne Angabe landet es links oben im
- * Inhaltsbereich, mit `at` mittig an dieser Stelle, mit `rect` genau dort.
+ * Textfeld auf die Schreibzeile einer Lineatur setzen, wenn es über einer
+ * liegt und „An Lineatur einrasten“ eingeschaltet ist. Ändert das Feld im Entwurf.
+ */
+function settleOnLineature(item: Item, document_: WorksheetDocument, pageIndex: number): void {
+  const snap = useViewStore.getState().snap;
+  if (!snap.enabled || !snap.lineature) return;
+  if (item.type !== 'text' || item.rotation !== 0 || (item.valign && item.valign !== 'top')) {
+    return;
+  }
+  const fit = snapTextToLineature({
+    rect: itemRect(item),
+    targets: lineatureTargets(itemsOnPage(document_, pageIndex), document_.styles.defaultFontSize, [
+      item.id,
+    ]),
+    baselineOffset: baselineOffsetFor(item, document_),
+  });
+  if (!fit) return;
+  item.y = round1(fit.y);
+  item.fontSize = fit.fontSizePt;
+  item.lineHeightPercent = fit.lineHeightPercent;
+}
+
+/**
+ * Neues Feld einfügen (Phase 2). Ohne Angabe landet es in der Mitte des
+ * sichtbaren Teils der Seite, mit `at` mittig an dieser Stelle, mit `rect`
+ * genau dort. In Text und Sprechblasen schreibt man danach sofort.
  */
 export function insertItem(type: ToolType, options: InsertOptions = {}): string {
   const { pageIndex } = selection();
   const size = TOOL_DEFAULTS[type].size;
   const asset = options.asset;
+  const height =
+    !options.rect && asset?.meta.widthPx && asset.meta.heightPx
+      ? // Bildfelder übernehmen das Seitenverhältnis des Bildes.
+        round1((size.width * asset.meta.heightPx) / asset.meta.widthPx)
+      : size.height;
+  const center = options.at ?? defaultCenter({ width: size.width, height });
   const rect: Rect = options.rect
     ? { ...options.rect }
-    : {
-        x: options.at ? Math.max(0, round1(options.at.x - size.width / 2)) : 10,
-        y: options.at ? Math.max(0, round1(options.at.y - size.height / 2)) : 10,
-        width: size.width,
-        height: size.height,
-      };
-  // Bildfelder übernehmen das Seitenverhältnis des Bildes.
-  if (!options.rect && asset?.meta.widthPx && asset.meta.heightPx) {
-    rect.height = round1((rect.width * asset.meta.heightPx) / asset.meta.widthPx);
-  }
+    : placeFree(
+        {
+          x: round1(center.x - size.width / 2),
+          y: round1(center.y - height / 2),
+          width: size.width,
+          height,
+        },
+        pageIndex,
+        !options.at,
+      );
   const item = createItemOfType(type, rect, options);
-  editor().apply('Feld einfügen', (draft) => {
-    if (asset) draft.assets[asset.id] = asset;
-    draft.pages[pageIndex]?.items.push(item);
-  });
+  settleOnLineature(item, editor().document, pageIndex);
+  editor().apply(
+    'Feld einfügen',
+    (draft) => {
+      if (asset) draft.assets[asset.id] = asset;
+      draft.pages[pageIndex]?.items.push(item);
+    },
+    { coalesceKey: `insert-${item.id}` },
+  );
   selection().select([item.id]);
   // Aufgabenfelder bekommen gleich ihre Zellen (Phase 3.2).
   if (item.type === 'task') regenerateTask(item.id);
+  if (WRITE_ON_INSERT.includes(type)) {
+    freshTexts.add(item.id);
+    selection().startEditing(item.id);
+  }
   return item.id;
+}
+
+/** Reinen Text (z. B. aus einer anderen App) als neues Textfeld einfügen. */
+export function insertPlainText(text: string): string | null {
+  const lines = text.replace(/\r\n?/g, '\n').slice(0, 20_000).split('\n');
+  if (lines.every((line) => line.trim() === '')) return null;
+  const { pageIndex } = selection();
+  const box = contentBox(editor().document.setup, pageIndex);
+  const width = round1(Math.min(170, box.width));
+  const height = 20;
+  const center = defaultCenter({ width, height });
+  const rect = placeFree(
+    { x: round1(center.x - width / 2), y: round1(center.y - height / 2), width, height },
+    pageIndex,
+    true,
+  );
+  const item = createItemOfType('text', rect);
+  if (item.type === 'text') {
+    item.content = {
+      type: 'doc',
+      content: lines.map((line) =>
+        line
+          ? { type: 'paragraph', content: [{ type: 'text', text: line }] }
+          : { type: 'paragraph' },
+      ),
+    };
+  }
+  settleOnLineature(item, editor().document, pageIndex);
+  editor().apply('Text einfügen', (draft) => {
+    draft.pages[pageIndex]?.items.push(item);
+  });
+  selection().select([item.id]);
+  return item.id;
+}
+
+function isEmptyText(item: Item): boolean {
+  return item.type === 'text' && richTextToPlain(item.content).trim() === '';
+}
+
+/**
+ * Ende der Texteingabe: Ein gerade eingefügtes Textfeld, das leer geblieben und
+ * sonst unberührt ist, verschwindet samt seinem Schritt in der Historie. Felder,
+ * an denen danach etwas eingestellt wurde (Lage, Rahmen, Textfluss …), bleiben.
+ */
+export function finishTextEditing(id: string, editingKey: string | null): void {
+  if (!freshTexts.delete(id)) return;
+  const found = findItem(editor().document, id);
+  if (!found || found.item.locked || !isEmptyText(found.item)) return;
+  editor().discardTrailing(
+    [`insert-${id}`, `autoheight-${id}`, editingKey].filter((key): key is string => !!key),
+  );
+  if (findItem(editor().document, id)) return;
+  const current = selection();
+  if (current.ids.includes(id)) {
+    current.select(
+      current.ids.filter((other) => other !== id),
+      'replace',
+    );
+  }
+}
+
+/**
+ * Beobachtet das Ende jeder Texteingabe (Escape, Klick daneben, Seitenwechsel)
+ * und räumt leere Textfelder weg. Gibt die Abmeldung zurück.
+ */
+export function watchTextEditing(): () => void {
+  return useSelectionStore.subscribe((state, previous) => {
+    if (previous.editingId && previous.editingId !== state.editingId) {
+      finishTextEditing(previous.editingId, previous.editingKey);
+    }
+  });
+}
+
+/**
+ * Textfeld auf eine Lineatur setzen (beim Verschieben): Lage, Schriftgröße und
+ * Zeilenabstand in einem Schritt.
+ */
+export function applyLineatureFit(
+  id: string,
+  fit: { y: number; fontSizePt: number; lineHeightPercent: number },
+  coalesceKey?: string,
+): void {
+  const { pageIndex } = selection();
+  editor().apply(
+    'An Lineatur einrasten',
+    (draft) => {
+      const item = draft.pages[pageIndex]?.items.find((candidate) => candidate.id === id);
+      if (!item || item.locked || item.type !== 'text') return;
+      item.y = round1(fit.y);
+      if (item.fontSize !== fit.fontSizePt) item.fontSize = fit.fontSizePt;
+      if (item.lineHeightPercent !== fit.lineHeightPercent) {
+        item.lineHeightPercent = fit.lineHeightPercent;
+      }
+    },
+    coalesceKey ? { coalesceKey } : undefined,
+  );
 }
 
 /** Rechteckige Form – der häufigste Fall aus der Werkzeugleiste. */

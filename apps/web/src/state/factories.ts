@@ -330,7 +330,14 @@ export function createItemOfType(
 
   switch (type) {
     case 'text':
-      return { ...base, type: 'text', content: emptyRichText(''), effects: [], padding: 1 };
+      return {
+        ...base,
+        type: 'text',
+        content: emptyRichText(''),
+        effects: [],
+        padding: 1,
+        autoHeight: true,
+      };
 
     case 'bubble':
       return {
@@ -350,7 +357,7 @@ export function createItemOfType(
         type: 'linedText',
         grade: options.grade ?? 1,
         lineHeightPercent: 100,
-        ratio: '1:2:1',
+        ratio: '1:1:1',
         highlightMainRow: false,
         content: emptyRichText(''),
         effects: [],

@@ -15,6 +15,8 @@ export interface SnapSettings {
   /** Layoutlinien der Seite. */
   guides: boolean;
   grid: { enabled: boolean; step: Mm };
+  /** Textfelder auf Schreiblinien einer Lineatur setzen (Schriftgröße und Zeilenabstand passen sich an). */
+  lineature: boolean;
   /** Einrastschwelle in Bildschirmpixeln, unabhängig vom Zoom. */
   thresholdPx: { mouse: number; touch: number };
 }
@@ -25,6 +27,7 @@ export const DEFAULT_SNAP_SETTINGS: SnapSettings = {
   margins: true,
   guides: true,
   grid: { enabled: false, step: 5 },
+  lineature: true,
   thresholdPx: { mouse: 6, touch: 12 },
 };
 

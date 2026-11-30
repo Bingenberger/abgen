@@ -6,6 +6,7 @@ import {
   constrainToAxis,
   contentBox,
   hitTest,
+  lineatureTargets,
   marqueeHits,
   normalizeRect,
   pointerAngle,
@@ -15,6 +16,8 @@ import {
   snapMove,
   snapResize,
   snapRotation,
+  snapTextToLineature,
+  type LineatureFit,
   type Point,
   type Rect,
   type ResizeHandle,
@@ -25,11 +28,23 @@ import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
-import { applyRects, expandGroups, moveGuide, setBubbleTail } from '../state/actions.js';
+import {
+  applyLineatureFit,
+  applyRects,
+  expandGroups,
+  moveGuide,
+  setBubbleTail,
+} from '../state/actions.js';
+import { baselineOffsetFor } from '../text/baseline.js';
 import { baselineOf, itemRect } from '../state/items.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
 const TOUCH_TOLERANCE_MM = 1.5;
+
+/** Bewegung in Bildschirmpixeln, bis aus Antippen ein Verschieben wird. */
+const DRAG_START_PX = 4;
+
+const WRITABLE: readonly Item['type'][] = ['text', 'bubble', 'linedText'];
 
 /**
  * Jeder Ziehvorgang bekommt einen eigenen Schlüssel, damit seine Änderungen zu
@@ -46,6 +61,11 @@ type Drag =
       start: Point;
       startRects: Map<string, Rect>;
       key: string;
+      /** Bildschirmposition beim Greifen: Erst ab einigen Pixeln wird verschoben. */
+      client: { x: number; y: number };
+      moved: boolean;
+      /** Antippen eines schon gewählten Textfelds öffnet die Texteingabe. */
+      tapToEdit: string | null;
     }
   | {
       kind: 'resize';
@@ -200,6 +220,14 @@ export function useCanvasInteraction({
     const store = useSelectionStore.getState();
     const document_ = useEditorStore.getState().document;
     const additive = event.shiftKey || event.ctrlKey || event.metaKey;
+    const tapToEdit =
+      !additive &&
+      !item.locked &&
+      WRITABLE.includes(item.type) &&
+      store.ids.length === 1 &&
+      store.ids[0] === item.id
+        ? item.id
+        : null;
     if (additive) {
       store.select([item.id], 'toggle');
     } else if (store.ids.includes(item.id)) {
@@ -224,6 +252,9 @@ export function useCanvasInteraction({
       start: point,
       startRects,
       key: nextKey('move'),
+      client: { x: event.clientX, y: event.clientY },
+      moved: false,
+      tapToEdit,
     };
     useOverlayStore.getState().begin('move');
   };
@@ -333,6 +364,14 @@ export function useCanvasInteraction({
       event.pointerType === 'mouse' ? 'mouse' : event.pointerType === 'pen' ? 'pen' : 'touch';
 
     if (current.kind === 'move') {
+      if (!current.moved) {
+        const distance = Math.hypot(
+          event.clientX - current.client.x,
+          event.clientY - current.client.y,
+        );
+        if (distance < DRAG_START_PX) return;
+        current.moved = true;
+      }
       const raw = { x: point.x - current.start.x, y: point.y - current.start.y };
       const delta = constrainToAxis(raw, event.shiftKey ? dominant(raw) : null);
       const ids = [...current.startRects.keys()];
@@ -357,6 +396,29 @@ export function useCanvasInteraction({
         suspended: suspended(event),
       });
       const total = { x: delta.x + snap.delta.x, y: delta.y + snap.delta.y };
+      // Text auf einer Lineatur: Grundlinie auf die nächste Schreiblinie.
+      const fit =
+        ids.length === 1 && firstItem && !suspended(event)
+          ? lineatureFit(document_, firstItem, {
+              ...current.startRects.get(firstId)!,
+              x: current.startRects.get(firstId)!.x + total.x,
+              y: current.startRects.get(firstId)!.y + delta.y,
+            })
+          : null;
+      if (fit) {
+        total.y = fit.y - current.startRects.get(firstId)!.y;
+        snap.lines = [
+          ...snap.lines.filter((line) => line.axis !== 'y'),
+          {
+            axis: 'y',
+            position: fit.baseline,
+            from: fit.target.x,
+            to: fit.target.x + fit.target.width,
+            kind: 'baseline',
+            targetIds: [fit.targetId],
+          },
+        ];
+      }
       applyRects(
         ids.map((id) => {
           const start = current.startRects.get(id)!;
@@ -365,6 +427,7 @@ export function useCanvasInteraction({
         'Verschieben',
         current.key,
       );
+      if (fit) applyLineatureFit(firstId, fit, current.key);
       overlay.setGuides(snap.lines, snap.spacing);
       return;
     }
@@ -462,9 +525,13 @@ export function useCanvasInteraction({
 
   const onPointerUp: CanvasInteraction['onPointerUp'] = (event) => {
     pointers.current.delete(event.pointerId);
-    if (drag.current?.pointerId === event.pointerId) {
+    const current = drag.current;
+    if (current?.pointerId === event.pointerId) {
       drag.current = null;
       useOverlayStore.getState().end();
+      if (current.kind === 'move' && !current.moved && current.tapToEdit) {
+        useSelectionStore.getState().startEditing(current.tapToEdit);
+      }
     }
   };
 
@@ -527,4 +594,34 @@ function hullOf(rects: Rect[]): Rect {
   const maxX = Math.max(...bounds.map((rect) => rect.x + rect.width));
   const maxY = Math.max(...bounds.map((rect) => rect.y + rect.height));
   return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+}
+
+/**
+ * Schreibzeile einer Lineatur für ein Textfeld an dieser Stelle – nur bei
+ * eingeschaltetem „An Lineatur einrasten“ und für gerade, oben ausgerichtete Texte.
+ */
+function lineatureFit(
+  document_: WorksheetDocument,
+  item: Item,
+  rect: Rect,
+): (LineatureFit & { target: Rect }) | null {
+  const settings = useViewStore.getState().snap;
+  if (!settings.enabled || !settings.lineature) return null;
+  if (item.type !== 'text' || item.rotation !== 0 || (item.valign && item.valign !== 'top')) {
+    return null;
+  }
+  const pageIndex = useSelectionStore.getState().pageIndex;
+  const targets = lineatureTargets(
+    itemsOnPage(document_, pageIndex),
+    document_.styles.defaultFontSize,
+    [item.id],
+  );
+  const fit = snapTextToLineature({
+    rect,
+    targets,
+    baselineOffset: baselineOffsetFor(item, document_),
+  });
+  if (!fit) return null;
+  const target = targets.find((candidate) => candidate.id === fit.targetId)!;
+  return { ...fit, target: target.rect };
 }

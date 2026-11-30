@@ -27,12 +27,22 @@ async function loadDictionary(locale: Locale): Promise<Speller | null> {
   ]);
   if (!aff || !dic) return null;
   const checker = nspell(aff, dic);
+  // Vorschläge zu suchen ist teuer (oft über 100 ms je Wort): einmal je Wort.
+  const suggestions = new Map<string, string[]>();
   return {
     locale,
     correct: (word) => checker.correct(word),
-    suggest: (word) => checker.suggest(word).slice(0, 6),
+    suggest: (word) => {
+      let found = suggestions.get(word);
+      if (!found) {
+        found = checker.suggest(word).slice(0, 6);
+        suggestions.set(word, found);
+      }
+      return found;
+    },
     add: (word) => {
       checker.add(word);
+      suggestions.clear();
     },
   };
 }

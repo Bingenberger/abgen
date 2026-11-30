@@ -5,6 +5,39 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Textfelder wie im Grundschulbuch
+
+- Neue Felder landen in der Mitte des sichtbaren Teils der Seite (auf ganze Millimeter,
+  nie deckungsgleich auf einem anderen Feld) statt links oben.
+- In ein neues Textfeld schreibt man sofort. Ein gewähltes Textfeld öffnet sich auch durch
+  erneutes Antippen oder mit der Eingabetaste. Ein frisch eingefügtes Textfeld, das leer
+  und unberührt bleibt, verschwindet wieder samt seinem Schritt in der Historie.
+- Neue Textfelder wachsen mit dem Inhalt; mit einem Folgefeld (Textfluss) bleibt die
+  Höhe fest.
+- Strg+V mit Text aus einer anderen App legt ein Textfeld an (ein Absatz je Zeile);
+  kopierte Felder des Editors gehen weiterhin vor.
+- „An Lineatur einrasten“ (Ansicht, standardmäßig an, Alt setzt es beim Ziehen aus):
+  Ein Textfeld über einer Lineatur setzt seine erste Grundlinie auf die nächste
+  Schreiblinie, die Kleinbuchstaben füllen das Mittelband und jede weitere Zeile steht
+  in der nächsten Schreibzeile. Die Grundlinie wird mit der echten Schrift gemessen.
+- Verschieben beginnt erst nach einigen Pixeln Bewegung; ein Tipp verschiebt nichts mehr.
+- Beim Schreiben steht der Text genau dort, wo er danach steht: Der Editor verwendet
+  dieselben Absatz- und Listenklassen wie Ansicht und Druck (vorher rutschte er um den
+  Absatzabstand des Browsers nach unten).
+- Flüssigeres Tippen: Das Rechtschreib-Panel prüft während des Schreibens erst nach
+  einer Tipppause und merkt sich Vorschläge je Wort; Autosave und Editor-Ansicht zeichnen
+  nicht mehr bei jedem Zeichen die ganze Oberfläche neu, unveränderte Felder bleiben
+  stehen, und die Tastenkürzel-Hilfe wird erst beim Öffnen aufgebaut.
+
+### Lineatur
+
+- Neues Schreiblernhaus: schmal, mit runden Ecken – rotes Dach im Oberband, gelbes Haus
+  mit Bogentür und Fenster im Mittelband, brauner Keller im Unterband. Mit Haus sind die
+  drei Bänder wie Himmel, Haus und Keller getönt; eigene Bandfarben gehen vor.
+- „Haus-Farbe“: bunt (Vorgabe) oder schwarz-weiß – dieselbe Form als Umrisszeichnung in
+  der Linienfarbe, Keller gestrichelt, Bänder nicht getönt (`writingHouseStyle`).
+- Neue Lineaturen (auch in den Startvorlagen) haben das Linienverhältnis 1 : 1 : 1.
+
 ### Verlässliche Unterrichtsabläufe nach dem Grundschul-Audit
 
 - Geldaufgaben passen zu den erlaubten Stückelungen; Additionen ohne Übertrag prüfen

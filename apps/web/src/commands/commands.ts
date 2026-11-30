@@ -79,6 +79,19 @@ export interface Command {
 
 const always = () => true;
 const hasSelection = (context: CommandContext) => context.selectionCount > 0;
+
+/** Einzeln gewähltes, nicht gesperrtes Textfeld, in dem gerade nicht geschrieben wird. */
+function writableSelection(): string | null {
+  const { ids, pageIndex, editingId } = useSelectionStore.getState();
+  if (ids.length !== 1 || editingId) return null;
+  const item = useEditorStore
+    .getState()
+    .document.pages[pageIndex]?.items.find((candidate) => candidate.id === ids[0]);
+  if (!item || item.locked) return null;
+  return item.type === 'text' || item.type === 'bubble' || item.type === 'linedText'
+    ? item.id
+    : null;
+}
 const hasMultiple = (context: CommandContext) => context.selectionCount > 1;
 const hasThree = (context: CommandContext) => context.selectionCount > 2;
 
@@ -257,6 +270,19 @@ export const COMMANDS: Command[] = [
     context: true,
     enabled: hasSelection,
     run: () => toggleLockSelection(),
+  },
+
+  {
+    id: 'edit.writeText',
+    label: 'Text schreiben',
+    group: 'bearbeiten',
+    shortcut: 'Enter',
+    context: true,
+    enabled: () => writableSelection() !== null,
+    run: () => {
+      const id = writableSelection();
+      if (id) useSelectionStore.getState().startEditing(id);
+    },
   },
 
   // --- Einfügen ---
@@ -566,6 +592,16 @@ export const COMMANDS: Command[] = [
     shortcut: 'Mod+Shift+E',
     enabled: always,
     run: () => useViewStore.getState().toggleSnap(),
+  },
+  {
+    id: 'view.toggleLineatureSnap',
+    label: 'An Lineatur einrasten ein / aus',
+    group: 'ansicht',
+    enabled: always,
+    run: () => {
+      const view = useViewStore.getState();
+      view.setSnap({ lineature: !view.snap.lineature });
+    },
   },
   {
     id: 'view.toggleGrid',

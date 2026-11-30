@@ -8,3 +8,4 @@ export * from './context.js';
 export * from './fields/index.js';
 export * from './components/PageView.js';
 export * from './styles.js';
+export * from './lineatureSnap.js';

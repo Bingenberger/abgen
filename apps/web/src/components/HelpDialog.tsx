@@ -14,6 +14,11 @@ const EXTRA_SHORTCUTS: { keys: string; description: string }[] = [
   { keys: 'Strg + Mausrad', description: 'Zoomen (Tablet: zwei Finger)' },
   { keys: 'Umschalt beim Ziehen', description: 'Bewegung auf eine Achse beschränken' },
   { keys: 'Alt beim Ziehen', description: 'Einrasten vorübergehend aus (Tablet: zweiter Finger)' },
+  {
+    keys: 'Gewähltes Textfeld antippen',
+    description: 'Darin schreiben (wie Doppelklick oder Eingabetaste)',
+  },
+  { keys: 'Strg + V mit Text', description: 'Text aus einer anderen App als neues Textfeld' },
   { keys: 'Umschalt beim Skalieren', description: 'Seitenverhältnis halten' },
   { keys: 'Strg beim Skalieren', description: 'Symmetrisch um die Mitte skalieren' },
 ];
@@ -39,42 +44,45 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
           ×
         </button>
       </header>
-      <div className="help-body">
-        {groups.map((group) => {
-          const commands = COMMANDS.filter(
-            (command) => command.group === group && command.shortcut,
-          );
-          if (commands.length === 0) return null;
-          return (
-            <section key={group}>
-              <h3>{COMMAND_GROUP_LABEL[group]}</h3>
-              <dl>
-                {commands.map((command) => (
-                  <div key={command.id}>
-                    <dt>{command.label}</dt>
-                    <dd>
-                      <kbd>{formatShortcut(command.shortcut!)}</kbd>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          );
-        })}
-        <section>
-          <h3>Maus, Stift und Touch</h3>
-          <dl>
-            {EXTRA_SHORTCUTS.map((entry) => (
-              <div key={entry.keys}>
-                <dt>{entry.description}</dt>
-                <dd>
-                  <kbd>{entry.keys}</kbd>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
+      {/* Inhalt erst beim Öffnen aufbauen: Der Dialog liegt dauerhaft im Editor. */}
+      {open ? (
+        <div className="help-body">
+          {groups.map((group) => {
+            const commands = COMMANDS.filter(
+              (command) => command.group === group && command.shortcut,
+            );
+            if (commands.length === 0) return null;
+            return (
+              <section key={group}>
+                <h3>{COMMAND_GROUP_LABEL[group]}</h3>
+                <dl>
+                  {commands.map((command) => (
+                    <div key={command.id}>
+                      <dt>{command.label}</dt>
+                      <dd>
+                        <kbd>{formatShortcut(command.shortcut!)}</kbd>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            );
+          })}
+          <section>
+            <h3>Maus, Stift und Touch</h3>
+            <dl>
+              {EXTRA_SHORTCUTS.map((entry) => (
+                <div key={entry.keys}>
+                  <dt>{entry.description}</dt>
+                  <dd>
+                    <kbd>{entry.keys}</kbd>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      ) : null}
     </dialog>
   );
 }

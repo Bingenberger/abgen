@@ -132,6 +132,8 @@ test.describe('8.2 Differenzierung', () => {
     await signInWithDocument(page);
     await insertFromToolbar(page, 'Text');
     await chooseProperty(page.locator('.properties'), 'Niveau', 'basic');
+    // Das neue Textfeld ist zum Schreiben geöffnet; das Symbol erscheint danach.
+    await page.keyboard.press('Escape');
     await expect(page.locator('.ab-level-mark')).toHaveText('★');
 
     await page.locator('.sheet.is-active').click({ position: { x: 60, y: 300 } });

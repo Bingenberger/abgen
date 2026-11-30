@@ -1,5 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import type { DragEvent as ReactDragEvent, WheelEvent as ReactWheelEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  DragEvent as ReactDragEvent,
+  PointerEvent as ReactPointerEvent,
+  WheelEvent as ReactWheelEvent,
+} from 'react';
 import {
   contentBox,
   flowChains,
@@ -8,7 +12,7 @@ import {
   PageFrameView,
   type RenderContext,
 } from '@abgen/render';
-import type { GridItem as GridItemType, TableItem as TableItemType } from '@abgen/model';
+import type { GridItem as GridItemType, Item, TableItem as TableItemType } from '@abgen/model';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -20,7 +24,7 @@ import type { CreateItemOptions, ToolType } from '../state/factories.js';
 import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
 import { usePinchZoom } from '../hooks/usePinchZoom.js';
 import { PageSheet } from './PageSheet.js';
-import { ItemView } from './ItemView.js';
+import { MemoItemView } from './ItemView.js';
 import { matchesLevel } from '@abgen/render';
 import type { EditableTextItem } from './TextEditor.js';
 import { TaskEditor } from './TaskEditor.js';
@@ -30,9 +34,8 @@ import { SelectionOverlay } from './SelectionOverlay.js';
 import { GuideOverlay } from './GuideOverlay.js';
 import { ContextMenu } from './ContextMenu.js';
 
-const TextEditor = lazy(() =>
-  import('./TextEditor.js').then((module) => ({ default: module.TextEditor })),
-);
+const loadTextEditor = () => import('./TextEditor.js');
+const TextEditor = lazy(() => loadTextEditor().then((module) => ({ default: module.TextEditor })));
 const TableOverlay = lazy(() =>
   import('./TableOverlay.js').then((module) => ({ default: module.TableOverlay })),
 );
@@ -78,6 +81,28 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
     onInteractionReady?.(interaction);
   }, [interaction, onInteractionReady]);
 
+  // Den Texteditor gleich laden: Nach dem Einfügen schreibt man sofort.
+  useEffect(() => {
+    void loadTextEditor().catch(() => undefined);
+  }, []);
+
+  // Neue Felder landen in der Mitte des sichtbaren Teils der aktuellen Seite.
+  const toContentMm = interaction.toContentMm;
+  useEffect(() => {
+    useViewStore.getState().setVisibleCenter(() => {
+      const view = viewport.current?.getBoundingClientRect();
+      const sheet = sheets.current.get(pageIndex)?.getBoundingClientRect();
+      if (!view || !sheet) return null;
+      const left = Math.max(view.left, sheet.left);
+      const right = Math.min(view.right, sheet.right);
+      const top = Math.max(view.top, sheet.top);
+      const bottom = Math.min(view.bottom, sheet.bottom);
+      if (right <= left || bottom <= top) return null;
+      return toContentMm((left + right) / 2, (top + bottom) / 2);
+    });
+    return () => useViewStore.getState().setVisibleCenter(null);
+  }, [pageIndex, toContentMm]);
+
   // Größe der Zeichenfläche melden, damit „Seite einpassen“ jederzeit rechnen kann.
   useEffect(() => {
     const element = viewport.current;
@@ -122,6 +147,28 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
     ...(level === 'none' ? {} : { level }),
     showLevelMarks: true,
   });
+
+  // Stabile Rückrufe für die Felder: Sie greifen über eine Ref auf den
+  // aktuellen Stand zu, damit unveränderte Felder nicht neu gezeichnet werden.
+  const latest = useRef({ interaction, startEditing });
+  latest.current = { interaction, startEditing };
+  const onItemPointerDown = useCallback(
+    (event: ReactPointerEvent, item: Item) =>
+      latest.current.interaction.onItemPointerDown(event, item),
+    [],
+  );
+  const onItemDoubleClick = useCallback((target: Item) => {
+    if (
+      target.locked ||
+      (target.type !== 'text' &&
+        target.type !== 'bubble' &&
+        target.type !== 'linedText' &&
+        target.type !== 'task')
+    ) {
+      return;
+    }
+    latest.current.startEditing(target.id);
+  }, []);
 
   /** Werkzeug aus der Werkzeugleiste auf das Blatt ziehen (Phase 2). */
   const onDrop = (event: ReactDragEvent<HTMLDivElement>) => {
@@ -210,7 +257,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
                     <div
                       key={item.id}
                       style={itemStyle(item)}
-                      className="item is-editing"
+                      className={`item item-${item.type} is-editing`}
                       data-item-id={item.id}
                       data-item-type={item.type}
                       onPointerDown={(event) => event.stopPropagation()}
@@ -224,7 +271,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
                     <div
                       key={item.id}
                       style={itemStyle(item)}
-                      className="item is-editing"
+                      className={`item item-${item.type} is-editing`}
                       data-item-id={item.id}
                       data-item-type={item.type}
                       /* Klicks im Texteditor dürfen die Auswahl nicht aufheben. */
@@ -240,24 +287,13 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
                       </Suspense>
                     </div>
                   ) : (
-                    <ItemView
+                    <MemoItemView
                       key={item.id}
                       item={item}
                       context={contextFor(index)}
                       selected={index === pageIndex && selectedIds.includes(item.id)}
-                      onPointerDown={interaction.onItemPointerDown}
-                      onDoubleClick={(target) => {
-                        if (
-                          target.locked ||
-                          (target.type !== 'text' &&
-                            target.type !== 'bubble' &&
-                            target.type !== 'linedText' &&
-                            target.type !== 'task')
-                        ) {
-                          return;
-                        }
-                        startEditing(target.id);
-                      }}
+                      onPointerDown={onItemPointerDown}
+                      onDoubleClick={onItemDoubleClick}
                     />
                   ),
                 )}

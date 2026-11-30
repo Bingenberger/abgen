@@ -74,7 +74,7 @@ function lined(x: number, y: number, width: number, height: number, grade: 1 | 2
     type: 'linedText',
     grade,
     lineHeightPercent: 100,
-    ratio: '1:2:1',
+    ratio: '1:1:1',
     highlightMainRow: false,
     content: emptyRichText(''),
     effects: [],

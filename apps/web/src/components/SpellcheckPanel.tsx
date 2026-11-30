@@ -1,6 +1,7 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { richTextToPlain, type Item } from '@abgen/model';
 import { useEditorStore } from '../state/editorStore.js';
+import { useSelectionStore } from '../state/selectionStore.js';
 import { useSpellStore } from '../state/spellStore.js';
 import { replaceWord } from '../state/actions.js';
 import { unknownWords } from '../text/spellcheck.js';
@@ -23,6 +24,23 @@ export function hasText(item: Item): boolean {
   return ['text', 'bubble', 'linedText', 'table'].includes(item.type);
 }
 
+/** Tipppause, nach der das Panel den Text prüft. */
+const TYPING_PAUSE_MS = 700;
+
+/** Wert, der erst nach `delay` ms ohne Änderung übernommen wird (0: sofort). */
+function useSettled<T>(value: T, delay: number): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    if (delay === 0) {
+      setSettled(value);
+      return;
+    }
+    const timer = window.setTimeout(() => setSettled(value), delay);
+    return () => window.clearTimeout(timer);
+  }, [value, delay]);
+  return delay === 0 ? value : settled;
+}
+
 /**
  * Rechtschreibprüfung für das ausgewählte Feld (Text, Lineatur, Tabelle und
  * Sprechblase – Akzeptanz Phase 2).
@@ -39,7 +57,10 @@ export function SpellcheckPanel({ item }: { item: Item }) {
     void load(locale);
   }, [load, locale]);
 
-  const text = itemText(item);
+  // Während im Feld geschrieben wird, erst nach einer Tipppause prüfen:
+  // Halbe Wörter sind sonst „unbekannt“ und lösen teure Vorschläge aus.
+  const editing = useSelectionStore((state) => state.editingId === item.id);
+  const text = useSettled(itemText(item), editing ? TYPING_PAUSE_MS : 0);
   const unknown = useMemo(() => {
     if (!checker) return [];
     const seen = new Set<string>();

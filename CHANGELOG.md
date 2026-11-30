@@ -14,6 +14,9 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 - Der zuletzt angegebene Urheber wird beim nächsten Bild vorgeschlagen.
 - Andere hineingezogene Dateien (z. B. PDF) öffnet der Browser nicht mehr anstelle des
   Editors.
+- Bilder auf dem Blatt lassen sich wieder verschieben, ohne dass der Lizenzdialog
+  aufgeht und eine Kopie entsteht: Das eingebaute Ziehen des Browsers startet auf der
+  Zeichenfläche nicht mehr (markierter Text im Texteditor bleibt ziehbar).
 
 ### Lineatur ohne Text (Schemaversion 2)
 

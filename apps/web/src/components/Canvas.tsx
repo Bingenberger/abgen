@@ -201,6 +201,14 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
       ref={viewport}
       onWheel={onWheel}
       onPointerDownCapture={pinch.onPointerDown}
+      // Felder werden mit dem Zeiger verschoben. Das eingebaute Ziehen des Browsers
+      // (etwa eines Bildes samt Bilddatei) darf nicht starten: Beim Loslassen sähe es
+      // aus wie ein von außen hineingezogenes Bild.
+      onDragStart={(event) => {
+        // Markierten Text im Texteditor darf man weiter mit der Maus verschieben.
+        if ((event.target as Element).closest?.('[contenteditable="true"]')) return;
+        event.preventDefault();
+      }}
       onPointerMove={(event) => {
         pinch.onPointerMove(event);
         if (!pinch.active()) interaction.onPointerMove(event);

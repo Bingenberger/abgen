@@ -446,6 +446,40 @@ test.describe('Bilder hineinziehen und einfügen', () => {
     expect(shape.y + shape.height / 2).toBeCloseTo(50, 0);
   });
 
+  test('ein Bild auf dem Blatt lässt sich verschieben, ohne Dialog und ohne Kopie', async ({
+    page,
+  }) => {
+    await sendImage(page, 'drop', ['apfel.png'], { x: 40 * PX_PER_MM, y: 40 * PX_PER_MM });
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await dialog.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await dialog.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(1);
+    await expect(page.locator('.item-image img')).toBeVisible();
+    const before = await readShape(page);
+
+    // Echte Browser beginnen beim Ziehen eines Bildes ihr eigenes Ziehen-und-Ablegen
+    // mit der Bilddatei; der Editor hielte das Bild dann für hineingezogen. Er muss
+    // diesen Start unterbinden (Playwrights Maus löst ihn nicht selbst aus).
+    const nativeDragBlocked = await page.locator('.item-image img').evaluate((img) => {
+      const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+      img.dispatchEvent(event);
+      return event.defaultPrevented;
+    });
+    expect(nativeDragBlocked).toBe(true);
+
+    // Mit der Maus am Bild selbst greifen und 30 mm nach rechts ziehen.
+    const image = (await page.locator('.item-image img').boundingBox())!;
+    const from = { x: image.x + image.width / 2, y: image.y + image.height / 2 };
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 30 * PX_PER_MM, from.y, { steps: 10 });
+    await page.mouse.up();
+
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('.item-image')).toHaveCount(1);
+    expect((await readShape(page)).x).toBeCloseTo(before.x + 30, 0);
+  });
+
   test('Strg+V mit Bildern fügt alle mit gemeinsamer Lizenz ein und merkt sich den Urheber', async ({
     page,
   }) => {

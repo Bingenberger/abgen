@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Asset, License } from '@abgen/model';
 import { uploadImage, type ImageSource } from '../api/assets.js';
 import { IMAGE_SOURCE_INFO, ImageSearchPanel } from './ImageSearchPanel.js';
+import { PhoneUpload } from './PhoneUpload.js';
 
 /** Lizenzen, die für mitgelieferte und eigene Bilder in Frage kommen. */
 export const LICENSE_OPTIONS: { spdx: string; label: string; attributionRequired: boolean }[] = [
@@ -195,6 +196,18 @@ export function ImageUploadDialog({
         </div>
       ) : (
         <form onSubmit={submit} className="upload-body">
+          {/* Nur im offenen Dialog: Der Link gilt 15 Minuten und wird abgefragt. */}
+          {open && !initialFiles?.length ? (
+            <PhoneUpload
+              onFiles={(received) =>
+                setFiles((current) => {
+                  const next = [...current, ...received];
+                  if (next.length === 1) setName(baseName(next[0]!));
+                  return next;
+                })
+              }
+            />
+          ) : null}
           <label className="field">
             <span>Bilddatei (PNG, JPG, SVG, WebP)</span>
             <input

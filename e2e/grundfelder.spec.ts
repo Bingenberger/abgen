@@ -658,6 +658,48 @@ test.describe('Bildsuche in Sammlungen', () => {
   });
 });
 
+test.describe('Bilder vom Smartphone', () => {
+  test('ein Foto vom Smartphone kommt im Dialog an und wird eingefügt', async ({
+    page,
+    browser,
+  }) => {
+    await insertFromToolbar(page, 'Bild');
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    const phone = dialog.getByRole('group', { name: 'Vom Smartphone' });
+    await expect(phone.getByRole('img', { name: /QR-Code/ })).toBeVisible();
+    const link = await phone.getByRole('link').getAttribute('href');
+    expect(link).toMatch(/\/handy\/[\w-]{32}$/);
+
+    // Das Smartphone: ohne Anmeldung, eigener Browser.
+    const handy = await browser.newContext();
+    const mobile = await handy.newPage();
+    await mobile.goto(link!);
+    await expect(mobile.getByRole('heading', { name: 'Fotos an abgen senden' })).toBeVisible();
+    await mobile.getByLabel('Foto aufnehmen oder auswählen').setInputFiles({
+      name: 'tafel.png',
+      mimeType: 'image/png',
+      buffer: PHOTO_PNG,
+    });
+    await expect(mobile.getByRole('status')).toContainText('1 Bild gesendet');
+    await handy.close();
+
+    // Am Rechner: Das Foto steht zum Einfügen bereit, Lizenz „eigenes Werk“ vorbelegt.
+    await expect(dialog.getByRole('img', { name: 'Vorschau' })).toBeVisible({ timeout: 10_000 });
+    await expect(dialog.getByLabel('Lizenz')).toHaveValue('own');
+    await dialog.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await dialog.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(1);
+  });
+
+  test('ein abgelaufener Link sagt das auf dem Smartphone', async ({ browser }) => {
+    const handy = await browser.newContext();
+    const mobile = await handy.newPage();
+    await mobile.goto(`/handy/${'x'.repeat(32)}`);
+    await expect(mobile.getByRole('alert')).toContainText('Dieser Link ist abgelaufen');
+    await handy.close();
+  });
+});
+
 test.describe('2.2 Sprechblase', () => {
   test('wird eingefügt und die Spitze verschoben', async ({ page }) => {
     await insertTool(page, 'Sprechblase');

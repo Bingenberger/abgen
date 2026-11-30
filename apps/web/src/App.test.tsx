@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDocument } from '@abgen/model';
 import { contentBox, sheetSize } from '@abgen/render';
-import { isRetiredPlayAddress } from './App.js';
+import { isRetiredPlayAddress, phoneUploadRequest } from './App.js';
 
 // Oberflächentests laufen als E2E mit Playwright (siehe e2e/). Hier wird
 // geprüft, dass die Vorgaben für das leere Blatt stimmen.
@@ -34,5 +34,20 @@ describe('Alte Adressen des digitalen Arbeitsblatts', () => {
   it('lässt andere Adressen in Ruhe', () => {
     expect(isRetiredPlayAddress(at('/'))).toBe(false);
     expect(isRetiredPlayAddress(at('/board/abc'))).toBe(false);
+  });
+});
+
+describe('Upload-Seite fürs Smartphone', () => {
+  const at = (pathname: string) => ({ pathname, search: '' }) as Location;
+  const token = 'abcDEF_-0123456789abcDEF_-012345';
+
+  it('erkennt /handy/<Token>', () => {
+    expect(phoneUploadRequest(at(`/handy/${token}`))).toEqual({ token });
+  });
+
+  it('lässt andere Adressen in Ruhe', () => {
+    expect(phoneUploadRequest(at('/handy/'))).toBeNull();
+    expect(phoneUploadRequest(at('/handy/zu-kurz'))).toEqual({ token: 'zu-kurz' });
+    expect(phoneUploadRequest(at('/board/abc'))).toBeNull();
   });
 });

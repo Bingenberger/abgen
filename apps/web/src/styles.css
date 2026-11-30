@@ -2007,3 +2007,45 @@ button.link {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
+/* Bilder vom Smartphone */
+.phone-upload {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.phone-upload h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.phone-upload p {
+  margin: 0 0 0.35rem;
+}
+
+.phone-qr {
+  flex: none;
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.phone-page {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  font-size: 1.1rem;
+}
+
+.phone-pick {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  border: 2px dashed var(--accent, #2563eb);
+  border-radius: 12px;
+}

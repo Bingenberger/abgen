@@ -27,6 +27,9 @@ const PrintView = lazy(() =>
 const ShareView = lazy(() =>
   import('./views/ShareView.js').then((module) => ({ default: module.ShareView })),
 );
+const PhoneUploadView = lazy(() =>
+  import('./views/PhoneUploadView.js').then((module) => ({ default: module.PhoneUploadView })),
+);
 const BoardView = lazy(() =>
   import('./views/BoardView.js').then((module) => ({ default: module.BoardView })),
 );
@@ -124,6 +127,14 @@ export function isRetiredPlayAddress(
   return new URLSearchParams(location.search).has('spielen');
 }
 
+/** Upload-Seite fürs Smartphone: `/handy/<Token>`. */
+export function phoneUploadRequest(
+  location: Pick<Location, 'pathname'> = window.location,
+): { token: string } | null {
+  const path = /^\/handy\/([\w-]{1,64})\/?$/.exec(location.pathname);
+  return path ? { token: path[1]! } : null;
+}
+
 /** Tafelbild über die Adresse: `/board/<id>` oder `?tafel=<id>`. */
 export function boardRequest(
   location = window.location,
@@ -153,6 +164,7 @@ export function App() {
 
 function AppContent() {
   const play = typeof window !== 'undefined' && isRetiredPlayAddress();
+  const phone = typeof window !== 'undefined' ? phoneUploadRequest() : null;
   const board = boardRequest();
   const share = shareRequest();
   const print = printRequest();
@@ -160,7 +172,9 @@ function AppContent() {
   const [user, setUser] = useState<ApiUser | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [passwordOpen, setPasswordOpen] = useState(false);
-  const autosave = useAutosave(screen === 'editor' && !print && !share && !play && !board);
+  const autosave = useAutosave(
+    screen === 'editor' && !print && !share && !play && !board && !phone,
+  );
 
   const openDocument = useCallback(async (id: string) => {
     try {
@@ -190,7 +204,7 @@ function AppContent() {
 
   // Sitzung prüfen und zuletzt geöffnetes Dokument wiederherstellen.
   useEffect(() => {
-    if (print || share || play || board) return;
+    if (print || share || play || board || phone) return;
     let cancelled = false;
     void api
       .me()
@@ -208,7 +222,7 @@ function AppContent() {
     return () => {
       cancelled = true;
     };
-  }, [openDocument, print, share, play, board]);
+  }, [openDocument, print, share, play, board, phone]);
 
   const navigate = async (target: Screen) => {
     try {
@@ -247,6 +261,8 @@ function AppContent() {
       </main>
     );
   }
+
+  if (phone) return <PhoneUploadView token={phone.token} />;
 
   if (board) {
     return (

@@ -5,6 +5,21 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Zwei A5-Seiten auf ein A4-Blatt
+
+- Bei A5-Blättern bietet der Druckdialog „Auf A4-Bögen“: einzeln, „zwei auf A4 – jede
+  Seite doppelt“ (zum Halbieren) oder „zwei auf A4 – fortlaufend“. Die Seiten bleiben in
+  Originalgröße: hoch nebeneinander auf A4 quer, quer übereinander auf A4 hoch. Kleine
+  Schnittmarken in der Mitte der Außenkanten zeigen, wo halbiert wird.
+- Gilt für PDF und Vorschau (`zweiAufA4=doppelt|fortlaufend`), auch mit Lösungsblatt und
+  Varianten; die Beschnittzugabe ist dabei abgeschaltet. Der Server lehnt die Option für
+  Blätter ab, die nicht A5 sind.
+- Ist der PDF-Dienst belegt (eine Lehrkraft druckt gerade), wartet der PDF-Abruf kurz
+  und versucht es erneut, statt sofort einen Fehler zu zeigen.
+- Ein neues Textfeld übernimmt den Fokus nur noch, wenn nicht schon in ein anderes
+  Eingabefeld geschrieben wird – schnell eingetippte Werte (etwa für „X“) landen nicht
+  mehr im Text.
+
 ### Ohne digitales Arbeitsblatt (Schemaversion 3)
 
 - abgen erstellt nur noch Material zum Drucken; interaktive Blätter übernimmt das

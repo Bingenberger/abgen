@@ -8,6 +8,7 @@ import { textExtensions } from '../text/extensions.js';
 import { useSpellStore } from '../state/spellStore.js';
 import { setItemContent } from '../state/actions.js';
 import { useAutoHeight } from '../hooks/useAutoHeight.js';
+import { canTakeFocus } from './textFocus.js';
 
 export type EditableTextItem = TextItem | BubbleItem;
 
@@ -36,7 +37,8 @@ export function TextEditor({ item, context, onReady, onFinish }: TextEditorProps
     }),
     // `PMDoc` ist ProseMirror-JSON; TipTap beschreibt denselben Inhalt lockerer.
     content: item.content as unknown as Content,
-    autofocus: 'end',
+    // Fokus erst nach dem Aufbau und nur, wenn nicht schon anderswo geschrieben wird.
+    autofocus: false,
     editorProps: {
       attributes: {
         class: 'ab-text-edit',
@@ -50,6 +52,10 @@ export function TextEditor({ item, context, onReady, onFinish }: TextEditorProps
         }
         return false;
       },
+    },
+    // Wenn der Editor eingehängt ist (dort fokussierte Tiptap sonst selbst).
+    onCreate: ({ editor: instance }) => {
+      if (canTakeFocus(document.activeElement)) instance.commands.focus('end');
     },
     onUpdate: ({ editor: instance }) => {
       setItemContent(item.id, instance.getJSON() as PMDoc);

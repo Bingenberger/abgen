@@ -8,6 +8,7 @@ import {
   SignOutIcon,
 } from '@phosphor-icons/react';
 import type { Differentiation } from '@abgen/model';
+import type { TwoUp } from '@abgen/render';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
@@ -56,6 +57,8 @@ export interface PrintRequest {
   token?: string;
   /** Niveau-Variante (Phase 8.2). */
   level?: Differentiation;
+  /** Zwei A5-Seiten auf ein A4-Blatt (`zweiAufA4=doppelt|fortlaufend`). */
+  twoUp?: TwoUp;
 }
 
 /**
@@ -91,6 +94,11 @@ export function printRequest(location = window.location): PrintRequest | null {
       ? { level: params.get('niveau') as Differentiation }
       : {}),
     ...(token ? { token } : {}),
+    ...(params.get('zweiAufA4') === 'doppelt'
+      ? { twoUp: 'duplicate' as const }
+      : params.get('zweiAufA4') === 'fortlaufend'
+        ? { twoUp: 'sequential' as const }
+        : {}),
   };
 }
 

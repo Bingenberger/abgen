@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { openPrintPreview } from '../api/printPreview.js';
 import { layoutWarnings } from '../api/layoutCheck.js';
 import { api, saveBlob, type PrintOptions } from '../api/client.js';
+import { isA5 } from '@abgen/render';
+import { useEditorStore } from '../state/editorStore.js';
 
 export interface PrintDialogProps {
   open: boolean;
@@ -21,6 +23,9 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
   const [error, setError] = useState<string | null>(null);
   const jobSeed = useRef(1);
   const [warnings, setWarnings] = useState<string[]>([]);
+  // „Zwei auf A4“ gibt es nur für A5-Blätter.
+  const a5 = useEditorStore((state) => isA5(state.document.setup));
+  const twoUp = a5 ? options.twoUp : undefined;
 
   useEffect(() => {
     const element = dialog.current;
@@ -50,6 +55,8 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
       saveBlob(
         await api.printPdf(documentId, {
           ...options,
+          twoUp,
+          bleed: options.bleed && !twoUp,
           ...(options.reroll ? { jobSeed: jobSeed.current } : {}),
         }),
       );
@@ -68,7 +75,8 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
       mode: options.mode,
       variants: String(options.variants),
     });
-    if (options.bleed) params.set('bleed', '1');
+    if (options.bleed && !twoUp) params.set('bleed', '1');
+    if (twoUp) params.set('zweiAufA4', twoUp === 'duplicate' ? 'doppelt' : 'fortlaufend');
     if (options.level) params.set('niveau', options.level);
     if (options.reroll) params.set('reroll', String(jobSeed.current));
     setBusy(true);
@@ -173,10 +181,33 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
           </select>
         </label>
 
+        {a5 ? (
+          <label className="field">
+            <span>Auf A4-Bögen</span>
+            <select
+              aria-label="Auf A4-Bögen"
+              value={options.twoUp ?? 'single'}
+              onChange={(event) =>
+                patch({
+                  twoUp:
+                    event.target.value === 'single'
+                      ? undefined
+                      : (event.target.value as PrintOptions['twoUp']),
+                })
+              }
+            >
+              <option value="single">einzeln (A5)</option>
+              <option value="duplicate">zwei auf A4 – jede Seite doppelt</option>
+              <option value="sequential">zwei auf A4 – fortlaufend</option>
+            </select>
+          </label>
+        ) : null}
+
         <label>
           <input
             type="checkbox"
-            checked={options.bleed}
+            checked={options.bleed && !twoUp}
+            disabled={!!twoUp}
             onChange={(event) => patch({ bleed: event.target.checked })}
           />
           Beschnittzugabe 3 mm (Profidruck)
@@ -188,6 +219,11 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
             : options.reroll
               ? 'Neue Zahlen für diesen Druck. Vorschau und PDF verwenden dieselben Aufgaben.'
               : 'Das Blatt wird genau so gedruckt, wie es im Editor steht.'}
+          {twoUp === 'duplicate'
+            ? ' Jede Seite steht zweimal auf einem A4-Bogen – an den Marken halbieren.'
+            : twoUp === 'sequential'
+              ? ' Je zwei Seiten nacheinander auf einem A4-Bogen.'
+              : ''}
         </p>
       </div>
 

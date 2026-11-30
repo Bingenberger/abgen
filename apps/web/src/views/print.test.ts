@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exampleDocument } from '@abgen/model';
-import { printSheets } from './PrintView.js';
+import { printSheets, twoUpPairs } from './PrintView.js';
 import { printRequest, shareRequest } from '../App.js';
 
 const location = (search: string, pathname = '/') => ({ search, pathname }) as unknown as Location;
@@ -77,5 +77,30 @@ describe('Reihenfolge der Blätter', () => {
     });
     expect(sheets).toHaveLength(1);
     expect(sheets[0]).toMatchObject({ mode: 'solution', variantIndex: 1, label: null });
+  });
+});
+
+describe('Zwei A5-Seiten auf ein A4-Blatt', () => {
+  const pages = ['a', 'b', 'c'];
+
+  it('legt bei „doppelt“ jede Seite zweimal auf einen Bogen', () => {
+    expect(twoUpPairs(pages, 'duplicate')).toEqual([
+      ['a', 'a'],
+      ['b', 'b'],
+      ['c', 'c'],
+    ]);
+  });
+
+  it('legt bei „fortlaufend“ die Seiten paarweise zusammen, die letzte Hälfte bleibt leer', () => {
+    expect(twoUpPairs(pages, 'sequential')).toEqual([
+      ['a', 'b'],
+      ['c', null],
+    ]);
+  });
+
+  it('liest die Option aus der Adresse', () => {
+    expect(printRequest(location('?druck=doc-1&zweiAufA4=doppelt'))?.twoUp).toBe('duplicate');
+    expect(printRequest(location('?druck=doc-1&zweiAufA4=fortlaufend'))?.twoUp).toBe('sequential');
+    expect(printRequest(location('?druck=doc-1'))).not.toHaveProperty('twoUp');
   });
 });

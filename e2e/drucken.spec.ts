@@ -10,6 +10,10 @@ import {
 
 /** Phase 4: PDF-Druck, Vorlagen und Austausch. */
 
+// Mehrere Tests erzeugen echte PDFs. Der PDF-Dienst nimmt nur einen Auftrag
+// gleichzeitig an (sonst 429); deshalb laufen die Tests dieser Datei nacheinander.
+test.describe.configure({ mode: 'default' });
+
 async function openMenu(page: Page, menu: string, entry: string) {
   await page.getByRole('button', { name: menu, exact: true }).click();
   await page
@@ -196,6 +200,138 @@ test.describe('4.3 Vorlagen', () => {
     await page.getByRole('button', { name: 'Neues Arbeitsblatt', exact: true }).click();
     await expect(page.getByTestId('zoom')).toBeVisible();
     await expect(page.locator('.item-linedText')).toHaveCount(3);
+  });
+});
+
+test.describe('Zwei A5-Seiten auf A4', () => {
+  /** A5-Blatt mit `count` Seiten, jede mit einer Seitenzahl als Text. */
+  function a5Document(count: number, orientation: 'portrait' | 'landscape' = 'portrait') {
+    const base = testDocument([]);
+    return {
+      ...base,
+      meta: { ...base.meta, title: 'A5-Blatt' },
+      setup: { ...base.setup, size: { width: 148, height: 210 }, orientation },
+      pages: Array.from({ length: count }, (_, index) => ({
+        id: `p-${index + 1}`,
+        guides: [],
+        items: [
+          {
+            id: `t-${index + 1}`,
+            type: 'text',
+            x: 0,
+            y: 0,
+            width: 60,
+            height: 12,
+            rotation: 0,
+            locked: false,
+            content: {
+              type: 'doc',
+              content: [
+                { type: 'paragraph', content: [{ type: 'text', text: `Seite ${index + 1}` }] },
+              ],
+            },
+            effects: [],
+          },
+        ],
+      })),
+    };
+  }
+
+  const sizeOf = (page: Page) =>
+    page
+      .getByTestId('a4-bogen')
+      .first()
+      .evaluate((sheet) => {
+        const box = sheet.getBoundingClientRect();
+        return {
+          width: Math.round((box.width * 25.4) / 96),
+          height: Math.round((box.height * 25.4) / 96),
+        };
+      });
+
+  test('„doppelt“ legt jede A5-Seite zweimal auf einen A4-Bogen quer', async ({ page }) => {
+    await signIn(page);
+    const id = await createDocumentViaApi(page, a5Document(2));
+    await page.goto(`/?druck=${id}&zweiAufA4=doppelt`);
+    await expect(page.getByTestId('a4-bogen')).toHaveCount(2);
+    await expect(page.getByTestId('a4-bogen').first().locator('.ab-sheet')).toHaveCount(2);
+    await expect(page.getByTestId('a4-bogen').first()).toContainText('Seite 1Seite 1');
+    expect(await sizeOf(page)).toEqual({ width: 297, height: 210 });
+    await expect(page.getByTestId('a4-bogen').first().locator('.ab-cut-mark')).toHaveCount(2);
+    const pageSize = await page.evaluate(() =>
+      [...document.querySelectorAll('style[data-abgen="page"]')]
+        .map((style) => style.textContent)
+        .join(''),
+    );
+    expect(pageSize).toContain('size: 297mm 210mm');
+  });
+
+  test('„fortlaufend“ legt Seiten paarweise zusammen; quer übereinander auf A4 hoch', async ({
+    page,
+  }) => {
+    await signIn(page);
+    const id = await createDocumentViaApi(page, a5Document(3, 'landscape'));
+    await page.goto(`/?druck=${id}&zweiAufA4=fortlaufend`);
+    const sheets = page.getByTestId('a4-bogen');
+    await expect(sheets).toHaveCount(2);
+    await expect(sheets.first()).toContainText('Seite 1');
+    await expect(sheets.first()).toContainText('Seite 2');
+    await expect(sheets.last().locator('.ab-sheet')).toHaveCount(1);
+    await expect(sheets.last().locator('.ab-two-up-empty')).toHaveCount(1);
+    expect(await sizeOf(page)).toEqual({ width: 210, height: 297 });
+  });
+
+  test('der Druckdialog bietet „zwei auf A4“ nur bei A5-Blättern an', async ({ page }) => {
+    await signIn(page);
+    await createDocumentViaApi(page, a5Document(1));
+    await page.goto('/');
+    await page.locator('.document-card').first().click();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await openMenu(page, 'Datei', 'Drucken …');
+    const dialog = page.getByRole('dialog', { name: 'Drucken' });
+    await dialog.getByLabel('Auf A4-Bögen').selectOption('duplicate');
+    await expect(dialog.getByLabel('Beschnittzugabe 3 mm (Profidruck)')).toBeDisabled();
+    await expect(dialog).toContainText('an den Marken halbieren');
+  });
+
+  test('bei A4-Blättern gibt es „zwei auf A4“ nicht', async ({ page }) => {
+    await signIn(page);
+    await createDocumentViaApi(page, wallDocument('A4-Blatt'));
+    await page.goto('/');
+    await page.locator('.document-card').first().click();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await openMenu(page, 'Datei', 'Drucken …');
+    const dialog = page.getByRole('dialog', { name: 'Drucken' });
+    await expect(dialog.getByRole('button', { name: 'PDF erzeugen' })).toBeVisible();
+    await expect(dialog.getByLabel('Auf A4-Bögen')).toHaveCount(0);
+  });
+
+  test('das PDF hat bei „doppelt“ so viele A4-Seiten wie das Blatt A5-Seiten', async ({ page }) => {
+    test.slow();
+    await signIn(page);
+    await createDocumentViaApi(page, a5Document(2));
+    await page.goto('/');
+    await page.locator('.document-card').first().click();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await openMenu(page, 'Datei', 'Drucken …');
+    const dialog = page.getByRole('dialog', { name: 'Drucken' });
+    await dialog.getByLabel('Auf A4-Bögen').selectOption('duplicate');
+    const download = page.waitForEvent('download', { timeout: 90_000 });
+    await dialog.getByRole('button', { name: 'PDF erzeugen' }).click();
+    const file = await download;
+    const chunks: Buffer[] = [];
+    for await (const chunk of await file.createReadStream()) chunks.push(chunk as Buffer);
+    const pdf = Buffer.concat(chunks).toString('latin1');
+    expect(pdf.match(/\/Type\s*\/Page[^s]/g)?.length).toBe(2);
+    // A4 quer: 842 × 595 Punkte (Chromium schreibt die Maße mit Nachkommastellen).
+    const boxes = [...pdf.matchAll(/\/MediaBox\s*\[([^\]]+)\]/g)].map((match) =>
+      match[1]!.trim().split(/\s+/).map(Number),
+    );
+    expect(boxes.length).toBeGreaterThan(0);
+    for (const [x0, y0, x1, y1] of boxes) {
+      expect(Math.abs(x1! - x0! - 842)).toBeLessThan(2);
+      expect(Math.abs(y1! - y0! - 595)).toBeLessThan(2);
+    }
   });
 });
 

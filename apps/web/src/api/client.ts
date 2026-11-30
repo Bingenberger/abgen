@@ -74,6 +74,8 @@ export interface PrintOptions {
   bleed: boolean;
   /** Niveau-Variante (Phase 8.2); ohne Angabe alle Felder. */
   level?: 'basic' | 'standard' | 'advanced' | undefined;
+  /** Zwei A5-Seiten auf ein A4-Blatt: jede Seite doppelt oder fortlaufend. */
+  twoUp?: 'duplicate' | 'sequential' | undefined;
 }
 
 export class ApiError extends Error {
@@ -112,6 +114,26 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 /** Dateien herunterladen: Antwort als Blob samt Dateiname aus dem Header. */
+/** Pausen zwischen den Versuchen, solange der PDF-Dienst belegt ist (ms). */
+const BUSY_RETRY_MS = [1_000, 2_000, 3_000, 4_000, 5_000, 5_000, 5_000];
+
+/**
+ * Der PDF-Dienst nimmt nur einen Auftrag gleichzeitig an und antwortet sonst mit
+ * 429. Drucken mehrere Lehrkräfte zugleich, wird kurz gewartet und erneut versucht
+ * (insgesamt etwa eine halbe Minute), statt sofort einen Fehler zu zeigen.
+ */
+async function whileBusy<T>(request: () => Promise<T>): Promise<T> {
+  for (const pause of BUSY_RETRY_MS) {
+    try {
+      return await request();
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 429) throw error;
+      await new Promise((resolve) => setTimeout(resolve, pause));
+    }
+  }
+  return request();
+}
+
 async function download(
   path: string,
   init: RequestInit = {},
@@ -242,10 +264,12 @@ export const api = {
 
   /** PDF erzeugen lassen; `token` erlaubt den Druck über einen Freigabe-Link. */
   printPdf: (id: string, options: PrintOptions, token?: string) =>
-    download(`/documents/${id}/pdf`, {
-      method: 'POST',
-      body: JSON.stringify(token ? { ...options, token } : options),
-    }),
+    whileBusy(() =>
+      download(`/documents/${id}/pdf`, {
+        method: 'POST',
+        body: JSON.stringify(token ? { ...options, token } : options),
+      }),
+    ),
 
   exportDocument: (id: string) => download(`/documents/${id}/export`),
 

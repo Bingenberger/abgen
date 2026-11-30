@@ -6,7 +6,15 @@ import {
   type WorksheetDocument,
 } from '@abgen/model';
 import { variantDocument, variantLabel } from '@abgen/generators';
-import { PageView, pageCss, PRINT_CSS, type RenderMode } from '@abgen/render';
+import {
+  isA5,
+  PageView,
+  pageCss,
+  PRINT_CSS,
+  twoUpPageCss,
+  type RenderMode,
+  type TwoUp,
+} from '@abgen/render';
 import { api, ApiError } from '../api/client.js';
 import { assetUrl } from '../api/assets.js';
 import { settlePendingTexts } from '../state/settle.js';
@@ -31,6 +39,22 @@ export interface PrintViewProps {
   token?: string;
   /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
   level?: Differentiation;
+  /** Zwei A5-Seiten auf ein A4-Blatt (nur bei A5-Blättern). */
+  twoUp?: TwoUp;
+}
+
+/**
+ * Seiten für „zwei auf A4“ paarweise zusammenlegen: „doppelt“ legt jede Seite
+ * zweimal auf einen Bogen (zum Halbieren), „fortlaufend“ die Seiten der Reihe
+ * nach; bei ungerader Zahl bleibt die letzte Hälfte leer.
+ */
+export function twoUpPairs<T>(pages: readonly T[], mode: TwoUp): [T, T | null][] {
+  if (mode === 'duplicate') return pages.map((page) => [page, page]);
+  const pairs: [T, T | null][] = [];
+  for (let index = 0; index < pages.length; index += 2) {
+    pairs.push([pages[index]!, pages[index + 1] ?? null]);
+  }
+  return pairs;
 }
 
 /** Schriften und Bilder, die eine Namensnennung verlangen (Anhang B, A.8). */
@@ -106,6 +130,7 @@ export function PrintView({
   bleed = false,
   token,
   level,
+  twoUp,
 }: PrintViewProps) {
   const [document_, setDocument] = useState<WorksheetDocument | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -132,15 +157,18 @@ export function PrintView({
     };
   }, []);
 
+  // „Zwei auf A4“ nur für A5-Blätter; Beschnittzugabe gilt dann nicht.
+  const pairing = twoUp && document_ && isA5(document_.setup) ? twoUp : null;
+
   // Seitengröße und Beschnittzugabe hängen am Dokument.
   useEffect(() => {
     if (!document_) return;
     const style = window.document.createElement('style');
     style.dataset.abgen = 'page';
-    style.textContent = pageCss(document_.setup, bleed);
+    style.textContent = pairing ? twoUpPageCss(document_.setup) : pageCss(document_.setup, bleed);
     window.document.head.append(style);
     return () => style.remove();
-  }, [document_, bleed]);
+  }, [document_, bleed, pairing]);
 
   useEffect(() => {
     if (document_) window.document.title = document_.meta.title;
@@ -170,48 +198,68 @@ export function PrintView({
   if (!document_) return <p className="hint">Wird geladen …</p>;
 
   const lastSheet = sheets.length - 1;
+  const withBleed = bleed && !pairing;
+  const pages = sheets.flatMap((sheet, sheetIndex) =>
+    sheet.document.pages.map((page, index) => ({
+      key: `${sheet.key}-${page.id}`,
+      sheet,
+      index,
+      last: sheetIndex === lastSheet && index === sheet.document.pages.length - 1,
+    })),
+  );
+  const render = (entry: (typeof pages)[number], copy = 0) => (
+    <PageView
+      key={`${entry.key}-${copy}`}
+      document={entry.sheet.document}
+      pageIndex={entry.index}
+      mode={entry.sheet.mode}
+      assetUrl={(id) => assetUrl(entry.sheet.document.assets[id])}
+      {...(level && level !== 'none' ? { level } : {})}
+      overlay={
+        <>
+          {entry.sheet.label ? (
+            <p className="ab-variant" data-testid="variante">
+              {entry.sheet.label}
+            </p>
+          ) : null}
+          {withBleed
+            ? (['tl', 'tr', 'bl', 'br'] as const).map((corner) => (
+                <span key={corner} className="ab-crop-mark" data-corner={corner} />
+              ))
+            : null}
+          {/* Bildnachweise einmal, unter der letzten Seite. */}
+          {entry.last && copy === 0 && notes.length > 0 ? (
+            <p className="ab-attribution" data-testid="impressum">
+              {notes.join(' · ')}
+            </p>
+          ) : null}
+        </>
+      }
+    />
+  );
 
   return (
     <div
       className="ab-print"
       data-testid="druckansicht"
       data-variant={mode === 'both' ? 'both' : mode}
-      {...(bleed ? { 'data-bleed': 'true' } : {})}
+      {...(withBleed ? { 'data-bleed': 'true' } : {})}
+      {...(pairing ? { 'data-two-up': pairing } : {})}
     >
-      {sheets.map((sheet, sheetIndex) =>
-        sheet.document.pages.map((page, index) => {
-          const last = sheetIndex === lastSheet && index === sheet.document.pages.length - 1;
-          return (
-            <PageView
-              key={`${sheet.key}-${page.id}`}
-              document={sheet.document}
-              pageIndex={index}
-              mode={sheet.mode}
-              assetUrl={(id) => assetUrl(sheet.document.assets[id])}
-              {...(level && level !== 'none' ? { level } : {})}
-              overlay={
-                <>
-                  {sheet.label ? (
-                    <p className="ab-variant" data-testid="variante">
-                      {sheet.label}
-                    </p>
-                  ) : null}
-                  {bleed
-                    ? (['tl', 'tr', 'bl', 'br'] as const).map((corner) => (
-                        <span key={corner} className="ab-crop-mark" data-corner={corner} />
-                      ))
-                    : null}
-                  {last && notes.length > 0 ? (
-                    <p className="ab-attribution" data-testid="impressum">
-                      {notes.join(' · ')}
-                    </p>
-                  ) : null}
-                </>
-              }
-            />
-          );
-        }),
-      )}
+      {pairing
+        ? twoUpPairs(pages, pairing).map(([first, second], index, all) => (
+            <div
+              key={`${first.key}-${index}`}
+              className={index === all.length - 1 ? 'ab-two-up is-last' : 'ab-two-up'}
+              data-testid="a4-bogen"
+            >
+              {render(first)}
+              {second ? render(second, 1) : <div className="ab-two-up-empty" />}
+              <span className="ab-cut-mark" data-edge="start" />
+              <span className="ab-cut-mark" data-edge="end" />
+            </div>
+          ))
+        : pages.map((entry) => render(entry))}
       {/* Marke für den PDF-Dienst: alles gezeichnet. */}
       <span data-print-ready="true" hidden />
     </div>

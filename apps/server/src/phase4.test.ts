@@ -202,6 +202,35 @@ describe('4.1/4.2 PDF-Druck', () => {
     expect(url).toBe('http://web/print/doc-1?mode=solution&variants=2&variant=1&token=abc');
   });
 
+  it('reicht „zwei A5-Seiten auf A4“ an die Druckansicht weiter', () => {
+    const base = {
+      documentId: 'doc-1',
+      mode: 'worksheet',
+      variants: 1,
+      jobSeed: 0,
+      bleed: false,
+      token: 't',
+    } as const;
+    expect(printUrl('http://web', { ...base, twoUp: 'duplicate' })).toContain('zweiAufA4=doppelt');
+    expect(printUrl('http://web', { ...base, twoUp: 'sequential' })).toContain(
+      'zweiAufA4=fortlaufend',
+    );
+    expect(printUrl('http://web', base)).not.toContain('zweiAufA4');
+  });
+
+  it('lehnt „zwei auf A4“ für Blätter ab, die nicht A5 sind', async () => {
+    const id = await createDocument();
+    const response = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: { twoUp: 'duplicate' },
+      ...auth(),
+    });
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toMatchObject({ error: expect.stringContaining('A5') });
+  });
+
   it('macht aus dem Titel einen brauchbaren Dateinamen', () => {
     expect(
       pdfFileName('Zahlenmauern bis 20', {

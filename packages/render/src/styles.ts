@@ -1,4 +1,4 @@
-import type { PageSetup } from '@abgen/model';
+import type { Mm, PageSetup } from '@abgen/model';
 import { sheetSize } from './geometry.js';
 
 /**
@@ -1224,4 +1224,103 @@ export function pageCss(setup: PageSetup, bleed = false): string {
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
+}
+
+// ---------------------------------------------------------------------------
+// Zwei A5-Seiten auf einem A4-Blatt
+// ---------------------------------------------------------------------------
+
+/** „Doppelt“: jede Seite zweimal (zum Halbieren); „fortlaufend“: Seiten paarweise. */
+export type TwoUp = 'duplicate' | 'sequential';
+
+/** Länge der Schnittmarken an den Außenkanten (mm). */
+const CUT_MARK_MM = 4;
+
+/** Ist das Blatt A5 (hoch oder quer)? Nur dann gibt es „zwei auf A4“. */
+export function isA5(setup: PageSetup): boolean {
+  const [short, long] = [setup.size.width, setup.size.height].sort((a, b) => a - b);
+  return Math.abs(short! - 148) < 0.5 && Math.abs(long! - 210) < 0.5;
+}
+
+/**
+ * Der A4-Bogen für zwei A5-Seiten in Originalgröße: hohe Seiten nebeneinander
+ * auf A4 quer, quere Seiten übereinander auf A4 hoch.
+ */
+export function twoUpSheet(setup: PageSetup): {
+  width: Mm;
+  height: Mm;
+  direction: 'row' | 'column';
+} {
+  return setup.orientation === 'landscape'
+    ? { width: 210, height: 297, direction: 'column' }
+    : { width: 297, height: 210, direction: 'row' };
+}
+
+/** Seitengröße und Anordnung für „zwei A5-Seiten auf A4“ samt Schnittmarken. */
+export function twoUpPageCss(setup: PageSetup): string {
+  const sheet = sheetSize(setup);
+  const page = twoUpSheet(setup);
+  const row = page.direction === 'row';
+  return `
+@page {
+  size: ${page.width}mm ${page.height}mm;
+  margin: 0;
+}
+
+.ab-print .ab-sheet,
+.ab-two-up-empty {
+  width: ${round1(sheet.width)}mm;
+  height: ${round1(sheet.height)}mm;
+  break-after: auto;
+  page-break-after: auto;
+}
+
+.ab-two-up {
+  position: relative;
+  display: flex;
+  flex-direction: ${page.direction};
+  width: ${page.width}mm;
+  height: ${page.height}mm;
+  background: #fff;
+  break-after: page;
+  page-break-after: always;
+}
+
+.ab-two-up.is-last {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+/* Schnittmarken in der Mitte der beiden Außenkanten, keine Linie durchs Blatt. */
+.ab-cut-mark {
+  position: absolute;
+  background: #000;
+  pointer-events: none;
+}
+
+.ab-cut-mark[data-edge='start'] {
+  ${row ? `top: 0; left: calc(50% - 0.1mm); width: 0.2mm; height: ${CUT_MARK_MM}mm;` : `left: 0; top: calc(50% - 0.1mm); height: 0.2mm; width: ${CUT_MARK_MM}mm;`}
+}
+
+.ab-cut-mark[data-edge='end'] {
+  ${row ? `bottom: 0; left: calc(50% - 0.1mm); width: 0.2mm; height: ${CUT_MARK_MM}mm;` : `right: 0; top: calc(50% - 0.1mm); height: 0.2mm; width: ${CUT_MARK_MM}mm;`}
+}
+
+@media screen {
+  .ab-two-up {
+    box-shadow: 0 1px 6px rgb(0 0 0 / 25%);
+  }
+
+  .ab-print .ab-two-up .ab-sheet {
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .ab-print {
+    gap: 0;
+    padding: 0;
+  }
+}
+`;
 }

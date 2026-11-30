@@ -1,3 +1,4 @@
+import { isA5 } from '@abgen/render';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { currentUser } from './auth.js';
@@ -22,6 +23,8 @@ export const printOptionsSchema = z.object({
   token: z.string().min(1).optional(),
   /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
   level: z.enum(['basic', 'standard', 'advanced']).optional(),
+  /** Zwei A5-Seiten auf ein A4-Blatt: jede Seite doppelt oder fortlaufend. */
+  twoUp: z.enum(['duplicate', 'sequential']).optional(),
 });
 
 export type PrintOptions = z.infer<typeof printOptionsSchema>;
@@ -92,6 +95,10 @@ export const printRoutes =
       const record = await storage.documents.getAny(params.id);
       if (!record) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
 
+      if (options.data.twoUp && !isA5(record.body.setup)) {
+        return reply.status(400).send({ error: 'Zwei Seiten auf A4 gibt es nur für A5-Blätter.' });
+      }
+
       const pages =
         record.body.pages.length * options.data.variants * (options.data.mode === 'both' ? 2 : 1);
       if (pages > 80)
@@ -114,6 +121,8 @@ export const printRoutes =
           jobSeed: options.data.reroll ? (options.data.jobSeed ?? Date.now() % 100_000) : 0,
           bleed: options.data.bleed,
           ...(options.data.level ? { level: options.data.level } : {}),
+          // Beschnittzugabe gilt nur für einzelne Seiten im Profidruck.
+          ...(options.data.twoUp && !options.data.bleed ? { twoUp: options.data.twoUp } : {}),
           token: token.token,
         });
 

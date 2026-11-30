@@ -13,11 +13,8 @@ import type {
   DocumentRepository,
   DocumentSummary,
   RevisionSummary,
-  PlayCodeRecord,
-  PlayRepository,
   SessionRecord,
   ShareRecord,
-  SubmissionRecord,
   ShareRepository,
   Storage,
   TemplateRecord,
@@ -39,8 +36,6 @@ export function createMemoryStorage(): Storage {
   const assets = new Map<string, AssetRecord>();
   const dictionaries = new Map<string, UserDictionary>();
   const shares = new Map<string, ShareRecord>();
-  const playCodes = new Map<string, PlayCodeRecord>();
-  const submissions = new Map<string, SubmissionRecord>();
   const templates = new Map<string, TemplateRecord>();
   const favorites = new Map<string, Set<string>>();
   const defaults = new Map<string, string>();
@@ -386,36 +381,6 @@ export function createMemoryStorage(): Storage {
     },
   };
 
-  const playRepository: PlayRepository = {
-    createCode: async (input) => {
-      const record: PlayCodeRecord = { ...input, createdAt: new Date() };
-      playCodes.set(record.code, record);
-      return record;
-    },
-    findCode: async (code) => playCodes.get(code.toUpperCase()) ?? null,
-    codesForDocument: async (ownerId, documentId) =>
-      [...playCodes.values()].filter(
-        (entry) => entry.ownerId === ownerId && entry.documentId === documentId,
-      ),
-    removeCode: async (ownerId, code) => {
-      const record = playCodes.get(code.toUpperCase());
-      if (!record || record.ownerId !== ownerId) return false;
-      playCodes.delete(record.code);
-      return true;
-    },
-    saveSubmission: async (input) => {
-      const key = `${input.documentId}:${input.pseudonymId}`;
-      const record: SubmissionRecord = { id: submissions.get(key)?.id ?? newId(), ...input };
-      submissions.set(key, record);
-      return record;
-    },
-    submissions: async (ownerId, documentId) => {
-      const document_ = documents.get(documentId);
-      if (!document_ || document_.ownerId !== ownerId) return [];
-      return [...submissions.values()].filter((entry) => entry.documentId === documentId);
-    },
-  };
-
   const dictionaryRepository: DictionaryRepository = {
     get: async (userId) =>
       dictionaries.get(userId) ?? { syllables: {}, spelling: [], wordsearchTopics: {} },
@@ -440,7 +405,6 @@ export function createMemoryStorage(): Storage {
     documents: documentRepository,
     shares: shareRepository,
     templates: templateRepository,
-    play: playRepository,
     assets: assetRepository,
     dictionaries: dictionaryRepository,
     files,
@@ -453,8 +417,6 @@ export function createMemoryStorage(): Storage {
       revisions.clear();
       shares.clear();
       templates.clear();
-      playCodes.clear();
-      submissions.clear();
       favorites.clear();
       defaults.clear();
       assets.clear();

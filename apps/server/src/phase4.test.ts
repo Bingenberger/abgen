@@ -10,7 +10,6 @@ import { SESSION_COOKIE } from './auth/session.js';
 import { pdfFileName } from './routes/print.js';
 import { exchangeFileName } from './routes/exchange.js';
 import { printUrl } from './pdf/service.js';
-import { newPlayCode } from './routes/play.js';
 
 const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'fatal', STORAGE: 'memory' });
 
@@ -531,168 +530,25 @@ describe('4.4 Austausch und Freigabe', () => {
   });
 });
 
-describe('7.1/7.5/7.7 Digitale Blätter', () => {
-  it('legt einen Kurzcode an und gibt das Blatt ohne Anmeldung heraus', async () => {
+describe('Ohne digitales Arbeitsblatt', () => {
+  it('bietet weder Spielcodes noch Abgaben an', async () => {
     const id = await createDocument();
-    const created = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/documents/${id}/play-code`,
-      payload: { collectResults: true },
-      ...auth(),
-    });
-    expect(created.statusCode).toBe(201);
-    const { code } = created.json() as { code: string };
-    expect(code).toMatch(/^[A-Z2-9]{6}$/);
-
-    // Ohne Anmeldung: Der Code genügt.
-    const play = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'GET',
-      url: `/api/play/${code}`,
-    });
-    expect(play.statusCode).toBe(200);
-    expect(play.json()).toMatchObject({ code, collectResults: true });
-
-    const unknown = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'GET',
-      url: '/api/play/ZZZZZZ',
-    });
-    expect(unknown.statusCode).toBe(404);
-  });
-
-  it('nimmt pseudonyme Abgaben entgegen und zeigt sie der Lehrkraft', async () => {
-    const id = await createDocument();
-    const created = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/documents/${id}/play-code`,
-      payload: { collectResults: true },
-      ...auth(),
-    });
-    const { code } = created.json() as { code: string };
-
-    const sent = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/play/${code}/submission`,
-      payload: {
-        pseudonymId: 'Hase-7',
-        answers: { 'it-1:r0.result': 7 },
-        attempts: { 'it-1:r0.result': 2 },
-        completed: true,
-      },
-    });
-    expect(sent.statusCode).toBe(201);
-
-    const list = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'GET',
-      url: `/api/documents/${id}/submissions`,
-      ...auth(),
-    });
-    const { submissions } = list.json() as {
-      submissions: { pseudonymId: string; completed: boolean }[];
-    };
-    expect(submissions).toHaveLength(1);
-    // Das Beispielblatt enthält keine bewertbaren Ziele: Ein Client darf keinen Abschluss erfinden.
-    expect(submissions[0]).toMatchObject({ pseudonymId: 'Hase-7', completed: false });
-  });
-
-  it('prüft den Abschluss über alle Seiten und weist veraltete Fassungen zurück', async () => {
-    const document = exampleDocument();
-    const item = (id: string, answer: string) => ({
-      id,
-      type: 'solutionText' as const,
-      x: 0,
-      y: 20,
-      width: 40,
-      height: 10,
-      rotation: 0,
-      locked: false,
-      answer,
-      distractors: [],
-      frame: 'box' as const,
-      equalWidthOnPage: false,
-    });
-    document.pages = [
-      { id: 'p1', guides: [], items: [item('a', '3')] },
-      { id: 'p2', guides: [], items: [item('b', '4')] },
-    ];
-    const id = await createDocument(document);
-    const created = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/documents/${id}/play-code`,
-      payload: { collectResults: true },
-      ...auth(),
-    });
-    const { code } = created.json() as { code: string };
-    const submit = (answers: Record<string, string>, revision = 1) =>
-      app.inject({
+    for (const [method, url] of [
+      ['POST', `/api/documents/${id}/play-code`],
+      ['GET', `/api/documents/${id}/play-codes`],
+      ['GET', `/api/documents/${id}/submissions`],
+      ['GET', '/api/play/ABCDEF'],
+      ['POST', '/api/play/ABCDEF/submission'],
+      ['DELETE', '/api/play-codes/ABCDEF'],
+    ] as const) {
+      const response = await app.inject({
         headers: { 'X-Abgen-Request': '1' },
-        method: 'POST',
-        url: `/api/play/${code}/submission`,
-        payload: { pseudonymId: 'Hase-7', answers, completed: true, documentRevision: revision },
+        method,
+        url,
+        payload: {},
+        ...auth(),
       });
-    const first = await submit({ a: '3' });
-    expect(first.json()).toMatchObject({ completed: false });
-    const both = await submit({ a: '3', b: '4' });
-    expect(both.json()).toMatchObject({ completed: true });
-    expect((await submit({ a: '3', b: '4' }, 999)).statusCode).toBe(409);
-  });
-
-  it('sammelt nur, wenn die Lehrkraft es möchte', async () => {
-    const id = await createDocument();
-    const created = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/documents/${id}/play-code`,
-      payload: {},
-      ...auth(),
-    });
-    const { code } = created.json() as { code: string };
-    const sent = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/play/${code}/submission`,
-      payload: { pseudonymId: 'Igel-3', answers: {} },
-    });
-    expect(sent.statusCode).toBe(403);
-  });
-
-  it('zieht einen Code wieder zurück', async () => {
-    const id = await createDocument();
-    const created = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'POST',
-      url: `/api/documents/${id}/play-code`,
-      payload: {},
-      ...auth(),
-    });
-    const { code } = created.json() as { code: string };
-    const removed = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'DELETE',
-      url: `/api/play-codes/${code}`,
-      ...auth(),
-    });
-    expect(removed.statusCode).toBe(200);
-    expect(
-      (
-        await app.inject({
-          headers: { 'X-Abgen-Request': '1' },
-          method: 'GET',
-          url: `/api/play/${code}`,
-        })
-      ).statusCode,
-    ).toBe(404);
-  });
-
-  it('macht Codes ohne verwechselbare Zeichen', () => {
-    for (let run = 0; run < 50; run += 1) {
-      expect(newPlayCode()).not.toMatch(/[O0I1]/);
+      expect(response.statusCode, `${method} ${url}`).toBe(404);
     }
   });
 });

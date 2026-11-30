@@ -136,36 +136,6 @@ export interface ShareRepository {
   deleteExpired(now: Date): Promise<number>;
 }
 
-/** Kurzcode eines digitalen Blatts (Phase 7.5). */
-export interface PlayCodeRecord {
-  code: string;
-  documentId: string;
-  ownerId: string;
-  collectResults: boolean;
-  createdAt: Date;
-}
-
-export interface SubmissionRecord {
-  id: string;
-  documentId: string;
-  documentRevision: number;
-  pseudonymId: string;
-  answers: Record<string, string | number | boolean | null>;
-  attempts: Record<string, number>;
-  completed: boolean;
-  completedAt: Date | null;
-}
-
-export interface PlayRepository {
-  createCode(input: Omit<PlayCodeRecord, 'createdAt'>): Promise<PlayCodeRecord>;
-  findCode(code: string): Promise<PlayCodeRecord | null>;
-  codesForDocument(ownerId: string, documentId: string): Promise<PlayCodeRecord[]>;
-  removeCode(ownerId: string, code: string): Promise<boolean>;
-  /** Abgabe speichern; je Pseudonym und Dokument gibt es genau eine. */
-  saveSubmission(input: Omit<SubmissionRecord, 'id'>): Promise<SubmissionRecord>;
-  submissions(ownerId: string, documentId: string): Promise<SubmissionRecord[]>;
-}
-
 export type TemplateScope = 'private' | 'school';
 
 export interface TemplateSummary {
@@ -233,7 +203,6 @@ export interface Storage {
   documents: DocumentRepository;
   shares: ShareRepository;
   templates: TemplateRepository;
-  play: PlayRepository;
   assets: AssetRepository;
   dictionaries: DictionaryRepository;
   /** Dateien der Assets. */

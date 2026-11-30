@@ -10,10 +10,8 @@ import {
   assets as assetsTable,
   documentRevisions,
   documents,
-  playCodes,
   sessions,
   shares,
-  submissions,
   templateFavorites,
   templates,
   userDictionaries,
@@ -30,11 +28,8 @@ import type {
   DocumentRecord,
   DocumentSummary,
   ListOptions,
-  PlayCodeRecord,
-  PlayRepository,
   RevisionSummary,
   ShareRecord,
-  SubmissionRecord,
   ShareRepository,
   Storage,
   TemplateRecord,
@@ -617,102 +612,6 @@ function templateRepository(db: Database): TemplateRepository {
   };
 }
 
-function playRepository(db: Database): PlayRepository {
-  const toCode = (row: typeof playCodes.$inferSelect): PlayCodeRecord => ({
-    code: row.code,
-    documentId: row.documentId,
-    ownerId: row.ownerId,
-    collectResults: row.collectResults,
-    createdAt: row.createdAt,
-  });
-
-  const toSubmission = (row: typeof submissions.$inferSelect): SubmissionRecord => ({
-    id: row.id,
-    documentId: row.documentId,
-    documentRevision: row.documentRevision,
-    pseudonymId: row.pseudonymId,
-    answers: row.answers as Record<string, string | number | boolean | null>,
-    attempts: row.attempts as Record<string, number>,
-    completed: row.completed,
-    completedAt: row.completedAt,
-  });
-
-  return {
-    createCode: async (input) => {
-      const [row] = await db.insert(playCodes).values(input).returning();
-      return toCode(row!);
-    },
-
-    findCode: async (code) => {
-      const [row] = await db.select().from(playCodes).where(eq(playCodes.code, code.toUpperCase()));
-      return row ? toCode(row) : null;
-    },
-
-    codesForDocument: async (ownerId, documentId) => {
-      const rows = await db
-        .select()
-        .from(playCodes)
-        .where(and(eq(playCodes.ownerId, ownerId), eq(playCodes.documentId, documentId)))
-        .orderBy(desc(playCodes.createdAt));
-      return rows.map(toCode);
-    },
-
-    removeCode: async (ownerId, code) => {
-      const rows = await db
-        .delete(playCodes)
-        .where(and(eq(playCodes.code, code.toUpperCase()), eq(playCodes.ownerId, ownerId)))
-        .returning({ code: playCodes.code });
-      return rows.length > 0;
-    },
-
-    saveSubmission: async (input) => {
-      // Je Pseudonym und Dokument gibt es genau eine Abgabe.
-      const [existing] = await db
-        .select()
-        .from(submissions)
-        .where(
-          and(
-            eq(submissions.documentId, input.documentId),
-            eq(submissions.pseudonymId, input.pseudonymId),
-          ),
-        );
-      if (existing) {
-        const [row] = await db
-          .update(submissions)
-          .set({
-            documentRevision: input.documentRevision,
-            answers: input.answers,
-            attempts: input.attempts,
-            completed: input.completed,
-            completedAt: input.completedAt,
-          })
-          .where(eq(submissions.id, existing.id))
-          .returning();
-        return toSubmission(row!);
-      }
-      const [row] = await db
-        .insert(submissions)
-        .values({ id: newId(), ...input })
-        .returning();
-      return toSubmission(row!);
-    },
-
-    submissions: async (ownerId, documentId) => {
-      const [document_] = await db
-        .select({ id: documents.id })
-        .from(documents)
-        .where(and(eq(documents.id, documentId), eq(documents.ownerId, ownerId)));
-      if (!document_) return [];
-      const rows = await db
-        .select()
-        .from(submissions)
-        .where(eq(submissions.documentId, documentId))
-        .orderBy(submissions.pseudonymId);
-      return rows.map(toSubmission);
-    },
-  };
-}
-
 /** Speicher auf PostgreSQL (Betrieb). */
 export function createPostgresStorage(databaseUrl: string, assetDir: string): Storage {
   const { db, pool } = createDatabase(databaseUrl);
@@ -739,7 +638,6 @@ export function createPostgresStorage(databaseUrl: string, assetDir: string): St
     documents: documentRepository(db),
     shares: shareRepository(db),
     templates: templateRepository(db),
-    play: playRepository(db),
     assets: assetRepository(db),
     dictionaries: dictionaryRepository(db),
     files: createFileStore(assetDir),

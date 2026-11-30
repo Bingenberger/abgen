@@ -4,6 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import * as Y from 'yjs';
 import {
   createDocument,
+  CURRENT_SCHEMA_VERSION,
   emptyRichText,
   writeCollaborativeDocument,
   type WorksheetDocument,
@@ -75,12 +76,12 @@ afterEach(async () => {
 });
 
 describe('Gespeicherte Dokumente im alten Format', () => {
-  it('liefert gespeicherte Version-1-Dokumente als Version 2 aus', async () => {
+  it('liefert gespeicherte Version-1-Dokumente in der aktuellen Version aus', async () => {
     const record = await storage.documents.create(ownerId, versionOne());
     const response = await get(`/api/documents/${record.id}`);
     expect(response.statusCode).toBe(200);
     const { document } = response.json() as { document: WorksheetDocument };
-    expect(document.schemaVersion).toBe(2);
+    expect(document.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(document.pages[0]!.items.map((item) => item.id)).toEqual(['l1', 'l1-text']);
   });
 
@@ -89,14 +90,14 @@ describe('Gespeicherte Dokumente im alten Format', () => {
     const response = await get(`/api/documents/${record.id}/revisions/1`);
     expect(response.statusCode).toBe(200);
     const body = response.json() as { document: WorksheetDocument };
-    expect(body.document.schemaVersion).toBe(2);
+    expect(body.document.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
   });
 
   it('hebt einen gemeinsamen Bearbeitungsstand im alten Format an', () => {
     const doc = new Y.Doc();
     writeCollaborativeDocument(doc, versionOne());
     const body = snapshotBody(Y.encodeStateAsUpdate(doc));
-    expect(body?.schemaVersion).toBe(2);
+    expect(body?.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(body?.pages[0]!.items.some((item) => item.id === 'l1-text')).toBe(true);
   });
 });

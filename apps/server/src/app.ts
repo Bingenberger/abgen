@@ -17,7 +17,6 @@ import { userRoutes } from './routes/users.js';
 import { printRoutes } from './routes/print.js';
 import { templateRoutes } from './routes/templates.js';
 import { exchangeRoutes, MAX_EXCHANGE_BYTES } from './routes/exchange.js';
-import { playRoutes } from './routes/play.js';
 import { libraryRoutes } from './routes/library.js';
 import { collabRoutes } from './routes/collab.js';
 import { createStorage, type Storage } from './repositories/index.js';
@@ -162,7 +161,6 @@ export async function buildApp({
   await app.register(printRoutes({ storage, config, ...(renderPdf ? { renderPdf } : {}) }));
   await app.register(templateRoutes({ storage }));
   await app.register(exchangeRoutes({ storage, version: SERVER_VERSION }));
-  await app.register(playRoutes({ storage }));
   await app.register(libraryRoutes({ storage }));
   await app.register(collabRoutes({ storage }));
 

@@ -173,6 +173,11 @@ export const userDictionaries = pgTable('user_dictionaries', {
  * Kurzcodes für digitale Blätter und Tafelbilder (Phase 7.5). Ein Code zeigt
  * auf ein Dokument; er ist kurz genug, um ihn an die Tafel zu schreiben.
  */
+/**
+ * Spielcodes und Abgaben des früheren digitalen Arbeitsblatts (Phase 7). Seit dem
+ * Wegfall des Spielers nutzt kein Code sie mehr; die Tabellen bleiben bestehen,
+ * damit keine gespeicherten Ergebnisse ungefragt gelöscht werden.
+ */
 export const playCodes = pgTable(
   'play_codes',
   {

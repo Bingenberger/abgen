@@ -1,13 +1,14 @@
 # Arbeitsblatt-Editor für Grundschulen
 
-Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern: Papier (PDF),
-Lösungsblatt, digitales Arbeitsblatt und Tafelbild aus einem Dokument.
+Selbst gehostetes, browserbasiertes Werkzeug zum Gestalten von Arbeitsblättern zum Drucken:
+Papier (PDF), Lösungsblatt und Tafelbild aus einem Dokument. Interaktive Arbeitsblätter und
+Hefte übernimmt das Grundschulbuch.
 
 Der vollständige Auftrag steht in [`docs/ARBEITSAUFTRAG.md`](docs/ARBEITSAUFTRAG.md).
 Stand: **alle acht Phasen abgeschlossen.** Ein Blatt lässt sich gestalten (31 Aufgabenarten
 und über zwanzig weitere Feldtypen), als PDF mit Lösungsblatt und Varianten drucken, als
-Vorlage und `.ablatt` weitergeben, unter `/play/<Code>` am Gerät lösen (auch offline) und
-unter `/board/<id>` an der Tafel zeigen. Dazu kommen Sprechsilben und Text-Effekte,
+Vorlage und `.ablatt` weitergeben und unter `/board/<id>` an der Tafel besprechen. Das
+frühere digitale Arbeitsblatt (`/play/<Code>`) ist entfallen. Dazu kommen Sprechsilben und Text-Effekte,
 Lösungsfelder und Selbstkontrolle, Text-, Wörter- und Bildbibliothek, eine Schulbibliothek
 und gemeinsames Bearbeiten.
 

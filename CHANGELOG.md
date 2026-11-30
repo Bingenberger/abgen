@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Ohne digitales Arbeitsblatt (Schemaversion 3)
+
+- abgen erstellt nur noch Material zum Drucken; interaktive Blätter übernimmt das
+  Grundschulbuch. Entfallen sind der Spieler (`/play/<Code>`), Antwortflächen, Hilfen,
+  Abgaben, Rückmeldeübersicht, Spielcodes, der Offline-Betrieb und die Feldtypen
+  „Vorlesen“ und „Link“. Alte Spieladressen zeigen einen Hinweis.
+- Das Tafelbild bleibt und ist jetzt über „Datei › Tafelbild öffnen“ und den
+  Teilen-Dialog erreichbar. Das QR-Code-Feld verweist auf eine beliebige Adresse.
+- Gespeicherte Blätter werden beim Lesen umgewandelt (Migration 2→3). Die Datenbank-
+  tabellen der Spielcodes und Abgaben bleiben unangetastet stehen.
+- Der frühere Service Worker meldet sich auf bereits genutzten Geräten ab und löscht
+  seine Zwischenspeicher.
+
 ### Bilder hineinziehen und einfügen
 
 - Bilddateien (PNG, JPG, SVG, WebP) lassen sich auf das Blatt ziehen oder mit Strg+V

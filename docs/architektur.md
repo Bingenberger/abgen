@@ -12,8 +12,8 @@ packages/text        Silben und Text-Effekte
 packages/render      gemeinsamer Renderer (Geometrie, Felder, Druck-CSS) für Editor, PDF und Player
 ```
 
-Ein Dokument, vier Ausgaben (Anhang A.1): Arbeitsblatt, Lösungsblatt, digitales Blatt und
-Tafelbild lesen dasselbe Dokument. `packages/render` liefert dafür die gemeinsame
+Ein Dokument, drei Ausgaben (Anhang A.1): Arbeitsblatt, Lösungsblatt und Tafelbild lesen
+dasselbe Dokument. `packages/render` liefert dafür die gemeinsame
 Geometrie, damit Editor und PDF dieselben Maße verwenden.
 
 ## PDF-Druck (Phase 4)
@@ -64,7 +64,8 @@ Dateisystem unter `ASSET_DIR/<sha256>`. Migrationen: `apps/server/drizzle/`.
 ## Datenschutz
 
 Keine Tracker, keine externen CDNs zur Laufzeit; Schriften und Bibliotheken sind lokal
-gebündelt. Ergebnisse von Kindern (ab Phase 7) werden nur pseudonym gespeichert.
+gebündelt. Frühere Ergebnisse von Kindern (Phase 7) liegen nur pseudonym vor und werden
+nicht mehr angelegt.
 
 ## Sprache (Phase 5)
 
@@ -77,18 +78,18 @@ Darstellung, keine Änderung.
 Dokument-Korrekturen → persönliches Wörterbuch → Regelschicht (TeX-Muster + Sprechsilben)
 ```
 
-## Digitales Arbeitsblatt (Phase 7)
+## Tafelbild (Phase 7.6)
 
 ```
-Lehrkraft: Teilen-Dialog → Kurzcode (play_codes) → QR-Code
-Kind:      /play/<Code> → GET /api/play/:code → Blatt im Browser (Cache, localStorage)
-           Prüfen → optional POST /api/play/:code/submission (pseudonym)
-Tafel:     /board/<id> → dasselbe Dokument, Interaktionen nur im Browser
+Editor: Datei › „Tafelbild öffnen“ oder Teilen-Dialog → /board/<id>
+Tafel:  dasselbe Dokument, Aufdecken, Varianten und Verschieben nur im Browser
 ```
 
-Der Player zeichnet dasselbe Dokument wie der Druck und legt die Eingabefelder darüber; die
-Lage misst er am gezeichneten Blatt (siehe E53). Lösungsziele kommen aus
-`solutionTargets()` in `packages/model`.
+Das digitale Arbeitsblatt (Spieler unter `/play/<Code>`, Abgaben, Offline-Betrieb) ist
+entfallen. Die Tabellen `play_codes` und `submissions` bleiben in der Datenbank, werden aber
+nicht mehr benutzt; `public/sw.js` ist nur noch ein Abschalter, der den früheren Service
+Worker samt Zwischenspeicher von bereits genutzten Geräten entfernt. Schemaversion 3
+entfernt Vorlesen- und Link-Felder sowie digitale Angaben aus gespeicherten Blättern.
 
 ## Gemeinsames Bearbeiten (Phase 8.4)
 
@@ -111,6 +112,9 @@ Dokument zusammen. Der Server ist nur Vermittlung und Kurzzeitgedächtnis; gespe
 beim Lesen (`storedDocument` in den Repositories, `snapshotBody` für den gemeinsamen
 Stand); der Editor zusätzlich gemeinsame Stände aus Yjs.
 
+- **2 → 3 (ohne digitales Blatt):** Vorlesen- und Link-Felder, `hidden.digital`,
+  `page.digital` und die Ausgabe `"digital"` (→ `"paper"`) entfallen; Gruppen und
+  Verknüpfungen werden bereinigt.
 - **1 → 2 (Lineatur ohne Text):** Eine beschriebene Lineatur wird zu Lineatur plus
   Textfeld `<id>-text`. Die Migration schätzt die erste Grundlinie und setzt
   `pendingLineatureFit`; Editor, Druckansicht und Tafelbild messen sie mit der echten

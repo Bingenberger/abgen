@@ -1,10 +1,12 @@
 import * as Y from 'yjs';
 import {
   readCollaborativeDocument,
+  upgradeDocument,
   writeCollaborativeDocument,
   type WorksheetDocument,
 } from '@abgen/model';
 import { useEditorStore } from './editorStore.js';
+import { settlePendingTextsNow } from './settle.js';
 
 /**
  * Gemeinsames Bearbeiten (Phase 8.4). Das Dokument liegt zusätzlich in einem
@@ -45,7 +47,15 @@ function frame(type: number, payload: Uint8Array): ArrayBuffer {
 }
 
 export const writeDocument = writeCollaborativeDocument;
-export const readDocument = readCollaborativeDocument;
+/**
+ * Gemeinsamen Stand lesen. Er kann noch im alten Format vorliegen (Yjs-Stand
+ * vor Schemaversion 2): dann umwandeln und umgewandelte Texte einmessen.
+ */
+export function readDocument(doc: Y.Doc): WorksheetDocument | null {
+  const raw = readCollaborativeDocument(doc);
+  if (!raw) return null;
+  return settlePendingTextsNow(upgradeDocument(raw) as WorksheetDocument);
+}
 
 export interface StartCollabOptions {
   documentId: string;

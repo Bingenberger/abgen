@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type RevisionSummary } from '../api/client.js';
 import { useEditorStore } from '../state/editorStore.js';
+import { settlePendingTexts } from '../state/settle.js';
 
 export interface RevisionDialogProps {
   open: boolean;
@@ -39,8 +40,11 @@ export function RevisionDialog({ open, documentId, onClose }: RevisionDialogProp
     if (!documentId) return;
     try {
       const result = await api.restoreRevision(documentId, revision);
-      useEditorStore.getState().load(result.document, documentId);
+      const settled = await settlePendingTexts(result.document);
+      useEditorStore.getState().load(settled, documentId);
       useEditorStore.getState().markSaved(documentId);
+      // Eingemessene Texte (umgewandelte Lineaturen) einmal nachspeichern.
+      if (settled !== result.document) useEditorStore.setState({ dirty: true });
       onClose();
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Rücksprung fehlgeschlagen.');

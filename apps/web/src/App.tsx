@@ -11,6 +11,7 @@ import type { Differentiation } from '@abgen/model';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
+import { settlePendingTexts } from './state/settle.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
 
@@ -157,7 +158,11 @@ function AppContent() {
   const openDocument = useCallback(async (id: string) => {
     try {
       const result = await api.getDocument(id);
-      useEditorStore.getState().load(result.document, result.id);
+      // Aus Lineaturen umgewandelte Texte genau einmessen (ohne Undo-Eintrag). Die
+      // gemessene Lage wird einmal gespeichert, damit auch der Druck sie hat.
+      const settled = await settlePendingTexts(result.document);
+      useEditorStore.getState().load(settled, result.id);
+      if (settled !== result.document) useEditorStore.setState({ dirty: true });
       // Rechtschreibprüfung für den Sprachraum des Dokuments vorbereiten.
       void import('./state/spellStore.js')
         .then(({ useSpellStore, loadPersonalDictionary }) => {

@@ -39,3 +39,27 @@ export function baselineOf(item: Item, defaultFontSize: number): Mm | undefined 
   const size = 'fontSize' in item && item.fontSize ? item.fontSize : defaultFontSize;
   return firstBaseline(itemRect(item), size);
 }
+
+/**
+ * „Mitfahrer“: nicht gesperrte Textfelder, die auf einer bewegten Lineatur
+ * liegen (in der Ebenenfolge darüber, ganz innerhalb ihres Rahmens – 1 mm
+ * seitlich, 3 mm oben und unten Spielraum) und nicht selbst bewegt werden.
+ */
+export function ridersOf(items: readonly Item[], movingIds: readonly string[]): string[] {
+  const moving = new Set(movingIds);
+  const riders: string[] = [];
+  items.forEach((lined, at) => {
+    if (lined.type !== 'linedText' || !moving.has(lined.id)) return;
+    items.forEach((item, index) => {
+      if (index <= at || item.type !== 'text' || item.locked) return;
+      if (moving.has(item.id) || riders.includes(item.id)) return;
+      const inside =
+        item.x >= lined.x - 1 &&
+        item.y >= lined.y - 3 &&
+        item.x + item.width <= lined.x + lined.width + 1 &&
+        item.y + item.height <= lined.y + lined.height + 3;
+      if (inside) riders.push(item.id);
+    });
+  });
+  return riders;
+}

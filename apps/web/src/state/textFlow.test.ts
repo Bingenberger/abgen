@@ -4,12 +4,13 @@ import { DEFAULT_SNAP_SETTINGS } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { useViewStore } from './viewStore.js';
-import { baselineOf } from './items.js';
+import { baselineOf, ridersOf } from './items.js';
 import { COMMANDS, readCommandContext } from '../commands/commands.js';
 import {
   applyRects,
   insertItem,
   insertPlainText,
+  moveSelectionBy,
   setItemContent,
   watchTextEditing,
 } from './actions.js';
@@ -163,5 +164,59 @@ describe('Lineatur ohne Text', () => {
     const lined = items()[0]!;
     // Klasse 1, 1 : 1 : 1 → Grundlinie nach 8 mm.
     expect(baselineOf(lined, 16)).toBe(58);
+  });
+});
+
+describe('Text fährt mit der Lineatur mit', () => {
+  function setup(options: { locked?: boolean; below?: boolean } = {}) {
+    const lined = insertItem('linedText', { rect: { x: 10, y: 50, width: 170, height: 48 } });
+    const text = insertPlainText('Mama')!;
+    applyRects([{ id: text, rect: { x: 20, y: 52, width: 60, height: 12 } }], 'Lage');
+    useEditorStore.getState().apply('Vorbereiten', (draft) => {
+      const page = draft.pages[0]!;
+      const item = page.items.find((entry) => entry.id === text)!;
+      if (options.locked) item.locked = true;
+      if (options.below) {
+        page.items = [item, ...page.items.filter((entry) => entry.id !== text)];
+      }
+    });
+    return { lined, text };
+  }
+  const yOf = (id: string) => items().find((item) => item.id === id)!.y;
+
+  it('nimmt Text auf der Lineatur mit', () => {
+    const { lined, text } = setup();
+    selection().select([lined]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(yOf(lined)).toBe(55);
+    expect(yOf(text)).toBe(57);
+  });
+
+  it('lässt gesperrten Text liegen', () => {
+    const { lined, text } = setup({ locked: true });
+    selection().select([lined]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(yOf(text)).toBe(52);
+  });
+
+  it('bewegt mitgewählten Text nur einmal', () => {
+    const { lined, text } = setup();
+    selection().select([lined, text]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(yOf(text)).toBe(57);
+  });
+
+  it('lässt Text unter der Lineatur (Ebene darunter) liegen', () => {
+    const { lined, text } = setup({ below: true });
+    selection().select([lined]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(yOf(text)).toBe(52);
+  });
+
+  it('ridersOf nennt nur Textfelder, die in der Lineatur liegen', () => {
+    const { lined, text } = setup();
+    expect(ridersOf(items(), [lined])).toEqual([text]);
+    applyRects([{ id: text, rect: { x: 20, y: 120, width: 60, height: 12 } }], 'Weg');
+    expect(ridersOf(items(), [lined])).toEqual([]);
   });
 });

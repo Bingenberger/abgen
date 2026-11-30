@@ -36,7 +36,7 @@ import {
   setBubbleTail,
 } from '../state/actions.js';
 import { baselineOffsetFor } from '../text/baseline.js';
-import { baselineOf, itemRect } from '../state/items.js';
+import { baselineOf, itemRect, ridersOf } from '../state/items.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
 const TOUCH_TOLERANCE_MM = 1.5;
@@ -246,6 +246,12 @@ export function useCanvasInteraction({
       }
     }
     if (startRects.size === 0) return;
+    // Textfelder auf einer gegriffenen Lineatur fahren mit (ein Undo-Schritt).
+    const pageItems = itemsOnPage(document_, pageIndex);
+    for (const id of ridersOf(pageItems, [...startRects.keys()])) {
+      const rider = pageItems.find((candidate) => candidate.id === id);
+      if (rider) startRects.set(id, itemRect(rider));
+    }
     drag.current = {
       kind: 'move',
       pointerId: event.pointerId,

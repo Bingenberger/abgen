@@ -27,7 +27,7 @@ import { findItem, useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { useViewStore } from './viewStore.js';
 import { baselineOffsetFor } from '../text/baseline.js';
-import { assignRect, itemRect } from './items.js';
+import { assignRect, itemRect, ridersOf } from './items.js';
 import { regenerateTask } from './taskActions.js';
 import {
   createItemOfType,
@@ -361,8 +361,17 @@ export function moveSelectionBy(
 ): void {
   withSelection(
     options?.label ?? 'Verschieben',
-    (items) => {
-      for (const item of items) {
+    (items, draft) => {
+      // Textfelder auf einer bewegten Lineatur fahren mit.
+      const page = draft.pages[selection().pageIndex];
+      const riders = page
+        ? ridersOf(
+            page.items,
+            items.map((item) => item.id),
+          )
+        : [];
+      const moved = [...items, ...(page?.items.filter((item) => riders.includes(item.id)) ?? [])];
+      for (const item of moved) {
         item.x = round1(item.x + delta.x);
         item.y = round1(item.y + delta.y);
       }

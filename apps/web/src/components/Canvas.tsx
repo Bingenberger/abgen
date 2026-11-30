@@ -18,6 +18,7 @@ import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
 import { useOverlayStore } from '../state/overlayStore.js';
 import { insertItem, selectionBounds } from '../state/actions.js';
+import { useImageEditStore } from '../state/imageEditStore.js';
 import { useImageImportStore } from '../state/imageImport.js';
 import { assetUrl } from '../api/assets.js';
 import { TOOL_MIME } from './Toolbar.js';
@@ -159,6 +160,10 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
     [],
   );
   const onItemDoubleClick = useCallback((target: Item) => {
+    if (target.type === 'image' && !target.locked) {
+      useImageEditStore.getState().open(target.id);
+      return;
+    }
     if (
       target.locked ||
       (target.type !== 'text' && target.type !== 'bubble' && target.type !== 'task')

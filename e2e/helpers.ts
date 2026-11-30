@@ -301,6 +301,12 @@ export async function openPrintView(
 }
 
 /** Minimale PNG-Datei (4 × 4 Pixel, blau) für Bildtests. */
+/** Gültiges PNG, 8 × 4 Pixel, zweifarbig (für Prüfungen, die das Bild wirklich lesen). */
+export const PHOTO_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAE0lEQVR4nGM4UWEDRxpIiIF6EgCXTSWBtbu0VAAAAABJRU5ErkJggg==',
+  'base64',
+);
+
 export const TEST_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACESFdYAAAAFUlEQVR4nGNkYPjPgAQYGZAAVgYAHkAC/mPLaFAAAAAASUVORK5CYII=',
   'base64',

@@ -26,6 +26,7 @@ import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
 import { LibraryDialog } from '../components/LibraryDialog.js';
 import { ImageUploadDialog } from '../components/ImageUploadDialog.js';
+import { ImageEditorDialog } from '../components/ImageEditor.js';
 import { insertUploadedImages, useImageImportStore } from '../state/imageImport.js';
 import { CollabBar } from '../components/CollabBar.js';
 import { HelpDialog } from '../components/HelpDialog.js';
@@ -326,6 +327,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         onClose={clearImport}
         onUploaded={(assets) => insertUploadedImages(assets, useImageImportStore.getState().at)}
       />
+      <ImageEditorDialog />
       {remoteId ? <CollabBar documentId={remoteId} /> : null}
     </div>
   );

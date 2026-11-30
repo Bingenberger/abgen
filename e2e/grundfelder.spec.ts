@@ -10,6 +10,7 @@ import {
   readShape,
   setShape,
   signInWithDocument,
+  PHOTO_PNG,
   TEST_PNG,
   testDocument,
   uploadTestImage,
@@ -402,12 +403,14 @@ test.describe('Bilder hineinziehen und einfügen', () => {
     how: 'drop' | 'paste',
     names: string[],
     at?: { x: number; y: number },
+    png: Buffer = TEST_PNG,
+    type = 'image/png',
   ) {
     await page.evaluate(
-      ({ how, names, base64, at }) => {
+      ({ how, names, base64, at, type }) => {
         const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
         const data = new DataTransfer();
-        for (const name of names) data.items.add(new File([bytes], name, { type: 'image/png' }));
+        for (const name of names) data.items.add(new File([bytes], name, { type }));
         if (how === 'paste') {
           window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data }));
           return;
@@ -427,7 +430,7 @@ test.describe('Bilder hineinziehen und einfügen', () => {
           new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, ...point }),
         );
       },
-      { how, names, base64: TEST_PNG.toString('base64'), at },
+      { how, names, base64: png.toString('base64'), at, type },
     );
   }
 
@@ -479,6 +482,95 @@ test.describe('Bilder hineinziehen und einfügen', () => {
     await expect(dialog).toBeHidden();
     await expect(page.locator('.item-image')).toHaveCount(1);
     expect((await readShape(page)).x).toBeCloseTo(before.x + 30, 0);
+  });
+
+  test('Bild bearbeiten: zuschneiden, drehen und übernehmen – ein Rückgängig-Schritt', async ({
+    page,
+  }) => {
+    await sendImage(
+      page,
+      'drop',
+      ['apfel.png'],
+      { x: 60 * PX_PER_MM, y: 60 * PX_PER_MM },
+      PHOTO_PNG,
+    );
+    const upload = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await upload.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await upload.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image img')).toBeVisible();
+    const before = await readShape(page);
+
+    await page.locator('.item-image').dblclick();
+    const editor = page.getByRole('dialog', { name: 'Bild bearbeiten' });
+    await expect(editor.getByRole('img', { name: 'Vorschau des Bildes' })).toBeVisible();
+    await editor.getByRole('button', { name: 'Zuschneiden' }).click();
+    await editor.getByRole('button', { name: '16:9' }).click();
+    await expect(editor.getByTestId('zuschnitt')).toBeVisible();
+    await editor.getByRole('button', { name: 'Zuschnitt übernehmen' }).click();
+    await editor.getByRole('button', { name: /Rechts drehen/ }).click();
+    await editor.getByRole('button', { name: 'Arbeitsblatt' }).click();
+    await editor.getByRole('button', { name: 'Übernehmen' }).click();
+    await expect(editor).toBeHidden();
+
+    // Querformat-Ausschnitt, dann hochkant gedreht: Das Feld ist jetzt höher als breit.
+    await expect
+      .poll(async () => (await readShape(page)).height)
+      .toBeGreaterThan(before.width * 1.5);
+    expect((await readShape(page)).width).toBeCloseTo(before.width, 0);
+    await expect(page.locator('.properties')).toContainText('apfel (bearbeitet)');
+
+    await page.keyboard.press('Control+z');
+    await expect.poll(async () => (await readShape(page)).height).toBeCloseTo(before.height, 0);
+    await expect(page.locator('.properties')).not.toContainText('(bearbeitet)');
+  });
+
+  test('ein SVG-Symbol lässt sich bearbeiten und bleibt durchsichtig', async ({ page }) => {
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><circle cx="5" cy="5" r="4" fill="#c00"/></svg>',
+    );
+    await sendImage(
+      page,
+      'drop',
+      ['kreis.svg'],
+      { x: 60 * PX_PER_MM, y: 60 * PX_PER_MM },
+      svg,
+      'image/svg+xml',
+    );
+    const upload = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await upload.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await upload.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image img')).toBeVisible();
+
+    await page.locator('.item-image').dblclick();
+    const editor = page.getByRole('dialog', { name: 'Bild bearbeiten' });
+    await expect(editor.getByRole('img', { name: 'Vorschau des Bildes' })).toBeVisible();
+    const uploaded = page.waitForResponse(
+      (response) =>
+        response.url().endsWith('/api/assets') && response.request().method() === 'POST',
+    );
+    await editor.getByRole('button', { name: 'Schwarzweiß' }).click();
+    await editor.getByRole('button', { name: 'Übernehmen' }).click();
+    const { asset } = (await (await uploaded).json()) as { asset: { mime: string } };
+    expect(asset.mime).toBe('image/png');
+    await expect(page.locator('.properties')).toContainText('kreis (bearbeitet)');
+  });
+
+  test('ein gesperrtes Bild öffnet keinen Bildeditor', async ({ page }) => {
+    await sendImage(page, 'drop', ['apfel.png'], { x: 60 * PX_PER_MM, y: 60 * PX_PER_MM });
+    const upload = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await upload.getByLabel(/^Urheber/).fill('Testlehrkraft');
+    await upload.getByRole('button', { name: 'Einfügen' }).click();
+    await expect(page.locator('.item-image img')).toBeVisible();
+    await expect(
+      page.locator('.properties').getByRole('button', { name: 'Bild bearbeiten …' }),
+    ).toBeEnabled();
+    await page.keyboard.press('Control+l');
+    await expect(page.locator('.properties').getByLabel('Gesperrt')).toBeChecked();
+    await expect(
+      page.locator('.properties').getByRole('button', { name: 'Bild bearbeiten …' }),
+    ).toHaveCount(0);
+    await page.locator('.item-image').dblclick();
+    await expect(page.getByRole('dialog', { name: 'Bild bearbeiten' })).toHaveCount(0);
   });
 
   test('Strg+V mit Bildern fügt alle mit gemeinsamer Lizenz ein und merkt sich den Urheber', async ({

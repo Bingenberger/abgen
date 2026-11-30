@@ -70,6 +70,7 @@
 **Files:** Create `apps/server/src/phoneUploads/store.ts`, `apps/server/src/routes/phoneUploads.ts`, `apps/server/src/phoneUploads.test.ts`; Modify `apps/server/src/app.ts`.
 
 **Interfaces:** Produces Routen
+
 - `POST /api/phone-uploads` (angemeldet) → `201 {token, expiresAt}`
 - `POST /api/phone-uploads/:token` (multipart `file`, ohne Anmeldung) → `201 {count}`; `404` unbekannt/abgelaufen; `413` zu groß; `415` Format; `429` mehr als 20
 - `GET /api/phone-uploads/:token` (Besitzer) → `{images: [{index, mime, size}], expiresAt}`; fremd/abgelaufen `404`

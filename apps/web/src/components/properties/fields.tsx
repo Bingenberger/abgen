@@ -38,6 +38,7 @@ import {
   StrokeFields,
 } from './shared.js';
 import { SHAPE_KINDS, GRID_DISPLAYS } from '../choices/catalog.js';
+import { useImageEditStore } from '../../state/imageEditStore.js';
 
 /** Schrift und Größe eines Feldes. */
 function FontFields({ items }: { items: Item[] }) {
@@ -714,6 +715,15 @@ export function ImageProperties({ items }: { items: ImageItem[] }) {
       ) : (
         <p className="hint">Kein Bild hinterlegt.</p>
       )}
+      {asset && items.length === 1 ? (
+        <button
+          type="button"
+          disabled={first.locked}
+          onClick={() => useImageEditStore.getState().open(first.id)}
+        >
+          Bild bearbeiten …
+        </button>
+      ) : null}
 
       <Select
         label="Darstellung"
@@ -739,40 +749,11 @@ export function ImageProperties({ items }: { items: ImageItem[] }) {
         checked={items.every((item) => item.whiteToTransparent)}
         onChange={(value) => set('whiteToTransparent', value)}
       />
-      <div className="grid-two">
-        <Checkbox
-          label="Waagerecht spiegeln"
-          checked={items.every((item) => item.flip.horizontal)}
-          onChange={(value) => set('flip', { ...first.flip, horizontal: value })}
-        />
-        <Checkbox
-          label="Senkrecht spiegeln"
-          checked={items.every((item) => item.flip.vertical)}
-          onChange={(value) => set('flip', { ...first.flip, vertical: value })}
-        />
-      </div>
       <ColorField
         label="Einfärben"
         value={common(items.map((item) => item.recolor ?? null))}
         onChange={(value) => set('recolor', value ?? undefined)}
       />
-      <fieldset className="crop">
-        <legend>Zuschnitt in %</legend>
-        <div className="grid-two">
-          {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
-            <NumberField
-              key={side}
-              label={{ top: 'oben', right: 'rechts', bottom: 'unten', left: 'links' }[side]}
-              unit="%"
-              step={1}
-              min={0}
-              max={80}
-              value={Math.round(first.crop[side] * 100)}
-              onChange={(value) => set('crop', { ...first.crop, [side]: value / 100 })}
-            />
-          ))}
-        </div>
-      </fieldset>
       <BorderFields border={first.border} onChange={(border) => set('border', border)} />
     </>
   );

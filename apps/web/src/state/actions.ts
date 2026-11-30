@@ -2,6 +2,7 @@ import {
   newId,
   richTextToPlain,
   type Asset,
+  type ImageEdit,
   type Item,
   type PMDoc,
   type WorksheetDocument,
@@ -394,6 +395,30 @@ export function setItemRect(id: string, rect: Rect, coalesceKey?: string): void 
     },
     coalesceKey ? { coalesceKey } : undefined,
   );
+}
+
+/**
+ * Bearbeitetes Bild übernehmen: neues Bild, Höhe nach dem neuen Seitenverhältnis
+ * (Breite und Lage bleiben), Zuschnitt und Spiegeln stecken jetzt im Bild – ein
+ * Rückgängig-Schritt.
+ */
+export function applyImageEdit(
+  id: string,
+  asset: Asset,
+  size: { width: number; height: number },
+  edit: ImageEdit,
+): void {
+  editor().apply('Bild bearbeiten', (draft) => {
+    const found = findItem(draft, id);
+    if (!found || found.item.type !== 'image' || found.item.locked) return;
+    const item = found.item;
+    draft.assets[asset.id] = asset;
+    item.assetId = asset.id;
+    item.height = round1(Math.max(1, (item.width * size.height) / Math.max(1, size.width)));
+    item.crop = { top: 0, right: 0, bottom: 0, left: 0 };
+    item.flip = { horizontal: false, vertical: false };
+    item.edit = edit;
+  });
 }
 
 /** Mehrere Felder in einem Schritt setzen – ein Ziehvorgang = ein Undo-Schritt. */

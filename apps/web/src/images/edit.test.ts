@@ -102,8 +102,8 @@ describe('Bildbearbeitung: Ausgangspunkt eines Feldes', () => {
     expect(edit.steps).toHaveLength(2);
     const [cropStep, flipStep] = edit.steps;
     expect(cropStep).toMatchObject({ type: 'crop', x: 0.1, y: 0.1 });
-    expect(cropStep!.type === 'crop' && cropStep.w).toBeCloseTo(0.7);
-    expect(cropStep!.type === 'crop' && cropStep.h).toBeCloseTo(0.6);
+    expect(cropStep?.type === 'crop' && cropStep.w).toBeCloseTo(0.7);
+    expect(cropStep?.type === 'crop' && cropStep.h).toBeCloseTo(0.6);
     expect(flipStep).toEqual({ type: 'flip' });
     expect(edit.effects).toEqual({});
   });

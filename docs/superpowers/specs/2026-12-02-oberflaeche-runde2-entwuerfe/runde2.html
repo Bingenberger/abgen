@@ -1,0 +1,463 @@
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --ink: #3a3340;
+    --muted: #6f6572;
+    --line: #eadfcf;
+    --soft: #fbf1e4;
+    --koralle: #ef6f6c;
+    --mint: #47b39d;
+    --gelb: #f2a541;
+    --blau: #6c8ef2;
+    --flieder: #b07cd8;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 22px;
+  }
+  .box {
+    font:
+      13px/1.4 'Nunito',
+      'Segoe UI',
+      system-ui,
+      sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .box > h3 {
+    margin: 0 0 4px;
+    font: 800 16px system-ui;
+  }
+  .box > p.lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(120, 80, 40, 0.14);
+    padding: 12px;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--soft);
+    padding: 4px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tab.on {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(120, 80, 40, 0.15);
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .thumb {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .thumb .pg {
+    aspect-ratio: 210/297;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .thumb.on .pg {
+    outline: 3px solid var(--flieder);
+    outline-offset: 1px;
+  }
+  .ln {
+    height: 3px;
+    background: #e9e2d6;
+    border-radius: 2px;
+  }
+  .add .pg {
+    border: 2px dashed var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 22px;
+  }
+  .lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 12px 0 6px;
+  }
+  .toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--soft);
+    border-radius: 12px;
+    margin-bottom: 6px;
+  }
+  .sw {
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #d8cbb8;
+    position: relative;
+  }
+  .sw::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .sw.on {
+    background: var(--mint);
+  }
+  .sw.on::after {
+    left: 16px;
+  }
+  .chip {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .chip.on {
+    background: var(--koralle);
+    color: #2a2430;
+  }
+  .field {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-weight: 700;
+  }
+  .iconbtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--soft);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+  }
+  .iconbtn.on {
+    background: var(--koralle);
+    color: #2a2430;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .tile {
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tile .pv {
+    font:
+      600 14px 'Comic Sans MS',
+      'Nunito',
+      sans-serif;
+    margin-bottom: 4px;
+    height: 20px;
+  }
+  .tile.on {
+    outline: 2px solid var(--mint);
+    background: #e2f4ef;
+  }
+  .menu a {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 8px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .menu a:hover {
+    background: var(--soft);
+  }
+  .menu kbd {
+    font: 11px system-ui;
+    color: var(--muted);
+  }
+  .menu hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 6px 0;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .seg {
+    display: flex;
+    gap: 4px;
+  }
+  .seg span {
+    flex: 1;
+    text-align: center;
+    padding: 7px 0;
+    border-radius: 10px;
+    background: var(--soft);
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .seg span.on {
+    background: var(--blau);
+    color: #2a2430;
+  }
+</style>
+
+<h2>Runde 2: Seiten, Einstellungen, Gruppen, Menü</h2>
+<p class="subtitle">
+  Vier Entwürfe zum Anschauen. Sag mir im Terminal, was passt und was nicht. Die Farben und die
+  Schrift bleiben wie gehabt.
+</p>
+
+<div class="wrap">
+  <div class="box">
+    <h3>1 · Seiten mit Miniaturen</h3>
+    <p class="lead">
+      Drei Reiter statt einer langen Liste. Unter „Seiten“ siehst du Miniaturen, die du antippen,
+      verschieben und ergänzen kannst.
+    </p>
+    <div class="panel">
+      <div class="tabs">
+        <span class="tab on">Seiten</span><span class="tab">Ebenen</span
+        ><span class="tab">Blatt</span>
+      </div>
+      <div class="thumbs">
+        <div class="thumb on">
+          <div class="pg">
+            <div class="ln" style="width: 60%"></div>
+            <div class="ln"></div>
+            <div class="ln"></div>
+            <div class="ln" style="width: 70%"></div>
+          </div>
+          Seite 1
+        </div>
+        <div class="thumb">
+          <div class="pg">
+            <div class="ln" style="width: 40%"></div>
+            <div class="ln"></div>
+            <div class="ln" style="width: 80%"></div>
+          </div>
+          Seite 2
+        </div>
+        <div class="thumb add">
+          <div class="pg">＋</div>
+          Neue Seite
+        </div>
+      </div>
+      <p class="note">
+        Auf der Miniatur: ⋯ für Duplizieren, Löschen und Hinweis zur Seite. Ziehen ändert die
+        Reihenfolge.
+      </p>
+    </div>
+    <div class="panel" style="margin-top: 12px">
+      <div class="tabs">
+        <span class="tab">Seiten</span><span class="tab">Ebenen</span
+        ><span class="tab on">Blatt</span>
+      </div>
+      <div class="row">
+        <span class="chip on">A4</span><span class="chip">A5</span><span class="chip">A3</span
+        ><span style="flex: 1"></span><span class="chip on">Hoch</span
+        ><span class="chip">Quer</span>
+      </div>
+      <div class="lbl">Kopf und Rahmen</div>
+      <div class="toggle"><span>Kopfzeile „Name / Datum“</span><span class="sw on"></span></div>
+      <div class="toggle"><span>Seitenrahmen bearbeiten …</span><span>›</span></div>
+      <div class="lbl">Ränder</div>
+      <div class="row">
+        <span class="chip on">schmal</span><span class="chip">normal</span
+        ><span class="chip">breit</span><span class="chip">eigene …</span>
+      </div>
+      <div class="lbl">Hilfen</div>
+      <div class="toggle"><span>Layoutlinien (2)</span><span>›</span></div>
+      <div class="toggle"><span>Aufgaben neu würfeln</span><span>⟳</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>2 · Alle Einstellungen für Text</h3>
+    <p class="lead">
+      Reiter statt Kästen. Die Schrift steht kompakt oben, die Silbenfarben haben einen eigenen
+      Schalter, die Effekte erscheinen als Kacheln mit Vorschau.
+    </p>
+    <div class="panel">
+      <div class="tabs">
+        <span class="tab on">Text</span><span class="tab">Effekte</span
+        ><span class="tab">Lage</span>
+      </div>
+      <div class="field" style="margin-bottom: 8px">Grundschrift (Druck) ▾</div>
+      <div class="row" style="margin-bottom: 8px">
+        <span class="field" style="width: 64px">16 pt</span><span class="iconbtn on">B</span
+        ><span class="iconbtn"><i>I</i></span
+        ><span class="iconbtn"><u>U</u></span
+        ><span style="flex: 1"></span><span class="iconbtn">≡</span
+        ><span class="iconbtn" style="background: #c0392b"></span>
+      </div>
+      <div class="lbl">Lesehilfen</div>
+      <div class="toggle">
+        <span
+          ><b style="color: #c0392b">Sil</b><b style="color: #1f5fbf">ben</b
+          ><b style="color: #2b9e63">far</b><b style="color: #8e44ad">ben</b></span
+        ><span class="sw on"></span>
+      </div>
+      <div class="toggle"><span>Silbenbögen</span><span class="sw"></span></div>
+      <div class="toggle"><span>Vokalpunkte</span><span class="sw"></span></div>
+      <div class="lbl">Abstände</div>
+      <div class="row">
+        <span class="field">Zeile 1,5</span><span class="field">Innen 2 mm</span>
+      </div>
+    </div>
+    <div class="panel" style="margin-top: 12px">
+      <div class="tabs">
+        <span class="tab">Text</span><span class="tab on">Effekte</span
+        ><span class="tab">Lage</span>
+      </div>
+      <div class="lbl" style="margin-top: 0">Übung daraus machen</div>
+      <div class="tiles">
+        <div class="tile on">
+          <div class="pv">H_us</div>
+          Lückentext
+        </div>
+        <div class="tile">
+          <div class="pv">suaH</div>
+          Rückwärts
+        </div>
+        <div class="tile">
+          <div class="pv">uHsa</div>
+          Schütteln
+        </div>
+        <div class="tile">
+          <div class="pv">dasHaus</div>
+          Wörterschlange
+        </div>
+        <div class="tile">
+          <div class="pv">haus</div>
+          Groß/klein
+        </div>
+        <div class="tile">
+          <div class="pv">2·1·3</div>
+          Sätze mischen
+        </div>
+      </div>
+      <div class="lbl">Verfremden</div>
+      <div class="tiles">
+        <div class="tile">
+          <div class="pv" style="transform: scaleX(-1)">Haus</div>
+          Spiegeln
+        </div>
+        <div class="tile">
+          <div class="pv" style="opacity: 0.45">Haus</div>
+          Radierer
+        </div>
+        <div class="tile">
+          <div class="pv">┃╲┃</div>
+          Nur Striche
+        </div>
+        <div class="tile">
+          <div class="pv"><u>H</u>aus</div>
+          Zeichen markieren
+        </div>
+      </div>
+      <p class="note">
+        Ein gewählter Effekt klappt darunter seine Einstellungen auf, beim Lückentext etwa „Was
+        fehlt?“ und „Anzahl“.
+      </p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>3 · Gruppen statt „Niveau“</h3>
+    <p class="lead">
+      Ein Blatt kann Fassungen für bis zu drei Gruppen haben. Jedes Feld erscheint auf allen
+      Fassungen oder nur auf einzelnen.
+    </p>
+    <div class="panel">
+      <div class="lbl" style="margin-top: 0">Am Feld: Erscheint auf</div>
+      <div class="seg">
+        <span class="on">allen Blättern</span><span>★</span><span>★★</span><span>★★★</span>
+      </div>
+      <p class="note">„★ und ★★“ ist auch möglich: Mehrfachauswahl.</p>
+      <div class="lbl">Im Editor, unten rechts: Fassung ansehen</div>
+      <div class="seg">
+        <span class="on">Alle</span><span>★</span><span>★★</span><span>★★★</span>
+      </div>
+      <div class="lbl">Beim Drucken</div>
+      <div class="toggle">
+        <span>Alle Fassungen (★, ★★, ★★★) in einer PDF</span><span class="sw on"></span>
+      </div>
+      <div class="toggle">
+        <span>Sterne-Zeichen in die Kopfzeile drucken</span><span class="sw on"></span>
+      </div>
+      <p class="note">
+        Die Sterne stehen dann nicht mehr an jedem Feld, sondern einmal oben auf dem Blatt.
+      </p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>4 · Schlankes ☰ Menü</h3>
+    <p class="lead">
+      Nur noch, was es nirgends sonst gibt. Rückgängig, Zoom, Ausrichten, Einrasten und
+      Seiteneinrichtung fallen raus, sie haben ihren festen Platz.
+    </p>
+    <div class="panel menu">
+      <a href="#">Speichern <kbd>Strg+S</kbd></a>
+      <a href="#">Fassungen …</a>
+      <a href="#">Als Vorlage speichern …</a>
+      <hr />
+      <a href="#">Druckansicht öffnen</a>
+      <a href="#">Tafelbild öffnen</a>
+      <hr />
+      <a href="#">Ausschneiden <kbd>Strg+X</kbd></a>
+      <a href="#">Kopieren <kbd>Strg+C</kbd></a>
+      <a href="#">Einfügen <kbd>Strg+V</kbd></a>
+      <a href="#">Alles auswählen <kbd>Strg+A</kbd></a>
+      <hr />
+      <a href="#">Tastenkürzel und Hilfe <kbd>F1</kbd></a>
+    </div>
+    <p class="note">Alle Tastenkürzel und das Rechtsklick-Menü bleiben vollständig.</p>
+  </div>
+</div>

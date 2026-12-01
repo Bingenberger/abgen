@@ -268,6 +268,7 @@ export function MatchingField({ item, context }: FieldProps) {
                   y1={rowHeight * (from + 0.5)}
                   x2={98}
                   y2={rowHeight * (to + 0.5)}
+                  className="ab-solution-stroke"
                   stroke={solutionColor}
                   strokeWidth={0.8}
                   vectorEffect="non-scaling-stroke"
@@ -308,9 +309,14 @@ export function CrosswordField({ item, context }: FieldProps) {
     .filter((cell) => /^q\d+$/u.test(cell.slot))
     .sort((a, b) => Number(a.slot.slice(1)) - Number(b.slot.slice(1)))
     .map((cell) => {
-      const [, direction = '', clue = ''] =
-        /^(waagerecht|senkrecht):\s*(.*)$/su.exec(String(cell.value)) ?? [];
-      return { number: cell.slot.slice(1), across: direction !== 'senkrecht', clue: clue.trim() };
+      const raw = String(cell.value ?? '');
+      const match = /^(waagerecht|senkrecht):\s*(.*)$/su.exec(raw);
+      // Ohne Richtungsangabe (z. B. von Hand geändert) bleibt der Text erhalten.
+      return {
+        number: cell.slot.slice(1),
+        across: match?.[1] !== 'senkrecht',
+        clue: (match ? (match[2] ?? '') : raw).trim(),
+      };
     });
   const group = (across: boolean, title: string) => {
     const list = clues.filter((clue) => clue.across === across);

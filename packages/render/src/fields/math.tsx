@@ -226,6 +226,7 @@ export function NumberLineField({ item, context }: FieldProps) {
             <path
               d={`M ${start} ${baseY - 3} Q ${(start + end) / 2} ${baseY - 12} ${end} ${baseY - 3}`}
               fill="none"
+              className={cell.role === 'solution' ? 'ab-solution-stroke' : undefined}
               stroke={cell.role === 'solution' ? solutionColor : stroke}
               strokeWidth={0.4}
             />
@@ -314,6 +315,7 @@ export function ClockField({ item, context }: FieldProps) {
                     y1={50}
                     x2={50 + Math.cos(((hourAngle - 90) * Math.PI) / 180) * 22}
                     y2={50 + Math.sin(((hourAngle - 90) * Math.PI) / 180) * 22}
+                    className={handColor === stroke ? undefined : 'ab-solution-stroke'}
                     stroke={handColor}
                     strokeWidth={3}
                     strokeLinecap="round"
@@ -323,6 +325,7 @@ export function ClockField({ item, context }: FieldProps) {
                     y1={50}
                     x2={50 + Math.cos(((minuteAngle - 90) * Math.PI) / 180) * 34}
                     y2={50 + Math.sin(((minuteAngle - 90) * Math.PI) / 180) * 34}
+                    className={handColor === stroke ? undefined : 'ab-solution-stroke'}
                     stroke={handColor}
                     strokeWidth={2}
                     strokeLinecap="round"

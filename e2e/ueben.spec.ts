@@ -326,3 +326,23 @@ test.describe('Kreuzworträtsel', () => {
     await expect(field.locator('.ab-crossword-clues .ab-write-line')).toHaveCount(1);
   });
 });
+
+test('Stil Freundlich: Lösungslinien behalten die Lösungsfarbe', async ({ page }) => {
+  await signInWithDocument(page);
+  await insertTool(page, 'Aufgabe', 'matching');
+  const line = page.locator('.item-task .ab-matching line').first();
+  await expect(line).toBeAttached();
+  const colors = await line.evaluate((element) => ({
+    attribute: element.getAttribute('stroke'),
+    computed: getComputedStyle(element).stroke,
+  }));
+  const probe = await page.evaluate((color) => {
+    const element = document.createElement('div');
+    element.style.color = color ?? '';
+    document.body.append(element);
+    const value = getComputedStyle(element).color;
+    element.remove();
+    return value;
+  }, colors.attribute);
+  expect(colors.computed).toBe(probe);
+});

@@ -1090,47 +1090,58 @@ export const FIELD_CSS = `
   --ab-ex-head: #ffe9e4;
 }
 
-:is([data-task-style='friendly'], [data-task-style='colorful'])
+/* Nur innerhalb von Übungsfeldern – Text-, Tabellen- und andere Felder bleiben unberührt. */
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-box, .ab-chart-cell, .ab-gap-box, .ab-frame-grid, .ab-crossword-cell:not(.is-empty), .ab-syllable-card, .ab-box),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
   :is(.ab-task-box, .ab-chart-cell, .ab-gap-box, .ab-frame-grid, .ab-crossword-cell:not(.is-empty), .ab-syllable-card, .ab-box) {
   border-color: var(--ab-ex-line);
   border-width: var(--ab-ex-width);
   border-radius: var(--ab-ex-radius);
 }
 
-:is([data-task-style='friendly'], [data-task-style='colorful'])
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-line, .ab-written-result td, .ab-write-line, .ab-gap-line),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
   :is(.ab-task-line, .ab-written-result td, .ab-write-line, .ab-gap-line) {
   border-color: var(--ab-ex-line);
   border-bottom-width: var(--ab-ex-width);
 }
 
-:is([data-task-style='friendly'], [data-task-style='colorful']) :is(.ab-table td, .ab-table th) {
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table td, .ab-table th),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table td, .ab-table th) {
   border-color: var(--ab-ex-line);
   border-width: var(--ab-ex-width);
 }
 
-:is([data-task-style='friendly'], [data-task-style='colorful']) .ab-table th,
-:is([data-task-style='friendly'], [data-task-style='colorful']) .ab-task-box[data-role='given'] {
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table th, .ab-task-box[data-role='given']),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table th, .ab-task-box[data-role='given']) {
   background: var(--ab-ex-given);
 }
 
-:is([data-task-style='friendly'], [data-task-style='colorful'])
-  :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
-  svg
-  :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none']) {
+/* Striche in Lösungsfarbe (.ab-solution-stroke) behalten ihre Farbe. */
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  svg :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none'], .ab-solution-stroke),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  svg :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none'], .ab-solution-stroke) {
   stroke: var(--ab-ex-line);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-[data-task-style='colorful'] .ab-task-box:not([data-role='given']) {
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-task-box:not([data-role='given']) {
   background: var(--ab-ex-blank);
 }
 
-[data-task-style='colorful'] .ab-table th {
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-table th {
   background: var(--ab-ex-head);
 }
 
-[data-task-style='colorful'] .ab-task-cell[data-role='given'] {
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-task-cell[data-role='given'] {
   font-weight: 600;
 }
 

@@ -337,6 +337,7 @@ export function GeoboardField({ item, context }: FieldProps) {
           <polygon
             points={path(mirrored)}
             fill="none"
+            className="ab-solution-stroke"
             stroke={solutionColor}
             strokeWidth={0.8}
             strokeDasharray="2 1.5"
@@ -349,6 +350,7 @@ export function GeoboardField({ item, context }: FieldProps) {
               y1={2}
               x2={50}
               y2={98}
+              className="ab-solution-stroke"
               stroke={solutionColor}
               strokeWidth={0.5}
               strokeDasharray="3 2"
@@ -359,6 +361,7 @@ export function GeoboardField({ item, context }: FieldProps) {
               y1={50}
               x2={98}
               y2={50}
+              className="ab-solution-stroke"
               stroke={solutionColor}
               strokeWidth={0.5}
               strokeDasharray="3 2"

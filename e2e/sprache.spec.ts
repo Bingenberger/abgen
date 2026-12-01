@@ -133,6 +133,21 @@ test.describe('5.2 Text-Effekte', () => {
     await expect(page.locator('.item-text .ab-solution-words')).toContainText('Kuchen');
   });
 
+  test('Stil der Übungen lässt Lücken im Textfeld unverändert', async ({ page }) => {
+    await signInWithDocument(page);
+    await expect(page.getByTestId('seite-1')).toHaveAttribute('data-task-style', 'friendly');
+    await insertText(page, 'Die Oma backt Kuchen');
+    await addEffect(page, 'Lückentext');
+    await page.locator('.properties').getByLabel('Auswahl der Lücken').selectOption('manual');
+    const line = page.locator('.item-text .ab-gap-line').first();
+    await expect(line).toBeVisible();
+    // 0,3 mm wie im klassischen Stil, nicht die dicke Ersatzbreite.
+    const width = await line.evaluate((element) =>
+      parseFloat(getComputedStyle(element).borderBottomWidth),
+    );
+    expect(width).toBeLessThanOrEqual(1.5);
+  });
+
   test('schüttelt Buchstaben und zeigt eine Schreiblinie', async ({ page }) => {
     await signInWithDocument(page);
     await insertText(page, 'Fahrrad');

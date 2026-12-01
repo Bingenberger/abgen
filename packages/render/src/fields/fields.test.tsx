@@ -1419,6 +1419,19 @@ describe('Neue Formate (8.2)', () => {
     expect(html).not.toContain('waagerecht:');
   });
 
+  it('Kreuzworträtsel: Hinweis ohne Richtungsangabe bleibt erhalten', () => {
+    const html = markup(
+      task('crossword', [
+        { slot: 'size', value: 5, role: 'given' },
+        { slot: 'c0_0', value: 'H', role: 'solution' },
+        { slot: 'n0_0', value: 1, role: 'given' },
+        { slot: 'q1', value: 'Ein Tier mit vier Pfoten', role: 'given' },
+      ]),
+    );
+    expect(html).toContain('Ein Tier mit vier Pfoten');
+    expect(html).not.toContain('ab-write-line');
+  });
+
   it('zeigt Silbenkärtchen und Schreiblinien', () => {
     const html = markup(
       task('syllablePuzzle', [

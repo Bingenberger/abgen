@@ -530,3 +530,14 @@ je Lerngruppe (`printSheets` mit `levels`, URL `niveau=alle`, `sterne=0`), das K
 steht als `.ab-level-badge` im Seitenrand. Das ☰-Menü (`commands/menu.ts`) nennt für jeden
 Befehl außerhalb des Menüs seinen sichtbaren Platz (`VISIBLE_ELSEWHERE`); ein Test sichert
 die Abdeckung.
+
+### E-Üben – Stil der Übungen und Themen (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-ueben-design.md`. `setup.taskStyle`
+(`classic` | `friendly` | `colorful`) ist optional, fehlt er, gilt `classic` (`taskStyleOf`) –
+ältere Blätter drucken unverändert. Neue Blätter und Startvorlagen bekommen `friendly`.
+Umgesetzt als CSS am Blatt (`data-task-style` an `.ab-sheet` und am Editor-Blatt): Klassisch
+hat keine eigenen Regeln, Freundlich/Bunt ändern nur Linien, Rundungen, Flächen und
+Schriftstärke, nie Maße. Die Themen unter „Üben“ stehen in `UEBEN_TOPICS`
+(`palette/palette.tsx`); die Vorschauen erzeugt `ExercisePreview` einmal je Art und Sitzung.
+Übungen werden mit `defaultTaskSize` platziert, nicht mit der Sammelgröße für Aufgaben.

@@ -27,11 +27,16 @@ export function NumberField({
   onChange,
 }: NumberFieldProps) {
   const [text, setText] = useState(format(value));
+  const [shown, setShown] = useState(value);
   const input = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
+  // Neuer Wert von außen (anderes Feld gewählt, Ziehen …): sofort im selben
+  // Durchlauf übernehmen. Mit einem Effekt stünde einen Moment lang der alte
+  // Wert im Feld, und schnelles Tippen hinge sich an ihn an („7025“).
+  if (value !== shown) {
+    setShown(value);
     setText(format(value));
-  }, [value]);
+  }
 
   // Mausrad über dem Feld ändert den Wert (Phase 1.6). Der Zuhörer wird von
   // Hand registriert, damit das Scrollen des Panels unterbunden werden kann.

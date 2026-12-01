@@ -1,7 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
-import { insertField, PX_PER_MM, signInWithDocument } from './helpers.js';
+import {
+  insertField,
+  openDocumentWithItems,
+  openNewDocument,
+  PX_PER_MM,
+  signIn,
+  signInWithDocument,
+} from './helpers.js';
 
 /** Neue Oberfläche: Federmäppchen, Karte am Feld, Farbwelt Pastell-Bunt. */
+
+/**
+ * Anmelden mit den Voreinstellungen einer neuen Lehrkraft (die übrigen Tests
+ * lassen „Alle Einstellungen“ offen, siehe helpers.signIn).
+ */
+async function signInFresh(page: Page): Promise<void> {
+  await signIn(page);
+  await page.evaluate(() => localStorage.removeItem('abgen.ui'));
+  await page.reload();
+}
 
 test('Farbwelt Pastell-Bunt: cremefarbener Hintergrund, Drucken in Koralle', async ({ page }) => {
   await signInWithDocument(page);
@@ -168,5 +185,45 @@ test.describe('Kopfzeile und Ecken', () => {
       .getByRole('button', { name: 'Gemeinsam bearbeiten' })
       .click();
     await expect(page.getByRole('checkbox', { name: 'Gemeinsam bearbeiten' })).toBeVisible();
+  });
+});
+
+test.describe('Alle Einstellungen', () => {
+  test('ist zu Beginn zu, bleibt beim Auswahlwechsel offen und ist ohne Auswahl weg', async ({
+    page,
+  }) => {
+    await signInFresh(page);
+    await openDocumentWithItems(page, 2);
+    const drawer = page.getByRole('complementary', { name: 'Alle Einstellungen' });
+    await page.locator('.item').first().click();
+    await expect(drawer).toBeHidden();
+    await page.getByRole('button', { name: 'Alle Einstellungen …' }).click();
+    await expect(drawer.getByLabel('X in mm')).toBeVisible();
+    await page.locator('.item').nth(1).click();
+    await expect(drawer).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.editor')).toHaveAttribute('data-selection', '0');
+    await expect(drawer).toBeHidden();
+    await page.locator('.item').first().click();
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole('button', { name: 'Einstellungen schließen' }).click();
+    await expect(drawer).toBeHidden();
+  });
+
+  test('ohne Auswahl keine technischen Blattwerte', async ({ page }) => {
+    await signInFresh(page);
+    await openNewDocument(page);
+    await expect(page.getByText('Seed', { exact: true })).toHaveCount(0);
+    await expect(page.locator('.panel-right')).toHaveCount(0);
+  });
+
+  test('das Blatt springt nicht, wenn die Leiste beim Wählen erscheint', async ({ page }) => {
+    await signIn(page);
+    await openDocumentWithItems(page, 1);
+    const sheet = page.getByTestId('seite-1');
+    const before = (await sheet.boundingBox())!.x;
+    await page.locator('.item').first().click();
+    await expect(page.getByRole('complementary', { name: 'Alle Einstellungen' })).toBeVisible();
+    expect((await sheet.boundingBox())!.x).toBeCloseTo(before, 0);
   });
 });

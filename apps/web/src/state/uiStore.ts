@@ -19,29 +19,41 @@ export interface UiState {
 
 const STORAGE_KEY = 'abgen.ui';
 
-function readPinned(): boolean {
+interface Persisted {
+  pagesPinned?: boolean;
+  settingsOpen?: boolean;
+}
+
+function read(): Persisted {
   try {
-    return (
-      (JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as { pagesPinned?: boolean })
-        .pagesPinned === true
-    );
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Persisted;
   } catch {
-    return false;
+    return {};
   }
 }
+
+/** Vorlieben bleiben über Sitzungen erhalten (wer die Leiste offen mag, findet sie offen). */
+function persist(patch: Persisted): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...read(), ...patch }));
+  } catch {
+    // Privater Modus: nur für diese Sitzung.
+  }
+}
+
+const stored = read();
 
 export const useUiStore = create<UiState>((set) => ({
   tray: null,
   openTray: (tray) => set({ tray }),
-  settingsOpen: false,
-  setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
-  pagesPinned: readPinned(),
+  settingsOpen: stored.settingsOpen === true,
+  setSettingsOpen: (settingsOpen) => {
+    persist({ settingsOpen });
+    set({ settingsOpen });
+  },
+  pagesPinned: stored.pagesPinned === true,
   setPagesPinned: (pagesPinned) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ pagesPinned }));
-    } catch {
-      // Privater Modus: nur für diese Sitzung.
-    }
+    persist({ pagesPinned });
     set({ pagesPinned });
   },
   spellOpen: false,

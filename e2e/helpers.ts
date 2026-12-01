@@ -21,7 +21,12 @@ export const API_HEADERS = { 'X-Abgen-Request': '1' };
 /** Konto anlegen und anmelden; der Cookie gilt auch im Browserkontext. */
 export async function signIn(page: Page, email = freshEmail()): Promise<string> {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+    // Die Bedientests lesen Werte aus „Alle Einstellungen“: Leiste offen lassen
+    // (eine gemerkte Vorliebe; die Voreinstellung prüft oberflaeche.spec.ts).
+    localStorage.setItem('abgen.ui', JSON.stringify({ settingsOpen: true }));
+  });
   const response = await page.request.post('/api/auth/register', {
     headers: API_HEADERS,
     data: { email, password: TEST_PASSWORD, displayName: `Testlehrkraft ${email.split('@')[0]}` },
@@ -60,6 +65,15 @@ export async function clickPaletteTile(page: Page, label: string): Promise<void>
   }
   await tray.getByRole('textbox', { name: 'Felder suchen' }).fill(label);
   await tray.getByRole('button', { name: label, exact: true }).first().click();
+}
+
+/** „Alle Einstellungen“ öffnen (falls zu) und die Eigenschaften zurückgeben. */
+export async function settings(page: Page): Promise<Locator> {
+  const panel = page.locator('.properties');
+  if (!(await panel.isVisible()))
+    await page.getByRole('button', { name: 'Alle Einstellungen …' }).click();
+  await expect(panel).toBeVisible();
+  return panel;
 }
 
 /** Befehl über das ☰-Menü der Kopfzeile ausführen (Name ohne Tastenkürzel). */

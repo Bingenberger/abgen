@@ -50,15 +50,8 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
   const editingId = useSelectionStore((state) => state.editingId);
   const items = itemsOnPage(document_, pageIndex).filter((item) => ids.includes(item.id));
 
-  if (items.length === 0) {
-    return (
-      <section className="properties">
-        <h2>Eigenschaften</h2>
-        <p className="hint">Kein Feld ausgewählt.</p>
-        <DocumentProperties />
-      </section>
-    );
-  }
+  // Ohne Auswahl gibt es nichts einzustellen; Blattangaben stehen im Thema „Seiten“.
+  if (items.length === 0) return null;
 
   const single = items.length === 1 ? items[0]! : null;
   const locked = items.every((item) => item.locked);
@@ -80,8 +73,6 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
 
   return (
     <section className="properties">
-      <h2>Eigenschaften</h2>
-
       {editingId && single && textEditor ? (
         <fieldset>
           <legend>Text</legend>
@@ -267,7 +258,7 @@ function TypeProperties({ items }: { items: Item[] }) {
   }
 }
 
-function DocumentProperties() {
+export function DocumentProperties() {
   const document_ = useEditorStore((state) => state.document);
   return (
     <dl className="props">

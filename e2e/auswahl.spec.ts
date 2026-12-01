@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   chooseProperty,
   clickPaletteTile,
+  settings,
   insertFromToolbar,
   signInWithDocument,
 } from './helpers.js';
@@ -94,4 +95,7 @@ test('fügt Suchtreffer direkt ein und zeigt ein mobiles Blatt nach der Auswahl'
   await clickPaletteTile(page, 'Zahlenhaus');
   await expect(page.locator('.canvas')).toBeVisible();
   await expect(page.locator('.item-task')).toHaveCount(1);
+  await expect(
+    (await settings(page)).getByRole('button', { name: 'Aufgabenart ändern' }),
+  ).toContainText('Zahlenhaus');
 });

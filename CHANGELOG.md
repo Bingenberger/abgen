@@ -5,6 +5,12 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### BildWort als SVG
+
+- BildWort-Symbole kommen als SVG ins Bildlager: durchsichtig und in jeder Größe scharf
+  (sonst die durchsichtige PNG). Auch die Vorschau in der Suche zeigt sie ohne weißen Hintergrund.
+- Bilder an den Ecken behalten beim Skalieren ihr Seitenverhältnis (Umschalt löst es).
+
 ### Oberfläche, Runde 2
 
 - **Lerngruppen statt Niveau:** Felder erscheinen für alle oder nur für ★ / ★★ / ★★★ (auch

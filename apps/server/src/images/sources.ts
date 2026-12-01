@@ -129,13 +129,16 @@ async function bildwort(query: string, page: number, config: SourceConfig): Prom
   const items = list
     .map((entry): FoundImage | null => {
       const id = text(entry.id);
-      // Mit durchsichtigem Hintergrund, wenn es den gibt – druckt sich ruhiger.
-      const full = text(entry.transparentPngUrl) || text(entry.imageUrl);
+      // Am liebsten die SVG: durchsichtig und in jeder Größe scharf; sonst die
+      // durchsichtige PNG, erst zuletzt die PNG mit weißem Hintergrund.
+      const transparent = text(entry.transparentPngUrl);
+      const full = text(entry.svgUrl) || transparent || text(entry.imageUrl);
       if (!id || !full) return null;
       return {
         id,
         title: text(entry.label) || text(entry.description) || id,
-        thumb: text(entry.imageUrl) || full,
+        // Auch die Vorschau ohne weißen Hintergrund, damit man sieht, was man bekommt.
+        thumb: transparent || text(entry.imageUrl) || full,
         full,
         ...(text(entry.revision) ? { revision: text(entry.revision) } : {}),
         license: {

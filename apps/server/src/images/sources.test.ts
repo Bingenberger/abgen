@@ -90,6 +90,40 @@ describe('BildWort', () => {
       },
     });
   });
+
+  it('übernimmt die SVG (durchsichtig, scharf) und zeigt die durchsichtige PNG als Vorschau', async () => {
+    const setup = config({
+      'https://symbole.urff.app/api/v1/search': () =>
+        json({
+          items: [
+            {
+              id: 'hund',
+              label: 'Hund',
+              imageUrl: 'https://bilder.bildwort.app/images/abc.png',
+              transparentPngUrl: 'https://bilder.bildwort.app/images/def.png',
+              svgUrl: 'https://bilder.bildwort.app/images/0123456789abcdef.svg',
+            },
+            {
+              id: 'katze',
+              label: 'Katze',
+              imageUrl: 'https://bilder.bildwort.app/images/111.png',
+              transparentPngUrl: 'https://bilder.bildwort.app/images/222.png',
+            },
+          ],
+          nextOffset: 0,
+        }),
+    });
+    const result = await searchImages('bildwort', 'Hund', 1, setup);
+    expect(result.items[0]).toMatchObject({
+      full: 'https://bilder.bildwort.app/images/0123456789abcdef.svg',
+      thumb: 'https://bilder.bildwort.app/images/def.png',
+    });
+    // Ohne SVG: die durchsichtige PNG.
+    expect(result.items[1]).toMatchObject({
+      full: 'https://bilder.bildwort.app/images/222.png',
+      thumb: 'https://bilder.bildwort.app/images/222.png',
+    });
+  });
 });
 
 describe('Schulgalerie', () => {

@@ -49,7 +49,7 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   wordSearch: { size: { width: 90, height: 100 } },
   letterCloud: { size: { width: 80, height: 50 } },
   solutionText: { size: { width: 40, height: 10 } },
-  solutionImage: { size: { width: 30, height: 30 } },
+  solutionImage: { size: { width: 80, height: 40 } },
   selfCheck: { size: { width: 120, height: 25 } },
   qr: { size: { width: 25, height: 25 } },
   chart: { size: { width: 90, height: 60 } },
@@ -90,11 +90,21 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'crossword', label: 'Kreuzworträtsel' },
   { kind: 'syllablePuzzle', label: 'Silbenrätsel' },
   { kind: 'phonicsTable', label: 'Anlauttabelle' },
+  { kind: 'wordProblem', label: 'Textaufgabe' },
 ];
 
 /** Vorgaben je Aufgabenart. */
 export function defaultTaskConfig(kind: TaskKind): TaskConfig {
   switch (kind) {
+    case 'wordProblem':
+      return {
+        range: { min: 0, max: 100 },
+        taskType: 'text',
+        template: 'random',
+        themes: ['sach', 'raetsel', 'zeit', 'geld'],
+        steps: 'any',
+        decimals: 0,
+      };
     case 'numberWall':
       return { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' };
     case 'numberHouse':
@@ -226,6 +236,8 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
 /** Standardgröße je Aufgabenart, damit das Feld gleich passt. */
 export function defaultTaskSize(kind: TaskKind): { width: number; height: number } {
   switch (kind) {
+    case 'wordProblem':
+      return { width: 170, height: 80 };
     case 'hundredChart':
       return { width: 100, height: 90 };
     case 'hundredFrame':

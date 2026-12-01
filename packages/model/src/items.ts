@@ -402,8 +402,11 @@ export type SolutionTextItem = z.infer<typeof solutionTextItemSchema>;
 export const solutionImageItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('solutionImage'),
-  correctAssetId: idSchema,
+  /** Leer, solange noch kein Bild gewählt ist (Editor zeigt einen Hinweis). */
+  correctAssetId: z.string(),
   distractorAssetIds: z.array(idSchema).default([]),
+  /** Reihenfolge der Bilder neu mischen (optional, alte Blätter: 0). */
+  reseed: z.number().int().nonnegative().optional(),
 });
 export type SolutionImageItem = z.infer<typeof solutionImageItemSchema>;
 

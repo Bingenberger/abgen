@@ -1,7 +1,10 @@
-import type { Item, SelfCheckItem, SolutionTextItem } from '@abgen/model';
+import { useState } from 'react';
+import type { Asset, Item, SelfCheckItem, SolutionImageItem, SolutionTextItem } from '@abgen/model';
+import { assetUrl } from '../../api/assets.js';
+import { ImageUploadDialog } from '../ImageUploadDialog.js';
 import { itemsOnPage, useEditorStore } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
-import { setItemProperty } from '../../state/actions.js';
+import { addAssets, setItemProperty } from '../../state/actions.js';
 import { NumberField } from '../NumberField.js';
 import { Checkbox, Select } from './shared.js';
 
@@ -147,6 +150,100 @@ export function SelfCheckProperties({ item }: { item: SelfCheckItem }) {
       <button type="button" onClick={() => set('reseed', item.reseed + 1)}>
         Neu mischen
       </button>
+    </>
+  );
+}
+
+/** Bild als Lösung: richtiges und falsche Bilder aus den Bildern des Blatts wählen. */
+export function SolutionImageProperties({ item }: { item: SolutionImageItem }) {
+  const assets = useEditorStore((state) => state.document.assets);
+  const [uploading, setUploading] = useState(false);
+  const images = Object.values(assets).filter((asset) => asset.kind === 'image');
+  const set = <K extends keyof SolutionImageItem>(key: K, value: SolutionImageItem[K]) =>
+    setItemProperty([item.id], key as keyof Item, value as never);
+
+  const thumb = (asset: Asset) => (
+    <img src={assetUrl(asset)} alt="" className="solution-image-thumb" />
+  );
+
+  return (
+    <>
+      {images.length === 0 ? (
+        <p className="hint">Noch keine Bilder auf diesem Blatt – hole zuerst ein Bild.</p>
+      ) : (
+        <>
+          <fieldset className="solution-image-picker">
+            <legend>Richtiges Bild</legend>
+            {images.map((asset) => (
+              <button
+                key={asset.id}
+                type="button"
+                aria-label={`Richtig: ${asset.meta.name}`}
+                aria-pressed={item.correctAssetId === asset.id}
+                onClick={() => {
+                  set('correctAssetId', asset.id);
+                  set(
+                    'distractorAssetIds',
+                    item.distractorAssetIds.filter((id) => id !== asset.id),
+                  );
+                }}
+              >
+                {thumb(asset)}
+              </button>
+            ))}
+          </fieldset>
+          <fieldset className="solution-image-picker">
+            <legend>Falsche Bilder</legend>
+            {images
+              .filter((asset) => asset.id !== item.correctAssetId)
+              .map((asset) => {
+                const chosen = item.distractorAssetIds.includes(asset.id);
+                return (
+                  <button
+                    key={asset.id}
+                    type="button"
+                    aria-label={`Falsch: ${asset.meta.name}`}
+                    aria-pressed={chosen}
+                    onClick={() =>
+                      set(
+                        'distractorAssetIds',
+                        chosen
+                          ? item.distractorAssetIds.filter((id) => id !== asset.id)
+                          : [...item.distractorAssetIds, asset.id],
+                      )
+                    }
+                  >
+                    {thumb(asset)}
+                  </button>
+                );
+              })}
+          </fieldset>
+          <p className="hint">
+            Ohne falsche Bilder bleibt auf dem Arbeitsblatt ein leerer Rahmen zum Zeichnen.
+          </p>
+        </>
+      )}
+      <div className="button-row">
+        <button type="button" onClick={() => setUploading(true)}>
+          Bild holen …
+        </button>
+        <button
+          type="button"
+          disabled={item.distractorAssetIds.length === 0}
+          onClick={() => set('reseed', (item.reseed ?? 0) + 1)}
+        >
+          Neu mischen
+        </button>
+      </div>
+      <ImageUploadDialog
+        open={uploading}
+        onClose={() => setUploading(false)}
+        onUploaded={(added) => {
+          addAssets(added);
+          if (!item.correctAssetId && added[0]) set('correctAssetId', added[0].id);
+          setUploading(false);
+        }}
+      />
     </>
   );
 }

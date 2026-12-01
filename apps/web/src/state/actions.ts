@@ -202,6 +202,14 @@ export function insertItem(type: ToolType, options: InsertOptions = {}): string 
   return item.id;
 }
 
+/** Bilder ins Dokument übernehmen, ohne ein Bildfeld anzulegen (z. B. für „Bild als Lösung“). */
+export function addAssets(assets: readonly Asset[]): void {
+  if (assets.length === 0) return;
+  editor().apply('Bild hinzufügen', (draft) => {
+    for (const asset of assets) draft.assets[asset.id] = asset;
+  });
+}
+
 /** Reinen Text (z. B. aus einer anderen App) als neues Textfeld einfügen. */
 export function insertPlainText(text: string): string | null {
   const lines = text.replace(/\r\n?/g, '\n').slice(0, 20_000).split('\n');

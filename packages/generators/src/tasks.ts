@@ -44,6 +44,7 @@ import {
   partialWrittenMethodGenerator,
   writtenMethodGenerator,
 } from './generators/methods.js';
+import { wordProblemGenerator } from './wordProblems/generator.js';
 
 export * from './generators/operations.js';
 export * from './generators/numberWall.js';
@@ -53,6 +54,10 @@ export * from './generators/representations.js';
 export * from './generators/methods.js';
 export * from './generators/advanced.js';
 export * from './generators/formats.js';
+export * from './wordProblems/generator.js';
+export * from './wordProblems/templates.js';
+export * from './wordProblems/expression.js';
+export * from './wordProblems/format.js';
 
 /** Alle Generatoren dieser Phase registrieren (Phase 3.3). */
 export function registerBuiltInGenerators(): void {
@@ -91,6 +96,7 @@ export function registerBuiltInGenerators(): void {
     crosswordGenerator,
     syllablePuzzleGenerator,
     phonicsTableGenerator,
+    wordProblemGenerator,
   ];
   for (const generator of all) {
     try {
@@ -136,6 +142,7 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'crossword',
   'syllablePuzzle',
   'phonicsTable',
+  'wordProblem',
 ];
 
 export function hasGenerator(kind: TaskKind): boolean {

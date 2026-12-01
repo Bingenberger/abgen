@@ -43,7 +43,14 @@ export const GRID_DISPLAYS: { display: GridItem['display']; label: string; icon:
 export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
   {
     label: 'Rechnen',
-    kinds: ['operations', 'writtenMethod', 'partialWrittenMethod', 'decomposition', 'comparison'],
+    kinds: [
+      'operations',
+      'writtenMethod',
+      'partialWrittenMethod',
+      'decomposition',
+      'comparison',
+      'wordProblem',
+    ],
   },
   {
     label: 'Rechenmuster',

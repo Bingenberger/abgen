@@ -11,7 +11,11 @@ import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
 import { ReadingAids } from './properties/readingAids.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
-import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
+import {
+  SelfCheckProperties,
+  SolutionImageProperties,
+  SolutionTextProperties,
+} from './properties/solutions.js';
 import {
   BoardSection,
   LevelSection,
@@ -269,6 +273,14 @@ function TypeProperties({ items }: { items: Item[] }) {
         <SolutionTextProperties item={solutions[0]!} />
       ) : (
         <p className="hint">Lösungen werden einzeln eingestellt.</p>
+      );
+    }
+    case 'solutionImage': {
+      const solutions = items.filter((item) => item.type === 'solutionImage');
+      return solutions.length === 1 ? (
+        <SolutionImageProperties item={solutions[0]!} />
+      ) : (
+        <p className="hint">Bilder als Lösung werden einzeln eingestellt.</p>
       );
     }
     case 'selfCheck': {

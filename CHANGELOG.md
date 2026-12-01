@@ -5,6 +5,22 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Bausteine
+
+- **Textaufgabe** unter Üben → Rechnen: Text, Frage, Rechnung und Antwortsatz, auf Wunsch mit
+  Platz für eine Zeichnung und Rechenkaro. Rund 45 mitgelieferte Vorlagen zu Sachaufgaben,
+  Rätseln, Zeit und Geld (ein- und zweischrittig); „Zufällig passend“ wählt nach Themen,
+  Rechenarten, Schritten und Zahlenraum. Mit „Text bearbeiten“ wird jede Vorlage zum eigenen
+  Text: Zahlen als Platzhalter `{a}` … `{f}`, die Rechnung z. B. `{a} - {b}`, im Antwortsatz
+  `{=}` für das Ergebnis; Formate Zahl, Euro, Uhrzeit und Dauer. Je Bereich einstellbar, ob er
+  vorgegeben, als Schreiblinie oder (Antwort) als Satzanfang erscheint. Die Selbstkontrolle
+  bekommt das Endergebnis samt Einheit.
+- **Bild als Lösung** unter Üben → Lösen & Prüfen: richtiges Bild und beliebig viele falsche
+  Bilder zum Ankreuzen; ohne falsche Bilder ein leerer Rahmen zum Zeichnen. Auf dem
+  Lösungsblatt ist das richtige Bild angekreuzt.
+- **Pfeilbild beidseitig** zeigt jetzt unter jedem Pfeil den Rückwärtspfeil mit der
+  Umkehraufgabe (das Häkchen wirkte bisher nicht).
+
 ### Üben
 
 - **Alle Übungen direkt im Federmäppchen:** unter „Üben“ nach Themen als Reiter (Rechnen,

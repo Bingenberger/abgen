@@ -7,6 +7,7 @@ import { cellLook, cellMap, TaskCell, TaskNumber } from './task.js';
 import { ADVANCED_FIELDS } from './advanced.js';
 import { FORMAT_FIELDS } from './formats.js';
 
+import { WordProblemField } from './wordProblem.js';
 /**
  * Mathematikfelder aus Phase 6.1: Punktefelder, Hundertertafel, Zahlenstrahl,
  * Uhr, Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle, schriftliche und
@@ -419,6 +420,13 @@ export function NumberTriangleField({ item, context }: FieldProps) {
 // Pfeilbild und Zahlenkette
 // ---------------------------------------------------------------------------
 
+/** Umkehraufgabe eines Operators: +3 ↔ −3, ·4 ↔ :4 (Pfeilbild beidseitig). */
+export function inverseOperator(op: string): string {
+  const swap: Record<string, string> = { '+': '−', '−': '+', '-': '+', '·': ':', ':': '·' };
+  const first = op.charAt(0);
+  return swap[first] ? `${swap[first]}${op.slice(1)}` : op;
+}
+
 export function ChainField({ item, context }: FieldProps) {
   const look = cellLook(item);
   const cells = cellMap(item.resolved);
@@ -426,9 +434,10 @@ export function ChainField({ item, context }: FieldProps) {
     .filter((cell) => /^n\d+$/u.test(cell.slot))
     .sort((a, b) => Number(a.slot.slice(1)) - Number(b.slot.slice(1)));
   const step = cells.get('step');
+  const twoWay = cells.get('direction')?.value === 'both';
 
   return (
-    <div className="ab-math ab-chain">
+    <div className={`ab-math ab-chain${twoWay ? ' ab-chain-twoway' : ''}`}>
       <div className="ab-chain-row">
         {numbers.map((cell, index) => (
           <span className="ab-chain-part" key={cell.slot}>
@@ -439,6 +448,17 @@ export function ChainField({ item, context }: FieldProps) {
                   {text(cells.get(`op${index}`), context) || (step ? `+${String(step.value)}` : '')}
                 </span>
                 <span aria-hidden="true">→</span>
+                {twoWay ? (
+                  <>
+                    <span aria-hidden="true">←</span>
+                    <span className="ab-chain-op ab-chain-back">
+                      {(() => {
+                        const forward = text(cells.get(`op${index}`), context);
+                        return forward ? inverseOperator(forward) : '';
+                      })()}
+                    </span>
+                  </>
+                ) : null}
               </span>
             ) : null}
           </span>
@@ -677,4 +697,5 @@ export const MATH_FIELDS: Partial<Record<TaskItem['kind'], (props: FieldProps) =
   partialWrittenMethod: PartialWrittenField,
   decomposition: DecompositionField,
   comparison: ComparisonField,
+  wordProblem: WordProblemField,
 };

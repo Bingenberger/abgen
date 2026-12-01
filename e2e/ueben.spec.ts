@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickPaletteTile,
+  fieldOverflow as overflow,
   insertTool,
   openPages,
   settingsTab,
@@ -111,43 +112,8 @@ const KINDS = [
   'crossword',
   'syllablePuzzle',
   'phonicsTable',
+  'wordProblem',
 ];
-
-async function overflow(page: Page) {
-  return page
-    .locator('.item')
-    .first()
-    .evaluate((item) => {
-      const box = item.getBoundingClientRect();
-      const tolerance = 2; // ≈ 0,5 mm bei 100 %
-      const out: string[] = [];
-      for (const element of item.querySelectorAll('.ab-field *')) {
-        const rect = element.getBoundingClientRect();
-        if (!rect.width || !rect.height) continue;
-        const style = getComputedStyle(element);
-        if (style.visibility === 'hidden') continue;
-        // Nummern vor Listeneinträgen stehen außerhalb und würden abgeschnitten.
-        if (
-          element.tagName === 'LI' &&
-          style.listStyleType !== 'none' &&
-          style.listStylePosition === 'outside'
-        )
-          out.push('li-Nummer außerhalb');
-        // Inline-Text: die Zeilenhöhe ist größer als die Glyphen – nur waagerecht prüfen.
-        const inline = style.display === 'inline';
-        if (
-          rect.left < box.left - tolerance ||
-          (!inline && rect.top < box.top - tolerance) ||
-          rect.right > box.right + tolerance ||
-          (!inline && rect.bottom > box.bottom + tolerance)
-        )
-          out.push(
-            `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '')}`,
-          );
-      }
-      return [...new Set(out)];
-    });
-}
 
 test.describe('Übungen bleiben im Feld', () => {
   for (const kind of KINDS)

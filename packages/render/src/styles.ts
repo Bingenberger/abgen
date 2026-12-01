@@ -775,6 +775,12 @@ export const FIELD_CSS = `
   line-height: 1;
 }
 
+/* Beidseitig: unter dem Vorwärtspfeil der Rückwärtspfeil, etwas kleiner gesetzt. */
+.ab-chain-twoway .ab-chain-arrow {
+  font-size: 0.7em;
+  line-height: 1;
+}
+
 .ab-table {
   border-collapse: collapse;
 }
@@ -1261,6 +1267,125 @@ export const FIELD_CSS = `
   gap: 1.5mm;
   margin-inline-start: auto;
 }
+/* --- Textaufgabe (Bausteine) --- */
+
+.ab-wordproblem {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ab-wordproblem-text {
+  margin: 0;
+}
+
+.ab-wordproblem-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  min-height: 6mm;
+}
+
+.ab-wordproblem-label {
+  flex: none;
+  font-weight: 600;
+}
+
+.ab-wordproblem-content {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+}
+
+.ab-wordproblem-line {
+  flex: 1;
+  margin: 0;
+}
+
+.ab-wordproblem-gap {
+  display: inline-block;
+  width: 12mm;
+  margin: 0 1mm;
+}
+
+.ab-wordproblem-drawing {
+  flex: 1 1 0;
+  min-height: 10mm;
+  border: 0.3mm solid currentColor;
+  border-radius: 1mm;
+}
+
+.ab-wordproblem-grid {
+  flex: 1 1 0;
+  min-height: 15mm;
+  background-image:
+    linear-gradient(to right, #b9b4ae 0.15mm, transparent 0.15mm),
+    linear-gradient(to bottom, #b9b4ae 0.15mm, transparent 0.15mm);
+  background-size: 5mm 5mm;
+  border: 0.15mm solid #b9b4ae;
+}
+
+[data-task-style='friendly'] .ab-task .ab-wordproblem-drawing,
+[data-task-style='colorful'] .ab-task .ab-wordproblem-drawing {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
+/* --- Bild als Lösung mit falschen Bildern (Bausteine) --- */
+
+.ab-solution-choices {
+  display: flex;
+  gap: 3mm;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-solution-image-choice {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5mm;
+  min-width: 0;
+  margin: 0;
+  padding: 1mm;
+  outline: 0.5mm solid transparent;
+  border-radius: 1mm;
+}
+
+.ab-solution-image-choice img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+
+.ab-solution-image-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 5mm;
+  height: 5mm;
+  border: 0.3mm solid currentColor;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-task-style='friendly'] .ab-solution-image-box,
+[data-task-style='colorful'] .ab-solution-image-box {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
 `;
 
 /** Zusätzlicher Stil nur für die Druckansicht (eine Seite je Blatt). */

@@ -2111,3 +2111,58 @@ textarea {
     overflow-x: auto;
   }
 }
+
+/* ===== Neue Oberfläche: Thema Seiten ===== */
+.pages-panel {
+  display: grid;
+  gap: 14px;
+}
+.pages-panel-head {
+  display: flex;
+  justify-content: flex-end;
+}
+.pages-panel .pages h2,
+.pages-panel .layers h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.pages-panel button[aria-pressed='true'] {
+  background: var(--theme-seiten-soft);
+  border-color: var(--theme-seiten);
+  color: var(--text);
+}
+.sheet-info {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.sheet-info span,
+.pages-panel .seed {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.pinned-pages {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: 96px;
+  z-index: 44;
+  width: min(290px, calc(100vw - 24px));
+  overflow: auto;
+  padding: 14px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  border-top: 4px solid var(--theme-seiten);
+}
+.editor:has(.pinned-pages) .corner-left {
+  display: none;
+}
+.corner-right .icon-button:disabled {
+  opacity: 0.35;
+}

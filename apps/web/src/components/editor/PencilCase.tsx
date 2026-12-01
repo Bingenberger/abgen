@@ -31,6 +31,8 @@ export interface PencilCaseProps {
 export function PencilCase({ pages }: PencilCaseProps) {
   const tray = useUiStore((state) => state.tray);
   const openTray = useUiStore((state) => state.openTray);
+  const pinned = useUiStore((state) => state.pagesPinned);
+  const setPinned = useUiStore((state) => state.setPagesPinned);
   const [query, setQuery] = useState('');
   const [dragging, setDragging] = useState(false);
   const [catalog, setCatalog] = useState<CatalogType | null>(null);
@@ -60,7 +62,6 @@ export function PencilCase({ pages }: PencilCaseProps) {
     const onPointer = (event: PointerEvent) => {
       if (root.current?.contains(event.target as Node)) return;
       if ((event.target as Element | null)?.closest?.('dialog')) return;
-      if (useUiStore.getState().pagesPinned && tray === 'seiten') return;
       close();
     };
     window.addEventListener('keydown', onKey, true);
@@ -188,12 +189,17 @@ export function PencilCase({ pages }: PencilCaseProps) {
             key={entry.id}
             type="button"
             data-theme={entry.id}
-            aria-expanded={tray === entry.id}
+            aria-expanded={tray === entry.id || (entry.id === 'seiten' && pinned)}
             ref={(element) => {
               if (element) buttons.current.set(entry.id, element);
             }}
             onClick={() => {
               setQuery('');
+              // Angeheftete Seiten: der Knopf löst sie wieder.
+              if (entry.id === 'seiten' && pinned) {
+                setPinned(false);
+                return;
+              }
               openTray(tray === entry.id ? null : entry.id);
             }}
           >

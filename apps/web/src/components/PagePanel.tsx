@@ -5,9 +5,8 @@ import { useSelectionStore } from '../state/selectionStore.js';
 import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
 
-/** Seitenliste und Layoutlinien der aktuellen Seite. */
 /** Niveau-Vorschau (Phase 8.2): zeigt nur Felder einer Stufe. */
-function LevelPreview() {
+export function LevelPreview() {
   const level = useViewStore((state) => state.level);
   const setLevel = useViewStore((state) => state.setLevel);
   return (
@@ -27,18 +26,14 @@ function LevelPreview() {
   );
 }
 
-export function PagePanel() {
+/** Seitenliste mit Hinzufügen und Löschen. */
+export function PageList() {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const setPage = useSelectionStore((state) => state.setPage);
-  const selectionCount = useSelectionStore((state) => state.ids.length);
-  const showGuides = useViewStore((state) => state.showGuides);
-  const page = document_.pages[pageIndex];
-
   return (
     <section className="pages">
       <h2>Seiten</h2>
-      <LevelPreview />
       <ol className="page-list">
         {document_.pages.map((entry, index) => (
           <li key={entry.id}>
@@ -61,7 +56,17 @@ export function PagePanel() {
           Seite löschen
         </button>
       </div>
+    </section>
+  );
+}
 
+/** Hinweis für Lehrkräfte zur aktuellen Seite (wird nie gedruckt). */
+export function TeacherNote() {
+  const document_ = useEditorStore((state) => state.document);
+  const pageIndex = useSelectionStore((state) => state.pageIndex);
+  const page = document_.pages[pageIndex];
+  return (
+    <section className="pages">
       <h2>Hinweis zur Seite</h2>
       <label className="field">
         <span className="visually-hidden">Hinweis für Lehrkräfte</span>
@@ -73,7 +78,19 @@ export function PagePanel() {
           onChange={(event) => setTeacherNote(pageIndex, event.target.value)}
         />
       </label>
+    </section>
+  );
+}
 
+/** Layoutlinien der aktuellen Seite. */
+export function GuideList() {
+  const document_ = useEditorStore((state) => state.document);
+  const pageIndex = useSelectionStore((state) => state.pageIndex);
+  const selectionCount = useSelectionStore((state) => state.ids.length);
+  const showGuides = useViewStore((state) => state.showGuides);
+  const page = document_.pages[pageIndex];
+  return (
+    <section className="pages">
       <h2>Layoutlinien</h2>
       {!showGuides ? <p className="hint">Layoutlinien sind ausgeblendet.</p> : null}
       <ul className="guide-list">

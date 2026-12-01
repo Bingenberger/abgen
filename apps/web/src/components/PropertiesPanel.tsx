@@ -236,25 +236,3 @@ function TypeProperties({ items }: { items: Item[] }) {
       );
   }
 }
-
-export function DocumentProperties() {
-  const document_ = useEditorStore((state) => state.document);
-  return (
-    <dl className="props">
-      <dt>Blatt</dt>
-      <dd>
-        {document_.setup.size.width} × {document_.setup.size.height} mm (
-        {document_.setup.orientation === 'portrait' ? 'Hochformat' : 'Querformat'})
-      </dd>
-      <dt>Ränder</dt>
-      <dd>
-        oben {document_.setup.margins.top} · rechts {document_.setup.margins.right} · unten{' '}
-        {document_.setup.margins.bottom} · links {document_.setup.margins.left} mm
-      </dd>
-      <dt>Seiten</dt>
-      <dd>{document_.pages.length}</dd>
-      <dt>Seed</dt>
-      <dd>{document_.seed}</dd>
-    </dl>
-  );
-}

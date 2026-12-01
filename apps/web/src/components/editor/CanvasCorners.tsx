@@ -1,4 +1,6 @@
 import {
+  CaretLeftIcon,
+  CaretRightIcon,
   CornersOutIcon,
   GridFourIcon,
   MagnetIcon,
@@ -26,6 +28,7 @@ export function CanvasCorners() {
   const fitPage = useViewStore((state) => state.fitPage);
   const pageCount = useEditorStore((state) => state.document.pages.length);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
+  const setPage = useSelectionStore((state) => state.setPage);
 
   const toggles = [
     {
@@ -69,9 +72,29 @@ export function CanvasCorners() {
         ))}
       </div>
       <div className="canvas-corner corner-right">
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="Vorige Seite"
+          title="Vorige Seite"
+          disabled={pageIndex === 0}
+          onClick={() => setPage(pageIndex - 1)}
+        >
+          <CaretLeftIcon size={16} aria-hidden="true" />
+        </button>
         <span className="page-indicator" data-testid="page-indicator">
           Seite {pageIndex + 1} / {pageCount}
         </span>
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="Nächste Seite"
+          title="Nächste Seite"
+          disabled={pageIndex >= pageCount - 1}
+          onClick={() => setPage(pageIndex + 1)}
+        >
+          <CaretRightIcon size={16} aria-hidden="true" />
+        </button>
         <span className="action-divider" />
         <button
           type="button"

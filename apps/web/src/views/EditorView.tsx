@@ -17,8 +17,7 @@ import { insertUploadedImages, useImageImportStore } from '../state/imageImport.
 import { CanvasCorners } from '../components/editor/CanvasCorners.js';
 import { EditorHeader } from '../components/editor/EditorHeader.js';
 import { HelpDialog } from '../components/HelpDialog.js';
-import { LayerPanel } from '../components/LayerPanel.js';
-import { PagePanel } from '../components/PagePanel.js';
+import { PagesPanel, PinnedPages } from '../components/editor/PagesPanel.js';
 import { SettingsDrawer } from '../components/editor/SettingsDrawer.js';
 import { FieldCard } from '../components/editor/FieldCard.js';
 import { PencilCase } from '../components/editor/PencilCase.js';
@@ -139,14 +138,8 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             onTextEditor={setTextEditor}
             onOpenCatalog={setInsertCatalog}
           />
-          <PencilCase
-            pages={
-              <>
-                <PagePanel />
-                <LayerPanel />
-              </>
-            }
-          />
+          <PencilCase pages={<PagesPanel context={context} />} />
+          <PinnedPages context={context} />
           <CanvasCorners />
           <FieldCard textEditor={textEditor} />
         </div>

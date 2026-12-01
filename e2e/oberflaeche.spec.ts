@@ -347,3 +347,64 @@ test.describe('Karte am Feld', () => {
     await expect(page.locator('.editor')).toHaveAttribute('data-selection', '0');
   });
 });
+
+test.describe('Thema Seiten', () => {
+  test.beforeEach(async ({ page }) => {
+    await signInFresh(page);
+  });
+
+  test('anheften: Ebenen bleiben sichtbar, während man ein Feld wählt', async ({ page }) => {
+    await openDocumentWithItems(page, 2);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Anheften' }).click();
+    await page.locator('.item').first().click();
+    const pinned = page.getByRole('complementary', { name: 'Seiten' });
+    await expect(pinned.getByRole('heading', { name: 'Ebenen' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('complementary', { name: 'Seiten' })).toBeVisible();
+    await page.getByRole('button', { name: 'Anheften' }).click();
+    await expect(page.getByRole('complementary', { name: 'Seiten' })).toHaveCount(0);
+  });
+
+  test('Seite hinzufügen im Seiten-Panel, Blättern unten rechts', async ({ page }) => {
+    await openNewDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Seite hinzufügen' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Vorige Seite' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 2');
+    await expect(page.getByRole('button', { name: 'Vorige Seite' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Nächste Seite' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
+  });
+
+  test('Blatt-Einstellungen sind im Seiten-Panel erreichbar', async ({ page }) => {
+    await openNewDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    const panel = page.getByRole('dialog', { name: 'Seiten' });
+    await expect(panel.getByText('A4 · Hochformat')).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'Blatt neu würfeln' })).toBeVisible();
+    await panel.getByRole('button', { name: 'Seiteneinrichtung …' }).click();
+    await expect(page.getByRole('dialog', { name: 'Seiteneinrichtung' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page
+      .getByRole('dialog', { name: 'Seiten' })
+      .getByRole('button', { name: 'Seitenrahmen …' })
+      .click();
+    await expect(page.getByRole('dialog', { name: 'Seitenrahmen' })).toBeVisible();
+  });
+});

@@ -16,6 +16,7 @@ import {
   parseExpression,
   printExpression,
   refsOf,
+  varsOf,
   type Expr,
 } from './expression.js';
 import { formatValue, toPrintedUnit } from './format.js';
@@ -50,6 +51,8 @@ function usedVars(template: WordProblemTemplate): string[] {
 interface VarPlan {
   name: string;
   format: ValueFormat;
+  /** Feste Auswahl (gespeicherte Einheit), sonst min/max/step. */
+  values?: number[];
   /** Kleinster/größter Wert und Schritt in gespeicherter Einheit. */
   min: number;
   max: number;
@@ -61,10 +64,16 @@ function planVars(template: WordProblemTemplate, config: WordProblemConfig): Var
   return usedVars(template).map((name) => {
     const spec = template.vars[name] ?? {};
     const format = spec.format ?? 'number';
+    const scale = format === 'euro' ? 100 : 1;
+    if (spec.values) {
+      const values = spec.values
+        .filter((value) => format === 'time' || value <= config.range.max)
+        .map((value) => Math.round(value * scale * 1e6) / 1e6);
+      return { name, format, values, min: 0, max: 0, step: 1 };
+    }
     if (format === 'time') {
       return { name, format, min: spec.min ?? 480, max: spec.max ?? 1080, step: spec.step ?? 5 };
     }
-    const scale = format === 'euro' ? 100 : 1;
     const defaultStep =
       format === 'euro'
         ? [100, 10, 1][decimals]!
@@ -81,6 +90,7 @@ function planVars(template: WordProblemTemplate, config: WordProblemConfig): Var
 }
 
 function drawValue(plan: VarPlan, rng: Rng): number | null {
+  if (plan.values) return plan.values.length > 0 ? rng.pick(plan.values) : null;
   const first = Math.ceil(plan.min / plan.step - 1e-9);
   const last = Math.floor(plan.max / plan.step + 1e-9);
   if (last < first) return null;
@@ -106,12 +116,16 @@ function tryDraw(
   varFormats: Record<string, ValueFormat>,
   resultFormats: ValueFormat[],
   rng: Rng,
+  decimalSteps: readonly boolean[],
 ): DrawnProblem | null {
   const decimals = decimalsOf(config);
+  // Mit Platzhaltern wird gewürfelt: dann keine „1 Murmeln“ und kein Ergebnis 0.
+  const drawn = plans.length > 0;
   const vars: Record<string, number> = {};
   for (const plan of plans) {
     const value = drawValue(plan, rng);
     if (value === null || !fitsDecimals(value, plan.format, decimals)) return null;
+    if (drawn && plan.format === 'number' && value === 1) return null;
     vars[plan.name] = value;
   }
   const results: number[] = [];
@@ -120,7 +134,10 @@ function tryDraw(
     const value = Number(raw.toFixed(6));
     const format = resultFormats[index]!;
     if (!Number.isFinite(value) || value < 0) return null;
-    if (!fitsDecimals(value, format, decimals)) return null;
+    if (drawn && (value === 0 || (format === 'number' && value === 1))) return null;
+    // Zahlen ohne Kommafähiges in der Rechnung bleiben ganz (Division geht auf).
+    const places = format === 'number' && !decimalSteps[index] ? 0 : decimals;
+    if (!fitsDecimals(value, format, places)) return null;
     if (format === 'time' ? value >= 1440 : toPrintedUnit(value, format) > config.range.max)
       return null;
     results.push(value);
@@ -140,8 +157,19 @@ export function drawProblem(
   const varFormats = Object.fromEntries(plans.map((plan) => [plan.name, plan.format]));
   const resultFormats: ValueFormat[] = [];
   for (const expr of exprs) resultFormats.push(formatOf(expr, varFormats, resultFormats));
+  // Darf ein Schritt Kommazahlen ergeben? Nur mit kommafähigem Platzhalter, Kommazahl
+  // in der Rechnung oder Bezug auf einen solchen Schritt.
+  const decimalSteps: boolean[] = [];
+  for (const [index, expr] of exprs.entries()) {
+    const fromVars = varsOf(expr).some((name) => template.vars[name]?.decimal === true);
+    const fromLiterals = /\d[.,]\d/u.test(template.calcs[index]!);
+    const fromRefs = refsOf(expr).some(
+      (ref) => decimalSteps[(ref === 'last' ? index : ref) - 1] === true,
+    );
+    decimalSteps.push(fromVars || fromLiterals || fromRefs);
+  }
   return attempt(
-    () => tryDraw(template, config, plans, exprs, varFormats, resultFormats, rng),
+    () => tryDraw(template, config, plans, exprs, varFormats, resultFormats, rng, decimalSteps),
     'Mit diesen Vorgaben lässt sich keine Textaufgabe bilden',
     attempts,
   );

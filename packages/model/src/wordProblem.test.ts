@@ -56,3 +56,24 @@ describe('Bild als Lösung: Mischung', () => {
     expect(solutionImageItemSchema.safeParse({ ...base, correctAssetId: '' }).success).toBe(true);
   });
 });
+
+describe('Bild als Lösung ohne Bild', () => {
+  it('lässt sich speichern (keine fehlende Referenz)', async () => {
+    const { createDocument } = await import('./factory.js');
+    const { checkReferences } = await import('./validate.js');
+    const document_ = createDocument({ seed: 1, now: new Date(0) });
+    document_.pages[0]!.items.push({
+      id: 'it-si',
+      type: 'solutionImage',
+      x: 0,
+      y: 0,
+      width: 80,
+      height: 40,
+      rotation: 0,
+      locked: false,
+      correctAssetId: '',
+      distractorAssetIds: [],
+    } as never);
+    expect(checkReferences(document_)).toEqual([]);
+  });
+});

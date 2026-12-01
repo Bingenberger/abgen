@@ -49,6 +49,16 @@ test.describe('Textaufgabe', () => {
     await expect(panel.getByRole('alert')).toHaveCount(0);
     await expect(page.locator('.item-task .ab-wordproblem-text')).toContainText('Ali hat');
     await expect(page.locator('.item-task .ab-wordproblem-text')).toContainText('Murmeln.');
+
+    // Schrittweite je Platzhalter: nur glatte Fünfer.
+    const step = panel.getByRole('textbox', { name: '{a} Schritt', exact: true });
+    await step.fill('5');
+    await step.blur();
+    for (let roll = 0; roll < 4; roll += 1) {
+      const text = await page.locator('.item-task .ab-wordproblem-text').innerText();
+      expect(Number(/\d+/u.exec(text)![0]) % 5, text).toBe(0);
+      await panel.getByRole('button', { name: 'Neu würfeln' }).click();
+    }
   });
 
   test('Anzeige: Zeichenplatz an, Rechenkaro aus', async ({ page }) => {
@@ -84,6 +94,9 @@ test('Bild als Lösung: Kachel einfügen, Bild holen, richtiges Bild steht im Fe
   const field = page.locator('.item .ab-solution-image');
   await expect(field).toBeVisible();
   await expect(field.locator('.ab-editor-hint')).toContainText('Bild wählen');
+  // Ohne Bild bleibt das Blatt speicherbar.
+  await page.keyboard.press('ControlOrMeta+s');
+  await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
 
   const panel = await settingsTab(page, 'Feld');
   await panel.getByRole('button', { name: 'Bild holen …' }).click();
@@ -101,4 +114,16 @@ test('Bild als Lösung: Kachel einfügen, Bild holen, richtiges Bild steht im Fe
   );
   await expect(field.locator('img')).toHaveCount(1);
   await expect(page.locator('.item-image')).toHaveCount(0);
+});
+
+test('Textaufgabe mit drei Schritten, Zeichenplatz und Rechenkaro passt ins Feld', async ({
+  page,
+}) => {
+  await signInWithDocument(page);
+  await insertExercise(page, 'wordProblem');
+  const panel = await settingsTab(page, 'Feld');
+  await panel.getByRole('combobox', { name: 'Vorlage' }).selectOption('raetsel-wiese');
+  await panel.getByRole('checkbox', { name: 'Platz für eine Zeichnung' }).check();
+  await expect(page.locator('.item-task .ab-wordproblem-label')).toHaveCount(5);
+  expect(await fieldOverflow(page)).toEqual([]);
 });

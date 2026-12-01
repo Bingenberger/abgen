@@ -55,35 +55,36 @@ describe('Mitgelieferte Vorlagen', () => {
 
   it('erfüllen über viele Würfe alle Bedingungen', () => {
     for (const template of WORD_PROBLEM_TEMPLATES) {
-      const decimals =
-        template.id.includes('cent') || Object.values(template.vars).some((v) => v.decimal) ? 2 : 0;
-      const max = [20, 100, 1000].find((candidate) => {
-        try {
-          drawProblem(
-            template,
-            config({ range: { min: 0, max: candidate }, decimals }),
-            createRng('probe', template.id),
-          );
-          return true;
-        } catch {
-          return false;
-        }
-      });
-      expect(max, `${template.id} ist in keinem Zahlenraum lösbar`).toBeDefined();
-      for (let seed = 0; seed < 300; seed += 1) {
-        const drawn = drawProblem(
-          template,
-          config({ range: { min: 0, max: max! }, decimals }),
-          createRng(template.id, seed),
-        );
-        drawn.results.forEach((value, index) => {
-          const format = drawn.resultFormats[index]!;
-          expect(value, template.id).toBeGreaterThanOrEqual(0);
-          expect(Number.isFinite(value), template.id).toBe(true);
-          expect(decimalsOk(value, format, decimals), `${template.id}: ${value}`).toBe(true);
-          if (format === 'time') expect(value).toBeLessThan(1440);
-          else expect(toPrintedUnit(value, format), template.id).toBeLessThanOrEqual(max!);
+      for (const decimals of [0, 2] as const) {
+        if (decimals === 0 && template.id.includes('cent')) continue;
+        const max = [20, 100, 1000].find((candidate) => {
+          try {
+            drawProblem(
+              template,
+              config({ range: { min: 0, max: candidate }, decimals }),
+              createRng('probe', template.id),
+            );
+            return true;
+          } catch {
+            return false;
+          }
         });
+        expect(max, `${template.id} ist in keinem Zahlenraum lösbar`).toBeDefined();
+        for (let seed = 0; seed < 300; seed += 1) {
+          const drawn = drawProblem(
+            template,
+            config({ range: { min: 0, max: max! }, decimals }),
+            createRng(template.id, seed),
+          );
+          drawn.results.forEach((value, index) => {
+            const format = drawn.resultFormats[index]!;
+            expect(value, template.id).toBeGreaterThanOrEqual(0);
+            expect(Number.isFinite(value), template.id).toBe(true);
+            expect(decimalsOk(value, format, decimals), `${template.id}: ${value}`).toBe(true);
+            if (format === 'time') expect(value).toBeLessThan(1440);
+            else expect(toPrintedUnit(value, format), template.id).toBeLessThanOrEqual(max!);
+          });
+        }
       }
     }
   });
@@ -260,5 +261,70 @@ describe('Eigene Texte prüfen', () => {
     const result = generateTask(document_, item);
     expect(result.cells).toEqual([]);
     expect(result.warnings.some((w) => w.path === 'custom.calcs.0')).toBe(true);
+  });
+});
+
+describe('Sinnvolle Zahlen (Prüfung)', () => {
+  const draws = (id: string, patch: Partial<WordProblemConfig>, count = 200) =>
+    Array.from({ length: count }, (_, seed) =>
+      drawProblem(templateById(id)!, config(patch), createRng('plausibel', id, seed)),
+    );
+
+  it('Division geht auch mit Kommastellen auf, wenn nichts Kommafähiges vorkommt', () => {
+    for (const id of ['sach-tische', 'sach-kekse', 'raetsel-haelfte', 'raetsel-verdoppeln'])
+      for (const drawn of draws(id, { decimals: 1 }))
+        for (const value of drawn.results) expect(Number.isInteger(value), id).toBe(true);
+  });
+
+  it('bleibt bei Kindern, Büchern und Preisen im Alltag', () => {
+    const big = { range: { min: 0, max: 1000 } };
+    for (const id of [
+      'sach-bus',
+      'sach-turnhalle',
+      'sach-buecher',
+      'sach-kekse',
+      'sach-tische',
+      'sach-sticker',
+    ])
+      for (const drawn of draws(id, big, 100))
+        for (const value of Object.values(drawn.vars)) expect(value, id).toBeLessThanOrEqual(100);
+    for (const id of [
+      'geld-buch',
+      'geld-vergleich',
+      'geld-rueckgeld',
+      'geld-sparen',
+      'geld-taschengeld',
+    ])
+      for (const drawn of draws(id, big, 100))
+        for (const value of Object.values(drawn.vars)) expect(value, id).toBeLessThanOrEqual(10000);
+    const paid = new Set(draws('geld-rueckgeld', big, 200).map((drawn) => drawn.vars.b));
+    for (const value of paid) expect([500, 1000, 2000, 5000]).toContain(value);
+  });
+
+  it('hat weder „1 Murmeln“ noch Ergebnis 0', () => {
+    for (const template of WORD_PROBLEM_TEMPLATES)
+      for (const max of [20, 100, 1000]) {
+        let drawn;
+        try {
+          drawn = draws(template.id, { range: { min: 0, max } }, 60);
+        } catch {
+          continue;
+        }
+        for (const problem of drawn) {
+          for (const [name, value] of Object.entries(problem.vars))
+            if (problem.varFormats[name] === 'number')
+              expect(value, `${template.id} {${name}}`).not.toBe(1);
+          problem.results.forEach((value, index) => {
+            expect(value, `${template.id} Ergebnis ${index + 1}`).not.toBe(0);
+            if (problem.resultFormats[index] === 'number')
+              expect(value, `${template.id} Ergebnis ${index + 1}`).not.toBe(1);
+          });
+        }
+      }
+  });
+
+  it('Eierkartons haben 6 oder 10 Plätze', () => {
+    const sizes = new Set(draws('sach-eier', {}).map((drawn) => drawn.vars.a));
+    expect([...sizes].sort((a, b) => a! - b!)).toEqual([6, 10]);
   });
 });

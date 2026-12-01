@@ -132,6 +132,9 @@ function VarFields({
         delete (next as Record<string, unknown>)[key];
     onChange({ ...template, vars: { ...template.vars, [name]: next } });
   };
+  // Euro-Schritte stehen in Cent im Modell, angezeigt in Euro.
+  const scale = format === 'euro' ? 100 : 1;
+  const fine = format === 'euro' || spec.decimal === true;
   const unitProps: { unit?: string } =
     format === 'euro' ? { unit: '€' } : format === 'duration' ? { unit: 'min' } : {};
   return (
@@ -165,7 +168,7 @@ function VarFields({
           <NumberField
             label={`{${name}} von`}
             {...unitProps}
-            step={1}
+            step={fine ? 0.1 : 1}
             min={0}
             max={100000}
             value={spec.min ?? null}
@@ -174,7 +177,7 @@ function VarFields({
           <NumberField
             label={`{${name}} bis`}
             {...unitProps}
-            step={1}
+            step={fine ? 0.1 : 1}
             min={0}
             max={100000}
             value={spec.max ?? null}
@@ -182,6 +185,17 @@ function VarFields({
           />
         </div>
       )}
+      <NumberField
+        label={`{${name}} Schritt`}
+        {...(format === 'number' ? {} : { unit: format === 'euro' ? '€' : 'min' })}
+        step={fine ? 0.05 : 1}
+        min={0}
+        max={10000}
+        value={spec.step === undefined ? null : spec.step / scale}
+        onChange={(step) =>
+          set({ step: step && step > 0 ? Math.round(step * scale * 1000) / 1000 : undefined })
+        }
+      />
       {format === 'number' ? (
         <Checkbox
           label={`{${name}} mit Komma`}

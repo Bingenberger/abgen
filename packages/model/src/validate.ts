@@ -86,7 +86,8 @@ export function checkReferences(doc: WorksheetDocument): ValidationProblem[] {
       };
       if (item.type === 'image') requireAsset(item.assetId, `${base}.assetId`);
       if (item.type === 'solutionImage') {
-        requireAsset(item.correctAssetId, `${base}.correctAssetId`);
+        // Leer = noch kein Bild gewählt (frisch eingefügt); das ist kein Fehler.
+        if (item.correctAssetId !== '') requireAsset(item.correctAssetId, `${base}.correctAssetId`);
         item.distractorAssetIds.forEach((assetId, i) =>
           requireAsset(assetId, `${base}.distractorAssetIds[${i}]`),
         );

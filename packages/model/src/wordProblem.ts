@@ -21,6 +21,8 @@ export const wordProblemVarSchema = z.object({
   format: z.enum(VALUE_FORMATS).optional(),
   /** Zahl-Platzhalter darf Kommawerte bekommen. */
   decimal: z.boolean().optional(),
+  /** Nur diese Werte (gedruckte Einheit, Euro in ganzen Euro), z. B. Scheine 5/10/20/50. */
+  values: z.array(z.number()).min(1).optional(),
 });
 export type WordProblemVar = z.infer<typeof wordProblemVarSchema>;
 

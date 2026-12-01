@@ -5,6 +5,25 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Oberfläche, Runde 2
+
+- **Lerngruppen statt Niveau:** Felder erscheinen für alle oder nur für ★ / ★★ / ★★★ (auch
+  mehrere). Beim Drucken bekommt jede genutzte Lerngruppe ein eigenes Blatt (Voreinstellung),
+  das Sternzeichen steht klein oben rechts im Rand statt an jedem Feld. Unten rechts lässt
+  sich die Ansicht auf eine Lerngruppe umschalten. Ältere Blätter werden übernommen
+  (Schemaversion 4).
+- **Seiten:** Reiter Seiten (Miniaturen mit Duplizieren, Verschieben, Hinweis, Löschen),
+  Ebenen und Blatt (Format, Hoch/Quer, Ränder schmal/normal/breit, Kopfzeile „Name / Datum“
+  an/aus, Seitenrahmen, Layoutlinien, Aufgaben neu würfeln).
+- **☰ Menü** mit zehn Einträgen; alles andere steht an seinem festen Platz (Kopfzeile,
+  Federmäppchen, Karte, Seiten, Ecken) und weiter im Rechtsklick-Menü und bei den
+  Tastenkürzeln. Der Zoomwert unten rechts stellt per Antippen 100 % ein.
+- **Alle Einstellungen** mit Reitern: Text · Effekte · Lage (andere Felder: Feld · Lage).
+  Schrift, Größe, Fett/Kursiv/Unterstrichen, Ausrichtung und Farbe kompakt für das ganze
+  Feld; Silbenfarben, Silbenbögen und Vokalpunkte als Schalter „Lesehilfen“; Effekte als
+  Kacheln mit Vorschau, darunter die aktiven Effekte in ihrer Reihenfolge.
+- Behoben: Schrift und Schriftgröße fehlten bei neuen Textfeldern in den Einstellungen.
+
 ### Neue Oberfläche
 
 - Frische Farbwelt „Pastell-Bunt“ mit runder Schrift (Nunito, mitgeliefert) für alle Seiten.

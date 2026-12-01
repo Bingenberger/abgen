@@ -54,13 +54,15 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                 <dt>Federmäppchen unten</dt>
                 <dd>
                   Schreiben, Üben, Gestalten, Bilder: Felder einfügen (antippen oder aufs Blatt
-                  ziehen). Seiten: Seitenliste, Ebenen, Format, Rahmen, Hinweise.
+                  ziehen). Seiten: Miniaturen, Ebenen und unter „Blatt“ Format, Ränder, Kopfzeile
+                  „Name / Datum“ und Seitenrahmen.
                 </dd>
               </div>
               <div>
                 <dt>Karte am Feld</dt>
                 <dd>
-                  Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“.
+                  Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“ mit
+                  den Reitern Text, Effekte und Lage (andere Felder: Feld und Lage).
                 </dd>
               </div>
               <div>
@@ -70,6 +72,13 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
               <div>
                 <dt>Ecken unten</dt>
                 <dd>Links Einrasten, Raster, Layoutlinien; rechts Seiten blättern und Zoom.</dd>
+              </div>
+              <div>
+                <dt>Lerngruppen ★ / ★★ / ★★★</dt>
+                <dd>
+                  Unter „Lage → Erscheint für“ legst du fest, auf welchen Blättern ein Feld steht.
+                  Beim Drucken bekommt jede Lerngruppe ein eigenes Blatt.
+                </dd>
               </div>
             </dl>
           </section>

@@ -521,3 +521,12 @@ nicht springt), ☰ Menü mit allen Befehlsgruppen außer „Einfügen“ (`comm
 ein Test sichert, dass jeder Einfügen-Befehl im Federmäppchen oder Seiten-Panel steht).
 Ob „Alle Einstellungen“ offen bleibt und ob „Seiten“ angeheftet ist, merkt sich der Browser
 (`abgen.ui`). Ein Dunkelmodus existiert nicht (die Oberfläche war schon vorher nur hell).
+
+### E-Lerngruppen – Schema 4 (Dezember 2026)
+
+`differentiation` (ein Niveau je Feld) wird `levels: ('basic'|'standard'|'advanced')[]`;
+fehlt/leer heißt „auf allen Blättern“. Migration 3→4 in `migrateLevels.ts`. Gedruckt wird
+je Lerngruppe (`printSheets` mit `levels`, URL `niveau=alle`, `sterne=0`), das Kennzeichen
+steht als `.ab-level-badge` im Seitenrand. Das ☰-Menü (`commands/menu.ts`) nennt für jeden
+Befehl außerhalb des Menüs seinen sichtbaren Platz (`VISIBLE_ELSEWHERE`); ein Test sichert
+die Abdeckung.

@@ -41,6 +41,20 @@ describe('mergeEdges', () => {
     expect(merged[0]).toMatchObject({ x1: 3, y1: 0, x2: 3, y2: 15 });
   });
 
+  it('Kanten von Nachbarzellen, um eine Strichbreite versetzt, werden eins', () => {
+    // Zusammengelegte Tabellenrahmen: jede Zelle zeichnet ihre Hälfte nach innen versetzt.
+    expect(mergeEdges([edge(0, 9.85, 10, 9.85), edge(0, 10.15, 10, 10.15)])).toHaveLength(1);
+    // Ganzzahlige Pixel-Lagen: bis zu 1 px (0,26 mm) zusätzlicher Versatz.
+    expect(
+      mergeEdges([edge(59.76, 0, 59.76, 10, 0.26), edge(60.09, 0, 60.09, 10, 0.26)]),
+    ).toHaveLength(1);
+    // Beide Nachbarn gerundet: bis zu 2 px Versatz (Tabelle 3 Spalten, 113,4 px breit).
+    expect(
+      mergeEdges([edge(59.66, 0, 59.66, 10, 0.2646), edge(60.19, 0, 60.19, 10, 0.2646)]),
+    ).toHaveLength(1);
+    expect(mergeEdges([edge(0, 0, 10, 0), edge(0, 0.9, 10, 0.9)])).toHaveLength(2);
+  });
+
   it('die breitere Strichstärke gewinnt', () => {
     expect(mergeEdges([edge(0, 0, 10, 0, 0.25), edge(0, 0, 10, 0, 0.3)])[0]!.width).toBe(0.3);
   });

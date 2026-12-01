@@ -9,9 +9,15 @@ import {
   type CreateItemOptions,
   type ToolType,
 } from '../../state/factories.js';
+import { useEditorStore } from '../../state/editorStore.js';
 
 const previewDocument = createDocument({ seed: 4711, now: new Date(0) });
 previewDocument.styles.defaultFont = { family: 'andika' };
+/** Dieselbe Vorschau im handgezeichneten Stil, wenn das Blatt ihn nutzt. */
+const handDrawnPreview = {
+  ...previewDocument,
+  setup: { ...previewDocument.setup, handDrawn: true },
+};
 
 /**
  * Vorschau-Felder werden je Art nur einmal erzeugt (fester Seed) und für die
@@ -47,6 +53,7 @@ export function ExercisePreview({
   className?: string;
 }) {
   const item = useMemo(() => previewItem(type, options), [type, options]);
+  const handDrawn = useEditorStore((state) => state.document.setup.handDrawn);
   const pxWidth = (item.width * 96) / 25.4;
   const pxHeight = (item.height * 96) / 25.4;
   const scale = Math.min(width / pxWidth, height / pxHeight);
@@ -62,7 +69,11 @@ export function ExercisePreview({
       >
         <FieldContent
           item={item}
-          context={{ document: previewDocument, pageIndex: 0, mode: 'print' }}
+          context={{
+            document: handDrawn ? handDrawnPreview : previewDocument,
+            pageIndex: 0,
+            mode: 'print',
+          }}
         />
       </span>
     </span>

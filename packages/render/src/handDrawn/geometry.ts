@@ -51,6 +51,9 @@ export function seedFor(key: string, index: number): number {
  * liegen und sich überlappen oder berühren – aneinanderstoßende Kästchen
  * bekommen so nur eine krumme Linie statt zwei.
  */
+/** Ein CSS-Pixel in mm: `offset*`-Lagen sind auf ganze Pixel gerundet (bei Nachbarn bis 2 px). */
+const PIXEL = 25.4 / 96;
+
 export function mergeEdges(edges: Edge[], tolerance = 0.2): Edge[] {
   const result: Edge[] = [];
   const horizontal: Edge[] = [];
@@ -81,15 +84,18 @@ function mergeAxis(
   for (const edge of sorted) {
     const match = merged.find(
       (other) =>
-        Math.abs(other[across] - edge[across]) <= tolerance &&
-        edge[start] <= other[end] + tolerance &&
-        other[start] <= edge[end] + tolerance &&
+        Math.abs(other[across] - edge[across]) <=
+          Math.max(tolerance, (other.width + edge.width) / 2 + PIXEL * 1.5) &&
+        edge[start] <= other[end] + tolerance + edge.width &&
+        other[start] <= edge[end] + tolerance + edge.width &&
         (other.dash ?? '') === (edge.dash ?? ''),
     );
     if (!match) {
       merged.push({ ...edge });
       continue;
     }
+    // Zusammengelegte Rahmen: die gemeinsame Linie liegt in der Mitte.
+    if (match[across] !== edge[across]) match[across] = (match[across] + edge[across]) / 2;
     match[start] = Math.min(match[start], edge[start]);
     match[end] = Math.max(match[end], edge[end]);
     if (edge.width > match.width) {

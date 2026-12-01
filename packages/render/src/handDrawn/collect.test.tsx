@@ -149,6 +149,28 @@ describe('RoughOverlay', () => {
   });
 });
 
+describe('RoughOverlay und Schriften', () => {
+  it('zeichnet neu, wenn eine Schrift nachgeladen ist', async () => {
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { value: fonts, configurable: true });
+    const passes = () => performance.getEntriesByName('ab-rough').length;
+    const host = mount('');
+    act(() =>
+      createRoot(host).render(
+        <>
+          <div style={{ border: '1px solid black' }} />
+          <RoughOverlay enabled seedKey="schrift" />
+        </>,
+      ),
+    );
+    const before = passes();
+    fonts.dispatchEvent(new Event('loadingdone'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(passes()).toBe(before + 1);
+    Reflect.deleteProperty(document, 'fonts');
+  });
+});
+
 describe('roughSettled', () => {
   it('löst erst auf, wenn alle Durchgänge fertig sind', async () => {
     vi.useFakeTimers();

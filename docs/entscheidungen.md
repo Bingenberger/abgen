@@ -559,3 +559,20 @@ Selbstkontrolle nimmt nur die Zelle `result`.
 `solutionImage.correctAssetId` darf leer sein (frisch eingefügt); `reseed` ist optional und
 mischt die Bilder. Pfeilbild beidseitig: Rückwärts-Operator aus dem Vorwärts-Operator
 (`inverseOperator`), gleiche Rolle, Feldgröße bleibt.
+
+### E-Handgezeichnet – handgezeichneter Stil (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-01-handgezeichnet-design.md`. Gewählt: krumme Linien
+über die fertigen Felder legen (statt jede Feldart umzubauen oder einen SVG-Filter, den
+Chromium im PDF als Pixelbild druckt). `RoughOverlay` (`packages/render/src/handDrawn`) steht
+als letztes Kind im Feldkasten (`FieldContent`) und im Seitenrahmen; nach dem Layout sammelt
+er die CSS-Rahmen (Lage über die `offset*`-Kette, damit Zoom und Drehung nicht stören) und die
+SVG-Striche, blendet die Originale per `data-ab-rough` aus und zeichnet mit rough.js. Gerechnet
+wird in mm; Kanten auf derselben Linie (zusammengelegte Tabellenrahmen, gerundete Pixel-Lagen)
+werden eins. Ab 60 Umrissen im Feld (dichte Raster) feiner und einstrichig. Kreise zeichnet
+ein eigener Stützpunkt-Generator, weil die Schlussschlaufe von rough.js mit dem Radius wächst.
+Ausnahmen: `data-ab-straight` (Lineatur, `.ab-write-line`, QR, Formel) und `data-ab-exact`
+bzw. `.ab-solution-stroke` (Abgelesenes). Startwert aus Feld-ID und Linienindex – stabil.
+Neu gezeichnet wird bei Änderung im Feld, Größenänderung und nachgeladenen Schriften, nicht
+während der Textbearbeitung (`.is-editing`). Die Druckansicht setzt `data-print-ready` erst
+nach `document.fonts.ready` und `roughSettled()`. Rahmen aus Pseudo-Elementen bleiben glatt.

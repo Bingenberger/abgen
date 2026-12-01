@@ -79,8 +79,15 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
             schedule();
           })
         : null;
+    // Der Beobachter meldet sich gleich beim Start: nur echte Größenänderungen zählen.
+    let size = '';
+    const sizeOf = () => `${root.clientWidth}x${root.clientHeight}`;
     const resize =
-      typeof ResizeObserver === 'function' ? new ResizeObserver(() => schedule()) : null;
+      typeof ResizeObserver === 'function'
+        ? new ResizeObserver(() => {
+            if (sizeOf() !== size) schedule();
+          })
+        : null;
     const observe = () =>
       mutations?.observe(root, {
         subtree: true,
@@ -90,6 +97,7 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
         attributeFilter: WATCHED,
       });
     const run = () => {
+      size = sizeOf();
       mutations?.disconnect();
       pass(root, overlay, seedKey);
       mutations?.takeRecords();
@@ -112,7 +120,12 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
 
     run();
     resize?.observe(root);
+    // Nachgeladene Schriften verschieben Inhalte, ohne die Feldgröße zu ändern.
+    const fonts = (window.document as Document & { fonts?: EventTarget }).fonts;
+    const onFonts = () => schedule();
+    fonts?.addEventListener?.('loadingdone', onFonts);
     return () => {
+      fonts?.removeEventListener?.('loadingdone', onFonts);
       mutations?.disconnect();
       resize?.disconnect();
       if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);

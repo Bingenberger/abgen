@@ -1,125 +1,12 @@
 import { useState } from 'react';
-import {
-  TextTIcon,
-  ChatCircleIcon,
-  TextAlignLeftIcon,
-  GridFourIcon,
-  TableIcon,
-  ShapesIcon,
-  ImageIcon,
-  MathOperationsIcon,
-  MagnifyingGlassIcon,
-  ShuffleIcon,
-  TextUnderlineIcon,
-  CheckSquareIcon,
-  ScissorsIcon,
-  ChartBarIcon,
-  FunctionIcon,
-  QrCodeIcon,
-  ListNumbersIcon,
-  CaretRightIcon,
-} from '@phosphor-icons/react';
-import type { ReactElement } from 'react';
+import { MathOperationsIcon, MagnifyingGlassIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { insertItem } from '../state/actions.js';
+import { TOOLS, TOOL_MIME } from '../palette/palette.js';
 import { TASK_KINDS, type CreateItemOptions, type ToolType } from '../state/factories.js';
 import { FieldCatalog, type CatalogType } from './choices/FieldCatalog.js';
 import { SHAPE_KINDS, GRID_DISPLAYS } from './choices/catalog.js';
 import { ImageUploadDialog } from './ImageUploadDialog.js';
 import { insertUploadedImages } from '../state/imageImport.js';
-
-export const TOOL_MIME = 'application/x-abgen-tool';
-
-interface Tool {
-  type: ToolType;
-  label: string;
-  hint: string;
-  icon: ReactElement;
-}
-
-const TOOLS: Tool[] = [
-  { type: 'text', label: 'Text', hint: 'Textfeld mit Formatierung', icon: <TextTIcon /> },
-  {
-    type: 'bubble',
-    label: 'Sprechblase',
-    hint: 'Sprechblase oder Gedankenwolke',
-    icon: <ChatCircleIcon />,
-  },
-  {
-    type: 'linedText',
-    label: 'Lineatur',
-    hint: 'Schreiblineatur Klasse 1–4',
-    icon: <TextAlignLeftIcon />,
-  },
-  {
-    type: 'grid',
-    label: 'Karofeld',
-    hint: 'Kästchen, Punkte, Kreise, isometrisch',
-    icon: <GridFourIcon />,
-  },
-  { type: 'table', label: 'Tabelle', hint: 'Tabelle mit Rahmen je Linie', icon: <TableIcon /> },
-  {
-    type: 'shape',
-    label: 'Form',
-    hint: 'Linie, Pfeil, Rechteck, Kreis, Stern …',
-    icon: <ShapesIcon />,
-  },
-  {
-    type: 'image',
-    label: 'Bild',
-    hint: 'Bild hochladen (PNG, JPG, SVG, WebP)',
-    icon: <ImageIcon />,
-  },
-  {
-    type: 'task',
-    label: 'Aufgabe',
-    hint: 'Rechenpäckchen, Zahlenmauer, Zahlenhaus',
-    icon: <MathOperationsIcon />,
-  },
-  {
-    type: 'wordSearch',
-    label: 'Wortsuche',
-    hint: 'Wortsuchrätsel mit eigener Wortliste',
-    icon: <MagnifyingGlassIcon />,
-  },
-  {
-    type: 'letterCloud',
-    label: 'Schüttelwort',
-    hint: 'Buchstaben verteilt in Motiv oder Reihe',
-    icon: <ShuffleIcon />,
-  },
-  {
-    type: 'solutionText',
-    label: 'Textlösung',
-    hint: 'Lösungswort auf dem Lösungsblatt',
-    icon: <TextUnderlineIcon />,
-  },
-  {
-    type: 'selfCheck',
-    label: 'Selbstkontrolle',
-    hint: 'Lösungen mit Ablenkern zum Abhaken',
-    icon: <CheckSquareIcon />,
-  },
-  {
-    type: 'pictogram',
-    label: 'Piktogramm',
-    hint: 'Symbol für den Arbeitsauftrag',
-    icon: <ScissorsIcon />,
-  },
-  { type: 'chart', label: 'Diagramm', hint: 'Säulen, Balken oder Kreis', icon: <ChartBarIcon /> },
-  {
-    type: 'formula',
-    label: 'Formel',
-    hint: 'Bruch, Potenz, Wurzel (AsciiMath)',
-    icon: <FunctionIcon />,
-  },
-  { type: 'qr', label: 'QR-Code', hint: 'QR-Code zu einer Adresse', icon: <QrCodeIcon /> },
-  {
-    type: 'numbering',
-    label: 'Nummer',
-    hint: 'Aufgabennummer, fortlaufend',
-    icon: <ListNumbersIcon />,
-  },
-];
 
 /**
  * Werkzeugleiste: Felder per Klick in die Blattmitte oder per Drag & Drop an

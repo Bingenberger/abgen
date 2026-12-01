@@ -21,7 +21,7 @@ import { insertItem, selectionBounds } from '../state/actions.js';
 import { useImageEditStore } from '../state/imageEditStore.js';
 import { useImageImportStore } from '../state/imageImport.js';
 import { assetUrl } from '../api/assets.js';
-import { TOOL_MIME } from './Toolbar.js';
+import { TOOL_MIME } from '../palette/palette.js';
 import type { CreateItemOptions, ToolType } from '../state/factories.js';
 import { useCanvasInteraction } from '../hooks/useCanvasInteraction.js';
 import { usePinchZoom } from '../hooks/usePinchZoom.js';

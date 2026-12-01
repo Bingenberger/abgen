@@ -27,13 +27,12 @@ function taskItem(overrides: Partial<TaskItem> = {}): TaskItem {
 describe('Aufgaben erzeugen (3.1)', () => {
   it('kennt die Generatoren dieser Phase', () => {
     // Phase 3: drei Arten, Phase 6: vierzehn, Phase 8: vierzehn weitere.
-    expect(AVAILABLE_KINDS).toHaveLength(31);
+    expect(AVAILABLE_KINDS).toHaveLength(32);
     expect(AVAILABLE_KINDS.slice(0, 3)).toEqual(['operations', 'numberWall', 'numberHouse']);
     expect(hasGenerator('numberWall')).toBe(true);
     expect(hasGenerator('clock')).toBe(true);
     expect(hasGenerator('magicSquare')).toBe(true);
-    // Textaufgaben bleiben offen (Anhang D).
-    expect(hasGenerator('wordProblem')).toBe(false);
+    expect(hasGenerator('wordProblem')).toBe(true);
   });
 
   it('ist für dasselbe Dokument reproduzierbar', () => {

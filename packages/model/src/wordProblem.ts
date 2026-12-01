@@ -33,7 +33,10 @@ export const wordProblemTemplateSchema = z.object({
   calcs: z.array(z.string()).min(1).max(9),
   answer: z.string(),
   vars: z
-    .record(z.string().regex(/^[a-f]$/u, { error: 'Platzhalter heißen a bis f' }), wordProblemVarSchema)
+    .record(
+      z.string().regex(/^[a-f]$/u, { error: 'Platzhalter heißen a bis f' }),
+      wordProblemVarSchema,
+    )
     .default({}),
 });
 export type WordProblemTemplate = z.infer<typeof wordProblemTemplateSchema>;

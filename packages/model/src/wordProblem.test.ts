@@ -19,7 +19,9 @@ describe('Textaufgabe: Vorlagenform', () => {
   });
 
   it('lehnt unbekannte Platzhalter und fehlende Rechnungen ab', () => {
-    expect(wordProblemTemplateSchema.safeParse({ ...template, vars: { g: {} } }).success).toBe(false);
+    expect(wordProblemTemplateSchema.safeParse({ ...template, vars: { g: {} } }).success).toBe(
+      false,
+    );
     expect(wordProblemTemplateSchema.safeParse({ ...template, calcs: [] }).success).toBe(false);
   });
 

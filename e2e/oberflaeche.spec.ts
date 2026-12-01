@@ -465,3 +465,42 @@ test.describe('Prüfen', () => {
     await expect(page.getByRole('dialog', { name: /Silbentrennung/ })).toBeVisible();
   });
 });
+
+test.describe('Übersicht und weitere Seiten', () => {
+  test('Übersicht ohne großes Banner, Aktionen im Kopf', async ({ page }) => {
+    await signIn(page);
+    await expect(page.locator('.workspace-intro')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Neues Arbeitsblatt' }).first()).toHaveCSS(
+      'background-color',
+      'rgb(239, 111, 108)',
+    );
+    await expect(page.locator('.app-header .logo')).toHaveText('abgen');
+  });
+
+  test('keine alten Oberflächenreste im Stylesheet', async ({ page }) => {
+    await signIn(page);
+    const selectors = await page.evaluate(() =>
+      [...document.styleSheets].flatMap((sheet) => {
+        try {
+          return [...sheet.cssRules].map((rule) => (rule as CSSStyleRule).selectorText ?? '');
+        } catch {
+          return [];
+        }
+      }),
+    );
+    for (const old of [
+      '.menubar',
+      '.tool-list',
+      '.mobile-panel-tabs',
+      '.workspace-intro',
+      '.canvas-controls',
+      '.panel-left',
+      '.editor-top',
+    ])
+      expect(
+        selectors.some((selector) => selector.includes(old)),
+        old,
+      ).toBe(false);
+  });
+});

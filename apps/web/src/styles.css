@@ -90,16 +90,6 @@ button[aria-current='true'] {
   min-height: 0;
 }
 
-.editor-top {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.35rem 0.75rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
 .document-title input {
   min-height: var(--touch-target);
   min-width: 16rem;
@@ -121,58 +111,6 @@ button[aria-current='true'] {
 
 /* --- Menüleiste --- */
 
-.menubar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex: 1;
-  flex-wrap: wrap;
-}
-
-.menubar nav {
-  display: flex;
-  gap: 0.15rem;
-}
-
-.menu {
-  position: relative;
-}
-
-.menu > summary {
-  list-style: none;
-  min-height: var(--touch-target);
-  display: flex;
-  align-items: center;
-  padding: 0 0.7rem;
-  border-radius: 6px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.menu > summary:hover,
-.menu[open] > summary {
-  background: var(--surface-muted);
-}
-
-.menu-items {
-  position: absolute;
-  z-index: 20;
-  top: 100%;
-  left: 0;
-  min-width: 17rem;
-  display: grid;
-  padding: 0.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
-}
-
-.menu-items button,
 .context-menu button {
   display: flex;
   justify-content: space-between;
@@ -185,12 +123,10 @@ button[aria-current='true'] {
   text-align: left;
 }
 
-.menu-items button:hover:not([disabled]),
 .context-menu button:hover:not([disabled]) {
   background: var(--surface-muted);
 }
 
-.menu-items button[disabled],
 .context-menu button[disabled] {
   opacity: 0.45;
   cursor: default;
@@ -201,18 +137,6 @@ kbd {
   font-size: 0.8em;
   color: var(--text-muted);
   white-space: nowrap;
-}
-
-.menubar-status {
-  display: flex;
-  gap: 0.75rem;
-  margin-left: auto;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.menubar-status .dirty {
-  color: var(--accent);
 }
 
 /* --- Kontextmenü --- */
@@ -230,18 +154,6 @@ kbd {
 }
 
 /* --- Seitenliste, Ebenen, Layoutlinien --- */
-
-.panel h2 {
-  margin: 1.2rem 0 0.5rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-.panel h2:first-child {
-  margin-top: 0;
-}
 
 .page-list,
 .layer-list,
@@ -727,12 +639,6 @@ kbd {
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
 
-  .panel-left,
-  .panel-right {
-    border: none;
-    border-bottom: 1px solid var(--border);
-  }
-
   .font-row {
     grid-template-columns: 1fr;
   }
@@ -922,34 +828,6 @@ button.link {
 }
 
 /* --- Werkzeugleiste (Phase 2) --- */
-
-.toolbar h2 {
-  margin-top: 0;
-}
-
-.tool-list {
-  list-style: none;
-  margin: 0 0 0.75rem;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.35rem;
-}
-
-.tool {
-  width: 100%;
-  min-height: 3.4rem;
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  padding: 0.35rem 0.2rem;
-  font-size: 0.75rem;
-  cursor: grab;
-}
-
-.tool:active {
-  cursor: grabbing;
-}
 
 /* --- Felder im Editor --- */
 

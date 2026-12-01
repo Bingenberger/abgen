@@ -114,19 +114,6 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
 
   return (
     <main className="documents">
-      <div className="workspace-intro">
-        <span className="eyebrow">DEIN ARBEITSBEREICH</span>
-        <h2>
-          Gute Ideen werden
-          <br />
-          gute Arbeitsblätter.
-        </h2>
-        <p>Gestalte Lernmaterial, das zu deiner Klasse passt.</p>
-        <span className="intro-art" aria-hidden="true">
-          <FileTextIcon weight="duotone" />
-          <span className="intro-spark">✦</span>
-        </span>
-      </div>
       <div className="documents-head">
         <div className="documents-heading">
           <h2>Meine Arbeitsblätter</h2>

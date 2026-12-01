@@ -13,6 +13,7 @@ import type { CommandContext } from '../../commands/commands.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { CollabMenu } from './CollabMenu.js';
 import { MainMenu } from './MainMenu.js';
+import { Logo } from '../Logo.js';
 
 export type SaveState = 'gespeichert' | 'ungespeichert' | 'speichert' | 'fehler';
 
@@ -32,15 +33,6 @@ export interface EditorHeaderProps {
   /** Platz für „Prüfen“ (Rechtschreibung im ganzen Blatt). */
   check?: ReactNode;
   documentId: string | null;
-}
-
-/** Abgen-Schriftzug: „ab“ in Koralle, „gen“ in Mint. */
-export function Logo() {
-  return (
-    <span className="logo" aria-hidden="true">
-      ab<b>gen</b>
-    </span>
-  );
 }
 
 /** Eine einzige Kopfzeile für den Editor (ersetzt App-Kopf, Titelzeile und Menüleiste). */

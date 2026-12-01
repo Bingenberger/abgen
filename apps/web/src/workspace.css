@@ -143,25 +143,10 @@ textarea {
   align-items: center;
   flex-shrink: 0;
 }
-.brand-mark {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: var(--accent);
-  border-radius: 13px 13px 5px 13px;
-}
 .app-header h1 {
   font-size: 16px;
   letter-spacing: -0.5px;
   font-weight: 720;
-}
-.brand-caption {
-  display: block;
-  color: var(--text-muted);
-  font-size: 11px;
-  margin-top: 1px;
 }
 .app-header nav {
   gap: 6px;
@@ -220,46 +205,6 @@ textarea {
   width: 100%;
   flex: 1;
   padding: 34px max(32px, calc((100vw - 1260px) / 2));
-}
-.workspace-intro {
-  position: relative;
-  overflow: hidden;
-  padding: 31px 36px;
-  background: var(--surface-muted);
-  border: 1px solid #e0e8dc;
-  border-radius: 18px;
-  margin-bottom: 34px;
-}
-.workspace-intro h2 {
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 650;
-  letter-spacing: -1.4px;
-  line-height: 1.17;
-  margin: 10px 0 12px;
-}
-.workspace-intro p {
-  margin: 0;
-  color: #607461;
-  font-size: 13px;
-}
-.intro-art {
-  position: absolute;
-  right: 9%;
-  top: 23px;
-  transform: rotate(-12deg);
-  color: #6a9779;
-}
-.intro-art > svg {
-  width: 160px;
-  height: 160px;
-  stroke-width: 1px;
-}
-.intro-spark {
-  position: absolute;
-  top: 6px;
-  right: -30px;
-  font-size: 45px;
-  color: #bd944f;
 }
 .documents-head {
   gap: 10px;
@@ -431,10 +376,7 @@ textarea {
   border-radius: 14px;
 }
 /* The editor has independently scrolling panels and a stable canvas. */
-.editor-top {
-  gap: 8px;
-  padding: 12px 20px 0;
-}
+
 .document-title {
   flex: 1;
   min-width: 0;
@@ -451,14 +393,6 @@ textarea {
 .document-title input:hover {
   background: var(--bg);
 }
-.editor-quick-actions {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.editor-quick-actions > button {
-  font-size: 12px;
-}
 .action-divider {
   display: inline-block;
   height: 22px;
@@ -467,78 +401,10 @@ textarea {
   margin-inline: 5px;
   flex-shrink: 0;
 }
-.menubar {
-  flex: 1 0 100%;
-  min-width: 0;
-  gap: 4px;
-  border-top: 1px solid var(--surface-muted);
-  margin-top: 5px;
-}
-.menu > summary {
-  min-height: 40px;
-  font-size: 12px;
-  gap: 6px;
-  padding-inline: 10px;
-}
-.menu-items {
-  border-radius: 12px;
-  padding: 6px;
-  box-shadow: 0 12px 40px #24382e20;
-  max-height: min(65vh, 620px);
-  overflow: auto;
-}
-.menu-items button {
-  font-size: 12px;
-  min-height: 38px;
-}
-.menubar-status {
-  gap: 14px;
-  align-items: center;
-  font-size: 10px;
-  padding-right: 4px;
-}
-.menubar-status > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.menubar-status .saved {
-  color: var(--accent);
-}
-.menubar-status .zoom-display {
-  display: none;
-}
 .editor-body {
   grid-template-columns: 238px minmax(0, 1fr) 280px;
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
-}
-.panel {
-  padding: 21px 16px;
-  overflow: auto;
-  background: var(--surface);
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
-}
-.panel-left {
-  border-right: 1px solid var(--border);
-}
-.panel-right {
-  border-left: 1px solid var(--border);
-}
-.panel h2 {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0.1px;
-  color: var(--text);
-  margin: 24px 0 12px;
-}
-.panel-description {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin: -6px 0 14px;
 }
 .tool-search {
   display: flex;
@@ -565,38 +431,6 @@ textarea {
   font: inherit;
   font-size: 11px;
 }
-.tool-list {
-  gap: 7px;
-}
-.tool {
-  min-height: 68px;
-  border-color: var(--border);
-  border-radius: 9px;
-  font-size: 10px;
-  padding: 9px 3px 7px;
-  gap: 5px;
-  background: #fff;
-  font-weight: 500;
-}
-.tool:hover:not(:disabled) {
-  color: var(--accent);
-  background: var(--surface-muted);
-  border-color: #b5d1bd;
-}
-.tool-icon {
-  display: flex;
-  color: #547a60;
-}
-.tool-icon svg {
-  width: 23px;
-  height: 23px;
-}
-.tool-list li:nth-child(4n + 2) .tool-icon {
-  color: #a5844e;
-}
-.tool-list li:nth-child(4n + 3) .tool-icon {
-  color: #6588a2;
-}
 .tool-options {
   border-block: 1px solid var(--border);
   padding: 10px 0;
@@ -611,18 +445,6 @@ textarea {
 }
 .tool-options .field {
   margin-top: 9px;
-}
-.tool-hint {
-  font-size: 10px;
-}
-.panel .field,
-.panel .number-field {
-  font-size: 11px;
-  margin-bottom: 10px;
-  gap: 5px;
-}
-.panel .hint {
-  font-size: 11px;
 }
 .properties fieldset {
   padding: 14px 12px 5px;
@@ -690,47 +512,6 @@ textarea {
   color: #8b9989;
   font-size: 13px;
 }
-.canvas-controls {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: none;
-}
-.canvas-controls > span {
-  position: absolute;
-  left: 0;
-  font-size: 11px;
-  color: #657564;
-  background: #ffffffeb;
-  padding: 8px 13px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.zoom-controls {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 2px;
-  background: #fffffff5;
-  box-shadow: 0 3px 12px #23382e0b;
-}
-.zoom-controls output {
-  min-width: 51px;
-  text-align: center;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.zoom-controls .icon-button {
-  min-width: 36px;
-  width: 36px;
-  min-height: 40px;
-}
 .collab-bar {
   padding: 5px 22px;
   min-height: 40px;
@@ -744,9 +525,6 @@ textarea {
   border-radius: 6px;
   padding: 5px 8px;
   font: inherit;
-}
-.mobile-panel-tabs {
-  display: none;
 }
 /* Dialogs share the same visual language as the workspace. */
 .help-dialog {
@@ -915,19 +693,6 @@ textarea {
   .editor-body {
     grid-template-columns: 210px minmax(0, 1fr) 250px;
   }
-  .panel {
-    padding: 16px 12px;
-  }
-  .panel-left {
-    border-bottom: 0;
-  }
-  .panel-right {
-    border-bottom: 0;
-  }
-  .menubar-status .snap-on,
-  .menubar-status .snap-off {
-    display: none;
-  }
   .login {
     gap: 35px;
   }
@@ -939,16 +704,8 @@ textarea {
     padding: 10px 14px;
     flex-wrap: wrap;
   }
-  .brand-caption {
-    display: none;
-  }
   .app-header h1 {
     font-size: 14px;
-  }
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
   }
   .app-header nav {
     order: 3;
@@ -966,24 +723,6 @@ textarea {
   .documents {
     padding: 22px 18px;
   }
-  .workspace-intro {
-    padding: 24px;
-    margin-bottom: 24px;
-  }
-  .intro-art {
-    right: 5%;
-    top: 47px;
-  }
-  .intro-art > svg {
-    width: 95px;
-    height: 95px;
-  }
-  .workspace-intro h2 {
-    max-width: 70%;
-  }
-  .workspace-intro p {
-    max-width: 70%;
-  }
   .documents-heading {
     flex-basis: 100%;
   }
@@ -994,38 +733,8 @@ textarea {
   .documents-head > button {
     flex: 1 1 40%;
   }
-  .editor-top {
-    padding: 8px 10px 0;
-  }
-  .editor-quick-actions {
-    gap: 0;
-  }
-  .editor-quick-actions > .icon-button {
-    display: none;
-  }
-  .editor-quick-actions .action-divider {
-    display: none;
-  }
-  .editor-quick-actions > button {
-    padding: 0 9px;
-    min-height: 40px;
-  }
   .document-title input {
     font-size: 13px;
-  }
-  .menubar {
-    overflow: visible;
-  }
-  .menubar nav {
-    flex-wrap: wrap;
-  }
-  .menu > summary {
-    padding-inline: 6px;
-    font-size: 11px;
-  }
-  .menubar-status {
-    margin-left: 0;
-    padding: 0 0 6px 7px;
   }
   .editor-body {
     display: flex;
@@ -1033,34 +742,6 @@ textarea {
   }
   .canvas-workspace {
     flex: 1;
-  }
-  .panel {
-    display: none;
-    flex: 1;
-  }
-  .mobile-panel-tabs {
-    display: flex;
-    background: #fff;
-    padding: 5px 10px;
-    gap: 5px;
-    border-bottom: 1px solid var(--border);
-  }
-  .mobile-panel-tabs button {
-    flex: 1;
-    padding-inline: 5px;
-    border-color: transparent;
-    font-size: 10px;
-  }
-  .editor[data-panel='tools'] .panel-left,
-  .editor[data-panel='properties'] .panel-right {
-    display: block;
-  }
-  .editor[data-panel='tools'] .canvas-workspace,
-  .editor[data-panel='properties'] .canvas-workspace {
-    display: none;
-  }
-  .tool-list {
-    grid-template-columns: repeat(3, 1fr);
   }
   .collab-bar {
     padding-inline: 12px;
@@ -1091,23 +772,8 @@ textarea {
   }
 }
 @media (max-width: 420px) {
-  .workspace-intro h2 {
-    font-size: 25px;
-  }
-  .intro-art {
-    right: 3%;
-    opacity: 0.6;
-  }
-  .intro-art > svg {
-    width: 75px;
-  }
   .document-grid {
     grid-template-columns: 1fr;
-  }
-  .editor-quick-actions > button {
-    font-size: 0;
-    width: 40px;
-    padding: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1145,46 +811,9 @@ textarea {
   border-radius: 8px;
   line-height: 1.8;
 }
-@media (max-width: 800px) {
-  .canvas-controls > span {
-    display: none;
-  }
-}
 
 /* Direct insertion gallery and visible field properties. */
-.tool {
-  position: relative;
-}
-.tool-caret {
-  position: absolute;
-  top: 9px;
-  right: 7px;
-  color: #8fa495;
-}
-.direct-matches {
-  display: grid;
-  gap: 5px;
-  margin-block: 16px;
-}
-.direct-matches h3 {
-  margin: 0 0 6px;
-  font-size: 11px;
-}
-.direct-matches button {
-  justify-content: flex-start;
-  padding: 9px;
-  min-height: 44px;
-  font-size: 11px;
-  text-align: left;
-}
-.direct-matches button > span {
-  display: flex;
-  color: var(--accent);
-}
-.direct-matches svg {
-  width: 20px;
-  height: 20px;
-}
+
 .catalog-dialog {
   max-width: 850px;
 }
@@ -2006,16 +1635,20 @@ textarea {
   padding: 0 16px 24px;
   scrollbar-width: thin;
 }
-/* Zoom weicht der offenen Seitenleiste aus. */
+/* Offene Seitenleiste: Federmäppchen mittig im freien Teil, Zoom darüber. */
+.editor:has(.settings-drawer) .pencil-case-root {
+  left: calc(50% - 161px);
+}
 .editor:has(.settings-drawer) .corner-right {
   right: 334px;
+  bottom: 92px;
 }
 
 /* ===== Neue Oberfläche: Karte am Feld ===== */
 .field-card {
   position: fixed;
   z-index: 35;
-  width: 216px;
+  width: 264px;
   max-height: calc(100vh - 150px);
   overflow: auto;
   display: grid;
@@ -2094,8 +1727,8 @@ textarea {
   padding-top: 0;
 }
 .card-tools .icon-button {
-  width: 36px;
-  height: 36px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   border-radius: 10px;
   border: 0;
   background: var(--surface-muted);
@@ -2258,4 +1891,21 @@ textarea {
 .spell-syllables {
   width: 100%;
   border-radius: 12px;
+}
+
+/* ===== Neue Oberfläche: App-Kopf ===== */
+.app-header {
+  background: var(--bg);
+}
+.app-header .brand {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+}
+.app-header .logo {
+  font-size: 26px;
+}
+.app-header nav button {
+  border-radius: var(--radius-pill);
+  font-weight: 700;
 }

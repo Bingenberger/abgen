@@ -1,12 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import {
-  BookOpenIcon,
-  FilesIcon,
-  TextAaIcon,
-  UsersIcon,
-  KeyIcon,
-  SignOutIcon,
-} from '@phosphor-icons/react';
+import { FilesIcon, TextAaIcon, UsersIcon, KeyIcon, SignOutIcon } from '@phosphor-icons/react';
 import type { Differentiation } from '@abgen/model';
 import type { TwoUp } from '@abgen/render';
 import { api, ApiError, type ApiUser } from './api/client.js';
@@ -16,6 +9,7 @@ import { settlePendingTexts } from './state/settle.js';
 import { useSelectionStore } from './state/selectionStore.js';
 import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
 
+import { Logo } from './components/Logo.js';
 import type { PrintMode } from './views/PrintView.js';
 
 const DocumentListView = lazy(() =>
@@ -285,13 +279,8 @@ function AppContent() {
       {screen !== 'editor' ? (
         <header className="app-header">
           <div className="brand">
-            <span className="brand-mark">
-              <BookOpenIcon size={25} weight="duotone" aria-hidden="true" />
-            </span>
-            <div>
-              <h1>Arbeitsblatt-Editor</h1>
-              <span className="brand-caption">Raum für gute Lernideen</span>
-            </div>
+            <h1 className="visually-hidden">abgen – Arbeitsblätter gestalten</h1>
+            <Logo />
           </div>
           {user ? (
             <nav aria-label="Ansicht">

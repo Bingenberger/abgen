@@ -1113,6 +1113,25 @@ describe('Lösungsfelder und Selbstkontrolle (6.2/6.3)', () => {
     expect(html).toContain('ab-motif-snake');
   });
 
+  it('leere Textlösung und Selbstkontrolle erklären sich im Editor, nicht im Druck', () => {
+    const empty = solution({ answer: '' });
+    expect(markup(empty, 'edit')).toContain('Lösungswort eintragen');
+    expect(markup(empty, 'print')).not.toContain('Lösungswort eintragen');
+    const check = {
+      ...base,
+      type: 'selfCheck',
+      linkedItemIds: [],
+      motif: 'snake',
+      distractorCount: 3,
+      reseed: 0,
+    } as Item;
+    const hint = 'Mit Aufgaben verknüpfen: Alle Einstellungen → Verknüpfte Felder';
+    expect(markup(check, 'edit')).toContain(hint);
+    // Ohne Lösungen gibt es auch keine Ablenker („?“).
+    expect(markup(check, 'edit')).not.toContain('ab-selfcheck-entry');
+    expect(markup(check, 'print')).not.toContain(hint);
+  });
+
   it('baut Ablenker aus der Lösung', () => {
     expect(distractorFor('12', 2)).toBe('14');
     expect(distractorFor('Haus', 1)).toBe('Huas');

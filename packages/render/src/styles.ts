@@ -1134,6 +1134,17 @@ export const FIELD_CSS = `
   font-weight: 600;
 }
 
+/* Hinweis im Editor für noch leere Felder (erscheint nie im Druck). */
+.ab-editor-hint {
+  display: block;
+  padding: 0.5mm 1mm;
+  font-family: system-ui, sans-serif;
+  font-size: 8pt;
+  font-style: italic;
+  line-height: 1.25;
+  color: #8a7f8f;
+}
+
 /* --- Seitenrahmen (Phase 2.9) --- */
 
 .ab-frame {

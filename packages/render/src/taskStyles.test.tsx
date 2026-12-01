@@ -14,7 +14,8 @@ describe('Stil der Übungen', () => {
 
   it('ältere Blätter ohne Angabe sind klassisch', () => {
     const base = createDocument({ seed: 1, now: new Date(0) });
-    const { taskStyle: _drop, ...setup } = base.setup;
+    const setup = { ...base.setup };
+    delete setup.taskStyle;
     const html = renderToStaticMarkup(<PageView document={{ ...base, setup }} pageIndex={0} />);
     expect(html).toContain('data-task-style="classic"');
   });

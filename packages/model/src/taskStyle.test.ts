@@ -17,7 +17,8 @@ describe('Stil der Übungen', () => {
 
   it('ohne Angabe gilt Klassisch – alte Blätter drucken wie bisher', () => {
     const document = createDocument({ seed: 1, now: new Date(0) });
-    const { taskStyle: _drop, ...setup } = document.setup;
+    const setup = { ...document.setup };
+    delete setup.taskStyle;
     expect(taskStyleOf(setup)).toBe('classic');
     expect(() => parseDocument({ ...document, setup })).not.toThrow();
   });

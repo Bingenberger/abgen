@@ -63,8 +63,19 @@ export const pageSetupSchema = z.object({
   locale: localeSchema,
   handDrawn: z.boolean(),
   grid: z.object({ step: mmSchema, visible: z.boolean() }),
+  /** Stil der Übungen auf dem Blatt; fehlt er (ältere Blätter), gilt „classic“. */
+  taskStyle: z.enum(['classic', 'friendly', 'colorful']).optional(),
 });
 export type PageSetup = z.infer<typeof pageSetupSchema>;
+
+/** Stile der Übungen: Klassisch, Freundlich, Bunt & kräftig. */
+export const TASK_STYLES = ['classic', 'friendly', 'colorful'] as const;
+export type TaskStyle = (typeof TASK_STYLES)[number];
+
+/** Stil eines Blatts – ältere Blätter ohne Angabe bleiben klassisch. */
+export function taskStyleOf(setup: Pick<PageSetup, 'taskStyle'>): TaskStyle {
+  return setup.taskStyle ?? 'classic';
+}
 
 export const documentStylesSchema = z.object({
   defaultFont: fontRefSchema,

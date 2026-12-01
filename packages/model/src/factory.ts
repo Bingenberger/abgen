@@ -68,6 +68,7 @@ export function createDocument(options: NewDocumentOptions = {}): WorksheetDocum
       placeValueColors: null,
       locale: 'de-DE',
       handDrawn: false,
+      taskStyle: 'friendly',
       grid: { step: 5, visible: false },
     },
     styles: {

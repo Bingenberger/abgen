@@ -1,0 +1,393 @@
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --ink: #3a3340;
+    --muted: #6f6572;
+    --line: #eadfcf;
+    --soft: #fbf1e4;
+    --mint: #47b39d;
+    --mintsoft: #e2f4ef;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 22px;
+  }
+  .box {
+    font:
+      13px/1.4 'Nunito',
+      'Segoe UI',
+      system-ui,
+      sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .box h3 {
+    margin: 0 0 4px;
+    font: 800 16px system-ui;
+  }
+  .box p.lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+  .tray {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(120, 80, 40, 0.14);
+    padding: 12px;
+  }
+  .search {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 7px 10px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .chip.on {
+    background: var(--mint);
+    color: #2a2430;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .tile {
+    background: var(--mintsoft);
+    border-radius: 12px;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tile svg {
+    width: 100%;
+    height: 48px;
+    display: block;
+    margin-bottom: 3px;
+    background: #fff;
+    border-radius: 8px;
+  }
+  .sec {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+  }
+  .nav div {
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .nav div.on {
+    background: var(--mintsoft);
+  }
+  .sheet {
+    background: #fff;
+    border: 1px solid #e5dccd;
+    padding: 14px;
+    display: grid;
+    gap: 14px;
+    font-family: 'Andika', 'Comic Sans MS', sans-serif;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+</style>
+
+<h2>Üben: Auswahl und Aussehen auf dem Blatt</h2>
+<p class="subtitle">
+  Oben zwei Wege, die Übungen im Federmäppchen zu sortieren. Unten drei Stile, wie die Übungen
+  gedruckt aussehen. Klick an, was dir gefällt, und sag mir im Terminal, was passt.
+</p>
+
+<div class="wrap">
+  <div class="box" data-choice="A1" onclick="toggleSelect(this)">
+    <h3>A1 · Themen-Reiter, jede Übung als Kachel mit Vorschau</h3>
+    <p class="lead">
+      Kein Umweg mehr über „Aufgabe“ → Katalog: Alle Übungen stehen direkt im Federmäppchen, nach
+      Themen gefiltert. Jede Kachel zeigt eine kleine Vorschau statt eines Symbols.
+    </p>
+    <div class="tray">
+      <div class="search">🔍 Übung suchen …</div>
+      <div class="chips">
+        <span class="chip on">Rechnen</span><span class="chip">Rechenmuster</span
+        ><span class="chip">Zahlen &amp; Mengen</span
+        ><span class="chip">Größen &amp; Geometrie</span
+        ><span class="chip">Sprache &amp; Rätsel</span><span class="chip">Lösen &amp; Prüfen</span
+        ><span class="chip">Fertiges</span>
+      </div>
+      <div class="grid">
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <text x="8" y="16" font-size="9">5 + 3 =</text>
+            <rect x="44" y="8" width="14" height="10" fill="none" stroke="#3a3340" />
+            <text x="8" y="32" font-size="9">7 − 2 =</text>
+            <rect x="44" y="24" width="14" height="10" fill="none" stroke="#3a3340" /></svg
+          >Rechenpäckchen
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <text x="22" y="14" font-size="9">1 2 7</text>
+            <text x="20" y="26" font-size="9">+ 3 5</text>
+            <line x1="18" y1="30" x2="54" y2="30" stroke="#3a3340" /></svg
+          >Schriftlich
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <text x="10" y="18" font-size="9">23 + 20 = 43</text>
+            <text x="10" y="32" font-size="9">43 + 3 = 46</text></svg
+          >Halbschriftlich
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <text x="12" y="20" font-size="10">47</text>
+            <rect x="32" y="10" width="14" height="14" fill="none" stroke="#3a3340" />
+            <text x="54" y="20" font-size="10">52</text></svg
+          >Vergleichen
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <text x="6" y="20" font-size="9">38 + 7 = 45</text>
+            <text x="6" y="34" font-size="8" fill="#6f6572">7 = 2 + 5</text></svg
+          >Zerlegen
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 80 48">
+            <rect x="10" y="10" width="60" height="30" rx="3" fill="#fbf1e4" />
+            <text x="14" y="22" font-size="7">Lisa hat 5 Äpfel …</text>
+            <text x="14" y="34" font-size="7">F: R: A:</text></svg
+          >Textaufgabe <em style="font-weight: 400">(neu)</em>
+        </div>
+      </div>
+      <p class="note">Gleiche Ansicht für jedes Thema; die Suche findet über alle Themen.</p>
+    </div>
+  </div>
+
+  <div class="box" data-choice="A2" onclick="toggleSelect(this)">
+    <h3>A2 · Themenliste links, große Karten rechts</h3>
+    <p class="lead">
+      Wie eine kleine Bibliothek: links die Themen, rechts größere Karten mit Vorschau und einem
+      Satz, was die Übung ist. Übersichtlicher bei vielen Übungen, braucht aber mehr Platz über dem
+      Blatt.
+    </p>
+    <div class="tray side">
+      <div class="nav">
+        <div class="on">Rechnen</div>
+        <div>Rechenmuster</div>
+        <div>Zahlen &amp; Mengen</div>
+        <div>Größen &amp; Geometrie</div>
+        <div>Sprache &amp; Rätsel</div>
+        <div>Lösen &amp; Prüfen</div>
+        <div>Fertiges</div>
+      </div>
+      <div class="grid" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="tile" style="text-align: left">
+          <svg viewBox="0 0 80 48">
+            <text x="8" y="16" font-size="9">5 + 3 =</text>
+            <rect x="44" y="8" width="14" height="10" fill="none" stroke="#3a3340" />
+            <text x="8" y="32" font-size="9">7 − 2 =</text>
+            <rect x="44" y="24" width="14" height="10" fill="none" stroke="#3a3340" /></svg
+          >Rechenpäckchen<br /><span style="font-weight: 400; color: #6f6572"
+            >Aufgaben im Block, alle Grundrechenarten</span
+          >
+        </div>
+        <div class="tile" style="text-align: left">
+          <svg viewBox="0 0 80 48">
+            <text x="22" y="14" font-size="9">1 2 7</text>
+            <text x="20" y="26" font-size="9">+ 3 5</text>
+            <line x1="18" y1="30" x2="54" y2="30" stroke="#3a3340" /></svg
+          >Schriftlich rechnen<br /><span style="font-weight: 400; color: #6f6572"
+            >mit Übertrag im Kästchenraster</span
+          >
+        </div>
+        <div class="tile" style="text-align: left">
+          <svg viewBox="0 0 80 48">
+            <text x="12" y="20" font-size="10">47</text>
+            <rect x="32" y="10" width="14" height="14" fill="none" stroke="#3a3340" />
+            <text x="54" y="20" font-size="10">52</text></svg
+          >Vergleichen<br /><span style="font-weight: 400; color: #6f6572"
+            >&lt;, &gt; oder = einsetzen</span
+          >
+        </div>
+        <div class="tile" style="text-align: left">
+          <svg viewBox="0 0 80 48">
+            <rect x="10" y="10" width="60" height="30" rx="3" fill="#fbf1e4" />
+            <text x="14" y="22" font-size="7">Lisa hat 5 Äpfel …</text></svg
+          >Textaufgabe<br /><span style="font-weight: 400; color: #6f6572"
+            >Frage, Rechnung, Antwort</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 26px">Aussehen auf dem gedruckten Blatt</h3>
+<div class="wrap">
+  <div class="box" data-choice="B1" onclick="toggleSelect(this)">
+    <h3>B1 · Klassisch (heute)</h3>
+    <p class="lead">Dünne schwarze Linien, eckige Kästen.</p>
+    <div class="sheet">
+      <svg viewBox="0 0 220 70">
+        <g fill="none" stroke="#222" stroke-width=".7">
+          <rect x="85" y="4" width="40" height="18" />
+          <rect x="65" y="22" width="40" height="18" />
+          <rect x="105" y="22" width="40" height="18" />
+          <rect x="45" y="40" width="40" height="18" />
+          <rect x="85" y="40" width="40" height="18" />
+          <rect x="125" y="40" width="40" height="18" />
+        </g>
+        <g font-size="11" text-anchor="middle">
+          <text x="65" y="53">3</text>
+          <text x="105" y="53">6</text>
+          <text x="145" y="53">5</text>
+        </g>
+      </svg>
+      <svg viewBox="0 0 220 50">
+        <g font-size="11">
+          <text x="10" y="16">15 + 9 = 24</text>
+          <rect x="90" y="7" width="10" height="10" fill="none" stroke="#222" stroke-width=".7" />
+          <text x="104" y="16">richtig</text>
+          <rect x="148" y="7" width="10" height="10" fill="none" stroke="#222" stroke-width=".7" />
+          <text x="162" y="16">falsch</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="box" data-choice="B2" onclick="toggleSelect(this)">
+    <h3>B2 · Freundlich</h3>
+    <p class="lead">
+      Abgerundete Kästen, etwas kräftigere warme Graulinien, vorgegebene Zahlen auf zartem Grund
+      (druckt auch schwarzweiß als helles Grau), mehr Luft.
+    </p>
+    <div class="sheet">
+      <svg viewBox="0 0 220 70">
+        <g stroke="#5b5560" stroke-width="1.1">
+          <rect x="85" y="4" width="40" height="18" rx="4" fill="#fff" />
+          <rect x="65" y="22" width="40" height="18" rx="4" fill="#fff" />
+          <rect x="105" y="22" width="40" height="18" rx="4" fill="#fff" />
+          <rect x="45" y="40" width="40" height="18" rx="4" fill="#f3eee6" />
+          <rect x="85" y="40" width="40" height="18" rx="4" fill="#f3eee6" />
+          <rect x="125" y="40" width="40" height="18" rx="4" fill="#f3eee6" />
+        </g>
+        <g font-size="11" text-anchor="middle" fill="#2a2430">
+          <text x="65" y="53">3</text>
+          <text x="105" y="53">6</text>
+          <text x="145" y="53">5</text>
+        </g>
+      </svg>
+      <svg viewBox="0 0 220 50">
+        <g font-size="11" fill="#2a2430">
+          <text x="10" y="18">15 + 9 = 24</text>
+          <rect
+            x="94"
+            y="8"
+            width="12"
+            height="12"
+            rx="3"
+            fill="none"
+            stroke="#5b5560"
+            stroke-width="1.1"
+          />
+          <text x="110" y="18">richtig</text>
+          <rect
+            x="156"
+            y="8"
+            width="12"
+            height="12"
+            rx="3"
+            fill="none"
+            stroke="#5b5560"
+            stroke-width="1.1"
+          />
+          <text x="172" y="18">falsch</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="box" data-choice="B3" onclick="toggleSelect(this)">
+    <h3>B3 · Bunt &amp; kräftig</h3>
+    <p class="lead">
+      Wie B2, aber mit Pastellfarben für die Struktur (Steine, Kästchen), dickeren Linien und
+      größerer Schrift. Schön in Farbe; schwarzweiß wird es grau.
+    </p>
+    <div class="sheet">
+      <svg viewBox="0 0 220 70">
+        <g stroke="#3a3340" stroke-width="1.4">
+          <rect x="85" y="4" width="40" height="18" rx="5" fill="#ffe9e4" />
+          <rect x="65" y="22" width="40" height="18" rx="5" fill="#fdf0dc" />
+          <rect x="105" y="22" width="40" height="18" rx="5" fill="#fdf0dc" />
+          <rect x="45" y="40" width="40" height="18" rx="5" fill="#e2f4ef" />
+          <rect x="85" y="40" width="40" height="18" rx="5" fill="#e2f4ef" />
+          <rect x="125" y="40" width="40" height="18" rx="5" fill="#e2f4ef" />
+        </g>
+        <g font-size="12" font-weight="700" text-anchor="middle" fill="#2a2430">
+          <text x="65" y="54">3</text>
+          <text x="105" y="54">6</text>
+          <text x="145" y="54">5</text>
+        </g>
+      </svg>
+      <svg viewBox="0 0 220 50">
+        <g font-size="12" fill="#2a2430">
+          <text x="10" y="19">15 + 9 = 24</text>
+          <rect
+            x="96"
+            y="7"
+            width="14"
+            height="14"
+            rx="4"
+            fill="#e2f4ef"
+            stroke="#3a3340"
+            stroke-width="1.3"
+          />
+          <text x="114" y="19">richtig</text>
+          <rect
+            x="160"
+            y="7"
+            width="14"
+            height="14"
+            rx="4"
+            fill="#ffe9e4"
+            stroke="#3a3340"
+            stroke-width="1.3"
+          />
+          <text x="178" y="19">falsch</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<p class="note">
+  Ein Stil gilt fürs ganze Blatt und lässt sich unter Seiten → Blatt umschalten; „Klassisch“ bleibt
+  als Wahl erhalten.
+</p>

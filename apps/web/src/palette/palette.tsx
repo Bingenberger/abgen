@@ -26,6 +26,7 @@ import {
   DeviceMobileIcon,
   BooksIcon,
 } from '@phosphor-icons/react';
+import type { WorksheetDocument } from '@abgen/model';
 import type { ImageSource } from '../api/assets.js';
 import { TASK_KINDS, type CreateItemOptions, type ToolType } from '../state/factories.js';
 import { GRID_DISPLAYS, SHAPE_KINDS } from '../components/choices/catalog.js';
@@ -307,4 +308,32 @@ export function searchPalette(query: string): PaletteEntry[] {
   return all.filter((entry) =>
     `${entry.label} ${entry.hint}`.toLocaleLowerCase('de').includes(needle),
   );
+}
+
+/**
+ * Bilder, die im Blatt schon vorkommen – zuletzt eingefügte zuerst (Seiten und
+ * Felder von hinten gelesen), ohne Doppelte.
+ */
+export function recentImages(document: WorksheetDocument, limit = 8): PaletteEntry[] {
+  const seen = new Set<string>();
+  const entries: PaletteEntry[] = [];
+  for (const page of [...document.pages].reverse()) {
+    for (const item of [...page.items].reverse()) {
+      if (item.type !== 'image' || seen.has(item.assetId)) continue;
+      const asset = document.assets[item.assetId];
+      if (!asset) continue;
+      seen.add(item.assetId);
+      entries.push({
+        key: `recent-${asset.id}`,
+        theme: 'bilder',
+        label: asset.meta.name,
+        hint: 'Noch einmal einfügen',
+        icon: <ImageIcon />,
+        action: { kind: 'recentImage', assetId: asset.id },
+        section: 'Zuletzt benutzt',
+      });
+      if (entries.length >= limit) return entries;
+    }
+  }
+  return entries;
 }

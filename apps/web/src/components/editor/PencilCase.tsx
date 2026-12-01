@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { MagnifyingGlassIcon } from '@phosphor-icons/react';
 import {
   entriesFor,
+  recentImages,
   searchPalette,
   THEMES,
   TOOL_MIME,
@@ -11,6 +12,7 @@ import {
   type ThemeId,
 } from '../../palette/palette.js';
 import { insertItem } from '../../state/actions.js';
+import { useEditorStore } from '../../state/editorStore.js';
 import { insertUploadedImages } from '../../state/imageImport.js';
 import { useUiStore } from '../../state/uiStore.js';
 import type { ImageSource } from '../../api/assets.js';
@@ -91,6 +93,12 @@ export function PencilCase({ pages }: PencilCaseProps) {
         setLibraryOpen(true);
         close();
         return;
+      case 'recentImage': {
+        const asset = useEditorStore.getState().document.assets[action.assetId];
+        if (asset) insertUploadedImages([asset]);
+        close();
+        return;
+      }
       default:
         return;
     }
@@ -176,7 +184,12 @@ export function PencilCase({ pages }: PencilCaseProps) {
                   </p>
                 )
               ) : (
-                grouped(entriesFor(theme.id as InsertThemeId))
+                grouped([
+                  ...entriesFor(theme.id as InsertThemeId),
+                  ...(theme.id === 'bilder'
+                    ? recentImages(useEditorStore.getState().document)
+                    : []),
+                ])
               )}
             </>
           )}

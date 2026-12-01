@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { entriesFor, searchPalette, THEMES, TOOLS, type ThemeId } from './palette.js';
+import { createDocument, type WorksheetDocument } from '@abgen/model';
+import { createItemOfType } from '../state/factories.js';
+import { entriesFor, recentImages, searchPalette, THEMES, TOOLS, type ThemeId } from './palette.js';
 
 const INSERT_THEMES = ['schreiben', 'ueben', 'gestalten', 'bilder'] as const;
 const labels = (theme: Exclude<ThemeId, 'seiten'>) => entriesFor(theme).map((e) => e.label);
@@ -82,5 +84,37 @@ describe('Suche im Federmäppchen', () => {
 
   it('leere Suche liefert nichts', () => {
     expect(searchPalette('  ')).toEqual([]);
+  });
+});
+
+describe('Zuletzt benutzte Bilder', () => {
+  const asset = (id: string, name: string) => ({
+    id,
+    kind: 'image' as const,
+    mime: 'image/png',
+    hash: 'a'.repeat(64),
+    meta: { name, tags: [] },
+    license: { spdx: 'CC0-1.0', author: 'Test', attributionRequired: false },
+  });
+  const image = (id: string, assetId: string) => ({
+    ...createItemOfType('image', { x: 0, y: 0, width: 20, height: 20 }, { assetId }),
+    id,
+  });
+
+  it('neueste zuerst, ohne Doppelte, nur benutzte Bilder', () => {
+    const base = createDocument({ seed: 1, now: new Date(0) });
+    const doc = {
+      ...base,
+      assets: { a1: asset('a1', 'Hund'), a2: asset('a2', 'Katze'), a3: asset('a3', 'Maus') },
+      pages: [
+        { ...base.pages[0]!, items: [image('i1', 'a1'), image('i2', 'a2')] },
+        { ...base.pages[0]!, id: 'p-2', items: [image('i3', 'a1')] },
+      ],
+    } as WorksheetDocument;
+    const entries = recentImages(doc);
+    expect(entries.map((entry) => entry.label)).toEqual(['Hund', 'Katze']);
+    expect(entries[0]!.action).toEqual({ kind: 'recentImage', assetId: 'a1' });
+    expect(entries[0]!.section).toBe('Zuletzt benutzt');
+    expect(recentImages(doc, 1)).toHaveLength(1);
   });
 });

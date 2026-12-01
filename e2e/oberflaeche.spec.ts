@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  createDocumentViaApi,
   expectValue,
   insertField,
   insertTool,
@@ -9,6 +10,8 @@ import {
   PX_PER_MM,
   signIn,
   signInWithDocument,
+  testDocument,
+  uploadTestImage,
 } from './helpers.js';
 
 /** Neue Oberfläche: Federmäppchen, Karte am Feld, Farbwelt Pastell-Bunt. */
@@ -502,5 +505,48 @@ test.describe('Übersicht und weitere Seiten', () => {
         selectors.some((selector) => selector.includes(old)),
         old,
       ).toBe(false);
+  });
+});
+
+test.describe('Zuletzt benutzte Bilder', () => {
+  test('Bilder bietet benutzte Bilder zum erneuten Einfügen an', async ({ page }) => {
+    await signIn(page);
+    const asset = await uploadTestImage(page, 'Hund');
+    const id = await createDocumentViaApi(
+      page,
+      testDocument(
+        [
+          {
+            id: 'bild-1',
+            type: 'image',
+            x: 20,
+            y: 20,
+            width: 40,
+            height: 40,
+            rotation: 0,
+            locked: false,
+            assetId: asset['id'],
+            crop: { top: 0, right: 0, bottom: 0, left: 0 },
+            flip: { horizontal: false, vertical: false },
+            whiteToTransparent: false,
+            opacity: 1,
+            style: 'color',
+          },
+        ],
+        { assets: { [asset['id'] as string]: asset } },
+      ),
+    );
+    await page.evaluate((value) => localStorage.setItem('abgen.lastDocument', value), id);
+    await page.goto('/');
+    await expect(page.locator('.item')).toHaveCount(1);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Bilder' })
+      .click();
+    const tray = page.getByRole('dialog', { name: 'Bilder' });
+    await expect(tray.getByRole('heading', { name: 'Zuletzt benutzt' })).toBeVisible();
+    await tray.getByRole('button', { name: 'Hund', exact: true }).click();
+    await expect(page.locator('.item')).toHaveCount(2);
+    await expect(tray).toBeHidden();
   });
 });

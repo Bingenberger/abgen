@@ -125,9 +125,6 @@ export function SheetTab({ context }: { context: Partial<CommandContext> }) {
         <summary>Layoutlinien</summary>
         <GuideList />
       </details>
-      <button type="button" className="link-row" onClick={() => run('task.rerollSheet')}>
-        Aufgaben neu würfeln
-      </button>
       <p className="hint seed">Zufallszahl {seed}</p>
     </div>
   );

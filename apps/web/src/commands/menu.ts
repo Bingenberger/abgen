@@ -42,7 +42,7 @@ export const VISIBLE_ELSEWHERE: Readonly<Record<string, string>> = {
   'insert.task': 'Federmäppchen (Üben)',
   'insert.numbering': 'Federmäppchen (Üben)',
   'task.reroll': 'Karte am Feld (Aufgabe)',
-  'task.rerollSheet': 'Seiten → Blatt',
+  'task.rerollSheet': 'Kopfzeile (Würfel)',
   'insert.page': 'Seiten',
   'insert.removePage': 'Seiten',
   'arrange.front': 'Rechtsklick',

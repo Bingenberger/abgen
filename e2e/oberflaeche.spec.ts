@@ -434,7 +434,6 @@ test.describe('Thema Seiten', () => {
     const panel = page.getByRole('dialog', { name: 'Seiten' });
     await panel.getByRole('tab', { name: 'Blatt' }).click();
     await expect(panel.getByRole('radio', { name: 'A4' })).toHaveAttribute('aria-checked', 'true');
-    await expect(panel.getByRole('button', { name: 'Aufgaben neu würfeln' })).toBeVisible();
     await panel.getByRole('button', { name: 'eigene …' }).click();
     await expect(page.getByRole('dialog', { name: 'Seiteneinrichtung' })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -1033,5 +1032,24 @@ test.describe('Menü an der Seitenminiatur', () => {
     }
     await menu.getByRole('menuitem', { name: 'Löschen' }).click();
     await expect(page.locator('.page-thumb:not(.page-thumb-add)')).toHaveCount(1);
+  });
+});
+
+test.describe('Aufgaben neu würfeln in der Kopfzeile', () => {
+  test('würfelt alle Aufgaben des Blatts neu; ohne Aufgaben ausgegraut', async ({ page }) => {
+    await signInWithDocument(page);
+    const reroll = page
+      .locator('.editor-header')
+      .getByRole('button', { name: 'Aufgaben neu würfeln' });
+    await expect(reroll).toBeDisabled();
+    await insertTool(page, 'Aufgabe');
+    await expect(reroll).toBeEnabled();
+    // Erst lesen, wenn die Aufgabe fertig erzeugt ist (Einfügen + Erzeugen = zwei Schritte).
+    await expect(page.locator('.editor')).toHaveAttribute('data-history', '2');
+    const before = await page.locator('.item-task').innerText();
+    await reroll.click();
+    await expect(page.locator('.item-task')).not.toHaveText(before);
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(page.locator('.item-task')).toHaveText(before);
   });
 });

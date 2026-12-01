@@ -5,12 +5,14 @@ import {
   CheckCircleIcon,
   CircleIcon,
   CircleNotchIcon,
+  DiceFiveIcon,
   PrinterIcon,
   ShareNetworkIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react';
 import type { CommandContext } from '../../commands/commands.js';
 import { useEditorStore } from '../../state/editorStore.js';
+import { rerollAllTasks } from '../../state/taskActions.js';
 import { CollabMenu } from './CollabMenu.js';
 import { MainMenu } from './MainMenu.js';
 import { Logo } from '../Logo.js';
@@ -50,6 +52,12 @@ export function EditorHeader({
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const dirty = useEditorStore((state) => state.dirty);
+  // Nur Aufgaben, die abgen selbst erzeugt, lassen sich neu würfeln.
+  const hasTasks = useEditorStore((state) =>
+    state.document.pages.some((page) =>
+      page.items.some((item) => item.type === 'task' && item.mode === 'generated' && !item.locked),
+    ),
+  );
   const state: SaveState = saveState ?? (dirty ? 'ungespeichert' : 'gespeichert');
 
   return (
@@ -111,6 +119,16 @@ export function EditorHeader({
         onClick={() => useEditorStore.getState().redo()}
       >
         <ArrowClockwiseIcon size={20} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className="icon-button"
+        aria-label="Aufgaben neu würfeln"
+        title="Aufgaben neu würfeln (Strg+Alt+Umschalt+W)"
+        disabled={!hasTasks}
+        onClick={() => rerollAllTasks()}
+      >
+        <DiceFiveIcon size={20} aria-hidden="true" />
       </button>
       {check}
       {documentId ? <CollabMenu documentId={documentId} /> : null}

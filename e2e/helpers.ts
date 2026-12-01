@@ -99,13 +99,8 @@ export async function runCommand(page: Page, label: string): Promise<void> {
         .getByRole('button', { name: 'Silbentrennung korrigieren …' })
         .click();
     },
-    'Blatt neu würfeln': async () => {
-      await openPages(page, 'Blatt');
-      await page
-        .locator('.palette-tray, .pinned-pages')
-        .getByRole('button', { name: /neu würfeln/ })
-        .click();
-    },
+    'Blatt neu würfeln': () =>
+      page.locator('.editor-header').getByRole('button', { name: 'Aufgaben neu würfeln' }).click(),
     Seiteneinrichtung: async () => {
       await openPages(page, 'Blatt');
       await page.getByRole('button', { name: 'eigene …' }).click();

@@ -68,3 +68,24 @@ describe('Vorlage als neue Seiten einfügen', () => {
     expect(useEditorStore.getState().document.pages).toHaveLength(2);
   });
 });
+
+describe('Vorlage mit Textfluss einfügen', () => {
+  it('führt den Textfluss auf die neuen Felder mit', () => {
+    const base = createDocument({ seed: 2, now: new Date(0) });
+    const a = createItemOfType('text', rect);
+    const b = createItemOfType('text', rect);
+    if (a.type !== 'text' || b.type !== 'text') throw new Error('Textfelder erwartet');
+    const source = { ...a, id: 'fluss-1', flowTo: 'fluss-2' };
+    const target = { ...b, id: 'fluss-2' };
+    const outside = { ...b, id: 'fluss-3', flowTo: 'gibts-nicht' };
+    const withFlow = {
+      ...base,
+      pages: [{ ...base.pages[0]!, id: 'vp-1', items: [source, target, outside], guides: [] }],
+    } as WorksheetDocument;
+    insertTemplatePages(withFlow, 0);
+    const items = useEditorStore.getState().document.pages[1]!.items;
+    const [first, second, third] = items;
+    expect(first!.type === 'text' && first!.flowTo).toBe(second!.id);
+    expect(third!.type === 'text' && third!.flowTo).toBeUndefined();
+  });
+});

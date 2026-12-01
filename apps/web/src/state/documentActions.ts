@@ -256,6 +256,12 @@ export function insertTemplatePages(template: WorksheetDocument, afterPageIndex:
         copy.anchors = copy.anchors
           .filter((anchor) => guideIds.has(anchor.guideId))
           .map((anchor) => ({ guideId: guideIds.get(anchor.guideId)! }));
+      // Textfluss zeigt auf ein Feld der Vorlage: auf dessen neue Kennung umbiegen.
+      if ('flowTo' in copy && copy.flowTo) {
+        const target = itemIds.get(copy.flowTo);
+        if (target) copy.flowTo = target;
+        else delete copy.flowTo;
+      }
       if ('linkedItemIds' in copy)
         copy.linkedItemIds = copy.linkedItemIds
           .filter((id) => itemIds.has(id))

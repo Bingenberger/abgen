@@ -372,6 +372,27 @@ test.describe('Thema Seiten', () => {
     await expect(page.getByRole('complementary', { name: 'Seiten' })).toHaveCount(0);
   });
 
+  test('angeheftet: die Karte liegt nicht unter dem Seiten-Panel', async ({ page }) => {
+    await openDocumentWithItems(page, 1);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Anheften' }).click();
+    // Breites, hohes Feld: rechts und unten ist kein Platz, links liegt das Panel.
+    await page.locator('.item').first().click();
+    await page
+      .getByRole('region', { name: 'Feld-Karte' })
+      .getByRole('button', { name: 'Alle Einstellungen …' })
+      .click();
+    await setShape(page, 'X', 20);
+    await setShape(page, 'Breite', 140);
+    await setShape(page, 'Höhe', 240);
+    const panel = (await page.getByRole('complementary', { name: 'Seiten' }).boundingBox())!;
+    const card = (await page.getByRole('region', { name: 'Feld-Karte' }).boundingBox())!;
+    expect(card.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+  });
+
   test('Seite hinzufügen im Seiten-Panel, Blättern unten rechts', async ({ page }) => {
     await openNewDocument(page);
     await page

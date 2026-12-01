@@ -74,6 +74,13 @@ function freeArea(): Box | null {
   const area = toBox(canvas);
   const drawer = document.querySelector('.settings-drawer')?.getBoundingClientRect();
   if (drawer) area.width = Math.max(0, drawer.left - 8 - area.left);
+  // Angeheftetes Seiten-Panel links: die Karte darf nicht darunter landen.
+  const pinned = document.querySelector('.pinned-pages')?.getBoundingClientRect();
+  if (pinned) {
+    const shift = Math.max(0, pinned.right + 8 - area.left);
+    area.left += shift;
+    area.width = Math.max(0, area.width - shift);
+  }
   area.height = Math.max(0, area.height - BOTTOM_RESERVE);
   return area;
 }

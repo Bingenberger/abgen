@@ -1047,9 +1047,10 @@ test.describe('Aufgaben neu würfeln in der Kopfzeile', () => {
     // Erst lesen, wenn die Aufgabe fertig erzeugt ist (Einfügen + Erzeugen = zwei Schritte).
     await expect(page.locator('.editor')).toHaveAttribute('data-history', '2');
     const before = await page.locator('.item-task').innerText();
+    const text = () => page.locator('.item-task').innerText();
     await reroll.click();
-    await expect(page.locator('.item-task')).not.toHaveText(before);
+    await expect.poll(text).not.toBe(before);
     await page.keyboard.press('ControlOrMeta+z');
-    await expect(page.locator('.item-task')).toHaveText(before);
+    await expect.poll(text).toBe(before);
   });
 });

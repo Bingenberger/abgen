@@ -181,6 +181,7 @@ export function EffectExtras({
       {writeLine ? (
         <p
           className="ab-write-line"
+          data-ab-straight=""
           style={{ borderColor: resolveColor('text', context.document.setup) }}
         />
       ) : null}

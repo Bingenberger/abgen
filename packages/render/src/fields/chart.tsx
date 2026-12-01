@@ -150,6 +150,7 @@ function PieChart({
             <path
               d={`M ${center.x} ${center.y} L ${from.x} ${from.y} A ${radius} ${radius} 0 ${large} 1 ${to.x} ${to.y} Z`}
               fill={color(index)}
+              data-ab-exact=""
               stroke="#fff"
               strokeWidth={0.4}
             />
@@ -271,6 +272,7 @@ export function FormulaContent({ item, context }: { item: FormulaItem; context: 
   return (
     <div
       className="ab-field ab-formula"
+      data-ab-straight=""
       style={{
         fontSize: `${item.fontSize}pt`,
         color: resolveColor(styles.textColor, setup),

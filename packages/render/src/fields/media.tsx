@@ -21,7 +21,7 @@ export function QrContent({ item, context }: { item: QrItem; context: RenderCont
   const color = resolveColor(context.document.styles.textColor, context.document.setup);
 
   return (
-    <div className="ab-field ab-qr">
+    <div className="ab-field ab-qr" data-ab-straight="">
       <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR-Code">
         <rect x={0} y={0} width={size} height={size} fill="#fff" />
         {matrix.flatMap((row, rowIndex) =>

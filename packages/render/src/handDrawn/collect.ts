@@ -408,7 +408,12 @@ export function roughenSvg(svg: SVGSVGElement, key: string, startIndex: number):
   const shared = new Map<Element, Outline[]>();
   const visit = (parent: Element) => {
     for (const el of Array.from(parent.children)) {
-      if (el.hasAttribute(EXACT) || el.hasAttribute(STRAIGHT) || el.hasAttribute(ROUGH_GENERATED))
+      if (
+        el.hasAttribute(EXACT) ||
+        el.hasAttribute(STRAIGHT) ||
+        el.hasAttribute(ROUGH_GENERATED) ||
+        el.classList.contains('ab-solution-stroke')
+      )
         continue;
       const tag = el.tagName.toLowerCase();
       if (tag === 'g') {

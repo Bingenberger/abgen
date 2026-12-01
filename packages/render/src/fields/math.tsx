@@ -183,6 +183,7 @@ export function NumberLineField({ item, context }: FieldProps) {
               fill="transparent"
             />
             <line
+              data-ab-exact=""
               x1={x(index)}
               y1={baseY - (long ? 3 : 1.6)}
               x2={x(index)}
@@ -225,6 +226,7 @@ export function NumberLineField({ item, context }: FieldProps) {
         return (
           <g key={cell.slot}>
             <path
+              data-ab-exact=""
               d={`M ${start} ${baseY - 3} Q ${(start + end) / 2} ${baseY - 12} ${end} ${baseY - 3}`}
               fill="none"
               className={cell.role === 'solution' ? 'ab-solution-stroke' : undefined}
@@ -300,6 +302,7 @@ export function ClockField({ item, context }: FieldProps) {
                 return (
                   <line
                     key={index}
+                    data-ab-exact=""
                     x1={50 + Math.cos(angle) * inner}
                     y1={50 + Math.sin(angle) * inner}
                     x2={50 + Math.cos(angle) * 46}
@@ -312,6 +315,7 @@ export function ClockField({ item, context }: FieldProps) {
               {showHands ? (
                 <>
                   <line
+                    data-ab-exact=""
                     x1={50}
                     y1={50}
                     x2={50 + Math.cos(((hourAngle - 90) * Math.PI) / 180) * 22}
@@ -322,6 +326,7 @@ export function ClockField({ item, context }: FieldProps) {
                     strokeLinecap="round"
                   />
                   <line
+                    data-ab-exact=""
                     x1={50}
                     y1={50}
                     x2={50 + Math.cos(((minuteAngle - 90) * Math.PI) / 180) * 34}

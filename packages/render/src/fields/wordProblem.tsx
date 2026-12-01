@@ -60,10 +60,10 @@ export function WordProblemField({ item, context }: FieldProps) {
     </span>
   );
   const line = (key?: string | number) => (
-    <span key={key} className="ab-write-line ab-wordproblem-line" />
+    <span key={key} className="ab-write-line ab-wordproblem-line" data-ab-straight="" />
   );
   const gap = (key?: string | number) => (
-    <span key={key} className="ab-write-line ab-wordproblem-gap" />
+    <span key={key} className="ab-write-line ab-wordproblem-gap" data-ab-straight="" />
   );
 
   /** Text mit Ergebnisbezügen: gelöst eingesetzt, sonst als Lücke. */

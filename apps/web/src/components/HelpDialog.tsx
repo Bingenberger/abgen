@@ -59,9 +59,11 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                   Schreiben, Üben, Gestalten, Bilder: Felder einfügen (antippen oder aufs Blatt
                   ziehen). Unter Üben stehen alle Übungen mit Vorschau, nach Themen sortiert
                   (Rechnen, Rechenmuster, Zahlen &amp; Mengen, Größen &amp; Geometrie, Sprache &amp;
-                  Rätsel, Lösen &amp; Prüfen, Fertiges). Seiten: Miniaturen, Ebenen und unter
-                  „Blatt“ Format, Ränder, Kopfzeile „Name / Datum“, Seitenrahmen und Stil der
-                  Übungen.
+                  Rätsel, Lösen &amp; Prüfen, Fertiges). Textaufgaben kommen aus Vorlagen; mit „Text
+                  bearbeiten“ schreibst du eigene – Zahlen als {'{a}'} bis {'{f}'}, die Rechnung z.
+                  B. {'{a} - {b}'}, im Antwortsatz {'{=}'} für das Ergebnis. Seiten: Miniaturen,
+                  Ebenen und unter „Blatt“ Format, Ränder, Kopfzeile „Name / Datum“, Seitenrahmen
+                  und Stil der Übungen.
                 </dd>
               </div>
               <div>

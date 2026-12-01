@@ -541,3 +541,21 @@ hat keine eigenen Regeln, Freundlich/Bunt ändern nur Linien, Rundungen, Fläche
 Schriftstärke, nie Maße. Die Themen unter „Üben“ stehen in `UEBEN_TOPICS`
 (`palette/palette.tsx`); die Vorschauen erzeugt `ExercisePreview` einmal je Art und Sitzung.
 Übungen werden mit `defaultTaskSize` platziert, nicht mit der Sammelgröße für Aufgaben.
+
+### E-Bausteine – Textaufgabe, Bild als Lösung, Pfeilbild beidseitig (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-01-bausteine-design.md`. Die Textaufgabe ist ein
+`task` mit `kind: 'wordProblem'`; mitgelieferte und eigene Vorlagen haben dieselbe Form
+(`wordProblemTemplateSchema`, eigene Fassung in `config.custom`). Rechnungen liest ein eigener
+Parser (`packages/generators/src/wordProblems/expression.ts`, kein `eval`); Formate: Euro in
+Cent, Uhrzeit und Dauer in Minuten. Der Zahlenraum gilt in gedruckter Einheit (Euro in ganzen
+Euro, Dauer in Minuten); Uhrzeiten nur gegen ihr eigenes Min/Max. Gewürfelt wird mit
+Verwerfen: jedes Ergebnis nicht negativ, im Zahlenraum, höchstens so viele Kommastellen wie
+eingestellt; auch Platzhalterwerte müssen dazu passen (Cent-Vorlagen also nur mit
+Kommastellen). Was auf dem Arbeitsblatt steht, liegt in `item.display` (kein Neuwürfeln beim
+Umschalten). Bei „Rechnung ohne Ergebnis“ bleiben alle Ergebnisse leer, auch Bezüge `{=1}` in
+späteren Schritten. Eine kaputte Rechnung meldet keine Folgefehler dahinter. Die
+Selbstkontrolle nimmt nur die Zelle `result`.
+`solutionImage.correctAssetId` darf leer sein (frisch eingefügt); `reseed` ist optional und
+mischt die Bilder. Pfeilbild beidseitig: Rückwärts-Operator aus dem Vorwärts-Operator
+(`inverseOperator`), gleiche Rolle, Feldgröße bleibt.

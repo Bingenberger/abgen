@@ -58,6 +58,15 @@ function selectionBox(): Box | null {
   return { left, top, width: right - left, height: bottom - top };
 }
 
+/** Andere Felder der aktuellen Seite: Die Karte soll sie nicht verdecken. */
+function otherFields(): Box[] {
+  return [...document.querySelectorAll('.sheet.is-active .item')]
+    .filter(
+      (node) => !useSelectionStore.getState().ids.includes(node.getAttribute('data-item-id') ?? ''),
+    )
+    .map((node) => toBox(node.getBoundingClientRect()));
+}
+
 /** Sichtbarer Teil der Zeichenfläche ohne Seitenleiste und Federmäppchen. */
 function freeArea(): Box | null {
   const canvas = document.querySelector('.canvas')?.getBoundingClientRect();
@@ -140,10 +149,13 @@ export function FieldCard({ textEditor }: { textEditor: unknown }) {
     const target = selectionBox();
     const area = freeArea();
     if (!element || !target || !area) return;
-    const next = placeCard(target, area, {
-      width: element.offsetWidth,
-      height: element.offsetHeight,
-    });
+    const next = placeCard(
+      target,
+      area,
+      { width: element.offsetWidth, height: element.offsetHeight },
+      12,
+      otherFields(),
+    );
     setPosition((current) =>
       current && current.left === next.left && current.top === next.top
         ? current

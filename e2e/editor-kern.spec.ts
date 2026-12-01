@@ -121,6 +121,8 @@ test.describe('1.2 Felder bearbeiten', () => {
     // Auswahlrechteck über beide Felder ziehen (nur im sichtbaren Bereich,
     // damit die Zeigerereignisse im Fenster liegen; rechts neben dem Federmäppchen).
     const sheet = (await page.locator('.sheet.is-active .sheet-content').boundingBox())!;
+    // Auswahl aufheben: Die Karte am Feld läge sonst über dem Startpunkt.
+    await page.keyboard.press('Escape');
     await page.mouse.move(sheet.x + 160 * PX_PER_MM, sheet.y + 100 * PX_PER_MM);
     await page.mouse.down();
     await page.mouse.move(sheet.x + 2, sheet.y + 2, { steps: 10 });

@@ -43,27 +43,27 @@ Vitest, Playwright (desktop-chromium, ipad, android-tablet).
 
 ## Datei-Überblick
 
-| Datei | Aufgabe |
-|---|---|
-| `apps/web/src/palette/palette.tsx` (neu) | Themen, Feld-Einträge (heute `TOOLS` in `Toolbar.tsx`), Varianten, `searchPalette` |
-| `apps/web/src/palette/palette.test.ts` (neu) | Abdeckung und Suche |
-| `apps/web/src/commands/menu.ts` (neu) + `menu.test.ts` | Gruppen des ☰-Menüs, Nachweis, dass jeder Einfügen-Befehl anderswo erreichbar ist |
-| `apps/web/src/components/card/placeCard.ts` (neu) + `.test.ts` | Lage der Karte |
-| `apps/web/src/text/documentSpellcheck.ts` (neu) + `.test.ts` | Funde im ganzen Dokument; `itemText`/`hasText` ziehen hierher um |
-| `apps/web/src/state/uiStore.ts` (neu) | offenes Thema, Seitenleiste offen, Seiten angeheftet, Prüfliste offen |
-| `apps/web/src/components/editor/EditorHeader.tsx` (neu) | Kopfzeile inkl. ☰-Menü, Prüfen, Gemeinsam |
-| `apps/web/src/components/editor/MainMenu.tsx` (neu) | ☰-Menü (ersetzt `MenuBar.tsx`) |
-| `apps/web/src/components/editor/PencilCase.tsx` (neu) | Federmäppchen + Auswahl (ersetzt `Toolbar.tsx`) |
-| `apps/web/src/components/editor/FieldCard.tsx` (neu) | Karte am Feld |
-| `apps/web/src/components/editor/SettingsDrawer.tsx` (neu) | „Alle Einstellungen“ (enthält `PropertiesPanel`) |
-| `apps/web/src/components/editor/PagesPanel.tsx` (neu) | Thema Seiten (enthält `PagePanel`, `LayerPanel`, Blatt-Aktionen) |
-| `apps/web/src/components/editor/CanvasCorners.tsx` (neu) | Ecken unten |
-| `apps/web/src/components/editor/SpellcheckList.tsx` (neu) | Prüfliste |
-| `apps/web/src/components/editor/CollabMenu.tsx` (neu) | ersetzt `CollabBar.tsx` |
-| `apps/web/src/views/EditorView.tsx` | neuer Aufbau |
-| `apps/web/src/App.tsx` | App-Kopf nicht im Editor; neuer Logo-Kopf |
-| `apps/web/src/styles.css`, `workspace.css` | Tokens, Farbwelt, neue Komponenten; Altes entfernen |
-| `e2e/oberflaeche.spec.ts` (neu), `e2e/helpers.ts`, bestehende Specs | Tests |
+| Datei                                                               | Aufgabe                                                                            |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `apps/web/src/palette/palette.tsx` (neu)                            | Themen, Feld-Einträge (heute `TOOLS` in `Toolbar.tsx`), Varianten, `searchPalette` |
+| `apps/web/src/palette/palette.test.ts` (neu)                        | Abdeckung und Suche                                                                |
+| `apps/web/src/commands/menu.ts` (neu) + `menu.test.ts`              | Gruppen des ☰-Menüs, Nachweis, dass jeder Einfügen-Befehl anderswo erreichbar ist |
+| `apps/web/src/components/card/placeCard.ts` (neu) + `.test.ts`      | Lage der Karte                                                                     |
+| `apps/web/src/text/documentSpellcheck.ts` (neu) + `.test.ts`        | Funde im ganzen Dokument; `itemText`/`hasText` ziehen hierher um                   |
+| `apps/web/src/state/uiStore.ts` (neu)                               | offenes Thema, Seitenleiste offen, Seiten angeheftet, Prüfliste offen              |
+| `apps/web/src/components/editor/EditorHeader.tsx` (neu)             | Kopfzeile inkl. ☰-Menü, Prüfen, Gemeinsam                                         |
+| `apps/web/src/components/editor/MainMenu.tsx` (neu)                 | ☰-Menü (ersetzt `MenuBar.tsx`)                                                    |
+| `apps/web/src/components/editor/PencilCase.tsx` (neu)               | Federmäppchen + Auswahl (ersetzt `Toolbar.tsx`)                                    |
+| `apps/web/src/components/editor/FieldCard.tsx` (neu)                | Karte am Feld                                                                      |
+| `apps/web/src/components/editor/SettingsDrawer.tsx` (neu)           | „Alle Einstellungen“ (enthält `PropertiesPanel`)                                   |
+| `apps/web/src/components/editor/PagesPanel.tsx` (neu)               | Thema Seiten (enthält `PagePanel`, `LayerPanel`, Blatt-Aktionen)                   |
+| `apps/web/src/components/editor/CanvasCorners.tsx` (neu)            | Ecken unten                                                                        |
+| `apps/web/src/components/editor/SpellcheckList.tsx` (neu)           | Prüfliste                                                                          |
+| `apps/web/src/components/editor/CollabMenu.tsx` (neu)               | ersetzt `CollabBar.tsx`                                                            |
+| `apps/web/src/views/EditorView.tsx`                                 | neuer Aufbau                                                                       |
+| `apps/web/src/App.tsx`                                              | App-Kopf nicht im Editor; neuer Logo-Kopf                                          |
+| `apps/web/src/styles.css`, `workspace.css`                          | Tokens, Farbwelt, neue Komponenten; Altes entfernen                                |
+| `e2e/oberflaeche.spec.ts` (neu), `e2e/helpers.ts`, bestehende Specs | Tests                                                                              |
 
 Gelöscht werden am Ende: `Toolbar.tsx`, `MenuBar.tsx`, `CollabBar.tsx` (Inhalt ist umgezogen).
 
@@ -79,12 +79,14 @@ Gelöscht werden am Ende: `Toolbar.tsx`, `MenuBar.tsx`, `CollabBar.tsx` (Inhalt 
 ### Task 1: Farbwelt, Schrift und Grundbausteine
 
 **Files:**
+
 - Modify: `apps/web/src/styles.css` (`:root`, Dunkelmodus, Grundelemente: Knöpfe, Eingaben, Dialoge, Fokusring)
 - Modify: `apps/web/src/main.tsx` (Schrift importieren)
 - Modify: `apps/web/package.json` (Abhängigkeit `@fontsource-variable/nunito`)
 - Test: `e2e/oberflaeche.spec.ts` (neu)
 
 **Interfaces:**
+
 - Produces: CSS-Variablen, die alle späteren Tasks benutzen:
   `--bg #fdf8f0`, `--surface #fff`, `--surface-muted #fbf1e4`, `--border #eadfcf`, `--text #3a3340`,
   `--text-muted`, `--accent` (Koralle `#ef6f6c`), `--theme-schreiben #ef6f6c`, `--theme-ueben #47b39d`,
@@ -117,45 +119,71 @@ test('Farbwelt Pastell-Bunt: cremefarbener Hintergrund, Drucken in Koralle', asy
 ### Task 2: Reine Logik – Katalog, Suche, Menü-Abdeckung, Kartenlage
 
 **Files:**
+
 - Create: `apps/web/src/palette/palette.tsx`, `apps/web/src/palette/palette.test.ts`
 - Create: `apps/web/src/commands/menu.ts`, `apps/web/src/commands/menu.test.ts`
 - Create: `apps/web/src/components/card/placeCard.ts`, `apps/web/src/components/card/placeCard.test.ts`
 - Modify: `apps/web/src/components/Toolbar.tsx` (importiert `TOOLS` künftig aus `palette.tsx`; bleibt bis Task 3)
 
 **Interfaces:**
+
 - Produces (`palette.tsx`):
   ```ts
   export type ThemeId = 'schreiben' | 'ueben' | 'gestalten' | 'bilder' | 'seiten';
-  export interface Theme { id: ThemeId; label: string; icon: ReactNode }
-  export const THEMES: readonly Theme[];            // Reihenfolge laut Spec
+  export interface Theme {
+    id: ThemeId;
+    label: string;
+    icon: ReactNode;
+  }
+  export const THEMES: readonly Theme[]; // Reihenfolge laut Spec
   export type PaletteAction =
     | { kind: 'insert'; type: ToolType; options?: CreateItemOptions }
     | { kind: 'catalog'; type: 'shape' | 'task' | 'grid' }
-    | { kind: 'image'; tab: 'upload' | ImageSource }   // ImageSource aus ImageUploadDialog
+    | { kind: 'image'; tab: 'upload' | ImageSource } // ImageSource aus ImageUploadDialog
     | { kind: 'library' }
-    | { kind: 'template' }                              // Task 11
-    | { kind: 'recentImage'; assetId: string };         // Task 10, nur in Suchergebnissen/dynamisch
+    | { kind: 'template' } // Task 11
+    | { kind: 'recentImage'; assetId: string }; // Task 10, nur in Suchergebnissen/dynamisch
   export interface PaletteEntry {
-    key: string; theme: ThemeId; label: string; hint: string; icon: ReactNode;
-    action: PaletteAction; section?: string;            // z. B. 'Fertige Bausteine'
-    commandId?: string;                                 // passender Befehl aus commands.ts
+    key: string;
+    theme: ThemeId;
+    label: string;
+    hint: string;
+    icon: ReactNode;
+    action: PaletteAction;
+    section?: string; // z. B. 'Fertige Bausteine'
+    commandId?: string; // passender Befehl aus commands.ts
   }
-  export const TOOLS: readonly Tool[];                  // unverändert aus Toolbar.tsx umgezogen
+  export const TOOLS: readonly Tool[]; // unverändert aus Toolbar.tsx umgezogen
   export function entriesFor(theme: Exclude<ThemeId, 'seiten'>): PaletteEntry[];
   export function searchPalette(query: string): PaletteEntry[];
   ```
 - Produces (`menu.ts`):
   ```ts
-  export const MAIN_MENU_GROUPS: CommandGroup[] =
-    ['datei', 'bearbeiten', 'anordnen', 'ausrichten', 'ansicht', 'hilfe'];
+  export const MAIN_MENU_GROUPS: CommandGroup[] = [
+    'datei',
+    'bearbeiten',
+    'anordnen',
+    'ausrichten',
+    'ansicht',
+    'hilfe',
+  ];
   export const PAGES_PANEL_COMMANDS: readonly string[] = ['insert.page', 'insert.removePage'];
   ```
 - Produces (`placeCard.ts`):
   ```ts
-  export interface Box { left: number; top: number; width: number; height: number }
+  export interface Box {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  }
   export type CardSide = 'right' | 'left' | 'below' | 'above' | 'inside';
-  export function placeCard(target: Box, bounds: Box, card: { width: number; height: number },
-    gap?: number /* default 12 */): { left: number; top: number; side: CardSide };
+  export function placeCard(
+    target: Box,
+    bounds: Box,
+    card: { width: number; height: number },
+    gap?: number /* default 12 */,
+  ): { left: number; top: number; side: CardSide };
   ```
   Regel: rechts neben dem Ziel, wenn es ganz in `bounds` passt; sonst links; sonst darunter;
   sonst darüber; sonst `inside` (unten rechts in `bounds`, 12 px Abstand). Bei rechts/links wird
@@ -163,12 +191,12 @@ test('Farbwelt Pastell-Bunt: cremefarbener Hintergrund, Drucken in Koralle', asy
 
 Einträge (Labels exakt, `commandId` wo vorhanden):
 
-| Thema | Einträge (Label → Aktion) |
-|---|---|
+| Thema     | Einträge (Label → Aktion)                                                                                                                                                                             |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | schreiben | Text → insert text (`insert.text`); Sprechblase → insert bubble (`insert.bubble`); Lineatur → insert linedText (`insert.linedText`); Karofeld → catalog grid (`insert.grid`); Formel → insert formula |
-| ueben | Aufgabe → catalog task (`insert.task`); Wortsuche; Schüttelwort; Textlösung; Selbstkontrolle; Nummer (`insert.numbering`); Abschnitt „Fertige Bausteine“: Bibliothek → library (`insert.library`) |
-| gestalten | Form → catalog shape (`insert.shape`); Tabelle (`insert.table`); Diagramm; Piktogramm; QR-Code |
-| bilder | Bild suchen → image `arasaac` (erste Bildquelle); Hochladen → image `upload`; Vom Smartphone → image `upload` |
+| ueben     | Aufgabe → catalog task (`insert.task`); Wortsuche; Schüttelwort; Textlösung; Selbstkontrolle; Nummer (`insert.numbering`); Abschnitt „Fertige Bausteine“: Bibliothek → library (`insert.library`)     |
+| gestalten | Form → catalog shape (`insert.shape`); Tabelle (`insert.table`); Diagramm; Piktogramm; QR-Code                                                                                                        |
+| bilder    | Bild suchen → image `arasaac` (erste Bildquelle); Hochladen → image `upload`; Vom Smartphone → image `upload`                                                                                         |
 
 `hint` kommt aus den heutigen `TOOLS`-Hinweisen. Die Suche durchsucht Label + Hinweis aller
 Einträge und zusätzlich die Varianten (`SHAPE_KINDS`, `GRID_DISPLAYS`, `TASK_KINDS`) als direkte
@@ -178,54 +206,95 @@ leere Suche → `[]`.
 - [ ] **Step 1: Failing tests schreiben**
 
 `palette.test.ts`:
+
 ```ts
 it('Themen in der Reihenfolge Schreiben, Üben, Gestalten, Bilder, Seiten', () => {
-  expect(THEMES.map((t) => t.label)).toEqual(['Schreiben', 'Üben', 'Gestalten', 'Bilder', 'Seiten']);
+  expect(THEMES.map((t) => t.label)).toEqual([
+    'Schreiben',
+    'Üben',
+    'Gestalten',
+    'Bilder',
+    'Seiten',
+  ]);
 });
 it('jeder bisherige Feldtyp steht in genau einem Thema', () => {
   const all = (['schreiben', 'ueben', 'gestalten', 'bilder'] as const).flatMap(entriesFor);
   for (const tool of TOOLS) {
     const hits = all.filter((e) =>
-      tool.type === 'image' ? e.action.kind === 'image'
-        : 'type' in e.action && e.action.type === tool.type);
+      tool.type === 'image'
+        ? e.action.kind === 'image'
+        : 'type' in e.action && e.action.type === tool.type,
+    );
     expect(hits.length, tool.label).toBeGreaterThanOrEqual(1);
     expect(new Set(hits.map((e) => e.theme)).size, tool.label).toBe(1);
   }
 });
 it('Schreiben enthält genau Text, Sprechblase, Lineatur, Karofeld, Formel', () => {
-  expect(entriesFor('schreiben').map((e) => e.label))
-    .toEqual(['Text', 'Sprechblase', 'Lineatur', 'Karofeld', 'Formel']);
+  expect(entriesFor('schreiben').map((e) => e.label)).toEqual([
+    'Text',
+    'Sprechblase',
+    'Lineatur',
+    'Karofeld',
+    'Formel',
+  ]);
 });
 // dasselbe für ueben (…, 'Nummer', 'Bibliothek'), gestalten, bilder laut Tabelle
 it('Suche findet über alle Themen und Varianten', () => {
-  expect(searchPalette('wort').map((e) => e.label)).toEqual(expect.arrayContaining(['Wortsuche', 'Schüttelwort']));
-  expect(searchPalette('KREIS').some((e) => e.action.kind === 'insert' && e.action.type === 'shape')).toBe(true);
+  expect(searchPalette('wort').map((e) => e.label)).toEqual(
+    expect.arrayContaining(['Wortsuche', 'Schüttelwort']),
+  );
+  expect(
+    searchPalette('KREIS').some((e) => e.action.kind === 'insert' && e.action.type === 'shape'),
+  ).toBe(true);
   expect(searchPalette('  ')).toEqual([]);
 });
 ```
 
 `menu.test.ts`:
+
 ```ts
 it('jeder Befehl außer „Einfügen“ steht im ☰-Menü', () => {
   for (const command of COMMANDS.filter((c) => c.group !== 'einfuegen'))
     expect(MAIN_MENU_GROUPS, command.id).toContain(command.group);
 });
 it('jeder Einfügen-Befehl ist im Federmäppchen oder im Seiten-Panel erreichbar', () => {
-  const palette = (['schreiben', 'ueben', 'gestalten', 'bilder'] as const).flatMap(entriesFor).map((e) => e.commandId);
+  const palette = (['schreiben', 'ueben', 'gestalten', 'bilder'] as const)
+    .flatMap(entriesFor)
+    .map((e) => e.commandId);
   for (const command of commandsByGroup('einfuegen'))
     expect([...palette, ...PAGES_PANEL_COMMANDS], command.id).toContain(command.id);
 });
 ```
+
 (`COMMANDS` ist in `commands.ts` exportiert.)
 
 `placeCard.test.ts` (bounds `{0,0,1000,700}`, card `{200,240}`):
+
 ```ts
-it('rechts neben dem Feld, oben bündig', () => expect(placeCard({left:100,top:100,width:200,height:100}, B, C)).toEqual({ left: 312, top: 100, side: 'right' }));
-it('links, wenn rechts kein Platz ist', () => expect(placeCard({left:700,top:100,width:200,height:100}, B, C).side).toBe('left'));
-it('darunter, wenn das Feld fast die ganze Breite einnimmt', () => expect(placeCard({left:50,top:50,width:900,height:100}, B, C)).toEqual({ left: 50, top: 162, side: 'below' }));
-it('darüber, wenn unten kein Platz ist', () => expect(placeCard({left:50,top:400,width:900,height:250}, B, C).side).toBe('above'));
-it('innen unten rechts, wenn das Feld alles füllt', () => expect(placeCard({left:0,top:0,width:1000,height:700}, B, C)).toEqual({ left: 788, top: 448, side: 'inside' }));
-it('klemmt top in den sichtbaren Bereich', () => expect(placeCard({left:100,top:600,width:200,height:60}, B, C).top).toBe(460));
+it('rechts neben dem Feld, oben bündig', () =>
+  expect(placeCard({ left: 100, top: 100, width: 200, height: 100 }, B, C)).toEqual({
+    left: 312,
+    top: 100,
+    side: 'right',
+  }));
+it('links, wenn rechts kein Platz ist', () =>
+  expect(placeCard({ left: 700, top: 100, width: 200, height: 100 }, B, C).side).toBe('left'));
+it('darunter, wenn das Feld fast die ganze Breite einnimmt', () =>
+  expect(placeCard({ left: 50, top: 50, width: 900, height: 100 }, B, C)).toEqual({
+    left: 50,
+    top: 162,
+    side: 'below',
+  }));
+it('darüber, wenn unten kein Platz ist', () =>
+  expect(placeCard({ left: 50, top: 400, width: 900, height: 250 }, B, C).side).toBe('above'));
+it('innen unten rechts, wenn das Feld alles füllt', () =>
+  expect(placeCard({ left: 0, top: 0, width: 1000, height: 700 }, B, C)).toEqual({
+    left: 788,
+    top: 448,
+    side: 'inside',
+  }));
+it('klemmt top in den sichtbaren Bereich', () =>
+  expect(placeCard({ left: 100, top: 600, width: 200, height: 60 }, B, C).top).toBe(460));
 ```
 
 - [ ] **Step 2: Tests laufen lassen** – `pnpm --filter @abgen/web test` → FAIL (Module fehlen).
@@ -238,6 +307,7 @@ it('klemmt top in den sichtbaren Bereich', () => expect(placeCard({left:100,top:
 ### Task 3: Federmäppchen ersetzt die Feldliste
 
 **Files:**
+
 - Create: `apps/web/src/state/uiStore.ts`, `apps/web/src/components/editor/PencilCase.tsx`
 - Modify: `apps/web/src/views/EditorView.tsx` (Toolbar aus linker Spalte entfernen, `PencilCase` über der Zeichenfläche), `apps/web/src/components/ImageUploadDialog.tsx` (Prop `initialTab?: 'upload' | ImageSource`), CSS
 - Delete: `apps/web/src/components/Toolbar.tsx`
@@ -245,14 +315,19 @@ it('klemmt top in den sichtbaren Bereich', () => expect(placeCard({left:100,top:
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `THEMES`, `entriesFor`, `searchPalette`, `PaletteAction` (Task 2).
 - Produces (`uiStore.ts`):
   ```ts
   interface UiState {
-    tray: ThemeId | null; openTray(id: ThemeId | null): void;
-    settingsOpen: boolean; setSettingsOpen(open: boolean): void;   // Task 5
-    pagesPinned: boolean; setPagesPinned(pinned: boolean): void;   // Task 7
-    spellOpen: boolean; setSpellOpen(open: boolean): void;         // Task 8
+    tray: ThemeId | null;
+    openTray(id: ThemeId | null): void;
+    settingsOpen: boolean;
+    setSettingsOpen(open: boolean): void; // Task 5
+    pagesPinned: boolean;
+    setPagesPinned(pinned: boolean): void; // Task 7
+    spellOpen: boolean;
+    setSpellOpen(open: boolean): void; // Task 8
   }
   export const useUiStore: UseBoundStore<StoreApi<UiState>>;
   ```
@@ -275,7 +350,10 @@ statt der Themenkacheln; „Keine passenden Felder gefunden.“ bei 0 Treffern.
 ```ts
 test('Thema öffnen, Kachel einfügen, Auswahl schließt', async ({ page }) => {
   await signInWithDocument(page);
-  await page.getByRole('navigation', { name: 'Federmäppchen' }).getByRole('button', { name: 'Schreiben' }).click();
+  await page
+    .getByRole('navigation', { name: 'Federmäppchen' })
+    .getByRole('button', { name: 'Schreiben' })
+    .click();
   const tray = page.getByRole('dialog', { name: 'Schreiben' });
   await tray.getByRole('button', { name: 'Text', exact: true }).click();
   await expect(tray).toBeHidden();
@@ -285,19 +363,27 @@ test('Suche findet Felder aus allen Themen', async ({ page }) => {
   await signInWithDocument(page);
   await page.getByRole('button', { name: 'Üben' }).click();
   await page.getByLabel('Felder suchen').fill('tabelle');
-  await expect(page.getByRole('dialog', { name: 'Üben' }).getByRole('button', { name: 'Tabelle', exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole('dialog', { name: 'Üben' })
+      .getByRole('button', { name: 'Tabelle', exact: true }),
+  ).toBeVisible();
 });
 test('Esc schließt die Auswahl, ohne die Feldauswahl aufzuheben', async ({ page }) => {
   await signInWithDocument(page);
-  await insertField(page);                       // Form, ist danach ausgewählt
+  await insertField(page); // Form, ist danach ausgewählt
   await page.getByRole('button', { name: 'Gestalten' }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Gestalten' })).toBeHidden();
   await expect(page.locator('.editor')).toHaveAttribute('data-selection', '1');
   await expect(page.getByRole('button', { name: 'Gestalten' })).toBeFocused();
 });
-test('aus der Auswahl aufs Blatt ziehen', async ({ page }) => { /* dragTo von Kachel „Text“ auf .ab-sheet; 1 Feld; Auswahl zu */ });
-test('Bilder → Hochladen öffnet den Dialog auf dem Reiter Hochladen', async ({ page }) => { /* role=tab "Hochladen" aria-selected=true */ });
+test('aus der Auswahl aufs Blatt ziehen', async ({ page }) => {
+  /* dragTo von Kachel „Text“ auf .ab-sheet; 1 Feld; Auswahl zu */
+});
+test('Bilder → Hochladen öffnet den Dialog auf dem Reiter Hochladen', async ({ page }) => {
+  /* role=tab "Hochladen" aria-selected=true */
+});
 ```
 
 - [ ] **Step 2: Tests laufen lassen** → FAIL (kein Federmäppchen).
@@ -311,6 +397,7 @@ test('Bilder → Hochladen öffnet den Dialog auf dem Reiter Hochladen', async (
 ### Task 4: Kopfzeile, ☰-Menü, Ecken unten
 
 **Files:**
+
 - Create: `apps/web/src/components/editor/EditorHeader.tsx`, `MainMenu.tsx`, `CollabMenu.tsx`, `CanvasCorners.tsx`
 - Modify: `apps/web/src/views/EditorView.tsx`, `apps/web/src/App.tsx` (App-Kopf auf `screen === 'editor'` nicht zeigen), CSS
 - Delete: `apps/web/src/components/MenuBar.tsx`, `apps/web/src/components/CollabBar.tsx`
@@ -318,6 +405,7 @@ test('Bilder → Hochladen öffnet den Dialog auf dem Reiter Hochladen', async (
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `MAIN_MENU_GROUPS` (Task 2), `COMMAND_GROUP_LABEL`, `commandsByGroup`, `readCommandContext`, `formatShortcut`.
 - Produces (DOM): `<header class="editor-header">` mit Knopf „Zur Übersicht“ (Logo „ab“ Koralle + „gen“ Mint),
   Eingabe „Titel“, Status `data-testid="save-state"` (Texte wie heute), „Rückgängig“, „Wiederholen“,
@@ -345,15 +433,29 @@ test('eine Kopfzeile: kein App-Kopf, keine Menüleiste im Editor', async ({ page
 test('☰-Menü enthält alle Gruppen außer Einfügen und führt Befehle aus', async ({ page }) => {
   await signInWithDocument(page);
   await page.getByRole('button', { name: 'Menü' }).click();
-  for (const heading of ['Datei', 'Bearbeiten', 'Anordnen', 'Ausrichten und verteilen', 'Ansicht', 'Hilfe'])
+  for (const heading of [
+    'Datei',
+    'Bearbeiten',
+    'Anordnen',
+    'Ausrichten und verteilen',
+    'Ansicht',
+    'Hilfe',
+  ])
     await expect(page.getByRole('menu').getByText(heading, { exact: true })).toBeVisible();
   await page.getByRole('menuitem', { name: /Tastenkürzel anzeigen/ }).click();
   await expect(page.getByRole('dialog', { name: /Tastenkürzel/ })).toBeVisible();
 });
-test('Logo führt zur Übersicht', async ({ page }) => { /* Klick „Zur Übersicht“ → heading „Meine Arbeitsblätter“ */ });
-test('Einrasten-Umschalter unten links', async ({ page }) => { /* aria-pressed wechselt; Strg+… nicht nötig */ });
-test('Gemeinsam bearbeiten sitzt in der Kopfzeile', async ({ page }) => { /* Knopf → Popover → Checkbox sichtbar */ });
+test('Logo führt zur Übersicht', async ({ page }) => {
+  /* Klick „Zur Übersicht“ → heading „Meine Arbeitsblätter“ */
+});
+test('Einrasten-Umschalter unten links', async ({ page }) => {
+  /* aria-pressed wechselt; Strg+… nicht nötig */
+});
+test('Gemeinsam bearbeiten sitzt in der Kopfzeile', async ({ page }) => {
+  /* Knopf → Popover → Checkbox sichtbar */
+});
 ```
+
 (Die Überschriften kommen aus `COMMAND_GROUP_LABEL`; Labels vorher dort nachsehen und exakt übernehmen.)
 
 - [ ] **Step 2: Tests laufen lassen** → FAIL.
@@ -367,12 +469,14 @@ test('Gemeinsam bearbeiten sitzt in der Kopfzeile', async ({ page }) => { /* Kno
 ### Task 5: Seitenleiste „Alle Einstellungen“
 
 **Files:**
+
 - Create: `apps/web/src/components/editor/SettingsDrawer.tsx`
 - Modify: `apps/web/src/views/EditorView.tsx` (rechte Spalte raus), `apps/web/src/components/PropertiesPanel.tsx` (ohne Auswahl nichts rendern – `DocumentProperties` zieht in Task 7 ins Seiten-Panel; `TextTools` bleibt vorerst hier und zieht in Task 6 in die Karte), CSS
 - Modify: `e2e/helpers.ts` (neu `settings`), alle Specs mit `.properties`
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useUiStore.settingsOpen/setSettingsOpen` (Task 3).
 - Produces: `<aside aria-label="Alle Einstellungen" class="settings-drawer">` rechts, darin
   unverändert `<PropertiesPanel>` (Klasse `.properties` bleibt) und Knopf „Einstellungen schließen“.
@@ -387,7 +491,9 @@ test('Gemeinsam bearbeiten sitzt in der Kopfzeile', async ({ page }) => { /* Kno
 - [ ] **Step 1: Failing tests schreiben**
 
 ```ts
-test('Alle Einstellungen bleibt beim Auswahlwechsel offen und ist ohne Auswahl weg', async ({ page }) => {
+test('Alle Einstellungen bleibt beim Auswahlwechsel offen und ist ohne Auswahl weg', async ({
+  page,
+}) => {
   await openDocumentWithItems(page, 2);
   await page.locator('.ab-item').first().click();
   await page.getByRole('button', { name: 'Alle Einstellungen …' }).click();
@@ -395,7 +501,7 @@ test('Alle Einstellungen bleibt beim Auswahlwechsel offen und ist ohne Auswahl w
   await expect(drawer.getByLabel('X in mm')).toBeVisible();
   await page.locator('.ab-item').nth(1).click();
   await expect(drawer).toBeVisible();
-  await page.keyboard.press('Escape');                 // Auswahl aufheben
+  await page.keyboard.press('Escape'); // Auswahl aufheben
   await expect(drawer).toBeHidden();
 });
 test('ohne Auswahl keine technischen Blattwerte rechts', async ({ page }) => {
@@ -415,17 +521,20 @@ test('ohne Auswahl keine technischen Blattwerte rechts', async ({ page }) => {
 ### Task 6: Karte am Feld
 
 **Files:**
+
 - Create: `apps/web/src/components/editor/FieldCard.tsx`, `apps/web/src/components/editor/cardQuick.tsx`
 - Modify: `apps/web/src/views/EditorView.tsx`, `apps/web/src/components/SelectionOverlay.tsx` (Hülle bekommt `data-testid="selection-hull"`, falls noch kein stabiler Selektor existiert), `PropertiesPanel.tsx` (Textwerkzeuge raus), CSS
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `placeCard` (Task 2); `useUiStore.setSettingsOpen` (Task 5); Befehle aus `commands.ts` über `readCommandContext` (`edit.duplicate`, `arrange.forward`, `arrange.backward`, `edit.lock`, `edit.delete`, `task.reroll`, `align.*`, `arrange.group`, `arrange.ungroup`); `TextTools` (lazy, wie im Panel); `ITEM_TYPE_LABEL`; Thema je Feldtyp aus `palette.tsx` (neu: `export function themeOf(type: ItemType): ThemeId`, Bild → `bilder`, Gruppe gemischt → kein Punkt).
 - Produces: `<section aria-label="Feld-Karte" class="field-card">`, fest positioniert in der
   Zeichenfläche per `placeCard(hülle.getBoundingClientRect(), zeichenfläche.getBoundingClientRect(), kartengröße)`;
   neu berechnet bei Auswahl, Zoom, Scrollen, Größenänderung, Ziehen-Ende. Während des Ziehens/Skalierens ausgeblendet.
 
 Inhalt:
+
 - **Ein Feld:** Kopf (Punkt in Themenfarbe + Feldtyp); Schnellbereich je Typ aus `cardQuick.tsx`:
   Übungen (`task`, `wordSearch`, `letterCloud`) „Neu würfeln“; Bild „Bild bearbeiten …“ (öffnet
   `useImageEditStore`); Text/Sprechblase/Lineatur: nichts zusätzlich (Schrift steckt in
@@ -451,27 +560,41 @@ test('Karte erscheint neben dem Feld und verdeckt es nicht', async ({ page }) =>
   const card = page.getByRole('region', { name: 'Feld-Karte' });
   const hull = await page.getByTestId('selection-hull').boundingBox();
   const box = await card.boundingBox();
-  expect(box!.x >= hull!.x + hull!.width || box!.x + box!.width <= hull!.x
-    || box!.y >= hull!.y + hull!.height || box!.y + box!.height <= hull!.y).toBe(true);
+  expect(
+    box!.x >= hull!.x + hull!.width ||
+      box!.x + box!.width <= hull!.x ||
+      box!.y >= hull!.y + hull!.height ||
+      box!.y + box!.height <= hull!.y,
+  ).toBe(true);
 });
 test('Karte: Duplizieren, Löschen, Rückgängig per Tastatur', async ({ page }) => {
   await signInWithDocument(page);
   await insertField(page);
-  await page.getByRole('region', { name: 'Feld-Karte' }).getByRole('button', { name: 'Duplizieren' }).click();
+  await page
+    .getByRole('region', { name: 'Feld-Karte' })
+    .getByRole('button', { name: 'Duplizieren' })
+    .click();
   await expect(page.locator('.ab-item')).toHaveCount(2);
   await page.keyboard.press('ControlOrMeta+z');
   await expect(page.locator('.ab-item')).toHaveCount(1);
 });
-test('Feld am rechten Rand: Karte weicht nach links aus', async ({ page }) => { /* Feld per setShape an x=180, Breite 25; Karte links der Hülle */ });
+test('Feld am rechten Rand: Karte weicht nach links aus', async ({ page }) => {
+  /* Feld per setShape an x=180, Breite 25; Karte links der Hülle */
+});
 test('gesperrtes Feld: nur Entsperren und Alle Einstellungen', async ({ page }) => {
   /* Form einfügen, Karte „Sperren“; danach Karte hat Knöpfe exakt ['Entsperren', 'Alle Einstellungen …'] */
 });
 test('mehrere Felder: Ausrichten über die Karte', async ({ page }) => {
   /* openDocumentWithItems(2), Strg+A, „Links ausrichten“ → beide X gleich (über settings + Auswahl je Feld) */
 });
-test('Aufgabe: Neu würfeln in der Karte', async ({ page }) => { /* Aufgabe einfügen, Text der Aufgabe merken, Neu würfeln → anderer Text */ });
-test('beim Schreiben zeigt die Karte die Textleiste', async ({ page }) => { /* Text einfügen, Doppelklick → region/toolbar „Textleiste“ mit Knopf „Fett“ */ });
+test('Aufgabe: Neu würfeln in der Karte', async ({ page }) => {
+  /* Aufgabe einfügen, Text der Aufgabe merken, Neu würfeln → anderer Text */
+});
+test('beim Schreiben zeigt die Karte die Textleiste', async ({ page }) => {
+  /* Text einfügen, Doppelklick → region/toolbar „Textleiste“ mit Knopf „Fett“ */
+});
 ```
+
 (Namen der Knöpfe in `TextTools` vorher nachsehen und exakt verwenden.)
 
 - [ ] **Step 2: Tests laufen lassen** → FAIL.
@@ -484,11 +607,13 @@ test('beim Schreiben zeigt die Karte die Textleiste', async ({ page }) => { /* T
 ### Task 7: Thema „Seiten“ – anheftbar, Seitenanzeige unten rechts
 
 **Files:**
+
 - Create: `apps/web/src/components/editor/PagesPanel.tsx`
 - Modify: `apps/web/src/components/editor/PencilCase.tsx` (Seiten öffnet `PagesPanel` statt Kacheln), `CanvasCorners.tsx` (Seitenanzeige mit Blättern), `PagePanel.tsx`/`LayerPanel.tsx` (nur Stil/Überschriften, Verhalten bleibt), `PropertiesPanel.tsx` (`DocumentProperties` raus → hierher), CSS (Tablet: angeheftet = Überlagerung)
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useUiStore.pagesPinned/setPagesPinned`; Befehle `file.pageSetup`, `file.frame`, `task.rerollSheet` über `readCommandContext` (Kontext aus `EditorView` durchreichen).
 - Produces: `PagesPanel` mit Abschnitten in dieser Reihenfolge: **Seiten** (Liste, „Seite hinzufügen“,
   „Seite löschen“), **Ebenen** (`LayerPanel`), **Blatt** (Format/Ränder als Kurzinfo, Knöpfe
@@ -507,7 +632,9 @@ test('Seiten anheften: Ebenen bleiben sichtbar, während man ein Feld wählt', a
   await page.getByRole('button', { name: 'Seiten' }).click();
   await page.getByRole('button', { name: 'Anheften' }).click();
   await page.locator('.ab-item').first().click();
-  await expect(page.getByRole('complementary', { name: 'Seiten' }).getByRole('heading', { name: 'Ebenen' })).toBeVisible();
+  await expect(
+    page.getByRole('complementary', { name: 'Seiten' }).getByRole('heading', { name: 'Ebenen' }),
+  ).toBeVisible();
 });
 test('Seite hinzufügen im Seiten-Panel, Blättern unten rechts', async ({ page }) => {
   await signInWithDocument(page);
@@ -517,7 +644,9 @@ test('Seite hinzufügen im Seiten-Panel, Blättern unten rechts', async ({ page 
   await page.getByRole('button', { name: 'Vorige Seite' }).click();
   await expect(page.getByText('Seite 1 / 2')).toBeVisible();
 });
-test('Seiteneinrichtung und Seitenrahmen sind im Seiten-Panel erreichbar', async ({ page }) => { /* je Dialog sichtbar */ });
+test('Seiteneinrichtung und Seitenrahmen sind im Seiten-Panel erreichbar', async ({ page }) => {
+  /* je Dialog sichtbar */
+});
 ```
 
 - [ ] **Step 2: Tests laufen lassen** → FAIL.
@@ -530,20 +659,30 @@ test('Seiteneinrichtung und Seitenrahmen sind im Seiten-Panel erreichbar', async
 ### Task 8: „✓ Prüfen“ – Rechtschreibung für das ganze Blatt
 
 **Files:**
+
 - Create: `apps/web/src/text/documentSpellcheck.ts`, `apps/web/src/text/documentSpellcheck.test.ts`, `apps/web/src/components/editor/SpellcheckList.tsx`
 - Modify: `apps/web/src/components/SpellcheckPanel.tsx` (`itemText`/`hasText` von dort importieren; Panel bleibt in „Alle Einstellungen“), `EditorHeader.tsx` (Knopf „Prüfen“), `EditorView.tsx` (Wörterbuch beim Öffnen laden), CSS
 - Test: `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `unknownWords` (`text/spellcheck.ts`), `useSpellStore` (`checker`, `personal`, `load`, `addWord`), `replaceWord(itemId, word, replacement)` (`state/actions.ts`), `useSelectionStore.setPage/select`.
 - Produces:
   ```ts
-  export function itemText(item: Item): string;       // umgezogen, unverändert
-  export function hasText(item: Item): boolean;       // umgezogen, unverändert
-  export interface Finding { word: string; pageIndex: number; itemId: string; count: number }
-  export function documentFindings(document: AbDocument,
-    checker: Pick<Speller, 'correct'>, personal: ReadonlySet<string>): Finding[];
-  export function useDocumentFindings(): { findings: Finding[]; ready: boolean };  // in SpellcheckList.tsx oder eigener Hook-Datei
+  export function itemText(item: Item): string; // umgezogen, unverändert
+  export function hasText(item: Item): boolean; // umgezogen, unverändert
+  export interface Finding {
+    word: string;
+    pageIndex: number;
+    itemId: string;
+    count: number;
+  }
+  export function documentFindings(
+    document: AbDocument,
+    checker: Pick<Speller, 'correct'>,
+    personal: ReadonlySet<string>,
+  ): Finding[];
+  export function useDocumentFindings(): { findings: Finding[]; ready: boolean }; // in SpellcheckList.tsx oder eigener Hook-Datei
   ```
   `documentFindings`: ein Eintrag je (Feld, Wort), `count` = Vorkommen im Feld; Reihenfolge nach
   Seite, dann Feldreihenfolge auf der Seite, dann erstes Vorkommen; nur Felder mit `hasText`;
@@ -570,6 +709,7 @@ it('ignoriert persönliche Wörter und Felder ohne Text', () => {
   expect(documentFindings(doc, checker, new Set(['Fehlr', 'Tipfehler']))).toEqual([]);
 });
 ```
+
 (Dokumente mit `createDocument` und den Fabriken aus `state/factories.ts` bauen.)
 
 - [ ] **Step 2: Tests laufen lassen** → FAIL.
@@ -579,14 +719,19 @@ it('ignoriert persönliche Wörter und Felder ohne Text', () => {
 ```ts
 test('Prüfen zählt Fehler im ganzen Blatt und springt zum Feld', async ({ page }) => {
   // Dokument per createDocumentViaApi: Seite 1 Text „Hallo Welt“, Seite 2 Text „Ein Fehlr“
-  await expect(page.getByRole('button', { name: 'Prüfen, 1 Fund' })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('button', { name: 'Prüfen, 1 Fund' })).toBeVisible({
+    timeout: 15000,
+  });
   await page.getByRole('button', { name: /^Prüfen/ }).click();
   await page.getByRole('dialog', { name: 'Prüfen' }).getByRole('button', { name: 'Fehlr' }).click();
   await expect(page.getByText('Seite 2 / 2')).toBeVisible();
   await expect(page.locator('.editor')).toHaveAttribute('data-selection', '1');
 });
-test('Vorschlag übernehmen entfernt den Fund', async ({ page }) => { /* „Fehler“ klicken → „Prüfen, keine Funde“ */ });
+test('Vorschlag übernehmen entfernt den Fund', async ({ page }) => {
+  /* „Fehler“ klicken → „Prüfen, keine Funde“ */
+});
 ```
+
 (Singular/Plural: „1 Fund“, „N Funde“.)
 
 - [ ] **Step 5: E2E laufen lassen** → FAIL; **Step 6: UI umsetzen** → PASS; alle Specs desktop-chromium PASS.
@@ -597,6 +742,7 @@ test('Vorschlag übernehmen entfernt den Fund', async ({ page }) => { /* „Fehl
 ### Task 9: Übersicht und alle anderen Seiten im neuen Stil
 
 **Files:**
+
 - Modify: `apps/web/src/App.tsx` (App-Kopf: Logo-Schriftzug statt Buch-Symbol + „Arbeitsblatt-Editor“, Navigation als Pillen), `apps/web/src/views/DocumentListView.tsx` (Banner `.workspace-intro` entfernen; freundlicher Kopf „Meine Arbeitsblätter“ mit den Aktionen; Karten mit Vorschaubild), `styles.css`/`workspace.css` (Übersicht, Schriften, Konten, Anmeldung, Dialoge, Bildeditor, Handy-Seite, Tafelbild-Steuerung, Teilen-Ansicht, Druckdialog); nicht mehr benutzte Regeln (`.menubar`, `.toolbar`, `.tool-list`, `.panel-left`, `.panel-right`, `.mobile-panel-tabs`, `.canvas-controls`, `.collab-bar`, `.editor-top`, `.workspace-intro`) löschen
 - Test: `e2e/oberflaeche.spec.ts`
 
@@ -609,13 +755,27 @@ test('Übersicht ohne großes Banner, Aktionen im Kopf', async ({ page }) => {
   await signIn(page);
   await expect(page.locator('.workspace-intro')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Neues Arbeitsblatt' })).toHaveCSS('background-color', 'rgb(239, 111, 108)');
+  await expect(page.getByRole('button', { name: 'Neues Arbeitsblatt' })).toHaveCSS(
+    'background-color',
+    'rgb(239, 111, 108)',
+  );
 });
 test('keine alten Oberflächenreste im Stylesheet', async ({ page }) => {
   await signIn(page);
-  const selectors = await page.evaluate(() => [...document.styleSheets].flatMap((s) => { try { return [...s.cssRules].map((r) => (r as CSSStyleRule).selectorText ?? ''); } catch { return []; } }));
+  const selectors = await page.evaluate(() =>
+    [...document.styleSheets].flatMap((s) => {
+      try {
+        return [...s.cssRules].map((r) => (r as CSSStyleRule).selectorText ?? '');
+      } catch {
+        return [];
+      }
+    }),
+  );
   for (const old of ['.menubar', '.tool-list', '.mobile-panel-tabs', '.workspace-intro'])
-    expect(selectors.some((s) => s.includes(old)), old).toBe(false);
+    expect(
+      selectors.some((s) => s.includes(old)),
+      old,
+    ).toBe(false);
 });
 ```
 
@@ -629,10 +789,12 @@ test('keine alten Oberflächenreste im Stylesheet', async ({ page }) => {
 ### Task 10: Zuletzt benutzte Bilder
 
 **Files:**
+
 - Modify: `apps/web/src/palette/palette.tsx` (`recentImages(document: AbDocument, limit = 8): PaletteEntry[]`), `palette.test.ts`, `PencilCase.tsx` (Abschnitt „Zuletzt benutzt“ im Thema Bilder), `apps/web/src/state/actions.ts` falls nötig (`insertAssetImage(assetId: string): void` – Bildfeld mit vorhandenem Asset in die Blattmitte, Seitenverhältnis aus dem Asset)
 - Test: `palette.test.ts`, `e2e/oberflaeche.spec.ts`
 
 **Interfaces:**
+
 - `recentImages`: Bilder aus `document.assets`, die von einem Bildfeld benutzt werden, neueste
   zuerst nach Reihenfolge des letzten Vorkommens (Seiten von hinten, Felder von hinten), ohne
   Doppelte, höchstens `limit`; Aktion `{ kind: 'recentImage', assetId }`, Label = Asset-Name.
@@ -646,12 +808,14 @@ test('keine alten Oberflächenreste im Stylesheet', async ({ page }) => {
 ### Task 11: Vorlage als neue Seiten einfügen
 
 **Files:**
+
 - Modify: `apps/server/src/routes/templates.ts` (neu `GET /api/templates/:id` → `{ template: { id, title, document } }`, nur für Berechtigte wie die Liste), `apps/server/src/templates.test.ts` (oder die vorhandene Testdatei der Vorlagen-Routen)
 - Modify: `apps/web/src/api/client.ts` (`template(id)`), `apps/web/src/state/documentActions.ts` (`insertTemplatePages`), Test in `apps/web/src/state/actions.test.ts`
 - Create: `apps/web/src/components/editor/TemplatePicker.tsx` (Auswahl aus `api.templates()`, gleiche Karten wie `TemplateGallery`)
 - Modify: `palette.tsx` (Eintrag „Vorlage einfügen“ unter Üben → Fertige Bausteine, Aktion `template`)
 
 **Interfaces:**
+
 - `export function insertTemplatePages(template: AbDocument, afterPageIndex: number): void` – fügt
   alle Seiten der Vorlage hinter `afterPageIndex` ein, mit neuen IDs für Seiten und Felder
   (`cloneWithNewIds` o. ä.), übernimmt fehlende Assets und Rahmen der Vorlage (bestehende gleichnamige
@@ -666,6 +830,7 @@ test('keine alten Oberflächenreste im Stylesheet', async ({ page }) => {
 ### Task 12: Tablets, Dunkelmodus, Doku, ganze Testsuite
 
 **Files:**
+
 - Modify: CSS (Tablet ≤ 1100 px, Smartphone < 800 px, Dunkelmodus-Feinschliff), `CHANGELOG.md` (Abschnitt „Neue Oberfläche“), `PLATFORM.md` falls Bedienung beschrieben, `apps/web/src/components/HelpDialog.tsx` (Texte, die Menüleiste/Felderliste erwähnen)
 - Test: `e2e/oberflaeche.spec.ts`
 
@@ -679,15 +844,20 @@ test.describe('dunkel', () => {
   test.use({ colorScheme: 'dark' });
   test('Dunkelmodus: warmer dunkler Hintergrund, Blatt bleibt weiß', async ({ page }) => {
     await signInWithDocument(page);
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(31, 27, 34)');
-    await expect(page.locator('.ab-sheet').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+      'rgb(31, 27, 34)',
+    );
+    await expect(page.locator('.ab-sheet').first()).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)',
+    );
   });
 });
 ```
 
 - [ ] **Step 2: laufen lassen** → FAIL oder PASS (bei PASS als bestätigt notieren). **Step 3: umsetzen.**
 - [ ] **Step 4: Ganze Suite** – `pnpm test`, `pnpm typecheck && pnpm lint && pnpm format:check`,
-  `pnpm exec playwright test --project=desktop-chromium --project=android-tablet`,
-  `pnpm exec playwright test --project=ipad --workers=2` (iPad läuft hier mit 8 parallelen
-  WebKit-Instanzen zu langsam, siehe Bildbearbeitung) → alles grün.
+      `pnpm exec playwright test --project=desktop-chromium --project=android-tablet`,
+      `pnpm exec playwright test --project=ipad --workers=2` (iPad läuft hier mit 8 parallelen
+      WebKit-Instanzen zu langsam, siehe Bildbearbeitung) → alles grün.
 - [ ] **Step 5: Commit** – `git commit -m "Oberfläche: Tablets, Dunkelmodus, Doku"`

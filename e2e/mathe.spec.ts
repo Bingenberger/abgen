@@ -21,6 +21,8 @@ test.describe('6.1 Mathematikfelder', () => {
   });
 
   test('legt alle neuen Aufgabenarten an', async ({ page }) => {
+    // Acht Aufgabenarten nacheinander über Federmäppchen und Katalog: auf dem iPad langsam.
+    test.slow();
     const kinds = [
       'numberTriangle',
       'arrowChain',

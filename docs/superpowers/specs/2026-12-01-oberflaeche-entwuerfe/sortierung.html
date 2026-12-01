@@ -1,52 +1,331 @@
 <style>
-  :root { --cream:#fdf8f0; --ink:#3a3340; --line:#eadfcf; --koralle:#ef6f6c; --mint:#47b39d; --gelb:#f2a541; --blau:#6c8ef2; --flieder:#b07cd8; }
-  .m { font:12px/1.35 "Nunito","Segoe UI",system-ui,sans-serif; background:var(--cream); color:var(--ink); border-radius:16px; overflow:hidden; height:560px; position:relative; display:flex; flex-direction:column; border:1px solid var(--line) }
-  .top { height:48px; display:flex; align-items:center; gap:10px; padding:0 14px; flex:none }
-  .logo { font-weight:800; font-size:16px; color:var(--koralle) } .logo b { color:var(--mint) }
-  .title { font-weight:700; font-size:14px } .saved { font-size:11px; color:var(--mint) }
-  .sp { flex:1 }
-  .ib { width:30px; height:30px; border-radius:10px; display:grid; place-items:center; background:#fff; border:1px solid var(--line); font-size:13px; position:relative }
-  .badge { position:absolute; top:-4px; right:-4px; background:var(--koralle); color:#fff; font-size:8px; border-radius:999px; padding:1px 4px }
-  .btn { border-radius:999px; padding:6px 14px; font-weight:700; font-size:11px; background:#fff; border:1px solid var(--line) }
-  .btn.p { background:var(--koralle); color:#fff; border-color:var(--koralle) }
-  .av { width:24px; height:24px; border-radius:50%; background:var(--blau); color:#fff; font-size:10px; display:grid; place-items:center; border:2px solid var(--cream) }
-  .stage { flex:1; position:relative; display:flex; justify-content:center; padding-top:8px }
-  .sheet { background:#fff; width:300px; height:430px; box-shadow:0 6px 24px rgba(120,80,40,.12); padding:24px 22px; position:relative }
-  .h { height:12px; width:50%; background:var(--ink); opacity:.8; border-radius:4px; margin-bottom:14px }
-  .line { height:7px; background:#eceae4; border-radius:4px; margin:8px 0 }
-  .sel { outline:2px solid var(--koralle); outline-offset:4px; border-radius:3px; margin-top:16px; position:relative }
-  .num { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:var(--ink); color:#fff; font-size:9px; margin-right:6px }
-  .card { position:absolute; left:calc(50% + 165px); top:96px; width:190px; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(120,80,40,.16); padding:12px; font-size:11px }
-  .card .hd { display:flex; align-items:center; gap:6px; font-weight:800; margin-bottom:8px }
-  .dot { width:10px; height:10px; border-radius:50% }
-  .lbl { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; opacity:.55; margin-top:6px }
-  .f { height:22px; border-radius:9px; background:#fbf1e4; margin:3px 0 4px; display:flex; align-items:center; padding:0 8px; font-size:10px }
-  .acts { display:flex; gap:5px; margin-top:8px; padding-top:8px; border-top:1px solid #f3eadc }
-  .acts span { flex:1; text-align:center; background:#fbf1e4; border-radius:8px; padding:4px 0; font-size:11px }
-  .more { margin-top:8px; color:var(--koralle); font-weight:800 }
-  .tray { position:absolute; left:50%; bottom:80px; transform:translateX(-50%); background:#fff; border-radius:20px; box-shadow:0 10px 34px rgba(120,80,40,.2); padding:12px; width:420px }
-  .search { background:#fbf1e4; border-radius:10px; padding:6px 10px; font-size:11px; opacity:.8; margin-bottom:10px }
-  .grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px }
-  .tile { background:#e4f5f0; border-radius:12px; padding:9px 2px 7px; text-align:center; font-size:10px; font-weight:700 }
-  .tile i { display:block; font-style:normal; font-size:16px; margin-bottom:3px }
-  .sub { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--mint); margin:10px 0 6px }
-  .dock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:#fff; border-radius:24px; box-shadow:0 10px 30px rgba(120,80,40,.18); padding:7px; display:flex; gap:4px }
-  .di { padding:5px 12px; border-radius:16px; font-size:10px; font-weight:800; text-align:center }
-  .di span { display:block; font-size:17px }
-  .corner { position:absolute; bottom:22px; display:flex; gap:6px; align-items:center; background:#fff; border-radius:999px; padding:5px 10px; box-shadow:0 4px 14px rgba(120,80,40,.12); font-size:11px }
-  .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:18px }
-  .lg { background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font:13px/1.45 system-ui,sans-serif; color:var(--ink) }
-  .lg h4 { margin:0 0 6px; display:flex; align-items:center; gap:8px; font-size:14px }
-  .lg ul { margin:0; padding-left:18px }
+  :root {
+    --cream: #fdf8f0;
+    --ink: #3a3340;
+    --line: #eadfcf;
+    --koralle: #ef6f6c;
+    --mint: #47b39d;
+    --gelb: #f2a541;
+    --blau: #6c8ef2;
+    --flieder: #b07cd8;
+  }
+  .m {
+    font:
+      12px/1.35 'Nunito',
+      'Segoe UI',
+      system-ui,
+      sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 560px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+  }
+  .top {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    flex: none;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--koralle);
+  }
+  .logo b {
+    color: var(--mint);
+  }
+  .title {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .saved {
+    font-size: 11px;
+    color: var(--mint);
+  }
+  .sp {
+    flex: 1;
+  }
+  .ib {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    position: relative;
+  }
+  .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--koralle);
+    color: #fff;
+    font-size: 8px;
+    border-radius: 999px;
+    padding: 1px 4px;
+  }
+  .btn {
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 11px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .btn.p {
+    background: var(--koralle);
+    color: #fff;
+    border-color: var(--koralle);
+  }
+  .av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--blau);
+    color: #fff;
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--cream);
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+  .sheet {
+    background: #fff;
+    width: 300px;
+    height: 430px;
+    box-shadow: 0 6px 24px rgba(120, 80, 40, 0.12);
+    padding: 24px 22px;
+    position: relative;
+  }
+  .h {
+    height: 12px;
+    width: 50%;
+    background: var(--ink);
+    opacity: 0.8;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .line {
+    height: 7px;
+    background: #eceae4;
+    border-radius: 4px;
+    margin: 8px 0;
+  }
+  .sel {
+    outline: 2px solid var(--koralle);
+    outline-offset: 4px;
+    border-radius: 3px;
+    margin-top: 16px;
+    position: relative;
+  }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 9px;
+    margin-right: 6px;
+  }
+  .card {
+    position: absolute;
+    left: calc(50% + 165px);
+    top: 96px;
+    width: 190px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(120, 80, 40, 0.16);
+    padding: 12px;
+    font-size: 11px;
+  }
+  .card .hd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .lbl {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.55;
+    margin-top: 6px;
+  }
+  .f {
+    height: 22px;
+    border-radius: 9px;
+    background: #fbf1e4;
+    margin: 3px 0 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+  .acts {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f3eadc;
+  }
+  .acts span {
+    flex: 1;
+    text-align: center;
+    background: #fbf1e4;
+    border-radius: 8px;
+    padding: 4px 0;
+    font-size: 11px;
+  }
+  .more {
+    margin-top: 8px;
+    color: var(--koralle);
+    font-weight: 800;
+  }
+  .tray {
+    position: absolute;
+    left: 50%;
+    bottom: 80px;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 34px rgba(120, 80, 40, 0.2);
+    padding: 12px;
+    width: 420px;
+  }
+  .search {
+    background: #fbf1e4;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .tile {
+    background: #e4f5f0;
+    border-radius: 12px;
+    padding: 9px 2px 7px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .tile i {
+    display: block;
+    font-style: normal;
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+  .sub {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mint);
+    margin: 10px 0 6px;
+  }
+  .dock {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(120, 80, 40, 0.18);
+    padding: 7px;
+    display: flex;
+    gap: 4px;
+  }
+  .di {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .di span {
+    display: block;
+    font-size: 17px;
+  }
+  .corner {
+    position: absolute;
+    bottom: 22px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: #fff;
+    border-radius: 999px;
+    padding: 5px 10px;
+    box-shadow: 0 4px 14px rgba(120, 80, 40, 0.12);
+    font-size: 11px;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .lg {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font:
+      13px/1.45 system-ui,
+      sans-serif;
+    color: var(--ink);
+  }
+  .lg h4 {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .lg ul {
+    margin: 0;
+    padding-left: 18px;
+  }
 </style>
 
 <h2>Wo landet was? Vorschlag für die Sortierung</h2>
-<p class="subtitle">Aufbau E in Pastell-Bunt. Gezeigt ist der Moment, in dem eine Aufgabe ausgewählt und das Thema „Üben“ geöffnet ist. Darunter steht, wo jede heutige Funktion hinkommt.</p>
+<p class="subtitle">
+  Aufbau E in Pastell-Bunt. Gezeigt ist der Moment, in dem eine Aufgabe ausgewählt und das Thema
+  „Üben“ geöffnet ist. Darunter steht, wo jede heutige Funktion hinkommt.
+</p>
 
 <div class="m">
   <div class="top">
-    <span class="logo">ab<b>gen</b></span><span style="opacity:.4">/</span>
-    <span class="title">Wortarten Kl. 3</span><span class="saved">● gespeichert</span>
+    <span class="logo">ab<b>gen</b></span
+    ><span style="opacity: 0.4">/</span> <span class="title">Wortarten Kl. 3</span
+    ><span class="saved">● gespeichert</span>
     <span class="sp"></span>
     <span class="ib">↶</span><span class="ib">↷</span>
     <span class="ib" title="Prüfen">✓<span class="badge">2</span></span>
@@ -57,48 +336,141 @@
   <div class="stage">
     <div class="sheet">
       <div class="h"></div>
-      <div class="line" style="width:40%"></div>
-      <div class="sel"><div><span class="num">1</span><b style="font-size:11px">Rechne.</b></div><div class="line"></div><div class="line"></div><div class="line" style="width:70%"></div></div>
-      <div style="margin-top:22px"><span class="num">2</span><b style="font-size:11px">Finde die Nomen.</b></div>
-      <div class="line"></div><div class="line" style="width:85%"></div>
+      <div class="line" style="width: 40%"></div>
+      <div class="sel">
+        <div><span class="num">1</span><b style="font-size: 11px">Rechne.</b></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line" style="width: 70%"></div>
+      </div>
+      <div style="margin-top: 22px">
+        <span class="num">2</span><b style="font-size: 11px">Finde die Nomen.</b>
+      </div>
+      <div class="line"></div>
+      <div class="line" style="width: 85%"></div>
     </div>
     <div class="card">
-      <div class="hd"><span class="dot" style="background:var(--mint)"></span>Aufgabe · Rechnen</div>
-      <div class="lbl">Rechenarten</div><div class="f">＋ − bis 100</div>
-      <div class="lbl">Anzahl</div><div class="f">12 Aufgaben · 2 Spalten</div>
-      <div class="f" style="background:#e4f5f0">⟳ Neu würfeln</div>
-      <div class="acts"><span title="Duplizieren">⧉</span><span title="Nach vorne/hinten">⇅</span><span title="Sperren">🔒</span><span title="Löschen">🗑</span></div>
+      <div class="hd">
+        <span class="dot" style="background: var(--mint)"></span>Aufgabe · Rechnen
+      </div>
+      <div class="lbl">Rechenarten</div>
+      <div class="f">＋ − bis 100</div>
+      <div class="lbl">Anzahl</div>
+      <div class="f">12 Aufgaben · 2 Spalten</div>
+      <div class="f" style="background: #e4f5f0">⟳ Neu würfeln</div>
+      <div class="acts">
+        <span title="Duplizieren">⧉</span><span title="Nach vorne/hinten">⇅</span
+        ><span title="Sperren">🔒</span><span title="Löschen">🗑</span>
+      </div>
       <div class="more">Alle Einstellungen …</div>
     </div>
     <div class="tray">
       <div class="search">🔍 Feld, Übung oder Baustein suchen …</div>
       <div class="sub">Übungen</div>
       <div class="grid">
-        <div class="tile"><i>➗</i>Aufgabe</div><div class="tile"><i>🔎</i>Wortsuche</div><div class="tile"><i>🔀</i>Schüttel&shy;wort</div><div class="tile"><i>🗝</i>Text&shy;lösung</div><div class="tile"><i>✔</i>Selbst&shy;kontrolle</div><div class="tile"><i>①</i>Nummer</div>
+        <div class="tile"><i>➗</i>Aufgabe</div>
+        <div class="tile"><i>🔎</i>Wortsuche</div>
+        <div class="tile"><i>🔀</i>Schüttel&shy;wort</div>
+        <div class="tile"><i>🗝</i>Text&shy;lösung</div>
+        <div class="tile"><i>✔</i>Selbst&shy;kontrolle</div>
+        <div class="tile"><i>①</i>Nummer</div>
       </div>
       <div class="sub">Fertige Bausteine</div>
-      <div class="grid"><div class="tile" style="background:#fbf1e4"><i>📚</i>Bibliothek</div><div class="tile" style="background:#fbf1e4"><i>❏</i>Vorlagen</div></div>
+      <div class="grid">
+        <div class="tile" style="background: #fbf1e4"><i>📚</i>Bibliothek</div>
+        <div class="tile" style="background: #fbf1e4"><i>❏</i>Vorlagen</div>
+      </div>
     </div>
     <div class="dock">
-      <div class="di" style="color:var(--koralle)"><span>Aa</span>Schreiben</div>
-      <div class="di" style="background:var(--mint);color:#fff"><span>✎</span>Üben</div>
-      <div class="di" style="color:var(--gelb)"><span>◆</span>Gestalten</div>
-      <div class="di" style="color:var(--blau)"><span>🖼</span>Bilder</div>
-      <div class="di" style="color:var(--flieder)"><span>❏</span>Seiten</div>
+      <div class="di" style="color: var(--koralle)"><span>Aa</span>Schreiben</div>
+      <div class="di" style="background: var(--mint); color: #fff"><span>✎</span>Üben</div>
+      <div class="di" style="color: var(--gelb)"><span>◆</span>Gestalten</div>
+      <div class="di" style="color: var(--blau)"><span>🖼</span>Bilder</div>
+      <div class="di" style="color: var(--flieder)"><span>❏</span>Seiten</div>
     </div>
-    <div class="corner" style="left:16px">🧲 Einrasten · ▦ Raster · ┆ Linien</div>
-    <div class="corner" style="right:16px">− 85 % ＋ · ⤢</div>
+    <div class="corner" style="left: 16px">🧲 Einrasten · ▦ Raster · ┆ Linien</div>
+    <div class="corner" style="right: 16px">− 85 % ＋ · ⤢</div>
   </div>
 </div>
 
 <div class="legend">
-  <div class="lg"><h4><span class="dot" style="background:var(--koralle)"></span>Schreiben</h4><ul><li>Text, Sprechblase</li><li>Lineatur, Karofeld</li><li>Formel</li></ul></div>
-  <div class="lg"><h4><span class="dot" style="background:var(--mint)"></span>Üben</h4><ul><li>Aufgabe, Wortsuche, Schüttelwort, Textlösung, Selbstkontrolle, Nummer</li><li>Bibliothek und Vorlagen („Fertige Bausteine“)</li></ul></div>
-  <div class="lg"><h4><span class="dot" style="background:var(--gelb)"></span>Gestalten</h4><ul><li>Formen, Tabelle</li><li>Diagramm, Piktogramm</li><li>QR-Code</li></ul></div>
-  <div class="lg"><h4><span class="dot" style="background:var(--blau)"></span>Bilder</h4><ul><li>Bildsuche (ARASAAC, BildWort, Schulgalerie)</li><li>Hochladen, vom Smartphone</li><li>Zuletzt benutzte Bilder</li></ul></div>
-  <div class="lg"><h4><span class="dot" style="background:var(--flieder)"></span>Seiten</h4><ul><li>Seitenübersicht: hinzufügen, löschen, umsortieren</li><li>Ebenen (was liegt auf der Seite)</li><li>Format, Ränder, Seitenrahmen, Hinweis zur Seite, Layoutlinien, Niveau-Vorschau, Blatt neu würfeln</li></ul></div>
-  <div class="lg"><h4>Karte am Feld</h4><ul><li>Das Wichtigste des Felds, oben Neu würfeln bei Übungen</li><li>Duplizieren, Ebene, Sperren, Löschen</li><li>„Alle Einstellungen …“ öffnet rechts eine Seitenleiste mit allen Gruppen</li><li>Mehrere gewählt: Ausrichten, Verteilen, Angleichen, Gruppieren</li><li>Beim Schreiben: Textleiste (fett, Listen, Farbe …)</li></ul></div>
-  <div class="lg"><h4>Kopfzeile</h4><ul><li>Zurück zur Übersicht (Logo), Titel, Speicherstand</li><li>Rückgängig / Wiederholen</li><li>✓ Prüfen: Rechtschreibung, Silbentrennung</li><li>Gemeinsam bearbeiten (Gesichter)</li><li>Teilen, Drucken</li></ul></div>
-  <div class="lg"><h4>☰ Menü</h4><ul><li>Fassungen, Als Vorlage speichern</li><li>Druckansicht, Tafelbild</li><li>Bearbeiten-Befehle mit Tastenkürzeln</li><li>Hilfe und Tastenkürzel</li><li><i>Rechtsklick-Menü und alle Tastenkürzel bleiben</i></li></ul></div>
-  <div class="lg"><h4>Ecken unten</h4><ul><li>Links: Einrasten, Raster, Layoutlinien</li><li>Rechts: Zoom, Seite einpassen</li></ul></div>
+  <div class="lg">
+    <h4><span class="dot" style="background: var(--koralle)"></span>Schreiben</h4>
+    <ul>
+      <li>Text, Sprechblase</li>
+      <li>Lineatur, Karofeld</li>
+      <li>Formel</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4><span class="dot" style="background: var(--mint)"></span>Üben</h4>
+    <ul>
+      <li>Aufgabe, Wortsuche, Schüttelwort, Textlösung, Selbstkontrolle, Nummer</li>
+      <li>Bibliothek und Vorlagen („Fertige Bausteine“)</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4><span class="dot" style="background: var(--gelb)"></span>Gestalten</h4>
+    <ul>
+      <li>Formen, Tabelle</li>
+      <li>Diagramm, Piktogramm</li>
+      <li>QR-Code</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4><span class="dot" style="background: var(--blau)"></span>Bilder</h4>
+    <ul>
+      <li>Bildsuche (ARASAAC, BildWort, Schulgalerie)</li>
+      <li>Hochladen, vom Smartphone</li>
+      <li>Zuletzt benutzte Bilder</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4><span class="dot" style="background: var(--flieder)"></span>Seiten</h4>
+    <ul>
+      <li>Seitenübersicht: hinzufügen, löschen, umsortieren</li>
+      <li>Ebenen (was liegt auf der Seite)</li>
+      <li>
+        Format, Ränder, Seitenrahmen, Hinweis zur Seite, Layoutlinien, Niveau-Vorschau, Blatt neu
+        würfeln
+      </li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4>Karte am Feld</h4>
+    <ul>
+      <li>Das Wichtigste des Felds, oben Neu würfeln bei Übungen</li>
+      <li>Duplizieren, Ebene, Sperren, Löschen</li>
+      <li>„Alle Einstellungen …“ öffnet rechts eine Seitenleiste mit allen Gruppen</li>
+      <li>Mehrere gewählt: Ausrichten, Verteilen, Angleichen, Gruppieren</li>
+      <li>Beim Schreiben: Textleiste (fett, Listen, Farbe …)</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4>Kopfzeile</h4>
+    <ul>
+      <li>Zurück zur Übersicht (Logo), Titel, Speicherstand</li>
+      <li>Rückgängig / Wiederholen</li>
+      <li>✓ Prüfen: Rechtschreibung, Silbentrennung</li>
+      <li>Gemeinsam bearbeiten (Gesichter)</li>
+      <li>Teilen, Drucken</li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4>☰ Menü</h4>
+    <ul>
+      <li>Fassungen, Als Vorlage speichern</li>
+      <li>Druckansicht, Tafelbild</li>
+      <li>Bearbeiten-Befehle mit Tastenkürzeln</li>
+      <li>Hilfe und Tastenkürzel</li>
+      <li><i>Rechtsklick-Menü und alle Tastenkürzel bleiben</i></li>
+    </ul>
+  </div>
+  <div class="lg">
+    <h4>Ecken unten</h4>
+    <ul>
+      <li>Links: Einrasten, Raster, Layoutlinien</li>
+      <li>Rechts: Zoom, Seite einpassen</li>
+    </ul>
+  </div>
 </div>

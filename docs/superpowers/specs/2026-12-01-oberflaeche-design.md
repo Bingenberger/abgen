@@ -88,18 +88,19 @@ Auswahl mit Kacheln; Kachel anklicken fügt in die Blattmitte ein, Ziehen fügt 
 (wie heute). Oben in jeder Auswahl ein Suchfeld, das über **alle** Themen sucht (ersetzt
 „Felder suchen“). Esc oder Klick daneben schließt.
 
-| Thema | Inhalt |
-|---|---|
-| Schreiben (Koralle) | Text, Sprechblase, Lineatur, Karofeld (mit Varianten), Formel |
-| Üben (Mint) | Aufgabe, Wortsuche, Schüttelwort, Textlösung, Selbstkontrolle, Nummer; „Fertige Bausteine“: Bibliothek |
-| Gestalten (Gelb) | Formen (mit Varianten), Tabelle, Diagramm, Piktogramm, QR-Code |
-| Bilder (Blau) | Bildsuche (ARASAAC, BildWort, Schulgalerie), Hochladen, vom Smartphone |
-| Seiten (Flieder) | Seitenübersicht (hinzufügen, löschen, wechseln), Ebenen, Seiteneinrichtung (Format, Ränder), Seitenrahmen, Hinweis zur Seite, Layoutlinien, Niveau-Vorschau, Blatt neu würfeln |
+| Thema               | Inhalt                                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Schreiben (Koralle) | Text, Sprechblase, Lineatur, Karofeld (mit Varianten), Formel                                                                                                                  |
+| Üben (Mint)         | Aufgabe, Wortsuche, Schüttelwort, Textlösung, Selbstkontrolle, Nummer; „Fertige Bausteine“: Bibliothek                                                                         |
+| Gestalten (Gelb)    | Formen (mit Varianten), Tabelle, Diagramm, Piktogramm, QR-Code                                                                                                                 |
+| Bilder (Blau)       | Bildsuche (ARASAAC, BildWort, Schulgalerie), Hochladen, vom Smartphone                                                                                                         |
+| Seiten (Flieder)    | Seitenübersicht (hinzufügen, löschen, wechseln), Ebenen, Seiteneinrichtung (Format, Ränder), Seitenrahmen, Hinweis zur Seite, Layoutlinien, Niveau-Vorschau, Blatt neu würfeln |
 
 Heutige Katalog-Dialoge für Varianten (Formen, Aufgaben, Raster) dürfen bleiben oder in die
 Auswahl wandern – dem Umsetzenden überlassen.
 
 **Karte am Feld** (erscheint neben der Auswahl, weicht aus, wenn kein Platz ist):
+
 - Kopf: farbiger Punkt des Themas + Feldtyp.
 - Die wichtigsten Einstellungen des Feldtyps; bei Übungen „Neu würfeln“.
 - Aktionsreihe: Duplizieren, Ebene (vor/zurück), Sperren, Löschen.
@@ -110,7 +111,7 @@ Auswahl wandern – dem Umsetzenden überlassen.
   Farbe) statt der Karte.
 - Nichts gewählt: keine Karte. Blatt-Einstellungen (Format, Seed …) gibt es unter „Seiten“.
 
-**Seiten bleiben sichtbar** (*Entscheidung des Planers*): Die Auswahl „Seiten“ lässt sich
+**Seiten bleiben sichtbar** (_Entscheidung des Planers_): Die Auswahl „Seiten“ lässt sich
 anheften und bleibt dann als Seitenleiste offen, während man auf dem Blatt arbeitet (wichtig für
 Ebenen). Unabhängig davon zeigt die rechte untere Ecke „Seite 1 / 2“ mit Blättern.
 
@@ -129,9 +130,9 @@ Vorschaubild je Arbeitsblatt; Detailgestaltung dem Umsetzenden überlassen.
 
 - „Zuletzt benutzte Bilder“ im Thema Bilder (aus den Bildern des Dokuments/Bildlagers).
 - Vorlage in ein bestehendes Blatt einfügen (unter Üben → Fertige Bausteine).
-Beide sind nachrangig und dürfen als letzte Aufgaben kommen.
-*Entscheidung des Planers:* Eine Vorlage wird als **neue Seiten hinter der aktuellen Seite**
-eingefügt (kein Verschmelzen auf eine Seite – keine Überlappungsregeln nötig).
+  Beide sind nachrangig und dürfen als letzte Aufgaben kommen.
+  _Entscheidung des Planers:_ Eine Vorlage wird als **neue Seiten hinter der aktuellen Seite**
+  eingefügt (kein Verschmelzen auf eine Seite – keine Überlappungsregeln nötig).
 
 ## Randbedingungen
 
@@ -139,7 +140,7 @@ eingefügt (kein Verschmelzen auf eine Seite – keine Überlappungsregeln nöti
 - Touch: Ziele ≥ 44 px (`--touch-target`), Federmäppchen und Karte per Finger bedienbar;
   auf Tablets (≤ 1100 px) ersetzt der Aufbau die heutigen Reiter „Felder / Arbeitsblatt /
   Eigenschaften“; die Seitenleiste „Alle Einstellungen“ legt sich dann über das Blatt.
-- Smartphones (< 800 px) sind wie heute kein Zielgerät (*Entscheidung des Planers*): der
+- Smartphones (< 800 px) sind wie heute kein Zielgerät (_Entscheidung des Planers_): der
   Editor bleibt dort bedienbar, die Karte wird zur Leiste am unteren Rand, das Federmäppchen
   zeigt nur Symbole und scrollt waagerecht; keine eigenen E2E-Projekte dafür.
 - Barrierefreiheit: zugängliche Namen, Fokusführung (Esc schließt Auswahl/Karte, Fokus kehrt

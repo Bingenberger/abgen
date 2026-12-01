@@ -1,95 +1,328 @@
 <style>
-  .m { font: 12px/1.3 "Nunito","Segoe UI",system-ui,sans-serif; border-radius:14px; overflow:hidden; height:360px; display:flex; flex-direction:column; position:relative }
-  .top { height:42px; display:flex; align-items:center; gap:8px; padding:0 12px; flex:none }
-  .top .t { font-weight:700; flex:1 }
-  .logo { font-weight:800; font-size:14px; letter-spacing:-.02em }
-  .btn { border-radius:999px; padding:4px 11px; font-size:10px; font-weight:600 }
-  .stage { flex:1; position:relative; display:flex; justify-content:center; padding:10px 12px 0; min-height:0 }
-  .sheet { background:#fff; width:150px; height:100%; box-shadow:0 4px 18px rgba(60,40,20,.10); padding:12px 10px; border-radius:3px 3px 0 0 }
-  .h { height:8px; width:55%; border-radius:4px; margin-bottom:8px }
-  .line { height:5px; background:#eceae4; border-radius:3px; margin:5px 0 }
-  .sel { outline-offset:3px; border-radius:3px; margin-top:8px }
-  .card2 { position:absolute; right:12px; top:16px; background:#fff; border-radius:14px; padding:9px; width:112px; font-size:10px }
-  .card2 .f { height:15px; border-radius:7px; margin:3px 0 7px }
-  .grp { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; opacity:.6 }
-  .tray { position:absolute; left:50%; bottom:62px; transform:translateX(-50%); background:#fff; border-radius:16px; padding:8px; display:grid; grid-template-columns:repeat(4,46px); gap:5px }
-  .tile { border-radius:10px; padding:8px 2px; text-align:center; font-size:9px; font-weight:600 }
-  .tile i { display:block; font-style:normal; font-size:14px; margin-bottom:2px }
-  .dock { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); border-radius:20px; padding:6px; display:flex; gap:4px }
-  .di { padding:4px 8px; border-radius:14px; font-size:9px; font-weight:700; text-align:center }
-  .di span { display:block; font-size:15px }
-  .sw { display:flex; gap:6px; margin-top:8px }
-  .sw div { width:22px; height:22px; border-radius:50% }
+  .m {
+    font:
+      12px/1.3 'Nunito',
+      'Segoe UI',
+      system-ui,
+      sans-serif;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .top {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    flex: none;
+  }
+  .top .t {
+    font-weight: 700;
+    flex: 1;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 10px 12px 0;
+    min-height: 0;
+  }
+  .sheet {
+    background: #fff;
+    width: 150px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(60, 40, 20, 0.1);
+    padding: 12px 10px;
+    border-radius: 3px 3px 0 0;
+  }
+  .h {
+    height: 8px;
+    width: 55%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .line {
+    height: 5px;
+    background: #eceae4;
+    border-radius: 3px;
+    margin: 5px 0;
+  }
+  .sel {
+    outline-offset: 3px;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+  .card2 {
+    position: absolute;
+    right: 12px;
+    top: 16px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 9px;
+    width: 112px;
+    font-size: 10px;
+  }
+  .card2 .f {
+    height: 15px;
+    border-radius: 7px;
+    margin: 3px 0 7px;
+  }
+  .grp {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+  }
+  .tray {
+    position: absolute;
+    left: 50%;
+    bottom: 62px;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 16px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 46px);
+    gap: 5px;
+  }
+  .tile {
+    border-radius: 10px;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .tile i {
+    display: block;
+    font-style: normal;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .dock {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    padding: 6px;
+    display: flex;
+    gap: 4px;
+  }
+  .di {
+    padding: 4px 8px;
+    border-radius: 14px;
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .di span {
+    display: block;
+    font-size: 15px;
+  }
+  .sw {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .sw div {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
 </style>
 
 <h2>Welche Farbwelt fühlt sich freundlich an?</h2>
-<p class="subtitle">Aufbau E (Federmäppchen unten, Karte am Feld) in drei Farbwelten. Das Arbeitsblatt selbst bleibt immer weiß, damit du siehst, was gedruckt wird.</p>
+<p class="subtitle">
+  Aufbau E (Federmäppchen unten, Karte am Feld) in drei Farbwelten. Das Arbeitsblatt selbst bleibt
+  immer weiß, damit du siehst, was gedruckt wird.
+</p>
 
 <div class="cards">
-
   <!-- 1 Pastell-Bunt -->
   <div class="card" data-choice="pastell" onclick="toggleSelect(this)">
     <div class="card-image">
-      <div class="m" style="background:#fdf8f0;color:#3a3340">
-        <div class="top" style="background:#fdf8f0"><span class="logo" style="color:#ef6f6c">ab<span style="color:#47b39d">gen</span></span><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn" style="background:#fff;border:1px solid #eadfcf">Teilen</span><span class="btn" style="background:#ef6f6c;color:#fff">Drucken</span></div>
+      <div class="m" style="background: #fdf8f0; color: #3a3340">
+        <div class="top" style="background: #fdf8f0">
+          <span class="logo" style="color: #ef6f6c">ab<span style="color: #47b39d">gen</span></span
+          ><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span
+          ><span class="btn" style="background: #fff; border: 1px solid #eadfcf">Teilen</span
+          ><span class="btn" style="background: #ef6f6c; color: #fff">Drucken</span>
+        </div>
         <div class="stage">
-          <div class="sheet"><div class="h" style="background:#3a3340;opacity:.8"></div><div class="line"></div><div class="sel" style="outline:2px solid #ef6f6c"><div class="line"></div><div class="line"></div></div><div class="line" style="width:70%"></div></div>
-          <div class="card2" style="box-shadow:0 8px 24px rgba(120,80,40,.15)"><b>Text</b><div class="grp" style="margin-top:6px">Schrift</div><div class="f" style="background:#fbf1e4"></div><div class="grp">Rahmen</div><div class="f" style="background:#fbf1e4"></div><span style="color:#ef6f6c;font-weight:700">Alle Einstellungen …</span></div>
-          <div class="tray" style="box-shadow:0 8px 28px rgba(120,80,40,.18)"><div class="tile" style="background:#ffe9e4"><i>Aa</i>Text</div><div class="tile" style="background:#ffe9e4"><i>≡</i>Lineatur</div><div class="tile" style="background:#ffe9e4"><i>💬</i>Sprech&shy;blase</div><div class="tile" style="background:#ffe9e4"><i>▦</i>Karofeld</div></div>
-          <div class="dock" style="background:#fff;box-shadow:0 8px 28px rgba(120,80,40,.18)">
-            <div class="di" style="background:#ef6f6c;color:#fff"><span>Aa</span>Schreiben</div>
-            <div class="di" style="color:#47b39d"><span>✎</span>Üben</div>
-            <div class="di" style="color:#f2a541"><span>▢</span>Gestalten</div>
-            <div class="di" style="color:#6c8ef2"><span>🖼</span>Bilder</div>
-            <div class="di" style="color:#b07cd8"><span>❏</span>Seiten</div>
+          <div class="sheet">
+            <div class="h" style="background: #3a3340; opacity: 0.8"></div>
+            <div class="line"></div>
+            <div class="sel" style="outline: 2px solid #ef6f6c">
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+            <div class="line" style="width: 70%"></div>
+          </div>
+          <div class="card2" style="box-shadow: 0 8px 24px rgba(120, 80, 40, 0.15)">
+            <b>Text</b>
+            <div class="grp" style="margin-top: 6px">Schrift</div>
+            <div class="f" style="background: #fbf1e4"></div>
+            <div class="grp">Rahmen</div>
+            <div class="f" style="background: #fbf1e4"></div>
+            <span style="color: #ef6f6c; font-weight: 700">Alle Einstellungen …</span>
+          </div>
+          <div class="tray" style="box-shadow: 0 8px 28px rgba(120, 80, 40, 0.18)">
+            <div class="tile" style="background: #ffe9e4"><i>Aa</i>Text</div>
+            <div class="tile" style="background: #ffe9e4"><i>≡</i>Lineatur</div>
+            <div class="tile" style="background: #ffe9e4"><i>💬</i>Sprech&shy;blase</div>
+            <div class="tile" style="background: #ffe9e4"><i>▦</i>Karofeld</div>
+          </div>
+          <div
+            class="dock"
+            style="background: #fff; box-shadow: 0 8px 28px rgba(120, 80, 40, 0.18)"
+          >
+            <div class="di" style="background: #ef6f6c; color: #fff"><span>Aa</span>Schreiben</div>
+            <div class="di" style="color: #47b39d"><span>✎</span>Üben</div>
+            <div class="di" style="color: #f2a541"><span>▢</span>Gestalten</div>
+            <div class="di" style="color: #6c8ef2"><span>🖼</span>Bilder</div>
+            <div class="di" style="color: #b07cd8"><span>❏</span>Seiten</div>
           </div>
         </div>
       </div>
     </div>
     <div class="card-body">
       <h3>1 · Pastell-Bunt</h3>
-      <p>Warmer, cremefarbener Hintergrund. Jedes Thema im Federmäppchen hat seine eigene sanfte Farbe (Koralle, Mint, Sonnengelb, Himmelblau, Flieder), die sich in der Auswahl darüber wiederfindet. Freundlich und klar nach Grundschule, aber ruhig.</p>
-      <div class="sw"><div style="background:#ef6f6c"></div><div style="background:#47b39d"></div><div style="background:#f2a541"></div><div style="background:#6c8ef2"></div><div style="background:#b07cd8"></div></div>
+      <p>
+        Warmer, cremefarbener Hintergrund. Jedes Thema im Federmäppchen hat seine eigene sanfte
+        Farbe (Koralle, Mint, Sonnengelb, Himmelblau, Flieder), die sich in der Auswahl darüber
+        wiederfindet. Freundlich und klar nach Grundschule, aber ruhig.
+      </p>
+      <div class="sw">
+        <div style="background: #ef6f6c"></div>
+        <div style="background: #47b39d"></div>
+        <div style="background: #f2a541"></div>
+        <div style="background: #6c8ef2"></div>
+        <div style="background: #b07cd8"></div>
+      </div>
     </div>
   </div>
 
   <!-- 2 Hell & luftig -->
   <div class="card" data-choice="luftig" onclick="toggleSelect(this)">
     <div class="card-image">
-      <div class="m" style="background:#eef6fb;color:#1f3a4d">
-        <div class="top" style="background:#fff"><span class="logo" style="color:#1d9bd1">abgen</span><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn" style="background:#e3f2fa;color:#1d7fb0">Teilen</span><span class="btn" style="background:#1d9bd1;color:#fff">Drucken</span></div>
+      <div class="m" style="background: #eef6fb; color: #1f3a4d">
+        <div class="top" style="background: #fff">
+          <span class="logo" style="color: #1d9bd1">abgen</span
+          ><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span
+          ><span class="btn" style="background: #e3f2fa; color: #1d7fb0">Teilen</span
+          ><span class="btn" style="background: #1d9bd1; color: #fff">Drucken</span>
+        </div>
         <div class="stage">
-          <div class="sheet"><div class="h" style="background:#1f3a4d;opacity:.8"></div><div class="line"></div><div class="sel" style="outline:2px solid #1d9bd1"><div class="line"></div><div class="line"></div></div><div class="line" style="width:70%"></div></div>
-          <div class="card2" style="box-shadow:0 8px 24px rgba(20,80,120,.14)"><b>Text</b><div class="grp" style="margin-top:6px">Schrift</div><div class="f" style="background:#eef6fb"></div><div class="grp">Rahmen</div><div class="f" style="background:#eef6fb"></div><span style="color:#1d9bd1;font-weight:700">Alle Einstellungen …</span></div>
-          <div class="tray" style="box-shadow:0 8px 28px rgba(20,80,120,.16)"><div class="tile" style="background:#e3f2fa"><i>Aa</i>Text</div><div class="tile" style="background:#e3f2fa"><i>≡</i>Lineatur</div><div class="tile" style="background:#e3f2fa"><i>💬</i>Sprech&shy;blase</div><div class="tile" style="background:#e3f2fa"><i>▦</i>Karofeld</div></div>
-          <div class="dock" style="background:#fff;box-shadow:0 8px 28px rgba(20,80,120,.16)">
-            <div class="di" style="background:#1d9bd1;color:#fff"><span>Aa</span>Schreiben</div>
-            <div class="di" style="color:#3f6b85"><span>✎</span>Üben</div>
-            <div class="di" style="color:#3f6b85"><span>▢</span>Gestalten</div>
-            <div class="di" style="color:#3f6b85"><span>🖼</span>Bilder</div>
-            <div class="di" style="color:#3f6b85"><span>❏</span>Seiten</div>
+          <div class="sheet">
+            <div class="h" style="background: #1f3a4d; opacity: 0.8"></div>
+            <div class="line"></div>
+            <div class="sel" style="outline: 2px solid #1d9bd1">
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+            <div class="line" style="width: 70%"></div>
+          </div>
+          <div class="card2" style="box-shadow: 0 8px 24px rgba(20, 80, 120, 0.14)">
+            <b>Text</b>
+            <div class="grp" style="margin-top: 6px">Schrift</div>
+            <div class="f" style="background: #eef6fb"></div>
+            <div class="grp">Rahmen</div>
+            <div class="f" style="background: #eef6fb"></div>
+            <span style="color: #1d9bd1; font-weight: 700">Alle Einstellungen …</span>
+          </div>
+          <div class="tray" style="box-shadow: 0 8px 28px rgba(20, 80, 120, 0.16)">
+            <div class="tile" style="background: #e3f2fa"><i>Aa</i>Text</div>
+            <div class="tile" style="background: #e3f2fa"><i>≡</i>Lineatur</div>
+            <div class="tile" style="background: #e3f2fa"><i>💬</i>Sprech&shy;blase</div>
+            <div class="tile" style="background: #e3f2fa"><i>▦</i>Karofeld</div>
+          </div>
+          <div
+            class="dock"
+            style="background: #fff; box-shadow: 0 8px 28px rgba(20, 80, 120, 0.16)"
+          >
+            <div class="di" style="background: #1d9bd1; color: #fff"><span>Aa</span>Schreiben</div>
+            <div class="di" style="color: #3f6b85"><span>✎</span>Üben</div>
+            <div class="di" style="color: #3f6b85"><span>▢</span>Gestalten</div>
+            <div class="di" style="color: #3f6b85"><span>🖼</span>Bilder</div>
+            <div class="di" style="color: #3f6b85"><span>❏</span>Seiten</div>
           </div>
         </div>
       </div>
     </div>
     <div class="card-body">
       <h3>2 · Hell &amp; luftig</h3>
-      <p>Weiß und ein zartes Himmelblau, eine Akzentfarbe (Blau) plus ein frisches Mint für „gespeichert“ und Erfolge. Sehr aufgeräumt und modern, eher wie ein gutes Werkzeug als wie ein Kinderzimmer.</p>
-      <div class="sw"><div style="background:#1d9bd1"></div><div style="background:#4cc9a7"></div><div style="background:#eef6fb;border:1px solid #cfe3ef"></div><div style="background:#1f3a4d"></div></div>
+      <p>
+        Weiß und ein zartes Himmelblau, eine Akzentfarbe (Blau) plus ein frisches Mint für
+        „gespeichert“ und Erfolge. Sehr aufgeräumt und modern, eher wie ein gutes Werkzeug als wie
+        ein Kinderzimmer.
+      </p>
+      <div class="sw">
+        <div style="background: #1d9bd1"></div>
+        <div style="background: #4cc9a7"></div>
+        <div style="background: #eef6fb; border: 1px solid #cfe3ef"></div>
+        <div style="background: #1f3a4d"></div>
+      </div>
     </div>
   </div>
 
   <!-- 3 Sonnig -->
   <div class="card" data-choice="sonnig" onclick="toggleSelect(this)">
     <div class="card-image">
-      <div class="m" style="background:#fff7df;color:#2f2a1f">
-        <div class="top" style="background:#ffd166"><span class="logo" style="color:#2f2a1f">abgen</span><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn" style="background:#fff3c4">Teilen</span><span class="btn" style="background:#2f2a1f;color:#ffd166">Drucken</span></div>
+      <div class="m" style="background: #fff7df; color: #2f2a1f">
+        <div class="top" style="background: #ffd166">
+          <span class="logo" style="color: #2f2a1f">abgen</span
+          ><span class="t">· Wortarten Kl. 3</span><span>↶ ↷</span
+          ><span class="btn" style="background: #fff3c4">Teilen</span
+          ><span class="btn" style="background: #2f2a1f; color: #ffd166">Drucken</span>
+        </div>
         <div class="stage">
-          <div class="sheet"><div class="h" style="background:#2f2a1f;opacity:.8"></div><div class="line"></div><div class="sel" style="outline:2px solid #118ab2"><div class="line"></div><div class="line"></div></div><div class="line" style="width:70%"></div></div>
-          <div class="card2" style="box-shadow:0 8px 24px rgba(120,90,0,.16)"><b>Text</b><div class="grp" style="margin-top:6px">Schrift</div><div class="f" style="background:#fff3c4"></div><div class="grp">Rahmen</div><div class="f" style="background:#fff3c4"></div><span style="color:#118ab2;font-weight:700">Alle Einstellungen …</span></div>
-          <div class="tray" style="box-shadow:0 8px 28px rgba(120,90,0,.18)"><div class="tile" style="background:#d9f2fb"><i>Aa</i>Text</div><div class="tile" style="background:#d9f2fb"><i>≡</i>Lineatur</div><div class="tile" style="background:#d9f2fb"><i>💬</i>Sprech&shy;blase</div><div class="tile" style="background:#d9f2fb"><i>▦</i>Karofeld</div></div>
-          <div class="dock" style="background:#118ab2;box-shadow:0 8px 28px rgba(0,60,90,.25);color:#fff">
-            <div class="di" style="background:#ffd166;color:#2f2a1f"><span>Aa</span>Schreiben</div>
+          <div class="sheet">
+            <div class="h" style="background: #2f2a1f; opacity: 0.8"></div>
+            <div class="line"></div>
+            <div class="sel" style="outline: 2px solid #118ab2">
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+            <div class="line" style="width: 70%"></div>
+          </div>
+          <div class="card2" style="box-shadow: 0 8px 24px rgba(120, 90, 0, 0.16)">
+            <b>Text</b>
+            <div class="grp" style="margin-top: 6px">Schrift</div>
+            <div class="f" style="background: #fff3c4"></div>
+            <div class="grp">Rahmen</div>
+            <div class="f" style="background: #fff3c4"></div>
+            <span style="color: #118ab2; font-weight: 700">Alle Einstellungen …</span>
+          </div>
+          <div class="tray" style="box-shadow: 0 8px 28px rgba(120, 90, 0, 0.18)">
+            <div class="tile" style="background: #d9f2fb"><i>Aa</i>Text</div>
+            <div class="tile" style="background: #d9f2fb"><i>≡</i>Lineatur</div>
+            <div class="tile" style="background: #d9f2fb"><i>💬</i>Sprech&shy;blase</div>
+            <div class="tile" style="background: #d9f2fb"><i>▦</i>Karofeld</div>
+          </div>
+          <div
+            class="dock"
+            style="background: #118ab2; box-shadow: 0 8px 28px rgba(0, 60, 90, 0.25); color: #fff"
+          >
+            <div class="di" style="background: #ffd166; color: #2f2a1f">
+              <span>Aa</span>Schreiben
+            </div>
             <div class="di"><span>✎</span>Üben</div>
             <div class="di"><span>▢</span>Gestalten</div>
             <div class="di"><span>🖼</span>Bilder</div>
@@ -100,9 +333,17 @@
     </div>
     <div class="card-body">
       <h3>3 · Sonnig</h3>
-      <p>Kräftiges Sonnengelb oben, ein Meerblau für das Federmäppchen und die Auswahl, helles Vanille als Hintergrund. Am fröhlichsten und mit dem meisten Wiedererkennungswert, dafür etwas lauter.</p>
-      <div class="sw"><div style="background:#ffd166"></div><div style="background:#118ab2"></div><div style="background:#ef476f"></div><div style="background:#06d6a0"></div></div>
+      <p>
+        Kräftiges Sonnengelb oben, ein Meerblau für das Federmäppchen und die Auswahl, helles
+        Vanille als Hintergrund. Am fröhlichsten und mit dem meisten Wiedererkennungswert, dafür
+        etwas lauter.
+      </p>
+      <div class="sw">
+        <div style="background: #ffd166"></div>
+        <div style="background: #118ab2"></div>
+        <div style="background: #ef476f"></div>
+        <div style="background: #06d6a0"></div>
+      </div>
     </div>
   </div>
-
 </div>

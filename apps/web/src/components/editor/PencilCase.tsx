@@ -130,8 +130,9 @@ export function PencilCase({ pages }: PencilCaseProps) {
               JSON.stringify({ type: entry.action.type, options: entry.action.options ?? {} }),
             );
             event.dataTransfer.effectAllowed = 'copy';
-            // Das Blatt muss zum Ablegen frei sein: Auswahl ausblenden, nicht entfernen.
-            setDragging(true);
+            // Das Blatt muss zum Ablegen frei sein: Auswahl ausblenden, nicht entfernen –
+            // erst nach dem Start, sonst bricht WebKit das Ziehen ab.
+            window.setTimeout(() => setDragging(true), 0);
           }}
           onDragEnd={() => close()}
           onClick={() => run(entry.action)}
@@ -208,6 +209,7 @@ export function PencilCase({ pages }: PencilCaseProps) {
             key={entry.id}
             type="button"
             data-theme={entry.id}
+            aria-label={entry.label}
             aria-expanded={tray === entry.id || (entry.id === 'seiten' && pinned)}
             ref={(element) => {
               if (element) buttons.current.set(entry.id, element);

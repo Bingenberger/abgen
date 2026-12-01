@@ -5,6 +5,29 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Neue Oberfläche
+
+- Frische Farbwelt „Pastell-Bunt“ mit runder Schrift (Nunito, mitgeliefert) für alle Seiten.
+- Editor neu aufgebaut: eine Kopfzeile (Logo, Titel, Speicherstand, Rückgängig, Prüfen,
+  Gemeinsam bearbeiten, Teilen, Drucken, ☰ Menü) statt App-Kopf, Titelzeile und Menüleiste.
+- „Federmäppchen“ unten mit fünf farbigen Themen (Schreiben, Üben, Gestalten, Bilder,
+  Seiten) ersetzt die lange Feldliste; Suche über alle Themen; Felder lassen sich weiter
+  aufs Blatt ziehen. Neu: „Zuletzt benutzt“ bei Bildern, „Vorlage einfügen“ (als neue
+  Seiten hinter der aktuellen).
+- Karte am gewählten Feld mit dem Wichtigsten (Neu würfeln, Bild bearbeiten, Duplizieren,
+  Ebene, Sperren, Löschen; bei mehreren Feldern Ausrichten und Verteilen; beim Schreiben die
+  Textleiste). „Alle Einstellungen …“ öffnet die Seitenleiste mit allen Eigenschaften; sie
+  bleibt offen, bis man sie schließt.
+- Thema „Seiten“ zum Anheften: Seitenliste, Ebenen, Format, Rahmen, Hinweis, Layoutlinien,
+  Niveau-Vorschau. Unten rechts „Seite 1 / 2“ zum Blättern und Zoom, unten links Einrasten,
+  Raster und Layoutlinien.
+- „Prüfen“ in der Kopfzeile findet unbekannte Wörter im ganzen Blatt und springt zum Feld.
+- Übersicht ohne großes Banner. Kein Befehl ist verschwunden: alles steht im ☰ Menü,
+  im Rechtsklick-Menü und bei den Tastenkürzeln.
+- Behoben: Nach Rückgängig konnte die Seitenanzeige auf eine nicht mehr vorhandene Seite
+  zeigen; Zahlenfelder übernahmen beim schnellen Tippen kurz den alten Wert;
+  „Dieses Blatt ist leer.“ lag über dem Rahmenkopf.
+
 ### Bildeditor und Fotos vom Smartphone
 
 - Doppelklick auf ein Bild (oder „Bild bearbeiten …“ in den Eigenschaften) öffnet den

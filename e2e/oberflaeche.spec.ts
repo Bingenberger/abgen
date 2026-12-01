@@ -545,7 +545,9 @@ test.describe('Zuletzt benutzte Bilder', () => {
       .click();
     const tray = page.getByRole('dialog', { name: 'Bilder' });
     await expect(tray.getByRole('heading', { name: 'Zuletzt benutzt' })).toBeVisible();
-    await tray.getByRole('button', { name: 'Hund', exact: true }).click();
+    // Gleiche Dateien legt der Server nur einmal ab; der Name kann von dort stammen.
+    const name = (asset['meta'] as { name: string }).name;
+    await tray.getByRole('button', { name, exact: true }).click();
     await expect(page.locator('.item')).toHaveCount(2);
     await expect(tray).toBeHidden();
   });
@@ -568,5 +570,61 @@ test.describe('Vorlage einfügen', () => {
     await expect(page.getByTestId('page-indicator')).toHaveText(/^Seite 2 \/ [2-9]$/);
     await page.keyboard.press('ControlOrMeta+z');
     await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 1');
+  });
+});
+
+test.describe('Lesbarkeit', () => {
+  /** Kontrast zweier CSS-Farben nach WCAG 2. */
+  function contrast(a: string, b: string): number {
+    const lum = (color: string) => {
+      const [r, g, bl] = color
+        .match(/\d+(\.\d+)?/g)!
+        .slice(0, 3)
+        .map(Number);
+      const lin = (value: number) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(bl!);
+    };
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi! + 0.05) / (lo! + 0.05);
+  }
+
+  async function colors(page: Page, selector: string) {
+    return page
+      .locator(selector)
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { color: style.color, background: style.backgroundColor };
+      });
+  }
+
+  test('Text auf Kacheln, offenem Thema und Drucken erfüllt WCAG AA', async ({ page }) => {
+    await signInWithDocument(page);
+    const print = await colors(page, '.editor-header .primary');
+    expect(contrast(print.color, print.background)).toBeGreaterThanOrEqual(4.5);
+    for (const theme of ['Schreiben', 'Üben', 'Gestalten', 'Bilder', 'Seiten']) {
+      const button = page
+        .getByRole('navigation', { name: 'Federmäppchen' })
+        .getByRole('button', { name: theme });
+      await button.click();
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+      // Übergänge abwarten, dann Farben lesen.
+      await page.waitForTimeout(250);
+      const open = await button.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { color: style.color, background: style.backgroundColor };
+      });
+      expect(contrast(open.color, open.background), theme).toBeGreaterThanOrEqual(4.5);
+      if (theme !== 'Seiten') {
+        const tile = await colors(page, '.palette-tile');
+        expect(contrast(tile.color, tile.background), `${theme} Kachel`).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
+      await page.keyboard.press('Escape');
+    }
   });
 });

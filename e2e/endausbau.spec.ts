@@ -59,7 +59,8 @@ test.describe('8.1 Restliche Mathefelder', () => {
     await chooseProperty(page.locator('.properties'), 'Art', 'pie');
     await expect(page.locator('.item-chart svg path')).not.toHaveCount(0);
 
-    await page.locator('.sheet.is-active').click({ position: { x: 60, y: 300 } });
+    // Auswahl aufheben (ein Klick aufs Blatt träfe auf dem iPad die Karte am Feld).
+    await page.keyboard.press('Escape');
     await insertFromToolbar(page, 'Formel');
     await expect(page.locator('.item-formula math')).toBeVisible();
     await page.locator('.properties').getByLabel('Formel').fill('sqrt 16');

@@ -500,9 +500,10 @@ textarea {
   padding: 24px 32px 80px;
 }
 .sheet {
-  box-shadow:
-    0 6px 24px rgba(120, 80, 40, 0.12),
-    0 0 0 1px rgba(120, 80, 40, 0.05);
+  /* Feine Kontur statt weichem Schatten: Ein großer weichgezeichneter Schatten
+     macht jeden Zoomschritt auf dem iPad drei- bis viermal langsamer. */
+  box-shadow: none;
+  outline: 1px solid var(--border-strong);
 }
 .sheet-wrapper figcaption {
   color: #758574;
@@ -1636,10 +1637,10 @@ textarea {
   scrollbar-width: thin;
 }
 /* Offene Seitenleiste: Federmäppchen mittig im freien Teil, Zoom darüber. */
-.editor:has(.settings-drawer) .pencil-case-root {
+.editor[data-drawer='open'] .pencil-case-root {
   left: calc(50% - 161px);
 }
-.editor:has(.settings-drawer) .corner-right {
+.editor[data-drawer='open'] .corner-right {
   right: 334px;
   bottom: 92px;
 }
@@ -1793,7 +1794,7 @@ textarea {
   box-shadow: var(--shadow-soft);
   border-top: 4px solid var(--theme-seiten);
 }
-.editor:has(.pinned-pages) .corner-left {
+.editor[data-pages='pinned'] .corner-left {
   display: none;
 }
 .corner-right .icon-button:disabled {
@@ -1908,4 +1909,52 @@ textarea {
 .app-header nav button {
   border-radius: var(--radius-pill);
   font-weight: 700;
+}
+
+/* Leeres Blatt: Hinweis mittig, nicht über der Kopfzeile des Rahmens. */
+.empty-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  text-align: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Tablets und kleine Laptops: Federmäppchen schmaler, damit die Ecken Platz haben. */
+@media (max-width: 1280px) {
+  .pencil-case button {
+    min-width: 60px;
+    padding: 6px 7px;
+    font-size: 11px;
+  }
+  .corner-right {
+    padding-left: 8px;
+  }
+  .corner-right .action-divider {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .corner-right output,
+  .corner-right [aria-label='Verkleinern'],
+  .corner-right [aria-label='Vergrößern'] {
+    display: none;
+  }
+}
+@media (max-width: 799px) {
+  .pencil-case button > span:not(.pencil-icon) {
+    display: none;
+  }
+  .pencil-case button {
+    min-width: var(--touch-target);
+  }
+  .canvas-corner.corner-left {
+    display: none;
+  }
+}
+/* Angeheftete Seiten: das Blatt rückt daneben, statt verdeckt zu werden. */
+.editor[data-pages='pinned'] .canvas-pages {
+  padding-left: 316px;
 }

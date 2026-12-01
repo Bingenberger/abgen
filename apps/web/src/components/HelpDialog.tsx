@@ -47,6 +47,32 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
       {/* Inhalt erst beim Öffnen aufbauen: Der Dialog liegt dauerhaft im Editor. */}
       {open ? (
         <div className="help-body">
+          <section>
+            <h3>Wo finde ich was?</h3>
+            <dl>
+              <div>
+                <dt>Federmäppchen unten</dt>
+                <dd>
+                  Schreiben, Üben, Gestalten, Bilder: Felder einfügen (antippen oder aufs Blatt
+                  ziehen). Seiten: Seitenliste, Ebenen, Format, Rahmen, Hinweise.
+                </dd>
+              </div>
+              <div>
+                <dt>Karte am Feld</dt>
+                <dd>
+                  Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“.
+                </dd>
+              </div>
+              <div>
+                <dt>Kopfzeile</dt>
+                <dd>Prüfen (Rechtschreibung im ganzen Blatt), Teilen, Drucken und ☰ Menü.</dd>
+              </div>
+              <div>
+                <dt>Ecken unten</dt>
+                <dd>Links Einrasten, Raster, Layoutlinien; rechts Seiten blättern und Zoom.</dd>
+              </div>
+            </dl>
+          </section>
           {groups.map((group) => {
             const commands = COMMANDS.filter(
               (command) => command.group === group && command.shortcut,

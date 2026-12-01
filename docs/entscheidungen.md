@@ -177,8 +177,9 @@ tief gleich.
 
 ### E24 – Prüfbare Zustände im Markup
 
-Der Editor-Container trägt `data-history`, `data-redo` und `data-selection`, die Menüleiste
-`data-testid="zoom"`, `data-testid="snap-state"` und `data-testid="save-state"`. Damit prüfen
+Der Editor-Container trägt `data-history`, `data-redo` und `data-selection`, die Kopfzeile
+`data-testid="save-state"`, die Ecken unten `data-testid="zoom"`, `data-testid="snap-state"`
+und `data-testid="page-indicator"`. Damit prüfen
 die E2E-Tests Zustände, die sonst nur im Store liegen, ohne den Store global zu öffnen.
 
 ### E25 – Pinch-Zoom gegen Auswahlrechteck
@@ -510,3 +511,13 @@ verschiedene Felder bearbeiten, stören sich damit nicht. Der Server hält je Bl
 Yjs-Dokument im Speicher und verteilt die Änderungen; gespeichert wird weiterhin über das
 normale Autosave. Mitarbeiten darf, wer das Blatt ohnehin öffnen dürfte – die Besitzerin
 oder, bei Freigabe, die Schule.
+
+### E-Oberfläche – Federmäppchen statt Menüleiste (Dezember 2026)
+
+Der Editor folgt dem Entwurf `docs/superpowers/specs/2026-12-01-oberflaeche-design.md`:
+Federmäppchen unten (Themen aus `palette/palette.tsx`), Karte am Feld (`placeCard`),
+Seitenleiste „Alle Einstellungen“ (liegt über der Zeichenfläche, damit das Blatt beim Wählen
+nicht springt), ☰ Menü mit allen Befehlsgruppen außer „Einfügen“ (`commands/menu.ts`,
+ein Test sichert, dass jeder Einfügen-Befehl im Federmäppchen oder Seiten-Panel steht).
+Ob „Alle Einstellungen“ offen bleibt und ob „Seiten“ angeheftet ist, merkt sich der Browser
+(`abgen.ui`). Ein Dunkelmodus existiert nicht (die Oberfläche war schon vorher nur hell).

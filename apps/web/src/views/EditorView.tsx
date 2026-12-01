@@ -25,6 +25,7 @@ import { PencilCase } from '../components/editor/PencilCase.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
+import { useUiStore } from '../state/uiStore.js';
 
 export interface EditorViewProps {
   /** Speichern wird von der Dokumentverwaltung bereitgestellt (Phase 1.7). */
@@ -56,6 +57,9 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const selectedCount = useSelectionStore((state) => state.ids.length);
+  const settingsOpen = useUiStore((state) => state.settingsOpen);
+  const pagesPinned = useUiStore((state) => state.pagesPinned);
+  const drawerVisible = settingsOpen && selectedCount > 0;
   const importFiles = useImageImportStore((state) => state.files);
   const clearImport = useImageImportStore((state) => state.clear);
 
@@ -122,6 +126,9 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       data-history={historySteps}
       data-redo={redoSteps}
       data-selection={selectedCount}
+      // Für das Layout (statt :has(), das WebKit bei jeder Änderung teuer prüft).
+      data-drawer={drawerVisible ? 'open' : 'closed'}
+      data-pages={pagesPinned ? 'pinned' : 'free'}
     >
       <EditorHeader
         context={context}

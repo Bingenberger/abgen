@@ -56,3 +56,17 @@ describe('Lage der Karte am Feld', () => {
     ).toBe(50);
   });
 });
+
+describe('Karte weicht anderen Feldern aus', () => {
+  it('nimmt links, wenn rechts ein anderes Feld liegt', () => {
+    const target = { left: 400, top: 100, width: 100, height: 100 };
+    const neighbour = { left: 520, top: 100, width: 100, height: 100 };
+    expect(placeCard(target, B, C, 12, [neighbour]).side).toBe('left');
+  });
+
+  it('bleibt rechts, wenn überall Felder liegen', () => {
+    const target = { left: 400, top: 300, width: 100, height: 100 };
+    const everywhere = [{ left: 0, top: 0, width: 1000, height: 700 }];
+    expect(placeCard(target, B, C, 12, everywhere).side).toBe('right');
+  });
+});

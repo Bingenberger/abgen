@@ -200,4 +200,41 @@ test.describe('8.2 Differenzierung', () => {
     await expect(page.getByTestId('druckansicht')).toContainText('Leicht');
     await expect(page.getByTestId('druckansicht')).not.toContainText('Schwer');
   });
+
+  test('druckt alle Lerngruppen als eigene Blätter mit Sternen', async ({ page }) => {
+    await signIn(page);
+    const text = (id: string, y: number, word: string, level: string) => ({
+      id,
+      type: 'text',
+      x: 0,
+      y,
+      width: 80,
+      height: 10,
+      rotation: 0,
+      locked: false,
+      padding: 1,
+      content: {
+        type: 'doc',
+        content: [{ type: 'paragraph', content: [{ type: 'text', text: word }] }],
+      },
+      effects: [],
+      // Altes Schema: das Niveau wird beim Laden zur Lerngruppe.
+      differentiation: level,
+    });
+    const id = await createDocumentViaApi(
+      page,
+      testDocument([text('a', 0, 'Leicht', 'basic'), text('b', 20, 'Schwer', 'advanced')]),
+    );
+    await page.goto(`/?druck=${id}&niveau=alle`);
+    const sheets = page.locator('.ab-sheet');
+    await expect(sheets).toHaveCount(2);
+    await expect(page.getByTestId('lerngruppe')).toHaveText(['★', '★★★']);
+    await expect(sheets.nth(0)).toContainText('Leicht');
+    await expect(sheets.nth(0)).not.toContainText('Schwer');
+    await expect(sheets.nth(1)).toContainText('Schwer');
+
+    await page.goto(`/?druck=${id}&niveau=alle&sterne=0`);
+    await expect(page.locator('.ab-sheet')).toHaveCount(2);
+    await expect(page.getByTestId('lerngruppe')).toHaveCount(0);
+  });
 });

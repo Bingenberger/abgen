@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { openPrintPreview } from '../api/printPreview.js';
 import { layoutWarnings } from '../api/layoutCheck.js';
 import { api, saveBlob, type PrintOptions } from '../api/client.js';
-import { isA5 } from '@abgen/render';
+import { isA5, levelsUsed } from '@abgen/render';
 import { useEditorStore } from '../state/editorStore.js';
 
 export interface PrintDialogProps {
@@ -26,6 +26,8 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
   // „Zwei auf A4“ gibt es nur für A5-Blätter.
   const a5 = useEditorStore((state) => isA5(state.document.setup));
   const twoUp = a5 ? options.twoUp : undefined;
+  // Lerngruppen: nur anbieten, wenn das Blatt welche nutzt.
+  const usesLevels = useEditorStore((state) => levelsUsed(state.document).length > 0);
 
   useEffect(() => {
     const element = dialog.current;
@@ -41,7 +43,14 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
         }),
       );
       jobSeed.current = Math.floor(Math.random() * 2147483646) + 1;
+      // Nutzt das Blatt Lerngruppen, bekommt jede Gruppe ihr eigenes Blatt.
+      setOptions((current) => ({
+        ...current,
+        level: usesLevels ? 'all' : undefined,
+        stars: true,
+      }));
     }
+    // usesLevels nur beim Öffnen auswerten.
   }, [open]);
 
   const patch = (next: Partial<PrintOptions>) => setOptions((current) => ({ ...current, ...next }));
@@ -57,6 +66,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
           ...options,
           twoUp,
           bleed: options.bleed && !twoUp,
+          ...(usesLevels ? {} : { level: undefined }),
           ...(options.reroll ? { jobSeed: jobSeed.current } : {}),
         }),
       );
@@ -77,7 +87,9 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
     });
     if (options.bleed && !twoUp) params.set('bleed', '1');
     if (twoUp) params.set('zweiAufA4', twoUp === 'duplicate' ? 'doppelt' : 'fortlaufend');
-    if (options.level) params.set('niveau', options.level);
+    if (usesLevels && options.level)
+      params.set('niveau', options.level === 'all' ? 'alle' : options.level);
+    if (usesLevels && options.stars === false) params.set('sterne', '0');
     if (options.reroll) params.set('reroll', String(jobSeed.current));
     setBusy(true);
     setError(null);
@@ -160,26 +172,39 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
           Aufgaben für diesen Druck neu würfeln
         </label>
 
-        <label className="field">
-          <span>Niveau-Variante</span>
-          <select
-            aria-label="Niveau-Variante"
-            value={options.level ?? 'all'}
-            onChange={(event) =>
-              patch({
-                level:
-                  event.target.value === 'all'
-                    ? undefined
-                    : (event.target.value as PrintOptions['level']),
-              })
-            }
-          >
-            <option value="all">alle Felder</option>
-            <option value="basic">Grundniveau ★</option>
-            <option value="standard">mittleres Niveau ★★</option>
-            <option value="advanced">erweitertes Niveau ★★★</option>
-          </select>
-        </label>
+        {usesLevels ? (
+          <>
+            <label className="field">
+              <span>Lerngruppe</span>
+              <select
+                aria-label="Lerngruppe"
+                value={options.level ?? 'none'}
+                onChange={(event) =>
+                  patch({
+                    level:
+                      event.target.value === 'none'
+                        ? undefined
+                        : (event.target.value as PrintOptions['level']),
+                  })
+                }
+              >
+                <option value="all">alle Lerngruppen (je ein eigenes Blatt)</option>
+                <option value="basic">nur ★</option>
+                <option value="standard">nur ★★</option>
+                <option value="advanced">nur ★★★</option>
+                <option value="none">ohne Lerngruppen (alle Felder auf einem Blatt)</option>
+              </select>
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={options.stars !== false}
+                onChange={(event) => patch({ stars: event.target.checked })}
+              />
+              <span>Sterne aufs Blatt</span>
+            </label>
+          </>
+        ) : null}
 
         {a5 ? (
           <label className="field">

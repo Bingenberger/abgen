@@ -72,8 +72,10 @@ export interface PrintOptions {
   reroll: boolean;
   jobSeed?: number;
   bleed: boolean;
-  /** Niveau-Variante (Phase 8.2); ohne Angabe alle Felder. */
-  level?: 'basic' | 'standard' | 'advanced' | undefined;
+  /** Eine Lerngruppe oder alle benutzten nacheinander; ohne Angabe alle Felder. */
+  level?: 'all' | 'basic' | 'standard' | 'advanced' | undefined;
+  /** Lerngruppen-Zeichen aufs Blatt (Voreinstellung an). */
+  stars?: boolean | undefined;
   /** Zwei A5-Seiten auf ein A4-Blatt: jede Seite doppelt oder fortlaufend. */
   twoUp?: 'duplicate' | 'sequential' | undefined;
 }

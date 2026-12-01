@@ -3,6 +3,8 @@ import { attributionTexts, type Level, type FontId, type WorksheetDocument } fro
 import { variantDocument, variantLabel } from '@abgen/generators';
 import {
   isA5,
+  LEVEL_MARK,
+  levelsUsed,
   PageView,
   pageCss,
   PRINT_CSS,
@@ -32,8 +34,10 @@ export interface PrintViewProps {
   bleed?: boolean;
   /** Freigabe- oder Render-Token statt der Anmeldung. */
   token?: string;
-  /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
-  level?: Level;
+  /** Eine Lerngruppe drucken oder alle benutzten nacheinander. */
+  level?: Level | 'all';
+  /** Lerngruppen-Zeichen oben rechts aufs Blatt (Voreinstellung an). */
+  stars?: boolean;
   /** Zwei A5-Seiten auf ein A4-Blatt (nur bei A5-Blättern). */
   twoUp?: TwoUp;
 }
@@ -80,10 +84,33 @@ interface Sheet {
   variantIndex: number;
   /** Nur gesetzt, wenn mehr als eine Variante gedruckt wird. */
   label: string | null;
+  /** Lerngruppe dieses Blatts (nur beim Druck je Lerngruppe). */
+  level?: Level;
 }
 
-/** Reihenfolge der Blätter: je Variante erst das Arbeits-, dann das Lösungsblatt. */
+/**
+ * Reihenfolge der Blätter: je Lerngruppe (★, ★★, ★★★), darin je Variante erst
+ * das Arbeits-, dann das Lösungsblatt – jeder Stapel lässt sich so austeilen.
+ */
 export function printSheets(
+  document_: WorksheetDocument,
+  options: {
+    mode: PrintMode;
+    variants: number;
+    variantIndex?: number;
+    jobSeed: number;
+    levels?: readonly Level[];
+  },
+): Sheet[] {
+  const levels: (Level | undefined)[] = options.levels?.length ? [...options.levels] : [undefined];
+  return levels.flatMap((level) =>
+    sheetsOfLevel(document_, options).map((sheet) =>
+      level ? { ...sheet, key: `${level}-${sheet.key}`, level } : sheet,
+    ),
+  );
+}
+
+function sheetsOfLevel(
   document_: WorksheetDocument,
   options: { mode: PrintMode; variants: number; variantIndex?: number; jobSeed: number },
 ): Sheet[] {
@@ -125,6 +152,7 @@ export function PrintView({
   bleed = false,
   token,
   level,
+  stars = true,
   twoUp,
 }: PrintViewProps) {
   const [document_, setDocument] = useState<WorksheetDocument | null>(null);
@@ -178,9 +206,14 @@ export function PrintView({
             variants,
             ...(variantIndex === undefined ? {} : { variantIndex }),
             jobSeed,
+            ...(level === 'all'
+              ? { levels: levelsUsed(document_) }
+              : level
+                ? { levels: [level] }
+                : {}),
           })
         : [],
-    [document_, mode, variants, variantIndex, jobSeed],
+    [document_, mode, variants, variantIndex, jobSeed, level],
   );
 
   if (error) {
@@ -209,9 +242,14 @@ export function PrintView({
       pageIndex={entry.index}
       mode={entry.sheet.mode}
       assetUrl={(id) => assetUrl(entry.sheet.document.assets[id])}
-      {...(level ? { level } : {})}
+      {...(entry.sheet.level ? { level: entry.sheet.level } : {})}
       overlay={
         <>
+          {entry.sheet.level && stars ? (
+            <p className="ab-level-badge" data-testid="lerngruppe">
+              {LEVEL_MARK[entry.sheet.level]}
+            </p>
+          ) : null}
           {entry.sheet.label ? (
             <p className="ab-variant" data-testid="variante">
               {entry.sheet.label}

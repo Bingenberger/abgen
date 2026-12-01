@@ -21,8 +21,10 @@ export const printOptionsSchema = z.object({
   bleed: z.boolean().default(false),
   /** Freigabe-Link statt Anmeldung (Phase 4.4). */
   token: z.string().min(1).optional(),
-  /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
-  level: z.enum(['basic', 'standard', 'advanced']).optional(),
+  /** Eine Lerngruppe drucken oder alle benutzten nacheinander (`all`). */
+  level: z.enum(['all', 'basic', 'standard', 'advanced']).optional(),
+  /** Lerngruppen-Zeichen oben rechts aufs Blatt. */
+  stars: z.boolean().default(true),
   /** Zwei A5-Seiten auf ein A4-Blatt: jede Seite doppelt oder fortlaufend. */
   twoUp: z.enum(['duplicate', 'sequential']).optional(),
 });
@@ -121,6 +123,7 @@ export const printRoutes =
           jobSeed: options.data.reroll ? (options.data.jobSeed ?? Date.now() % 100_000) : 0,
           bleed: options.data.bleed,
           ...(options.data.level ? { level: options.data.level } : {}),
+          ...(options.data.stars ? {} : { stars: false }),
           // Beschnittzugabe gilt nur für einzelne Seiten im Profidruck.
           ...(options.data.twoUp && !options.data.bleed ? { twoUp: options.data.twoUp } : {}),
           token: token.token,

@@ -51,7 +51,8 @@ export interface PrintRequest {
   bleed: boolean;
   token?: string;
   /** Niveau-Variante (Phase 8.2). */
-  level?: Level;
+  level?: Level | 'all';
+  stars?: boolean;
   /** Zwei A5-Seiten auf ein A4-Blatt (`zweiAufA4=doppelt|fortlaufend`). */
   twoUp?: TwoUp;
 }
@@ -85,9 +86,12 @@ export function printRequest(location = window.location): PrintRequest | null {
       : {}),
     jobSeed: Number(params.get('reroll') ?? '0') || 0,
     bleed: params.get('bleed') === '1',
-    ...((LEVELS as readonly string[]).includes(params.get('niveau') ?? '')
-      ? { level: params.get('niveau') as Level }
-      : {}),
+    ...(params.get('niveau') === 'alle'
+      ? { level: 'all' as const }
+      : (LEVELS as readonly string[]).includes(params.get('niveau') ?? '')
+        ? { level: params.get('niveau') as Level }
+        : {}),
+    ...(params.get('sterne') === '0' ? { stars: false } : {}),
     ...(token ? { token } : {}),
     ...(params.get('zweiAufA4') === 'doppelt'
       ? { twoUp: 'duplicate' as const }

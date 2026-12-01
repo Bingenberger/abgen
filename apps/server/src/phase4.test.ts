@@ -218,6 +218,30 @@ describe('4.1/4.2 PDF-Druck', () => {
     expect(printUrl('http://web', base)).not.toContain('zweiAufA4');
   });
 
+  it('reicht Lerngruppen und das Abschalten der Sterne an die Druckansicht weiter', async () => {
+    const id = await createDocument();
+    await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'POST',
+      url: `/api/documents/${id}/pdf`,
+      payload: { level: 'all', stars: false },
+      ...auth(),
+    });
+    expect(renderCalls[0]!.body).toMatchObject({ level: 'all', stars: false });
+    const base = {
+      documentId: 'doc-1',
+      mode: 'worksheet',
+      variants: 1,
+      jobSeed: 0,
+      bleed: false,
+      token: 't',
+    } as const;
+    const url = printUrl('http://web', { ...base, level: 'all', stars: false });
+    expect(url).toContain('niveau=alle');
+    expect(url).toContain('sterne=0');
+    expect(printUrl('http://web', { ...base, level: 'basic' })).not.toContain('sterne');
+  });
+
   it('lehnt „zwei auf A4“ für Blätter ab, die nicht A5 sind', async () => {
     const id = await createDocument();
     const response = await app.inject({

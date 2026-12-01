@@ -104,3 +104,51 @@ describe('Zwei A5-Seiten auf ein A4-Blatt', () => {
     expect(printRequest(location('?druck=doc-1'))).not.toHaveProperty('twoUp');
   });
 });
+
+describe('Lerngruppen beim Drucken', () => {
+  const document = exampleDocument();
+
+  it('druckt je Lerngruppe nacheinander, je mit Lösungsblatt', () => {
+    const sheets = printSheets(document, {
+      mode: 'both',
+      variants: 1,
+      jobSeed: 0,
+      levels: ['basic', 'advanced'],
+    });
+    expect(sheets.map((sheet) => `${sheet.level}-${sheet.mode}`)).toEqual([
+      'basic-print',
+      'basic-solution',
+      'advanced-print',
+      'advanced-solution',
+    ]);
+  });
+
+  it('Varianten liegen innerhalb der Lerngruppe', () => {
+    const sheets = printSheets(document, {
+      mode: 'worksheet',
+      variants: 2,
+      jobSeed: 0,
+      levels: ['basic', 'standard'],
+    });
+    expect(sheets.map((sheet) => `${sheet.level}:${sheet.label}`)).toEqual([
+      'basic:A',
+      'basic:B',
+      'standard:A',
+      'standard:B',
+    ]);
+  });
+
+  it('ohne Lerngruppen wie bisher', () => {
+    const sheets = printSheets(document, { mode: 'both', variants: 1, jobSeed: 0 });
+    expect(sheets.map((sheet) => sheet.level)).toEqual([undefined, undefined]);
+  });
+
+  it('liest „alle Lerngruppen“ und das Abschalten der Sterne aus der Adresse', () => {
+    expect(printRequest(location('?druck=d&niveau=alle&sterne=0'))).toMatchObject({
+      level: 'all',
+      stars: false,
+    });
+    expect(printRequest(location('?druck=d&niveau=standard'))).toMatchObject({ level: 'standard' });
+    expect(printRequest(location('?druck=d'))).not.toHaveProperty('stars');
+  });
+});

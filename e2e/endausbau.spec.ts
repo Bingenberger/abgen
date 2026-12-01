@@ -146,7 +146,7 @@ test.describe('8.2 Differenzierung', () => {
     await openPages(page);
     await page.getByLabel('Niveau-Vorschau').selectOption('basic');
     await expect(page.locator('.item')).toHaveCount(1);
-    await page.getByLabel('Niveau-Vorschau').selectOption('none');
+    await page.getByLabel('Niveau-Vorschau').selectOption('all');
     await expect(page.locator('.item')).toHaveCount(2);
   });
 

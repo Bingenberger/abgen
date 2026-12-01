@@ -1,7 +1,8 @@
 import {
   FONTS,
   type Color,
-  type Differentiation,
+  LEVELS,
+  type Level,
   type FontId,
   type FontRef,
   type Item,
@@ -31,26 +32,40 @@ export interface RenderContext {
   /** Variante für Effekte und Aufgaben mit Zufall (Phase 4.2). */
   variantIndex?: number | undefined;
   /**
-   * Niveau-Variante (Phase 8.2): Zeigt nur Felder dieser Stufe und die ohne
+   * Blatt einer Lerngruppe: zeigt nur Felder dieser Lerngruppe und die ohne
    * Angabe. `undefined` zeigt alles.
    */
-  level?: Differentiation | undefined;
-  /** Differenzierungssymbole neben den Feldern zeichnen. */
+  level?: Level | undefined;
+  /** Lerngruppen-Zeichen neben den Feldern zeichnen (nur im Editor). */
   showLevelMarks?: boolean | undefined;
 }
 
-/** Zeichen der Differenzierungsstufen (Anhang A.4). */
-export const LEVEL_MARK: Record<Exclude<Differentiation, 'none'>, string> = {
+/** Zeichen der Lerngruppen (Anhang A.4). */
+export const LEVEL_MARK: Record<Level, string> = {
   basic: '★',
   standard: '★★',
   advanced: '★★★',
 };
 
-/** Gehört ein Feld zur gewählten Niveau-Variante? */
-export function matchesLevel(item: Item, level: Differentiation | undefined): boolean {
-  if (!level || level === 'none') return true;
-  const own = item.differentiation;
-  return own === undefined || own === 'none' || own === level;
+/** Erscheint ein Feld auf dem Blatt dieser Lerngruppe? Ohne Lerngruppe: überall. */
+export function matchesLevel(item: Item, level: Level | undefined): boolean {
+  if (!level || !item.levels || item.levels.length === 0) return true;
+  return item.levels.includes(level);
+}
+
+/** Lerngruppen, die im Dokument vorkommen – in der Reihenfolge ★, ★★, ★★★. */
+export function levelsUsed(doc: WorksheetDocument): Level[] {
+  const used = new Set(
+    doc.pages.flatMap((page) => page.items.flatMap((item) => item.levels ?? [])),
+  );
+  return LEVELS.filter((level) => used.has(level));
+}
+
+/** Kennzeichen eines Feldes im Editor, z. B. „★ ★★★“. */
+export function levelMarks(levels: readonly Level[] | undefined): string {
+  return LEVELS.filter((level) => levels?.includes(level))
+    .map((level) => LEVEL_MARK[level])
+    .join(' ');
 }
 
 /** CSS-Familienname einer Allowlist-Schrift. */

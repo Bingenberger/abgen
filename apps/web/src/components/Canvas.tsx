@@ -146,7 +146,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
     numbers,
     flow,
     // Niveau-Vorschau: Im Editor sind die Symbole immer zu sehen (Phase 8.2).
-    ...(level === 'none' ? {} : { level }),
+    ...(level === 'all' ? {} : { level }),
     showLevelMarks: true,
   });
 
@@ -275,7 +275,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
               ) : null}
               {/* Niveau-Vorschau blendet andere Stufen aus (Phase 8.2). */}
               {page.items
-                .filter((item) => matchesLevel(item, level === 'none' ? undefined : level))
+                .filter((item) => matchesLevel(item, level === 'all' ? undefined : level))
                 .map((item) =>
                   item.id === editingId && item.type === 'task' ? (
                     <div

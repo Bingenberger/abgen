@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { FilesIcon, TextAaIcon, UsersIcon, KeyIcon, SignOutIcon } from '@phosphor-icons/react';
-import type { Differentiation } from '@abgen/model';
+import { LEVELS, type Level } from '@abgen/model';
 import type { TwoUp } from '@abgen/render';
 import { api, ApiError, type ApiUser } from './api/client.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
@@ -42,8 +42,6 @@ const LoginView = lazy(() =>
 
 type Screen = 'laden' | 'anmelden' | 'liste' | 'editor' | 'schriften' | 'konten';
 
-const LEVELS = ['basic', 'standard', 'advanced'];
-
 export interface PrintRequest {
   documentId: string;
   mode: PrintMode;
@@ -53,7 +51,7 @@ export interface PrintRequest {
   bleed: boolean;
   token?: string;
   /** Niveau-Variante (Phase 8.2). */
-  level?: Differentiation;
+  level?: Level;
   /** Zwei A5-Seiten auf ein A4-Blatt (`zweiAufA4=doppelt|fortlaufend`). */
   twoUp?: TwoUp;
 }
@@ -87,8 +85,8 @@ export function printRequest(location = window.location): PrintRequest | null {
       : {}),
     jobSeed: Number(params.get('reroll') ?? '0') || 0,
     bleed: params.get('bleed') === '1',
-    ...(LEVELS.includes(params.get('niveau') ?? '')
-      ? { level: params.get('niveau') as Differentiation }
+    ...((LEVELS as readonly string[]).includes(params.get('niveau') ?? '')
+      ? { level: params.get('niveau') as Level }
       : {}),
     ...(token ? { token } : {}),
     ...(params.get('zweiAufA4') === 'doppelt'

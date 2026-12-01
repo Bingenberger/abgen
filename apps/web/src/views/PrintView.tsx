@@ -1,10 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  attributionTexts,
-  type Differentiation,
-  type FontId,
-  type WorksheetDocument,
-} from '@abgen/model';
+import { attributionTexts, type Level, type FontId, type WorksheetDocument } from '@abgen/model';
 import { variantDocument, variantLabel } from '@abgen/generators';
 import {
   isA5,
@@ -38,7 +33,7 @@ export interface PrintViewProps {
   /** Freigabe- oder Render-Token statt der Anmeldung. */
   token?: string;
   /** Nur Felder dieser Niveau-Variante drucken (Phase 8.2). */
-  level?: Differentiation;
+  level?: Level;
   /** Zwei A5-Seiten auf ein A4-Blatt (nur bei A5-Blättern). */
   twoUp?: TwoUp;
 }
@@ -214,7 +209,7 @@ export function PrintView({
       pageIndex={entry.index}
       mode={entry.sheet.mode}
       assetUrl={(id) => assetUrl(entry.sheet.document.assets[id])}
-      {...(level && level !== 'none' ? { level } : {})}
+      {...(level ? { level } : {})}
       overlay={
         <>
           {entry.sheet.label ? (

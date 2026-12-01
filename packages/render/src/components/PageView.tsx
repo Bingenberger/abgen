@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Differentiation, Item, Page, WorksheetDocument } from '@abgen/model';
+import type { Item, Level, Page, WorksheetDocument } from '@abgen/model';
 import { contentBox, sheetSize } from '../geometry.js';
 import { cssMm } from '../units.js';
 import {
-  LEVEL_MARK,
+  levelMarks,
   matchesLevel,
   flowChains,
   isVisible,
@@ -43,9 +43,9 @@ export interface PageViewProps {
   overlay?: ReactNode;
   /** Felder selbst zeichnen (Editor braucht eigene Ereignisbehandlung). */
   renderItem?: (item: Item, context: RenderContext) => ReactNode;
-  /** Nur Felder dieser Niveau-Variante zeigen (Phase 8.2). */
-  level?: Differentiation;
-  /** Differenzierungssymbole neben den Feldern zeichnen. */
+  /** Nur Felder dieser Lerngruppe zeigen. */
+  level?: Level;
+  /** Lerngruppen-Zeichen neben den Feldern zeichnen (Editor). */
   showLevelMarks?: boolean;
 }
 
@@ -114,14 +114,12 @@ export function PageView({
                 key={item.id}
                 style={itemStyle(item)}
                 data-item-id={item.id}
-                data-level={item.differentiation ?? undefined}
+                data-level={item.levels?.length ? item.levels.join(' ') : undefined}
               >
                 <FieldContent item={item} context={context} />
-                {context.showLevelMarks &&
-                item.differentiation &&
-                item.differentiation !== 'none' ? (
+                {context.showLevelMarks && item.levels?.length ? (
                   <span className="ab-level-mark" aria-hidden="true">
-                    {LEVEL_MARK[item.differentiation]}
+                    {levelMarks(item.levels)}
                   </span>
                 ) : null}
               </div>

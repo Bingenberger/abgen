@@ -339,12 +339,12 @@ describe('Migration 2→3: ohne digitales Blatt', () => {
     expect(doc.pages[0]).not.toHaveProperty('digital');
   });
 
-  it('das Ergebnis besteht das Schema 3', () => {
+  it('das Ergebnis besteht das aktuelle Schema', () => {
     const result = migrate(
       v2([{ ...base, id: 'a1', type: 'audio', speechText: 'x', lang: 'de', invisible: false }]),
     );
-    expect(result.steps).toEqual(['2→3']);
-    expect((result.document as WorksheetDocument).schemaVersion).toBe(3);
+    expect(result.steps).toEqual(['2→3', '3→4']);
+    expect((result.document as WorksheetDocument).schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(documentSchema.safeParse(result.document).success).toBe(true);
   });
 });
@@ -413,5 +413,51 @@ describe('Migration 2→3: Gedrucktes bleibt (Gutachten 1)', () => {
     // Ein Vorlese-Feld nur mit Ton druckte „▶“: das bleibt als Text erhalten.
     expect(items.map((item) => item.id)).toEqual(['a2']);
     expect(richTextToPlain((items[0] as TextItem).content)).toBe('▶');
+  });
+});
+
+describe('Migration 3→4: Lerngruppen statt Niveau', () => {
+  const shape = (id: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    type: 'shape',
+    kind: 'rect',
+    x: 10,
+    y: 10,
+    width: 20,
+    height: 10,
+    rotation: 0,
+    locked: false,
+    stroke: { color: '#000000', weight: 0.3 },
+    fill: { kind: 'none' },
+    params: {},
+    ...extra,
+  });
+
+  function v3(items: Record<string, unknown>[]) {
+    const document = structuredClone(createDocument({ seed: 1, now: new Date(0) })) as Record<
+      string,
+      unknown
+    > & { pages: Record<string, unknown>[] };
+    document.schemaVersion = 3;
+    document.pages[0]!.items = items;
+    return document;
+  }
+
+  it('macht aus einem Niveau eine Lerngruppe und lässt „ohne“ weg', () => {
+    const { document, steps } = migrate(
+      v3([
+        shape('a', { differentiation: 'standard' }),
+        shape('b', { differentiation: 'none' }),
+        shape('c'),
+      ]),
+    );
+    expect(steps).toContain('3→4');
+    const items = (document as { pages: { items: Record<string, unknown>[] }[] }).pages[0]!.items;
+    expect(items[0]!.levels).toEqual(['standard']);
+    expect(items[0]).not.toHaveProperty('differentiation');
+    expect(items[1]).not.toHaveProperty('levels');
+    expect(items[1]).not.toHaveProperty('differentiation');
+    expect(items[2]).not.toHaveProperty('levels');
+    expect(() => parseDocument(document)).not.toThrow();
   });
 });

@@ -6,7 +6,7 @@ import { parseDocument } from './validate.js';
  * Titel und einer dreistöckigen Zahlenmauer bis 20.
  */
 export const EXAMPLE_DOCUMENT_JSON = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   id: 'doc-01',
   seed: 48211,
   meta: {

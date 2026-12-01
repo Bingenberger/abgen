@@ -1,4 +1,4 @@
-import type { Differentiation, Item, PictogramItem, QrItem } from '@abgen/model';
+import type { Level, Item, PictogramItem, QrItem } from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
 import { Checkbox, Select } from './shared.js';
 
@@ -73,7 +73,7 @@ export function PictogramProperties({ item }: { item: PictogramItem }) {
 export function DifferentiationSection({ items }: { items: Item[] }) {
   const item = items[0];
   if (!item || items.length > 1) return null;
-  const level = item.differentiation ?? 'none';
+  const level = item.levels?.[0] ?? 'none';
 
   return (
     <Select
@@ -88,8 +88,8 @@ export function DifferentiationSection({ items }: { items: Item[] }) {
       onChange={(value) =>
         setItemProperty(
           [item.id],
-          'differentiation' as keyof Item,
-          (value ?? 'none') as Differentiation as never,
+          'levels' as keyof Item,
+          (value && value !== 'none' ? [value as Level] : undefined) as never,
         )
       }
     />

@@ -22,8 +22,10 @@ export const boardInteractionSchema = z.object({
 });
 export type BoardInteraction = z.infer<typeof boardInteractionSchema>;
 
-export const differentiationSchema = z.enum(['none', 'basic', 'standard', 'advanced']);
-export type Differentiation = z.infer<typeof differentiationSchema>;
+/** Lerngruppen ★ / ★★ / ★★★: je Lerngruppe ein eigenes Blatt beim Drucken. */
+export const LEVELS = ['basic', 'standard', 'advanced'] as const;
+export const levelSchema = z.enum(LEVELS);
+export type Level = z.infer<typeof levelSchema>;
 
 const itemBaseShape = {
   id: idSchema,
@@ -43,7 +45,8 @@ const itemBaseShape = {
     })
     .optional(),
   board: boardInteractionSchema.optional(),
-  differentiation: differentiationSchema.optional(),
+  /** Lerngruppen, auf deren Blättern das Feld erscheint; fehlt/leer = auf allen. */
+  levels: z.array(levelSchema).max(3).optional(),
 };
 
 export const itemBaseSchema = z.object(itemBaseShape);

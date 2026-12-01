@@ -1,7 +1,7 @@
 import { memo, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Item } from '@abgen/model';
-import { FieldContent, itemStyle, LEVEL_MARK, type RenderContext } from '@abgen/render';
+import { FieldContent, itemStyle, levelMarks, type RenderContext } from '@abgen/render';
 import { ITEM_TYPE_LABEL } from '../state/items.js';
 import { useAutoHeight } from '../hooks/useAutoHeight.js';
 
@@ -45,10 +45,10 @@ export function ItemView({
       aria-label={`${ITEM_TYPE_LABEL[item.type]}${item.locked ? ', gesperrt' : ''}`}
     >
       <FieldContent item={item} context={context} />
-      {/* Differenzierungssymbol (Phase 8.2). */}
-      {item.differentiation && item.differentiation !== 'none' ? (
+      {/* Lerngruppen des Feldes (nur im Editor). */}
+      {item.levels?.length ? (
         <span className="ab-level-mark" aria-hidden="true">
-          {LEVEL_MARK[item.differentiation]}
+          {levelMarks(item.levels)}
         </span>
       ) : null}
     </div>

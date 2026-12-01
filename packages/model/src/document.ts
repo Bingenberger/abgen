@@ -13,7 +13,7 @@ import { fontRefSchema } from './fonts.js';
 import { pageFrameSchema, pageSchema } from './page.js';
 
 /** Aktuelle Schemaversion; Erhöhung nur zusammen mit einer Migration. */
-export const CURRENT_SCHEMA_VERSION = 3;
+export const CURRENT_SCHEMA_VERSION = 4;
 
 /** Papierformate in mm (Hochformat). */
 export const PAGE_SIZES = {

@@ -1,6 +1,7 @@
 import { CURRENT_SCHEMA_VERSION } from './document.js';
 import { migrateLineatureText } from './migrateLineature.js';
 import { migrateDigital } from './migrateDigital.js';
+import { migrateLevels } from './migrateLevels.js';
 
 export interface MigrationResult {
   document: unknown;
@@ -19,6 +20,8 @@ export const MIGRATIONS: Record<number, Migration> = {
   1: migrateLineatureText,
   /** 2→3: ohne digitales Arbeitsblatt (Vorlesen, Link, digitale Angaben). */
   2: migrateDigital,
+  /** 3→4: Lerngruppen (`levels`) statt Niveau (`differentiation`). */
+  3: migrateLevels,
 };
 
 /** Gelesenes Dokument (Datenbank, Datei, gemeinsamer Stand) auf die aktuelle Version heben. */

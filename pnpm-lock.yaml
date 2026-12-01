@@ -419,6 +419,9 @@ importers:
       '@abgen/text':
         specifier: workspace:*
         version: link:../text
+      path-data-parser:
+        specifier: ^0.1.0
+        version: 0.1.0
       qrcode-generator:
         specifier: ^2.0.4
         version: 2.0.4

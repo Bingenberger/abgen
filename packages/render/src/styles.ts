@@ -1386,6 +1386,25 @@ export const FIELD_CSS = `
   border-radius: var(--ab-ex-radius);
 }
 
+
+/* --- Handgezeichneter Stil: Originale unsichtbar, krumme Linien darüber --- */
+
+[data-ab-rough]:not(svg *) {
+  border-color: transparent !important;
+}
+
+svg [data-ab-rough] {
+  stroke: transparent !important;
+}
+
+.ab-rough-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
 `;
 
 /** Zusätzlicher Stil nur für die Druckansicht (eine Seite je Blatt). */

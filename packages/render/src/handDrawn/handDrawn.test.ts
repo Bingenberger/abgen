@@ -124,4 +124,25 @@ describe('roughPaths', () => {
     );
     expect(poly.length).toBeGreaterThan(0);
   });
+
+  it('große Kreise wackeln höchstens 0,8 mm vom Radius', () => {
+    for (const r of [5, 15, 30, 60]) {
+      for (let seed = 1; seed < 15; seed++) {
+        const d = roughPaths(
+          { kind: 'ellipse', cx: 0, cy: 0, rx: r, ry: r, width: 0.3, color: '#111' },
+          seed,
+          'normal',
+        )
+          .map((p) => p.d)
+          .join(' ');
+        // Kontrollpunkte dürfen etwas weiter liegen: geprüft werden 90 % der Punkte.
+        const sorted = points(d)
+          .map(([x, y]) => Math.abs(Math.hypot(x, y) - r))
+          .sort((a, b) => a - b);
+        expect(sorted[Math.floor(sorted.length * 0.9)]!, `r=${r} seed=${seed}`).toBeLessThanOrEqual(
+          0.8,
+        );
+      }
+    }
+  });
 });

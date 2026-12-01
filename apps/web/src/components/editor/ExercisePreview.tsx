@@ -52,7 +52,14 @@ export function ExercisePreview({
   const scale = Math.min(width / pxWidth, height / pxHeight);
   return (
     <span className={className} aria-hidden="true" data-task-style="friendly">
-      <span style={{ width: `${item.width}mm`, height: `${item.height}mm`, zoom: scale }}>
+      <span
+        style={{
+          width: `${item.width}mm`,
+          height: `${item.height}mm`,
+          zoom: scale,
+          position: 'relative',
+        }}
+      >
         <FieldContent
           item={item}
           context={{ document: previewDocument, pageIndex: 0, mode: 'print' }}

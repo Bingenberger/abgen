@@ -28,6 +28,7 @@
     "@abgen/generators": "workspace:*",
     "@abgen/model": "workspace:*",
     "@abgen/text": "workspace:*",
+    "path-data-parser": "^0.1.0",
     "qrcode-generator": "^2.0.4",
     "roughjs": "^4.6.6"
   },

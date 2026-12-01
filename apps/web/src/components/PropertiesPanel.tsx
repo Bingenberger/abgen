@@ -1,5 +1,3 @@
-import { lazy, Suspense } from 'react';
-import type { Editor } from '@tiptap/core';
 import { isRotatable, type Item } from '@abgen/model';
 import { ITEM_TYPE_LABEL } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
@@ -30,24 +28,14 @@ import {
 } from './properties/fields.js';
 import { common } from './properties/shared.js';
 
-const TextTools = lazy(() =>
-  import('./TextTools.js').then((module) => ({ default: module.TextTools })),
-);
-
-export interface PropertiesPanelProps {
-  /** Laufender Texteditor (Phase 2.1); seine Werkzeuge erscheinen im Panel. */
-  textEditor?: unknown;
-}
-
 /**
  * Eigenschaften-Panel mit den Bereichen „Feld“ (typabhängig) und „Form“
  * (Lage und Größe in mm, 0,1 mm genau) – Phase 1.6, erweitert in Phase 2.
  */
-export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
+export function PropertiesPanel() {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const ids = useSelectionStore((state) => state.ids);
-  const editingId = useSelectionStore((state) => state.editingId);
   const items = itemsOnPage(document_, pageIndex).filter((item) => ids.includes(item.id));
 
   // Ohne Auswahl gibt es nichts einzustellen; Blattangaben stehen im Thema „Seiten“.
@@ -73,15 +61,6 @@ export function PropertiesPanel({ textEditor }: PropertiesPanelProps) {
 
   return (
     <section className="properties">
-      {editingId && single && textEditor ? (
-        <fieldset>
-          <legend>Text</legend>
-          <Suspense fallback={<p className="hint">Textwerkzeuge werden geladen …</p>}>
-            <TextTools editor={textEditor as Editor} />
-          </Suspense>
-        </fieldset>
-      ) : null}
-
       <fieldset>
         <legend>Feld</legend>
         <p className="field-type">

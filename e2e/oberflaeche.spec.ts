@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  expectValue,
   insertField,
+  insertTool,
+  setShape,
   openDocumentWithItems,
   openNewDocument,
   PX_PER_MM,
@@ -225,5 +228,122 @@ test.describe('Alle Einstellungen', () => {
     await page.locator('.item').first().click();
     await expect(page.getByRole('complementary', { name: 'Alle Einstellungen' })).toBeVisible();
     expect((await sheet.boundingBox())!.x).toBeCloseTo(before, 0);
+  });
+});
+
+test.describe('Karte am Feld', () => {
+  const card = (page: Page) => page.getByRole('region', { name: 'Feld-Karte' });
+
+  /** Umriss aller gewählten Felder (Bildschirmkoordinaten). */
+  async function hull(page: Page) {
+    return page.locator('.selection-outline').evaluateAll((nodes) => {
+      const boxes = nodes.map((node) => node.getBoundingClientRect());
+      const left = Math.min(...boxes.map((b) => b.left));
+      const top = Math.min(...boxes.map((b) => b.top));
+      const right = Math.max(...boxes.map((b) => b.right));
+      const bottom = Math.max(...boxes.map((b) => b.bottom));
+      return { x: left, y: top, width: right - left, height: bottom - top };
+    });
+  }
+
+  function apart(
+    a: { x: number; y: number; width: number; height: number },
+    b: { x: number; y: number; width: number; height: number },
+  ) {
+    return (
+      a.x >= b.x + b.width || a.x + a.width <= b.x || a.y >= b.y + b.height || a.y + a.height <= b.y
+    );
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await signInFresh(page);
+    await openNewDocument(page);
+  });
+
+  test('erscheint neben dem Feld und verdeckt es nicht', async ({ page }) => {
+    await insertField(page);
+    await expect(card(page)).toBeVisible();
+    await expect(card(page)).toContainText('Form');
+    expect(apart((await card(page).boundingBox())!, await hull(page))).toBe(true);
+  });
+
+  test('ohne Auswahl keine Karte', async ({ page }) => {
+    await insertField(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.editor')).toHaveAttribute('data-selection', '0');
+    await expect(card(page)).toHaveCount(0);
+  });
+
+  test('Duplizieren und Löschen, Rückgängig per Tastatur', async ({ page }) => {
+    await insertField(page);
+    await card(page).getByRole('button', { name: 'Duplizieren' }).click();
+    await expect(page.locator('.item')).toHaveCount(2);
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(page.locator('.item')).toHaveCount(1);
+    await page.locator('.item').first().click();
+    await card(page).getByRole('button', { name: 'Löschen' }).click();
+    await expect(page.locator('.item')).toHaveCount(0);
+  });
+
+  test('Feld am rechten Rand: Karte weicht nach links aus', async ({ page }) => {
+    // Schmales Fenster: rechts neben dem Blatt ist kein Platz für die Karte.
+    await page.setViewportSize({ width: 1000, height: 720 });
+    await insertField(page);
+    await card(page).getByRole('button', { name: 'Alle Einstellungen …' }).click();
+    await setShape(page, 'X', 160);
+    await setShape(page, 'Breite', 30);
+    await page
+      .getByRole('complementary', { name: 'Alle Einstellungen' })
+      .getByRole('button', { name: 'Einstellungen schließen' })
+      .click();
+    const box = (await card(page).boundingBox())!;
+    const target = await hull(page);
+    expect(apart(box, target)).toBe(true);
+    expect(box.x + box.width).toBeLessThanOrEqual(target.x);
+  });
+
+  test('gesperrtes Feld: nur Entsperren und Alle Einstellungen', async ({ page }) => {
+    await insertField(page);
+    await card(page).getByRole('button', { name: 'Sperren' }).click();
+    await expect(card(page).getByRole('button')).toHaveText(['Entsperren', 'Alle Einstellungen …']);
+    await card(page).getByRole('button', { name: 'Entsperren' }).click();
+    await expect(card(page).getByRole('button', { name: 'Löschen' })).toBeVisible();
+  });
+
+  test('mehrere Felder: Ausrichten über die Karte', async ({ page }) => {
+    await insertField(page);
+    await card(page).getByRole('button', { name: 'Alle Einstellungen …' }).click();
+    await setShape(page, 'X', 20);
+    await insertField(page);
+    await setShape(page, 'X', 80);
+    await setShape(page, 'Y', 150);
+    await page.keyboard.press('ControlOrMeta+a');
+    await expect(card(page)).toContainText('2 Felder');
+    await card(page).getByRole('button', { name: 'Links ausrichten' }).click();
+    await expectValue(page, 'X', 20);
+  });
+
+  test('Aufgabe: Neu würfeln in der Karte', async ({ page }) => {
+    await insertTool(page, 'Aufgabe');
+    const before = await page.locator('.item-task').innerText();
+    await card(page).getByRole('button', { name: 'Neu würfeln' }).click();
+    await expect(page.locator('.item-task')).not.toHaveText(before);
+  });
+
+  test('beim Schreiben zeigt die Karte die Textleiste', async ({ page }) => {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    const bar = page.getByRole('region', { name: 'Textleiste' });
+    await expect(bar.getByTitle('Fett (Strg+B)')).toBeVisible();
+    await expect(card(page)).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(bar).toHaveCount(0);
+  });
+
+  test('Esc in der Karte hebt die Auswahl auf', async ({ page }) => {
+    await insertField(page);
+    await card(page).getByRole('button', { name: 'Duplizieren' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.editor')).toHaveAttribute('data-selection', '0');
   });
 });

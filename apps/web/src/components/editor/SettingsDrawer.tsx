@@ -8,7 +8,7 @@ import { PropertiesPanel } from '../PropertiesPanel.js';
  * Seitenleiste rechts. Sie bleibt offen, bis man sie schließt; ohne Auswahl
  * ist sie ausgeblendet.
  */
-export function SettingsDrawer({ textEditor }: { textEditor: unknown }) {
+export function SettingsDrawer() {
   const open = useUiStore((state) => state.settingsOpen);
   const setOpen = useUiStore((state) => state.setSettingsOpen);
   const selected = useSelectionStore((state) => state.ids.length);
@@ -27,20 +27,7 @@ export function SettingsDrawer({ textEditor }: { textEditor: unknown }) {
           <XIcon size={18} aria-hidden="true" />
         </button>
       </header>
-      <PropertiesPanel textEditor={textEditor} />
+      <PropertiesPanel />
     </aside>
-  );
-}
-
-/** Knopf, der die Seitenleiste öffnet (nur bei Auswahl sichtbar). */
-export function OpenSettingsButton() {
-  const open = useUiStore((state) => state.settingsOpen);
-  const setOpen = useUiStore((state) => state.setSettingsOpen);
-  const selected = useSelectionStore((state) => state.ids.length);
-  if (selected === 0) return null;
-  return (
-    <button type="button" className="pill" aria-pressed={open} onClick={() => setOpen(!open)}>
-      Alle Einstellungen …
-    </button>
   );
 }

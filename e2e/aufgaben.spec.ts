@@ -67,7 +67,8 @@ test.describe('3.2 Aufgabenfelder im Editor', () => {
   test('würfelt eine Aufgabe neu', async ({ page }) => {
     await insertTask(page, 'numberWall');
     const before = await cellValues(page);
-    await page.getByRole('button', { name: 'Neu würfeln' }).click();
+    // „Neu würfeln“ gibt es in „Alle Einstellungen“ und auf der Karte am Feld.
+    await page.locator('.properties').getByRole('button', { name: 'Neu würfeln' }).click();
     await expect.poll(async () => (await cellValues(page)).join(',')).not.toBe(before.join(','));
   });
 

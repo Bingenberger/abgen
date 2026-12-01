@@ -19,7 +19,8 @@ import { EditorHeader } from '../components/editor/EditorHeader.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
 import { PagePanel } from '../components/PagePanel.js';
-import { OpenSettingsButton, SettingsDrawer } from '../components/editor/SettingsDrawer.js';
+import { SettingsDrawer } from '../components/editor/SettingsDrawer.js';
+import { FieldCard } from '../components/editor/FieldCard.js';
 import { PencilCase } from '../components/editor/PencilCase.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
@@ -127,7 +128,6 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         saveState={saveState}
         onClose={onClose}
         documentId={remoteId}
-        check={<OpenSettingsButton />}
         {...(remoteId
           ? { onShare: () => setShareOpen(true), onPrint: () => setPrintOpen(true) }
           : {})}
@@ -148,9 +148,10 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             }
           />
           <CanvasCorners />
+          <FieldCard textEditor={textEditor} />
         </div>
 
-        <SettingsDrawer textEditor={textEditor} />
+        <SettingsDrawer />
       </div>
 
       {saveError || previewError ? (

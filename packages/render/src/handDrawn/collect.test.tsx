@@ -102,6 +102,28 @@ describe('roughenSvg', () => {
     expect(roughenSvg(el, 'f1', 0)).toBe(1);
   });
 
+  it('weiße Radierstriche bleiben exakt', () => {
+    const el = svg('<line x1="0" y1="0" x2="50" y2="0" stroke="#ffffff" />');
+    expect(roughenSvg(el, 'f1', 0)).toBe(0);
+  });
+
+  it('Malreihenfolge bleibt: krummer Strich direkt hinter seinem Original', () => {
+    const el = svg(
+      '<line x1="0" y1="0" x2="50" y2="0" stroke="black" /><text>5</text>' +
+        '<circle cx="5" cy="5" r="3" fill="#fff" stroke="black" />',
+    );
+    roughenSvg(el, 'f1', 0);
+    const children = Array.from(el.children).map((child) =>
+      child.hasAttribute(ROUGH_GENERATED) ? 'krumm' : child.tagName.toLowerCase(),
+    );
+    expect(children).toEqual(['line', 'krumm', 'text', 'circle', 'krumm']);
+  });
+
+  it('Rechteck mit runden Ecken wird ein runder Pfad', () => {
+    const el = svg('<rect x="0" y="0" width="20" height="10" rx="2" stroke="black" />');
+    expect(roughenSvg(el, 'f1', 0)).toBe(1);
+  });
+
   it('clearRough stellt den Ausgangszustand her', () => {
     const html = '<line x1="0" y1="0" x2="50" y2="0" stroke="black"></line>';
     const el = svg(html);
@@ -168,6 +190,58 @@ describe('RoughOverlay und Schriften', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(passes()).toBe(before + 1);
     Reflect.deleteProperty(document, 'fonts');
+  });
+});
+
+describe('RoughOverlay: wann neu gezeichnet wird', () => {
+  const passes = () => performance.getEntriesByName('ab-rough').length;
+  const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+  const field = (inner: React.ReactNode) => {
+    const host = mount('');
+    host.style.position = 'absolute';
+    act(() =>
+      createRoot(host).render(
+        <>
+          {inner}
+          <RoughOverlay enabled seedKey="neu" />
+        </>,
+      ),
+    );
+    return host;
+  };
+
+  it('Strichfarbe im SVG geändert → neu', async () => {
+    const host = field(
+      <svg viewBox="0 0 10 10">
+        <line x1="0" y1="0" x2="5" y2="0" stroke="black" />
+      </svg>,
+    );
+    const before = passes();
+    host.querySelector('line')!.setAttribute('stroke', 'blue');
+    await wait();
+    expect(passes()).toBe(before + 1);
+  });
+
+  it('Feld nur verschoben oder ausgewählt → nicht neu', async () => {
+    const host = field(<div style={{ border: '1px solid black' }} />);
+    const before = passes();
+    host.style.left = '20px';
+    host.classList.add('is-selected');
+    await wait();
+    expect(passes()).toBe(before);
+  });
+
+  it('Bild im Feld fertig geladen → neu', async () => {
+    const host = field(
+      <div>
+        <img alt="" />
+        <div style={{ border: '1px solid black' }} />
+      </div>,
+    );
+    const before = passes();
+    host.querySelector('img')!.dispatchEvent(new Event('load'));
+    await wait();
+    expect(passes()).toBe(before + 1);
   });
 });
 

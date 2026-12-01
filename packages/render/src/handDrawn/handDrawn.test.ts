@@ -55,6 +55,11 @@ describe('mergeEdges', () => {
     expect(mergeEdges([edge(0, 0, 10, 0), edge(0, 0.9, 10, 0.9)])).toHaveLength(2);
   });
 
+  it('verschiedene Farben werden nie zusammengefasst', () => {
+    const white = { ...edge(0, 10, 20, 10, 0.6), color: '#ffffff' };
+    expect(mergeEdges([edge(0, 10, 20, 10), white])).toHaveLength(2);
+  });
+
   it('die breitere Strichstärke gewinnt', () => {
     expect(mergeEdges([edge(0, 0, 10, 0, 0.25), edge(0, 0, 10, 0, 0.3)])[0]!.width).toBe(0.3);
   });

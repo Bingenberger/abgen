@@ -11,6 +11,8 @@ export interface Edge {
   width: number;
   color: string;
   dash?: string;
+  /** Reihenfolge des (letzten) Ursprungselements – bestimmt, wo gezeichnet wird. */
+  order?: number;
 }
 
 interface Stroke {
@@ -88,7 +90,8 @@ function mergeAxis(
           Math.max(tolerance, (other.width + edge.width) / 2 + PIXEL * 1.5) &&
         edge[start] <= other[end] + tolerance + edge.width &&
         other[start] <= edge[end] + tolerance + edge.width &&
-        (other.dash ?? '') === (edge.dash ?? ''),
+        (other.dash ?? '') === (edge.dash ?? '') &&
+        other.color === edge.color,
     );
     if (!match) {
       merged.push({ ...edge });
@@ -98,10 +101,8 @@ function mergeAxis(
     if (match[across] !== edge[across]) match[across] = (match[across] + edge[across]) / 2;
     match[start] = Math.min(match[start], edge[start]);
     match[end] = Math.max(match[end], edge[end]);
-    if (edge.width > match.width) {
-      match.width = edge.width;
-      match.color = edge.color;
-    }
+    if (edge.width > match.width) match.width = edge.width;
+    if (edge.order !== undefined) match.order = Math.max(match.order ?? 0, edge.order);
   }
   // Die Querlage (y bei waagrecht) auch am Ende gleich halten.
   const other = across === 'y1' ? 'y2' : 'x2';

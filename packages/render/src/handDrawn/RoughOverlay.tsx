@@ -14,9 +14,6 @@ import { beginRough } from './settle.js';
 
 const PX_TO_MM = 25.4 / 96;
 
-/** Attribute, deren Änderung die Lage oder Form von Linien ändern kann. */
-const WATCHED = ['class', 'style', 'd', 'x', 'y', 'width', 'height', 'points', 'transform', 'r'];
-
 /** Ein Durchgang: alles Alte weg, Rahmen und Striche krumm neu zeichnen. */
 function pass(root: HTMLElement, overlay: SVGSVGElement, seedKey: string): void {
   clearRough(root);
@@ -45,11 +42,21 @@ function pass(root: HTMLElement, overlay: SVGSVGElement, seedKey: string): void 
   }
 }
 
-/** Betrifft eine Änderung nur Erzeugtes? */
-function ownMutation(record: MutationRecord): boolean {
+/**
+ * Ändert der Eintrag nichts an den Linien? Eigenes Erzeugtes und Lage oder
+ * Auswahl des Feldkastens selbst zählen nicht (Verschieben zeichnet nicht neu);
+ * nur der Wechsel in die oder aus der Bearbeitung.
+ */
+function ignorable(record: MutationRecord, root: Element): boolean {
   const target = record.target as Element;
   if (target.nodeType === 1 && target.closest?.(`[${ROUGH_GENERATED}]`)) return true;
-  if (record.type === 'attributes') return false;
+  if (record.type === 'attributes') {
+    if (record.attributeName?.startsWith('data-ab-rough')) return true;
+    if (target !== root) return false;
+    if (record.attributeName !== 'class') return true;
+    const editing = (value: string | null) => /(^|\s)is-editing(\s|$)/.test(value ?? '');
+    return editing(record.oldValue) === root.classList.contains('is-editing');
+  }
   const nodes = [...Array.from(record.addedNodes), ...Array.from(record.removedNodes)];
   return (
     nodes.length > 0 &&
@@ -75,7 +82,7 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
     const mutations =
       typeof MutationObserver === 'function'
         ? new MutationObserver((records) => {
-            if (records.every(ownMutation)) return;
+            if (records.every((record) => ignorable(record, root))) return;
             schedule();
           })
         : null;
@@ -94,7 +101,7 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
         childList: true,
         characterData: true,
         attributes: true,
-        attributeFilter: WATCHED,
+        attributeOldValue: true,
       });
     const run = () => {
       size = sizeOf();
@@ -122,10 +129,13 @@ export function RoughOverlay({ enabled, seedKey }: { enabled: boolean; seedKey: 
     resize?.observe(root);
     // Nachgeladene Schriften verschieben Inhalte, ohne die Feldgröße zu ändern.
     const fonts = (window.document as Document & { fonts?: EventTarget }).fonts;
-    const onFonts = () => schedule();
-    fonts?.addEventListener?.('loadingdone', onFonts);
+    const relayout = () => schedule();
+    fonts?.addEventListener?.('loadingdone', relayout);
+    // Fertig geladene Bilder verschieben Inhalte ebenfalls (Ereignis steigt nicht auf).
+    root.addEventListener('load', relayout, true);
     return () => {
-      fonts?.removeEventListener?.('loadingdone', onFonts);
+      root.removeEventListener('load', relayout, true);
+      fonts?.removeEventListener?.('loadingdone', relayout);
       mutations?.disconnect();
       resize?.disconnect();
       if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);

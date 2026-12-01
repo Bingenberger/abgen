@@ -284,6 +284,8 @@ function svgStroke(el: SVGElement): { color: string; width: number } | null {
       : computed
   ).trim();
   if (color === '' || color === 'none' || !visibleColor(color)) return null;
+  // Weiße Striche „radieren“ (z. B. Öffnung der Sprechblase): bleiben exakt.
+  if (/^(#fff(fff)?|white|rgb\(255,\s*255,\s*255\))$/i.test(color)) return null;
   const raw = style.strokeWidth || el.getAttribute('stroke-width') || '1';
   const width = px(raw);
   if (width <= 0) return null;
@@ -350,6 +352,16 @@ function svgOutlines(el: SVGElement, stroke: { color: string; width: number }, s
       const w = num(el, 'width');
       const h = num(el, 'height');
       if (w <= 0 || h <= 0) return [];
+      const rx = num(el, 'rx') || num(el, 'ry');
+      if (rx > 0)
+        return [
+          {
+            kind: 'path' as const,
+            d: roundedRect({ x: s(x), y: s(y), width: s(w), height: s(h) }, 0, s(rx)),
+            ...base,
+            ...extra,
+          },
+        ];
       return [
         edge(x, y, x + w, y),
         edge(x + w, y, x + w, y + h),
@@ -398,14 +410,11 @@ function svgOutlines(el: SVGElement, stroke: { color: string; width: number }, s
  */
 export function roughenSvg(svg: SVGSVGElement, key: string, startIndex: number): number {
   const scale = mmPerUnit(svg);
-  /** Je Elternteil (ohne eigene Transformation) bzw. je transformiertem Element. */
-  const batches: {
-    parent: Element;
-    before: Element | null;
-    transform: string | null;
-    outlines: Outline[];
-  }[] = [];
-  const shared = new Map<Element, Outline[]>();
+  /** Ursprungselemente in Malreihenfolge; krumme Striche kommen direkt dahinter. */
+  const sources: Element[] = [];
+  /** Je Elternteil (ohne eigene Transformation): Umrisse mit Herkunft. */
+  const shared = new Map<Element, { outline: Outline; order: number }[]>();
+  const own: { order: number; outlines: Outline[] }[] = [];
   const visit = (parent: Element) => {
     for (const el of Array.from(parent.children)) {
       if (
@@ -426,30 +435,45 @@ export function roughenSvg(svg: SVGSVGElement, key: string, startIndex: number):
       const found = svgOutlines(el as SVGElement, stroke, scale);
       if (found.length === 0) continue;
       el.setAttribute(ROUGH_SOURCE, '');
-      const transform = el.getAttribute('transform');
-      if (transform)
-        batches.push({ parent, before: el.nextElementSibling, transform, outlines: found });
-      else shared.set(parent, [...(shared.get(parent) ?? []), ...found]);
+      const order = sources.push(el) - 1;
+      if (el.getAttribute('transform')) own.push({ order, outlines: found });
+      else
+        shared.set(parent, [
+          ...(shared.get(parent) ?? []),
+          ...found.map((outline) => ({ outline, order })),
+        ]);
     }
   };
   visit(svg);
-  for (const [parent, outlines] of shared)
-    batches.push({ parent, before: null, transform: null, outlines });
 
-  const merged = batches.map((batch) => mergeOutlines(batch.outlines));
-  const total = merged.reduce((sum, outlines) => sum + outlines.length, 0);
+  /** Je Ursprungselement die Umrisse, die direkt dahinter gezeichnet werden. */
+  const after = new Map<number, Outline[]>();
+  const place = (order: number, outline: Outline) =>
+    after.set(order, [...(after.get(order) ?? []), outline]);
+  for (const entries of shared.values()) {
+    const edges: Edge[] = [];
+    for (const { outline, order } of entries) {
+      if (outline.kind === 'edge') edges.push({ ...outline.edge, order });
+      else place(order, outline);
+    }
+    for (const edge of mergeEdges(edges)) place(edge.order ?? 0, { kind: 'edge', edge });
+  }
+  for (const { order, outlines } of own)
+    for (const outline of mergeOutlines(outlines)) place(order, outline);
+
+  const total = [...after.values()].reduce((sum, list) => sum + list.length, 0);
   let index = startIndex;
-  batches.forEach((batch, i) => {
+  for (const order of [...after.keys()].sort((a, b) => a - b)) {
+    const source = sources[order]!;
+    const outlines = after.get(order)!;
+    const transform = source.getAttribute('transform');
     const g = document.createElementNS(SVG_NS, 'g');
     g.setAttribute(ROUGH_GENERATED, '');
-    g.setAttribute(
-      'transform',
-      `${batch.transform ? `${batch.transform} ` : ''}scale(${1 / scale})`,
-    );
-    drawOutlines(g, merged[i]!, key, index, total);
-    index += merged[i]!.length;
-    batch.parent.insertBefore(g, batch.before);
-  });
+    g.setAttribute('transform', `${transform ? `${transform} ` : ''}scale(${1 / scale})`);
+    drawOutlines(g, outlines, key, index, total);
+    index += outlines.length;
+    source.parentElement?.insertBefore(g, source.nextSibling);
+  }
   return index - startIndex;
 }
 

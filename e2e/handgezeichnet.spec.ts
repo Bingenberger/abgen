@@ -277,6 +277,7 @@ test('Sichtprobe', async ({ page }, info) => {
     'writtenMethod',
     'geoboard',
     'calcWheel',
+    'operatorWheel',
     'wordProblem',
     'multipleChoice',
   ];

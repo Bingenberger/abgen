@@ -1,0 +1,111 @@
+<style>
+  .m { font: 12px/1.3 system-ui, sans-serif; color:#22252b; background:#f1efe9; border-radius:10px; overflow:hidden; height:340px; display:flex; flex-direction:column; position:relative }
+  .top { height:38px; display:flex; align-items:center; gap:8px; padding:0 10px; background:#fff; border-bottom:1px solid #e4e1d8; flex:none }
+  .top .t { font-weight:600; flex:1 }
+  .btn { border:1px solid #d9d5ca; border-radius:7px; padding:3px 8px; font-size:10px; background:#fff }
+  .btn.p { background:#22252b; color:#fff; border-color:#22252b }
+  .row { flex:1; display:flex; min-height:0 }
+  .stage { flex:1; position:relative; display:flex; justify-content:center; align-items:flex-start; padding:12px; min-width:0 }
+  .sheet { background:#fff; width:150px; height:100%; box-shadow:0 3px 14px rgba(40,30,10,.12); padding:10px; position:relative }
+  .line { height:5px; background:#e6e3da; border-radius:3px; margin:5px 0 }
+  .sel { outline:2px solid #e8590c; outline-offset:2px }
+  .panel { width:140px; background:#fff; border-left:1px solid #e4e1d8; display:flex; flex-direction:column; flex:none }
+  .tabs { display:flex; border-bottom:1px solid #e4e1d8 }
+  .tab { flex:1; text-align:center; padding:6px 0; font-size:10px; color:#777 }
+  .tab.on { color:#22252b; font-weight:600; box-shadow:inset 0 -2px 0 #e8590c }
+  .pbody { padding:8px; font-size:10px }
+  .f { height:15px; background:#f4f2ec; border-radius:5px; margin:3px 0 8px }
+  .grp { font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#998; margin:4px 0 }
+  .pages { width:44px; background:#faf9f5; border-right:1px solid #e4e1d8; display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:10px; flex:none }
+  .th { width:26px; height:34px; background:#fff; border:1px solid #d9d5ca }
+  .th.on { border:2px solid #e8590c }
+  .dock { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background:#22252b; color:#fff; border-radius:14px; padding:6px 8px; display:flex; gap:4px; box-shadow:0 6px 20px rgba(0,0,0,.25) }
+  .di { padding:3px 7px; border-radius:8px; font-size:10px; text-align:center }
+  .di span { display:block; font-size:14px }
+  .di.on { background:#e8590c }
+  .tray { position:absolute; left:50%; bottom:58px; transform:translateX(-50%); background:#fff; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.18); padding:8px; display:grid; grid-template-columns:repeat(4,46px); gap:5px }
+  .tile { background:#f4f2ec; border-radius:7px; padding:7px 2px; text-align:center; font-size:9px }
+  .card2 { position:absolute; background:#fff; border-radius:10px; box-shadow:0 6px 22px rgba(0,0,0,.16); padding:8px; width:110px; font-size:10px }
+  .outline { width:140px; background:#fff; border-right:1px solid #e4e1d8; padding:8px; font-size:10px; flex:none }
+  .ol { padding:5px 6px; border-radius:6px; margin-bottom:3px; background:#faf9f5; display:flex; gap:5px; align-items:center }
+  .ol.on { background:#fff1e8; outline:1px solid #f4b48f }
+  .ol .n { width:14px; height:14px; border-radius:50%; background:#22252b; color:#fff; font-size:8px; display:grid; place-items:center }
+  .add { border:1px dashed #cfc9bb; border-radius:6px; text-align:center; padding:4px; color:#887; margin:4px 0 }
+  .plus { position:absolute; width:20px; height:20px; border-radius:50%; background:#e8590c; color:#fff; display:grid; place-items:center; font-weight:700; left:-26px }
+</style>
+
+<h2>Neue Vorschläge: Wie soll der Editor aufgebaut sein?</h2>
+<p class="subtitle">Diesmal bewusst weg von Canva. Es geht weiter nur um den Aufbau; Farben und Stil sind Platzhalter. Alle Funktionen bleiben erhalten.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="d" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="m">
+        <div class="top"><span>☰</span><span class="t">Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn">Teilen</span><span class="btn p">Drucken</span></div>
+        <div class="row">
+          <div class="pages"><div class="th on"></div><div class="th"></div><span style="font-size:14px;color:#998">＋</span></div>
+          <div class="stage"><div class="sheet"><div class="line" style="width:60%"></div><div class="sel"><div class="line"></div><div class="line"></div></div><div class="line" style="width:80%"></div></div></div>
+          <div class="panel">
+            <div class="tabs"><div class="tab">Einfügen</div><div class="tab on">Gestalten</div><div class="tab">Blatt</div></div>
+            <div class="pbody">
+              <div class="grp">Schrift</div><div class="f"></div>
+              <div class="grp">Rahmen &amp; Abstand</div><div class="f"></div>
+              <div class="grp">Lesehilfen</div><div class="f"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>D · Ein Werkzeugkasten rechts</h3>
+      <p>Alles Bedienbare steckt in <b>einer</b> Spalte rechts mit drei Reitern: <b>Einfügen</b> (Felder, Übungen, Bilder, Vorlagen), <b>Gestalten</b> (das gewählte Feld) und <b>Blatt</b> (Format, Ränder, Seiten, Ebenen). Wählst du ein Feld, springt sie auf „Gestalten“. Links nur die Seiten als kleine Vorschaubilder. Ruhig und aufgeräumt: eine Stelle für alles.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="e" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="m">
+        <div class="top"><span>☰</span><span class="t">Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn">Teilen</span><span class="btn p">Drucken</span></div>
+        <div class="row">
+          <div class="stage">
+            <div class="sheet" style="width:140px"><div class="line" style="width:60%"></div><div class="sel" style="margin-top:8px"><div class="line"></div><div class="line"></div></div></div>
+            <div class="card2" style="right:14px;top:22px"><b>Text</b><div class="grp" style="margin-top:6px">Schrift</div><div class="f"></div><div class="grp">Rahmen</div><div class="f"></div><span style="color:#e8590c">Alle Einstellungen …</span></div>
+            <div class="tray"><div class="tile">Text</div><div class="tile">Lineatur</div><div class="tile">Sprech&shy;blase</div><div class="tile">Karofeld</div></div>
+            <div class="dock"><div class="di on"><span>Aa</span>Schreiben</div><div class="di"><span>✎</span>Üben</div><div class="di"><span>▢</span>Gestalten</div><div class="di"><span>🖼</span>Bilder</div><div class="di"><span>❏</span>Seiten</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>E · Federmäppchen unten, Karte am Feld</h3>
+      <p>Unten schwebt ein dunkles „Federmäppchen“ mit Themen (Schreiben, Üben, Gestalten, Bilder, Seiten); ein Klick öffnet darüber eine Auswahl, aus der du aufs Blatt ziehst. Die Einstellungen erscheinen als Karte <b>neben dem gewählten Feld</b>, mit „Alle Einstellungen …“ für den Rest. Rundum ist nur Blatt.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="f" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="m">
+        <div class="top"><span>☰</span><span class="t">Wortarten Kl. 3</span><span>↶ ↷</span><span class="btn">Teilen</span><span class="btn p">Drucken</span></div>
+        <div class="row">
+          <div class="outline">
+            <div class="grp">Seite 1</div>
+            <div class="ol"><span>Aa</span>Überschrift</div>
+            <div class="ol on"><span class="n">1</span>Nomen markieren</div>
+            <div class="ol"><span class="n">2</span>Wortsuche</div>
+            <div class="add">＋ Aufgabe oder Feld</div>
+            <div class="grp" style="margin-top:8px">Seite 2</div>
+            <div class="ol"><span class="n">3</span>Lückentext</div>
+          </div>
+          <div class="stage"><div class="sheet" style="width:130px"><div class="line" style="width:60%"></div><div class="sel" style="position:relative"><span class="plus">＋</span><div class="line"></div><div class="line"></div></div><div class="line" style="width:80%"></div></div></div>
+          <div class="panel" style="width:110px"><div class="pbody"><b>Aufgabe 1</b><div class="grp" style="margin-top:6px">Text</div><div class="f"></div><div class="grp">Lösung</div><div class="f"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>F · Das Blatt als Gliederung</h3>
+      <p>Links siehst du dein Arbeitsblatt als Liste seiner Teile, so wie eine Lehrkraft denkt: Überschrift, Aufgabe 1, Aufgabe 2 … Dort ordnest du um, blendest aus, sperrst (das ersetzt die Ebenen). „＋ Aufgabe oder Feld“ öffnet eine große, durchsuchbare Auswahl. Rechts die Einstellungen des gewählten Teils. Am eigenständigsten, passt genau zu Arbeitsblättern.</p>
+    </div>
+  </div>
+
+</div>

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { DotsThreeIcon, PlusIcon } from '@phosphor-icons/react';
 import { pagePreviewSvg } from '@abgen/render';
 import type { WorksheetDocument } from '@abgen/model';
@@ -33,6 +34,7 @@ export function PageThumbnails() {
   const [menuFor, setMenuFor] = useState<number | null>(null);
   const [noteFor, setNoteFor] = useState<number | null>(null);
   const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const moreButtons = useRef(new Map<number, HTMLButtonElement>());
 
   const previews = useMemo(
     () => document_.pages.map((_, index) => pagePreviewSvg(document_, index, { width: 96 })),
@@ -75,6 +77,9 @@ export function PageThumbnails() {
             </button>
             <button
               type="button"
+              ref={(element) => {
+                if (element) moreButtons.current.set(index, element);
+              }}
               className="page-thumb-more"
               aria-label={`Seite ${index + 1}: weitere Aktionen`}
               aria-haspopup="menu"
@@ -85,6 +90,7 @@ export function PageThumbnails() {
             </button>
             {menuFor === index ? (
               <PageMenu
+                anchor={moreButtons.current.get(index) ?? null}
                 index={index}
                 count={pageCount}
                 onClose={() => setMenuFor(null)}
@@ -119,17 +125,34 @@ export function PageThumbnails() {
 }
 
 function PageMenu({
+  anchor,
   index,
   count,
   onClose,
   onNote,
 }: {
+  anchor: HTMLElement | null;
   index: number;
   count: number;
   onClose(): void;
   onNote(): void;
 }) {
   const root = useRef<HTMLDivElement | null>(null);
+  const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
+
+  // Frei über allem, damit die Seiten-Auswahl das Menü nicht abschneidet: unter
+  // dem ⋯-Knopf, bei Platzmangel darüber, nie über den Fensterrand hinaus.
+  useLayoutEffect(() => {
+    const menu = root.current;
+    if (!menu || !anchor) return;
+    const button = anchor.getBoundingClientRect();
+    const { offsetWidth: width, offsetHeight: height } = menu;
+    const below = button.bottom + 4;
+    const top =
+      below + height <= window.innerHeight - 8 ? below : Math.max(8, button.top - 4 - height);
+    const left = Math.min(Math.max(8, button.right - width), window.innerWidth - width - 8);
+    setPosition({ left, top });
+  }, [anchor]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
@@ -138,7 +161,9 @@ function PageMenu({
       onClose();
     };
     const onPointer = (event: PointerEvent) => {
-      if (!root.current?.parentElement?.contains(event.target as Node)) onClose();
+      const target = event.target as Node;
+      if (root.current?.contains(target) || anchor?.contains(target)) return;
+      onClose();
     };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('pointerdown', onPointer);
@@ -146,7 +171,7 @@ function PageMenu({
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('pointerdown', onPointer);
     };
-  }, [onClose]);
+  }, [onClose, anchor]);
 
   const item = (label: string, action: () => void, disabled = false) => (
     <button
@@ -162,8 +187,15 @@ function PageMenu({
     </button>
   );
 
-  return (
-    <div className="page-menu" role="menu" aria-label={`Seite ${index + 1}`} ref={root}>
+  // An <body> hängen: Die Seiten-Auswahl ist verschoben und hat Bildlauf.
+  return createPortal(
+    <div
+      className="page-menu"
+      role="menu"
+      aria-label={`Seite ${index + 1}`}
+      ref={root}
+      style={position ? position : { left: 0, top: 0, visibility: 'hidden' }}
+    >
       {item('Duplizieren', () => duplicatePage(index))}
       {item('Nach vorne', () => movePage(index, index - 1), index === 0)}
       {item('Nach hinten', () => movePage(index, index + 1), index >= count - 1)}
@@ -171,6 +203,7 @@ function PageMenu({
         Hinweis zur Seite …
       </button>
       {item('Löschen', () => removePage(index), count < 2)}
-    </div>
+    </div>,
+    document.body,
   );
 }

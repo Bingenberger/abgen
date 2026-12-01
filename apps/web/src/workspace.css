@@ -2120,10 +2120,8 @@ textarea {
   box-shadow: var(--shadow-small);
 }
 .page-menu {
-  position: absolute;
-  top: 44px;
-  right: 6px;
-  z-index: 5;
+  position: fixed;
+  z-index: 70;
   display: grid;
   min-width: 190px;
   padding: 6px;

@@ -66,6 +66,8 @@ export function PencilCase({ pages }: PencilCaseProps) {
     const onPointer = (event: PointerEvent) => {
       if (root.current?.contains(event.target as Node)) return;
       if ((event.target as Element | null)?.closest?.('dialog')) return;
+      // Menüs der Seiten-Auswahl hängen an <body>, gehören aber dazu.
+      if ((event.target as Element | null)?.closest?.('.page-menu')) return;
       close();
     };
     window.addEventListener('keydown', onKey, true);

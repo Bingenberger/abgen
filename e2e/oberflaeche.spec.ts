@@ -1010,3 +1010,28 @@ test.describe('Bilder skalieren', () => {
     expect(shape.width / shape.height).not.toBeCloseTo(2, 1);
   });
 });
+
+test.describe('Menü an der Seitenminiatur', () => {
+  test('wird vollständig gezeigt und ist bedienbar', async ({ page }) => {
+    await signInWithDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
+    await page.getByRole('button', { name: 'Seite 2: weitere Aktionen' }).click();
+    const menu = page.getByRole('menu', { name: 'Seite 2' });
+    await expect(menu).toBeVisible();
+    // Jeder Eintrag ist wirklich zu sehen: Der Punkt in seiner Mitte gehört zu ihm.
+    for (const item of await menu.getByRole('menuitem').all()) {
+      const box = (await item.boundingBox())!;
+      const hit = await page.evaluate(
+        ([x, y]) => document.elementFromPoint(x!, y!)?.textContent ?? '',
+        [box.x + box.width / 2, box.y + box.height / 2],
+      );
+      expect(hit).toBe(await item.textContent());
+    }
+    await menu.getByRole('menuitem', { name: 'Löschen' }).click();
+    await expect(page.locator('.page-thumb:not(.page-thumb-add)')).toHaveCount(1);
+  });
+});

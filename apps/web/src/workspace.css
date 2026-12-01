@@ -1,16 +1,37 @@
 /* App chrome only: worksheet geometry and the shared print renderer stay in mm. */
 :root {
-  --ui-font: ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --bg: #f5f6f3;
+  --ui-font: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Farbwelt Pastell-Bunt */
+  --bg: #fdf8f0;
   --surface: #fff;
-  --surface-muted: #f1f3ef;
-  --border: #e1e6df;
-  --text: #23382e;
-  --text-muted: #6c7b72;
-  --accent: #287553;
-  --accent-soft: #eaf3ec;
-  --margin-line: #bac9bf;
-  --grid-line: #e4eae4;
+  --surface-muted: #fbf1e4;
+  --border: #eadfcf;
+  --border-strong: #dccbb3;
+  --text: #3a3340;
+  --text-muted: #6f6572;
+  --accent: #ef6f6c;
+  --accent-strong: #e2524f;
+  --accent-soft: #ffe9e4;
+  --accent-text: #b8403d;
+  /* Schrift auf gefüllten Themenflächen: Weiß erreicht dort kein WCAG AA */
+  --on-color: #2a2430;
+  --margin-line: #d9c9b2;
+  --grid-line: #efe5d6;
+  --theme-schreiben: #ef6f6c;
+  --theme-schreiben-soft: #ffe9e4;
+  --theme-ueben: #47b39d;
+  --theme-ueben-soft: #e2f4ef;
+  --theme-gestalten: #f2a541;
+  --theme-gestalten-soft: #fdf0dc;
+  --theme-bilder: #6c8ef2;
+  --theme-bilder-soft: #e6ecfd;
+  --theme-seiten: #b07cd8;
+  --theme-seiten-soft: #f3e9fa;
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 8px 26px rgba(120, 80, 40, 0.14);
+  --shadow-small: 0 2px 8px rgba(120, 80, 40, 0.1);
   --touch-target: 44px;
   color-scheme: light;
   font-synthesis: none;
@@ -31,7 +52,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--surface);
   font-weight: 500;
   transition:
@@ -41,7 +62,7 @@ button {
 }
 button:hover:not(:disabled) {
   background: var(--surface-muted);
-  border-color: #b4c6b9;
+  border-color: var(--border-strong);
 }
 button:disabled {
   opacity: 0.42;
@@ -51,23 +72,25 @@ button svg {
   flex-shrink: 0;
 }
 button.primary {
-  color: #fff;
+  color: var(--on-color);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 2px 3px #174c2510;
+  box-shadow: 0 2px 3px #a0503014;
 }
 button.primary:hover:not(:disabled) {
-  background: #1e6043;
-  border-color: #1e6043;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 button[aria-current='true'],
 button[aria-pressed='true'] {
   color: var(--accent);
   background: var(--accent-soft);
-  border-color: #c8dfce;
+  border-color: #f6c9c7;
 }
 :where(button, summary, input, select, textarea, a):focus-visible {
-  outline: 3px solid #65a784;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 input,
@@ -82,7 +105,7 @@ textarea {
 .pages textarea {
   background: #fff;
   border-color: var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding-inline: 11px;
   transition:
     border-color 0.16s,
@@ -92,8 +115,8 @@ textarea {
 .field select:focus,
 .number-field input:focus,
 textarea:focus {
-  border-color: #7da58b;
-  box-shadow: 0 0 0 3px #2875530c;
+  border-color: #e9a39f;
+  box-shadow: 0 0 0 3px #ef6f6c1f;
 }
 textarea {
   font: inherit;
@@ -163,7 +186,7 @@ textarea {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #ece8dc;
+  background: var(--surface-muted);
   color: #77633d;
   font-weight: 650;
   flex-shrink: 0;
@@ -202,7 +225,7 @@ textarea {
   position: relative;
   overflow: hidden;
   padding: 31px 36px;
-  background: #eaf0e7;
+  background: var(--surface-muted);
   border: 1px solid #e0e8dc;
   border-radius: 18px;
   margin-bottom: 34px;
@@ -330,7 +353,7 @@ textarea {
   place-items: center;
   height: 215px;
   padding: 20px 30px;
-  background: #f0f2ed;
+  background: var(--surface-muted);
   border-radius: 7px;
   margin-bottom: 8px;
   overflow: hidden;
@@ -354,7 +377,7 @@ textarea {
   justify-content: space-between;
   gap: 2px;
   padding: 7px 1px 0;
-  border-top: 1px solid #edf0ea;
+  border-top: 1px solid var(--surface-muted);
   margin: 0;
 }
 .document-actions button {
@@ -379,7 +402,7 @@ textarea {
   background: #ffffff70;
 }
 .empty-icon {
-  background: #eaf1e7;
+  background: var(--surface-muted);
   color: #659272;
   width: 68px;
   height: 68px;
@@ -403,7 +426,7 @@ textarea {
 .school-library,
 .template-gallery {
   padding: 20px;
-  background: #edf2eb;
+  background: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: 14px;
 }
@@ -448,7 +471,7 @@ textarea {
   flex: 1 0 100%;
   min-width: 0;
   gap: 4px;
-  border-top: 1px solid #f1f3ef;
+  border-top: 1px solid var(--surface-muted);
   margin-top: 5px;
 }
 .menu > summary {
@@ -529,7 +552,7 @@ textarea {
   margin-bottom: 14px;
 }
 .tool-search:focus-within {
-  outline: 2px solid #65a784;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .tool-search input {
@@ -547,7 +570,7 @@ textarea {
 }
 .tool {
   min-height: 68px;
-  border-color: #e6ebe3;
+  border-color: var(--border);
   border-radius: 9px;
   font-size: 10px;
   padding: 9px 3px 7px;
@@ -557,7 +580,7 @@ textarea {
 }
 .tool:hover:not(:disabled) {
   color: var(--accent);
-  background: #f1f7f0;
+  background: var(--surface-muted);
   border-color: #b5d1bd;
 }
 .tool-icon {
@@ -625,7 +648,7 @@ textarea {
 }
 .page-list button,
 .layer-list button {
-  background: #f7f9f5;
+  background: var(--surface-muted);
   border-color: transparent;
   font-size: 11px;
 }
@@ -642,12 +665,12 @@ textarea {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: #e9ede7;
+  background: var(--surface-muted);
 }
 .canvas {
   flex: 1;
   min-height: 0;
-  background-color: #e9ede7;
+  background-color: var(--surface-muted);
   background-image: radial-gradient(#c3cfc2 0.7px, transparent 0.7px);
   background-size: 16px 16px;
 }
@@ -684,14 +707,14 @@ textarea {
   color: #657564;
   background: #ffffffeb;
   padding: 8px 13px;
-  border: 1px solid #dce4d8;
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 .zoom-controls {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  border: 1px solid #dce4d8;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 2px;
   background: #fffffff5;
@@ -748,7 +771,7 @@ textarea {
   min-height: 36px;
   font-size: 22px;
   padding: 0;
-  background: #f2f5ef;
+  background: var(--surface-muted);
   border-color: transparent;
 }
 .help-body,
@@ -785,7 +808,7 @@ textarea {
   margin: 20px 0;
 }
 .login-story h2 span {
-  color: #6c9577;
+  color: var(--theme-ueben);
 }
 .login-story > p {
   font-size: 15px;
@@ -1240,7 +1263,7 @@ textarea {
   box-shadow: 0 4px 18px #23382e0c;
 }
 .catalog-tile:hover .catalog-preview {
-  background: #eaf3e8;
+  background: var(--surface-muted);
 }
 .catalog-preview {
   display: flex;
@@ -1248,11 +1271,11 @@ textarea {
   justify-content: center;
   width: 100%;
   height: 110px;
-  background: #f5f7f2;
+  background: var(--surface-muted);
   border-radius: 7px;
   overflow: hidden;
   pointer-events: none;
-  color: #23382e;
+  color: var(--text);
   transition: background 0.15s;
 }
 .catalog-preview > span {
@@ -1322,16 +1345,16 @@ textarea {
   line-height: 1.3;
   text-align: center;
   background: #fff;
-  border-color: #e5eae2;
+  border-color: var(--border);
 }
 .choice-options button[aria-checked='true'] {
   background: var(--accent-soft);
-  border-color: #89b398;
+  border-color: #e9a39f;
   color: #246b49;
-  box-shadow: inset 0 0 0 1px #89b398;
+  box-shadow: inset 0 0 0 1px #e9a39f;
 }
 .choice-options button:hover:not(:disabled) {
-  border-color: #89b398;
+  border-color: #e9a39f;
 }
 .choice-icon {
   display: flex;
@@ -1385,7 +1408,7 @@ textarea {
   min-height: 68px;
   gap: 10px;
   padding: 10px;
-  background: #f3f7f0;
+  background: var(--surface-muted);
   text-align: left;
   justify-content: space-between;
   color: var(--accent);
@@ -1430,11 +1453,11 @@ textarea {
 }
 .operation-choices .check:has(input:checked) {
   background: var(--accent-soft);
-  border-color: #89b398;
+  border-color: #e9a39f;
   color: var(--accent);
 }
 .operation-choices .check:has(input:focus-visible) {
-  outline: 3px solid #65a784;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 .check-icon {
@@ -1474,7 +1497,7 @@ textarea {
   overflow: hidden;
 }
 .swatch-choices .choice-options button[aria-checked='true'] {
-  border-color: #89b398;
+  border-color: #e9a39f;
 }
 .color-choice-swatch {
   display: block;

@@ -15,20 +15,6 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15181d;
-    --surface: #1e222a;
-    --surface-muted: #262b35;
-    --border: #39404d;
-    --text: #f2f3f5;
-    --text-muted: #a4acbb;
-    --accent: #7aa7f0;
-    --margin-line: #4a5265;
-    --grid-line: #2a2f39;
-  }
-}
-
 * {
   box-sizing: border-box;
 }

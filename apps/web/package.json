@@ -16,6 +16,7 @@
     "@abgen/model": "workspace:*",
     "@abgen/render": "workspace:*",
     "@abgen/text": "workspace:*",
+    "@fontsource-variable/nunito": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tiptap/core": "^3.32.0",
     "@tiptap/extension-bold": "^3.32.0",

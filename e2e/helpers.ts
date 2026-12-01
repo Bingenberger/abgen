@@ -62,6 +62,16 @@ export async function clickPaletteTile(page: Page, label: string): Promise<void>
   await tray.getByRole('button', { name: label, exact: true }).first().click();
 }
 
+/** Befehl über das ☰-Menü der Kopfzeile ausführen (Name ohne Tastenkürzel). */
+export async function runCommand(page: Page, label: string): Promise<void> {
+  await page.getByRole('button', { name: 'Menü', exact: true }).click();
+  await page
+    .getByRole('menu')
+    .getByRole('menuitem')
+    .filter({ has: page.getByText(label, { exact: true }) })
+    .click();
+}
+
 /** Thema „Seiten“ im Federmäppchen öffnen (Seitenliste, Ebenen, Hinweise …). */
 export async function openPages(page: Page): Promise<void> {
   if (await page.locator('.palette-tray[data-theme="seiten"]').isVisible()) return;

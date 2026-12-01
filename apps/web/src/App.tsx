@@ -281,70 +281,73 @@ function AppContent() {
 
   return (
     <div className="app">
-      <header className="app-header">
-        <div className="brand">
-          <span className="brand-mark">
-            <BookOpenIcon size={25} weight="duotone" aria-hidden="true" />
-          </span>
-          <div>
-            <h1>Arbeitsblatt-Editor</h1>
-            <span className="brand-caption">Raum für gute Lernideen</span>
+      {/* Im Editor trägt die Kopfzeile des Editors alles Nötige. */}
+      {screen !== 'editor' ? (
+        <header className="app-header">
+          <div className="brand">
+            <span className="brand-mark">
+              <BookOpenIcon size={25} weight="duotone" aria-hidden="true" />
+            </span>
+            <div>
+              <h1>Arbeitsblatt-Editor</h1>
+              <span className="brand-caption">Raum für gute Lernideen</span>
+            </div>
           </div>
-        </div>
-        {user ? (
-          <nav aria-label="Ansicht">
-            <button
-              type="button"
-              aria-current={screen === 'liste' || screen === 'editor'}
-              onClick={() => void navigate('liste')}
-            >
-              <FilesIcon size={19} aria-hidden="true" /> Arbeitsblätter
-            </button>
-            <button
-              type="button"
-              aria-current={screen === 'schriften'}
-              onClick={() => void navigate('schriften')}
-            >
-              <TextAaIcon size={19} aria-hidden="true" /> Schriften
-            </button>
-            {user.role === 'admin' ? (
+          {user ? (
+            <nav aria-label="Ansicht">
               <button
                 type="button"
-                aria-current={screen === 'konten'}
-                onClick={() => void navigate('konten')}
+                aria-current={screen === 'liste'}
+                onClick={() => void navigate('liste')}
               >
-                <UsersIcon size={19} aria-hidden="true" /> Konten
+                <FilesIcon size={19} aria-hidden="true" /> Arbeitsblätter
               </button>
-            ) : null}
-          </nav>
-        ) : null}
-        {user ? (
-          <p className="account">
-            <span className="account-avatar" aria-hidden="true">
-              {user.displayName.trim().charAt(0).toUpperCase()}
-            </span>
-            <span className="account-name">{user.displayName}</span>
-            <button
-              type="button"
-              className="account-action"
-              title="Passwort ändern"
-              onClick={() => setPasswordOpen(true)}
-            >
-              <KeyIcon size={19} aria-hidden="true" />
-              <span className="visually-hidden">Passwort</span>
-            </button>
-            <button
-              type="button"
-              className="account-action"
-              title="Abmelden"
-              onClick={() => void signOut()}
-            >
-              <SignOutIcon size={19} aria-hidden="true" />
-              <span className="visually-hidden">Abmelden</span>
-            </button>
-          </p>
-        ) : null}
-      </header>
+              <button
+                type="button"
+                aria-current={screen === 'schriften'}
+                onClick={() => void navigate('schriften')}
+              >
+                <TextAaIcon size={19} aria-hidden="true" /> Schriften
+              </button>
+              {user.role === 'admin' ? (
+                <button
+                  type="button"
+                  aria-current={screen === 'konten'}
+                  onClick={() => void navigate('konten')}
+                >
+                  <UsersIcon size={19} aria-hidden="true" /> Konten
+                </button>
+              ) : null}
+            </nav>
+          ) : null}
+          {user ? (
+            <p className="account">
+              <span className="account-avatar" aria-hidden="true">
+                {user.displayName.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="account-name">{user.displayName}</span>
+              <button
+                type="button"
+                className="account-action"
+                title="Passwort ändern"
+                onClick={() => setPasswordOpen(true)}
+              >
+                <KeyIcon size={19} aria-hidden="true" />
+                <span className="visually-hidden">Passwort</span>
+              </button>
+              <button
+                type="button"
+                className="account-action"
+                title="Abmelden"
+                onClick={() => void signOut()}
+              >
+                <SignOutIcon size={19} aria-hidden="true" />
+                <span className="visually-hidden">Abmelden</span>
+              </button>
+            </p>
+          ) : null}
+        </header>
+      ) : null}
 
       {error ? (
         <p className="error" role="alert">

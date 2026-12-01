@@ -1,13 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
-import { insertFromToolbar, signIn, signInWithDocument } from './helpers.js';
+import {
+  insertFromToolbar,
+  signIn,
+  signInWithDocument,
+  clickPaletteTile,
+  runCommand,
+} from './helpers.js';
 
 /** Phase 8.3/8.4: Bibliothek, Schulbibliothek und gemeinsames Bearbeiten. */
 
 async function openMenu(page: Page, menu: string, entry: string) {
-  await page.getByRole('button', { name: menu, exact: true }).click();
-  await page
-    .locator('.menu[open] .menu-items button', { has: page.getByText(entry, { exact: true }) })
-    .click();
+  // Einfügen steckt im Federmäppchen, alles andere im ☰-Menü.
+  if (menu === 'Einfügen') await clickPaletteTile(page, entry.replace(/ …$/, ''));
+  else await runCommand(page, entry);
 }
 
 test.describe('8.3 Bibliothek', () => {
@@ -102,6 +107,7 @@ test.describe('8.4 Gemeinsam bearbeiten', () => {
     await insertFromToolbar(page, 'Text');
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
+    await page.getByRole('button', { name: 'Gemeinsam bearbeiten' }).click();
     await page.getByText('Gemeinsam bearbeiten').click();
     await expect(page.locator('.collab-bar')).toHaveAttribute('data-status', 'verbunden');
     await page.getByLabel('Mein Name').fill('Anna');
@@ -112,6 +118,7 @@ test.describe('8.4 Gemeinsam bearbeiten', () => {
     const other = await second.newPage();
     await other.goto('/');
     await expect(other.getByTestId('zoom')).toBeVisible();
+    await other.getByRole('button', { name: 'Gemeinsam bearbeiten' }).click();
     await other.getByText('Gemeinsam bearbeiten').click();
     await expect(other.locator('.collab-bar')).toHaveAttribute('data-status', 'verbunden');
     await other.getByLabel('Mein Name').fill('Ben');

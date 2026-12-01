@@ -139,7 +139,7 @@ test.describe('3.2 Aufgabenfelder im Editor', () => {
     await insertTask(page, 'numberWall');
     await setShape(page, 'X', 10);
     const before = await cellValues(page);
-    await page.getByRole('button', { name: 'Bearbeiten', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Blatt neu würfeln' }).click();
     await expect.poll(async () => (await cellValues(page)).join(',')).not.toBe(before.join(','));
   });

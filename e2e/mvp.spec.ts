@@ -12,7 +12,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await page.getByLabel('Titel').fill('Rechnen bis 20');
 
   // Kopfzeile: Seitenrahmen mit Name und Datum.
-  await page.getByRole('button', { name: 'Datei', exact: true }).click();
+  await page.getByRole('button', { name: 'Menü', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
   const frameDialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
   await frameDialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
@@ -44,7 +44,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
 
   // PDF mit Lösungsblatt und zwei Varianten
-  await page.getByRole('button', { name: 'Datei', exact: true }).click();
+  await page.getByRole('button', { name: 'Menü', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Drucken' }).click();
   const printDialog = page.getByRole('dialog', { name: 'Drucken' });
   await printDialog.getByLabel('Arbeitsblatt und Lösungsblatt').check();
@@ -67,7 +67,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   expect(raw).toContain('/FontFile');
 
   // Als Vorlage ablegen
-  await page.getByRole('button', { name: 'Datei', exact: true }).click();
+  await page.getByRole('button', { name: 'Menü', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Als Vorlage speichern' }).click();
   const templateDialog = page.getByRole('dialog', { name: 'Als Vorlage speichern' });
   await templateDialog.getByLabel('Name der Vorlage').fill('Rechnen bis 20');
@@ -76,7 +76,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await templateDialog.getByRole('button', { name: 'Fertig' }).click();
 
   // Die Vorlage steht in der Übersicht und erzeugt ein neues Blatt.
-  await page.getByRole('button', { name: 'Datei', exact: true }).click();
+  await page.getByRole('button', { name: 'Menü', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
   await page.getByRole('button', { name: 'Aus Vorlage …' }).click();
   const gallery = page.getByRole('region', { name: 'Vorlagen' });

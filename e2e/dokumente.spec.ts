@@ -59,7 +59,7 @@ test.describe('Dokumentliste', () => {
     await signIn(page);
     await openNewDocument(page);
     await page.getByLabel('Titel').fill('Zahlenmauern bis 20');
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
 
     const card = page.locator('.document-card');
@@ -78,7 +78,7 @@ test.describe('Dokumentliste', () => {
     await openNewDocument(page);
     await insertField(page);
     await setShape(page, 'X', 42);
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
     await page.locator('.document-card').first().click();
     await expect(page.getByTestId('zoom')).toBeVisible();
@@ -127,7 +127,7 @@ test.describe('Autosave und Fassungen', () => {
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
 
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Fassungen …' }).click();
     const dialog = page.getByRole('dialog', { name: 'Fassungen' });
     await expect(dialog).toBeVisible();

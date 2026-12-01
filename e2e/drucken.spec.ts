@@ -6,6 +6,8 @@ import {
   signIn,
   signInWithDocument,
   testDocument,
+  clickPaletteTile,
+  runCommand,
 } from './helpers.js';
 
 /** Phase 4: PDF-Druck, Vorlagen und Austausch. */
@@ -15,10 +17,9 @@ import {
 test.describe.configure({ mode: 'default' });
 
 async function openMenu(page: Page, menu: string, entry: string) {
-  await page.getByRole('button', { name: menu, exact: true }).click();
-  await page
-    .locator('.menu[open] .menu-items button', { has: page.getByText(entry, { exact: true }) })
-    .click();
+  // Einfügen steckt im Federmäppchen, alles andere im ☰-Menü.
+  if (menu === 'Einfügen') await clickPaletteTile(page, entry.replace(/ …$/, ''));
+  else await runCommand(page, entry);
 }
 
 /** Ein Blatt mit einer Zahlenmauer – kurz und mit Lösungen. */

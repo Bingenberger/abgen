@@ -122,7 +122,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await signInWithDocument(page);
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Teilen und Austauschen …' }).click();
     const dialog = page.getByRole('dialog', { name: 'Teilen' });
     await expect(dialog.getByRole('button', { name: 'Neuen Link anlegen' })).toBeVisible();
@@ -150,7 +150,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
       await route.continue();
     });
 
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     const opened = page.context().waitForEvent('page', { timeout: 3_000 });
     await page.getByRole('menuitem', { name: 'Tafelbild öffnen' }).click();
     const board = await opened;
@@ -163,7 +163,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await signInWithDocument(page);
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
-    await page.getByRole('button', { name: 'Datei', exact: true }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     const [board] = await Promise.all([
       page.context().waitForEvent('page'),
       page.getByRole('menuitem', { name: 'Tafelbild öffnen' }).click(),

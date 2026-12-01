@@ -1,21 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowLeftIcon,
-  ArrowCounterClockwiseIcon,
-  ArrowClockwiseIcon,
-  PrinterIcon,
-  ShareNetworkIcon,
-  MinusIcon,
-  PlusIcon,
-  CornersOutIcon,
-  CursorClickIcon,
-  SlidersHorizontalIcon,
-  SquaresFourIcon,
-} from '@phosphor-icons/react';
 import { openPrintPreview } from '../api/printPreview.js';
 import { FieldCatalog, type CatalogType } from '../components/choices/FieldCatalog.js';
 import { insertItem, watchTextEditing } from '../state/actions.js';
-import { useViewStore } from '../state/viewStore.js';
 import { Canvas } from '../components/Canvas.js';
 import { RevisionDialog } from '../components/RevisionDialog.js';
 import { FrameDialog } from '../components/FrameDialog.js';
@@ -28,10 +14,10 @@ import { LibraryDialog } from '../components/LibraryDialog.js';
 import { ImageUploadDialog } from '../components/ImageUploadDialog.js';
 import { ImageEditorDialog } from '../components/ImageEditor.js';
 import { insertUploadedImages, useImageImportStore } from '../state/imageImport.js';
-import { CollabBar } from '../components/CollabBar.js';
+import { CanvasCorners } from '../components/editor/CanvasCorners.js';
+import { EditorHeader } from '../components/editor/EditorHeader.js';
 import { HelpDialog } from '../components/HelpDialog.js';
 import { LayerPanel } from '../components/LayerPanel.js';
-import { MenuBar } from '../components/MenuBar.js';
 import { PagePanel } from '../components/PagePanel.js';
 import { PropertiesPanel } from '../components/PropertiesPanel.js';
 import { PencilCase } from '../components/editor/PencilCase.js';
@@ -53,10 +39,6 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [helpOpen, setHelpOpen] = useState(false);
   const [insertCatalog, setInsertCatalog] = useState<CatalogType | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
-  const [mobilePanel, setMobilePanel] = useState<'canvas' | 'tools' | 'properties'>('canvas');
-  const zoom = useViewStore((state) => state.zoom);
-  const zoomBy = useViewStore((state) => state.zoomBy);
-  const fitPage = useViewStore((state) => state.fitPage);
   const [textEditor, setTextEditor] = useState<unknown>(null);
   const [revisionsOpen, setRevisionsOpen] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
@@ -70,9 +52,6 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
   // Nur das abonnieren, was hier gebraucht wird: Beim Tippen ändert sich das
   // Dokument mit jedem Zeichen, die Oberfläche drumherum aber nicht.
-  const title = useEditorStore((state) => state.document.meta.title);
-  const pageCount = useEditorStore((state) => state.document.pages.length);
-  const setTitle = useEditorStore((state) => state.apply);
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const selectedCount = useSelectionStore((state) => state.ids.length);
@@ -139,93 +118,19 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   return (
     <div
       className="editor"
-      data-panel={mobilePanel}
       data-history={historySteps}
       data-redo={redoSteps}
       data-selection={selectedCount}
     >
-      <div className="editor-top">
-        <button
-          type="button"
-          className="icon-button back-button"
-          aria-label="Zur Übersicht"
-          title="Zur Übersicht"
-          onClick={onClose}
-        >
-          <ArrowLeftIcon size={20} aria-hidden="true" />
-        </button>
-        <label className="document-title">
-          <span className="visually-hidden">Titel</span>
-          <input
-            type="text"
-            value={title}
-            aria-label="Titel"
-            onChange={(event) =>
-              setTitle('Titel ändern', (draft) => {
-                draft.meta.title = event.target.value;
-              })
-            }
-          />
-        </label>
-        <div className="editor-quick-actions">
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Rückgängig"
-            title="Rückgängig (Strg+Z)"
-            disabled={historySteps === 0}
-            onClick={() => useEditorStore.getState().undo()}
-          >
-            <ArrowCounterClockwiseIcon size={20} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Wiederholen"
-            title="Wiederholen (Strg+Umschalt+Z)"
-            disabled={redoSteps === 0}
-            onClick={() => useEditorStore.getState().redo()}
-          >
-            <ArrowClockwiseIcon size={20} aria-hidden="true" />
-          </button>
-          <span className="action-divider" />
-          {remoteId ? (
-            <>
-              <button type="button" onClick={() => setShareOpen(true)}>
-                <ShareNetworkIcon size={18} aria-hidden="true" /> Teilen
-              </button>
-              <button type="button" className="primary" onClick={() => setPrintOpen(true)}>
-                <PrinterIcon size={18} aria-hidden="true" /> Drucken
-              </button>
-            </>
-          ) : null}
-        </div>
-        <MenuBar context={context} {...(saveState ? { saveState } : {})} />
-      </div>
-
-      <div className="mobile-panel-tabs" aria-label="Editorbereich">
-        <button
-          type="button"
-          aria-pressed={mobilePanel === 'tools'}
-          onClick={() => setMobilePanel('tools')}
-        >
-          <SquaresFourIcon size={18} aria-hidden="true" /> Felder
-        </button>
-        <button
-          type="button"
-          aria-pressed={mobilePanel === 'canvas'}
-          onClick={() => setMobilePanel('canvas')}
-        >
-          <CursorClickIcon size={18} aria-hidden="true" /> Arbeitsblatt
-        </button>
-        <button
-          type="button"
-          aria-pressed={mobilePanel === 'properties'}
-          onClick={() => setMobilePanel('properties')}
-        >
-          <SlidersHorizontalIcon size={18} aria-hidden="true" /> Eigenschaften
-        </button>
-      </div>
+      <EditorHeader
+        context={context}
+        saveState={saveState}
+        onClose={onClose}
+        documentId={remoteId}
+        {...(remoteId
+          ? { onShare: () => setShareOpen(true), onPrint: () => setPrintOpen(true) }
+          : {})}
+      />
       <div className="editor-body">
         <div className="canvas-workspace">
           <Canvas
@@ -241,42 +146,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
               </>
             }
           />
-          <div className="canvas-controls">
-            <span>
-              {pageCount} {pageCount === 1 ? 'Seite' : 'Seiten'}
-            </span>
-            <div className="zoom-controls">
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Verkleinern"
-                onClick={() => zoomBy(-1)}
-              >
-                <MinusIcon size={17} aria-hidden="true" />
-              </button>
-              <output aria-label="Zoom" data-testid="zoom">
-                {Math.round(zoom * 100)} %
-              </output>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Vergrößern"
-                onClick={() => zoomBy(1)}
-              >
-                <PlusIcon size={17} aria-hidden="true" />
-              </button>
-              <span className="action-divider" />
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Seite einpassen"
-                title="Seite einpassen"
-                onClick={() => fitPage(useEditorStore.getState().document.setup)}
-              >
-                <CornersOutIcon size={18} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+          <CanvasCorners />
         </div>
 
         <aside className="panel panel-right">
@@ -296,7 +166,6 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
           onClose={() => setInsertCatalog(null)}
           onChoose={(options) => {
             insertItem(insertCatalog, options);
-            setMobilePanel('canvas');
           }}
         />
       ) : null}
@@ -330,7 +199,6 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         onUploaded={(assets) => insertUploadedImages(assets, useImageImportStore.getState().at)}
       />
       <ImageEditorDialog />
-      {remoteId ? <CollabBar documentId={remoteId} /> : null}
     </div>
   );
 }

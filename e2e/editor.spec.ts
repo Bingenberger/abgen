@@ -8,12 +8,11 @@ import { signIn, signInWithDocument } from './helpers.js';
 test.describe('Editor', () => {
   test('zeigt die Oberfläche auf Deutsch', async ({ page }) => {
     await signInWithDocument(page);
-    await expect(page.getByRole('heading', { name: 'Arbeitsblatt-Editor' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.getByRole('button', { name: 'Arbeitsblätter' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    );
+    // Im Editor trägt die eigene Kopfzeile alles: zurück zur Übersicht, Drucken, Menü.
+    await expect(page.getByRole('button', { name: 'Zur Übersicht' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Drucken' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Menü', exact: true })).toBeVisible();
   });
 
   test('zeigt ein leeres A4-Blatt in realer Größe', async ({ page }) => {

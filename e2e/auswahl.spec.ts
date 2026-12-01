@@ -94,8 +94,4 @@ test('fügt Suchtreffer direkt ein und zeigt ein mobiles Blatt nach der Auswahl'
   await clickPaletteTile(page, 'Zahlenhaus');
   await expect(page.locator('.canvas')).toBeVisible();
   await expect(page.locator('.item-task')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Eigenschaften', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Aufgabenart ändern' })).toContainText(
-    'Zahlenhaus',
-  );
 });

@@ -221,7 +221,7 @@ test.describe('1.3 Einrasten', () => {
     await setShape(page, 'Y', 90);
 
     await page.keyboard.press('Control+Shift+E');
-    await expect(page.getByTestId('snap-state')).toHaveText('Einrasten aus');
+    await expect(page.getByTestId('snap-state')).toHaveAttribute('aria-pressed', 'false');
     await dragBy(page, 1, 0, -49);
     await expectValue(page, 'Y', 41, POINTER);
   });
@@ -236,7 +236,7 @@ test.describe('1.4 Anordnen', () => {
     await setShape(page, 'X', 80);
     await setShape(page, 'Y', 90);
     await page.keyboard.press('Control+a');
-    await page.getByRole('button', { name: 'Ausrichten und verteilen' }).click();
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Links ausrichten' }).click();
     await expectValue(page, 'X', 20);
   });

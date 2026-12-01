@@ -105,3 +105,68 @@ test.describe('Federmäppchen', () => {
     await expect(tray.getByRole('heading', { name: 'Ebenen' })).toBeVisible();
   });
 });
+
+test.describe('Kopfzeile und Ecken', () => {
+  test.beforeEach(async ({ page }) => {
+    await signInWithDocument(page);
+  });
+
+  test('eine Kopfzeile: kein App-Kopf, keine Menüleiste im Editor', async ({ page }) => {
+    await expect(page.locator('.editor-header')).toHaveCount(1);
+    await expect(page.locator('.app-header')).toHaveCount(0);
+    await expect(page.locator('.menubar')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Felder', exact: true })).toHaveCount(0);
+  });
+
+  test('☰-Menü enthält alle Gruppen außer Einfügen und führt Befehle aus', async ({ page }) => {
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
+    const menu = page.getByRole('menu');
+    for (const heading of [
+      'Datei',
+      'Bearbeiten',
+      'Anordnen',
+      'Ausrichten und verteilen',
+      'Ansicht',
+      'Hilfe',
+    ])
+      await expect(menu.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    await expect(menu.getByRole('heading', { name: 'Einfügen', exact: true })).toHaveCount(0);
+    await menu.getByRole('menuitem', { name: /Tastenkürzel anzeigen/ }).click();
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole('dialog', { name: 'Tastenkürzel' })).toBeVisible();
+  });
+
+  test('Esc schließt das Menü', async ({ page }) => {
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
+    await expect(page.getByRole('menu')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Menü', exact: true })).toBeFocused();
+  });
+
+  test('Logo führt zur Übersicht', async ({ page }) => {
+    await page.getByRole('button', { name: 'Zur Übersicht' }).click();
+    await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
+  });
+
+  test('Hilfen unten links schalten um', async ({ page }) => {
+    const hilfen = page.getByRole('group', { name: 'Hilfen' });
+    const snap = hilfen.getByRole('button', { name: 'Einrasten', exact: true });
+    await expect(snap).toHaveAttribute('aria-pressed', 'true');
+    await snap.click();
+    await expect(snap).toHaveAttribute('aria-pressed', 'false');
+    for (const name of ['An Lineatur einrasten', 'Raster', 'Layoutlinien'])
+      await expect(hilfen.getByRole('button', { name, exact: true })).toBeVisible();
+    const corner = await hilfen.boundingBox();
+    const zoom = await page.getByTestId('zoom').boundingBox();
+    expect(corner!.x).toBeLessThan(zoom!.x);
+  });
+
+  test('Gemeinsam bearbeiten sitzt in der Kopfzeile', async ({ page }) => {
+    await page
+      .locator('.editor-header')
+      .getByRole('button', { name: 'Gemeinsam bearbeiten' })
+      .click();
+    await expect(page.getByRole('checkbox', { name: 'Gemeinsam bearbeiten' })).toBeVisible();
+  });
+});

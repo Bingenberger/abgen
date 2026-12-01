@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { clickPaletteTile, insertTool, openPages, signInWithDocument } from './helpers.js';
+import {
+  clickPaletteTile,
+  insertTool,
+  openPages,
+  settingsTab,
+  signInWithDocument,
+} from './helpers.js';
 
 /** Üben: Druckstile, Auswahl nach Themen, Fehler der Übungen. */
 
@@ -297,5 +303,26 @@ test.describe('Übungen überlappen nicht', () => {
         return face.width / box.width;
       });
     expect(clock).toBeGreaterThanOrEqual(0.75);
+  });
+});
+
+test.describe('Kreuzworträtsel', () => {
+  test('zeigt alle Hinweise im Feld; Hinweis je Wort in den Einstellungen', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertTool(page, 'Aufgabe', 'crossword');
+    const field = page.locator('.item-task .ab-crossword');
+    await expect(field.locator('.ab-crossword-heading')).toHaveText(['Waagerecht', 'Senkrecht']);
+    await expect(field.locator('.ab-crossword-clues li')).toHaveCount(3);
+    expect(await overflow(page)).toEqual([]);
+
+    const panel = await settingsTab(page, 'Feld');
+    const hint = panel.getByRole('textbox', { name: 'Hinweis zu Wort 1' });
+    await expect(panel.getByRole('textbox', { name: 'Wort 1', exact: true })).toHaveValue('Hund');
+    await hint.fill('Bellt und wedelt.');
+    await hint.blur();
+    await expect(field).toContainText('Bellt und wedelt.');
+    await hint.fill('');
+    await hint.blur();
+    await expect(field.locator('.ab-crossword-clues .ab-write-line')).toHaveCount(1);
   });
 });

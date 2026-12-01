@@ -2420,3 +2420,28 @@ textarea {
   position: relative;
   flex-shrink: 0;
 }
+
+/* Kreuzworträtsel: je Wort eine Zeile mit Hinweis */
+.crossword-entries {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.crossword-entries legend {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.crossword-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.crossword-entry input {
+  min-width: 0;
+  min-height: var(--touch-target);
+}

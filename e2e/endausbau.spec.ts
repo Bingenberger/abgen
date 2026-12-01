@@ -94,15 +94,11 @@ test.describe('8.2 Neue Formate', () => {
   test('schreibt eigene Wörter ins Kreuzworträtsel', async ({ page }) => {
     await insertTask(page, 'crossword');
     const properties = page.locator('.properties');
-    await properties
-      .getByLabel('Wörter mit Fragen')
-      .fill('Maus | Sie piept.\nHaus | Darin wohnt man.');
-    await expect(properties.getByLabel('Wörter mit Fragen')).toHaveValue(
-      'Maus | Sie piept.\nHaus | Darin wohnt man.',
-    );
-    await properties.getByLabel('Wörter mit Fragen').blur();
+    await properties.getByRole('textbox', { name: 'Wort 1', exact: true }).fill('Maus');
+    await properties.getByRole('textbox', { name: 'Hinweis zu Wort 1' }).fill('Sie piept.');
+    await properties.getByRole('button', { name: 'Wort 3 entfernen' }).click();
     await expect(page.locator('.ab-crossword-clues li')).toHaveCount(2);
-    await expect(page.locator('.ab-crossword-clues')).toContainText('piept');
+    await expect(page.locator('.ab-crossword-list')).toContainText('piept');
   });
 
   test('zeigt Richtig/Falsch-Kästchen und kreuzt im Lösungsblatt an', async ({ page }) => {

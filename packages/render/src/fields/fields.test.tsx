@@ -1368,11 +1368,36 @@ describe('Neue Formate (8.2)', () => {
         { slot: 'q1', value: 'waagerecht: bellt', role: 'given' },
       ]),
     );
-    expect([...html.matchAll(/ab-crossword-cell/g)]).toHaveLength(25);
+    // Nur der benutzte Teil des Gitters (1 × 2 Felder) wird gezeichnet.
+    expect([...html.matchAll(/ab-crossword-cell/g)]).toHaveLength(2);
     expect(html).toContain('ab-crossword-number');
     expect(html).toContain('bellt');
     // Die Buchstaben stehen nur auf dem Lösungsblatt.
     expect(html).not.toContain('>H<');
+  });
+
+  it('Kreuzworträtsel: Hinweise nach Waagerecht und Senkrecht, ohne Hinweis eine Schreiblinie', () => {
+    const html = markup(
+      task('crossword', [
+        { slot: 'size', value: 11, role: 'given' },
+        { slot: 'c2_3', value: 'H', role: 'solution' },
+        { slot: 'c2_4', value: 'U', role: 'solution' },
+        { slot: 'c3_3', value: 'A', role: 'solution' },
+        { slot: 'n2_3', value: 1, role: 'given' },
+        { slot: 'n2_3', value: 2, role: 'given' },
+        { slot: 'q1', value: 'waagerecht: Er bellt.', role: 'given' },
+        { slot: 'q2', value: 'senkrecht: ', role: 'given' },
+      ]),
+    );
+    // Zeilen 2–3, Spalten 3–4 → 2 × 2 Felder.
+    expect([...html.matchAll(/ab-crossword-cell/g)]).toHaveLength(4);
+    const across = html.indexOf('Waagerecht');
+    const down = html.indexOf('Senkrecht');
+    expect(across).toBeGreaterThan(-1);
+    expect(down).toBeGreaterThan(across);
+    expect(html.slice(across, down)).toContain('Er bellt.');
+    expect(html.slice(down)).toContain('ab-write-line');
+    expect(html).not.toContain('waagerecht:');
   });
 
   it('zeigt Silbenkärtchen und Schreiblinien', () => {

@@ -311,12 +311,19 @@ export const FIELD_CSS = `
 .ab-crossword {
   display: flex;
   flex-direction: column;
-  gap: 1.5mm;
+  align-items: center;
+  gap: 2mm;
+  width: 100%;
+  height: 100%;
+  container-type: size;
 }
 
 .ab-crossword-grid {
   display: grid;
   gap: 0;
+  flex: none;
+  /* Gitter so groß, wie Breite und Platz über den Hinweisen es zulassen. */
+  width: min(100cqw, 60cqh * var(--ab-cols) / var(--ab-rows), var(--ab-cols) * 9mm);
 }
 
 .ab-crossword-cell {
@@ -340,10 +347,47 @@ export const FIELD_CSS = `
   font-size: 0.5em;
 }
 
+.ab-crossword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  width: 100%;
+  font-size: 0.8em;
+}
+
+.ab-crossword-group {
+  flex: 1 1 40mm;
+  min-width: 0;
+}
+
+.ab-crossword-heading {
+  margin: 0 0 0.8mm;
+  font-weight: 700;
+}
+
 .ab-crossword-clues {
   margin: 0;
-  padding-left: 5mm;
-  font-size: 0.8em;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-crossword-clues li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  margin-bottom: 0.8mm;
+}
+
+.ab-crossword-clue-number {
+  flex: none;
+  min-width: 3.5mm;
+  font-weight: 700;
+}
+
+.ab-crossword-clues .ab-write-line {
+  margin: 0;
+  flex: 1;
+  min-height: 5mm;
 }
 
 .ab-syllable-cards {

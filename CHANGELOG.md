@@ -5,6 +5,23 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Üben
+
+- **Alle Übungen direkt im Federmäppchen:** unter „Üben“ nach Themen als Reiter (Rechnen,
+  Rechenmuster, Zahlen & Mengen, Größen & Geometrie, Sprache & Rätsel, Lösen & Prüfen,
+  Fertiges), jede Übung als Kachel mit kleiner Vorschau. Die Sammelkachel „Aufgabe“ entfällt;
+  „Aufgabenart ändern“ bleibt in den Einstellungen.
+- **Stil der Übungen** unter Seiten → Blatt: Klassisch, Freundlich (abgerundet, warme Linien,
+  vorgegebene Werte auf zartem Grund) oder Bunt (zusätzlich Pastellflächen, kräftigere
+  Linien). Neue Blätter starten mit „Freundlich“, ältere bleiben „Klassisch“.
+- **Fehler behoben:** Übungen werden in ihrer echten Größe eingefügt und ragen nicht mehr
+  über das Blatt; Mehrsystemblöcke mit gegliederten Hunderterplatten und Zehnerstangen;
+  Nummern bei Halbschriftlich und Silbenrätsel nicht mehr abgeschnitten; mehr Abstand bei
+  Richtig/Falsch, Ankreuzen und Rechengeld; Zehner-, Zwanziger-, Hunderterfeld und Uhr füllen
+  ihr Feld; Kreuzworträtsel mit Hinweisliste „Waagerecht / Senkrecht“ und Hinweis je Wort
+  (ohne Hinweis eine Schreiblinie); Schüttelwort neu als Wolke mit größeren Buchstaben;
+  leere Selbstkontrolle und Textlösung sagen im Editor, was noch fehlt.
+
 ### BildWort als SVG
 
 - BildWort-Symbole kommen als SVG ins Bildlager: durchsichtig und in jeder Größe scharf

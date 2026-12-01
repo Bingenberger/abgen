@@ -2387,3 +2387,61 @@ textarea {
   gap: 8px;
   align-items: end;
 }
+
+/* ===== Üben: Themen-Reiter und Übungen mit Vorschau ===== */
+.palette-topics {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  border-radius: 18px;
+}
+.palette-topics [role='tab'] {
+  flex: 1 1 auto;
+  min-height: var(--touch-target);
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.palette-tray[data-theme='ueben'] .palette-grid {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+.exercise-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 58px;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--text);
+}
+.exercise-preview > span {
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Kreuzworträtsel: je Wort eine Zeile mit Hinweis */
+.crossword-entries {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.crossword-entries legend {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.crossword-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.crossword-entry input {
+  min-width: 0;
+  min-height: var(--touch-target);
+}

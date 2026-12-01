@@ -11,6 +11,8 @@ export const FIELD_CSS = `
   position: relative;
   background: #fff;
   box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .ab-sheet * {
@@ -182,14 +184,14 @@ export const FIELD_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2mm;
+  gap: 3mm;
   margin: 0 0 1.5mm;
 }
 
 .ab-money-pieces {
   display: flex;
   flex-wrap: wrap;
-  gap: 1mm;
+  gap: 1.6mm;
 }
 
 .ab-coin,
@@ -216,38 +218,57 @@ export const FIELD_CSS = `
 
 .ab-block {
   display: inline-block;
+  box-sizing: border-box;
   border: 0.25mm solid currentColor;
+  /* Ein Einer ist 1,1 mm groß; Zehner und Hunderter sind daraus gegliedert. */
+  --ab-unit: 1.1mm;
+  --ab-grid: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .ab-block-ones {
-  width: 1.6mm;
-  height: 1.6mm;
+  width: var(--ab-unit);
+  height: var(--ab-unit);
 }
 
 .ab-block-tens {
-  width: 1.6mm;
-  height: 16mm;
+  width: var(--ab-unit);
+  height: calc(var(--ab-unit) * 10);
+  background-image: linear-gradient(to bottom, var(--ab-grid) 0.12mm, transparent 0.12mm);
+  background-size: 100% var(--ab-unit);
 }
 
-.ab-block-hundreds {
-  width: 16mm;
-  height: 16mm;
+.ab-block-hundreds,
+.ab-block-thousands {
+  width: calc(var(--ab-unit) * 10);
+  height: calc(var(--ab-unit) * 10);
+  background-image:
+    linear-gradient(to bottom, var(--ab-grid) 0.12mm, transparent 0.12mm),
+    linear-gradient(to right, var(--ab-grid) 0.12mm, transparent 0.12mm);
+  background-size: var(--ab-unit) var(--ab-unit);
 }
 
 .ab-block-thousands {
-  width: 16mm;
-  height: 16mm;
-  background: repeating-linear-gradient(45deg, currentColor 0 0.4mm, transparent 0.4mm 2mm);
+  border-width: 0.5mm;
+  box-shadow: 0.8mm -0.8mm 0 -0.25mm currentColor;
 }
 
 .ab-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 4.5mm;
   height: 4.5mm;
   border: 0.3mm solid currentColor;
-  margin-right: 0.8mm;
+  margin-right: 1.2mm;
+  /* Das Häkchen bleibt im Kästchen. */
+  font-size: 3.6mm;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.ab-choice-label {
+  margin-right: 3mm;
 }
 
 .ab-choice-boxes,
@@ -290,12 +311,19 @@ export const FIELD_CSS = `
 .ab-crossword {
   display: flex;
   flex-direction: column;
-  gap: 1.5mm;
+  align-items: center;
+  gap: 2mm;
+  width: 100%;
+  height: 100%;
+  container-type: size;
 }
 
 .ab-crossword-grid {
   display: grid;
   gap: 0;
+  flex: none;
+  /* Gitter so groß, wie Breite und Platz über den Hinweisen es zulassen. */
+  width: min(100cqw, 60cqh * var(--ab-cols) / var(--ab-rows), var(--ab-cols) * 9mm);
 }
 
 .ab-crossword-cell {
@@ -319,10 +347,47 @@ export const FIELD_CSS = `
   font-size: 0.5em;
 }
 
+.ab-crossword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  width: 100%;
+  font-size: 0.8em;
+}
+
+.ab-crossword-group {
+  flex: 1 1 40mm;
+  min-width: 0;
+}
+
+.ab-crossword-heading {
+  margin: 0 0 0.8mm;
+  font-weight: 700;
+}
+
 .ab-crossword-clues {
   margin: 0;
-  padding-left: 5mm;
-  font-size: 0.8em;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-crossword-clues li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  margin-bottom: 0.8mm;
+}
+
+.ab-crossword-clue-number {
+  flex: none;
+  min-width: 3.5mm;
+  font-weight: 700;
+}
+
+.ab-crossword-clues .ab-write-line {
+  margin: 0;
+  flex: 1;
+  min-height: 5mm;
 }
 
 .ab-syllable-cards {
@@ -568,6 +633,10 @@ export const FIELD_CSS = `
   flex-direction: column;
   gap: 1.5mm;
   align-items: center;
+  width: 100%;
+  height: 100%;
+  /* Das Raster passt sich dem Feld an: breit genug, aber nie höher als Platz ist. */
+  container-type: size;
 }
 
 .ab-frame-grid {
@@ -575,6 +644,9 @@ export const FIELD_CSS = `
   gap: 0.6mm;
   border: 0.4mm solid currentColor;
   padding: 0.6mm;
+  box-sizing: border-box;
+  width: min(100cqw, (100cqh - 1.6em - 3mm) * var(--ab-cols) / var(--ab-rows) * 0.9);
+  min-width: calc(var(--ab-cols) * 3mm);
 }
 
 .ab-frame-cell {
@@ -582,7 +654,7 @@ export const FIELD_CSS = `
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
-  min-width: 4mm;
+  min-width: 0;
   border: 0.2mm solid #9aa3b2;
 }
 
@@ -648,6 +720,9 @@ export const FIELD_CSS = `
   display: flex;
   gap: 4mm;
   justify-content: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
 }
 
 .ab-clock {
@@ -658,8 +733,13 @@ export const FIELD_CSS = `
 }
 
 .ab-clock-face {
-  width: 28mm;
-  height: 28mm;
+  /* So groß, wie das Feld es zulässt (Platz für die Uhrzeit darunter). */
+  --ab-face: min(
+    (100cqw - (var(--ab-count) - 1) * 4mm) / var(--ab-count),
+    100cqh - 1.6em - 1mm
+  );
+  width: max(18mm, var(--ab-face));
+  height: max(18mm, var(--ab-face));
 }
 
 .ab-clock-text {
@@ -742,7 +822,13 @@ export const FIELD_CSS = `
 
 .ab-partial-steps {
   margin: 0;
-  padding-left: 5mm;
+  padding-left: 0;
+}
+
+/* Nummern stehen im Feld, nicht links davor (sie wurden sonst abgeschnitten). */
+.ab-math ol {
+  padding-left: 0;
+  list-style-position: inside;
 }
 
 .ab-decomposition-row {
@@ -885,6 +971,14 @@ export const FIELD_CSS = `
   white-space: nowrap;
 }
 
+.ab-cloud-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 .ab-cloud-first {
   text-decoration: underline;
 }
@@ -975,6 +1069,91 @@ export const FIELD_CSS = `
   font-family: system-ui, sans-serif;
   font-size: 9pt;
   color: #6b7280;
+}
+
+/* --- Stil der Übungen (Klassisch bleibt ohne eigene Regeln) --- */
+
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image) {
+  --ab-ex-line: #4a4450;
+  --ab-ex-width: calc(0.4mm * var(--ab-lw, 1));
+  --ab-ex-radius: 1mm;
+  --ab-ex-given: #f3eee6;
+}
+
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image) {
+  --ab-ex-line: #3a3340;
+  --ab-ex-width: calc(0.5mm * var(--ab-lw, 1));
+  --ab-ex-radius: 1.4mm;
+  --ab-ex-given: #e2f4ef;
+  --ab-ex-blank: #fff7e8;
+  --ab-ex-head: #ffe9e4;
+}
+
+/* Nur innerhalb von Übungsfeldern – Text-, Tabellen- und andere Felder bleiben unberührt. */
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-box, .ab-chart-cell, .ab-gap-box, .ab-frame-grid, .ab-crossword-cell:not(.is-empty), .ab-syllable-card, .ab-box),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-box, .ab-chart-cell, .ab-gap-box, .ab-frame-grid, .ab-crossword-cell:not(.is-empty), .ab-syllable-card, .ab-box) {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-line, .ab-written-result td, .ab-write-line, .ab-gap-line),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-task-line, .ab-written-result td, .ab-write-line, .ab-gap-line) {
+  border-color: var(--ab-ex-line);
+  border-bottom-width: var(--ab-ex-width);
+}
+
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table td, .ab-table th),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table td, .ab-table th) {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+}
+
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table th, .ab-task-box[data-role='given']),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  :is(.ab-table th, .ab-task-box[data-role='given']) {
+  background: var(--ab-ex-given);
+}
+
+/* Striche in Lösungsfarbe (.ab-solution-stroke) behalten ihre Farbe. */
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  svg :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none'], .ab-solution-stroke),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  svg :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none'], .ab-solution-stroke) {
+  stroke: var(--ab-ex-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-task-box:not([data-role='given']) {
+  background: var(--ab-ex-blank);
+}
+
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-table th {
+  background: var(--ab-ex-head);
+}
+
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck) .ab-task-cell[data-role='given'] {
+  font-weight: 600;
+}
+
+/* Hinweis im Editor für noch leere Felder (erscheint nie im Druck). */
+.ab-editor-hint {
+  display: block;
+  padding: 0.5mm 1mm;
+  font-family: system-ui, sans-serif;
+  font-size: 8pt;
+  font-style: italic;
+  line-height: 1.25;
+  color: #8a7f8f;
 }
 
 /* --- Seitenrahmen (Phase 2.9) --- */

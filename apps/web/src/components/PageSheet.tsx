@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import type {
   DragEvent as ReactDragEvent,
   PointerEvent as ReactPointerEvent,
   ReactNode,
 } from 'react';
-import type { PageSetup } from '@abgen/model';
+import { taskStyleOf, type PageSetup } from '@abgen/model';
 import { contentBox, cssMm, sheetSize } from '@abgen/render';
 
 export interface PageSheetProps {
@@ -49,7 +50,14 @@ export function PageSheet({
     <figure className="sheet-wrapper">
       <div
         className={`sheet${active ? ' is-active' : ''}`}
-        style={{ width: cssMm(sheet.width), height: cssMm(sheet.height) }}
+        style={
+          {
+            width: cssMm(sheet.width),
+            height: cssMm(sheet.height),
+            '--ab-lw': setup.lineWeight,
+          } as CSSProperties
+        }
+        data-task-style={taskStyleOf(setup)}
         data-testid={`seite-${pageIndex + 1}`}
         data-sheet={pageIndex}
       >

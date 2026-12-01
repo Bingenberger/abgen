@@ -597,10 +597,9 @@ test.describe('Vorlage einfügen', () => {
       .getByRole('navigation', { name: 'Federmäppchen' })
       .getByRole('button', { name: 'Üben' })
       .click();
-    await page
-      .getByRole('dialog', { name: 'Üben' })
-      .getByRole('button', { name: 'Vorlage einfügen' })
-      .click();
+    const tray = page.getByRole('dialog', { name: 'Üben' });
+    await tray.getByRole('tab', { name: 'Fertiges' }).click();
+    await tray.getByRole('button', { name: 'Vorlage einfügen' }).click();
     const picker = page.getByRole('dialog', { name: 'Vorlage einfügen' });
     await picker.locator('.document-card').first().click();
     await expect(picker).toBeHidden();

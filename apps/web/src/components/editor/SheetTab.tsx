@@ -1,4 +1,4 @@
-import { PAGE_SIZES, type PageSetup } from '@abgen/model';
+import { PAGE_SIZES, taskStyleOf, type PageSetup } from '@abgen/model';
 import { commandById, readCommandContext, type CommandContext } from '../../commands/commands.js';
 import { headerEnabled, setHeaderEnabled, setPageSetup } from '../../state/documentActions.js';
 import { useEditorStore } from '../../state/editorStore.js';
@@ -104,6 +104,18 @@ export function SheetTab({ context }: { context: Partial<CommandContext> }) {
           eigene …
         </button>
       </div>
+
+      <h3 className="tab-heading">Übungen</h3>
+      <Chips
+        label="Stil der Übungen"
+        value={taskStyleOf(setup)}
+        options={[
+          { value: 'classic', label: 'Klassisch' },
+          { value: 'friendly', label: 'Freundlich' },
+          { value: 'colorful', label: 'Bunt' },
+        ]}
+        onChange={(taskStyle) => setPageSetup({ taskStyle })}
+      />
 
       <h3 className="tab-heading">Kopf und Rahmen</h3>
       <button

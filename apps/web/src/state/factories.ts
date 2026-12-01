@@ -264,7 +264,7 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
     case 'money':
       return { width: 150, height: 40 };
     case 'baseTenBlocks':
-      return { width: 150, height: 120 };
+      return { width: 150, height: 60 };
     case 'trueFalse':
     case 'multipleChoice':
       return { width: 170, height: 70 };
@@ -486,6 +486,8 @@ export function createItemOfType(
         ...base,
         type: 'letterCloud',
         text: 'Ameise',
+        // Neue Schüttelwörter erscheinen gleich als Wolke.
+        motif: 'cloud',
         highlightFirst: true,
         colorVariant: 'none',
         reseed: 0,

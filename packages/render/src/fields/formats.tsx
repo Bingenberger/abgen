@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Cell, PictogramItem, TaskItem } from '@abgen/model';
 import { formatCents, PLACE_NAMES } from '@abgen/generators';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
@@ -267,6 +268,7 @@ export function MatchingField({ item, context }: FieldProps) {
                   y1={rowHeight * (from + 0.5)}
                   x2={98}
                   y2={rowHeight * (to + 0.5)}
+                  className="ab-solution-stroke"
                   stroke={solutionColor}
                   strokeWidth={0.8}
                   vectorEffect="non-scaling-stroke"
@@ -290,17 +292,69 @@ export function MatchingField({ item, context }: FieldProps) {
 
 export function CrosswordField({ item, context }: FieldProps) {
   const cells = cellMap(item.resolved);
-  const size = Number(cells.get('size')?.value ?? 11);
-  const questions = item.resolved
+  // Nur der benutzte Teil des Gitters: so bleibt Platz für die Hinweise.
+  const used = item.resolved
+    .map((cell) => /^c(\d+)_(\d+)$/u.exec(cell.slot))
+    .filter((match): match is RegExpExecArray => match !== null)
+    .map((match) => ({ row: Number(match[1]), col: Number(match[2]) }));
+  const rows = used.map((cell) => cell.row);
+  const cols = used.map((cell) => cell.col);
+  const top = used.length ? Math.min(...rows) : 0;
+  const left = used.length ? Math.min(...cols) : 0;
+  const height = used.length ? Math.max(...rows) - top + 1 : 1;
+  const width = used.length ? Math.max(...cols) - left + 1 : 1;
+
+  // Hinweise: „waagerecht: …“ / „senkrecht: …“ (so speichert sie der Generator).
+  const clues = item.resolved
     .filter((cell) => /^q\d+$/u.test(cell.slot))
-    .sort((a, b) => Number(a.slot.slice(1)) - Number(b.slot.slice(1)));
+    .sort((a, b) => Number(a.slot.slice(1)) - Number(b.slot.slice(1)))
+    .map((cell) => {
+      const raw = String(cell.value ?? '');
+      const match = /^(waagerecht|senkrecht):\s*(.*)$/su.exec(raw);
+      // Ohne Richtungsangabe (z. B. von Hand geändert) bleibt der Text erhalten.
+      return {
+        number: cell.slot.slice(1),
+        across: match?.[1] !== 'senkrecht',
+        clue: (match ? (match[2] ?? '') : raw).trim(),
+      };
+    });
+  const group = (across: boolean, title: string) => {
+    const list = clues.filter((clue) => clue.across === across);
+    if (!list.length) return null;
+    return (
+      <div className="ab-crossword-group">
+        <p className="ab-crossword-heading">{title}</p>
+        <ul className="ab-crossword-clues">
+          {list.map((clue) => (
+            <li key={clue.number}>
+              <span className="ab-crossword-clue-number">{clue.number}</span>
+              {clue.clue ? (
+                <span>{clue.clue}</span>
+              ) : (
+                <span className="ab-write-line" aria-label="Hinweis selbst schreiben" />
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
 
   return (
     <div className="ab-math ab-crossword">
-      <div className="ab-crossword-grid" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
-        {Array.from({ length: size * size }, (_, index) => {
-          const row = Math.floor(index / size);
-          const col = index % size;
+      <div
+        className="ab-crossword-grid"
+        style={
+          {
+            gridTemplateColumns: `repeat(${width}, 1fr)`,
+            '--ab-cols': width,
+            '--ab-rows': height,
+          } as CSSProperties
+        }
+      >
+        {Array.from({ length: width * height }, (_, index) => {
+          const row = top + Math.floor(index / width);
+          const col = left + (index % width);
           const letter = cells.get(`c${row}_${col}`);
           const number = cells.get(`n${row}_${col}`);
           if (!letter) return <span key={index} className="ab-crossword-cell is-empty" />;
@@ -312,11 +366,10 @@ export function CrosswordField({ item, context }: FieldProps) {
           );
         })}
       </div>
-      <ol className="ab-crossword-clues">
-        {questions.map((question) => (
-          <li key={question.slot}>{String(question.value)}</li>
-        ))}
-      </ol>
+      <div className="ab-crossword-list">
+        {group(true, 'Waagerecht')}
+        {group(false, 'Senkrecht')}
+      </div>
     </div>
   );
 }

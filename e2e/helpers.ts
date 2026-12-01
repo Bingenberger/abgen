@@ -50,7 +50,6 @@ export async function signInWithDocument(page: Page): Promise<void> {
 
 const CATALOG_DEFAULTS: Record<string, { title: string; value: string }> = {
   Form: { title: 'Formen einfügen', value: 'rect' },
-  Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
   Karofeld: { title: 'Raster einfügen', value: 'squares' },
 };
 
@@ -167,6 +166,10 @@ export async function openGuides(page: Page): Promise<void> {
 
 /** Feld über das Federmäppchen anlegen (Kataloge mit ihrer Standardvariante). */
 export async function insertTool(page: Page, label: string, variant?: string): Promise<void> {
+  if (label === 'Aufgabe') {
+    await insertExercise(page, variant ?? 'operations');
+    return;
+  }
   // „Bild“ heißt im Federmäppchen „Hochladen“ (Thema Bilder).
   await clickPaletteTile(page, label === 'Bild' ? 'Hochladen' : label);
   const catalog = CATALOG_DEFAULTS[label];
@@ -175,6 +178,22 @@ export async function insertTool(page: Page, label: string, variant?: string): P
       .getByRole('dialog', { name: catalog.title, exact: true })
       .locator(`[data-catalog-value="${variant ?? catalog.value}"]`)
       .click();
+}
+
+/** Übung über ihre Kachel unter „Üben“ einfügen (Reiter der Reihe nach durchsehen). */
+export async function insertExercise(page: Page, kind: string): Promise<void> {
+  const tray = page.locator('.palette-tray[data-theme="ueben"]');
+  if (!(await tray.isVisible()))
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Üben' })
+      .click();
+  const tile = tray.locator(`.palette-tile[data-task-kind="${kind}"]`);
+  for (const tab of await tray.getByRole('tablist', { name: 'Themen' }).getByRole('tab').all()) {
+    await tab.click();
+    if (await tile.count()) break;
+  }
+  await tile.click();
 }
 
 /** Form einfügen – das einfachste Feld für die Bedienungstests. */

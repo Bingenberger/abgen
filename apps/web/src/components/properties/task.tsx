@@ -423,6 +423,81 @@ function PatternFields({ item, slots }: { item: TaskItem; slots: string[] }) {
 }
 
 /** Einstellungen der Felder aus Phase 6.1 (Anhang C). */
+type CrosswordEntry = { word: string; clue: string };
+
+/**
+ * Wörter des Kreuzworträtsels mit je einem Hinweis. Ohne Hinweis steht auf dem
+ * Blatt eine Schreiblinie zum Selbstausfüllen.
+ */
+function CrosswordEntries({
+  entries,
+  onChange,
+}: {
+  entries: CrosswordEntry[];
+  onChange(entries: CrosswordEntry[]): void;
+}) {
+  const [rows, setRows] = useState(entries);
+  // Von außen geänderte Wörter (Rückgängig, Neu würfeln) übernehmen.
+  const external = JSON.stringify(entries);
+  const [seen, setSeen] = useState(external);
+  if (seen !== external) {
+    setSeen(external);
+    setRows(entries);
+  }
+  const commit = (next: CrosswordEntry[]) =>
+    onChange(
+      next
+        .map((entry) => ({ word: entry.word.trim(), clue: entry.clue.trim() }))
+        .filter((entry) => entry.word.length > 0),
+    );
+  const edit = (index: number, patch: Partial<CrosswordEntry>) =>
+    setRows((current) =>
+      current.map((entry, position) => (position === index ? { ...entry, ...patch } : entry)),
+    );
+  return (
+    <fieldset className="crossword-entries">
+      <legend>Wörter und Hinweise</legend>
+      {rows.map((entry, index) => (
+        <div className="crossword-entry" key={index}>
+          <input
+            aria-label={`Wort ${index + 1}`}
+            placeholder="Wort"
+            value={entry.word}
+            onChange={(event) => edit(index, { word: event.target.value })}
+            onBlur={() => commit(rows)}
+          />
+          <input
+            aria-label={`Hinweis zu Wort ${index + 1}`}
+            placeholder="Hinweis (leer: Schreiblinie)"
+            value={entry.clue}
+            onChange={(event) => edit(index, { clue: event.target.value })}
+            onBlur={() => commit(rows)}
+          />
+          <button
+            type="button"
+            className="icon-button"
+            aria-label={`Wort ${index + 1} entfernen`}
+            onClick={() => {
+              const next = rows.filter((_, position) => position !== index);
+              setRows(next);
+              commit(next);
+            }}
+          >
+            <XIcon size={16} aria-hidden="true" />
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="secondary"
+        onClick={() => setRows([...rows, { word: '', clue: '' }])}
+      >
+        Wort hinzufügen
+      </button>
+    </fieldset>
+  );
+}
+
 function Phase6Fields({ item }: { item: TaskItem }) {
   const config = item.config as Record<string, unknown>;
   const set = (patch: Record<string, unknown>) => setTaskConfig(item.id, patch as never);
@@ -1238,29 +1313,11 @@ function Phase6Fields({ item }: { item: TaskItem }) {
             value={number('size', 11)}
             onChange={(size) => set({ size })}
           />
-          <label className="field">
-            <span>Wörter (je Zeile „Wort | Frage“)</span>
-            <textarea
-              key={item.id + JSON.stringify(item.config)}
-              aria-label="Wörter mit Fragen"
-              rows={5}
-              defaultValue={((config.entries as { word: string; clue: string }[]) ?? [])
-                .map((entry) => `${entry.word} | ${entry.clue}`)
-                .join('\n')}
-              onBlur={(event) =>
-                set({
-                  entries: event.target.value
-                    .split('\n')
-                    .map((line) => line.trim())
-                    .filter((line) => line.length > 0)
-                    .map((line) => {
-                      const [word, clue] = line.split('|').map((part) => part.trim());
-                      return { word: word ?? '', clue: clue ?? '' };
-                    }),
-                })
-              }
-            />
-          </label>
+          <CrosswordEntries
+            key={item.id}
+            entries={(config.entries as CrosswordEntry[] | undefined) ?? []}
+            onChange={(entries) => set({ entries })}
+          />
         </>
       );
 

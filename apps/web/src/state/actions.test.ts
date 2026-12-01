@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createDocument, emptyRichText, richTextToPlain } from '@abgen/model';
-import { createItemOfType } from './factories.js';
+import { contentBox } from '@abgen/render';
+import { createItemOfType, defaultTaskSize } from './factories.js';
+import { useViewStore } from './viewStore.js';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import {
@@ -11,6 +13,7 @@ import {
   deleteSelection,
   duplicateSelection,
   groupSelection,
+  insertItem,
   insertShape,
   moveGuide,
   moveLayer,
@@ -214,5 +217,19 @@ describe('Ganzen Text auszeichnen', () => {
     expect(plain.type === 'text' && JSON.stringify(plain.content)).not.toContain('"bold"');
     useEditorStore.getState().undo();
     expect(JSON.stringify(items()[0])).toContain('"bold"');
+  });
+});
+
+describe('Übungen einfügen', () => {
+  it('breite Übungen liegen ganz im Inhaltsbereich, auch nahe am Rand', () => {
+    useViewStore.setState({ visibleCenter: () => ({ x: 150, y: 100 }) });
+    for (const kind of ['syllablePuzzle', 'baseTenBlocks', 'numberLine', 'money'] as const) {
+      const id = insertItem('task', { taskKind: kind });
+      const item = items().find((entry) => entry.id === id)!;
+      const box = contentBox(doc().setup, 0);
+      expect(item.width, kind).toBe(defaultTaskSize(kind).width);
+      expect(item.x + item.width, kind).toBeLessThanOrEqual(box.width + 0.01);
+      expect(item.x, kind).toBeGreaterThanOrEqual(0);
+    }
   });
 });

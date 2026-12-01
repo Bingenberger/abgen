@@ -55,7 +55,10 @@ export function SolutionTextContent({
       }}
       data-answer={context.mode === 'edit' ? item.answer : undefined}
     >
-      {showsSolution(context) ? (
+      {context.mode === 'edit' && !item.answer.trim() ? (
+        // Nur im Editor: was hier noch fehlt.
+        <span className="ab-editor-hint">Lösungswort eintragen</span>
+      ) : showsSolution(context) ? (
         <span style={{ color: resolveColor('solution', setup) }}>{item.answer}</span>
       ) : (
         <span className="ab-solution-blank" />
@@ -126,6 +129,18 @@ export function SelfCheckContent({
   context: RenderContext;
 }) {
   const answers = linkedAnswers(item, context.document);
+  if (answers.length === 0) {
+    // Ohne verknüpfte Lösungen gibt es nichts abzuhaken (auch keine Ablenker).
+    return (
+      <div className="ab-field ab-selfcheck" data-motif={item.motif}>
+        {context.mode === 'edit' ? (
+          <span className="ab-editor-hint">
+            Mit Aufgaben verknüpfen: Alle Einstellungen → Verknüpfte Felder
+          </span>
+        ) : null}
+      </div>
+    );
+  }
   const rng = seedFor({
     documentSeed: context.document.seed,
     itemId: item.id,

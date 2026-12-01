@@ -1,5 +1,11 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Item, Level, Page, WorksheetDocument } from '@abgen/model';
+import {
+  taskStyleOf,
+  type Item,
+  type Level,
+  type Page,
+  type WorksheetDocument,
+} from '@abgen/model';
 import { contentBox, sheetSize } from '../geometry.js';
 import { cssMm } from '../units.js';
 import {
@@ -82,8 +88,15 @@ export function PageView({
   return (
     <div
       className={`ab-sheet ab-mode-${mode}`}
-      style={{ width: cssMm(sheet.width), height: cssMm(sheet.height) }}
+      style={
+        {
+          width: cssMm(sheet.width),
+          height: cssMm(sheet.height),
+          '--ab-lw': doc.setup.lineWeight,
+        } as CSSProperties
+      }
       data-page={pageIndex + 1}
+      data-task-style={taskStyleOf(doc.setup)}
     >
       <div
         className="ab-content"

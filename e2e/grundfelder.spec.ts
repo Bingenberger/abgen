@@ -104,9 +104,7 @@ test.describe('2.1 Textfeld', () => {
     }
     await page.keyboard.press('Escape');
     await page.locator('.item').first().click();
-    const height = Number(
-      (await page.locator('.properties').getByLabel('Höhe in mm').inputValue()).replace(',', '.'),
-    );
+    const height = (await readShape(page)).height;
     expect(height).toBeGreaterThan(20);
   });
 

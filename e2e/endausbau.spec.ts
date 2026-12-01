@@ -1,4 +1,4 @@
-import { chooseProperty } from './helpers.js';
+import { chooseProperty, settingsTab } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   createDocumentViaApi,
@@ -132,6 +132,7 @@ test.describe('8.2 Differenzierung', () => {
   test('zeigt Lerngruppen am Feld und blendet andere Lerngruppen aus', async ({ page }) => {
     await signInWithDocument(page);
     await insertFromToolbar(page, 'Text');
+    await settingsTab(page, 'Lage');
     const erscheint = page.locator('.properties').getByRole('group', { name: 'Erscheint für' });
     await erscheint.getByRole('button', { name: '★', exact: true }).click();
     // Das neue Textfeld ist zum Schreiben geöffnet; das Zeichen erscheint danach.
@@ -140,6 +141,7 @@ test.describe('8.2 Differenzierung', () => {
 
     await page.keyboard.press('Escape');
     await insertFromToolbar(page, 'Text');
+    await settingsTab(page, 'Lage');
     await erscheint.getByRole('button', { name: '★★★', exact: true }).click();
     await expect(page.locator('.item')).toHaveCount(2);
 

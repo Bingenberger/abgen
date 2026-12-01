@@ -2,6 +2,7 @@ import type { ClozeMode, Item, TextEffect } from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
 import { NumberField } from '../NumberField.js';
 import { Checkbox } from './shared.js';
+import { EFFECT_GROUPS, EFFECT_PREVIEW, READING_AIDS } from './effectGroups.js';
 
 /**
  * Text-Effekte einstellen (Phase 5.2). Die Effekte liegen als Liste am Feld;
@@ -9,7 +10,7 @@ import { Checkbox } from './shared.js';
  * selbst bleibt dabei unverändert.
  */
 
-type EffectType = TextEffect['type'];
+export type EffectType = TextEffect['type'];
 
 export const EFFECT_LABEL: Record<EffectType, string> = {
   syllableColors: 'Silbenfarben',
@@ -77,6 +78,11 @@ export interface EffectsSectionProps {
   items: Extract<Item, { effects?: TextEffect[] }>[];
 }
 
+/**
+ * Reiter „Effekte“: Kacheln fügen einen Effekt hinzu; darunter stehen die
+ * aktiven Effekte in ihrer Reihenfolge mit Einstellungen, ↑ und Entfernen.
+ * Lesehilfen (Silbenfarben, Silbenbögen, Vokalpunkte) stehen im Reiter „Text“.
+ */
 export function EffectsSection({ items }: EffectsSectionProps) {
   const item = items[0];
   if (!item || items.length > 1) {
@@ -92,69 +98,81 @@ export function EffectsSection({ items }: EffectsSectionProps) {
       effects.map((effect, i) => (i === index ? ({ ...effect, ...patch } as TextEffect) : effect)),
     );
   };
+  // Lesehilfen bleiben in der Liste, erscheinen hier aber nicht.
+  const shown = effects
+    .map((effect, index) => ({ effect, index }))
+    .filter(({ effect }) => !READING_AIDS.includes(effect.type));
 
   return (
-    <fieldset className="effects">
-      <legend>Text-Effekte</legend>
+    <div className="effects">
+      {EFFECT_GROUPS.map((group) => (
+        <section key={group.title} className="effect-group">
+          <h3 className="tab-heading">{group.title}</h3>
+          <div className="effect-tiles">
+            {group.types.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className="effect-tile"
+                data-effect={type}
+                aria-pressed={effects.some((effect) => effect.type === type)}
+                onClick={() => write([...effects, defaultEffect(type)])}
+              >
+                <span className="effect-preview" aria-hidden="true">
+                  {EFFECT_PREVIEW[type]}
+                </span>
+                <span>{EFFECT_LABEL[type]}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
 
-      <label className="field">
-        <span>Effekt hinzufügen</span>
-        <select
-          aria-label="Effekt hinzufügen"
-          value=""
-          onChange={(event) => {
-            if (!event.target.value) return;
-            write([...effects, defaultEffect(event.target.value as EffectType)]);
-            event.target.value = '';
-          }}
-        >
-          <option value="">Bitte wählen …</option>
-          {(Object.keys(EFFECT_LABEL) as EffectType[]).map((type) => (
-            <option key={type} value={type}>
-              {EFFECT_LABEL[type]}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      {effects.length === 0 ? <p className="hint">Noch kein Effekt.</p> : null}
-
+      <h3 className="tab-heading">Aktiv</h3>
+      {shown.length === 0 ? <p className="hint">Noch kein Effekt. Tippe auf eine Kachel.</p> : null}
       <ol className="effect-list">
-        {effects.map((effect, index) => (
+        {shown.map(({ effect, index }, position) => (
           <li key={`${effect.type}-${index}`} data-effect={effect.type}>
-            <div className="effect-head">
-              <strong>{EFFECT_LABEL[effect.type]}</strong>
-              <span>
-                <button
-                  type="button"
-                  aria-label={`${EFFECT_LABEL[effect.type]} nach oben`}
-                  disabled={index === 0}
-                  onClick={() => {
-                    const next = [...effects];
-                    [next[index - 1], next[index]] = [next[index]!, next[index - 1]!];
-                    write(next);
-                  }}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  aria-label={`${EFFECT_LABEL[effect.type]} entfernen`}
-                  onClick={() => write(effects.filter((_, i) => i !== index))}
-                >
-                  Entfernen
-                </button>
-              </span>
-            </div>
-            <EffectFields effect={effect} onChange={(patch) => update(index, patch)} />
+            <details open={position === shown.length - 1}>
+              <summary className="effect-head">
+                <strong>{EFFECT_LABEL[effect.type]}</strong>
+                <span>
+                  <button
+                    type="button"
+                    aria-label={`${EFFECT_LABEL[effect.type]} nach oben`}
+                    disabled={position === 0}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      const previous = shown[position - 1]!.index;
+                      const next = [...effects];
+                      [next[previous], next[index]] = [next[index]!, next[previous]!];
+                      write(next);
+                    }}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`${EFFECT_LABEL[effect.type]} entfernen`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      write(effects.filter((_, i) => i !== index));
+                    }}
+                  >
+                    Entfernen
+                  </button>
+                </span>
+              </summary>
+              <EffectFields effect={effect} onChange={(patch) => update(index, patch)} />
+            </details>
           </li>
         ))}
       </ol>
-    </fieldset>
+    </div>
   );
 }
 
-function EffectFields({
+export function EffectFields({
   effect,
   onChange,
 }: {

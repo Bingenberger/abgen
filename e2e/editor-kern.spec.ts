@@ -11,6 +11,7 @@ import {
   openPages,
   runCommand,
   openGuides,
+  settingsTab,
 } from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
@@ -409,7 +410,7 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     test.skip(browserName === 'webkit' && isMobile, 'Mobiles WebKit (iPad) hat kein Mausrad.');
     await insertField(page);
     await setShape(page, 'X', 30);
-    const field = page.locator('.properties').getByLabel('X in mm');
+    const field = (await settingsTab(page, 'Lage')).getByLabel('X in mm');
     await field.hover();
     await page.mouse.wheel(0, -100);
     await expectValue(page, 'X', 30.1);
@@ -421,6 +422,7 @@ test.describe('1.6 Eigenschaften-Panel', () => {
     await insertField(page);
     await setShape(page, 'X', 60);
     await page.keyboard.press('Control+a');
+    await settingsTab(page, 'Lage');
     await expect(page.locator('.properties').getByLabel('X in mm')).toHaveValue('');
     // Formen sind 40 × 30 mm groß; Breite ist also gemeinsam, X nicht.
     await expect(page.locator('.properties').getByLabel('Breite in mm')).toHaveValue('40');

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { isRotatable, type Item } from '@abgen/model';
 import { ITEM_TYPE_LABEL } from '@abgen/render';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
@@ -8,6 +9,7 @@ import { NumberField } from './NumberField.js';
 import { hasText, SpellcheckPanel } from './SpellcheckPanel.js';
 import { TaskProperties } from './properties/task.js';
 import { EffectsSection } from './properties/effects.js';
+import { ReadingAids } from './properties/readingAids.js';
 import { LetterCloudProperties, WordSearchProperties } from './properties/sprache.js';
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
 import {
@@ -28,15 +30,26 @@ import {
 } from './properties/fields.js';
 import { common } from './properties/shared.js';
 
+type Tab = 'text' | 'effekte' | 'feld' | 'lage';
+
+const TAB_LABEL: Record<Tab, string> = {
+  text: 'Text',
+  effekte: 'Effekte',
+  feld: 'Feld',
+  lage: 'Lage',
+};
+
 /**
- * Eigenschaften-Panel mit den Bereichen „Feld“ (typabhängig) und „Form“
- * (Lage und Größe in mm, 0,1 mm genau) – Phase 1.6, erweitert in Phase 2.
+ * „Alle Einstellungen“ in Reitern: Text · Effekte · Lage für Text und
+ * Sprechblase, sonst Feld · Lage. Beim Wählen eines anderen Feldes beginnt die
+ * Leiste wieder beim ersten Reiter.
  */
 export function PropertiesPanel() {
   const document_ = useEditorStore((state) => state.document);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
   const ids = useSelectionStore((state) => state.ids);
   const items = itemsOnPage(document_, pageIndex).filter((item) => ids.includes(item.id));
+  const [chosen, setChosen] = useState<{ key: string; tab: Tab } | null>(null);
 
   // Ohne Auswahl gibt es nichts einzustellen; Blattangaben stehen im Thema „Seiten“.
   if (items.length === 0) return null;
@@ -44,6 +57,80 @@ export function PropertiesPanel() {
   const single = items.length === 1 ? items[0]! : null;
   const locked = items.every((item) => item.locked);
   const sameType = items.every((item) => item.type === items[0]!.type);
+  const textLike = sameType && (items[0]!.type === 'text' || items[0]!.type === 'bubble');
+  const tabs: Tab[] = locked ? ['lage'] : textLike ? ['text', 'effekte', 'lage'] : ['feld', 'lage'];
+  const selectionKey = ids.join(',');
+  const tab =
+    chosen && chosen.key === selectionKey && tabs.includes(chosen.tab) ? chosen.tab : tabs[0]!;
+  const texts = items.filter(
+    (item): item is Extract<Item, { type: 'text' | 'bubble' }> =>
+      item.type === 'text' || item.type === 'bubble',
+  );
+
+  return (
+    <section className="properties">
+      <p className="field-type">
+        {single
+          ? ITEM_TYPE_LABEL[single.type]
+          : `${items.length} Felder${sameType ? ` · ${ITEM_TYPE_LABEL[items[0]!.type]}` : ''}`}
+        {locked ? <span className="field-locked"> · gesperrt</span> : null}
+      </p>
+      <div className="tabs" role="tablist" aria-label="Einstellungen">
+        {tabs.map((entry) => (
+          <button
+            key={entry}
+            type="button"
+            role="tab"
+            id={`settings-tab-${entry}`}
+            aria-selected={tab === entry}
+            aria-controls={`settings-panel-${entry}`}
+            onClick={() => setChosen({ key: selectionKey, tab: entry })}
+          >
+            {TAB_LABEL[entry]}
+          </button>
+        ))}
+      </div>
+      <div
+        role="tabpanel"
+        id={`settings-panel-${tab}`}
+        aria-labelledby={`settings-tab-${tab}`}
+        className="settings-tabpanel"
+      >
+        {tab === 'text' ? (
+          <>
+            <TextProperties items={texts} />
+            <h3 className="tab-heading">Lesehilfen</h3>
+            <ReadingAids items={texts} />
+            {single && hasText(single) ? <SpellcheckPanel item={single} /> : null}
+          </>
+        ) : null}
+        {tab === 'effekte' ? <EffectsSection items={texts} /> : null}
+        {tab === 'feld' ? (
+          <>
+            {sameType ? (
+              <TypeProperties items={items} />
+            ) : (
+              <p className="hint">Verschiedene Feldtypen: Einstellungen je Feld einzeln.</p>
+            )}
+            {single && hasText(single) ? <SpellcheckPanel item={single} /> : null}
+          </>
+        ) : null}
+        {tab === 'lage' ? <PlacementTab items={items} locked={locked} single={single} /> : null}
+      </div>
+    </section>
+  );
+}
+
+/** Reiter „Lage“: Position, Größe, Drehung, Sperren, Lerngruppe, Tafelbild. */
+function PlacementTab({
+  items,
+  locked,
+  single,
+}: {
+  items: Item[];
+  locked: boolean;
+  single: Item | null;
+}) {
   const set = (patch: Partial<Record<'x' | 'y' | 'width' | 'height', number>>) => {
     applyRects(
       items.map((item) => ({
@@ -58,77 +145,70 @@ export function PropertiesPanel() {
       'Form ändern',
     );
   };
-
   return (
-    <section className="properties">
-      <fieldset>
-        <legend>Feld</legend>
-        <p className="field-type">
-          {single
-            ? ITEM_TYPE_LABEL[single.type]
-            : `${items.length} Felder${sameType ? ` · ${ITEM_TYPE_LABEL[items[0]!.type]}` : ''}`}
-        </p>
-        <label className="check">
-          <input type="checkbox" checked={locked} onChange={() => toggleLockSelection()} />
-          <span>Gesperrt</span>
-        </label>
-        {!locked && sameType ? <TypeProperties items={items} /> : null}
-        {!locked && single ? <LevelSection items={[single]} /> : null}
-      </fieldset>
-
-      {!locked && single ? <BoardSection items={[single]} /> : null}
-
-      {single && hasText(single) ? <SpellcheckPanel item={single} /> : null}
-
-      <fieldset>
-        <legend>Form</legend>
-        <div className="grid-two">
-          <NumberField
-            label="X"
-            unit="mm"
-            value={common(items.map((item) => item.x))}
-            disabled={locked}
-            onChange={(value) => set({ x: value })}
-          />
-          <NumberField
-            label="Y"
-            unit="mm"
-            value={common(items.map((item) => item.y))}
-            disabled={locked}
-            onChange={(value) => set({ y: value })}
-          />
-          <NumberField
-            label="Breite"
-            unit="mm"
-            min={3}
-            value={common(items.map((item) => item.width))}
-            disabled={locked}
-            onChange={(value) => set({ width: value })}
-          />
-          <NumberField
-            label="Höhe"
-            unit="mm"
-            min={3}
-            value={common(items.map((item) => item.height))}
-            disabled={locked}
-            onChange={(value) => set({ height: value })}
-          />
-          <NumberField
-            label="Drehung"
-            unit="°"
-            step={1}
-            value={common(items.map((item) => item.rotation))}
-            disabled={locked || !items.every((item) => isRotatable(item))}
-            onChange={(value) =>
-              applyRects(
-                items.map((item) => ({ id: item.id, rotation: value })),
-                'Drehen',
-              )
-            }
-          />
-        </div>
-      </fieldset>
-    </section>
+    <>
+      <h3 className="tab-heading">Position und Größe</h3>
+      <div className="grid-two">
+        <NumberField
+          label="X"
+          unit="mm"
+          value={common(items.map((item) => item.x))}
+          disabled={locked}
+          onChange={(value) => set({ x: value })}
+        />
+        <NumberField
+          label="Y"
+          unit="mm"
+          value={common(items.map((item) => item.y))}
+          disabled={locked}
+          onChange={(value) => set({ y: value })}
+        />
+        <NumberField
+          label="Breite"
+          unit="mm"
+          min={3}
+          value={common(items.map((item) => item.width))}
+          disabled={locked}
+          onChange={(value) => set({ width: value })}
+        />
+        <NumberField
+          label="Höhe"
+          unit="mm"
+          min={3}
+          value={common(items.map((item) => item.height))}
+          disabled={locked}
+          onChange={(value) => set({ height: value })}
+        />
+        <NumberField
+          label="Drehung"
+          unit="°"
+          step={1}
+          value={common(items.map((item) => item.rotation))}
+          disabled={locked || !items.every((item) => isRotatable(item))}
+          onChange={(value) =>
+            applyRects(
+              items.map((item) => ({ id: item.id, rotation: value })),
+              'Drehen',
+            )
+          }
+        />
+      </div>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={items.every((item) => item.locked)}
+          onChange={() => toggleLockSelection()}
+        />
+        <span>Gesperrt</span>
+      </label>
+      {!locked && single ? (
+        <>
+          <h3 className="tab-heading">Lerngruppe</h3>
+          <LevelSection items={[single]} />
+          <BoardSection items={[single]} />
+        </>
+      ) : null}
+    </>
   );
 }
 
@@ -141,12 +221,7 @@ function TypeProperties({ items }: { items: Item[] }) {
     case 'text':
     case 'bubble': {
       const texts = items.filter((item) => item.type === 'text' || item.type === 'bubble');
-      return (
-        <>
-          <TextProperties items={texts} />
-          <EffectsSection items={texts} />
-        </>
-      );
+      return <TextProperties items={texts} />;
     }
     case 'wordSearch': {
       const puzzles = items.filter((item) => item.type === 'wordSearch');

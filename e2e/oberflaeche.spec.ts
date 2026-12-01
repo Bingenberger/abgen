@@ -5,7 +5,6 @@ import {
   insertField,
   insertTool,
   setShape,
-  settings,
   openDocumentWithItems,
   openNewDocument,
   PX_PER_MM,
@@ -13,6 +12,7 @@ import {
   signInWithDocument,
   testDocument,
   uploadTestImage,
+  settingsTab,
 } from './helpers.js';
 
 /** Neue Oberfläche: Federmäppchen, Karte am Feld, Farbwelt Pastell-Bunt. */
@@ -217,6 +217,7 @@ test.describe('Alle Einstellungen', () => {
     await page.locator('.item').first().click();
     await expect(drawer).toBeHidden();
     await page.getByRole('button', { name: 'Alle Einstellungen …' }).click();
+    await drawer.getByRole('tab', { name: 'Lage' }).click();
     await expect(drawer.getByLabel('X in mm')).toBeVisible();
     await page.locator('.item').nth(1).click();
     await expect(drawer).toBeVisible();
@@ -671,7 +672,7 @@ test.describe('Lerngruppen im Editor', () => {
     await openDocumentWithItems(page, 2);
     const forItem = async (index: number) => {
       await page.locator('.item').nth(index).click();
-      return (await settings(page)).getByRole('group', { name: 'Erscheint für' });
+      return (await settingsTab(page, 'Lage')).getByRole('group', { name: 'Erscheint für' });
     };
     const first = await forItem(0);
     await expect(first.getByRole('button', { name: 'allen Blättern' })).toHaveAttribute(
@@ -796,5 +797,63 @@ test.describe('Seiten-Panel mit Reitern', () => {
     await expect(
       page.getByRole('dialog', { name: 'Seiteneinrichtung' }).getByLabel(/Oben/),
     ).toHaveValue('20');
+  });
+});
+
+test.describe('Alle Einstellungen mit Reitern', () => {
+  async function textWith(page: Page, text: string) {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type(text);
+    await page.keyboard.press('Escape');
+    await page.locator('.item-text').first().click();
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await signInWithDocument(page);
+  });
+
+  test('Text: Silbenfarben als Schalter, nicht unter Effekte', async ({ page }) => {
+    await textWith(page, 'Ameise');
+    const panel = await settingsTab(page, 'Text');
+    await panel.getByRole('switch', { name: 'Silbenfarben' }).click();
+    await expect(page.locator('.item-text span[style*="color"]')).toHaveCount(3);
+    await panel.getByRole('tab', { name: 'Effekte' }).click();
+    await expect(panel.getByRole('button', { name: 'Silbenfarben', exact: true })).toHaveCount(0);
+  });
+
+  test('Text: Fett für das ganze Feld', async ({ page }) => {
+    await textWith(page, 'Haus');
+    const panel = await settingsTab(page, 'Text');
+    const bold = panel.getByRole('button', { name: 'Fett (ganzer Text)' });
+    await bold.click();
+    await expect(bold).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.item-text strong')).toHaveText('Haus');
+  });
+
+  test('Effekte: Kachel fügt hinzu, aktiver Effekt mit Einstellungen und Reihenfolge', async ({
+    page,
+  }) => {
+    await textWith(page, 'Die Oma backt Kuchen');
+    const panel = await settingsTab(page, 'Effekte');
+    await panel.getByRole('button', { name: 'Lückentext', exact: true }).click();
+    await expect(panel.getByLabel('Was fehlt?')).toBeVisible();
+    await panel.getByRole('button', { name: 'Rückwärts', exact: true }).click();
+    await panel.getByRole('button', { name: 'Rückwärts', exact: true }).click();
+    const active = panel.locator('.effect-list > li');
+    await expect(active).toHaveCount(3);
+    await expect(active.nth(0)).toHaveAttribute('data-effect', 'cloze');
+    await panel.getByRole('button', { name: 'Rückwärts nach oben' }).first().click();
+    await expect(active.nth(0)).toHaveAttribute('data-effect', 'reverse');
+    await expect(panel.getByRole('button', { name: 'Lückentext', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  test('andere Felder: Reiter Feld und Lage', async ({ page }) => {
+    await insertField(page);
+    const panel = await settingsTab(page, 'Feld');
+    await expect(panel.getByRole('tab')).toHaveText(['Feld', 'Lage']);
   });
 });

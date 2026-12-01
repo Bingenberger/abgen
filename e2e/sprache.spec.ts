@@ -28,11 +28,25 @@ async function insertText(page: Page, text: string) {
   await page.keyboard.press('Escape');
   // Nach dem Schreiben das Feld wieder auswählen, damit das Panel es zeigt.
   await page.locator('.item-text').first().click();
-  await expect(page.locator('.properties')).toContainText('Text-Effekte');
+  await expect(page.locator('.properties').getByRole('tab', { name: 'Effekte' })).toBeVisible();
 }
 
+const READING_AIDS = ['Silbenfarben', 'Silbenbögen', 'Vokalpunkte'];
+
+/** Reiter in „Alle Einstellungen“ wählen. */
+async function tab(page: Page, name: string) {
+  await page.locator('.properties').getByRole('tab', { name, exact: true }).click();
+}
+
+/** Lesehilfen sind Schalter im Reiter „Text“, Effekte Kacheln im Reiter „Effekte“. */
 async function addEffect(page: Page, label: string) {
-  await page.locator('.properties').getByLabel('Effekt hinzufügen').selectOption({ label });
+  if (READING_AIDS.includes(label)) {
+    await tab(page, 'Text');
+    await page.locator('.properties').getByRole('switch', { name: label }).click();
+    return;
+  }
+  await tab(page, 'Effekte');
+  await page.locator('.properties').getByRole('button', { name: label, exact: true }).click();
 }
 
 test.describe('5.1 Silben', () => {
@@ -96,15 +110,14 @@ test.describe('5.2 Text-Effekte', () => {
     await expect(page.locator('.item-text .ab-vowel-dot').first()).toBeVisible();
 
     // Der Quelltext bleibt erhalten: Effekt entfernen stellt alles wieder her.
+    await tab(page, 'Effekte');
     await page
       .locator('.properties')
       .getByRole('button', { name: 'Groß-/Kleinschreibung entfernen' })
       .click();
     await expect(page.locator('.item-text')).toContainText('Die Oma backt Kuchen');
-    await page
-      .locator('.properties')
-      .getByRole('button', { name: 'Vokalpunkte entfernen' })
-      .click();
+    await tab(page, 'Text');
+    await page.locator('.properties').getByRole('switch', { name: 'Vokalpunkte' }).click();
     await expect(page.locator('.item-text .ab-vowel-dot')).toHaveCount(0);
   });
 

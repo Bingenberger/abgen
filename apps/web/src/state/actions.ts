@@ -6,6 +6,7 @@ import {
   type Item,
   type PMDoc,
   type WorksheetDocument,
+  type Mark,
 } from '@abgen/model';
 import {
   alignItems,
@@ -30,6 +31,7 @@ import { useViewStore } from './viewStore.js';
 import { baselineOffsetFor } from '../text/baseline.js';
 import { assignRect, itemRect, ridersOf } from './items.js';
 import { regenerateTask } from './taskActions.js';
+import { withMarkEverywhere } from '../text/wholeText.js';
 import {
   createItemOfType,
   TOOL_DEFAULTS,
@@ -831,4 +833,16 @@ export function selectionBounds(
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
+}
+
+/** Auszeichnung (fett, kursiv, Farbe …) für den ganzen Text der Felder setzen oder entfernen. */
+export function setWholeTextMark(ids: readonly string[], mark: Mark, on: boolean): void {
+  editor().apply('Text auszeichnen', (draft) => {
+    for (const page of draft.pages)
+      for (const item of page.items) {
+        if (!ids.includes(item.id) || item.locked) continue;
+        if (item.type === 'text' || item.type === 'bubble')
+          item.content = withMarkEverywhere(item.content, mark, on) as typeof item.content;
+      }
+  });
 }

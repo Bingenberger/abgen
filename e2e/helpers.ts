@@ -67,6 +67,13 @@ export async function clickPaletteTile(page: Page, label: string): Promise<void>
   await tray.getByRole('button', { name: label, exact: true }).first().click();
 }
 
+/** „Alle Einstellungen“ öffnen und einen Reiter wählen (z. B. „Lage“). */
+export async function settingsTab(page: Page, tab: string): Promise<Locator> {
+  const panel = await settings(page);
+  await panel.getByRole('tab', { name: tab, exact: true }).click();
+  return panel;
+}
+
 /** „Alle Einstellungen“ öffnen (falls zu) und die Eigenschaften zurückgeben. */
 export async function settings(page: Page): Promise<Locator> {
   const panel = page.locator('.properties');
@@ -181,7 +188,31 @@ export async function insertField(page: Page): Promise<void> {
 }
 
 /** Lage und Größe der Auswahl aus dem Eigenschaften-Panel lesen (mm). */
+/**
+ * In „Alle Einstellungen“ kurz auf einen Reiter wechseln, etwas tun und danach
+ * auf den vorherigen Reiter zurückkehren (Lage liegt in einem eigenen Reiter).
+ */
+export async function withSettingsTab<T>(
+  page: Page,
+  tab: string,
+  action: () => Promise<T>,
+): Promise<T> {
+  const panel = page.locator('.properties');
+  const target = panel.getByRole('tab', { name: tab, exact: true });
+  if (!(await target.count())) return action();
+  const previous = await panel.locator('[role="tab"][aria-selected="true"]').textContent();
+  if (previous !== tab) await target.click();
+  const result = await action();
+  if (previous && previous !== tab && (await panel.getByRole('tab', { name: previous }).count()))
+    await panel.getByRole('tab', { name: previous, exact: true }).click();
+  return result;
+}
+
 export async function readShape(page: Page) {
+  return withSettingsTab(page, 'Lage', () => readShapeHere(page));
+}
+
+async function readShapeHere(page: Page) {
   // Die Maße stehen im Eigenschaften-Panel; Dialoge haben gleich benannte Felder.
   const value = async (label: string) =>
     Number.parseFloat(
@@ -198,9 +229,11 @@ export async function readShape(page: Page) {
 }
 
 export async function setShape(page: Page, label: string, mm: number): Promise<void> {
-  const field = page.locator('.properties').getByLabel(`${label} in mm`, { exact: true });
-  await field.fill(String(mm).replace('.', ','));
-  await field.blur();
+  await withSettingsTab(page, 'Lage', async () => {
+    const field = page.locator('.properties').getByLabel(`${label} in mm`, { exact: true });
+    await field.fill(String(mm).replace('.', ','));
+    await field.blur();
+  });
 }
 
 /** Ein Feld am Mittelpunkt greifen und um (dx, dy) mm ziehen. */
@@ -303,16 +336,18 @@ export async function expectValue(
   { tolerance = 0 }: { tolerance?: number } = {},
 ): Promise<void> {
   const unit = label === 'Drehung' ? '°' : 'mm';
-  const field = page.locator('.properties').getByLabel(`${label} in ${unit}`, { exact: true });
-  if (tolerance === 0) {
-    await expect(field).toHaveValue(String(Math.round(value * 10) / 10).replace('.', ','));
-    return;
-  }
-  await expect
-    .poll(async () => Math.abs(Number((await field.inputValue()).replace(',', '.')) - value), {
-      message: `${label} ≈ ${value} ${unit} (± ${tolerance})`,
-    })
-    .toBeLessThanOrEqual(tolerance);
+  await withSettingsTab(page, 'Lage', async () => {
+    const field = page.locator('.properties').getByLabel(`${label} in ${unit}`, { exact: true });
+    if (tolerance === 0) {
+      await expect(field).toHaveValue(String(Math.round(value * 10) / 10).replace('.', ','));
+      return;
+    }
+    await expect
+      .poll(async () => Math.abs(Number((await field.inputValue()).replace(',', '.')) - value), {
+        message: `${label} ≈ ${value} ${unit} (± ${tolerance})`,
+      })
+      .toBeLessThanOrEqual(tolerance);
+  });
 }
 
 /**
@@ -483,4 +518,11 @@ export async function chooseProperty(
   const choices = scope.getByRole('radiogroup', { name: label, exact: true });
   if (await choices.count()) await choices.locator(`[data-choice-value="${value}"]`).click();
   else await scope.getByLabel(label, { exact: true }).selectOption(value);
+}
+
+/** „Gesperrt“ in „Alle Einstellungen“ (Reiter „Lage“) umschalten. */
+export async function toggleLocked(page: Page): Promise<void> {
+  await withSettingsTab(page, 'Lage', () =>
+    page.locator('.properties').getByText('Gesperrt', { exact: true }).click(),
+  );
 }

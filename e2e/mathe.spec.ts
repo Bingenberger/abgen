@@ -1,4 +1,4 @@
-import { chooseProperty, runCommand } from './helpers.js';
+import { chooseProperty, runCommand, setShape } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import { insertFromToolbar, openPrintView, signInWithDocument } from './helpers.js';
 
@@ -161,8 +161,7 @@ test.describe('6.2/6.3 Lösungen und Selbstkontrolle', () => {
   test('gibt allen Lösungen einer Seite dieselbe Breite', async ({ page }) => {
     await insertFromToolbar(page, 'Textlösung');
     await page.locator('.properties').getByLabel('Lösung').fill('Maus');
-    await page.locator('.properties').getByLabel('Breite in mm').fill('60');
-    await page.locator('.properties').getByLabel('Breite in mm').blur();
+    await setShape(page, 'Breite', 60);
 
     await page.locator('.sheet.is-active').click({ position: { x: 100, y: 200 } });
     await insertFromToolbar(page, 'Textlösung');

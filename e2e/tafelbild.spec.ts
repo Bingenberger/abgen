@@ -6,6 +6,7 @@ import {
   signInWithDocument,
   testDocument,
   runCommand,
+  settingsTab,
 } from './helpers.js';
 
 /** Tafelbild (Phase 7.6): ein Blatt an der Tafel zeigen und besprechen. */
@@ -78,6 +79,7 @@ test.describe('7.6 Tafelbild', () => {
   test('verschiebt bewegliche Felder und deckt getippte auf', async ({ page }) => {
     await signInWithDocument(page);
     await insertFromToolbar(page, 'Text');
+    await settingsTab(page, 'Lage');
     await page.locator('.properties').getByText('Beweglich').click();
     await page.locator('.properties').getByText('Beim Start sichtbar').click();
     await page.keyboard.press('Control+s');

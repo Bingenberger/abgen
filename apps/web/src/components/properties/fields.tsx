@@ -1,3 +1,12 @@
+import type { ReactElement } from 'react';
+import {
+  TextAlignCenterIcon,
+  TextAlignJustifyIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+} from '@phosphor-icons/react';
+import { allTextHas, textColor } from '../../text/wholeText.js';
+import { setWholeTextMark } from '../../state/actions.js';
 import { useState } from 'react';
 import type {
   BubbleItem,
@@ -41,16 +50,21 @@ import { SHAPE_KINDS, GRID_DISPLAYS } from '../choices/catalog.js';
 import { useImageEditStore } from '../../state/imageEditStore.js';
 
 /** Schrift und Größe eines Feldes. */
-function FontFields({ items }: { items: Item[] }) {
+function FontFields({ items, always = false }: { items: Item[]; always?: boolean }) {
   const set = propertySetter(items);
-  const withFont = items.filter((item) => 'font' in item || 'fontSize' in item);
-  if (withFont.length === 0) return null;
+  // Textfelder haben immer eine Schrift, auch wenn noch keine eigene gesetzt ist.
+  const withFont = always ? items : items.filter((item) => 'font' in item || 'fontSize' in item);
   const family = common(
     withFont.map((item) => ('font' in item && item.font ? item.font.family : null)),
   );
+  // Ohne eigene Größe gilt die Dokumentschriftgröße – die zeigen wir an.
+  const fallback = useEditorStore((state) => state.document.styles.defaultFontSize);
   const size = common(
-    withFont.map((item) => ('fontSize' in item ? (item.fontSize ?? null) : null)),
+    withFont.map((item) =>
+      'fontSize' in item ? (item.fontSize ?? fallback) : always ? fallback : null,
+    ),
   );
+  if (withFont.length === 0) return null;
   return (
     <>
       <Select
@@ -74,6 +88,94 @@ function FontFields({ items }: { items: Item[] }) {
   );
 }
 
+/** Farben für den ganzen Text (wie in der Textleiste). */
+const TEXT_COLORS = ['#1a1a1a', '#c0392b', '#1f5fbf', '#2b9e63', '#8e44ad', '#e0a500'];
+
+const ALIGN_OPTIONS: { value: TextItem['align']; label: string; icon: ReactElement }[] = [
+  { value: 'left', label: 'links', icon: <TextAlignLeftIcon size={18} /> },
+  { value: 'center', label: 'zentriert', icon: <TextAlignCenterIcon size={18} /> },
+  { value: 'right', label: 'rechts', icon: <TextAlignRightIcon size={18} /> },
+  { value: 'justify', label: 'Blocksatz', icon: <TextAlignJustifyIcon size={18} /> },
+];
+
+/** Schrift kompakt: Schrift, Größe, Fett/Kursiv/Unterstrichen, Ausrichtung, Farbe. */
+function TextFormatting({ items }: { items: (TextItem | BubbleItem)[] }) {
+  const set = propertySetter(items);
+  const ids = items.map((item) => item.id);
+  const has = (type: 'bold' | 'italic' | 'underline') =>
+    items.every((item) => allTextHas(item.content, type));
+  const align = common(items.map((item) => item.align ?? 'left'));
+  const colors = new Set(items.map((item) => textColor(item.content)));
+  const color = colors.size === 1 ? [...colors][0]! : null;
+  const toggle = (type: 'bold' | 'italic' | 'underline', label: string, glyph: ReactElement) => (
+    <button
+      type="button"
+      className="format-toggle"
+      aria-pressed={has(type)}
+      aria-label={`${label} (ganzer Text)`}
+      title={`${label} (ganzer Text)`}
+      onClick={() => setWholeTextMark(ids, { type }, !has(type))}
+    >
+      {glyph}
+    </button>
+  );
+
+  return (
+    <div className="text-formatting">
+      <div className="font-row">
+        <FontFields items={items} always />
+      </div>
+      <div className="format-row">
+        {toggle('bold', 'Fett', <strong>F</strong>)}
+        {toggle('italic', 'Kursiv', <em>K</em>)}
+        {toggle('underline', 'Unterstrichen', <u>U</u>)}
+        <div className="format-group" role="radiogroup" aria-label="Ausrichtung">
+          {ALIGN_OPTIONS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              className="format-toggle"
+              data-choice-value={option.value}
+              aria-checked={align === option.value}
+              aria-label={option.label}
+              title={option.label}
+              onClick={() => set('align' as never, option.value as never)}
+            >
+              {option.icon}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="format-row" role="radiogroup" aria-label="Textfarbe">
+        {TEXT_COLORS.map((entry) => (
+          <button
+            key={entry}
+            type="button"
+            role="radio"
+            className="color-swatch"
+            style={{ background: entry }}
+            data-choice-value={entry}
+            aria-checked={color === entry}
+            aria-label={`Textfarbe ${entry}`}
+            onClick={() => setWholeTextMark(ids, { type: 'color', attrs: { color: entry } }, true)}
+          />
+        ))}
+        <button
+          type="button"
+          className="format-reset"
+          onClick={() =>
+            setWholeTextMark(ids, { type: 'color', attrs: { color: '#1a1a1a' } }, false)
+          }
+        >
+          Farbe zurücksetzen
+        </button>
+      </div>
+      <p className="hint">Einzelne Wörter formatierst du beim Schreiben mit der Textleiste.</p>
+    </div>
+  );
+}
+
 /** Text und Sprechblase (Phase 2.1, 2.2). */
 export function TextProperties({ items }: { items: (TextItem | BubbleItem)[] }) {
   const set = propertySetter(items);
@@ -90,8 +192,9 @@ export function TextProperties({ items }: { items: (TextItem | BubbleItem)[] }) 
 
   return (
     <>
-      <FontFields items={items} />
+      <TextFormatting items={items} />
 
+      <h3 className="tab-heading">Abstände</h3>
       <div className="grid-two">
         <NumberField
           label="Zeilenabstand"
@@ -129,17 +232,6 @@ export function TextProperties({ items }: { items: (TextItem | BubbleItem)[] }) 
             label="Zeilennummern"
             checked={items.every((item) => item.type === 'text' && item.lineNumbers === true)}
             onChange={(value) => setTextLike('lineNumbers' as never, value as never)}
-          />
-          <Select
-            label="Ausrichtung"
-            value={common(textLike.map((item) => item.align ?? 'left'))}
-            options={[
-              { value: 'left', label: 'links' },
-              { value: 'center', label: 'zentriert' },
-              { value: 'right', label: 'rechts' },
-              { value: 'justify', label: 'Blocksatz' },
-            ]}
-            onChange={(value) => setTextLike('align', (value ?? 'left') as TextItem['align'])}
           />
           <Select
             label="Senkrecht"

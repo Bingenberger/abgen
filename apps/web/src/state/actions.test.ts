@@ -19,6 +19,7 @@ import {
   pasteClipboard,
   removeGuide,
   replaceWord,
+  setWholeTextMark,
   toggleAnchor,
 } from './actions.js';
 
@@ -195,5 +196,23 @@ describe('Seiten und Rückgängig', () => {
     useEditorStore.getState().undo();
     expect(doc().pages).toHaveLength(1);
     expect(useSelectionStore.getState().pageIndex).toBe(0);
+  });
+});
+
+describe('Ganzen Text auszeichnen', () => {
+  it('macht den ganzen Text fett und wieder normal, ein Rückgängig-Schritt je Klick', () => {
+    const text = createItemOfType('text', { x: 10, y: 10, width: 60, height: 20 });
+    if (text.type !== 'text') throw new Error('Textfeld erwartet');
+    useEditorStore.getState().apply('Vorbereiten', (draft) => {
+      draft.pages[0]!.items.push({ ...text, content: emptyRichText('Haus') });
+    });
+    setWholeTextMark([text.id], { type: 'bold' }, true);
+    const bold = items()[0]!;
+    expect(bold.type === 'text' && JSON.stringify(bold.content)).toContain('"bold"');
+    setWholeTextMark([text.id], { type: 'bold' }, false);
+    const plain = items()[0]!;
+    expect(plain.type === 'text' && JSON.stringify(plain.content)).not.toContain('"bold"');
+    useEditorStore.getState().undo();
+    expect(JSON.stringify(items()[0])).toContain('"bold"');
   });
 });

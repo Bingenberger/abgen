@@ -857,3 +857,94 @@ test.describe('Alle Einstellungen mit Reitern', () => {
     await expect(panel.getByRole('tab')).toHaveText(['Feld', 'Lage']);
   });
 });
+
+test.describe('Gutachten Runde 2', () => {
+  test('ein abgebrochenes Ziehen einer Miniatur verschiebt später nichts', async ({ page }) => {
+    await signInWithDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
+    const thumbs = page.locator('.page-thumb:not(.page-thumb-add)');
+    await expect(thumbs).toHaveCount(2);
+    await page.getByRole('button', { name: 'Seite 1', exact: true }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 2');
+    await thumbs.nth(0).dispatchEvent('dragstart');
+    await thumbs.nth(0).dispatchEvent('dragend');
+    // Später landet etwas anderes (z. B. eine Datei) auf einer Miniatur.
+    await thumbs.nth(1).dispatchEvent('drop');
+    // Ein Verschieben würde auf die verschobene Seite (2) springen.
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 2');
+  });
+
+  test('das Sternzeichen überdeckt bei schmalen Rändern nicht die Kopfzeile', async ({ page }) => {
+    await signIn(page);
+    const id = await createDocumentViaApi(
+      page,
+      testDocument([], {
+        setup: {
+          output: 'paper',
+          size: { width: 210, height: 297 },
+          orientation: 'portrait',
+          margins: { top: 10, right: 10, bottom: 10, left: 10 },
+          duplex: false,
+          lineWeight: 1,
+          solutionColor: 'solution',
+          placeValueColors: null,
+          locale: 'de-DE',
+          handDrawn: false,
+          grid: { step: 5, visible: false },
+        },
+        frames: {
+          f: {
+            id: 'f',
+            name: 'Standard',
+            header: [
+              {
+                blocks: [
+                  { kind: 'name', label: 'Name:' },
+                  { kind: 'date', label: 'Datum:' },
+                ],
+              },
+            ],
+            footer: [],
+            taskBlocks: 1,
+            pointsColumn: { enabled: false, sumInFooter: false },
+            lines: [],
+            font: { family: 'andika' },
+            fontSize: 11,
+          },
+        },
+        pages: [
+          {
+            id: 'p-1',
+            frameId: 'f',
+            guides: [],
+            items: [
+              {
+                id: 'it',
+                type: 'shape',
+                kind: 'rect',
+                x: 0,
+                y: 30,
+                width: 20,
+                height: 10,
+                rotation: 0,
+                locked: false,
+                stroke: { color: '#000000', weight: 0.3 },
+                fill: { kind: 'none' },
+                params: {},
+                differentiation: 'standard',
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    await page.goto(`/?druck=${id}&niveau=alle`);
+    const badge = (await page.getByTestId('lerngruppe').boundingBox())!;
+    const header = (await page.locator('.ab-frame').first().boundingBox())!;
+    expect(badge.y + badge.height).toBeLessThanOrEqual(header.y + 0.5);
+  });
+});

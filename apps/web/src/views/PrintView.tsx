@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { attributionTexts, type Level, type FontId, type WorksheetDocument } from '@abgen/model';
 import { variantDocument, variantLabel } from '@abgen/generators';
 import {
+  contentBox,
   isA5,
   LEVEL_MARK,
   levelsUsed,
   PageView,
   pageCss,
   PRINT_CSS,
+  sheetSize,
   twoUpPageCss,
   type RenderMode,
   type TwoUp,
@@ -139,6 +141,21 @@ function sheetsOfLevel(
 }
 
 /**
+ * Lerngruppen-Zeichen mittig im oberen Seitenrand, 6 mm vom rechten Blattrand –
+ * außerhalb des Inhaltsbereichs, damit es nie die Kopfzeile „Name / Datum“
+ * berührt (auch bei schmalen Rändern). Die Angaben sind relativ zum
+ * Inhaltsbereich, in dem das Overlay liegt.
+ */
+function levelBadgeStyle(setup: WorksheetDocument['setup'], pageIndex: number) {
+  const box = contentBox(setup, pageIndex);
+  const sheet = sheetSize(setup);
+  const badgeHeight = 4.5;
+  const top = Math.max(1, (box.y - badgeHeight) / 2) - box.y;
+  const right = 6 - (sheet.width - box.x - box.width);
+  return { top: `${top}mm`, right: `${right}mm` };
+}
+
+/**
  * Druckansicht: nur die Blätter, ohne Editor-Oberfläche. Der PDF-Dienst lädt
  * diese Seite in Chromium (Phase 4.1); sie dient auch den visuellen
  * Regressionstests.
@@ -246,7 +263,11 @@ export function PrintView({
       overlay={
         <>
           {entry.sheet.level && stars ? (
-            <p className="ab-level-badge" data-testid="lerngruppe">
+            <p
+              className="ab-level-badge"
+              data-testid="lerngruppe"
+              style={levelBadgeStyle(entry.sheet.document.setup, entry.index)}
+            >
               {LEVEL_MARK[entry.sheet.level]}
             </p>
           ) : null}

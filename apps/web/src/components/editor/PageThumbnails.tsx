@@ -7,6 +7,7 @@ import { duplicatePage, movePage } from '../../state/documentActions.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
 import { TeacherNote } from '../PagePanel.js';
+import { pagesChangedShape } from './settled.js';
 
 /** Miniaturen werden höchstens alle 500 ms neu gezeichnet: Tippen bleibt flüssig. */
 const REDRAW_MS = 500;
@@ -19,8 +20,8 @@ function useSettledDocument(): WorksheetDocument {
     const timer = window.setTimeout(() => setSettled(document_), REDRAW_MS);
     return () => window.clearTimeout(timer);
   }, [document_, settled]);
-  // Seiten hinzufügen oder löschen soll sofort sichtbar sein.
-  return settled.pages.length === document_.pages.length ? settled : document_;
+  // Seiten hinzufügen, löschen oder verschieben soll sofort sichtbar sein.
+  return pagesChangedShape(settled, document_) ? document_ : settled;
 }
 
 /** Reiter „Seiten“: Miniaturen aller Seiten mit Aktionen je Seite. */
@@ -48,6 +49,8 @@ export function PageThumbnails() {
             data-current={index === pageIndex}
             draggable
             onDragStart={() => setDragFrom(index)}
+            // Abgebrochenes Ziehen: sonst verschöbe ein späteres Ablegen (z. B. einer Datei) Seiten.
+            onDragEnd={() => setDragFrom(null)}
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();

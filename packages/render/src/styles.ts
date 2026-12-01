@@ -1220,11 +1220,9 @@ export function pageCss(setup: PageSetup, bleed = false): string {
   color: #6b7280;
 }
 
-/* Lerngruppe des Blatts: klein oben rechts im Seitenrand, unter der Variante. */
+/* Lerngruppe des Blatts: klein oben rechts im Seitenrand (Lage setzt die Druckansicht). */
 .ab-level-badge {
   position: absolute;
-  top: 8mm;
-  right: 6mm;
   margin: 0;
   font-family: system-ui, sans-serif;
   font-size: 10pt;

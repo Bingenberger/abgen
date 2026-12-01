@@ -8,6 +8,7 @@ import {
   openDocumentWithItems,
   openNewDocument,
   PX_PER_MM,
+  readShape,
   signIn,
   signInWithDocument,
   testDocument,
@@ -946,5 +947,66 @@ test.describe('Gutachten Runde 2', () => {
     const badge = (await page.getByTestId('lerngruppe').boundingBox())!;
     const header = (await page.locator('.ab-frame').first().boundingBox())!;
     expect(badge.y + badge.height).toBeLessThanOrEqual(header.y + 0.5);
+  });
+});
+
+test.describe('Bilder skalieren', () => {
+  async function openWithImage(page: Page) {
+    await signIn(page);
+    const asset = await uploadTestImage(page, 'Bild');
+    const id = await createDocumentViaApi(
+      page,
+      testDocument(
+        [
+          {
+            id: 'bild',
+            type: 'image',
+            x: 20,
+            y: 20,
+            width: 40,
+            height: 20,
+            rotation: 0,
+            locked: false,
+            assetId: asset['id'],
+            crop: { top: 0, right: 0, bottom: 0, left: 0 },
+            flip: { horizontal: false, vertical: false },
+            whiteToTransparent: false,
+            opacity: 1,
+            style: 'color',
+          },
+        ],
+        { assets: { [asset['id'] as string]: asset } },
+      ),
+    );
+    await page.evaluate((value) => localStorage.setItem('abgen.lastDocument', value), id);
+    await page.goto('/');
+    await page.locator('.item').first().click();
+  }
+
+  async function dragHandle(page: Page, handle: string, dx: number, dy: number, shift = false) {
+    const box = (await page.locator(`.handle[data-handle="${handle}"]`).boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    if (shift) await page.keyboard.down('Shift');
+    await page.mouse.down();
+    await page.mouse.move(x + dx * PX_PER_MM, y + dy * PX_PER_MM, { steps: 6 });
+    await page.mouse.up();
+    if (shift) await page.keyboard.up('Shift');
+  }
+
+  test('an der Ecke bleibt das Seitenverhältnis erhalten', async ({ page }) => {
+    await openWithImage(page);
+    await dragHandle(page, 'se', 20, 2);
+    const shape = await readShape(page);
+    expect(shape.width / shape.height).toBeCloseTo(2, 1);
+    expect(shape.width).toBeGreaterThan(50);
+  });
+
+  test('mit Umschalt lässt es sich an der Ecke verzerren', async ({ page }) => {
+    await openWithImage(page);
+    await dragHandle(page, 'se', 20, 2, true);
+    const shape = await readShape(page);
+    expect(shape.width / shape.height).not.toBeCloseTo(2, 1);
   });
 });

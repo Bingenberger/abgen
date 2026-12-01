@@ -19,7 +19,10 @@ const EXTRA_SHORTCUTS: { keys: string; description: string }[] = [
     description: 'Darin schreiben (wie Doppelklick oder Eingabetaste)',
   },
   { keys: 'Strg + V mit Text', description: 'Text aus einer anderen App als neues Textfeld' },
-  { keys: 'Umschalt beim Skalieren', description: 'Seitenverhältnis halten' },
+  {
+    keys: 'Umschalt beim Skalieren',
+    description: 'Seitenverhältnis halten (Bilder an den Ecken: frei skalieren)',
+  },
   { keys: 'Strg beim Skalieren', description: 'Symmetrisch um die Mitte skalieren' },
 ];
 

@@ -36,6 +36,7 @@ import {
   setBubbleTail,
 } from '../state/actions.js';
 import { baselineOffsetFor } from '../text/baseline.js';
+import { keepAspectWhileResizing } from './resizeAspect.js';
 import { baselineOf, itemRect, ridersOf } from '../state/items.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
@@ -447,8 +448,12 @@ export function useCanvasInteraction({
 
     if (current.kind === 'resize') {
       const raw = { x: point.x - current.start.x, y: point.y - current.start.y };
+      const types = itemsOnPage(document_, useSelectionStore.getState().pageIndex)
+        .filter((item) => current.startRects.has(item.id))
+        .map((item) => item.type);
+      const keepAspect = keepAspectWhileResizing(types, current.handle, event.shiftKey);
       const next = applyResize(current.startRect, current.handle, raw, current.rotation, {
-        keepAspect: event.shiftKey,
+        keepAspect,
         fromCenter: event.ctrlKey || event.metaKey,
       });
       const snap = snapResize({
@@ -467,7 +472,7 @@ export function useCanvasInteraction({
           y: raw.y + (current.handle.includes('n') ? -snap.delta.y : snap.delta.y),
         },
         current.rotation,
-        { keepAspect: event.shiftKey, fromCenter: event.ctrlKey || event.metaKey },
+        { keepAspect, fromCenter: event.ctrlKey || event.metaKey },
       );
       applyRects(
         scaleWithin(current.startRect, snapped, current.startRects),

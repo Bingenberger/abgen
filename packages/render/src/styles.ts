@@ -775,6 +775,12 @@ export const FIELD_CSS = `
   line-height: 1;
 }
 
+/* Beidseitig: unter dem Vorwärtspfeil der Rückwärtspfeil, etwas kleiner gesetzt. */
+.ab-chain-twoway .ab-chain-arrow {
+  font-size: 0.7em;
+  line-height: 1;
+}
+
 .ab-table {
   border-collapse: collapse;
 }

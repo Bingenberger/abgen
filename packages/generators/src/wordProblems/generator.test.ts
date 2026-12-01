@@ -222,6 +222,16 @@ describe('Eigene Texte prüfen', () => {
     expect(errors({ ...base, calcs: ['{=}'] }).map((w) => w.path)).toEqual(['custom.calcs.0']);
   });
 
+  it('meldet keine Folgefehler hinter einer kaputten Rechnung', () => {
+    expect(
+      errors({
+        ...base,
+        calcs: ['{a} +', '{b} - {=1}'],
+        vars: { b: { format: 'euro' } },
+      }).map((w) => w.path),
+    ).toEqual(['custom.calcs.0']);
+  });
+
   it('meldet unbekannte Platzhalter in den Texten', () => {
     expect(errors({ ...base, text: 'Ali hat {g}.' }).map((w) => w.path)).toEqual(['custom.text']);
     expect(errors({ ...base, answer: 'Ali hat {=3}.' }).map((w) => w.path)).toEqual([

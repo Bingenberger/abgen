@@ -22,6 +22,7 @@ import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
 import { distractorFor, equalSolutionWidth, linkedAnswers } from './solutions.js';
 import { qrMatrix } from './media.js';
 import { asciiMathToMathML } from './chart.js';
+import { inverseOperator } from './math.js';
 
 const doc = createDocument({ seed: 1, now: new Date(0) });
 
@@ -970,6 +971,35 @@ describe('Mathematikfelder (6.1)', () => {
       ]),
     );
     expect(chain).toContain('+2');
+  });
+
+  it('zeichnet beim beidseitigen Pfeilbild die Umkehraufgabe', () => {
+    expect(inverseOperator('+3')).toBe('−3');
+    expect(inverseOperator('−3')).toBe('+3');
+    expect(inverseOperator('·4')).toBe(':4');
+    expect(inverseOperator(':4')).toBe('·4');
+    const cells = [
+      { slot: 'n0', value: 4, role: 'given' },
+      { slot: 'op0', value: '+3', role: 'given' },
+      { slot: 'n1', value: 7, role: 'solution' },
+    ];
+    const both = markup(
+      task('arrowChain', [...cells, { slot: 'direction', value: 'both', role: 'given' }]),
+    );
+    expect(both).toContain('←');
+    expect(both).toContain('−3');
+    expect(markup(task('arrowChain', cells))).not.toContain('←');
+    // Gesuchte Operatoren bleiben auch rückwärts leer.
+    const hidden = markup(
+      task('arrowChain', [
+        { slot: 'n0', value: 4, role: 'given' },
+        { slot: 'op0', value: '+3', role: 'solution' },
+        { slot: 'n1', value: 7, role: 'given' },
+        { slot: 'direction', value: 'both', role: 'given' },
+      ]),
+    );
+    expect(hidden).toContain('←');
+    expect(hidden).not.toContain('−3');
   });
 
   it('zeichnet die Rechentabelle', () => {

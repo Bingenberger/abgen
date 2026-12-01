@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { insertExercise, settingsTab, signInWithDocument } from './helpers.js';
+import { fieldOverflow, insertExercise, settingsTab, signInWithDocument } from './helpers.js';
 
 /** Fehlende Bausteine: Textaufgabe, Pfeilbild beidseitig, Bild als Lösung. */
 
@@ -11,7 +11,10 @@ test.describe('Textaufgabe', () => {
     await insertExercise(page, 'wordProblem');
     const field = page.locator('.item-task .ab-wordproblem');
     await expect(field).toBeVisible();
-    await expect(field.locator('.ab-wordproblem-label')).toHaveText(['F:', 'R:', 'A:']);
+    const labels = field.locator('.ab-wordproblem-label');
+    await expect(labels.first()).toHaveText('F:');
+    await expect(labels.nth(1)).toHaveText('R:');
+    await expect(labels.last()).toHaveText('A:');
     await expect(field.locator('.ab-wordproblem-grid')).toHaveCount(1);
     const text = await field.locator('.ab-wordproblem-text').innerText();
     expect(text).not.toContain('{');
@@ -25,6 +28,7 @@ test.describe('Textaufgabe', () => {
     await signInWithDocument(page);
     await insertExercise(page, 'wordProblem');
     const panel = await settingsTab(page, 'Feld');
+    await panel.getByRole('combobox', { name: 'Vorlage' }).selectOption('sach-murmeln');
     await panel.getByRole('button', { name: 'Text bearbeiten' }).click();
     const textBox = panel.getByRole('textbox', { name: 'Text', exact: true });
     await textBox.fill('Ali hat {a} Murmeln.');
@@ -50,4 +54,17 @@ test.describe('Textaufgabe', () => {
     await expect(field.locator('.ab-wordproblem-drawing')).toHaveCount(1);
     await expect(field.locator('.ab-wordproblem-grid')).toHaveCount(0);
   });
+});
+
+test('Pfeilbild beidseitig: Rückwärtspfeile mit Umkehraufgabe, alles im Feld', async ({ page }) => {
+  await signInWithDocument(page);
+  await insertExercise(page, 'arrowChain');
+  const field = page.locator('.item-task .ab-chain');
+  await expect(field).toBeVisible();
+  await expect(field).not.toContainText('←');
+  const panel = await settingsTab(page, 'Feld');
+  await panel.getByRole('checkbox', { name: 'Beidseitig' }).check();
+  await expect(field.locator('.ab-chain-back')).toHaveCount(3);
+  await expect(field).toContainText('←');
+  expect(await fieldOverflow(page)).toEqual([]);
 });

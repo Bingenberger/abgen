@@ -231,13 +231,14 @@ export function checkTemplate(template: WordProblemTemplate, prefix = 'custom'):
   const varFormats: Record<string, ValueFormat> = Object.fromEntries(
     plans.map((name) => [name, template.vars[name]?.format ?? 'number']),
   );
-  const resultFormats: ValueFormat[] = [];
+  // Format je Schritt; `null` = Schritt fehlerhaft, dahinter keine Folgefehler melden.
+  const resultFormats: (ValueFormat | null)[] = [];
   template.calcs.forEach((source, index) => {
     const path = `${prefix}.calcs.${index}`;
     try {
       const expr = parseExpression(source);
-      for (const ref of refsOf(expr)) {
-        const step = ref === 'last' ? index : ref;
+      const steps = refsOf(expr).map((ref) => (ref === 'last' ? index : ref));
+      for (const step of steps) {
         if (step < 1 || step > index) {
           throw new ExpressionError(
             index === 0
@@ -247,11 +248,21 @@ export function checkTemplate(template: WordProblemTemplate, prefix = 'custom'):
           );
         }
       }
-      resultFormats.push(formatOf(expr, varFormats, resultFormats));
+      if (steps.some((step) => resultFormats[step - 1] === null)) {
+        resultFormats.push(null);
+        return;
+      }
+      resultFormats.push(
+        formatOf(
+          expr,
+          varFormats,
+          resultFormats.map((format) => format ?? 'number'),
+        ),
+      );
     } catch (error) {
       if (!(error instanceof ExpressionError)) throw error;
       warnings.push(warn(path, `Rechnung ${index + 1}: ${error.message}`, 'error'));
-      resultFormats.push('number');
+      resultFormats.push(null);
     }
   });
   return warnings;

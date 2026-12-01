@@ -96,6 +96,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Ankreuzen',
       'Zuordnen',
       'Textlösung',
+      'Bild als Lösung',
       'Selbstkontrolle',
       'Nummer',
     ]);

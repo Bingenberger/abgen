@@ -49,7 +49,7 @@ export const TOOL_DEFAULTS: Record<ToolType, ToolDefaults> = {
   wordSearch: { size: { width: 90, height: 100 } },
   letterCloud: { size: { width: 80, height: 50 } },
   solutionText: { size: { width: 40, height: 10 } },
-  solutionImage: { size: { width: 30, height: 30 } },
+  solutionImage: { size: { width: 80, height: 40 } },
   selfCheck: { size: { width: 120, height: 25 } },
   qr: { size: { width: 25, height: 25 } },
   chart: { size: { width: 90, height: 60 } },

@@ -52,4 +52,7 @@ describe('Bild als Lösung: Mischung', () => {
     expect(solutionImageItemSchema.parse(base).reseed).toBeUndefined();
     expect(solutionImageItemSchema.parse({ ...base, reseed: 2 }).reseed).toBe(2);
   });
+  it('darf frisch eingefügt noch ohne Bild sein', () => {
+    expect(solutionImageItemSchema.safeParse({ ...base, correctAssetId: '' }).success).toBe(true);
+  });
 });

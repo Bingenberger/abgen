@@ -6,6 +6,7 @@ import { useViewStore } from './viewStore.js';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import {
+  addAssets,
   addGuide,
   addPage,
   applyRects,
@@ -231,5 +232,23 @@ describe('Übungen einfügen', () => {
       expect(item.x + item.width, kind).toBeLessThanOrEqual(box.width + 0.01);
       expect(item.x, kind).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe('Bilder ohne Feld ablegen', () => {
+  it('legt Bilder in einem Schritt im Dokument ab', () => {
+    const asset = {
+      id: 'as-neu',
+      kind: 'image' as const,
+      mime: 'image/png',
+      hash: 'b'.repeat(64),
+      meta: { name: 'Neu', tags: [] },
+      license: { spdx: 'CC0-1.0', attributionRequired: false },
+    };
+    addAssets([asset]);
+    expect(doc().assets['as-neu']?.meta.name).toBe('Neu');
+    expect(items()).toHaveLength(0);
+    useEditorStore.getState().undo();
+    expect(doc().assets['as-neu']).toBeUndefined();
   });
 });

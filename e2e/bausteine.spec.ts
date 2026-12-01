@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { fieldOverflow, insertExercise, settingsTab, signInWithDocument } from './helpers.js';
+import {
+  clickPaletteTile,
+  fieldOverflow,
+  insertExercise,
+  settingsTab,
+  signInWithDocument,
+  TEST_PNG,
+} from './helpers.js';
 
 /** Fehlende Bausteine: Textaufgabe, Pfeilbild beidseitig, Bild als Lösung. */
 
@@ -67,4 +74,31 @@ test('Pfeilbild beidseitig: Rückwärtspfeile mit Umkehraufgabe, alles im Feld',
   await expect(field.locator('.ab-chain-back')).toHaveCount(3);
   await expect(field).toContainText('←');
   expect(await fieldOverflow(page)).toEqual([]);
+});
+
+test('Bild als Lösung: Kachel einfügen, Bild holen, richtiges Bild steht im Feld', async ({
+  page,
+}) => {
+  await signInWithDocument(page);
+  await clickPaletteTile(page, 'Bild als Lösung');
+  const field = page.locator('.item .ab-solution-image');
+  await expect(field).toBeVisible();
+  await expect(field.locator('.ab-editor-hint')).toContainText('Bild wählen');
+
+  const panel = await settingsTab(page, 'Feld');
+  await panel.getByRole('button', { name: 'Bild holen …' }).click();
+  const upload = page.getByRole('dialog', { name: 'Bild einfügen' });
+  await upload
+    .getByLabel('Bilddatei (PNG, JPG, SVG, WebP)')
+    .setInputFiles({ name: 'test.png', mimeType: 'image/png', buffer: TEST_PNG });
+  await upload.getByLabel('Name', { exact: true }).fill('Apfel');
+  await upload.getByLabel(/^Urheber/).fill('Testlehrkraft');
+  await upload.getByRole('button', { name: 'Einfügen' }).click();
+
+  await expect(panel.getByRole('button', { name: 'Richtig: Apfel' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(field.locator('img')).toHaveCount(1);
+  await expect(page.locator('.item-image')).toHaveCount(0);
 });

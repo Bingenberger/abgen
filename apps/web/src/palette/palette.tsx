@@ -145,6 +145,12 @@ export const TOOLS: readonly Tool[] = [
     icon: <TextUnderlineIcon />,
   },
   {
+    type: 'solutionImage',
+    label: 'Bild als Lösung',
+    hint: 'Richtiges Bild ankreuzen oder zeichnen',
+    icon: <ImagesIcon />,
+  },
+  {
     type: 'selfCheck',
     label: 'Selbstkontrolle',
     hint: 'Lösungen mit Ablenkern zum Abhaken',
@@ -188,7 +194,15 @@ const COMMAND_OF: Partial<Record<ToolType, string>> = {
 const THEME_TYPES: Record<Exclude<InsertThemeId, 'bilder'>, ToolType[]> = {
   schreiben: ['text', 'bubble', 'linedText', 'grid', 'formula'],
   // Üben wird aus UEBEN_TOPICS aufgebaut; hier nur für themeOf().
-  ueben: ['task', 'wordSearch', 'letterCloud', 'solutionText', 'selfCheck', 'numbering'],
+  ueben: [
+    'task',
+    'wordSearch',
+    'letterCloud',
+    'solutionText',
+    'solutionImage',
+    'selfCheck',
+    'numbering',
+  ],
   gestalten: ['shape', 'table', 'chart', 'pictogram', 'qr'],
 };
 
@@ -315,7 +329,15 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
   [
     'pruefen',
     'Lösen & Prüfen',
-    ['trueFalse', 'multipleChoice', 'matching', 'solutionText', 'selfCheck', 'numbering'],
+    [
+      'trueFalse',
+      'multipleChoice',
+      'matching',
+      'solutionText',
+      'solutionImage',
+      'selfCheck',
+      'numbering',
+    ],
   ],
 ];
 
@@ -357,7 +379,7 @@ export function entriesFor(theme: InsertThemeId): PaletteEntry[] {
 
 /** Thema, in dem ein Feldtyp steht (Bild → Bilder). */
 export function themeOf(type: string): InsertThemeId | null {
-  if (type === 'image' || type === 'solutionImage') return 'bilder';
+  if (type === 'image') return 'bilder';
   for (const [theme, types] of Object.entries(THEME_TYPES))
     if ((types as string[]).includes(type)) return theme as InsertThemeId;
   return null;

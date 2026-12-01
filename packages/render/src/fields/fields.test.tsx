@@ -1616,3 +1616,80 @@ describe('Textaufgabe', () => {
     expect(distractorFor('2,5', 1)).not.toBe('2,5');
   });
 });
+
+describe('Bild als Lösung', () => {
+  const asset = (id: string, name: string) => ({
+    id,
+    kind: 'image' as const,
+    mime: 'image/png',
+    hash: 'a'.repeat(64),
+    meta: { name, tags: [] },
+    license: { spdx: 'CC0-1.0', attributionRequired: false },
+  });
+  const withImages: WorksheetDocument = {
+    ...doc,
+    assets: {
+      'as-r': asset('as-r', 'Richtig'),
+      'as-f1': asset('as-f1', 'Falsch1'),
+      'as-f2': asset('as-f2', 'Falsch2'),
+    },
+  };
+  const item = (overrides: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      width: 80,
+      height: 40,
+      type: 'solutionImage',
+      correctAssetId: 'as-r',
+      distractorAssetIds: ['as-f1', 'as-f2'],
+      ...overrides,
+    }) as Item;
+  const render = (entry: Item, mode: RenderMode = 'print') =>
+    renderToStaticMarkup(
+      <FieldContent
+        item={entry}
+        context={{ ...context(mode, withImages), assetUrl: (id) => `/assets/${id}.png` }}
+      />,
+    );
+  const order = (html: string) => [...html.matchAll(/alt="(\w+)"/gu)].map((match) => match[1]);
+
+  it('zeigt alle Bilder mit Ankreuzkästchen, ohne Kreuz im Druck', () => {
+    const html = render(item());
+    expect(order(html)).toHaveLength(3);
+    expect(html.match(/ab-solution-image-box/gu)).toHaveLength(3);
+    expect(html).not.toContain('is-correct');
+  });
+
+  it('kreuzt auf dem Lösungsblatt genau das richtige Bild an', () => {
+    const html = render(item(), 'solution');
+    expect(html.match(/is-correct/gu)).toHaveLength(1);
+  });
+
+  it('mischt fest je Feld und neu beim Würfeln', () => {
+    expect(order(render(item()))).toEqual(order(render(item())));
+    const orders = new Set(
+      [0, 1, 2, 3, 4, 5].map((reseed) => order(render(item({ reseed }))).join(',')),
+    );
+    expect(orders.size).toBeGreaterThan(1);
+  });
+
+  it('überspringt fehlende Bilder', () => {
+    expect(order(render(item({ distractorAssetIds: ['as-f1', 'fehlt'] })))).toHaveLength(2);
+  });
+
+  it('bleibt ohne falsche Bilder wie bisher', () => {
+    const html = render(item({ distractorAssetIds: [] }));
+    expect(html).toContain('ab-solution-blank');
+    expect(html).not.toContain('<img');
+    expect(render(item({ distractorAssetIds: [] }), 'solution')).toContain('<img');
+  });
+
+  it('bittet im Editor um ein Bild, wenn keins gewählt ist', () => {
+    expect(render(item({ correctAssetId: '', distractorAssetIds: [] }), 'edit')).toContain(
+      'Bild wählen',
+    );
+    expect(render(item({ correctAssetId: '', distractorAssetIds: [] }))).not.toContain(
+      'Bild wählen',
+    );
+  });
+});

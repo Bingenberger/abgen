@@ -77,13 +77,54 @@ export function SolutionImageContent({
   const asset = context.document.assets[item.correctAssetId];
   const url = asset ? context.assetUrl?.(item.correctAssetId) : undefined;
 
+  if (item.distractorAssetIds.length === 0) {
+    // Ohne falsche Bilder: leerer Rahmen zum Zeichnen, Bild auf dem Lösungsblatt.
+    return (
+      <div className="ab-field ab-solution-image">
+        {showsSolution(context) && url ? (
+          <img src={url} alt={asset?.meta.name ?? ''} />
+        ) : (
+          <span className="ab-solution-blank" />
+        )}
+        {context.mode === 'edit' && !asset ? (
+          <span className="ab-editor-hint">Bild wählen: Alle Einstellungen</span>
+        ) : null}
+      </div>
+    );
+  }
+
+  // Mit falschen Bildern: alle gemischt, darunter je ein Ankreuzkästchen.
+  const rng = seedFor({
+    documentSeed: context.document.seed,
+    itemId: item.id,
+    reseed: item.reseed ?? 0,
+    ...(context.variantIndex === undefined ? {} : { variantIndex: context.variantIndex }),
+  });
+  const choices = rng
+    .shuffle([item.correctAssetId, ...item.distractorAssetIds])
+    .filter((id) => context.document.assets[id]);
+  const solutionColor = resolveColor('solution', context.document.setup);
+
   return (
-    <div className="ab-field ab-solution-image">
-      {showsSolution(context) && url ? (
-        <img src={url} alt={asset?.meta.name ?? ''} />
-      ) : (
-        <span className="ab-solution-blank" />
-      )}
+    <div className="ab-field ab-solution-image ab-solution-choices">
+      {choices.map((id, index) => {
+        const correct = id === item.correctAssetId && showsSolution(context);
+        return (
+          <figure
+            key={`${id}-${index}`}
+            className={`ab-solution-image-choice${correct ? ' is-correct' : ''}`}
+            style={correct ? { outlineColor: solutionColor } : undefined}
+          >
+            <img src={context.assetUrl?.(id)} alt={context.document.assets[id]?.meta.name ?? ''} />
+            <span
+              className="ab-solution-image-box"
+              style={correct ? { color: solutionColor } : undefined}
+            >
+              {correct ? '✗' : ''}
+            </span>
+          </figure>
+        );
+      })}
     </div>
   );
 }

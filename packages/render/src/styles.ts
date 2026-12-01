@@ -1337,6 +1337,55 @@ export const FIELD_CSS = `
   border-radius: var(--ab-ex-radius);
 }
 
+/* --- Bild als Lösung mit falschen Bildern (Bausteine) --- */
+
+.ab-solution-choices {
+  display: flex;
+  gap: 3mm;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-solution-image-choice {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5mm;
+  min-width: 0;
+  margin: 0;
+  padding: 1mm;
+  outline: 0.5mm solid transparent;
+  border-radius: 1mm;
+}
+
+.ab-solution-image-choice img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+
+.ab-solution-image-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 5mm;
+  height: 5mm;
+  border: 0.3mm solid currentColor;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-task-style='friendly'] .ab-solution-image-box,
+[data-task-style='colorful'] .ab-solution-image-box {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
 `;
 
 /** Zusätzlicher Stil nur für die Druckansicht (eine Seite je Blatt). */

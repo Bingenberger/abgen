@@ -2445,3 +2445,36 @@ textarea {
   min-width: 0;
   min-height: var(--touch-target);
 }
+
+/* Bild als Lösung: Bilder des Blatts als Auswahlknöpfe */
+.solution-image-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.solution-image-picker button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border: 2px solid var(--line, #d8d2ca);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.solution-image-picker button[aria-pressed='true'] {
+  border-color: var(--accent, #e8735a);
+  background: #fff3ef;
+}
+
+.solution-image-thumb {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.field-error {
+  color: #b3261e;
+}

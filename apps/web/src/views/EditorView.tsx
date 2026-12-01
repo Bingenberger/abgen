@@ -20,6 +20,7 @@ import { HelpDialog } from '../components/HelpDialog.js';
 import { PagesPanel, PinnedPages } from '../components/editor/PagesPanel.js';
 import { SettingsDrawer } from '../components/editor/SettingsDrawer.js';
 import { FieldCard } from '../components/editor/FieldCard.js';
+import { SpellcheckList } from '../components/editor/SpellcheckList.js';
 import { PencilCase } from '../components/editor/PencilCase.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
@@ -127,6 +128,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         saveState={saveState}
         onClose={onClose}
         documentId={remoteId}
+        check={<SpellcheckList context={context} />}
         {...(remoteId
           ? { onShare: () => setShareOpen(true), onPrint: () => setPrintOpen(true) }
           : {})}

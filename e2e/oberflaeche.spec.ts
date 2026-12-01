@@ -408,3 +408,60 @@ test.describe('Thema Seiten', () => {
     await expect(page.getByRole('dialog', { name: 'Seitenrahmen' })).toBeVisible();
   });
 });
+
+test.describe('Prüfen', () => {
+  /** Textfeld einfügen und Text tippen; danach Schreiben beenden. */
+  async function writeText(page: Page, text: string) {
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.keyboard.type(text);
+    await page.keyboard.press('Escape');
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await signInWithDocument(page);
+  });
+
+  test('zählt Fehler im ganzen Blatt und springt zum Feld', async ({ page }) => {
+    await writeText(page, 'Hallo Welt');
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Seite hinzufügen' }).click();
+    await page.keyboard.press('Escape');
+    await writeText(page, 'Ein Fehlr');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Vorige Seite' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 2');
+
+    const check = page.getByRole('button', { name: 'Prüfen, 1 Fund' });
+    await expect(check).toBeVisible({ timeout: 20_000 });
+    await check.click();
+    const list = page.getByRole('dialog', { name: 'Prüfen' });
+    await list.getByRole('button', { name: 'Fehlr', exact: true }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
+    await expect(page.locator('.editor')).toHaveAttribute('data-selection', '1');
+  });
+
+  test('Vorschlag übernehmen entfernt den Fund', async ({ page }) => {
+    await writeText(page, 'Ein Fehlr');
+    await page.getByRole('button', { name: 'Prüfen, 1 Fund' }).click({ timeout: 20_000 });
+    await page
+      .getByRole('dialog', { name: 'Prüfen' })
+      .getByRole('button', { name: 'Fehler', exact: true })
+      .click();
+    await expect(page.locator('.item-text')).toContainText('Ein Fehler');
+    await expect(page.getByRole('button', { name: 'Prüfen, keine Funde' })).toBeVisible();
+  });
+
+  test('ohne Funde: Silbentrennung bleibt erreichbar', async ({ page }) => {
+    await writeText(page, 'Hallo Welt');
+    await page.locator('.item-text').click();
+    await page.getByRole('button', { name: 'Prüfen, keine Funde' }).click({ timeout: 20_000 });
+    const list = page.getByRole('dialog', { name: 'Prüfen' });
+    await expect(list).toContainText('Keine unbekannten Wörter');
+    await list.getByRole('button', { name: 'Silbentrennung korrigieren …' }).click();
+    await expect(page.getByRole('dialog', { name: /Silbentrennung/ })).toBeVisible();
+  });
+});

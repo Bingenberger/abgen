@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createDocument } from '@abgen/model';
+import { createDocument, emptyRichText, richTextToPlain } from '@abgen/model';
+import { createItemOfType } from './factories.js';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import {
@@ -16,6 +17,7 @@ import {
   orderSelection,
   pasteClipboard,
   removeGuide,
+  replaceWord,
   toggleAnchor,
 } from './actions.js';
 
@@ -164,5 +166,23 @@ describe('Ebenen', () => {
     useSelectionStore.getState().select([second]);
     orderSelection('front');
     expect(items().map((item) => item.id)).toEqual([third, first, second]);
+  });
+});
+
+describe('Wort ersetzen', () => {
+  it('ersetzt auch in einem Feld auf einer anderen Seite', () => {
+    const text = createItemOfType('text', { x: 10, y: 10, width: 60, height: 20 });
+    if (text.type !== 'text') throw new Error('Textfeld erwartet');
+    const base = createDocument({ seed: 1, now: new Date(0) });
+    const second = {
+      ...base.pages[0]!,
+      id: 'p-2',
+      items: [{ ...text, content: emptyRichText('Ein Fehlr') }],
+    };
+    useEditorStore.getState().load({ ...base, pages: [base.pages[0]!, second] });
+    useSelectionStore.getState().setPage(0);
+    replaceWord(text.id, 'Fehlr', 'Fehler');
+    const item = doc().pages[1]!.items[0]!;
+    expect(item.type === 'text' && richTextToPlain(item.content)).toBe('Ein Fehler');
   });
 });

@@ -1,28 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { richTextToPlain, type Item } from '@abgen/model';
+import type { Item } from '@abgen/model';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useSpellStore } from '../state/spellStore.js';
 import { replaceWord } from '../state/actions.js';
 import { unknownWords } from '../text/spellcheck.js';
+import { hasText, itemText } from '../text/documentSpellcheck.js';
 
-/** Text eines Feldes, auch aus Tabellenzellen. */
-function itemText(item: Item): string {
-  if (item.type === 'text' || item.type === 'bubble') {
-    return richTextToPlain(item.content);
-  }
-  if (item.type === 'table') {
-    return item.cells
-      .flat()
-      .map((cell) => richTextToPlain(cell.content))
-      .join('\n');
-  }
-  return '';
-}
-
-export function hasText(item: Item): boolean {
-  return ['text', 'bubble', 'table'].includes(item.type);
-}
+export { hasText } from '../text/documentSpellcheck.js';
 
 /** Tipppause, nach der das Panel den Text prüft. */
 const TYPING_PAUSE_MS = 700;

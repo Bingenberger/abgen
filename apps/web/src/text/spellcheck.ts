@@ -81,7 +81,7 @@ export function words(text: string): WordSpan[] {
  */
 export function unknownWords(
   text: string,
-  checker: Speller,
+  checker: Pick<Speller, 'correct'>,
   personal: ReadonlySet<string> = new Set(),
 ): WordSpan[] {
   return words(text).filter(({ word }) => {

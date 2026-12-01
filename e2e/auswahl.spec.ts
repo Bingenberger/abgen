@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { chooseProperty, insertFromToolbar, signInWithDocument } from './helpers.js';
+import {
+  chooseProperty,
+  clickPaletteTile,
+  insertFromToolbar,
+  signInWithDocument,
+} from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
   await signInWithDocument(page);
@@ -8,7 +13,11 @@ test.beforeEach(async ({ page }) => {
 test('fügt eine Form direkt aus ihrer Vorschau ein und verwirft eine abgebrochene Auswahl', async ({
   page,
 }) => {
-  const trigger = page.locator('.toolbar').getByRole('button', { name: 'Form', exact: true });
+  await page
+    .getByRole('navigation', { name: 'Federmäppchen' })
+    .getByRole('button', { name: 'Gestalten' })
+    .click();
+  const trigger = page.locator('.palette-tray').getByRole('button', { name: 'Form', exact: true });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Formen einfügen', exact: true });
   await expect(dialog.locator('.catalog-tile')).toHaveCount(11);
@@ -31,7 +40,11 @@ test('fügt eine Form direkt aus ihrer Vorschau ein und verwirft eine abgebroche
 test('zeigt alle Aufgaben als Vorschau, filtert und fügt die gewählte Aufgabe sofort ein', async ({
   page,
 }) => {
-  await page.locator('.toolbar').getByRole('button', { name: 'Aufgabe', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Federmäppchen' })
+    .getByRole('button', { name: 'Üben' })
+    .click();
+  await page.locator('.palette-tray').getByRole('button', { name: 'Aufgabe', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Aufgaben einfügen', exact: true });
   await expect(dialog.locator('.catalog-tile')).toHaveCount(31);
   await dialog.getByRole('button', { name: 'Rechenmuster', exact: true }).click();
@@ -78,12 +91,7 @@ test('fügt Suchtreffer direkt ein und zeigt ein mobiles Blatt nach der Auswahl'
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Felder', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Felder suchen', exact: true }).fill('Zahlenhaus');
-  await page
-    .locator('.direct-matches')
-    .getByRole('button', { name: 'Zahlenhaus', exact: true })
-    .click();
+  await clickPaletteTile(page, 'Zahlenhaus');
   await expect(page.locator('.canvas')).toBeVisible();
   await expect(page.locator('.item-task')).toHaveCount(1);
   await page.getByRole('button', { name: 'Eigenschaften', exact: true }).click();

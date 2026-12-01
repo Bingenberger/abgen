@@ -1,4 +1,4 @@
-import { chooseProperty } from './helpers.js';
+import { chooseProperty, openPages } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   API_HEADERS,
@@ -918,7 +918,11 @@ test.describe('2.6 Nummerierung', () => {
 
 test.describe('Werkzeugleiste', () => {
   test('fügt ein Feld per Drag & Drop ein', async ({ page }) => {
-    const tool = page.getByRole('button', { name: 'Text', exact: true }).first();
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Schreiben' })
+      .click();
+    const tool = page.locator('.palette-tray').getByRole('button', { name: 'Text', exact: true });
     const sheet = page.locator('.sheet.is-active .sheet-content');
     await tool.dragTo(sheet, { targetPosition: { x: 60 * PX_PER_MM, y: 40 * PX_PER_MM } });
     await expect(page.locator('.item')).toHaveCount(1);
@@ -958,6 +962,7 @@ test.describe('2.9 Seitenrahmen', () => {
   });
 
   test('wendet den Rahmen auf alle Seiten an', async ({ page }) => {
+    await openPages(page);
     await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
     await page.getByRole('button', { name: 'Datei', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
@@ -1001,12 +1006,14 @@ test.describe('2.10 Seiteneinrichtung', () => {
 
 test.describe('2.11 Hinweise für Lehrkräfte', () => {
   test('speichert den Hinweis und druckt ihn nicht', async ({ page }) => {
+    await openPages(page);
     const note = page.getByLabel('Hinweis für Lehrkräfte');
     await note.fill('Mit der Klasse zuerst mündlich üben.');
     await expect(note).toHaveValue('Mit der Klasse zuerst mündlich üben.');
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
     await page.reload();
+    await openPages(page);
     await expect(page.getByLabel('Hinweis für Lehrkräfte')).toHaveValue(
       'Mit der Klasse zuerst mündlich üben.',
     );

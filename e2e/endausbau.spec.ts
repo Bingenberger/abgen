@@ -1,4 +1,4 @@
-import { chooseProperty } from './helpers.js';
+import { chooseProperty, openPages } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   createDocumentViaApi,
@@ -142,6 +142,7 @@ test.describe('8.2 Differenzierung', () => {
     await expect(page.locator('.item')).toHaveCount(2);
 
     // Vorschau auf das Grundniveau: Das erweiterte Feld verschwindet.
+    await openPages(page);
     await page.getByLabel('Niveau-Vorschau').selectOption('basic');
     await expect(page.locator('.item')).toHaveCount(1);
     await page.getByLabel('Niveau-Vorschau').selectOption('none');

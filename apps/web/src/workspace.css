@@ -519,7 +519,7 @@ textarea {
   overflow: auto;
   background: var(--surface);
   scrollbar-width: thin;
-  scrollbar-color: #c8d4c9 transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 .panel-left {
   border-right: 1px solid var(--border);
@@ -671,7 +671,7 @@ textarea {
   flex: 1;
   min-height: 0;
   background-color: var(--surface-muted);
-  background-image: radial-gradient(#c3cfc2 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#e6d6bf 0.7px, transparent 0.7px);
   background-size: 16px 16px;
 }
 .canvas-pages {
@@ -679,8 +679,8 @@ textarea {
 }
 .sheet {
   box-shadow:
-    0 4px 18px #23382e16,
-    0 0 0 1px #23382e08;
+    0 6px 24px rgba(120, 80, 40, 0.12),
+    0 0 0 1px rgba(120, 80, 40, 0.05);
 }
 .sheet-wrapper figcaption {
   color: #758574;
@@ -1570,4 +1570,207 @@ textarea {
 }
 .custom-color {
   min-height: 44px;
+}
+
+/* ===== Neue Oberfläche: Federmäppchen ===== */
+@media (min-width: 1101px) {
+  .editor-body {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+.canvas-pages {
+  padding-bottom: 140px;
+}
+.pencil-case-root {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+}
+.pencil-case-root > * {
+  pointer-events: auto;
+}
+.pencil-case {
+  display: flex;
+  gap: 4px;
+  padding: 7px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.pencil-case button {
+  flex-direction: column;
+  gap: 2px;
+  min-width: 74px;
+  min-height: 54px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--text);
+}
+.pencil-case .pencil-icon {
+  display: grid;
+  font-size: 22px;
+}
+.pencil-case button[data-theme='schreiben'] .pencil-icon {
+  color: var(--theme-schreiben);
+}
+.pencil-case button[data-theme='ueben'] .pencil-icon {
+  color: var(--theme-ueben);
+}
+.pencil-case button[data-theme='gestalten'] .pencil-icon {
+  color: var(--theme-gestalten);
+}
+.pencil-case button[data-theme='bilder'] .pencil-icon {
+  color: var(--theme-bilder);
+}
+.pencil-case button[data-theme='seiten'] .pencil-icon {
+  color: var(--theme-seiten);
+}
+.pencil-case button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+.pencil-case button[aria-expanded='true'] {
+  color: var(--on-color);
+}
+.pencil-case button[aria-expanded='true'] .pencil-icon {
+  color: var(--on-color);
+}
+.pencil-case button[data-theme='schreiben'][aria-expanded='true'] {
+  background: var(--theme-schreiben);
+}
+.pencil-case button[data-theme='ueben'][aria-expanded='true'] {
+  background: var(--theme-ueben);
+}
+.pencil-case button[data-theme='gestalten'][aria-expanded='true'] {
+  background: var(--theme-gestalten);
+}
+.pencil-case button[data-theme='bilder'][aria-expanded='true'] {
+  background: var(--theme-bilder);
+}
+.pencil-case button[data-theme='seiten'][aria-expanded='true'] {
+  background: var(--theme-seiten);
+}
+
+.palette-tray {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  padding: 14px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  --tile-bg: var(--surface-muted);
+}
+.palette-tray.is-dragging {
+  visibility: hidden;
+}
+.palette-tray[data-theme='schreiben'] {
+  --tile-bg: var(--theme-schreiben-soft);
+  --tile-accent: var(--theme-schreiben);
+}
+.palette-tray[data-theme='ueben'] {
+  --tile-bg: var(--theme-ueben-soft);
+  --tile-accent: var(--theme-ueben);
+}
+.palette-tray[data-theme='gestalten'] {
+  --tile-bg: var(--theme-gestalten-soft);
+  --tile-accent: var(--theme-gestalten);
+}
+.palette-tray[data-theme='bilder'] {
+  --tile-bg: var(--theme-bilder-soft);
+  --tile-accent: var(--theme-bilder);
+}
+.palette-tray[data-theme='seiten'] {
+  --tile-bg: var(--theme-seiten-soft);
+  --tile-accent: var(--theme-seiten);
+}
+.palette-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  background: var(--surface-muted);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+.palette-search input {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--text);
+}
+.palette-search input:focus {
+  outline: none;
+}
+.palette-section h3 {
+  margin: 12px 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.palette-tile {
+  width: 100%;
+  min-height: 78px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 4px 8px;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--tile-bg);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+.palette-tile[data-theme='schreiben'] {
+  background: var(--theme-schreiben-soft);
+}
+.palette-tile[data-theme='ueben'] {
+  background: var(--theme-ueben-soft);
+}
+.palette-tile[data-theme='gestalten'] {
+  background: var(--theme-gestalten-soft);
+}
+.palette-tile[data-theme='bilder'] {
+  background: var(--theme-bilder-soft);
+}
+.palette-tile:hover:not(:disabled) {
+  background: var(--tile-bg);
+  box-shadow: inset 0 0 0 2px var(--tile-accent, var(--border-strong));
+}
+.palette-icon {
+  display: grid;
+  font-size: 24px;
+}
+.palette-pages {
+  display: grid;
+  gap: 8px;
+}
+/* Zoom vorerst rechts unten: die Mitte gehört dem Federmäppchen (Task 4 baut die Ecken). */
+.canvas-controls {
+  justify-content: flex-end;
 }

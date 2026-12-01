@@ -34,7 +34,7 @@ import { LayerPanel } from '../components/LayerPanel.js';
 import { MenuBar } from '../components/MenuBar.js';
 import { PagePanel } from '../components/PagePanel.js';
 import { PropertiesPanel } from '../components/PropertiesPanel.js';
-import { Toolbar } from '../components/Toolbar.js';
+import { PencilCase } from '../components/editor/PencilCase.js';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts.js';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
@@ -227,17 +227,19 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         </button>
       </div>
       <div className="editor-body">
-        <aside className="panel panel-left">
-          <Toolbar onInsert={() => setMobilePanel('canvas')} />
-          <PagePanel />
-          <LayerPanel />
-        </aside>
-
         <div className="canvas-workspace">
           <Canvas
             onInteractionReady={onInteractionReady}
             onTextEditor={setTextEditor}
             onOpenCatalog={setInsertCatalog}
+          />
+          <PencilCase
+            pages={
+              <>
+                <PagePanel />
+                <LayerPanel />
+              </>
+            }
           />
           <div className="canvas-controls">
             <span>

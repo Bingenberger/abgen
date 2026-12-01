@@ -43,22 +43,44 @@ export async function signInWithDocument(page: Page): Promise<void> {
   await openNewDocument(page);
 }
 
-/** Feld über das Einfügen-Menü anlegen (Phase 2: ein Eintrag je Feldtyp). */
-export async function insertTool(page: Page, label: string): Promise<void> {
-  await page.getByRole('button', { name: 'Einfügen', exact: true }).click();
+const CATALOG_DEFAULTS: Record<string, { title: string; value: string }> = {
+  Form: { title: 'Formen einfügen', value: 'rect' },
+  Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
+  Karofeld: { title: 'Raster einfügen', value: 'squares' },
+};
+
+/** Kachel im Federmäppchen über die Suche finden und anklicken. */
+export async function clickPaletteTile(page: Page, label: string): Promise<void> {
+  const tray = page.locator('.palette-tray');
+  if (!(await tray.isVisible())) {
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Schreiben' })
+      .click();
+  }
+  await tray.getByRole('textbox', { name: 'Felder suchen' }).fill(label);
+  await tray.getByRole('button', { name: label, exact: true }).first().click();
+}
+
+/** Thema „Seiten“ im Federmäppchen öffnen (Seitenliste, Ebenen, Hinweise …). */
+export async function openPages(page: Page): Promise<void> {
+  if (await page.locator('.palette-tray[data-theme="seiten"]').isVisible()) return;
   await page
-    .locator('.menu[open] .menu-items button', { has: page.getByText(label, { exact: true }) })
+    .getByRole('navigation', { name: 'Federmäppchen' })
+    .getByRole('button', { name: 'Seiten' })
     .click();
-  const catalogs: Record<string, { title: string; value: string }> = {
-    Form: { title: 'Formen einfügen', value: 'rect' },
-    Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
-    Karofeld: { title: 'Raster einfügen', value: 'squares' },
-  };
-  const catalog = catalogs[label];
+  await expect(page.locator('.palette-tray[data-theme="seiten"]')).toBeVisible();
+}
+
+/** Feld über das Federmäppchen anlegen (Kataloge mit ihrer Standardvariante). */
+export async function insertTool(page: Page, label: string, variant?: string): Promise<void> {
+  // „Bild“ heißt im Federmäppchen „Hochladen“ (Thema Bilder).
+  await clickPaletteTile(page, label === 'Bild' ? 'Hochladen' : label);
+  const catalog = CATALOG_DEFAULTS[label];
   if (catalog)
     await page
       .getByRole('dialog', { name: catalog.title, exact: true })
-      .locator(`[data-catalog-value="${catalog.value}"]`)
+      .locator(`[data-catalog-value="${variant ?? catalog.value}"]`)
       .click();
 }
 
@@ -358,20 +380,7 @@ export async function insertFromToolbar(
   label: string,
   variant?: string,
 ): Promise<void> {
-  const mobileTools = page.getByRole('button', { name: 'Felder', exact: true });
-  if (await mobileTools.isVisible()) await mobileTools.click();
-  await page.locator('.toolbar').getByRole('button', { name: label, exact: true }).click();
-  const defaults: Record<string, { title: string; value: string }> = {
-    Form: { title: 'Formen einfügen', value: 'rect' },
-    Aufgabe: { title: 'Aufgaben einfügen', value: 'operations' },
-    Karofeld: { title: 'Raster einfügen', value: 'squares' },
-  };
-  const catalog = defaults[label];
-  if (catalog)
-    await page
-      .getByRole('dialog', { name: catalog.title, exact: true })
-      .locator(`[data-catalog-value="${variant ?? catalog.value}"]`)
-      .click();
+  await insertTool(page, label, variant);
 }
 
 /** Visible properties use radio tiles; long lists still use a native select. */

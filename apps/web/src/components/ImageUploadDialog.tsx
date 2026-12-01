@@ -25,6 +25,8 @@ export interface ImageUploadDialogProps {
   onUploaded(assets: Asset[]): void;
   /** Schon gewählte Dateien (hineingezogen oder eingefügt). */
   initialFiles?: File[];
+  /** Reiter beim Öffnen (Hochladen oder eine Bildsammlung). */
+  initialTab?: 'upload' | ImageSource;
 }
 
 /** Zuletzt angegebener Urheber – beim nächsten Bild vorausgefüllt. */
@@ -57,6 +59,7 @@ export function ImageUploadDialog({
   onClose,
   onUploaded,
   initialFiles,
+  initialTab,
 }: ImageUploadDialogProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -82,6 +85,7 @@ export function ImageUploadDialog({
   // Hineingezogene oder eingefügte Bilder übernehmen; den letzten Urheber vorschlagen.
   useEffect(() => {
     if (!open) return;
+    if (initialTab && !initialFiles?.length) setTab(initialTab);
     if (initialFiles?.length) {
       // Hineingezogene Dateien: immer der Reiter „Hochladen“.
       setTab('upload');
@@ -89,7 +93,7 @@ export function ImageUploadDialog({
       setName(initialFiles.length === 1 ? baseName(initialFiles[0]!) : '');
     }
     setAuthor((current) => current || rememberedAuthor());
-  }, [open, initialFiles]);
+  }, [open, initialFiles, initialTab]);
 
   useEffect(() => {
     if (!file) {

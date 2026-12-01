@@ -8,6 +8,7 @@ import {
   readShape,
   setShape,
   signInWithDocument,
+  openPages,
 } from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
@@ -32,6 +33,7 @@ test.describe('1.1 Seitenansicht', () => {
   });
 
   test('zeigt mehrere Seiten untereinander', async ({ page }) => {
+    await openPages(page);
     await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
     await expect(page.getByTestId('seite-2')).toBeVisible();
     const first = await page.getByTestId('seite-1').boundingBox();
@@ -117,9 +119,9 @@ test.describe('1.2 Felder bearbeiten', () => {
     await setShape(page, 'Y', 60);
 
     // Auswahlrechteck über beide Felder ziehen (nur im sichtbaren Bereich,
-    // damit die Zeigerereignisse im Fenster liegen).
+    // damit die Zeigerereignisse im Fenster liegen; rechts neben dem Federmäppchen).
     const sheet = (await page.locator('.sheet.is-active .sheet-content').boundingBox())!;
-    await page.mouse.move(sheet.x + 120 * PX_PER_MM, sheet.y + 100 * PX_PER_MM);
+    await page.mouse.move(sheet.x + 160 * PX_PER_MM, sheet.y + 100 * PX_PER_MM);
     await page.mouse.down();
     await page.mouse.move(sheet.x + 2, sheet.y + 2, { steps: 10 });
     await page.mouse.up();
@@ -262,6 +264,7 @@ test.describe('1.4 Anordnen', () => {
   test('fügt seitenübergreifend ein', async ({ page }) => {
     await insertField(page);
     await page.keyboard.press('Control+c');
+    await openPages(page);
     await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
     await page.keyboard.press('Control+v');
     await expect(page.locator('.sheet.is-active .item')).toHaveCount(1);
@@ -271,6 +274,7 @@ test.describe('1.4 Anordnen', () => {
   test('ändert die Ebenenreihenfolge', async ({ page }) => {
     await insertField(page);
     await insertField(page);
+    await openPages(page);
     const layers = page.locator('.layer-list li');
     await expect(layers).toHaveCount(2);
     await page.keyboard.press('Control+Shift+ArrowDown');
@@ -302,6 +306,7 @@ test.describe('1.4 Anordnen', () => {
     await insertField(page);
     await setShape(page, 'X', 90);
 
+    await openPages(page);
     const entries = page.locator('.layer-list li');
     await expect(entries).toHaveCount(2);
     // Oben in der Liste steht das vorderste Feld – das zuletzt eingefügte.
@@ -314,9 +319,12 @@ test.describe('1.4 Anordnen', () => {
   test('verankert die Auswahl an einer Layoutlinie', async ({ page }) => {
     await insertField(page);
     await setShape(page, 'X', 20);
+    await openPages(page);
     await page.getByRole('button', { name: 'Senkrechte Linie' }).click();
     await page.getByRole('button', { name: 'Verankern' }).click();
     await expect(page.locator('.layout-guide-vertical')).toHaveCount(1);
+    // Seiten-Auswahl schließen: Sie liegt sonst über der Mitte der Zeichenfläche.
+    await page.keyboard.press('Escape');
 
     // Linie um 20 mm nach rechts ziehen; das verankerte Feld geht mit.
     // Der Greifpunkt liegt in der sichtbaren Mitte der Zeichenfläche.

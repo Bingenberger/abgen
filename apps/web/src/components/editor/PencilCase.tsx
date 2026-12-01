@@ -1,0 +1,228 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import {
+  entriesFor,
+  searchPalette,
+  THEMES,
+  TOOL_MIME,
+  type InsertThemeId,
+  type PaletteAction,
+  type PaletteEntry,
+  type ThemeId,
+} from '../../palette/palette.js';
+import { insertItem } from '../../state/actions.js';
+import { insertUploadedImages } from '../../state/imageImport.js';
+import { useUiStore } from '../../state/uiStore.js';
+import type { ImageSource } from '../../api/assets.js';
+import { FieldCatalog, type CatalogType } from '../choices/FieldCatalog.js';
+import { ImageUploadDialog } from '../ImageUploadDialog.js';
+import { LibraryDialog } from '../LibraryDialog.js';
+
+export interface PencilCaseProps {
+  /** Inhalt des Themas „Seiten“. */
+  pages: ReactNode;
+}
+
+/**
+ * Federmäppchen: schwebende Leiste unten mit fünf Themen; ein Klick öffnet
+ * darüber die Auswahl. Kacheln fügen per Klick in die Blattmitte ein oder
+ * lassen sich aufs Blatt ziehen.
+ */
+export function PencilCase({ pages }: PencilCaseProps) {
+  const tray = useUiStore((state) => state.tray);
+  const openTray = useUiStore((state) => state.openTray);
+  const [query, setQuery] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const [catalog, setCatalog] = useState<CatalogType | null>(null);
+  const [imageTab, setImageTab] = useState<'upload' | ImageSource | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const root = useRef<HTMLDivElement | null>(null);
+  const buttons = useRef(new Map<ThemeId, HTMLButtonElement>());
+
+  const close = (focusTheme = false) => {
+    const current = useUiStore.getState().tray;
+    openTray(null);
+    setQuery('');
+    setDragging(false);
+    if (focusTheme && current) buttons.current.get(current)?.focus();
+  };
+
+  // Esc schließt zuerst die Auswahl (vor allen anderen Tastenkürzeln);
+  // ein Klick außerhalb schließt sie ebenfalls.
+  useEffect(() => {
+    if (!tray) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      close(true);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (root.current?.contains(event.target as Node)) return;
+      if ((event.target as Element | null)?.closest?.('dialog')) return;
+      if (useUiStore.getState().pagesPinned && tray === 'seiten') return;
+      close();
+    };
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('pointerdown', onPointer);
+    };
+    // close liest den Zustand selbst; nur bei Themenwechsel neu binden.
+  }, [tray]);
+
+  const run = (action: PaletteAction) => {
+    switch (action.kind) {
+      case 'insert':
+        insertItem(action.type, action.options ?? {});
+        close();
+        return;
+      case 'catalog':
+        // Die Auswahl bleibt offen: Esc im Katalog kehrt zur Kachel zurück.
+        setCatalog(action.type);
+        return;
+      case 'image':
+        setImageTab(action.tab);
+        close();
+        return;
+      case 'library':
+        setLibraryOpen(true);
+        close();
+        return;
+      default:
+        return;
+    }
+  };
+
+  const theme = THEMES.find((entry) => entry.id === tray) ?? null;
+  const results = query.trim() ? searchPalette(query) : null;
+
+  const tile = (entry: PaletteEntry) => {
+    const draggable = entry.action.kind === 'insert' && entry.action.type !== 'image';
+    return (
+      <li key={entry.key}>
+        <button
+          type="button"
+          className="palette-tile"
+          data-theme={entry.theme}
+          title={entry.hint}
+          draggable={draggable}
+          onDragStart={(event) => {
+            if (entry.action.kind !== 'insert') return;
+            event.dataTransfer.setData(
+              TOOL_MIME,
+              JSON.stringify({ type: entry.action.type, options: entry.action.options ?? {} }),
+            );
+            event.dataTransfer.effectAllowed = 'copy';
+            // Das Blatt muss zum Ablegen frei sein: Auswahl ausblenden, nicht entfernen.
+            setDragging(true);
+          }}
+          onDragEnd={() => close()}
+          onClick={() => run(entry.action)}
+        >
+          <span className="palette-icon" aria-hidden="true">
+            {entry.icon}
+          </span>
+          <span>{entry.label}</span>
+        </button>
+      </li>
+    );
+  };
+
+  const grouped = (entries: PaletteEntry[]) => {
+    const sections = new Map<string, PaletteEntry[]>();
+    for (const entry of entries) {
+      const key = entry.section ?? '';
+      sections.set(key, [...(sections.get(key) ?? []), entry]);
+    }
+    return [...sections].map(([section, list]) => (
+      <div key={section || 'main'} className="palette-section">
+        {section ? <h3>{section}</h3> : null}
+        <ul className="palette-grid">{list.map(tile)}</ul>
+      </div>
+    ));
+  };
+
+  return (
+    <div className="pencil-case-root" ref={root}>
+      {theme ? (
+        <div
+          className={`palette-tray${dragging ? ' is-dragging' : ''}`}
+          role="dialog"
+          aria-label={theme.label}
+          data-theme={theme.id}
+        >
+          {theme.id === 'seiten' ? (
+            <div className="palette-pages">{pages}</div>
+          ) : (
+            <>
+              <label className="palette-search">
+                <MagnifyingGlassIcon size={17} aria-hidden="true" />
+                <input
+                  aria-label="Felder suchen"
+                  placeholder="Feld, Übung oder Baustein suchen …"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+              {results ? (
+                results.length ? (
+                  <ul className="palette-grid">{results.map(tile)}</ul>
+                ) : (
+                  <p className="hint" role="status">
+                    Keine passenden Felder gefunden.
+                  </p>
+                )
+              ) : (
+                grouped(entriesFor(theme.id as InsertThemeId))
+              )}
+            </>
+          )}
+        </div>
+      ) : null}
+
+      <nav className="pencil-case" aria-label="Federmäppchen">
+        {THEMES.map((entry) => (
+          <button
+            key={entry.id}
+            type="button"
+            data-theme={entry.id}
+            aria-expanded={tray === entry.id}
+            ref={(element) => {
+              if (element) buttons.current.set(entry.id, element);
+            }}
+            onClick={() => {
+              setQuery('');
+              openTray(tray === entry.id ? null : entry.id);
+            }}
+          >
+            <span className="pencil-icon" aria-hidden="true">
+              {entry.icon}
+            </span>
+            <span>{entry.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {catalog ? (
+        <FieldCatalog
+          type={catalog}
+          onClose={() => setCatalog(null)}
+          onChoose={(options) => {
+            insertItem(catalog, options);
+            setCatalog(null);
+            close();
+          }}
+        />
+      ) : null}
+      <ImageUploadDialog
+        open={imageTab !== null}
+        {...(imageTab ? { initialTab: imageTab } : {})}
+        onClose={() => setImageTab(null)}
+        onUploaded={(assets) => insertUploadedImages(assets)}
+      />
+      <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+    </div>
+  );
+}

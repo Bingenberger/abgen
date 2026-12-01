@@ -17,6 +17,7 @@ import {
 import { api, ApiError } from '../api/client.js';
 import { assetUrl } from '../api/assets.js';
 import { settlePendingTexts } from '../state/settle.js';
+import { PrintReadyMarker } from './printReady.js';
 
 export type PrintVariant = 'worksheet' | 'solution';
 /** „beides“ druckt hinter jedes Arbeitsblatt sein Lösungsblatt. */
@@ -315,7 +316,7 @@ export function PrintView({
           ))
         : pages.map((entry) => render(entry))}
       {/* Marke für den PDF-Dienst: alles gezeichnet. */}
-      <span data-print-ready="true" hidden />
+      <PrintReadyMarker />
     </div>
   );
 }

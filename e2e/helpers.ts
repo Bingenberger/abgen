@@ -93,18 +93,18 @@ export async function runCommand(page: Page, label: string): Promise<void> {
         .click();
     },
     'Blatt neu würfeln': async () => {
-      await openPages(page);
+      await openPages(page, 'Blatt');
       await page
         .locator('.palette-tray, .pinned-pages')
         .getByRole('button', { name: /neu würfeln/ })
         .click();
     },
     Seiteneinrichtung: async () => {
-      await openPages(page);
-      await page.getByRole('button', { name: 'Seiteneinrichtung …' }).click();
+      await openPages(page, 'Blatt');
+      await page.getByRole('button', { name: 'eigene …' }).click();
     },
     Seitenrahmen: async () => {
-      await openPages(page);
+      await openPages(page, 'Blatt');
       await page.getByRole('button', { name: /^Seitenrahmen/ }).click();
     },
     'Links ausrichten': () =>
@@ -133,14 +133,34 @@ export async function runCommand(page: Page, label: string): Promise<void> {
     .click();
 }
 
-/** Thema „Seiten“ im Federmäppchen öffnen (Seitenliste, Ebenen, Hinweise …). */
-export async function openPages(page: Page): Promise<void> {
-  if (await page.locator('.palette-tray[data-theme="seiten"]').isVisible()) return;
-  await page
-    .getByRole('navigation', { name: 'Federmäppchen' })
-    .getByRole('button', { name: 'Seiten' })
-    .click();
-  await expect(page.locator('.palette-tray[data-theme="seiten"]')).toBeVisible();
+/** Thema „Seiten“ öffnen (oder angeheftet nutzen) und einen Reiter wählen. */
+export async function openPages(
+  page: Page,
+  tab: 'Seiten' | 'Ebenen' | 'Blatt' = 'Seiten',
+): Promise<void> {
+  const panel = page.locator('.palette-tray[data-theme="seiten"], .pinned-pages');
+  if (!(await panel.first().isVisible())) {
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+  }
+  await expect(panel.first()).toBeVisible();
+  await panel.first().getByRole('tab', { name: tab, exact: true }).click();
+}
+
+/** Hinweis zur aktuellen bzw. ersten Seite über das Menü ihrer Miniatur öffnen. */
+export async function openPageNote(page: Page, pageNumber = 1): Promise<void> {
+  await openPages(page, 'Seiten');
+  await page.getByRole('button', { name: `Seite ${pageNumber}: weitere Aktionen` }).click();
+  await page.getByRole('menuitem', { name: 'Hinweis zur Seite …' }).click();
+}
+
+/** Layoutlinien im Reiter „Blatt“ aufklappen. */
+export async function openGuides(page: Page): Promise<void> {
+  await openPages(page, 'Blatt');
+  const details = page.locator('.guides-details');
+  if (!(await details.getAttribute('open'))) await details.locator('summary').click();
 }
 
 /** Feld über das Federmäppchen anlegen (Kataloge mit ihrer Standardvariante). */

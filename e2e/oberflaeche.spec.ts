@@ -125,8 +125,8 @@ test.describe('Federmäppchen', () => {
   test('Seiten zeigt Seitenliste und Ebenen', async ({ page }) => {
     await pencilCase(page).getByRole('button', { name: 'Seiten' }).click();
     const tray = page.getByRole('dialog', { name: 'Seiten' });
-    await expect(tray.getByRole('button', { name: 'Seite hinzufügen' })).toBeVisible();
-    await expect(tray.getByRole('heading', { name: 'Ebenen' })).toBeVisible();
+    await expect(tray.getByRole('button', { name: 'Neue Seite' })).toBeVisible();
+    await expect(tray.getByRole('tab', { name: 'Ebenen' })).toBeVisible();
   });
 });
 
@@ -376,9 +376,10 @@ test.describe('Thema Seiten', () => {
       .getByRole('button', { name: 'Seiten' })
       .click();
     await page.getByRole('button', { name: 'Anheften' }).click();
-    await page.locator('.item').first().click();
     const pinned = page.getByRole('complementary', { name: 'Seiten' });
-    await expect(pinned.getByRole('heading', { name: 'Ebenen' })).toBeVisible();
+    await pinned.getByRole('tab', { name: 'Ebenen' }).click();
+    await page.locator('.item').first().click();
+    await expect(pinned.locator('.layer-list li')).toHaveCount(2);
     await page.reload();
     await expect(page.getByRole('complementary', { name: 'Seiten' })).toBeVisible();
     await page.getByRole('button', { name: 'Anheften' }).click();
@@ -406,13 +407,13 @@ test.describe('Thema Seiten', () => {
     expect(card.x).toBeGreaterThanOrEqual(panel.x + panel.width);
   });
 
-  test('Seite hinzufügen im Seiten-Panel, Blättern unten rechts', async ({ page }) => {
+  test('Neue Seite im Seiten-Panel, Blättern unten rechts', async ({ page }) => {
     await openNewDocument(page);
     await page
       .getByRole('navigation', { name: 'Federmäppchen' })
       .getByRole('button', { name: 'Seiten' })
       .click();
-    await page.getByRole('button', { name: 'Seite hinzufügen' }).click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
     await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Vorige Seite' }).click();
@@ -429,9 +430,10 @@ test.describe('Thema Seiten', () => {
       .getByRole('button', { name: 'Seiten' })
       .click();
     const panel = page.getByRole('dialog', { name: 'Seiten' });
-    await expect(panel.getByText('A4 · Hochformat')).toBeVisible();
-    await expect(panel.getByRole('button', { name: 'Blatt neu würfeln' })).toBeVisible();
-    await panel.getByRole('button', { name: 'Seiteneinrichtung …' }).click();
+    await panel.getByRole('tab', { name: 'Blatt' }).click();
+    await expect(panel.getByRole('radio', { name: 'A4' })).toHaveAttribute('aria-checked', 'true');
+    await expect(panel.getByRole('button', { name: 'Aufgaben neu würfeln' })).toBeVisible();
+    await panel.getByRole('button', { name: 'eigene …' }).click();
     await expect(page.getByRole('dialog', { name: 'Seiteneinrichtung' })).toBeVisible();
     await page.keyboard.press('Escape');
     await page
@@ -440,7 +442,7 @@ test.describe('Thema Seiten', () => {
       .click();
     await page
       .getByRole('dialog', { name: 'Seiten' })
-      .getByRole('button', { name: 'Seitenrahmen …' })
+      .getByRole('button', { name: 'Seitenrahmen bearbeiten …' })
       .click();
     await expect(page.getByRole('dialog', { name: 'Seitenrahmen' })).toBeVisible();
   });
@@ -465,7 +467,7 @@ test.describe('Prüfen', () => {
       .getByRole('navigation', { name: 'Federmäppchen' })
       .getByRole('button', { name: 'Seiten' })
       .click();
-    await page.getByRole('button', { name: 'Seite hinzufügen' }).click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
     await page.keyboard.press('Escape');
     await writeText(page, 'Ein Fehlr');
     await page.keyboard.press('Escape');
@@ -714,5 +716,85 @@ test.describe('Lerngruppen im Editor', () => {
     await expect(
       page.getByRole('dialog', { name: 'Drucken' }).getByLabel('Lerngruppe'),
     ).toHaveCount(0);
+  });
+});
+
+test.describe('Seiten-Panel mit Reitern', () => {
+  const openTab = async (page: Page, tab: string) => {
+    if (!(await page.locator('.palette-tray[data-theme="seiten"]').isVisible()))
+      await page
+        .getByRole('navigation', { name: 'Federmäppchen' })
+        .getByRole('button', { name: 'Seiten' })
+        .click();
+    await page.getByRole('tab', { name: tab, exact: true }).click();
+  };
+
+  test.beforeEach(async ({ page }) => {
+    await signInWithDocument(page);
+  });
+
+  test('Seiten: Miniaturen, Neue Seite, Duplizieren, Wechseln', async ({ page }) => {
+    await openTab(page, 'Seiten');
+    const thumbs = page
+      .getByRole('tabpanel', { name: 'Seiten' })
+      .locator('.page-thumb:not(.page-thumb-add)');
+    await expect(thumbs).toHaveCount(1);
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
+    await expect(thumbs).toHaveCount(2);
+    await page.getByRole('button', { name: 'Seite 1: weitere Aktionen' }).click();
+    await page.getByRole('menuitem', { name: 'Duplizieren' }).click();
+    await expect(thumbs).toHaveCount(3);
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 3');
+    await page.getByRole('button', { name: 'Seite 3', exact: true }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 3 / 3');
+    await expect(thumbs.first().locator('.page-thumb-preview svg')).toHaveCount(1);
+  });
+
+  test('Seiten: Hinweis zur Seite über das Menü der Miniatur', async ({ page }) => {
+    await openTab(page, 'Seiten');
+    await page.getByRole('button', { name: 'Seite 1: weitere Aktionen' }).click();
+    await page.getByRole('menuitem', { name: 'Hinweis zur Seite …' }).click();
+    const note = page.getByLabel('Hinweis für Lehrkräfte');
+    await note.fill('Erst mündlich');
+    await expect(note).toHaveValue('Erst mündlich');
+  });
+
+  test('Ebenen als eigener Reiter', async ({ page }) => {
+    await insertField(page);
+    await openTab(page, 'Ebenen');
+    await expect(
+      page.getByRole('tabpanel', { name: 'Ebenen' }).locator('.layer-list li'),
+    ).toHaveCount(1);
+  });
+
+  test('Blatt: Kopfzeile aus und wieder an, Rückgängig', async ({ page }) => {
+    await openTab(page, 'Blatt');
+    const header = page.getByRole('switch', { name: 'Kopfzeile „Name / Datum“' });
+    await expect(header).toHaveAttribute('aria-checked', 'true');
+    await header.click();
+    await expect(page.locator('.sheet .ab-frame')).toHaveCount(0);
+    await expect(header).toHaveAttribute('aria-checked', 'false');
+    await header.click();
+    await expect(page.locator('.sheet .ab-frame')).toHaveCount(1);
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(page.locator('.sheet .ab-frame')).toHaveCount(0);
+  });
+
+  test('Blatt: Format und Ränder per Auswahl', async ({ page }) => {
+    await openTab(page, 'Blatt');
+    await page.getByRole('radio', { name: 'A5' }).click();
+    expect((await page.getByTestId('seite-1').boundingBox())!.width).toBeCloseTo(
+      (148 / 25.4) * 96,
+      0,
+    );
+    await page.getByRole('radio', { name: 'breit' }).click();
+    await expect(page.getByRole('radio', { name: 'breit' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await page.getByRole('button', { name: 'eigene …' }).click();
+    await expect(
+      page.getByRole('dialog', { name: 'Seiteneinrichtung' }).getByLabel(/Oben/),
+    ).toHaveValue('20');
   });
 });

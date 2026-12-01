@@ -1,4 +1,4 @@
-import { chooseProperty, openPages, runCommand } from './helpers.js';
+import { chooseProperty, openPages, runCommand, openPageNote } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   API_HEADERS,
@@ -961,7 +961,7 @@ test.describe('2.9 Seitenrahmen', () => {
 
   test('wendet den Rahmen auf alle Seiten an', async ({ page }) => {
     await openPages(page);
-    await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
     await runCommand(page, 'Seitenrahmen');
     const dialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
     await dialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
@@ -1001,14 +1001,14 @@ test.describe('2.10 Seiteneinrichtung', () => {
 
 test.describe('2.11 Hinweise für Lehrkräfte', () => {
   test('speichert den Hinweis und druckt ihn nicht', async ({ page }) => {
-    await openPages(page);
+    await openPageNote(page);
     const note = page.getByLabel('Hinweis für Lehrkräfte');
     await note.fill('Mit der Klasse zuerst mündlich üben.');
     await expect(note).toHaveValue('Mit der Klasse zuerst mündlich üben.');
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
     await page.reload();
-    await openPages(page);
+    await openPageNote(page);
     await expect(page.getByLabel('Hinweis für Lehrkräfte')).toHaveValue(
       'Mit der Klasse zuerst mündlich üben.',
     );

@@ -12,6 +12,9 @@ export interface UiState {
   /** Seiten-Panel angeheftet. */
   pagesPinned: boolean;
   setPagesPinned(pinned: boolean): void;
+  /** Gewählter Reiter im Seiten-Panel. */
+  pagesTab: 'seiten' | 'ebenen' | 'blatt';
+  setPagesTab(tab: 'seiten' | 'ebenen' | 'blatt'): void;
   /** Prüfliste (Rechtschreibung im ganzen Blatt). */
   spellOpen: boolean;
   setSpellOpen(open: boolean): void;
@@ -56,6 +59,8 @@ export const useUiStore = create<UiState>((set) => ({
     persist({ pagesPinned });
     set({ pagesPinned });
   },
+  pagesTab: 'seiten',
+  setPagesTab: (pagesTab) => set({ pagesTab }),
   spellOpen: false,
   setSpellOpen: (spellOpen) => set({ spellOpen }),
 }));

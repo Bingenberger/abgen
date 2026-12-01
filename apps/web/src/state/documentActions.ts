@@ -225,22 +225,23 @@ export function teacherNoteText(pageIndex: number): string {
 // Vorlage in ein bestehendes Blatt einfügen (neue Oberfläche)
 // ---------------------------------------------------------------------------
 
-/**
- * Seiten einer Vorlage hinter `afterPageIndex` einfügen: neue Kennungen für
- * Seiten, Felder, Gruppen und Layoutlinien (Verweise werden mitgeführt);
- * fehlende Bilder und Rahmen kommen aus der Vorlage. Ein Rückgängig-Schritt.
- */
-export function insertTemplatePages(template: WorksheetDocument, afterPageIndex: number): void {
+/** Seiten mit neuen Kennungen kopieren; Verweise (Gruppe, Textfluss, Layoutlinien, verknüpfte Felder) werden mitgeführt. */
+function clonePages(
+  pages: readonly WorksheetDocument['pages'][number][],
+  groups: WorksheetDocument['groups'],
+): { pages: WorksheetDocument['pages']; groups: WorksheetDocument['groups'] } {
   const itemIds = new Map<string, string>();
   const guideIds = new Map<string, string>();
   const groupIds = new Map<string, string>();
-  for (const page of template.pages) {
-    for (const item of page.items) itemIds.set(item.id, newId());
+  for (const page of pages) {
+    for (const item of page.items) {
+      itemIds.set(item.id, newId());
+      if (item.groupId && !groupIds.has(item.groupId)) groupIds.set(item.groupId, newId());
+    }
     for (const guide of page.guides) guideIds.set(guide.id, newId());
   }
-  for (const id of Object.keys(template.groups)) groupIds.set(id, newId());
 
-  const pages = template.pages.map((page) => ({
+  const copies = pages.map((page) => ({
     ...structuredClone(page),
     id: newId(),
     guides: page.guides.map((guide) => ({ ...guide, id: guideIds.get(guide.id)! })),
@@ -256,7 +257,7 @@ export function insertTemplatePages(template: WorksheetDocument, afterPageIndex:
         copy.anchors = copy.anchors
           .filter((anchor) => guideIds.has(anchor.guideId))
           .map((anchor) => ({ guideId: guideIds.get(anchor.guideId)! }));
-      // Textfluss zeigt auf ein Feld der Vorlage: auf dessen neue Kennung umbiegen.
+      // Textfluss zeigt auf ein kopiertes Feld: auf dessen neue Kennung umbiegen.
       if ('flowTo' in copy && copy.flowTo) {
         const target = itemIds.get(copy.flowTo);
         if (target) copy.flowTo = target;
@@ -270,22 +271,100 @@ export function insertTemplatePages(template: WorksheetDocument, afterPageIndex:
     }),
   }));
 
+  const newGroups: WorksheetDocument['groups'] = {};
+  for (const [id, groupId] of groupIds) {
+    const group = groups[id];
+    if (!group) continue;
+    newGroups[groupId] = {
+      ...structuredClone(group),
+      id: groupId,
+      memberIds: group.memberIds
+        .filter((member) => itemIds.has(member))
+        .map((member) => itemIds.get(member)!),
+    };
+  }
+  return { pages: copies, groups: newGroups };
+}
+
+/**
+ * Seiten einer Vorlage hinter `afterPageIndex` einfügen: neue Kennungen für
+ * Seiten, Felder, Gruppen und Layoutlinien (Verweise werden mitgeführt);
+ * fehlende Bilder und Rahmen kommen aus der Vorlage. Ein Rückgängig-Schritt.
+ */
+export function insertTemplatePages(template: WorksheetDocument, afterPageIndex: number): void {
+  const { pages, groups } = clonePages(template.pages, template.groups);
   editor().apply('Vorlage einfügen', (draft) => {
     draft.pages.splice(afterPageIndex + 1, 0, ...pages);
-    for (const [id, group] of Object.entries(template.groups)) {
-      const groupId = groupIds.get(id)!;
-      draft.groups[groupId] = {
-        ...structuredClone(group),
-        id: groupId,
-        memberIds: group.memberIds
-          .filter((member) => itemIds.has(member))
-          .map((member) => itemIds.get(member)!),
-      };
-    }
+    Object.assign(draft.groups, groups);
     for (const [id, asset] of Object.entries(template.assets))
       if (!draft.assets[id]) draft.assets[id] = structuredClone(asset);
     for (const [id, frame] of Object.entries(template.frames))
       if (!draft.frames[id]) draft.frames[id] = structuredClone(frame);
   });
   selection().setPage(afterPageIndex + 1);
+}
+
+/** Seite direkt dahinter kopieren (neue Kennungen); danach steht man auf der Kopie. */
+export function duplicatePage(index: number): void {
+  const document = editor().document;
+  const page = document.pages[index];
+  if (!page) return;
+  const { pages, groups } = clonePages([page], document.groups);
+  editor().apply('Seite duplizieren', (draft) => {
+    draft.pages.splice(index + 1, 0, ...pages);
+    Object.assign(draft.groups, groups);
+  });
+  selection().setPage(index + 1);
+}
+
+/** Seite an eine andere Stelle schieben; die Ansicht folgt ihr. */
+export function movePage(from: number, to: number): void {
+  const count = editor().document.pages.length;
+  if (from === to || from < 0 || to < 0 || from >= count || to >= count) return;
+  editor().apply('Seite verschieben', (draft) => {
+    const [page] = draft.pages.splice(from, 1);
+    if (page) draft.pages.splice(to, 0, page);
+  });
+  selection().setPage(to);
+}
+
+/** Zuletzt benutzter Rahmen, damit „Kopfzeile an“ ihn zurückbringt (nur in dieser Sitzung). */
+let lastFrameId: string | null = null;
+
+/** Hat irgendeine Seite eine Kopfzeile (einen Seitenrahmen)? */
+export function headerEnabled(document: WorksheetDocument): boolean {
+  return document.pages.some((page) => !!page.frameId);
+}
+
+/** Kopfzeile „Name / Datum“ auf allen Seiten aus- oder einschalten. */
+export function setHeaderEnabled(on: boolean): void {
+  const document = editor().document;
+  if (!on) {
+    lastFrameId = document.pages.find((page) => page.frameId)?.frameId ?? lastFrameId;
+    editor().apply('Kopfzeile aus', (draft) => {
+      for (const page of draft.pages) delete page.frameId;
+    });
+    return;
+  }
+  const known = lastFrameId && document.frames[lastFrameId] ? lastFrameId : null;
+  const existing = known ?? Object.keys(document.frames)[0] ?? null;
+  const frameId = existing ?? newId();
+  editor().apply('Kopfzeile an', (draft) => {
+    if (!existing) draft.frames[frameId] = standardFrame(frameId);
+    for (const page of draft.pages) page.frameId = frameId;
+  });
+}
+
+function standardFrame(id: string): PageFrame {
+  return {
+    id,
+    name: 'Standard',
+    header: [{ blocks: [defaultBlock('name'), defaultBlock('date')] }],
+    footer: [],
+    taskBlocks: 1,
+    pointsColumn: { enabled: false, sumInFooter: false },
+    lines: [],
+    font: { family: 'andika' },
+    fontSize: 11,
+  };
 }

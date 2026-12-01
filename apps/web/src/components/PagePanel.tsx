@@ -2,42 +2,8 @@ import { useEditorStore } from '../state/editorStore.js';
 import { setTeacherNote } from '../state/documentActions.js';
 import { richTextToPlain } from '@abgen/model';
 import { useSelectionStore } from '../state/selectionStore.js';
-import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
+import { addGuide, removeGuide, toggleAnchor } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
-
-/** Seitenliste mit Hinzufügen und Löschen. */
-export function PageList() {
-  const document_ = useEditorStore((state) => state.document);
-  const pageIndex = useSelectionStore((state) => state.pageIndex);
-  const setPage = useSelectionStore((state) => state.setPage);
-  return (
-    <section className="pages">
-      <h2>Seiten</h2>
-      <ol className="page-list">
-        {document_.pages.map((entry, index) => (
-          <li key={entry.id}>
-            <button type="button" aria-current={index === pageIndex} onClick={() => setPage(index)}>
-              Seite {index + 1}
-              <em>{entry.items.length} Felder</em>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <div className="button-row">
-        <button type="button" onClick={() => addPage()}>
-          Seite hinzufügen
-        </button>
-        <button
-          type="button"
-          onClick={() => removePage(pageIndex)}
-          disabled={document_.pages.length < 2}
-        >
-          Seite löschen
-        </button>
-      </div>
-    </section>
-  );
-}
 
 /** Hinweis für Lehrkräfte zur aktuellen Seite (wird nie gedruckt). */
 export function TeacherNote() {

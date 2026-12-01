@@ -10,6 +10,7 @@ import {
   signInWithDocument,
   openPages,
   runCommand,
+  openGuides,
 } from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
@@ -35,7 +36,7 @@ test.describe('1.1 Seitenansicht', () => {
 
   test('zeigt mehrere Seiten untereinander', async ({ page }) => {
     await openPages(page);
-    await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
     await expect(page.getByTestId('seite-2')).toBeVisible();
     const first = await page.getByTestId('seite-1').boundingBox();
     const second = await page.getByTestId('seite-2').boundingBox();
@@ -267,7 +268,7 @@ test.describe('1.4 Anordnen', () => {
     await insertField(page);
     await page.keyboard.press('Control+c');
     await openPages(page);
-    await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
     await page.keyboard.press('Control+v');
     await expect(page.locator('.sheet.is-active .item')).toHaveCount(1);
     await expect(page.locator('.item')).toHaveCount(2);
@@ -276,7 +277,7 @@ test.describe('1.4 Anordnen', () => {
   test('ändert die Ebenenreihenfolge', async ({ page }) => {
     await insertField(page);
     await insertField(page);
-    await openPages(page);
+    await openPages(page, 'Ebenen');
     const layers = page.locator('.layer-list li');
     await expect(layers).toHaveCount(2);
     await page.keyboard.press('Control+Shift+ArrowDown');
@@ -308,7 +309,7 @@ test.describe('1.4 Anordnen', () => {
     await insertField(page);
     await setShape(page, 'X', 90);
 
-    await openPages(page);
+    await openPages(page, 'Ebenen');
     const entries = page.locator('.layer-list li');
     await expect(entries).toHaveCount(2);
     // Oben in der Liste steht das vorderste Feld – das zuletzt eingefügte.
@@ -321,7 +322,7 @@ test.describe('1.4 Anordnen', () => {
   test('verankert die Auswahl an einer Layoutlinie', async ({ page }) => {
     await insertField(page);
     await setShape(page, 'X', 20);
-    await openPages(page);
+    await openGuides(page);
     await page.getByRole('button', { name: 'Senkrechte Linie' }).click();
     await page.getByRole('button', { name: 'Verankern' }).click();
     await expect(page.locator('.layout-guide-vertical')).toHaveCount(1);

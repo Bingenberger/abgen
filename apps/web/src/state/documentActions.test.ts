@@ -3,7 +3,13 @@ import { createDocument, type WorksheetDocument } from '@abgen/model';
 import { useEditorStore } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { createItemOfType } from './factories.js';
-import { insertTemplatePages } from './documentActions.js';
+import {
+  duplicatePage,
+  headerEnabled,
+  insertTemplatePages,
+  movePage,
+  setHeaderEnabled,
+} from './documentActions.js';
 
 const rect = { x: 10, y: 10, width: 40, height: 20 };
 const asset = {
@@ -87,5 +93,66 @@ describe('Vorlage mit Textfluss einfügen', () => {
     const [first, second, third] = items;
     expect(first!.type === 'text' && first!.flowTo).toBe(second!.id);
     expect(third!.type === 'text' && third!.flowTo).toBeUndefined();
+  });
+});
+
+describe('Seiten duplizieren und verschieben', () => {
+  it('dupliziert eine Seite direkt dahinter, mit neuen Kennungen', () => {
+    const shape = { ...createItemOfType('shape', rect), id: 's-1', groupId: 'g-x' };
+    const other = { ...createItemOfType('shape', rect), id: 's-2', groupId: 'g-x' };
+    useEditorStore.getState().apply('Vorbereiten', (draft) => {
+      draft.pages[0]!.items.push(shape, other);
+      draft.groups['g-x'] = { id: 'g-x', memberIds: ['s-1', 's-2'] };
+    });
+    const before = useEditorStore.getState().past.length;
+    duplicatePage(0);
+    const doc = useEditorStore.getState().document;
+    expect(doc.pages).toHaveLength(3);
+    expect(doc.pages[2]!.id).toBe('p-2');
+    const copy = doc.pages[1]!;
+    expect(copy.items.map((item) => item.id)).not.toContain('s-1');
+    const groupId = copy.items[0]!.groupId!;
+    expect(groupId).not.toBe('g-x');
+    expect(doc.groups[groupId]!.memberIds).toEqual(copy.items.map((item) => item.id));
+    expect(useSelectionStore.getState().pageIndex).toBe(1);
+    expect(useEditorStore.getState().past.length).toBe(before + 1);
+  });
+
+  it('verschiebt eine Seite und folgt ihr', () => {
+    const ids = () => useEditorStore.getState().document.pages.map((page) => page.id);
+    const first = ids()[0];
+    movePage(0, 1);
+    expect(ids()[1]).toBe(first);
+    expect(useSelectionStore.getState().pageIndex).toBe(1);
+    useEditorStore.getState().undo();
+    expect(ids()[0]).toBe(first);
+  });
+});
+
+describe('Kopfzeile Name/Datum', () => {
+  it('schaltet die Kopfzeile auf allen Seiten aus und mit demselben Rahmen wieder an', () => {
+    const doc = () => useEditorStore.getState().document;
+    const frameId = doc().pages[0]!.frameId;
+    expect(frameId).toBeDefined();
+    expect(headerEnabled(doc())).toBe(true);
+    setHeaderEnabled(false);
+    expect(doc().pages.every((page) => !page.frameId)).toBe(true);
+    expect(doc().frames[frameId!]).toBeDefined();
+    expect(headerEnabled(doc())).toBe(false);
+    setHeaderEnabled(true);
+    expect(doc().pages.map((page) => page.frameId)).toEqual([frameId, frameId]);
+    useEditorStore.getState().undo();
+    expect(headerEnabled(doc())).toBe(false);
+  });
+
+  it('legt ohne Rahmen einen Standardrahmen an', () => {
+    useEditorStore.getState().apply('Ohne Rahmen', (draft) => {
+      draft.frames = {};
+      for (const page of draft.pages) delete page.frameId;
+    });
+    setHeaderEnabled(true);
+    const doc = useEditorStore.getState().document;
+    expect(Object.keys(doc.frames)).toHaveLength(1);
+    expect(doc.pages.every((page) => page.frameId)).toBe(true);
   });
 });

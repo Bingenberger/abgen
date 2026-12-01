@@ -2,6 +2,7 @@ export * from './common.js';
 export * from './fonts.js';
 export * from './text.js';
 export * from './task.js';
+export * from './wordProblem.js';
 export * from './items.js';
 export * from './lineature.js';
 export * from './page.js';

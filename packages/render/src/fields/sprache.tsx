@@ -137,11 +137,31 @@ export function LetterCloudContent({
       className="ab-field ab-lettercloud"
       style={{
         ...fontStyle(item.font, styles.defaultFont),
-        fontSize: `${item.fontSize ?? styles.defaultFontSize}pt`,
+        // Ohne eigene Größe groß genug, um die Buchstaben gut zu erkennen.
+        fontSize: `${item.fontSize ?? Math.max(styles.defaultFontSize, 20)}pt`,
         color: resolveColor(styles.textColor, setup),
       }}
       data-motif={item.motif ?? 'list'}
     >
+      {item.motif === 'cloud' ? (
+        // Zarter Umriss, damit die Wolke sofort als Wolke erkennbar ist.
+        <svg
+          className="ab-cloud-outline"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 84Q4 84 6 70Q2 54 18 52Q16 32 34 30Q42 12 60 20Q78 14 82 34Q98 38 95 56Q100 80 80 84Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={0.8}
+            strokeDasharray="3 2"
+            vectorEffect="non-scaling-stroke"
+            opacity={0.55}
+          />
+        </svg>
+      ) : null}
       {result.pieces.map((piece, index) => (
         <span
           key={index}

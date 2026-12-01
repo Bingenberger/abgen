@@ -827,6 +827,33 @@ describe('Wortsuchrätsel und Schüttelwort (5.3/5.4)', () => {
     expect(html).toContain('ab-cloud-first');
     expect(markup(item, 'solution')).toContain('Ameise');
   });
+
+  it('Schüttelwort ohne eigene Größe ist gut lesbar (mindestens 20 pt)', () => {
+    const item = {
+      ...base,
+      type: 'letterCloud',
+      text: 'Ameise',
+      highlightFirst: true,
+      colorVariant: 'none',
+      reseed: 0,
+    } as Item;
+    expect(markup(item)).toMatch(/font-size:\s*20pt/);
+    expect(markup({ ...item, fontSize: 12 } as Item)).toMatch(/font-size:\s*12pt/);
+  });
+
+  it('Schüttelwort als Wolke zeigt den Umriss der Wolke', () => {
+    const item = {
+      ...base,
+      type: 'letterCloud',
+      text: 'Ameise',
+      motif: 'cloud',
+      highlightFirst: true,
+      colorVariant: 'none',
+      reseed: 0,
+    } as Item;
+    expect(markup(item)).toContain('ab-cloud-outline');
+    expect(markup({ ...item, motif: 'heart' } as Item)).not.toContain('ab-cloud-outline');
+  });
 });
 
 describe('Mathematikfelder (6.1)', () => {

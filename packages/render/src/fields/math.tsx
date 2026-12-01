@@ -58,7 +58,13 @@ export function FrameField({ item, context }: FieldProps) {
     <div className="ab-math ab-frame">
       <div
         className="ab-frame-grid"
-        style={{ gridTemplateColumns: `repeat(${size.cols}, 1fr)` }}
+        style={
+          {
+            gridTemplateColumns: `repeat(${size.cols}, 1fr)`,
+            '--ab-cols': size.cols,
+            '--ab-rows': size.rows,
+          } as CSSProperties
+        }
         data-cols={size.cols}
       >
         {Array.from({ length: size.cols * size.rows }, (_, index) => {
@@ -252,7 +258,10 @@ export function ClockField({ item, context }: FieldProps) {
   const solutionColor = resolveColor('solution', context.document.setup);
 
   return (
-    <div className="ab-math ab-clocks">
+    <div
+      className="ab-math ab-clocks"
+      style={{ '--ab-count': Math.max(1, times.length) } as CSSProperties}
+    >
       {times.map((slot) => {
         const hourCell = cells.get(`${slot}.hour`);
         const minuteCell = cells.get(`${slot}.minute`);

@@ -11,6 +11,8 @@ export const FIELD_CSS = `
   position: relative;
   background: #fff;
   box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .ab-sheet * {
@@ -182,14 +184,14 @@ export const FIELD_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2mm;
+  gap: 3mm;
   margin: 0 0 1.5mm;
 }
 
 .ab-money-pieces {
   display: flex;
   flex-wrap: wrap;
-  gap: 1mm;
+  gap: 1.6mm;
 }
 
 .ab-coin,
@@ -216,38 +218,57 @@ export const FIELD_CSS = `
 
 .ab-block {
   display: inline-block;
+  box-sizing: border-box;
   border: 0.25mm solid currentColor;
+  /* Ein Einer ist 1,1 mm groß; Zehner und Hunderter sind daraus gegliedert. */
+  --ab-unit: 1.1mm;
+  --ab-grid: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .ab-block-ones {
-  width: 1.6mm;
-  height: 1.6mm;
+  width: var(--ab-unit);
+  height: var(--ab-unit);
 }
 
 .ab-block-tens {
-  width: 1.6mm;
-  height: 16mm;
+  width: var(--ab-unit);
+  height: calc(var(--ab-unit) * 10);
+  background-image: linear-gradient(to bottom, var(--ab-grid) 0.12mm, transparent 0.12mm);
+  background-size: 100% var(--ab-unit);
 }
 
-.ab-block-hundreds {
-  width: 16mm;
-  height: 16mm;
+.ab-block-hundreds,
+.ab-block-thousands {
+  width: calc(var(--ab-unit) * 10);
+  height: calc(var(--ab-unit) * 10);
+  background-image:
+    linear-gradient(to bottom, var(--ab-grid) 0.12mm, transparent 0.12mm),
+    linear-gradient(to right, var(--ab-grid) 0.12mm, transparent 0.12mm);
+  background-size: var(--ab-unit) var(--ab-unit);
 }
 
 .ab-block-thousands {
-  width: 16mm;
-  height: 16mm;
-  background: repeating-linear-gradient(45deg, currentColor 0 0.4mm, transparent 0.4mm 2mm);
+  border-width: 0.5mm;
+  box-shadow: 0.8mm -0.8mm 0 -0.25mm currentColor;
 }
 
 .ab-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 4.5mm;
   height: 4.5mm;
   border: 0.3mm solid currentColor;
-  margin-right: 0.8mm;
+  margin-right: 1.2mm;
+  /* Das Häkchen bleibt im Kästchen. */
+  font-size: 3.6mm;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.ab-choice-label {
+  margin-right: 3mm;
 }
 
 .ab-choice-boxes,
@@ -568,6 +589,10 @@ export const FIELD_CSS = `
   flex-direction: column;
   gap: 1.5mm;
   align-items: center;
+  width: 100%;
+  height: 100%;
+  /* Das Raster passt sich dem Feld an: breit genug, aber nie höher als Platz ist. */
+  container-type: size;
 }
 
 .ab-frame-grid {
@@ -575,6 +600,9 @@ export const FIELD_CSS = `
   gap: 0.6mm;
   border: 0.4mm solid currentColor;
   padding: 0.6mm;
+  box-sizing: border-box;
+  width: min(100cqw, (100cqh - 1.6em - 3mm) * var(--ab-cols) / var(--ab-rows) * 0.9);
+  min-width: calc(var(--ab-cols) * 3mm);
 }
 
 .ab-frame-cell {
@@ -582,7 +610,7 @@ export const FIELD_CSS = `
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
-  min-width: 4mm;
+  min-width: 0;
   border: 0.2mm solid #9aa3b2;
 }
 
@@ -648,6 +676,9 @@ export const FIELD_CSS = `
   display: flex;
   gap: 4mm;
   justify-content: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
 }
 
 .ab-clock {
@@ -658,8 +689,13 @@ export const FIELD_CSS = `
 }
 
 .ab-clock-face {
-  width: 28mm;
-  height: 28mm;
+  /* So groß, wie das Feld es zulässt (Platz für die Uhrzeit darunter). */
+  --ab-face: min(
+    (100cqw - (var(--ab-count) - 1) * 4mm) / var(--ab-count),
+    100cqh - 1.6em - 1mm
+  );
+  width: max(18mm, var(--ab-face));
+  height: max(18mm, var(--ab-face));
 }
 
 .ab-clock-text {
@@ -742,7 +778,13 @@ export const FIELD_CSS = `
 
 .ab-partial-steps {
   margin: 0;
-  padding-left: 5mm;
+  padding-left: 0;
+}
+
+/* Nummern stehen im Feld, nicht links davor (sie wurden sonst abgeschnitten). */
+.ab-math ol {
+  padding-left: 0;
+  list-style-position: inside;
 }
 
 .ab-decomposition-row {
@@ -883,6 +925,14 @@ export const FIELD_CSS = `
 .ab-cloud-piece {
   position: absolute;
   white-space: nowrap;
+}
+
+.ab-cloud-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .ab-cloud-first {

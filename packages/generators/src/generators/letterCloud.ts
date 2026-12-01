@@ -93,7 +93,7 @@ export function buildLetterCloud(config: LetterCloudConfig, rng: Rng): LetterClo
       text: parts[sourceIndex]!,
       x: Math.min(95, Math.max(5, spot.x + rng.int(-jitter, jitter))),
       y: Math.min(95, Math.max(5, spot.y + rng.int(-jitter, jitter))),
-      rotation: motif ? rng.int(-25, 25) : rng.int(-12, 12),
+      rotation: rng.int(-12, 12),
       first: sourceIndex === 0 && config.highlightFirst,
       index: sourceIndex,
     };

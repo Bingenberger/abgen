@@ -182,3 +182,10 @@ describe('Zuletzt benutzte Bilder', () => {
     expect(recentImages(doc, 1)).toHaveLength(1);
   });
 });
+
+describe('Schüttelwort', () => {
+  it('neu eingefügt erscheint es als Wolke', () => {
+    const item = createItemOfType('letterCloud', { x: 0, y: 0, width: 80, height: 50 });
+    expect(item.type === 'letterCloud' && item.motif).toBe('cloud');
+  });
+});

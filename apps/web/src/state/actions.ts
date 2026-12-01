@@ -34,6 +34,7 @@ import { regenerateTask } from './taskActions.js';
 import { withMarkEverywhere } from '../text/wholeText.js';
 import {
   createItemOfType,
+  defaultTaskSize,
   TOOL_DEFAULTS,
   type CreateItemOptions,
   type ToolType,
@@ -156,7 +157,12 @@ function settleOnLineature(item: Item, document_: WorksheetDocument, pageIndex: 
  */
 export function insertItem(type: ToolType, options: InsertOptions = {}): string {
   const { pageIndex } = selection();
-  const size = TOOL_DEFAULTS[type].size;
+  // Übungen haben je Art eine eigene Größe – schon beim Platzieren, sonst ragen
+  // breite Übungen über den Rand des Blatts.
+  const size =
+    type === 'task' && options.taskKind
+      ? defaultTaskSize(options.taskKind)
+      : TOOL_DEFAULTS[type].size;
   const asset = options.asset;
   const height =
     !options.rect && asset?.meta.widthPx && asset.meta.heightPx

@@ -4,6 +4,7 @@ import {
   entriesFor,
   recentImages,
   searchPalette,
+  UEBEN_TOPICS,
   THEMES,
   TOOL_MIME,
   type InsertThemeId,
@@ -16,6 +17,7 @@ import { useEditorStore } from '../../state/editorStore.js';
 import { insertUploadedImages } from '../../state/imageImport.js';
 import { useUiStore } from '../../state/uiStore.js';
 import type { ImageSource } from '../../api/assets.js';
+import { ExercisePreview } from './ExercisePreview.js';
 import { FieldCatalog, type CatalogType } from '../choices/FieldCatalog.js';
 import { ImageUploadDialog } from '../ImageUploadDialog.js';
 import { LibraryDialog } from '../LibraryDialog.js';
@@ -31,12 +33,16 @@ export interface PencilCaseProps {
  * darüber die Auswahl. Kacheln fügen per Klick in die Blattmitte ein oder
  * lassen sich aufs Blatt ziehen.
  */
+/** Übungen mit echter Mini-Vorschau; Nummer und Lösungsfelder zeigen ihr Symbol. */
+const PREVIEW_TYPES = new Set<string>(['task', 'wordSearch', 'letterCloud']);
+
 export function PencilCase({ pages }: PencilCaseProps) {
   const tray = useUiStore((state) => state.tray);
   const openTray = useUiStore((state) => state.openTray);
   const pinned = useUiStore((state) => state.pagesPinned);
   const setPinned = useUiStore((state) => state.setPagesPinned);
   const [query, setQuery] = useState('');
+  const [topic, setTopic] = useState(UEBEN_TOPICS[0]!.id);
   const [dragging, setDragging] = useState(false);
   const [catalog, setCatalog] = useState<CatalogType | null>(null);
   const [imageTab, setImageTab] = useState<'upload' | ImageSource | null>(null);
@@ -123,6 +129,9 @@ export function PencilCase({ pages }: PencilCaseProps) {
           type="button"
           className="palette-tile"
           data-theme={entry.theme}
+          {...(entry.action.kind === 'insert' && entry.action.options?.taskKind
+            ? { 'data-task-kind': entry.action.options.taskKind }
+            : {})}
           title={entry.hint}
           draggable={draggable}
           onDragStart={(event) => {
@@ -139,9 +148,18 @@ export function PencilCase({ pages }: PencilCaseProps) {
           onDragEnd={() => close()}
           onClick={() => run(entry.action)}
         >
-          <span className="palette-icon" aria-hidden="true">
-            {entry.icon}
-          </span>
+          {entry.action.kind === 'insert' && PREVIEW_TYPES.has(entry.action.type) ? (
+            <ExercisePreview
+              type={entry.action.type}
+              {...(entry.action.options ? { options: entry.action.options } : {})}
+              width={96}
+              height={54}
+            />
+          ) : (
+            <span className="palette-icon" aria-hidden="true">
+              {entry.icon}
+            </span>
+          )}
           <span>{entry.label}</span>
         </button>
       </li>
@@ -192,6 +210,35 @@ export function PencilCase({ pages }: PencilCaseProps) {
                     Keine passenden Felder gefunden.
                   </p>
                 )
+              ) : theme.id === 'ueben' ? (
+                <>
+                  <div className="tabs palette-topics" role="tablist" aria-label="Themen">
+                    {UEBEN_TOPICS.map((entry) => (
+                      <button
+                        key={entry.id}
+                        type="button"
+                        role="tab"
+                        id={`ueben-tab-${entry.id}`}
+                        aria-selected={topic === entry.id}
+                        aria-controls={`ueben-panel-${entry.id}`}
+                        onClick={() => setTopic(entry.id)}
+                      >
+                        {entry.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id={`ueben-panel-${topic}`}
+                    aria-labelledby={`ueben-tab-${topic}`}
+                  >
+                    <ul className="palette-grid">
+                      {(
+                        UEBEN_TOPICS.find((entry) => entry.id === topic) ?? UEBEN_TOPICS[0]!
+                      ).entries.map(tile)}
+                    </ul>
+                  </div>
+                </>
               ) : (
                 grouped([
                   ...entriesFor(theme.id as InsertThemeId),

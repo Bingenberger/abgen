@@ -28,6 +28,7 @@ import {
 } from '@phosphor-icons/react';
 import type { WorksheetDocument } from '@abgen/model';
 import type { ImageSource } from '../api/assets.js';
+import type { TaskKind } from '@abgen/model';
 import { TASK_KINDS, type CreateItemOptions, type ToolType } from '../state/factories.js';
 import { GRID_DISPLAYS, SHAPE_KINDS } from '../components/choices/catalog.js';
 
@@ -186,6 +187,7 @@ const COMMAND_OF: Partial<Record<ToolType, string>> = {
 
 const THEME_TYPES: Record<Exclude<InsertThemeId, 'bilder'>, ToolType[]> = {
   schreiben: ['text', 'bubble', 'linedText', 'grid', 'formula'],
+  // Üben wird aus UEBEN_TOPICS aufgebaut; hier nur für themeOf().
   ueben: ['task', 'wordSearch', 'letterCloud', 'solutionText', 'selfCheck', 'numbering'],
   gestalten: ['shape', 'table', 'chart', 'pictogram', 'qr'],
 };
@@ -209,27 +211,7 @@ const tool = (type: ToolType): Tool => TOOLS.find((entry) => entry.type === type
 
 const EXTRA: Record<InsertThemeId, PaletteEntry[]> = {
   schreiben: [],
-  ueben: [
-    {
-      key: 'library',
-      theme: 'ueben',
-      label: 'Bibliothek',
-      hint: 'Fertige Bausteine aus deiner Bibliothek',
-      icon: <BooksIcon />,
-      action: { kind: 'library' },
-      section: 'Fertige Bausteine',
-      commandId: 'insert.library',
-    },
-    {
-      key: 'template',
-      theme: 'ueben',
-      label: 'Vorlage einfügen',
-      hint: 'Seiten einer Vorlage hinter die aktuelle Seite setzen',
-      icon: <FilesIcon />,
-      action: { kind: 'template' },
-      section: 'Fertige Bausteine',
-    },
-  ],
+  ueben: [],
   gestalten: [],
   bilder: [
     {
@@ -259,8 +241,108 @@ const EXTRA: Record<InsertThemeId, PaletteEntry[]> = {
   ],
 };
 
+const FERTIGES: PaletteEntry[] = [
+  {
+    key: 'library',
+    theme: 'ueben',
+    label: 'Bibliothek',
+    hint: 'Fertige Bausteine aus deiner Bibliothek',
+    icon: <BooksIcon />,
+    action: { kind: 'library' },
+    section: 'Fertige Bausteine',
+    commandId: 'insert.library',
+  },
+  {
+    key: 'template',
+    theme: 'ueben',
+    label: 'Vorlage einfügen',
+    hint: 'Seiten einer Vorlage hinter die aktuelle Seite setzen',
+    icon: <FilesIcon />,
+    action: { kind: 'template' },
+    section: 'Fertige Bausteine',
+  },
+];
+
+type TopicItem = TaskKind | Exclude<ToolType, 'task'>;
+const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
+  [
+    'rechnen',
+    'Rechnen',
+    ['operations', 'writtenMethod', 'partialWrittenMethod', 'decomposition', 'comparison'],
+  ],
+  [
+    'muster',
+    'Rechenmuster',
+    [
+      'numberWall',
+      'numberHouse',
+      'numberTriangle',
+      'arrowChain',
+      'numberChain',
+      'arithmeticTable',
+      'magicSquare',
+      'operatorWheel',
+      'calcWheel',
+      'multiplicationGrid',
+    ],
+  ],
+  [
+    'zahlen',
+    'Zahlen & Mengen',
+    [
+      'tenFrame',
+      'twentyFrame',
+      'hundredFrame',
+      'hundredChart',
+      'numberLine',
+      'placeValueTable',
+      'baseTenBlocks',
+    ],
+  ],
+  ['groessen', 'Größen & Geometrie', ['clock', 'money', 'geoboard']],
+  [
+    'sprache',
+    'Sprache & Rätsel',
+    ['wordSearch', 'letterCloud', 'crossword', 'syllablePuzzle', 'phonicsTable'],
+  ],
+  [
+    'pruefen',
+    'Lösen & Prüfen',
+    ['trueFalse', 'multipleChoice', 'matching', 'solutionText', 'selfCheck', 'numbering'],
+  ],
+];
+
+function topicEntry(item: TopicItem, topic: string): PaletteEntry {
+  const task = TASK_KINDS.find((entry) => entry.kind === item);
+  if (!task) return { ...toolEntry('ueben', tool(item as ToolType)), section: topic };
+  return {
+    key: `task-${task.kind}`,
+    theme: 'ueben',
+    label: task.label,
+    hint: `Übung · ${topic}`,
+    icon: <MathOperationsIcon />,
+    action: { kind: 'insert', type: 'task', options: { taskKind: task.kind } },
+    section: topic,
+  };
+}
+
+/** Übungen unter „Üben“, nach Themen (Reiter), jede Übung eine Kachel. */
+export const UEBEN_TOPICS: readonly { id: string; label: string; entries: PaletteEntry[] }[] = [
+  ...TOPICS.map(([id, label, items]) => ({
+    id,
+    label,
+    entries: items.map((item) => topicEntry(item, label)),
+  })),
+  {
+    id: 'fertiges',
+    label: 'Fertiges',
+    entries: FERTIGES.map((entry) => ({ ...entry, section: 'Fertiges' })),
+  },
+];
+
 /** Einträge eines Themas in Anzeigereihenfolge. */
 export function entriesFor(theme: InsertThemeId): PaletteEntry[] {
+  if (theme === 'ueben') return UEBEN_TOPICS.flatMap((topic) => topic.entries);
   const fields =
     theme === 'bilder' ? [] : THEME_TYPES[theme].map((type) => toolEntry(theme, tool(type)));
   return [...fields, ...EXTRA[theme]];
@@ -292,14 +374,6 @@ function variants(): PaletteEntry[] {
       hint: 'Karofeld',
       icon: entry.icon,
       action: { kind: 'insert', type: 'grid', options: { display: entry.display } },
-    })),
-    ...TASK_KINDS.map((entry): PaletteEntry => ({
-      key: `task-${entry.kind}`,
-      theme: 'ueben',
-      label: entry.label,
-      hint: 'Aufgabe',
-      icon: <MathOperationsIcon />,
-      action: { kind: 'insert', type: 'task', options: { taskKind: entry.kind } },
     })),
   ];
 }

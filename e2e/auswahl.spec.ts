@@ -38,26 +38,14 @@ test('fügt eine Form direkt aus ihrer Vorschau ein und verwirft eine abgebroche
   ).toBeChecked();
 });
 
-test('zeigt alle Aufgaben als Vorschau, filtert und fügt die gewählte Aufgabe sofort ein', async ({
-  page,
-}) => {
-  await page
-    .getByRole('navigation', { name: 'Federmäppchen' })
-    .getByRole('button', { name: 'Üben' })
-    .click();
-  await page.locator('.palette-tray').getByRole('button', { name: 'Aufgabe', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Aufgaben einfügen', exact: true });
-  await expect(dialog.locator('.catalog-tile')).toHaveCount(31);
-  await dialog.getByRole('button', { name: 'Rechenmuster', exact: true }).click();
-  await dialog.getByRole('textbox', { name: 'Aufgaben suchen', exact: true }).fill('mauer');
-  await expect(dialog.locator('.catalog-tile')).toHaveCount(1);
-  await dialog.getByRole('button', { name: 'Zahlenmauer', exact: true }).click();
-  await expect(page.locator('.item-task')).toHaveCount(1);
+test('ändert die Aufgabenart über den Katalog mit Vorschauen', async ({ page }) => {
+  await insertFromToolbar(page, 'Aufgabe', 'numberWall');
   await expect(page.getByRole('button', { name: 'Aufgabenart ändern' })).toContainText(
     'Zahlenmauer',
   );
   await page.getByRole('button', { name: 'Aufgabenart ändern' }).click();
   const change = page.getByRole('dialog', { name: 'Aufgabenart ändern', exact: true });
+  await expect(change.locator('.catalog-tile')).toHaveCount(31);
   await change.getByRole('button', { name: 'Uhr', exact: true }).click();
   await expect(page.locator('.item-task')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Aufgabenart ändern' })).toContainText('Uhr');

@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { createDocument, type WorksheetDocument } from '@abgen/model';
-import { createItemOfType } from '../state/factories.js';
-import { entriesFor, recentImages, searchPalette, THEMES, TOOLS, type ThemeId } from './palette.js';
+import { createItemOfType, TASK_KINDS } from '../state/factories.js';
+import {
+  entriesFor,
+  recentImages,
+  searchPalette,
+  THEMES,
+  TOOLS,
+  UEBEN_TOPICS,
+  type ThemeId,
+} from './palette.js';
 
 const INSERT_THEMES = ['schreiben', 'ueben', 'gestalten', 'bilder'] as const;
 const labels = (theme: Exclude<ThemeId, 'seiten'>) => entriesFor(theme).map((e) => e.label);
@@ -34,20 +42,75 @@ describe('Federmäppchen: Themen und Einträge', () => {
     expect(labels('schreiben')).toEqual(['Text', 'Sprechblase', 'Lineatur', 'Karofeld', 'Formel']);
   });
 
-  it('Üben enthält die Übungen und die Bibliothek als fertigen Baustein', () => {
-    expect(labels('ueben')).toEqual([
-      'Aufgabe',
+  it('Üben: Themen in fester Reihenfolge mit den Übungen laut Entwurf', () => {
+    expect(UEBEN_TOPICS.map((topic) => topic.label)).toEqual([
+      'Rechnen',
+      'Rechenmuster',
+      'Zahlen & Mengen',
+      'Größen & Geometrie',
+      'Sprache & Rätsel',
+      'Lösen & Prüfen',
+      'Fertiges',
+    ]);
+    const labels = (id: string) =>
+      UEBEN_TOPICS.find((topic) => topic.label === id)!.entries.map((entry) => entry.label);
+    expect(labels('Rechnen')).toEqual([
+      'Rechenpäckchen',
+      'Schriftliches Rechnen',
+      'Halbschriftliches Rechnen',
+      'Zerlegungsaufgabe',
+      'Vergleichsaufgabe',
+    ]);
+    expect(labels('Rechenmuster')).toEqual([
+      'Zahlenmauer',
+      'Zahlenhaus',
+      'Rechendreieck',
+      'Pfeilbild',
+      'Zahlenkette',
+      'Rechentabelle',
+      'Magisches Quadrat',
+      'Operatorfeld',
+      'Rechenrad',
+      'Mal-Tabelle mit Summen',
+    ]);
+    expect(labels('Zahlen & Mengen')).toEqual([
+      'Zehnerfeld',
+      'Zwanzigerfeld',
+      'Hunderterfeld',
+      'Hundertertafel',
+      'Zahlenstrahl',
+      'Stellenwerttafel',
+      'Mehrsystemblöcke',
+    ]);
+    expect(labels('Größen & Geometrie')).toEqual(['Uhr', 'Rechengeld', 'Geobrett']);
+    expect(labels('Sprache & Rätsel')).toEqual([
       'Wortsuche',
       'Schüttelwort',
+      'Kreuzworträtsel',
+      'Silbenrätsel',
+      'Anlauttabelle',
+    ]);
+    expect(labels('Lösen & Prüfen')).toEqual([
+      'Richtig/Falsch',
+      'Ankreuzen',
+      'Zuordnen',
       'Textlösung',
       'Selbstkontrolle',
       'Nummer',
-      'Bibliothek',
-      'Vorlage einfügen',
     ]);
-    expect(entriesFor('ueben').find((e) => e.label === 'Bibliothek')?.section).toBe(
-      'Fertige Bausteine',
-    );
+    expect(labels('Fertiges')).toEqual(['Bibliothek', 'Vorlage einfügen']);
+  });
+
+  it('jede Aufgabenart steht genau einmal unter Üben, keine Sammelkachel „Aufgabe“', () => {
+    const entries = entriesFor('ueben');
+    for (const kind of TASK_KINDS)
+      expect(
+        entries.filter(
+          (entry) => entry.action.kind === 'insert' && entry.action.options?.taskKind === kind.kind,
+        ),
+        kind.label,
+      ).toHaveLength(1);
+    expect(entries.map((entry) => entry.label)).not.toContain('Aufgabe');
   });
 
   it('Gestalten enthält Form, Tabelle, Diagramm, Piktogramm, QR-Code', () => {

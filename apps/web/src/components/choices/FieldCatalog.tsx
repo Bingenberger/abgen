@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftIcon,
   MagnifyingGlassIcon,
@@ -6,16 +6,8 @@ import {
   XIcon,
   CheckIcon,
 } from '@phosphor-icons/react';
-import { createDocument, type Item, type TaskItem } from '@abgen/model';
-import { generateTask } from '@abgen/generators';
-import { FieldContent } from '@abgen/render';
-import {
-  createItemOfType,
-  defaultTaskSize,
-  TASK_KINDS,
-  TOOL_DEFAULTS,
-  type CreateItemOptions,
-} from '../../state/factories.js';
+import { TASK_KINDS, type CreateItemOptions } from '../../state/factories.js';
+import { ExercisePreview } from '../editor/ExercisePreview.js';
 import { SHAPE_KINDS, GRID_DISPLAYS, TASK_CATEGORIES } from './catalog.js';
 
 export type CatalogType = 'shape' | 'task' | 'grid';
@@ -44,35 +36,15 @@ const ENTRIES: Record<CatalogType, Entry[]> = {
   })),
 };
 const TITLES = { shape: 'Formen', task: 'Aufgaben', grid: 'Raster' };
-const previewDocument = createDocument({ seed: 4711, now: new Date(0) });
-previewDocument.styles.defaultFont = { family: 'andika' };
-const previews = new Map<string, Item>();
-function previewItem(type: CatalogType, entry: Entry) {
-  const key = `${type}-${entry.value}`;
-  const cached = previews.get(key);
-  if (cached) return cached;
-  const size = entry.options.taskKind
-    ? defaultTaskSize(entry.options.taskKind)
-    : TOOL_DEFAULTS[type].size;
-  let item = createItemOfType(type, { x: 0, y: 0, ...size }, entry.options);
-  item.id = `catalog-${key}`;
-  if (item.type === 'task')
-    item = { ...item, resolved: generateTask(previewDocument, item).cells } as TaskItem;
-  previews.set(key, item);
-  return item;
-}
 function Preview({ type, entry }: { type: CatalogType; entry: Entry }) {
-  const item = useMemo(() => previewItem(type, entry), [type, entry]);
-  const scale = Math.min(150 / ((item.width * 96) / 25.4), 82 / ((item.height * 96) / 25.4));
   return (
-    <span className="catalog-preview" aria-hidden="true">
-      <span style={{ width: `${item.width}mm`, height: `${item.height}mm`, zoom: scale }}>
-        <FieldContent
-          item={item}
-          context={{ document: previewDocument, pageIndex: 0, mode: 'print' }}
-        />
-      </span>
-    </span>
+    <ExercisePreview
+      type={type}
+      options={entry.options}
+      width={150}
+      height={82}
+      className="catalog-preview"
+    />
   );
 }
 

@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'vitest';
+import { mergeEdges, presetFor, seedFor, type Edge } from './geometry.js';
+import { roughPaths } from './rough.js';
+
+const edge = (x1: number, y1: number, x2: number, y2: number, width = 0.3): Edge => ({
+  x1,
+  y1,
+  x2,
+  y2,
+  width,
+  color: '#000',
+});
+
+/** Alle Zahlenpaare eines Pfades. */
+function points(d: string): [number, number][] {
+  const numbers = (d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) ?? []).map(Number);
+  const pairs: [number, number][] = [];
+  for (let i = 0; i + 1 < numbers.length; i += 2) pairs.push([numbers[i]!, numbers[i + 1]!]);
+  return pairs;
+}
+
+describe('mergeEdges', () => {
+  it('fasst identische Kanten zusammen', () => {
+    expect(mergeEdges([edge(0, 0, 10, 0), edge(0, 0, 10, 0)])).toHaveLength(1);
+  });
+
+  it('verbindet aneinanderstoßende Kanten auf derselben Linie', () => {
+    const merged = mergeEdges([edge(0, 0, 10, 0), edge(10, 0, 20, 0)]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({ x1: 0, y1: 0, x2: 20, y2: 0 });
+  });
+
+  it('fasst fast gleiche Linien zusammen, getrennte nicht', () => {
+    expect(mergeEdges([edge(0, 0, 10, 0), edge(0, 0.1, 10, 0.1)])).toHaveLength(1);
+    expect(mergeEdges([edge(0, 0, 10, 0), edge(0, 5, 10, 5)])).toHaveLength(2);
+  });
+
+  it('senkrechte Kanten und umgekehrte Richtung', () => {
+    const merged = mergeEdges([edge(3, 10, 3, 0), edge(3, 5, 3, 15)]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({ x1: 3, y1: 0, x2: 3, y2: 15 });
+  });
+
+  it('die breitere Strichstärke gewinnt', () => {
+    expect(mergeEdges([edge(0, 0, 10, 0, 0.25), edge(0, 0, 10, 0, 0.3)])[0]!.width).toBe(0.3);
+  });
+
+  it('schräge Kanten bleiben unverändert', () => {
+    const slanted = [edge(0, 0, 10, 10), edge(0, 0, 10, 10)];
+    expect(mergeEdges(slanted)).toHaveLength(2);
+  });
+});
+
+describe('seedFor', () => {
+  it('stabil und unterscheidbar', () => {
+    expect(seedFor('a', 0)).toBe(seedFor('a', 0));
+    expect(seedFor('a', 0)).not.toBe(seedFor('b', 0));
+    expect(seedFor('a', 0)).not.toBe(seedFor('a', 1));
+    expect(seedFor('a', 0)).toBeGreaterThan(0);
+  });
+});
+
+describe('presetFor', () => {
+  it('ab 60 Umrissen fein', () => {
+    expect(presetFor(59)).toBe('normal');
+    expect(presetFor(60)).toBe('fine');
+  });
+});
+
+describe('roughPaths', () => {
+  const line = (x2: number) => ({ kind: 'edge' as const, edge: edge(0, 0, x2, 0) });
+
+  it('gleiche Eingabe → gleicher Pfad, anderer Startwert → anderer', () => {
+    const a = roughPaths(line(30), 7, 'normal');
+    expect(roughPaths(line(30), 7, 'normal')).toEqual(a);
+    expect(roughPaths(line(30), 8, 'normal')).not.toEqual(a);
+    expect(a[0]).toMatchObject({ width: 0.3, color: '#000' });
+  });
+
+  it('normal wackelt höchstens 0,6 mm, mit zwei Strichen', () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const paths = roughPaths(line(30), seed, 'normal');
+      const d = paths.map((p) => p.d).join(' ');
+      expect((d.match(/M/g) ?? []).length).toBe(2);
+      for (const [x, y] of points(d)) {
+        expect(Math.abs(y)).toBeLessThanOrEqual(0.6);
+        expect(x).toBeGreaterThanOrEqual(-0.6);
+        expect(x).toBeLessThanOrEqual(30.6);
+      }
+    }
+  });
+
+  it('fein wackelt höchstens 0,3 mm, mit einem Strich', () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const d = roughPaths(line(5), seed, 'fine')
+        .map((p) => p.d)
+        .join(' ');
+      expect((d.match(/M/g) ?? []).length).toBe(1);
+      for (const [, y] of points(d)) expect(Math.abs(y)).toBeLessThanOrEqual(0.3);
+    }
+  });
+
+  it('Ellipse und Linienzug ergeben Pfade ohne Füllung', () => {
+    const ellipse = roughPaths(
+      { kind: 'ellipse', cx: 10, cy: 10, rx: 8, ry: 5, width: 0.3, color: '#111' },
+      3,
+      'normal',
+    );
+    expect(ellipse.length).toBeGreaterThan(0);
+    const poly = roughPaths(
+      {
+        kind: 'poly',
+        points: [
+          [0, 0],
+          [10, 0],
+          [5, 8],
+        ],
+        closed: true,
+        width: 0.3,
+        color: '#111',
+      },
+      3,
+      'normal',
+    );
+    expect(poly.length).toBeGreaterThan(0);
+  });
+});

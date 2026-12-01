@@ -107,7 +107,11 @@ export function linkedAnswers(item: SelfCheckItem, document_: WorksheetDocument)
     const linked = byId.get(id);
     if (!linked) continue;
     if (linked.type === 'solutionText') answers.push(linked.answer);
-    if (linked.type === 'task') {
+    if (linked.type === 'task' && linked.kind === 'wordProblem') {
+      // Textaufgabe: nur das Endergebnis, so wie es gedruckt ist („8 €“).
+      const result = linked.resolved.find((cell) => cell.slot === 'result');
+      if (result && result.value !== null) answers.push(String(result.value));
+    } else if (linked.type === 'task') {
       for (const cell of linked.resolved) {
         if (cell.role === 'solution' && cell.value !== null) answers.push(String(cell.value));
       }
@@ -184,11 +188,48 @@ export function distractorFor(answer: string, offset: number): string {
     const changed = asNumber + (offset % 2 === 0 ? offset : -offset);
     return String(changed < 0 ? asNumber + offset : changed);
   }
+  const shifted = distractorWithUnit(answer, offset);
+  if (shifted !== null) return shifted;
   if (answer.length < 2) return `${answer}?`;
   const chars = [...answer];
   const position = offset % (chars.length - 1);
   [chars[position], chars[position + 1]] = [chars[position + 1]!, chars[position]!];
   return chars.join('');
+}
+
+/** Uhrzeit, Dauer und Zahlen mit Komma oder Einheit („2,50 €“) plausibel verschieben. */
+function distractorWithUnit(answer: string, offset: number): string | null {
+  const sign = offset % 2 === 0 ? 1 : -1;
+  const time = /^(\d{1,2}):(\d{2}) Uhr$/u.exec(answer);
+  if (time) {
+    const minutes = Number(time[1]) * 60 + Number(time[2]);
+    let changed = minutes + sign * 5 * offset;
+    if (changed < 0) changed = minutes + 5 * offset;
+    changed %= 1440;
+    return `${Math.floor(changed / 60)}:${String(changed % 60).padStart(2, '0')} Uhr`;
+  }
+  const duration = /^(?:(\d+) h)?\s*(?:(\d+) min)?$/u.exec(answer.trim());
+  if (duration && (duration[1] || duration[2])) {
+    const minutes = Number(duration[1] ?? 0) * 60 + Number(duration[2] ?? 0);
+    let changed = minutes + sign * 5 * offset;
+    if (changed <= 0) changed = minutes + 5 * offset;
+    if (changed < 60) return `${changed} min`;
+    const rest = changed % 60;
+    return rest === 0
+      ? `${Math.floor(changed / 60)} h`
+      : `${Math.floor(changed / 60)} h ${rest} min`;
+  }
+  const number = /^(\d+)(?:,(\d+))?(\s.*)?$/u.exec(answer);
+  if (number) {
+    const places = number[2]?.length ?? 0;
+    const current = Number(`${number[1]}.${number[2] ?? 0}`);
+    const step = places === 0 ? offset : offset / 10;
+    let changed = current + sign * step;
+    if (changed < 0) changed = current + step;
+    const digits = changed.toFixed(places).replace('.', ',');
+    return `${digits}${number[3] ?? ''}`;
+  }
+  return null;
 }
 
 export function solutionFieldContent(item: Item, context: RenderContext): ReactNode | null {

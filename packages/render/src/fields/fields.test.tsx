@@ -8,6 +8,7 @@ import {
   type Item,
   type LinedTextItem,
   type NumberingItem,
+  type SelfCheckItem,
   type ShapeItem,
   type TableItem,
   type TextItem,
@@ -18,7 +19,7 @@ import { FieldContent } from './index.js';
 import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
 import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
-import { distractorFor, equalSolutionWidth } from './solutions.js';
+import { distractorFor, equalSolutionWidth, linkedAnswers } from './solutions.js';
 import { qrMatrix } from './media.js';
 import { asciiMathToMathML } from './chart.js';
 
@@ -1468,5 +1469,120 @@ describe('Neue Formate (8.2)', () => {
     expect(html).toContain('ab-pictogram');
     expect(html).toContain('Ausschneiden');
     expect(html).toContain('<path');
+  });
+});
+
+describe('Textaufgabe', () => {
+  const oneStep = [
+    { slot: 'template', value: 'geld-buch', role: 'given' },
+    { slot: 'text', value: 'Mia hat 14 €. Sie kauft ein Buch für 6 €.', role: 'given' },
+    { slot: 'question', value: 'Wie viel Geld hat Mia noch?', role: 'given' },
+    { slot: 'calc0.expr', value: '14 € − 6 €', role: 'given' },
+    { slot: 'calc0.result', value: '8 €', role: 'solution' },
+    { slot: 'answer', value: 'Mia hat noch {=1} übrig.', role: 'given' },
+    { slot: 'result', value: '8 €', role: 'solution' },
+  ];
+  const twoSteps = [
+    { slot: 'template', value: 'sach-turnhalle', role: 'given' },
+    { slot: 'text', value: 'In der Turnhalle sind 12 Kinder.', role: 'given' },
+    { slot: 'question', value: 'Wie viele?', role: 'given' },
+    { slot: 'calc0.expr', value: '12 − 5', role: 'given' },
+    { slot: 'calc0.result', value: '7', role: 'solution' },
+    { slot: 'calc1.expr', value: '{=1} + 3', role: 'given' },
+    { slot: 'calc1.result', value: '10', role: 'solution' },
+    { slot: 'answer', value: 'Jetzt sind {=2} Kinder da.', role: 'given' },
+    { slot: 'result', value: '10', role: 'solution' },
+  ];
+  const problem = (resolved: Record<string, unknown>[], display: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      width: 170,
+      height: 80,
+      type: 'task',
+      kind: 'wordProblem',
+      mode: 'generated',
+      config: { range: { min: 0, max: 100 }, taskType: 'text' },
+      generator: { version: 'wordProblem@1.0.0', reseed: 0 },
+      display,
+      resolved,
+    }) as Item;
+  const plain = (html: string) => html.replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ');
+
+  it('zeigt im Druck Text und Frage, aber keine Lösung', () => {
+    const html = plain(markup(problem(oneStep)));
+    expect(html).toContain('Mia hat 14 €.');
+    expect(html).toContain('Wie viel Geld hat Mia noch?');
+    expect(html).toContain('F:');
+    expect(html).toContain('R:');
+    expect(html).toContain('A:');
+    expect(html).not.toContain('8 €');
+    expect(html).not.toContain('{=');
+    expect(markup(problem(oneStep))).toContain('ab-wordproblem-grid');
+  });
+
+  it('füllt auf dem Lösungsblatt alles aus', () => {
+    const html = plain(markup(problem(oneStep), 'solution'));
+    expect(html).toContain('14 € − 6 € = 8 €');
+    expect(html).toContain('Mia hat noch 8 € übrig.');
+  });
+
+  it('lässt bei „Rechnung ohne Ergebnis“ alle Ergebnisse frei', () => {
+    const html = plain(markup(problem(twoSteps, { calc: 'noResult' })));
+    expect(html).toContain('12 − 5 =');
+    expect(html).toContain('+ 3 =');
+    expect(html).not.toContain('7');
+    expect(html).not.toContain('10');
+    const solved = plain(markup(problem(twoSteps, { calc: 'noResult' }), 'solution'));
+    expect(solved).toContain('7 + 3 = 10');
+  });
+
+  it('zeigt beim Satzanfang nur den Anfang', () => {
+    const html = plain(markup(problem(oneStep, { answer: 'start' })));
+    expect(html).toContain('Mia hat noch');
+    expect(html).not.toContain('übrig');
+  });
+
+  it('kann die Frage offen lassen', () => {
+    expect(plain(markup(problem(oneStep, { question: 'line' })))).not.toContain('Wie viel Geld');
+    expect(plain(markup(problem(oneStep, { question: 'line' }), 'solution'))).toContain(
+      'Wie viel Geld',
+    );
+  });
+
+  it('zeigt Zeichenplatz und Rechenkaro nach Wahl', () => {
+    expect(markup(problem(oneStep, { drawing: true }))).toContain('ab-wordproblem-drawing');
+    expect(markup(problem(oneStep))).not.toContain('ab-wordproblem-drawing');
+    expect(markup(problem(oneStep, { grid: false }))).not.toContain('ab-wordproblem-grid');
+  });
+
+  it('gibt der Selbstkontrolle nur das Endergebnis', () => {
+    const linked = { ...problem(oneStep), id: 'it-wp' } as Item;
+    const check = {
+      ...base,
+      id: 'it-check',
+      type: 'selfCheck',
+      linkedItemIds: ['it-wp'],
+      motif: 'rect',
+      distractorCount: 0,
+      reseed: 0,
+    } as Item;
+    const document_ = {
+      ...doc,
+      pages: [{ ...doc.pages[0]!, items: [linked, check] }],
+    } as WorksheetDocument;
+    expect(linkedAnswers(check as SelfCheckItem, document_)).toEqual(['8 €']);
+  });
+
+  it('bildet Ablenker im gleichen Format', () => {
+    const euro = distractorFor('8 €', 3);
+    expect(euro).toMatch(/^\d+ €$/u);
+    expect(euro).not.toBe('8 €');
+    expect(distractorFor('2,50 €', 2)).toMatch(/^\d+,\d{2} €$/u);
+    expect(distractorFor('15:30 Uhr', 2)).toMatch(/^\d{1,2}:\d{2} Uhr$/u);
+    expect(distractorFor('15:30 Uhr', 2)).not.toBe('15:30 Uhr');
+    expect(distractorFor('1 h 15 min', 1)).toMatch(/(min|h)$/u);
+    expect(distractorFor('45 min', 1)).toMatch(/min$/u);
+    expect(distractorFor('2,5', 1)).toContain(',');
+    expect(distractorFor('2,5', 1)).not.toBe('2,5');
   });
 });

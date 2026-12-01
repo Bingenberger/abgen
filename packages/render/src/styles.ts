@@ -1261,6 +1261,76 @@ export const FIELD_CSS = `
   gap: 1.5mm;
   margin-inline-start: auto;
 }
+/* --- Textaufgabe (Bausteine) --- */
+
+.ab-wordproblem {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ab-wordproblem-text {
+  margin: 0;
+}
+
+.ab-wordproblem-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  min-height: 6mm;
+}
+
+.ab-wordproblem-label {
+  flex: none;
+  font-weight: 600;
+}
+
+.ab-wordproblem-content {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+}
+
+.ab-wordproblem-line {
+  flex: 1;
+  margin: 0;
+}
+
+.ab-wordproblem-gap {
+  display: inline-block;
+  width: 12mm;
+  margin: 0 1mm;
+}
+
+.ab-wordproblem-drawing {
+  flex: 1 1 0;
+  min-height: 10mm;
+  border: 0.3mm solid currentColor;
+  border-radius: 1mm;
+}
+
+.ab-wordproblem-grid {
+  flex: 1 1 0;
+  min-height: 15mm;
+  background-image:
+    linear-gradient(to right, #b9b4ae 0.15mm, transparent 0.15mm),
+    linear-gradient(to bottom, #b9b4ae 0.15mm, transparent 0.15mm);
+  background-size: 5mm 5mm;
+  border: 0.15mm solid #b9b4ae;
+}
+
+[data-task-style='friendly'] .ab-task .ab-wordproblem-drawing,
+[data-task-style='colorful'] .ab-task .ab-wordproblem-drawing {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
 `;
 
 /** Zusätzlicher Stil nur für die Druckansicht (eine Seite je Blatt). */

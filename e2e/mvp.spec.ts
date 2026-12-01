@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { insertFromToolbar, signInWithDocument, TEST_PNG } from './helpers.js';
+import { insertFromToolbar, signInWithDocument, TEST_PNG, runCommand } from './helpers.js';
 
 /**
  * Abnahme Phase 4 (MVP): Eine Lehrkraft gestaltet auf dem Tablet ein
@@ -12,8 +12,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await page.getByLabel('Titel').fill('Rechnen bis 20');
 
   // Kopfzeile: Seitenrahmen mit Name und Datum.
-  await page.getByRole('button', { name: 'Menü', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
+  await runCommand(page, 'Seitenrahmen');
   const frameDialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
   await frameDialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
   await expect(page.locator('.ab-frame-field')).toHaveCount(2);
@@ -44,8 +43,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
 
   // PDF mit Lösungsblatt und zwei Varianten
-  await page.getByRole('button', { name: 'Menü', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Drucken' }).click();
+  await runCommand(page, 'Drucken');
   const printDialog = page.getByRole('dialog', { name: 'Drucken' });
   await printDialog.getByLabel('Arbeitsblatt und Lösungsblatt').check();
   await printDialog.getByLabel('Varianten (A, B, C …)').fill('2');
@@ -67,8 +65,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   expect(raw).toContain('/FontFile');
 
   // Als Vorlage ablegen
-  await page.getByRole('button', { name: 'Menü', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Als Vorlage speichern' }).click();
+  await runCommand(page, 'Als Vorlage speichern');
   const templateDialog = page.getByRole('dialog', { name: 'Als Vorlage speichern' });
   await templateDialog.getByLabel('Name der Vorlage').fill('Rechnen bis 20');
   await templateDialog.getByRole('button', { name: 'Vorlage speichern' }).click();
@@ -76,8 +73,7 @@ test('MVP: Blatt gestalten, als PDF drucken und als Vorlage ablegen', async ({ p
   await templateDialog.getByRole('button', { name: 'Fertig' }).click();
 
   // Die Vorlage steht in der Übersicht und erzeugt ein neues Blatt.
-  await page.getByRole('button', { name: 'Menü', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
+  await runCommand(page, 'Zur Übersicht');
   await page.getByRole('button', { name: 'Aus Vorlage …' }).click();
   const gallery = page.getByRole('region', { name: 'Vorlagen' });
   await gallery.getByRole('button', { name: 'Neues Arbeitsblatt aus Rechnen bis 20' }).click();

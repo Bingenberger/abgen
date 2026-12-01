@@ -5,6 +5,7 @@ import {
   signIn,
   signInWithDocument,
   testDocument,
+  runCommand,
 } from './helpers.js';
 
 /** Tafelbild (Phase 7.6): ein Blatt an der Tafel zeigen und besprechen. */
@@ -122,8 +123,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await signInWithDocument(page);
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Teilen und Austauschen …' }).click();
+    await runCommand(page, 'Teilen und Austauschen …');
     const dialog = page.getByRole('dialog', { name: 'Teilen' });
     await expect(dialog.getByRole('button', { name: 'Neuen Link anlegen' })).toBeVisible();
     await expect(dialog.getByRole('link', { name: 'Tafelbild öffnen' })).toHaveAttribute(

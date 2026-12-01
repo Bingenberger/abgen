@@ -78,11 +78,58 @@ export async function settings(page: Page): Promise<Locator> {
 
 /** Befehl über das ☰-Menü der Kopfzeile ausführen (Name ohne Tastenkürzel). */
 export async function runCommand(page: Page, label: string): Promise<void> {
+  const name = label.replace(/ …$/, '');
+  // Befehle, die nicht mehr im ☰-Menü stehen, über ihren sichtbaren Platz auslösen.
+  const elsewhere: Record<string, () => Promise<void>> = {
+    Drucken: () => page.getByRole('button', { name: 'Drucken', exact: true }).click(),
+    'Zur Übersicht': () => page.getByRole('button', { name: 'Zur Übersicht' }).click(),
+    'Teilen und Austauschen': () =>
+      page.locator('.editor-header').getByRole('button', { name: 'Teilen' }).click(),
+    'Silbentrennung korrigieren': async () => {
+      await page.getByRole('button', { name: /^Prüfen/ }).click();
+      await page
+        .getByRole('dialog', { name: 'Prüfen' })
+        .getByRole('button', { name: 'Silbentrennung korrigieren …' })
+        .click();
+    },
+    'Blatt neu würfeln': async () => {
+      await openPages(page);
+      await page
+        .locator('.palette-tray, .pinned-pages')
+        .getByRole('button', { name: /neu würfeln/ })
+        .click();
+    },
+    Seiteneinrichtung: async () => {
+      await openPages(page);
+      await page.getByRole('button', { name: 'Seiteneinrichtung …' }).click();
+    },
+    Seitenrahmen: async () => {
+      await openPages(page);
+      await page.getByRole('button', { name: /^Seitenrahmen/ }).click();
+    },
+    'Links ausrichten': () =>
+      page
+        .getByRole('region', { name: 'Feld-Karte' })
+        .getByRole('button', { name: 'Links ausrichten' })
+        .click(),
+    'An Lineatur einrasten ein / aus': () =>
+      page
+        .getByRole('group', { name: 'Hilfen' })
+        .getByRole('button', { name: 'An Lineatur einrasten' })
+        .click(),
+  };
+  const alternative = elsewhere[name];
+  if (alternative) {
+    await alternative();
+    return;
+  }
   await page.getByRole('button', { name: 'Menü', exact: true }).click();
   await page
     .getByRole('menu')
     .getByRole('menuitem')
-    .filter({ has: page.getByText(label, { exact: true }) })
+    .filter({
+      has: page.getByText(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( …)?$`)),
+    })
     .click();
 }
 

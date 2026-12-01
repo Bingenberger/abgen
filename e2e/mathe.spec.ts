@@ -1,4 +1,4 @@
-import { chooseProperty } from './helpers.js';
+import { chooseProperty, runCommand } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import { insertFromToolbar, openPrintView, signInWithDocument } from './helpers.js';
 
@@ -144,8 +144,7 @@ test.describe('6.2/6.3 Lösungen und Selbstkontrolle', () => {
     }
 
     // Nach „Blatt neu würfeln“ passt die Selbstkontrolle zu den neuen Zahlen.
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Blatt neu würfeln' }).click();
+    await runCommand(page, 'Blatt neu würfeln');
     await expect
       .poll(async () => (await page.locator('.ab-selfcheck-entry').allInnerTexts()).join('|'))
       .not.toBe(before.join('|'));
@@ -181,8 +180,7 @@ test.describe('6.4 Stellenwertfarben', () => {
     await signInWithDocument(page);
     await insertTask(page, 'hundredChart');
 
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
+    await runCommand(page, 'Seiteneinrichtung');
     const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
     await dialog.getByLabel('Stellenwertfarben verwenden').check();
     await dialog.getByLabel('Auf alle Zahlen anwenden').check();

@@ -142,22 +142,34 @@ test.describe('Kopfzeile und Ecken', () => {
     await expect(page.getByRole('button', { name: 'Felder', exact: true })).toHaveCount(0);
   });
 
-  test('☰-Menü enthält alle Gruppen außer Einfügen und führt Befehle aus', async ({ page }) => {
+  test('☰-Menü enthält nur, was es nirgends sonst gibt', async ({ page }) => {
     await page.getByRole('button', { name: 'Menü', exact: true }).click();
     const menu = page.getByRole('menu');
-    for (const heading of [
-      'Datei',
-      'Bearbeiten',
-      'Anordnen',
-      'Ausrichten und verteilen',
-      'Ansicht',
-      'Hilfe',
-    ])
-      await expect(menu.getByRole('heading', { name: heading, exact: true })).toBeVisible();
-    await expect(menu.getByRole('heading', { name: 'Einfügen', exact: true })).toHaveCount(0);
-    await menu.getByRole('menuitem', { name: /Tastenkürzel anzeigen/ }).click();
+    const names = await menu
+      .getByRole('menuitem')
+      .evaluateAll((nodes) => nodes.map((node) => node.querySelector('span')?.textContent));
+    expect(names).toEqual([
+      'Speichern',
+      'Fassungen …',
+      'Als Vorlage speichern …',
+      'Druckansicht öffnen',
+      'Tafelbild öffnen',
+      'Ausschneiden',
+      'Kopieren',
+      'Einfügen',
+      'Alles auswählen',
+      'Tastenkürzel und Hilfe',
+    ]);
+    await menu.getByRole('menuitem', { name: /Tastenkürzel und Hilfe/ }).click();
     await expect(menu).toBeHidden();
     await expect(page.getByRole('dialog', { name: 'Tastenkürzel' })).toBeVisible();
+  });
+
+  test('Zoomwert antippen stellt 100 % ein', async ({ page }) => {
+    await page.getByRole('button', { name: 'Vergrößern' }).click();
+    await expect(page.getByTestId('zoom')).not.toHaveText('100 %');
+    await page.getByTestId('zoom').click();
+    await expect(page.getByTestId('zoom')).toHaveText('100 %');
   });
 
   test('Esc schließt das Menü', async ({ page }) => {

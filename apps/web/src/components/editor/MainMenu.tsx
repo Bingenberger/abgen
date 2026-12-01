@@ -1,17 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ListIcon } from '@phosphor-icons/react';
-import {
-  COMMAND_GROUP_LABEL,
-  commandsByGroup,
-  readCommandContext,
-  type CommandContext,
-} from '../../commands/commands.js';
-import { MAIN_MENU_GROUPS } from '../../commands/menu.js';
+import { commandById, readCommandContext, type CommandContext } from '../../commands/commands.js';
+import { MAIN_MENU, MENU_LABEL } from '../../commands/menu.js';
 import { formatShortcut } from '../../commands/shortcuts.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
 
-/** ☰-Menü: alle Befehle außer „Einfügen“ (das steckt im Federmäppchen). */
+/** ☰-Menü: nur Befehle, die es nirgends sonst sichtbar gibt. */
 export function MainMenu({ context: extra }: { context: Partial<CommandContext> }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
@@ -60,29 +55,28 @@ export function MainMenu({ context: extra }: { context: Partial<CommandContext> 
       </button>
       {open ? (
         <div className="main-menu-panel" role="menu" aria-label="Menü">
-          {MAIN_MENU_GROUPS.map((group) => (
-            <div
-              key={group}
-              className="main-menu-group"
-              role="group"
-              aria-labelledby={`menu-${group}`}
-            >
-              <h3 id={`menu-${group}`}>{COMMAND_GROUP_LABEL[group]}</h3>
-              {commandsByGroup(group).map((command) => (
-                <button
-                  key={command.id}
-                  type="button"
-                  role="menuitem"
-                  disabled={!command.enabled(context)}
-                  onClick={() => {
-                    setOpen(false);
-                    command.run(context);
-                  }}
-                >
-                  <span>{command.label}</span>
-                  {command.shortcut ? <kbd>{formatShortcut(command.shortcut)}</kbd> : null}
-                </button>
-              ))}
+          {MAIN_MENU.map((ids, index) => (
+            <div key={ids[0]} className="main-menu-group" role="group">
+              {index > 0 ? <hr aria-hidden="true" /> : null}
+              {ids.map((id) => {
+                const command = commandById(id);
+                if (!command) return null;
+                return (
+                  <button
+                    key={command.id}
+                    type="button"
+                    role="menuitem"
+                    disabled={!command.enabled(context)}
+                    onClick={() => {
+                      setOpen(false);
+                      command.run(context);
+                    }}
+                  >
+                    <span>{MENU_LABEL[command.id] ?? command.label}</span>
+                    {command.shortcut ? <kbd>{formatShortcut(command.shortcut)}</kbd> : null}
+                  </button>
+                );
+              })}
             </div>
           ))}
         </div>

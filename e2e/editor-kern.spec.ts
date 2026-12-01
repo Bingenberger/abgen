@@ -9,6 +9,7 @@ import {
   setShape,
   signInWithDocument,
   openPages,
+  runCommand,
 } from './helpers.js';
 
 test.beforeEach(async ({ page }) => {
@@ -238,8 +239,7 @@ test.describe('1.4 Anordnen', () => {
     await setShape(page, 'X', 80);
     await setShape(page, 'Y', 90);
     await page.keyboard.press('Control+a');
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Links ausrichten' }).click();
+    await runCommand(page, 'Links ausrichten');
     await expectValue(page, 'X', 20);
   });
 

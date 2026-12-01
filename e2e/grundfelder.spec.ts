@@ -1,4 +1,4 @@
-import { chooseProperty, openPages } from './helpers.js';
+import { chooseProperty, openPages, runCommand } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   API_HEADERS,
@@ -242,8 +242,7 @@ test.describe('Text-Ablauf', () => {
   });
 
   test('lässt Text frei, wenn „An Lineatur einrasten“ aus ist', async ({ page }) => {
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'An Lineatur einrasten ein / aus' }).click();
+    await runCommand(page, 'An Lineatur einrasten ein / aus');
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Y', 60);
     await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
@@ -940,8 +939,7 @@ test.describe('Werkzeugleiste', () => {
 
 test.describe('2.9 Seitenrahmen', () => {
   test('legt einen Rahmen an und zeigt ihn auf dem Blatt', async ({ page }) => {
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
+    await runCommand(page, 'Seitenrahmen');
     const dialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
@@ -964,8 +962,7 @@ test.describe('2.9 Seitenrahmen', () => {
   test('wendet den Rahmen auf alle Seiten an', async ({ page }) => {
     await openPages(page);
     await page.getByRole('button', { name: 'Seite hinzufügen' }).first().click();
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Seitenrahmen' }).click();
+    await runCommand(page, 'Seitenrahmen');
     const dialog = page.getByRole('dialog', { name: 'Seitenrahmen' });
     await dialog.getByRole('button', { name: 'Neuer Rahmen' }).click();
     await dialog.getByRole('button', { name: 'Auf alle Seiten' }).click();
@@ -975,8 +972,7 @@ test.describe('2.9 Seitenrahmen', () => {
 
 test.describe('2.10 Seiteneinrichtung', () => {
   test('ändert Format, Ausrichtung und Ränder', async ({ page }) => {
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
+    await runCommand(page, 'Seiteneinrichtung');
     const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
     await expect(dialog).toBeVisible();
 
@@ -995,8 +991,7 @@ test.describe('2.10 Seiteneinrichtung', () => {
   });
 
   test('schaltet Stellenwertfarben ein', async ({ page }) => {
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Seiteneinrichtung' }).click();
+    await runCommand(page, 'Seiteneinrichtung');
     const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
     await dialog.getByText('Stellenwertfarben verwenden', { exact: true }).click();
     await expect(dialog.getByRole('radiogroup', { name: 'Einer', exact: true })).toBeVisible();

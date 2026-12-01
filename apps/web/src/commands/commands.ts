@@ -264,6 +264,7 @@ export const COMMANDS: Command[] = [
   {
     id: 'edit.deselect',
     label: 'Auswahl aufheben',
+    context: true,
     group: 'bearbeiten',
     shortcut: 'Escape',
     enabled: hasSelection,

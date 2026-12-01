@@ -1937,7 +1937,7 @@ textarea {
   }
 }
 @media (max-width: 1000px) {
-  .corner-right output,
+  .corner-right .zoom-value,
   .corner-right [aria-label='Verkleinern'],
   .corner-right [aria-label='Vergrößern'] {
     display: none;
@@ -2005,4 +2005,22 @@ textarea {
 .editor[data-drawer='open'] .corner-levels {
   right: 334px;
   bottom: 152px;
+}
+.main-menu-panel {
+  width: min(300px, calc(100vw - 32px));
+  display: block;
+}
+.main-menu-group hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 6px 4px;
+}
+.zoom-value {
+  min-width: 56px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
 }

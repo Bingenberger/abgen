@@ -9,6 +9,7 @@ import {
   setShape,
   signIn,
   TEST_PASSWORD,
+  runCommand,
 } from './helpers.js';
 
 /** Phase 1.7: Anmeldung, Dokumentliste, Autosave und Revisionen. */
@@ -59,8 +60,7 @@ test.describe('Dokumentliste', () => {
     await signIn(page);
     await openNewDocument(page);
     await page.getByLabel('Titel').fill('Zahlenmauern bis 20');
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
+    await runCommand(page, 'Zur Übersicht');
 
     const card = page.locator('.document-card');
     await expect(card).toHaveCount(1);
@@ -78,8 +78,7 @@ test.describe('Dokumentliste', () => {
     await openNewDocument(page);
     await insertField(page);
     await setShape(page, 'X', 42);
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Zur Übersicht' }).click();
+    await runCommand(page, 'Zur Übersicht');
     await page.locator('.document-card').first().click();
     await expect(page.getByTestId('zoom')).toBeVisible();
     await page.locator('.item').first().click();
@@ -127,8 +126,7 @@ test.describe('Autosave und Fassungen', () => {
     await page.keyboard.press('Control+s');
     await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
 
-    await page.getByRole('button', { name: 'Menü', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Fassungen …' }).click();
+    await runCommand(page, 'Fassungen …');
     const dialog = page.getByRole('dialog', { name: 'Fassungen' });
     await expect(dialog).toBeVisible();
     const entries = dialog.locator('.revision-list li');

@@ -136,9 +136,16 @@ export function CanvasCorners() {
         >
           <MinusIcon size={17} aria-hidden="true" />
         </button>
-        <output aria-label="Zoom" data-testid="zoom">
+        <button
+          type="button"
+          className="zoom-value"
+          data-testid="zoom"
+          aria-label={`Zoom ${Math.round(zoom * 100)} %, auf Originalgröße (100 %)`}
+          title="Originalgröße (100 %)"
+          onClick={() => run('view.zoom100')}
+        >
           {Math.round(zoom * 100)} %
-        </output>
+        </button>
         <button
           type="button"
           className="icon-button"

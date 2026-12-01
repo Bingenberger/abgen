@@ -977,6 +977,69 @@ export const FIELD_CSS = `
   color: #6b7280;
 }
 
+/* --- Stil der Übungen (Klassisch bleibt ohne eigene Regeln) --- */
+
+[data-task-style='friendly'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image),
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image) {
+  --ab-ex-line: #4a4450;
+  --ab-ex-width: calc(0.4mm * var(--ab-lw, 1));
+  --ab-ex-radius: 1mm;
+  --ab-ex-given: #f3eee6;
+}
+
+[data-task-style='colorful'] :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck, .ab-solution-image) {
+  --ab-ex-line: #3a3340;
+  --ab-ex-width: calc(0.5mm * var(--ab-lw, 1));
+  --ab-ex-radius: 1.4mm;
+  --ab-ex-given: #e2f4ef;
+  --ab-ex-blank: #fff7e8;
+  --ab-ex-head: #ffe9e4;
+}
+
+:is([data-task-style='friendly'], [data-task-style='colorful'])
+  :is(.ab-task-box, .ab-chart-cell, .ab-gap-box, .ab-frame-grid, .ab-crossword-cell:not(.is-empty), .ab-syllable-card, .ab-box) {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+  border-radius: var(--ab-ex-radius);
+}
+
+:is([data-task-style='friendly'], [data-task-style='colorful'])
+  :is(.ab-task-line, .ab-written-result td, .ab-write-line, .ab-gap-line) {
+  border-color: var(--ab-ex-line);
+  border-bottom-width: var(--ab-ex-width);
+}
+
+:is([data-task-style='friendly'], [data-task-style='colorful']) :is(.ab-table td, .ab-table th) {
+  border-color: var(--ab-ex-line);
+  border-width: var(--ab-ex-width);
+}
+
+:is([data-task-style='friendly'], [data-task-style='colorful']) .ab-table th,
+:is([data-task-style='friendly'], [data-task-style='colorful']) .ab-task-box[data-role='given'] {
+  background: var(--ab-ex-given);
+}
+
+:is([data-task-style='friendly'], [data-task-style='colorful'])
+  :is(.ab-task, .ab-wordsearch, .ab-lettercloud, .ab-selfcheck)
+  svg
+  :is(line, rect, circle, ellipse, path, polyline, polygon)[stroke]:not([stroke='none']) {
+  stroke: var(--ab-ex-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-task-style='colorful'] .ab-task-box:not([data-role='given']) {
+  background: var(--ab-ex-blank);
+}
+
+[data-task-style='colorful'] .ab-table th {
+  background: var(--ab-ex-head);
+}
+
+[data-task-style='colorful'] .ab-task-cell[data-role='given'] {
+  font-weight: 600;
+}
+
 /* --- Seitenrahmen (Phase 2.9) --- */
 
 .ab-frame {

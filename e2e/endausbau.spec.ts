@@ -1,4 +1,4 @@
-import { chooseProperty, openPages } from './helpers.js';
+import { chooseProperty } from './helpers.js';
 import { expect, test, type Page } from '@playwright/test';
 import {
   createDocumentViaApi,
@@ -129,24 +129,27 @@ test.describe('8.2 Neue Formate', () => {
 });
 
 test.describe('8.2 Differenzierung', () => {
-  test('zeigt Niveau-Symbole und blendet andere Stufen aus', async ({ page }) => {
+  test('zeigt Lerngruppen am Feld und blendet andere Lerngruppen aus', async ({ page }) => {
     await signInWithDocument(page);
     await insertFromToolbar(page, 'Text');
-    await chooseProperty(page.locator('.properties'), 'Niveau', 'basic');
-    // Das neue Textfeld ist zum Schreiben geöffnet; das Symbol erscheint danach.
+    const erscheint = page.locator('.properties').getByRole('group', { name: 'Erscheint für' });
+    await erscheint.getByRole('button', { name: '★', exact: true }).click();
+    // Das neue Textfeld ist zum Schreiben geöffnet; das Zeichen erscheint danach.
     await page.keyboard.press('Escape');
     await expect(page.locator('.ab-level-mark')).toHaveText('★');
 
-    await page.locator('.sheet.is-active').click({ position: { x: 60, y: 300 } });
+    await page.keyboard.press('Escape');
     await insertFromToolbar(page, 'Text');
-    await chooseProperty(page.locator('.properties'), 'Niveau', 'advanced');
+    await erscheint.getByRole('button', { name: '★★★', exact: true }).click();
     await expect(page.locator('.item')).toHaveCount(2);
 
-    // Vorschau auf das Grundniveau: Das erweiterte Feld verschwindet.
-    await openPages(page);
-    await page.getByLabel('Niveau-Vorschau').selectOption('basic');
+    // Ansicht für ★: Das Feld für ★★★ verschwindet.
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    const view = page.getByRole('group', { name: 'Ansicht für' });
+    await view.getByRole('button', { name: '★', exact: true }).click();
     await expect(page.locator('.item')).toHaveCount(1);
-    await page.getByLabel('Niveau-Vorschau').selectOption('all');
+    await view.getByRole('button', { name: 'Alle', exact: true }).click();
     await expect(page.locator('.item')).toHaveCount(2);
   });
 

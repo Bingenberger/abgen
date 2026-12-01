@@ -1958,3 +1958,51 @@ textarea {
 .editor[data-pages='pinned'] .canvas-pages {
   padding-left: 316px;
 }
+
+/* ===== Runde 2: Lerngruppen ===== */
+.level-choices,
+.level-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.level-label {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.level-choices button,
+.level-view button {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  border-color: transparent;
+  font-weight: 800;
+}
+.level-choices button[aria-pressed='true'],
+.level-view button[aria-pressed='true'] {
+  background: var(--theme-bilder);
+  color: var(--on-color);
+}
+.level-section .hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+.corner-levels {
+  right: 16px;
+  bottom: 78px;
+  padding: 4px 6px 4px 12px;
+}
+.level-view-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.editor[data-drawer='open'] .corner-levels {
+  right: 334px;
+  bottom: 152px;
+}

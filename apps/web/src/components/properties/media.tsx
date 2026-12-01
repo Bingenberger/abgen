@@ -1,4 +1,5 @@
-import type { Level, Item, PictogramItem, QrItem } from '@abgen/model';
+import { LEVELS, type Item, type Level, type PictogramItem, type QrItem } from '@abgen/model';
+import { LEVEL_MARK } from '@abgen/render';
 import { setItemProperty } from '../../state/actions.js';
 import { Checkbox, Select } from './shared.js';
 
@@ -69,30 +70,44 @@ export function PictogramProperties({ item }: { item: PictogramItem }) {
   );
 }
 
-/** Differenzierungsstufe eines Feldes (Phase 8.2). */
-export function DifferentiationSection({ items }: { items: Item[] }) {
+/** Lerngruppen eines Feldes: auf welchen Blättern es erscheint. */
+export function LevelSection({ items }: { items: Item[] }) {
   const item = items[0];
   if (!item || items.length > 1) return null;
-  const level = item.levels?.[0] ?? 'none';
+  const levels = item.levels ?? [];
+  const write = (next: Level[]) =>
+    setItemProperty(
+      [item.id],
+      'levels' as keyof Item,
+      (next.length ? LEVELS.filter((level) => next.includes(level)) : undefined) as never,
+    );
 
   return (
-    <Select
-      label="Niveau"
-      value={level}
-      options={[
-        { value: 'none', label: 'für alle' },
-        { value: 'basic', label: 'Grundniveau ★' },
-        { value: 'standard', label: 'mittleres Niveau ★★' },
-        { value: 'advanced', label: 'erweitertes Niveau ★★★' },
-      ]}
-      onChange={(value) =>
-        setItemProperty(
-          [item.id],
-          'levels' as keyof Item,
-          (value && value !== 'none' ? [value as Level] : undefined) as never,
-        )
-      }
-    />
+    <div className="level-section">
+      <div className="level-choices" role="group" aria-label="Erscheint für">
+        <span className="level-label">Erscheint für</span>
+        <button type="button" aria-pressed={levels.length === 0} onClick={() => write([])}>
+          allen Blättern
+        </button>
+        {LEVELS.map((level) => (
+          <button
+            key={level}
+            type="button"
+            aria-pressed={levels.includes(level)}
+            onClick={() =>
+              write(
+                levels.includes(level)
+                  ? levels.filter((entry) => entry !== level)
+                  : [...levels, level],
+              )
+            }
+          >
+            {LEVEL_MARK[level]}
+          </button>
+        ))}
+      </div>
+      <p className="hint">Jede Lerngruppe bekommt beim Drucken ein eigenes Blatt.</p>
+    </div>
   );
 }
 

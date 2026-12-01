@@ -1,30 +1,9 @@
 import { useEditorStore } from '../state/editorStore.js';
 import { setTeacherNote } from '../state/documentActions.js';
-import { richTextToPlain, type Level } from '@abgen/model';
+import { richTextToPlain } from '@abgen/model';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { addGuide, addPage, removeGuide, removePage, toggleAnchor } from '../state/actions.js';
 import { useViewStore } from '../state/viewStore.js';
-
-/** Niveau-Vorschau (Phase 8.2): zeigt nur Felder einer Stufe. */
-export function LevelPreview() {
-  const level = useViewStore((state) => state.level);
-  const setLevel = useViewStore((state) => state.setLevel);
-  return (
-    <label className="field">
-      <span>Niveau-Vorschau</span>
-      <select
-        aria-label="Niveau-Vorschau"
-        value={level}
-        onChange={(event) => setLevel(event.target.value as Level | 'all')}
-      >
-        <option value="all">alle Felder</option>
-        <option value="basic">Grundniveau ★</option>
-        <option value="standard">mittleres Niveau ★★</option>
-        <option value="advanced">erweitertes Niveau ★★★</option>
-      </select>
-    </label>
-  );
-}
 
 /** Seitenliste mit Hinzufügen und Löschen. */
 export function PageList() {

@@ -12,7 +12,7 @@ import { LetterCloudProperties, WordSearchProperties } from './properties/sprach
 import { SelfCheckProperties, SolutionTextProperties } from './properties/solutions.js';
 import {
   BoardSection,
-  DifferentiationSection,
+  LevelSection,
   PictogramProperties,
   QrProperties,
 } from './properties/media.js';
@@ -73,7 +73,7 @@ export function PropertiesPanel() {
           <span>Gesperrt</span>
         </label>
         {!locked && sameType ? <TypeProperties items={items} /> : null}
-        {!locked && single ? <DifferentiationSection items={[single]} /> : null}
+        {!locked && single ? <LevelSection items={[single]} /> : null}
       </fieldset>
 
       {!locked && single ? <BoardSection items={[single]} /> : null}

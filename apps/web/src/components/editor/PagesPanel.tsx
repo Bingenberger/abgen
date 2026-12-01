@@ -4,7 +4,7 @@ import { commandById, readCommandContext, type CommandContext } from '../../comm
 import { useEditorStore } from '../../state/editorStore.js';
 import { useUiStore } from '../../state/uiStore.js';
 import { LayerPanel } from '../LayerPanel.js';
-import { GuideList, LevelPreview, PageList, TeacherNote } from '../PagePanel.js';
+import { GuideList, PageList, TeacherNote } from '../PagePanel.js';
 
 /** Kurzname des Formats, z. B. „A4 · Hochformat“. */
 export function formatLabel(setup: PageSetup): string {
@@ -85,10 +85,6 @@ export function PagesPanel({ context }: { context: Partial<CommandContext> }) {
       <SheetSection context={context} />
       <TeacherNote />
       <GuideList />
-      <section className="pages">
-        <h2>Niveau-Vorschau</h2>
-        <LevelPreview />
-      </section>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   CaretLeftIcon,
   CaretRightIcon,
@@ -9,6 +10,8 @@ import {
   RulerIcon,
   TextAlignLeftIcon,
 } from '@phosphor-icons/react';
+import { LEVELS } from '@abgen/model';
+import { LEVEL_MARK, levelsUsed } from '@abgen/render';
 import { COMMANDS } from '../../commands/commands.js';
 import { readCommandContext } from '../../commands/commands.js';
 import { useEditorStore } from '../../state/editorStore.js';
@@ -28,6 +31,15 @@ export function CanvasCorners() {
   const fitPage = useViewStore((state) => state.fitPage);
   const pageCount = useEditorStore((state) => state.document.pages.length);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
+  // Als Zeichenkette auswählen: ein neues Array je Aufruf ließe React endlos neu zeichnen.
+  const usedKey = useEditorStore((state) => levelsUsed(state.document).join(' '));
+  const used = usedKey ? usedKey.split(' ') : [];
+  const level = useViewStore((state) => state.level);
+  const setLevel = useViewStore((state) => state.setLevel);
+  // Gibt es keine Lerngruppen mehr, zeigt die Ansicht wieder alle Felder.
+  useEffect(() => {
+    if (!usedKey && level !== 'all') setLevel('all');
+  }, [usedKey, level, setLevel]);
   const setPage = useSelectionStore((state) => state.setPage);
 
   const toggles = [
@@ -71,6 +83,26 @@ export function CanvasCorners() {
           </button>
         ))}
       </div>
+      {used.length ? (
+        <div
+          className="canvas-corner corner-levels level-view"
+          role="group"
+          aria-label="Ansicht für"
+        >
+          <span className="level-view-label">Ansicht für</span>
+          {(['all', ...LEVELS] as const).map((entry) => (
+            <button
+              key={entry}
+              type="button"
+              aria-pressed={level === entry}
+              title={entry === 'all' ? 'Alle Felder zeigen' : `Blatt für ${LEVEL_MARK[entry]}`}
+              onClick={() => setLevel(entry)}
+            >
+              {entry === 'all' ? 'Alle' : LEVEL_MARK[entry]}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <div className="canvas-corner corner-right">
         <button
           type="button"

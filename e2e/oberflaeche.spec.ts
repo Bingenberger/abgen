@@ -5,6 +5,7 @@ import {
   insertField,
   insertTool,
   setShape,
+  settings,
   openDocumentWithItems,
   openNewDocument,
   PX_PER_MM,
@@ -647,5 +648,59 @@ test.describe('Lesbarkeit', () => {
       }
       await page.keyboard.press('Escape');
     }
+  });
+});
+
+test.describe('Lerngruppen im Editor', () => {
+  test('Erscheint für: Mehrfachauswahl und Ansicht unten rechts', async ({ page }) => {
+    await signIn(page);
+    await openDocumentWithItems(page, 2);
+    const forItem = async (index: number) => {
+      await page.locator('.item').nth(index).click();
+      return (await settings(page)).getByRole('group', { name: 'Erscheint für' });
+    };
+    const first = await forItem(0);
+    await expect(first.getByRole('button', { name: 'allen Blättern' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await first.getByRole('button', { name: '★', exact: true }).click();
+    await first.getByRole('button', { name: '★★', exact: true }).click();
+    await expect(first.getByRole('button', { name: 'allen Blättern' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    const second = await forItem(1);
+    await second.getByRole('button', { name: '★★★', exact: true }).click();
+    await page.keyboard.press('Escape');
+
+    const view = page.getByRole('group', { name: 'Ansicht für' });
+    await view.getByRole('button', { name: '★★★', exact: true }).click();
+    await expect(page.locator('.item')).toHaveCount(1);
+    await view.getByRole('button', { name: '★★', exact: true }).click();
+    // Erstes Feld (★, ★★) und kein weiteres: das zweite gehört nur zu ★★★.
+    await expect(page.locator('.item')).toHaveCount(1);
+    await view.getByRole('button', { name: 'Alle', exact: true }).click();
+    await expect(page.locator('.item')).toHaveCount(2);
+
+    const again = await forItem(0);
+    await again.getByRole('button', { name: '★', exact: true }).click();
+    await again.getByRole('button', { name: '★★', exact: true }).click();
+    await expect(again.getByRole('button', { name: 'allen Blättern' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  test('ohne Lerngruppen keine Ansicht-Umschaltung, im Druckdialog keine Auswahl', async ({
+    page,
+  }) => {
+    await signInWithDocument(page);
+    await insertField(page);
+    await expect(page.getByRole('group', { name: 'Ansicht für' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Drucken' }).click();
+    await expect(
+      page.getByRole('dialog', { name: 'Drucken' }).getByLabel('Lerngruppe'),
+    ).toHaveCount(0);
   });
 });

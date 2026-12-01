@@ -111,6 +111,7 @@ const KINDS = [
   'crossword',
   'syllablePuzzle',
   'phonicsTable',
+  'wordProblem',
 ];
 
 async function overflow(page: Page) {

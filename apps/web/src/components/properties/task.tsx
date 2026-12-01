@@ -27,6 +27,7 @@ import {
 } from '../../state/taskActions.js';
 import { NumberField } from '../NumberField.js';
 import { Checkbox, Select } from './shared.js';
+import { WordProblemFields } from './wordProblem.js';
 
 const OPERATIONS: { value: Operation; label: string }[] = [
   { value: 'add', label: 'Plus' },
@@ -123,50 +124,55 @@ export function TaskProperties({ item }: { item: TaskItem }) {
       {item.kind === 'numberWall' ? <NumberWallFields item={item} /> : null}
       {item.kind === 'numberHouse' ? <NumberHouseFields item={item} /> : null}
       <Phase6Fields item={item} />
+      {item.kind === 'wordProblem' ? <WordProblemFields item={item} /> : null}
 
-      <fieldset>
-        <legend>Darstellung</legend>
-        <div className="grid-two">
-          <NumberField
-            label="Zellbreite"
-            unit="mm"
-            step={0.5}
-            min={4}
-            max={40}
-            value={typeof item.display.cellWidth === 'number' ? item.display.cellWidth : 12}
-            onChange={(cellWidth) => setTaskDisplay(item.id, { cellWidth })}
+      {item.kind === 'wordProblem' ? null : (
+        <fieldset>
+          <legend>Darstellung</legend>
+          <div className="grid-two">
+            <NumberField
+              label="Zellbreite"
+              unit="mm"
+              step={0.5}
+              min={4}
+              max={40}
+              value={typeof item.display.cellWidth === 'number' ? item.display.cellWidth : 12}
+              onChange={(cellWidth) => setTaskDisplay(item.id, { cellWidth })}
+            />
+            <NumberField
+              label="Zellhöhe"
+              unit="mm"
+              step={0.5}
+              min={4}
+              max={40}
+              value={typeof item.display.cellHeight === 'number' ? item.display.cellHeight : 8}
+              onChange={(cellHeight) => setTaskDisplay(item.id, { cellHeight })}
+            />
+          </div>
+          <Select
+            label="Lücken"
+            value={(item.display.placeholder as string) ?? 'box'}
+            options={[
+              { value: 'box', label: 'Kästchen' },
+              { value: 'line', label: 'Linie' },
+              { value: 'none', label: 'ohne' },
+            ]}
+            onChange={(placeholder) =>
+              setTaskDisplay(item.id, { placeholder: placeholder ?? 'box' })
+            }
           />
-          <NumberField
-            label="Zellhöhe"
-            unit="mm"
-            step={0.5}
-            min={4}
-            max={40}
-            value={typeof item.display.cellHeight === 'number' ? item.display.cellHeight : 8}
-            onChange={(cellHeight) => setTaskDisplay(item.id, { cellHeight })}
-          />
-        </div>
-        <Select
-          label="Lücken"
-          value={(item.display.placeholder as string) ?? 'box'}
-          options={[
-            { value: 'box', label: 'Kästchen' },
-            { value: 'line', label: 'Linie' },
-            { value: 'none', label: 'ohne' },
-          ]}
-          onChange={(placeholder) => setTaskDisplay(item.id, { placeholder: placeholder ?? 'box' })}
-        />
-        {item.kind === 'operations' ? (
-          <NumberField
-            label="Anzahl Aufgaben"
-            step={1}
-            min={1}
-            max={40}
-            value={typeof item.display.maxTasks === 'number' ? item.display.maxTasks : null}
-            onChange={(maxTasks) => setTaskDisplay(item.id, { maxTasks })}
-          />
-        ) : null}
-      </fieldset>
+          {item.kind === 'operations' ? (
+            <NumberField
+              label="Anzahl Aufgaben"
+              step={1}
+              min={1}
+              max={40}
+              value={typeof item.display.maxTasks === 'number' ? item.display.maxTasks : null}
+              onChange={(maxTasks) => setTaskDisplay(item.id, { maxTasks })}
+            />
+          ) : null}
+        </fieldset>
+      )}
 
       <div className="button-row">
         <button type="button" onClick={() => regenerateTask(item.id, { reroll: true })}>

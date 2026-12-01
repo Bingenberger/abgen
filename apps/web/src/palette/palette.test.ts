@@ -60,6 +60,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Halbschriftliches Rechnen',
       'Zerlegungsaufgabe',
       'Vergleichsaufgabe',
+      'Textaufgabe',
     ]);
     expect(labels('Rechenmuster')).toEqual([
       'Zahlenmauer',

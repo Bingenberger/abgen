@@ -268,7 +268,14 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
   [
     'rechnen',
     'Rechnen',
-    ['operations', 'writtenMethod', 'partialWrittenMethod', 'decomposition', 'comparison'],
+    [
+      'operations',
+      'writtenMethod',
+      'partialWrittenMethod',
+      'decomposition',
+      'comparison',
+      'wordProblem',
+    ],
   ],
   [
     'muster',

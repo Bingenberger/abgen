@@ -90,11 +90,21 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'crossword', label: 'Kreuzworträtsel' },
   { kind: 'syllablePuzzle', label: 'Silbenrätsel' },
   { kind: 'phonicsTable', label: 'Anlauttabelle' },
+  { kind: 'wordProblem', label: 'Textaufgabe' },
 ];
 
 /** Vorgaben je Aufgabenart. */
 export function defaultTaskConfig(kind: TaskKind): TaskConfig {
   switch (kind) {
+    case 'wordProblem':
+      return {
+        range: { min: 0, max: 100 },
+        taskType: 'text',
+        template: 'random',
+        themes: ['sach', 'raetsel', 'zeit', 'geld'],
+        steps: 'any',
+        decimals: 0,
+      };
     case 'numberWall':
       return { range: { min: 0, max: 20 }, taskType: 'base', levels: 3, operation: 'add' };
     case 'numberHouse':
@@ -226,6 +236,8 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
 /** Standardgröße je Aufgabenart, damit das Feld gleich passt. */
 export function defaultTaskSize(kind: TaskKind): { width: number; height: number } {
   switch (kind) {
+    case 'wordProblem':
+      return { width: 170, height: 80 };
     case 'hundredChart':
       return { width: 100, height: 90 };
     case 'hundredFrame':

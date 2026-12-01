@@ -354,6 +354,51 @@ describe('4.3 Vorlagen', () => {
     expect(document.statusCode).toBe(201);
   });
 
+  it('liefert das Blatt einer Vorlage zum Einfügen in ein bestehendes Blatt', async () => {
+    const created = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'POST',
+      url: '/api/templates',
+      payload: { title: 'Privat', category: 'Mathematik', document: exampleDocument() },
+      ...auth(),
+    });
+    const { id } = created.json() as { id: string };
+
+    const own = await app.inject({
+      method: 'GET',
+      url: `/api/templates/${id}/document`,
+      ...auth(),
+    });
+    expect(own.statusCode, own.body).toBe(200);
+    const body = own.json() as { document: WorksheetDocument };
+    expect(body.document.pages.length).toBeGreaterThan(0);
+    expect(body.document.id).not.toBe(exampleDocument().id);
+
+    const builtIn = await app.inject({
+      method: 'GET',
+      url: '/api/templates/mathe-uebungsblatt/document',
+      ...auth(),
+    });
+    expect(builtIn.statusCode).toBe(200);
+
+    const other = await addTeacher('fremd@schule.example');
+    const foreign = await app.inject({
+      method: 'GET',
+      url: `/api/templates/${id}/document`,
+      cookies: { [SESSION_COOKIE]: other },
+    });
+    expect(foreign.statusCode).toBe(404);
+
+    const unknown = await app.inject({
+      method: 'GET',
+      url: '/api/templates/gibts-nicht/document',
+      ...auth(),
+    });
+    expect(unknown.statusCode).toBe(404);
+    const anonymous = await app.inject({ method: 'GET', url: `/api/templates/${id}/document` });
+    expect(anonymous.statusCode).toBe(401);
+  });
+
   it('merkt sich Favoriten und die Standardvorlage', async () => {
     await app.inject({
       headers: { 'X-Abgen-Request': '1' },

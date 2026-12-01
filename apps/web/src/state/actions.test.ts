@@ -5,6 +5,7 @@ import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import {
   addGuide,
+  addPage,
   applyRects,
   copySelection,
   deleteSelection,
@@ -184,5 +185,15 @@ describe('Wort ersetzen', () => {
     replaceWord(text.id, 'Fehlr', 'Fehler');
     const item = doc().pages[1]!.items[0]!;
     expect(item.type === 'text' && richTextToPlain(item.content)).toBe('Ein Fehler');
+  });
+});
+
+describe('Seiten und Rückgängig', () => {
+  it('bleibt auf einer vorhandenen Seite, wenn Rückgängig eine Seite entfernt', () => {
+    addPage();
+    expect(useSelectionStore.getState().pageIndex).toBe(1);
+    useEditorStore.getState().undo();
+    expect(doc().pages).toHaveLength(1);
+    expect(useSelectionStore.getState().pageIndex).toBe(0);
   });
 });

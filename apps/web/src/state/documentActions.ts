@@ -7,6 +7,7 @@ import {
   type PageFrame,
   type PageSetup,
   type PlaceValueColors,
+  type WorksheetDocument,
 } from '@abgen/model';
 import { useEditorStore } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
@@ -218,4 +219,67 @@ function toRichText(text: string) {
 export function teacherNoteText(pageIndex: number): string {
   const page = useEditorStore.getState().document.pages[pageIndex];
   return page?.teacherNote ? richTextToPlain(page.teacherNote) : '';
+}
+
+// ---------------------------------------------------------------------------
+// Vorlage in ein bestehendes Blatt einfügen (neue Oberfläche)
+// ---------------------------------------------------------------------------
+
+/**
+ * Seiten einer Vorlage hinter `afterPageIndex` einfügen: neue Kennungen für
+ * Seiten, Felder, Gruppen und Layoutlinien (Verweise werden mitgeführt);
+ * fehlende Bilder und Rahmen kommen aus der Vorlage. Ein Rückgängig-Schritt.
+ */
+export function insertTemplatePages(template: WorksheetDocument, afterPageIndex: number): void {
+  const itemIds = new Map<string, string>();
+  const guideIds = new Map<string, string>();
+  const groupIds = new Map<string, string>();
+  for (const page of template.pages) {
+    for (const item of page.items) itemIds.set(item.id, newId());
+    for (const guide of page.guides) guideIds.set(guide.id, newId());
+  }
+  for (const id of Object.keys(template.groups)) groupIds.set(id, newId());
+
+  const pages = template.pages.map((page) => ({
+    ...structuredClone(page),
+    id: newId(),
+    guides: page.guides.map((guide) => ({ ...guide, id: guideIds.get(guide.id)! })),
+    items: page.items.map((item) => {
+      const copy = structuredClone(item);
+      copy.id = itemIds.get(item.id)!;
+      if (copy.groupId) {
+        const groupId = groupIds.get(copy.groupId);
+        if (groupId) copy.groupId = groupId;
+        else delete copy.groupId;
+      }
+      if (copy.anchors)
+        copy.anchors = copy.anchors
+          .filter((anchor) => guideIds.has(anchor.guideId))
+          .map((anchor) => ({ guideId: guideIds.get(anchor.guideId)! }));
+      if ('linkedItemIds' in copy)
+        copy.linkedItemIds = copy.linkedItemIds
+          .filter((id) => itemIds.has(id))
+          .map((id) => itemIds.get(id)!);
+      return copy;
+    }),
+  }));
+
+  editor().apply('Vorlage einfügen', (draft) => {
+    draft.pages.splice(afterPageIndex + 1, 0, ...pages);
+    for (const [id, group] of Object.entries(template.groups)) {
+      const groupId = groupIds.get(id)!;
+      draft.groups[groupId] = {
+        ...structuredClone(group),
+        id: groupId,
+        memberIds: group.memberIds
+          .filter((member) => itemIds.has(member))
+          .map((member) => itemIds.get(member)!),
+      };
+    }
+    for (const [id, asset] of Object.entries(template.assets))
+      if (!draft.assets[id]) draft.assets[id] = structuredClone(asset);
+    for (const [id, frame] of Object.entries(template.frames))
+      if (!draft.frames[id]) draft.frames[id] = structuredClone(frame);
+  });
+  selection().setPage(afterPageIndex + 1);
 }

@@ -220,6 +220,15 @@ const EXTRA: Record<InsertThemeId, PaletteEntry[]> = {
       section: 'Fertige Bausteine',
       commandId: 'insert.library',
     },
+    {
+      key: 'template',
+      theme: 'ueben',
+      label: 'Vorlage einfügen',
+      hint: 'Seiten einer Vorlage hinter die aktuelle Seite setzen',
+      icon: <FilesIcon />,
+      action: { kind: 'template' },
+      section: 'Fertige Bausteine',
+    },
   ],
   gestalten: [],
   bilder: [

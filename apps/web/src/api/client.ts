@@ -323,6 +323,12 @@ export const api = {
       body: JSON.stringify({ templateId }),
     }),
 
+  /** Blatt einer Vorlage zum Einfügen in ein bestehendes Blatt (nicht gespeichert). */
+  templateDocument: (templateId: string) =>
+    request<{ document: WorksheetDocument }>(
+      `/templates/${encodeURIComponent(templateId)}/document`,
+    ),
+
   createFromTemplate: (templateId: string, title?: string) =>
     request<{ id: string; revision: number; updatedAt: string }>('/documents/from-template', {
       method: 'POST',

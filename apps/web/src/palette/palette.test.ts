@@ -43,6 +43,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Selbstkontrolle',
       'Nummer',
       'Bibliothek',
+      'Vorlage einfügen',
     ]);
     expect(entriesFor('ueben').find((e) => e.label === 'Bibliothek')?.section).toBe(
       'Fertige Bausteine',

@@ -550,3 +550,23 @@ test.describe('Zuletzt benutzte Bilder', () => {
     await expect(tray).toBeHidden();
   });
 });
+
+test.describe('Vorlage einfügen', () => {
+  test('setzt die Seiten einer Vorlage hinter die aktuelle Seite', async ({ page }) => {
+    await signInWithDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Üben' })
+      .click();
+    await page
+      .getByRole('dialog', { name: 'Üben' })
+      .getByRole('button', { name: 'Vorlage einfügen' })
+      .click();
+    const picker = page.getByRole('dialog', { name: 'Vorlage einfügen' });
+    await picker.locator('.document-card').first().click();
+    await expect(picker).toBeHidden();
+    await expect(page.getByTestId('page-indicator')).toHaveText(/^Seite 2 \/ [2-9]$/);
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 1 / 1');
+  });
+});

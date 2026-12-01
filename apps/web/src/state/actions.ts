@@ -724,6 +724,15 @@ export function expandGroups(
 // Seiten und Layoutlinien
 // ---------------------------------------------------------------------------
 
+// Rückgängig/Wiederholen kann Seiten entfernen: Die aktuelle Seite muss es
+// danach noch geben (sonst zeigt die Oberfläche „Seite 2 / 1“).
+useEditorStore.subscribe((state, previous) => {
+  if (state.document.pages.length === previous.document.pages.length) return;
+  const count = state.document.pages.length;
+  if (useSelectionStore.getState().pageIndex >= count)
+    useSelectionStore.getState().setPage(Math.max(0, count - 1));
+});
+
 export function addPage(): void {
   const { document } = editor();
   const frameId = document.pages[document.pages.length - 1]?.frameId;

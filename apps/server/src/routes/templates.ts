@@ -185,6 +185,27 @@ export const templateRoutes =
       return { templateId };
     });
 
+    /**
+     * Blatt einer Vorlage zum Einfügen in ein bestehendes Blatt: wie beim
+     * Anlegen aus der Vorlage (frische Kennungen, gewürfelte Aufgaben), aber
+     * ohne es zu speichern.
+     */
+    app.get('/api/templates/:id/document', async (request, reply) => {
+      const user = await currentUser(request, storage);
+      if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
+      const { id } = z.object({ id: z.string().min(1) }).parse(request.params);
+      const starter = documentFromStarter(id, { authorId: user.id });
+      const document = starter
+        ? fillTasks(starter)
+        : await storage.templates
+            .get(user.id, id)
+            .then((template) =>
+              template ? documentFromTemplate(template.body, { authorId: user.id }) : null,
+            );
+      if (!document) return reply.status(404).send({ error: 'Vorlage nicht gefunden' });
+      return { document };
+    });
+
     /** Neues Arbeitsblatt aus einer Vorlage anlegen. */
     app.post('/api/documents/from-template', async (request, reply) => {
       const user = await currentUser(request, storage);

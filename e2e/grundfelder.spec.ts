@@ -206,13 +206,15 @@ test.describe('Text-Ablauf', () => {
         probe.remove();
         return top;
       });
-      // Klasse 1: je Zeile Ober-, Mittel-, Grund- und Unterlinie; die Grundlinie ist die dritte.
-      const lines = [...document.querySelectorAll('.sheet.is-active .item-linedText svg line')]
-        .filter((_, index) => index % 4 === 2)
-        .map((line) => {
-          const rect = line.getBoundingClientRect();
-          return rect.top + rect.height / 2;
-        });
+      // Die Grundlinie ist die kräftige Linie jeder Zeile (0,4 mm).
+      const lines = [
+        ...document.querySelectorAll(
+          '.sheet.is-active .item-linedText svg line[stroke-width="0.4"]',
+        ),
+      ].map((line) => {
+        const rect = line.getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      });
       return baselines.map((y) => Math.min(...lines.map((line) => Math.abs(line - y))));
     });
     expect(gaps).toHaveLength(2);
@@ -742,10 +744,11 @@ test.describe('2.2 Sprechblase', () => {
 });
 
 test.describe('2.7 Lineatur', () => {
-  test('zeichnet vier Linien je Zeile in Klasse 1', async ({ page }) => {
+  test('zeichnet vier Linien je Zeile in Klasse 1, seitlich geschlossen', async ({ page }) => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 12);
-    await expect(page.locator('.item-linedText svg line')).toHaveCount(4);
+    // Vier waagrechte Linien und zwei seitliche Striche.
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(6);
   });
 
   test('zeichnet in Klasse 4 nur die Grundlinie', async ({ page }) => {
@@ -768,10 +771,12 @@ test.describe('2.7 Lineatur', () => {
   test('streckt die Lineatur', async ({ page }) => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 48);
-    await expect(page.locator('.item-linedText svg line')).toHaveCount(16);
+    // Klasse 1: 12 mm Zeile + 6 mm Abstand → 3 Zeilen à 6 Linien.
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(18);
     await page.locator('.properties').getByLabel('Lineaturhöhe in %').fill('200');
     await page.locator('.properties').getByLabel('Lineaturhöhe in %').blur();
-    await expect(page.locator('.item-linedText svg line')).toHaveCount(8);
+    // 24 mm Zeile + 6 mm Abstand → 1 Zeile.
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(6);
   });
 });
 

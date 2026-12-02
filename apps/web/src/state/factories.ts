@@ -72,6 +72,7 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'hundredFrame', label: 'Hunderterfeld' },
   { kind: 'hundredChart', label: 'Hundertertafel' },
   { kind: 'numberLine', label: 'Zahlenstrahl' },
+  { kind: 'calcLine', label: 'Rechenstrich' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -141,6 +142,17 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       };
     case 'numberLine':
       return { range: { min: 0, max: 20 }, taskType: 'labels', step: 1, labelEvery: 5, jumps: 0 };
+    case 'calcLine':
+      // `strategy` immer setzen: ohne sie liest das Schema die Konfiguration als Rechenpäckchen.
+      return {
+        range: { min: 0, max: 100 },
+        taskType: 'fill',
+        operations: ['add'],
+        strategy: 'stepwise',
+        arcs: 'given',
+        second: 'tensUnits',
+        crossing: { tens: 'with' },
+      };
     case 'clock':
       return {
         range: { min: 0, max: 12 },
@@ -245,6 +257,8 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 80, height: 90 };
     case 'numberLine':
       return { width: 170, height: 30 };
+    case 'calcLine':
+      return { width: 170, height: 66 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':

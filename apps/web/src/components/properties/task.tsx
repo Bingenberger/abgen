@@ -9,7 +9,16 @@ import {
   DivideIcon,
 } from '@phosphor-icons/react';
 import { FieldCatalog } from '../choices/FieldCatalog.js';
+import {
+  allowedSeconds,
+  allowedStrategies,
+  normalizeCalcLineConfig,
+  type CalcLineSecond,
+  type CalcLineStrategy,
+} from '@abgen/generators';
 import type {
+  CalcLineConfig,
+  Crossing,
   NumberHouseConfig,
   NumberWallConfig,
   OperationsConfig,
@@ -855,6 +864,100 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </>
       );
 
+    case 'calcLine': {
+      // Angezeigt wird, was der Generator tatsächlich nimmt; jede Änderung
+      // läuft durch normalizeCalcLineConfig, damit nie Unpassendes stehen bleibt.
+      const current = normalizeCalcLineConfig(config as CalcLineConfig);
+      const update = (patch: Partial<CalcLineConfig>) =>
+        set(normalizeCalcLineConfig({ ...current, ...patch }) as Record<string, unknown>);
+      const operations = current.operations ?? ['add'];
+      const second = current.second ?? 'tensUnits';
+      const max = current.range.max;
+      return (
+        <>
+          <Select
+            label="Zahlenraum"
+            value={[20, 100, 1000].includes(max) ? String(max) : null}
+            options={[
+              { value: '20', label: 'bis 20' },
+              { value: '100', label: 'bis 100' },
+              { value: '1000', label: 'bis 1000' },
+            ]}
+            onChange={(value) =>
+              update({ range: { min: 0, max: Number(value ?? 100) }, second: undefined })
+            }
+          />
+          <Select
+            label="Rechenart"
+            value={operations.length === 2 ? 'both' : operations[0]!}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'sub', label: 'Minus' },
+              { value: 'both', label: 'beides' },
+            ]}
+            onChange={(value) =>
+              update({
+                operations: value === 'both' ? ['add', 'sub'] : [value === 'sub' ? 'sub' : 'add'],
+              })
+            }
+          />
+          {allowedSeconds(max).length > 1 ? (
+            <Select
+              label="Zweite Zahl"
+              value={second}
+              options={allowedSeconds(max).map((value) => ({
+                value,
+                label: CALC_LINE_SECOND_LABEL[value],
+              }))}
+              onChange={(value) => update({ second: (value ?? undefined) as CalcLineSecond })}
+            />
+          ) : null}
+          <Select
+            label="Rechenweg"
+            value={current.strategy ?? null}
+            options={allowedStrategies(second, operations).map((value) => ({
+              value,
+              label: CALC_LINE_STRATEGY_LABEL[value],
+            }))}
+            onChange={(value) => update({ strategy: (value ?? undefined) as CalcLineStrategy })}
+          />
+          <Select
+            label="Bögen"
+            value={current.arcs ?? 'given'}
+            options={[
+              { value: 'given', label: 'vorgegeben' },
+              { value: 'empty', label: 'leerer Strich' },
+            ]}
+            onChange={(value) => update({ arcs: value === 'empty' ? 'empty' : 'given' })}
+          />
+          {second === 'units' ? null : (
+            <>
+              <Select
+                label="Zehnerübergang"
+                value={current.crossing?.tens ?? 'any'}
+                options={CROSSING_OPTIONS}
+                onChange={(value) =>
+                  update({ crossing: { ...current.crossing, tens: (value ?? 'any') as Crossing } })
+                }
+              />
+              {max > 100 ? (
+                <Select
+                  label="Hunderterübergang"
+                  value={current.crossing?.hundreds ?? 'any'}
+                  options={CROSSING_OPTIONS}
+                  onChange={(value) =>
+                    update({
+                      crossing: { ...current.crossing, hundreds: (value ?? 'any') as Crossing },
+                    })
+                  }
+                />
+              ) : null}
+            </>
+          )}
+        </>
+      );
+    }
+
     case 'partialWrittenMethod':
       return (
         <>
@@ -1364,3 +1467,22 @@ function Phase6Fields({ item }: { item: TaskItem }) {
       return null;
   }
 }
+
+const CALC_LINE_SECOND_LABEL: Record<CalcLineSecond, string> = {
+  units: 'Einer (E)',
+  tensUnits: 'Zehner und Einer (ZE)',
+  hundredsTensUnits: 'Hunderter, Zehner, Einer (HZE)',
+};
+
+const CALC_LINE_STRATEGY_LABEL: Record<CalcLineStrategy, string> = {
+  stepwise: 'Schrittweise',
+  tensStop: 'Zehnerstopp',
+  compensate: 'Hilfsaufgabe',
+  complement: 'Ergänzen',
+};
+
+const CROSSING_OPTIONS = [
+  { value: 'with', label: 'mit' },
+  { value: 'without', label: 'ohne' },
+  { value: 'any', label: 'egal' },
+];

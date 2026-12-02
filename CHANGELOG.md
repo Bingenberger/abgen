@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Rechenstrich
+
+- **Neue Aufgabe „Rechenstrich“** (Üben → Zahlen & Mengen): mehrere Rechenstriche
+  untereinander, Anzahl nach Feldhöhe. Plus und Minus bis 20, 100 oder 1000.
+- **Vier Rechenwege:** schrittweise, Zehnerstopp (auch am Hunderter), Hilfsaufgabe (runden
+  und ausgleichen, Ausgleichsbogen unter dem Strich) und Ergänzen (nur Minus).
+- **Bögen vorgegeben oder leerer Strich:** vorgegeben stehen Startzahl, Bögen mit Pfeil und
+  Sprünge da; beim leeren Strich zeichnen die Kinder selbst. Das Lösungsblatt zeigt immer
+  den ganzen Weg, beim leeren Strich mit „Auch andere Wege sind richtig.“
+- Jeder Weg hat mindestens zwei Sprünge; Wege, die zur Aufgabenform nicht passen, werden
+  nicht angeboten. Die Selbstkontrolle nennt nur die Ergebnisse.
+
 ### Feinschliff
 
 - **Handgezeichneter Stil in der Kopfzeile:** Ein Knopf mit Kritzel-Schlaufe neben dem Würfel

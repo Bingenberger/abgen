@@ -113,6 +113,7 @@ const KINDS = [
   'syllablePuzzle',
   'phonicsTable',
   'wordProblem',
+  'calcLine',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

@@ -614,3 +614,14 @@ So erscheint die Bildschirmtastatur, und die Kürzel des Editors (Entf, Pfeile) 
 nicht. Strg+Z/Y ruft dort selbst Rückgängig/Wiederholen auf. `gridSetCellLabel` setzt ein
 Zeichen und lässt Ausmalen und Farbe stehen; `moveGridCursor` zählt Spalten (schmale
 Komma-Spalten wie jede andere) und bleibt am Rasterende stehen.
+
+### E-Größe – Ecken proportional, Inhalt wächst mit (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-groesse-design.md`. An den Ecken hält jedes Feld
+sein Seitenverhältnis (`keepAspectWhileResizing`), Umschalt löst es. Übungen (`SCALES_CONTENT`:
+task, wordSearch, letterCloud, solutionText, solutionImage, selfCheck) tragen `contentScale`;
+`ScaledContent` legt den Inhalt in Rahmen ÷ Größe und vergrößert ihn per CSS-Transform – eine
+Lösung für alle über 40 Übungsarten statt Umrechnung jeder Innenmaße. Der handgezeichnete Stil
+liegt im selben Kasten. Tabelle und Karofeld wachsen mit echten Werten (`scaleContentPatch`),
+damit ihre mm-Angaben stimmen. Textfelder passen ihre Höhe dem Inhalt an; dort wächst an der
+Ecke nur die Breite proportional, die Höhe folgt dem Text.

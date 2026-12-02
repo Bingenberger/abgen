@@ -5,6 +5,17 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Größe ändern
+
+- **Ecken proportional:** An den Ecken behält jedes Feld sein Seitenverhältnis (Umschalt löst
+  es). Die Anfasser in der Mitte der Kanten ändern wie bisher nur den Rahmen.
+- **Übungen wachsen mit:** Zieht man eine Übung an der Ecke größer, werden Kästchen, Abstände
+  und Schrift gleichmäßig größer. Unter „Lage“ steht die **Größe in %** (25–400 %) und lässt
+  sich auch dort einstellen.
+- **Tabelle und Karofeld** wachsen an der Ecke mit: Spalten, Zeilen, Schrift bzw. Kästchen.
+- Textfeld, Sprechblase und Lineatur bekommen an der Ecke nur mehr Platz; Schrift und
+  Zeilenhöhe bleiben.
+
 ### Karofeld
 
 - **Direkt ins Kästchen tippen:** Kästchen anklicken und Zahlen oder Rechenzeichen tippen –

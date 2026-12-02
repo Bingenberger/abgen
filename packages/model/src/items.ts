@@ -47,6 +47,11 @@ const itemBaseShape = {
   board: boardInteractionSchema.optional(),
   /** Lerngruppen, auf deren Blättern das Feld erscheint; fehlt/leer = auf allen. */
   levels: z.array(levelSchema).max(3).optional(),
+  /**
+   * Größe des Inhalts (1 = 100 %), nur bei Übungsfeldern: Ziehen an der Ecke
+   * vergrößert Kästchen, Abstände und Schrift gleichmäßig.
+   */
+  contentScale: z.number().min(0.25).max(4).optional(),
 };
 
 export const itemBaseSchema = z.object(itemBaseShape);

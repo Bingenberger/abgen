@@ -37,6 +37,7 @@ import {
 } from '../state/actions.js';
 import { baselineOffsetFor } from '../text/baseline.js';
 import { keepAspectWhileResizing } from './resizeAspect.js';
+import { scaleContentPatch } from '../state/contentScale.js';
 import { baselineOf, itemRect, ridersOf } from '../state/items.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
@@ -82,6 +83,8 @@ type Drag =
       startRect: Rect;
       /** Ausgangsgrößen aller ausgewählten Felder (Mehrfachauswahl skaliert mit). */
       startRects: Map<string, Rect>;
+      /** Felder beim Greifen – Grundlage für den mitwachsenden Inhalt. */
+      startItems: Map<string, Item>;
       rotation: number;
       handle: ResizeHandle;
       key: string;
@@ -281,12 +284,17 @@ export function useCanvasInteraction({
     const document_ = useEditorStore.getState().document;
     const ids = useSelectionStore.getState().ids;
     const startRects = new Map<string, Rect>();
+    const startItems = new Map<string, Item>();
     for (const candidate of itemsOnPage(document_, pageIndex)) {
       if (ids.includes(candidate.id) && !candidate.locked) {
         startRects.set(candidate.id, itemRect(candidate));
+        startItems.set(candidate.id, candidate);
       }
     }
-    if (startRects.size === 0) startRects.set(item.id, itemRect(item));
+    if (startRects.size === 0) {
+      startRects.set(item.id, itemRect(item));
+      startItems.set(item.id, item);
+    }
     drag.current = {
       kind: 'resize',
       pointerId: event.pointerId,
@@ -294,6 +302,7 @@ export function useCanvasInteraction({
       itemId: item.id,
       startRect: hullOf([...startRects.values()]),
       startRects,
+      startItems,
       rotation: startRects.size === 1 ? item.rotation : 0,
       handle,
       key: nextKey('resize'),
@@ -474,8 +483,20 @@ export function useCanvasInteraction({
         current.rotation,
         { keepAspect, fromCenter: event.ctrlKey || event.metaKey },
       );
+      // An der Ecke mit festem Seitenverhältnis wächst der Inhalt mit (Übungen,
+      // Tabelle, Karofeld); an den Kanten oder verzerrt nur der Rahmen.
+      const factor =
+        keepAspect && current.handle.length === 2 && current.startRect.width > 0
+          ? snapped.width / current.startRect.width
+          : null;
+      const defaultFontSize = document_.styles.defaultFontSize;
       applyRects(
-        scaleWithin(current.startRect, snapped, current.startRects),
+        scaleWithin(current.startRect, snapped, current.startRects).map((entry) => {
+          const start = current.startItems.get(entry.id);
+          return factor !== null && start
+            ? { ...entry, patch: scaleContentPatch(start, factor, defaultFontSize) }
+            : entry;
+        }),
         'Größe ändern',
         current.key,
       );

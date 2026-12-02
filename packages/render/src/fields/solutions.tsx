@@ -9,6 +9,7 @@ import type {
 import { seedFor } from '@abgen/generators';
 import { cssMm } from '../units.js';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
+import { contentScaleOf } from './scale.js';
 
 /**
  * Lösungsfelder und Selbstkontrolle (Phase 6.2 und 6.3). Die Lösung steht im
@@ -40,9 +41,12 @@ export function SolutionTextContent({
   context: RenderContext;
 }) {
   const { styles, setup } = context.document;
-  const width = item.equalWidthOnPage
+  // Sichtbare Breite (Rahmen) ÷ eigene Größe: So sind die Lücken einer Seite auch bei
+  // unterschiedlicher „Größe“ gleich lang.
+  const visible = item.equalWidthOnPage
     ? (equalSolutionWidth(context.document, context.pageIndex) ?? item.width)
     : item.width;
+  const width = Math.round((visible / contentScaleOf(item)) * 100) / 100;
 
   return (
     <div

@@ -10,6 +10,7 @@ import {
   itemStyle,
   numberingMap,
   PageFrameView,
+  ScaledContent,
   type RenderContext,
 } from '@abgen/render';
 import type { GridItem as GridItemType, Item, TableItem as TableItemType } from '@abgen/model';
@@ -286,7 +287,10 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
                       data-item-type={item.type}
                       onPointerDown={(event) => event.stopPropagation()}
                     >
-                      <TaskEditor item={item} context={contextFor(index)} />
+                      {/* Beim Bearbeiten so groß wie im Druck (Größe in %). */}
+                      <ScaledContent item={item}>
+                        <TaskEditor item={item} context={contextFor(index)} />
+                      </ScaledContent>
                     </div>
                   ) : item.id === editingId && (item.type === 'text' || item.type === 'bubble') ? (
                     <div

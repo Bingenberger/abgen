@@ -12,9 +12,15 @@ describe('Seitenverhältnis beim Skalieren', () => {
     expect(keepAspectWhileResizing(['image'], 's', true)).toBe(true);
   });
 
-  it('andere Felder wie bisher: nur mit Umschalt', () => {
-    expect(keepAspectWhileResizing(['shape'], 'se', false)).toBe(false);
-    expect(keepAspectWhileResizing(['shape'], 'se', true)).toBe(true);
-    expect(keepAspectWhileResizing(['image', 'text'], 'se', false)).toBe(false);
+  it('alle Felder an den Ecken: Seitenverhältnis bleibt, Umschalt löst es', () => {
+    for (const type of ['shape', 'text', 'task', 'table', 'grid', 'linedText'])
+      expect(keepAspectWhileResizing([type], 'se', false), type).toBe(true);
+    expect(keepAspectWhileResizing(['image', 'text'], 'nw', false)).toBe(true);
+    expect(keepAspectWhileResizing(['task'], 'se', true)).toBe(false);
+  });
+
+  it('Kanten: frei, Umschalt hält das Verhältnis', () => {
+    expect(keepAspectWhileResizing(['task'], 'e', false)).toBe(false);
+    expect(keepAspectWhileResizing(['table'], 'n', true)).toBe(true);
   });
 });

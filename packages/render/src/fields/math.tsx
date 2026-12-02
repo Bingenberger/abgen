@@ -3,6 +3,7 @@ import type { Cell, TaskItem } from '@abgen/model';
 import { FRAME_SIZE, type FrameKind } from '@abgen/generators';
 import { cssMm } from '../units.js';
 import { resolveColor, type RenderContext } from '../context.js';
+import { contentScaleOf } from './scale.js';
 import { cellLook, cellMap, TaskCell, TaskNumber } from './task.js';
 import { ADVANCED_FIELDS } from './advanced.js';
 import { FORMAT_FIELDS } from './formats.js';
@@ -138,14 +139,18 @@ export function HundredChartField({ item, context }: FieldProps) {
 // Zahlenstrahl
 // ---------------------------------------------------------------------------
 
+const round2 = (value: number) => Math.round(value * 100) / 100;
+
 export function NumberLineField({ item, context }: FieldProps) {
   const ticks = item.resolved
     .filter((cell) => /^t\d+$/u.test(cell.slot))
     .sort((a, b) => Number(a.slot.slice(1)) - Number(b.slot.slice(1)));
   const jumps = item.resolved.filter((cell) => /^j\d+$/u.test(cell.slot));
   const count = Math.max(1, ticks.length - 1);
-  const width = item.width;
-  const height = item.height;
+  // In Rahmen ÷ Größe zeichnen: „Größe“ vergrößert den ganzen Inhalt danach.
+  const scale = contentScaleOf(item);
+  const width = round2(item.width / scale);
+  const height = round2(item.height / scale);
   const baseY = height * 0.65;
   const stroke = resolveColor(context.document.styles.textColor, context.document.setup);
   const solutionColor = resolveColor('solution', context.document.setup);

@@ -9,6 +9,8 @@ export interface NumberFieldProps {
   min?: number;
   max?: number;
   disabled?: boolean;
+  /** Erst beim Verlassen oder mit Enter übernehmen (nicht bei jedem Tastendruck). */
+  commitOnBlur?: boolean;
   onChange(value: number): void;
 }
 
@@ -24,6 +26,7 @@ export function NumberField({
   min,
   max,
   disabled,
+  commitOnBlur,
   onChange,
 }: NumberFieldProps) {
   const [text, setText] = useState(format(value));
@@ -53,10 +56,16 @@ export function NumberField({
     return () => element.removeEventListener('wheel', onWheel);
   }, [disabled, max, min, onChange, step, value]);
 
+  const apply = (raw: string) => {
+    const parsed = Number.parseFloat(raw.replace(',', '.'));
+    if (Number.isFinite(parsed)) {
+      const next = clamp(parsed, min, max);
+      if (next !== value) onChange(next);
+    }
+  };
   const commit = (raw: string) => {
     setText(raw);
-    const parsed = Number.parseFloat(raw.replace(',', '.'));
-    if (Number.isFinite(parsed)) onChange(clamp(parsed, min, max));
+    if (!commitOnBlur) apply(raw);
   };
 
   return (
@@ -70,6 +79,14 @@ export function NumberField({
           value={text}
           disabled={disabled}
           onChange={(event) => commit(event.target.value)}
+          onBlur={commitOnBlur ? () => apply(text) : undefined}
+          onKeyDown={
+            commitOnBlur
+              ? (event) => {
+                  if (event.key === 'Enter') apply(event.currentTarget.value);
+                }
+              : undefined
+          }
           aria-label={unit ? `${label} in ${unit}` : label}
         />
         {unit ? <em>{unit}</em> : null}

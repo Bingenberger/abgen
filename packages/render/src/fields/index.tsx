@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react';
+import { contentScaleOf } from './scale.js';
+export { contentScaleOf, SCALES_CONTENT } from './scale.js';
 import { RoughOverlay } from '../handDrawn/RoughOverlay.js';
 import type { Item } from '@abgen/model';
 import type { RenderContext } from '../context.js';
@@ -40,12 +43,30 @@ export interface FieldContentProps {
  * Inhalt eines Feldes. Lage, Größe und Drehung setzt der Aufrufer (Editor oder
  * Druckansicht); hier entsteht nur die Darstellung innerhalb des Feldkastens.
  */
+/**
+ * Legt den Inhalt in einen Kasten von Rahmen ÷ Größe und vergrößert ihn
+ * gleichmäßig (im Druck bleibt alles Vektor). Bei 100 % kein zusätzlicher Kasten.
+ */
+export function ScaledContent({ item, children }: { item: Item; children: ReactNode }) {
+  const scale = contentScaleOf(item);
+  if (scale === 1) return <>{children}</>;
+  const percent = `${Math.round((100 / scale) * 1000) / 1000}%`;
+  return (
+    <div
+      className="ab-scaled"
+      style={{ transform: `scale(${scale})`, width: percent, height: percent }}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function FieldContent({ item, context }: FieldContentProps) {
   return (
-    <>
+    <ScaledContent item={item}>
       <FieldBody item={item} context={context} />
       <RoughOverlay enabled={context.document.setup.handDrawn} seedKey={item.id} />
-    </>
+    </ScaledContent>
   );
 }
 

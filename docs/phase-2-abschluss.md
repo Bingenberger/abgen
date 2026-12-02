@@ -40,6 +40,7 @@ Stand: 24.10.2026
    versetzt gezeichnet, nicht geteilt (siehe `docs/entscheidungen.md`, E29).
 4. **Handgezeichneter Stil** (`setup.handDrawn`) ist als Einstellung vorhanden, wirkt aber
    noch nicht auf die Darstellung – er gehört zum Endausbau (Phase 8).
+   *Erledigt im Dezember 2026, siehe `docs/entscheidungen.md`, E-Handgezeichnet.*
 5. **Aufgabenfelder, Lösungsfelder, Diagramme, Formeln, QR, Vorlesen** zeichnen vorerst einen
    Platzhalter mit der Phase, in der sie entstehen.
 6. **iPad/Safari** wird weiterhin nur in der CI geprüft (lokal fehlen die Systembibliotheken

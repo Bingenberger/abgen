@@ -3,6 +3,7 @@ import type { FrameBlock, FrameRow, Mm, PageFrame } from '@abgen/model';
 import { cssMm } from '../units.js';
 import { fontStyle, lineWeight, resolveColor, type RenderContext } from '../context.js';
 import { RichText } from '../fields/text.js';
+import { RoughOverlay } from '../handDrawn/RoughOverlay.js';
 
 /** Höhe einer Zeile des Seitenrahmens in mm. */
 export const FRAME_ROW_HEIGHT: Mm = 10;
@@ -213,6 +214,7 @@ export function PageFrameView({ frame, context, content }: PageFrameViewProps) {
           ) : null}
         </div>
       ) : null}
+      <RoughOverlay enabled={setup.handDrawn} seedKey={`frame:${frame.id}:${context.pageIndex}`} />
     </div>
   );
 }

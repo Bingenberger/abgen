@@ -1,3 +1,4 @@
+import { RoughOverlay } from '../handDrawn/RoughOverlay.js';
 import type { Item } from '@abgen/model';
 import type { RenderContext } from '../context.js';
 import { BubbleContent, NumberingContent, TextContent } from './text.js';
@@ -40,6 +41,15 @@ export interface FieldContentProps {
  * Druckansicht); hier entsteht nur die Darstellung innerhalb des Feldkastens.
  */
 export function FieldContent({ item, context }: FieldContentProps) {
+  return (
+    <>
+      <FieldBody item={item} context={context} />
+      <RoughOverlay enabled={context.document.setup.handDrawn} seedKey={item.id} />
+    </>
+  );
+}
+
+function FieldBody({ item, context }: FieldContentProps) {
   switch (item.type) {
     case 'text':
       return <TextContent item={item} context={context} />;

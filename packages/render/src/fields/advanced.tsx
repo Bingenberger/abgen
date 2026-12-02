@@ -329,6 +329,7 @@ export function GeoboardField({ item, context }: FieldProps) {
           <polygon
             points={path(band)}
             fill="rgb(31 95 191 / 18%)"
+            data-ab-exact=""
             stroke="#1f5fbf"
             strokeWidth={0.8}
           />

@@ -228,6 +228,7 @@ export function BoardView({ documentId, token }: BoardViewProps) {
                 width: `${focused.width}mm`,
                 height: `${focused.height}mm`,
                 background: 'white',
+                position: 'relative',
               }}
             >
               <FieldContent

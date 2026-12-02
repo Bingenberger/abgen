@@ -5,6 +5,15 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Handgezeichnet
+
+- **Handgezeichneter Stil** (Seiteneinrichtung) wirkt jetzt: Kästchen, Rahmen und Formen –
+  Zahlenmauer, Tabelle, Karo, Zifferblatt, Kopf- und Fußzeile – erscheinen wie von Hand
+  gezogen, im Editor, in der Druckansicht, im PDF und in den Vorschaubildchen. Lineatur,
+  Schreiblinien, Schrift, Bilder, QR-Code und alles, was abgelesen wird (Uhrzeiger,
+  Minutenstriche, Zahlenstrahl-Striche, Diagrammdaten, Geobrett-Gummi, Lösungsstriche),
+  bleiben exakt. Die Linien bleiben im PDF Vektoren und sehen bei jedem Öffnen gleich aus.
+
 ### Bausteine
 
 - **Textaufgabe** unter Üben → Rechnen: Text, Frage, Rechnung und Antwortsatz, auf Wunsch mit

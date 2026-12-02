@@ -28,7 +28,7 @@ export function LinedTextContent({
   const fills = bandFills(item);
 
   return (
-    <div className="ab-field ab-lined">
+    <div className="ab-field ab-lined" data-ab-straight="">
       <svg
         viewBox={`0 0 ${item.width} ${item.height}`}
         width="100%"

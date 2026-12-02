@@ -9,3 +9,5 @@ export * from './fields/index.js';
 export * from './components/PageView.js';
 export * from './styles.js';
 export * from './lineatureSnap.js';
+export { roughSettled } from './handDrawn/settle.js';
+export { RoughOverlay } from './handDrawn/RoughOverlay.js';

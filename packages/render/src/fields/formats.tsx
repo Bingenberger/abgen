@@ -331,7 +331,11 @@ export function CrosswordField({ item, context }: FieldProps) {
               {clue.clue ? (
                 <span>{clue.clue}</span>
               ) : (
-                <span className="ab-write-line" aria-label="Hinweis selbst schreiben" />
+                <span
+                  className="ab-write-line"
+                  data-ab-straight=""
+                  aria-label="Hinweis selbst schreiben"
+                />
               )}
             </li>
           ))}

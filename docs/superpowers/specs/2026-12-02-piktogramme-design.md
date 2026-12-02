@@ -17,6 +17,30 @@ heute 12 selbst gezeichnete Symbole. Für die Grundschule fehlen vor allem Arbei
   (Entscheidung der Lehrkraft: „A“). Gespeicherte Blätter behalten ihren Schlüssel und
   zeigen beim nächsten Öffnen die neue Zeichnung.
 - Auswahl im Eigenschaftenfeld als Bildraster mit Beschriftung, nach Gruppen geordnet.
+- Wahlweise farbiger Hintergrund mit abgerundeten Ecken (Wunsch der Lehrkraft,
+  2026-12-02). Ohne Hintergrund sieht das Piktogramm aus wie bisher.
+
+### Farbiger Hintergrund
+
+```
+ ohne Hintergrund        mit Hintergrund (Blau, Symbol Weiß)
+      ✂                      ╭────────╮
+                             │   ✂    │
+                             ╰────────╯
+  Ausschneiden              Ausschneiden
+```
+
+- Neues optionales Feld `background?: Color` im Modell; fehlt es, gibt es keinen
+  Hintergrund (alte Blätter unverändert).
+- Die Kachel liegt nur hinter dem Symbol, die Beschriftung steht darunter
+  (wie App-Symbole). Kachel quadratisch, so groß wie der Symbolbereich; das Symbol hat
+  rundum etwa 15 % Abstand; Eckenradius etwa 22 % der Kachelseite.
+- Die Kachel ist eine Fläche ohne Rand: Sie druckt mit (`print-color-adjust: exact`) und
+  wird im handgezeichneten Stil nicht krumm.
+- Eigenschaftenfeld: zwei Farbwahlen mit der vorhandenen `ColorField`-Palette –
+  „Symbolfarbe“ (bisher ohne Bedienung, Standard Textfarbe) und „Hintergrund“ (Standard
+  „ohne“). Keine automatische Kontrastwahl; die Palette enthält Weiß für dunkle und
+  Hellgelb/Hellblau für helle Kacheln.
 
 ## Nicht-Ziele
 
@@ -136,7 +160,10 @@ Ausgangspunkt und dürfen noch verfeinert werden.
    Würfel oder Rechenrahmen unleserlich. Kosten: Sie wackeln nicht mit.
 3. Die Beschriftung bisheriger Symbole bleibt gleich („Am Gerät“ usw.).
 4. Neue Felder starten weiter mit „Ausschneiden“.
-5. Bei Nachdenken, Verbinden, Legen, Nachschlagen, Leise arbeiten, Lineal, Wörterbuch,
+5. Hintergrund nur hinter dem Symbol, nicht hinter der Beschriftung; Kosten falls falsch:
+   eine Zeile CSS. Dazu kommt die bisher fehlende Wahl der Symbolfarbe, weil auf dunklen
+   Kacheln ein weißes Symbol nötig ist.
+6. Bei Nachdenken, Verbinden, Legen, Nachschlagen, Leise arbeiten, Lineal, Wörterbuch,
    Anmalen und Hausaufgabe stehen in der Vorschau Alternativen; gewählt ist jeweils das
    große Symbol.
 
@@ -146,6 +173,8 @@ Ausgangspunkt und dürfen noch verfeinert werden.
 - Darstellung: jedes Symbol hat einen nicht leeren Pfad; Skript bleibt deterministisch
   (zweiter Lauf ändert die erzeugte Datei nicht).
 - Auswahl: Gruppen und Beschriftungen sichtbar, Klick wählt, Beschriftung zieht mit.
+- Hintergrund: ohne Angabe keine Kachel; mit Farbe Kachel mit runden Ecken in der
+  Druckansicht und im PDF; im handgezeichneten Stil unverändert glatt.
 - Browser: Symbol „Lineal“ im Raster wählen, in Druckansicht sichtbar.
 - Sichtprobe aller 39 Symbole im Druck (Bildschirmfotos) vor dem Zusammenführen.
 

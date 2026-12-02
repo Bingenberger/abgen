@@ -5,3 +5,8 @@ packages:
 # Build-Skripte, die laufen dürfen (esbuild lädt seine Binärdatei nach).
 allowBuilds:
   esbuild: true
+
+# Tabler Icons 3.55.0 (Piktogramme) ist jünger als die Mindestwartezeit; nur diese
+# exakt festgelegte Version ist ausgenommen. Nach Ablauf der Frist entbehrlich.
+minimumReleaseAgeExclude:
+  - '@tabler/icons@3.55.0'

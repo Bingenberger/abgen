@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { contentScaleOf } from './scale.js';
+export { contentScaleOf, SCALES_CONTENT } from './scale.js';
 import { RoughOverlay } from '../handDrawn/RoughOverlay.js';
 import type { Item } from '@abgen/model';
 import type { RenderContext } from '../context.js';
@@ -41,23 +43,6 @@ export interface FieldContentProps {
  * Inhalt eines Feldes. Lage, Größe und Drehung setzt der Aufrufer (Editor oder
  * Druckansicht); hier entsteht nur die Darstellung innerhalb des Feldkastens.
  */
-/** Feldtypen, deren Inhalt mit „Größe“ (contentScale) gleichmäßig wächst: alles aus „Üben“. */
-export const SCALES_CONTENT: ReadonlySet<Item['type']> = new Set([
-  'task',
-  'wordSearch',
-  'letterCloud',
-  'solutionText',
-  'solutionImage',
-  'selfCheck',
-]);
-
-/** Wirksame Inhaltsgröße eines Feldes (1 = 100 %). */
-export function contentScaleOf(item: Item): number {
-  return SCALES_CONTENT.has(item.type) && typeof item.contentScale === 'number'
-    ? item.contentScale
-    : 1;
-}
-
 /**
  * Legt den Inhalt in einen Kasten von Rahmen ÷ Größe und vergrößert ihn
  * gleichmäßig (im Druck bleibt alles Vektor). Bei 100 % kein zusätzlicher Kasten.

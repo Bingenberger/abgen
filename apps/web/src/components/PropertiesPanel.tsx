@@ -201,6 +201,7 @@ function PlacementTab({
           <NumberField
             label="Größe"
             unit="%"
+            commitOnBlur
             step={5}
             min={25}
             max={400}

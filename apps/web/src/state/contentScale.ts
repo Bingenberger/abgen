@@ -1,5 +1,5 @@
 import type { Item } from '@abgen/model';
-import { SCALES_CONTENT } from '@abgen/render';
+import { gridGeometry, MIN_ITEM_SIZE, SCALES_CONTENT } from '@abgen/render';
 import { applyRects } from './actions.js';
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
@@ -25,12 +25,18 @@ export function scaleContentPatch(
       padding: round1(item.padding * factor),
       fontSize: round1((item.fontSize ?? defaultFontSize) * factor),
     } as Partial<Item>;
-  if (item.type === 'grid')
+  if (item.type === 'grid') {
+    // Spalten und Zeilen festhalten, sonst schwankt ihre Zahl durch das Runden
+    // von Kästchen- und Rahmengröße („floor(Breite ÷ Kästchen)“).
+    const geometry = gridGeometry(item);
     return {
       cellWidth: round1(item.cellWidth * factor),
       cellHeight: round1(item.cellHeight * factor),
       ...(typeof item.fontSize === 'number' ? { fontSize: round1(item.fontSize * factor) } : {}),
+      ...(item.cols === undefined ? { cols: geometry.cols } : {}),
+      ...(item.rows === undefined ? { rows: geometry.rows } : {}),
     } as Partial<Item>;
+  }
   return {};
 }
 
@@ -47,8 +53,8 @@ export function setContentScale(items: readonly Item[], percent: number): void {
           rect: {
             x: item.x,
             y: item.y,
-            width: item.width * factor,
-            height: item.height * factor,
+            width: Math.max(MIN_ITEM_SIZE, item.width * factor),
+            height: Math.max(MIN_ITEM_SIZE, item.height * factor),
           },
           patch: { contentScale: target } as Partial<Item>,
         };

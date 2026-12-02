@@ -39,8 +39,11 @@ describe('Inhalt beim Ziehen an der Ecke', () => {
 
   it('Karofeld: Kästchen und gesetzte Schrift × Faktor', () => {
     const grid = make('grid') as GridItem;
-    expect(scaleContentPatch(grid, 1.5, DEFAULT_FONT)).toEqual({ cellWidth: 15, cellHeight: 15 });
-    expect(scaleContentPatch({ ...grid, fontSize: 14 }, 0.5, DEFAULT_FONT)).toEqual({
+    expect(scaleContentPatch(grid, 1.5, DEFAULT_FONT)).toMatchObject({
+      cellWidth: 15,
+      cellHeight: 15,
+    });
+    expect(scaleContentPatch({ ...grid, fontSize: 14 }, 0.5, DEFAULT_FONT)).toMatchObject({
       cellWidth: 5,
       cellHeight: 5,
       fontSize: 7,
@@ -80,5 +83,31 @@ describe('Größe in den Eigenschaften', () => {
     useEditorStore.getState().undo();
     expect(item().contentScale).toBeUndefined();
     expect(item().width).toBe(60);
+  });
+});
+
+describe('Befunde der Prüfung', () => {
+  it('Karofeld ohne feste Spalten/Zeilen: Anzahl bleibt beim Ziehen gleich', () => {
+    const grid = make('grid') as GridItem;
+    const patch = scaleContentPatch(grid, 61 / 60, DEFAULT_FONT) as Partial<GridItem>;
+    expect(patch.cols).toBe(6);
+    expect(patch.rows).toBe(3);
+    expect(scaleContentPatch({ ...grid, cols: 4, rows: 2 }, 1.5, DEFAULT_FONT)).not.toHaveProperty(
+      'cols',
+    );
+  });
+
+  it('Größe in den Eigenschaften: Rahmen nie kleiner als 3 mm', () => {
+    useEditorStore.getState().load(createDocument({ seed: 1, now: new Date(0) }));
+    useSelectionStore.getState().setPage(0);
+    const small = { ...make('task'), width: 10, height: 4 } as Item;
+    useEditorStore.getState().apply('Einfügen', (draft) => {
+      draft.pages[0]!.items.push(small);
+    });
+    const current = () =>
+      itemsOnPage(useEditorStore.getState().document, 0).find((entry) => entry.id === small.id)!;
+    setContentScale([current()], 25);
+    expect(current().width).toBeGreaterThanOrEqual(3);
+    expect(current().height).toBeGreaterThanOrEqual(3);
   });
 });

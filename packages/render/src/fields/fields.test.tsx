@@ -1889,3 +1889,55 @@ describe('Inhalt skalieren (Größe in %)', () => {
     );
   });
 });
+
+describe('Größe: Felder, die selbst mit der Rahmengröße rechnen', () => {
+  it('Zahlenstrahl zeichnet sich in Rahmen ÷ Größe (sonst doppelt skaliert)', () => {
+    const item = {
+      ...base,
+      width: 90,
+      height: 30,
+      contentScale: 1.5,
+      type: 'task',
+      kind: 'numberLine',
+      mode: 'generated',
+      config: { range: { min: 0, max: 20 }, taskType: 'x' },
+      generator: { version: 'numberLine@1.0.0', reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved: [
+        { slot: 't0', value: 0, role: 'given' },
+        { slot: 't1', value: 10, role: 'given' },
+      ],
+    } as Item;
+    const host = document.createElement('div');
+    host.innerHTML = markup(item);
+    const svg = host.querySelector<SVGSVGElement>('svg.ab-numberline')!;
+    expect(svg.getAttribute('viewBox')).toBe('0 0 60 20');
+    expect(svg.style.width).toBe('60mm');
+  });
+
+  it('Lösungstext: Breite in Rahmen ÷ Größe; gleiche sichtbare Breite pro Seite', () => {
+    const solution = (id: string, width: number, contentScale?: number) =>
+      ({
+        ...base,
+        id,
+        width,
+        height: 10,
+        type: 'solutionText',
+        answer: 'Haus',
+        frame: 'line',
+        equalWidthOnPage: true,
+        ...(contentScale ? { contentScale } : {}),
+      }) as Item;
+    const a = solution('a', 40, 2);
+    const b = solution('b', 30);
+    const page = { ...doc, pages: [{ ...doc.pages[0]!, items: [a, b] }] };
+    const width = (item: Item) => {
+      const host = document.createElement('div');
+      host.innerHTML = markup(item, 'print', page);
+      return host.querySelector<HTMLElement>('.ab-solution-text')!.style.width;
+    };
+    // Sichtbar beide 40 mm: a liegt in 20 mm und wird verdoppelt, b liegt in 40 mm.
+    expect(width(a)).toBe('20mm');
+    expect(width(b)).toBe('40mm');
+  });
+});

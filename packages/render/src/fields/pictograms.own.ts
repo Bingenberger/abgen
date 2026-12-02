@@ -11,25 +11,22 @@ const circle = (cx: number, cy: number, r: number) =>
 const pencil = (x: number) => `M${x} 21v-12l1.5 -4l1.5 4v12 M${x} 9h3`;
 
 export const OWN_PATHS = {
-  // Sitzkreis: sechs Köpfe rund um die Mitte.
+  // Sitzkreis: drei Kinder (Kopf und Schultern) hinter einem Kreis auf dem Boden.
   circleTime: [
-    circle(12, 12, 3),
-    ...(
-      [
-        [19, 12],
-        [15.5, 18.06],
-        [8.5, 18.06],
-        [5, 12],
-        [8.5, 5.94],
-        [15.5, 5.94],
-      ] as const
-    ).map(([x, y]) => circle(x, y, 1.6)),
+    'M4 18a8 3 0 1 0 16 0a8 3 0 1 0 -16 0',
+    circle(12, 6, 2),
+    'M9 13a3 3 0 0 1 6 0',
+    circle(4, 10, 1.6),
+    'M1.8 15a2.2 2.2 0 0 1 4.4 0',
+    circle(20, 10, 1.6),
+    'M17.8 15a2.2 2.2 0 0 1 4.4 0',
   ].join(' '),
   // Klebestift mit Kappe und Banderole.
   glue: 'M9 10h6v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z M10 10v-4a2 2 0 0 1 4 0v4 M9 14h6',
-  // Ein Wort, von Hand eingekreist (Schlaufe läuft leicht über).
+  // Ein Stift zieht gerade eine Schlaufe um ein Wort.
   encircle:
-    'M5 9c2 -3 6 -4 10 -3.5s6 3 5.5 6s-4 6 -9 6s-8 -2.5 -8 -5.5c0 -1.5 1 -3 2.5 -4 M9 11h6 M9 14h4',
+    'M6 14h6 M16 10.5c-1.8 -1 -3.8 -1.5 -6 -1.5c-4.5 0 -8 2.2 -8 5s3.5 5 8 5s7.5 -1.8 8 -4.5 ' +
+    'M18 14.5l-1 -3.2l3.2 -7.3a1.4 1.4 0 0 1 2.4 1l-3.2 7.3z M17 11.3l2.6 1.2',
   // Drei Buntstifte nebeneinander.
   pencils: [pencil(5), pencil(10.5), pencil(16)].join(' '),
 } as const;

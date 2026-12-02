@@ -1483,6 +1483,10 @@ textarea {
   background: var(--surface);
   border-color: var(--border);
 }
+.editor-header .icon-button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
 .editor-header button.pill {
   border-radius: var(--radius-pill);
   font-weight: 700;

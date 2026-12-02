@@ -17,6 +17,7 @@ import {
   toggleLockSelection,
   ungroupSelection,
 } from '../state/actions.js';
+import { setPageSetup } from '../state/documentActions.js';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
@@ -112,6 +113,14 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openPageSetup,
     run: (context) => context.openPageSetup?.(),
+  },
+  {
+    id: 'file.handDrawn',
+    label: 'Handgezeichneter Stil ein / aus',
+    group: 'datei',
+    enabled: always,
+    run: () =>
+      setPageSetup({ handDrawn: !useEditorStore.getState().document.setup.handDrawn }),
   },
   {
     id: 'file.frame',

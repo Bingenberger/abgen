@@ -56,16 +56,28 @@ export function NumberField({
     return () => element.removeEventListener('wheel', onWheel);
   }, [disabled, max, min, onChange, step, value]);
 
+  const parse = (raw: string) => Number.parseFloat(raw.replace(',', '.'));
+  /** Übernehmen, auf den erlaubten Bereich begrenzt; das Feld zeigt danach den echten Wert. */
   const apply = (raw: string) => {
-    const parsed = Number.parseFloat(raw.replace(',', '.'));
+    const parsed = parse(raw);
     if (Number.isFinite(parsed)) {
       const next = clamp(parsed, min, max);
       if (next !== value) onChange(next);
+      setText(format(next));
+    } else {
+      setText(format(value));
     }
   };
   const commit = (raw: string) => {
     setText(raw);
-    if (!commitOnBlur) apply(raw);
+    if (commitOnBlur) return;
+    // Beim Tippen nur Werte im Bereich übernehmen: „1“ auf dem Weg zu „80“ ist
+    // kein Wunsch nach dem Minimum. Den Rest begrenzt das Verlassen des Felds.
+    const parsed = parse(raw);
+    if (!Number.isFinite(parsed)) return;
+    const next = round1(parsed);
+    if (next !== clamp(next, min, max)) return;
+    if (next !== value) onChange(next);
   };
 
   return (
@@ -79,14 +91,10 @@ export function NumberField({
           value={text}
           disabled={disabled}
           onChange={(event) => commit(event.target.value)}
-          onBlur={commitOnBlur ? () => apply(text) : undefined}
-          onKeyDown={
-            commitOnBlur
-              ? (event) => {
-                  if (event.key === 'Enter') apply(event.currentTarget.value);
-                }
-              : undefined
-          }
+          onBlur={() => apply(text)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') apply(event.currentTarget.value);
+          }}
           aria-label={unit ? `${label} in ${unit}` : label}
         />
         {unit ? <em>{unit}</em> : null}

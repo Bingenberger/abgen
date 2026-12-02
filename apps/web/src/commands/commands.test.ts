@@ -8,6 +8,7 @@ import {
   readCommandContext,
 } from './commands.js';
 import { formatShortcut, parseShortcut } from './shortcuts.js';
+import { useEditorStore } from '../state/editorStore.js';
 
 const EDITING_GROUPS = ['bearbeiten', 'anordnen', 'ausrichten'] as const;
 
@@ -69,5 +70,15 @@ describe('Befehlsliste', () => {
     expect(commandById('align.distributeX')!.enabled(context)).toBe(true);
     expect(commandById('arrange.group')!.enabled(context)).toBe(true);
     expect(commandById('edit.paste')!.enabled(context)).toBe(true);
+  });
+
+  it('schaltet den handgezeichneten Stil ein und wieder aus', () => {
+    const command = commandById('file.handDrawn')!;
+    const handDrawn = () => useEditorStore.getState().document.setup.handDrawn;
+    const before = handDrawn();
+    command.run(readCommandContext());
+    expect(handDrawn()).toBe(!before);
+    command.run(readCommandContext());
+    expect(handDrawn()).toBe(before);
   });
 });

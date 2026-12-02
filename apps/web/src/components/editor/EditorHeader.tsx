@@ -7,12 +7,14 @@ import {
   CircleNotchIcon,
   DiceFiveIcon,
   PrinterIcon,
+  ScribbleLoopIcon,
   ShareNetworkIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react';
 import type { CommandContext } from '../../commands/commands.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { rerollAllTasks } from '../../state/taskActions.js';
+import { setPageSetup } from '../../state/documentActions.js';
 import { CollabMenu } from './CollabMenu.js';
 import { MainMenu } from './MainMenu.js';
 import { Logo } from '../Logo.js';
@@ -52,6 +54,7 @@ export function EditorHeader({
   const historySteps = useEditorStore((state) => state.past.length);
   const redoSteps = useEditorStore((state) => state.future.length);
   const dirty = useEditorStore((state) => state.dirty);
+  const handDrawn = useEditorStore((state) => state.document.setup.handDrawn);
   // Nur Aufgaben, die abgen selbst erzeugt, lassen sich neu würfeln.
   const hasTasks = useEditorStore((state) =>
     state.document.pages.some((page) =>
@@ -129,6 +132,16 @@ export function EditorHeader({
         onClick={() => rerollAllTasks()}
       >
         <DiceFiveIcon size={20} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className="icon-button"
+        aria-label="Handgezeichneter Stil"
+        title="Handgezeichneter Stil: Kästchen und Rahmen wie von Hand gezogen"
+        aria-pressed={handDrawn}
+        onClick={() => setPageSetup({ handDrawn: !handDrawn })}
+      >
+        <ScribbleLoopIcon size={20} aria-hidden="true" />
       </button>
       {check}
       {documentId ? <CollabMenu documentId={documentId} /> : null}

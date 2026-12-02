@@ -21,6 +21,7 @@ export const MENU_LABEL: Readonly<Record<string, string>> = {
 export const VISIBLE_ELSEWHERE: Readonly<Record<string, string>> = {
   'file.pageSetup': 'Seiten → Blatt',
   'file.frame': 'Seiten → Blatt',
+  'file.handDrawn': 'Kopfzeile (Stift)',
   'file.printDialog': 'Kopfzeile (Drucken)',
   'file.share': 'Kopfzeile (Teilen)',
   'file.close': 'Kopfzeile (Logo)',

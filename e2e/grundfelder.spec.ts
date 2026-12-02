@@ -778,6 +778,26 @@ test.describe('2.7 Lineatur', () => {
     // 24 mm Zeile + 6 mm Abstand → 1 Zeile.
     await expect(page.locator('.item-linedText svg line')).toHaveCount(6);
   });
+
+  test('macht die Lineatur kleiner, auch Taste für Taste getippt', async ({ page }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 48);
+    const field = page.locator('.properties').getByLabel('Lineaturhöhe in %');
+    await field.click();
+    await field.press('ControlOrMeta+a');
+    await field.pressSequentially('50');
+    await field.press('Enter');
+    // 6 mm Zeile + 6 mm Abstand → 4 Zeilen à 6 Linien.
+    await expect(page.locator('.item-linedText svg line')).toHaveCount(24);
+    await expect(field).toHaveValue('50');
+    // Unter 50 % wird beim Verlassen auf 50 % begrenzt, und das Feld zeigt es.
+    await field.fill('20');
+    await field.blur();
+    await expect(field).toHaveValue('50');
+    await page.keyboard.press('Escape');
+    await page.locator('.item-linedText').first().click();
+    await expect(field).toHaveValue('50');
+  });
 });
 
 test.describe('2.8 Karofeld', () => {

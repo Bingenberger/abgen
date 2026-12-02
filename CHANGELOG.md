@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Feinschliff
+
+- **Handgezeichneter Stil in der Kopfzeile:** Ein Knopf mit Kritzel-Schlaufe neben dem Würfel
+  schaltet den Stil für das ganze Blatt ein und aus. Die Einstellung in der Seiteneinrichtung
+  bleibt und zeigt denselben Stand.
+- **Piktogramme neu gezeichnet:** „Sitzkreis“ zeigt drei Kinder hinter einem Kreis auf dem
+  Boden, „Einkreisen“ einen Stift, der eine Schlaufe um ein Wort zieht.
+- **Lineaturhöhe auch kleiner:** Erlaubt sind jetzt 50–300 % (bisher erst ab 100 %, kleinere
+  Eingaben wurden stillschweigend verworfen).
+- **Zahlenfelder:** Beim Tippen zählen nur Werte im erlaubten Bereich; ein Wert außerhalb wird
+  beim Verlassen oder mit Enter auf die Grenze gesetzt, und das Feld zeigt den echten Wert.
+
 ### Größe ändern
 
 - **Ecken proportional:** An den Ecken behält jedes Feld sein Seitenverhältnis (Umschalt löst

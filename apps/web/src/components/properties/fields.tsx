@@ -325,7 +325,7 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
         label="Lineaturhöhe"
         unit="%"
         step={10}
-        min={100}
+        min={50}
         max={300}
         value={common(items.map((item) => item.lineHeightPercent))}
         onChange={(value) => set('lineHeightPercent', value)}

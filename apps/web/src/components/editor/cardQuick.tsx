@@ -1,6 +1,7 @@
-import { ImageIcon, ShuffleIcon } from '@phosphor-icons/react';
+import { ImageIcon, PaintBucketIcon, PencilSimpleIcon, ShuffleIcon } from '@phosphor-icons/react';
 import type { Item } from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
+import { useGridModeStore } from '../../state/gridModeStore.js';
 import { useImageEditStore } from '../../state/imageEditStore.js';
 import { regenerateTask } from '../../state/taskActions.js';
 
@@ -9,7 +10,28 @@ import { regenerateTask } from '../../state/taskActions.js';
  * „Alle Einstellungen …“.
  */
 export function CardQuick({ item }: { item: Item }) {
+  const gridMode = useGridModeStore((state) => state.mode);
+  const setGridMode = useGridModeStore((state) => state.setMode);
   switch (item.type) {
+    case 'grid':
+      return (
+        <>
+          <button
+            type="button"
+            aria-pressed={gridMode === 'write'}
+            onClick={() => setGridMode('write')}
+          >
+            <PencilSimpleIcon size={17} aria-hidden="true" /> Schreiben
+          </button>
+          <button
+            type="button"
+            aria-pressed={gridMode === 'paint'}
+            onClick={() => setGridMode('paint')}
+          >
+            <PaintBucketIcon size={17} aria-hidden="true" /> Ausmalen
+          </button>
+        </>
+      );
     case 'task':
       return (
         <button type="button" onClick={() => regenerateTask(item.id, { reroll: true })}>

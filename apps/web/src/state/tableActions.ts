@@ -249,6 +249,15 @@ export function gridLabelsToText(cells: readonly GridCell[]): string {
     .replace(/\n+$/, '');
 }
 
+/** Eingabetext so, wie gridLabelsToText ihn liefern würde (Leerzeichen am Ende weg). */
+export function normalizeGridText(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => line.replace(/\s+$/, ''))
+    .join('\n')
+    .replace(/\n+$/, '');
+}
+
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }

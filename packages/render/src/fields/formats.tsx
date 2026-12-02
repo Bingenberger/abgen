@@ -4,6 +4,8 @@ import { formatCents, PLACE_NAMES } from '@abgen/generators';
 import { fontStyle, resolveColor, type RenderContext } from '../context.js';
 import { cellLook, cellMap, TaskCell } from './task.js';
 import { PhonicsPicture } from './phonicsPictures.js';
+import { OWN_PATHS } from './pictograms.own.js';
+import { TABLER_PATHS } from './pictograms.generated.js';
 
 /**
  * Neue Formate (Phase 8.2): Stellenwerttafel, Rechengeld, Mehrsystemblöcke,
@@ -442,22 +444,10 @@ export function PhonicsTableField({ item, context }: FieldProps) {
 // Piktogramme für Arbeitsaufträge
 // ---------------------------------------------------------------------------
 
-/** Einfache, gut erkennbare Symbole (Phase 8.2). */
+/** Alle Piktogramme: Tabler-Symbole und eigene Zeichnungen (Raster 24 × 24). */
 export const PICTOGRAM_PATHS: Record<PictogramItem['symbol'], string> = {
-  cut: 'M7 4l10 12M17 4L7 16M6 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z',
-  glue: 'M9 3h6v5l2 3v10H7V11l2-3z M10 14h4',
-  paint: 'M5 20h14M8 17c0-4 2-7 4-11l4 3c-3 4-4 6-4 8z',
-  read: 'M4 6c3-1 5-1 8 0 3-1 5-1 8 0v12c-3-1-5-1-8 0-3-1-5-1-8 0z M12 6v12',
-  write: 'M4 20l3-1 11-11-2-2L5 17z M15 6l3 3',
-  listen: 'M12 4a6 6 0 00-6 6v6a2 2 0 002 2h2v-6H8 M12 4a6 6 0 016 6v6a2 2 0 01-2 2h-2v-6h2',
-  speak: 'M5 5h14v10H9l-4 4z',
-  partner:
-    'M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 2-5 5-5s5 2 5 5M13 20c0-3 2-5 5-5s3 2 3 5',
-  group:
-    'M7 10a2 2 0 100-4 2 2 0 000 4zM12 9a2 2 0 100-4 2 2 0 000 4zM17 10a2 2 0 100-4 2 2 0 000 4zM3 19c0-3 2-4 4-4s4 1 4 4M13 19c0-3 2-4 4-4s4 1 4 4',
-  think: 'M9 17a5 5 0 115-8 4 4 0 11-1 8z M8 20a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
-  check: 'M5 12l5 5 9-10',
-  computer: 'M4 5h16v10H4z M9 19h6M12 15v4',
+  ...TABLER_PATHS,
+  ...OWN_PATHS,
 };
 
 export function PictogramContent({

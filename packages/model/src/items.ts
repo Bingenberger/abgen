@@ -457,29 +457,68 @@ export const letterCloudItemSchema = z.object({
 export type LetterCloudItem = z.infer<typeof letterCloudItemSchema>;
 
 /**
+ * Symbole der Piktogramme, nach Gruppen geordnet (Arbeitsformen, Tätigkeiten,
+ * Material, Organisation). Die ersten zwölf Schlüssel von Phase 8.2 bleiben gültig.
+ */
+export const PICTOGRAM_SYMBOLS = [
+  // Arbeitsformen
+  'single',
+  'partner',
+  'group',
+  'circleTime',
+  'present',
+  'quiet',
+  // Tätigkeiten
+  'read',
+  'write',
+  'paint',
+  'cut',
+  'glue',
+  'listen',
+  'speak',
+  'think',
+  'check',
+  'tick',
+  'underline',
+  'encircle',
+  'connect',
+  'calculate',
+  'lay',
+  'point',
+  'lookup',
+  'computer',
+  // Material
+  'ruler',
+  'eraser',
+  'pencils',
+  'notebook',
+  'book',
+  'dictionary',
+  'abacus',
+  'dice',
+  'counters',
+  'tablet',
+  'headphones',
+  // Organisation
+  'time',
+  'tip',
+  'extra',
+  'homework',
+] as const;
+
+/**
  * Piktogramm für Arbeitsaufträge (Phase 8.2): ein Symbol mit Beschriftung,
  * das zeigt, was zu tun ist – schneiden, kleben, malen, lesen …
  */
 export const pictogramItemSchema = z.object({
   ...itemBaseShape,
   type: z.literal('pictogram'),
-  symbol: z.enum([
-    'cut',
-    'glue',
-    'paint',
-    'read',
-    'write',
-    'listen',
-    'speak',
-    'partner',
-    'group',
-    'think',
-    'check',
-    'computer',
-  ]),
+  symbol: z.enum(PICTOGRAM_SYMBOLS),
   label: z.string().optional(),
   /** Symbolfarbe; ohne Angabe die Textfarbe. */
   color: colorSchema.optional(),
+  /** Kachelfarbe hinter dem Symbol; ohne Angabe keine Kachel. */
+  background: colorSchema.optional(),
 });
 export type PictogramItem = z.infer<typeof pictogramItemSchema>;
 

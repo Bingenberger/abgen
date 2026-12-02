@@ -137,6 +137,45 @@ describe('Schreiben ins Karofeld', () => {
   });
 });
 
+describe('Befunde der Prüfung', () => {
+  it('Abwählen löscht den Cursor; erneutes Auswählen nimmt keinen Fokus', async () => {
+    await click(0, 1);
+    await act(async () => root.render(<></>));
+    expect(useGridModeStore.getState().cursor).toBeNull();
+    await render();
+    expect(container.querySelector('.grid-cursor')).toBeNull();
+    expect(document.activeElement).not.toBe(input());
+  });
+
+  it('Cursor außerhalb des Rasters wird ins Raster geholt', async () => {
+    useGridModeStore.getState().setCursor({ itemId: id, row: 0, col: 9 });
+    await render();
+    await type('1');
+    expect(label(0, 3)).toBe('1');
+    expect(grid().cells.every((cell) => cell.col <= 3 && cell.row <= 2)).toBe(true);
+  });
+
+  it('Bildschirmtastatur mit Zusammensetzen (IME): erst am Ende schreiben, nicht doppelt', async () => {
+    await click(0, 0);
+    const field = input();
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    await act(async () => {
+      field.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+      setter.call(field, 'a');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      setter.call(field, 'ä');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(label(0, 0)).toBeUndefined();
+    await act(async () => {
+      field.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: 'ä' }));
+    });
+    await render();
+    expect(label(0, 0)).toBe('ä');
+    expect(label(0, 1)).toBeUndefined();
+  });
+});
+
 describe('Umschalter und Eigenschaften', () => {
   it('Feld-Karte zeigt Schreiben und Ausmalen', async () => {
     await act(async () => root.render(<CardQuick item={grid()} />));

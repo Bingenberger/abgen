@@ -169,20 +169,28 @@ export function tableSplitCell(id: string, row: number, col: number): void {
  */
 export function gridSetLabels(id: string, text: string): void {
   withItem(id, 'grid', 'Zeichen setzen', (grid) => {
-    const cells: GridCell[] = [];
+    const labels = new Map<string, string>();
     text.split('\n').forEach((line, row) => {
       [...line].forEach((character, col) => {
-        if (character === ' ') return;
-        cells.push({ row, col, state: 'empty', label: character });
+        if (character !== ' ') labels.set(`${row}:${col}`, character);
       });
     });
-    const kept = grid.cells.filter((cell) => cell.state !== 'empty' || !cell.label);
-    grid.cells = [
-      ...kept.filter(
-        (cell) => !cells.some((entry) => entry.row === cell.row && entry.col === cell.col),
-      ),
-      ...cells,
-    ];
+    // Ausmalen und Farbe bleiben; nur die Zeichen werden neu gesetzt.
+    const cells: GridCell[] = [];
+    for (const cell of grid.cells) {
+      const key = `${cell.row}:${cell.col}`;
+      const label = labels.get(key);
+      labels.delete(key);
+      const next: GridCell = { ...cell };
+      if (label) next.label = label;
+      else delete next.label;
+      if (next.state !== 'empty' || next.label !== undefined) cells.push(next);
+    }
+    for (const [key, label] of labels) {
+      const [row, col] = key.split(':').map(Number) as [number, number];
+      cells.push({ row, col, state: 'empty', label });
+    }
+    grid.cells = cells;
   });
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useRef, type ChangeEvent, type KeyboardEvent } from 'react';
 import type { GridItem } from '@abgen/model';
 import { cssMm, gridGeometry } from '@abgen/render';
 import { useEditorStore } from '../state/editorStore.js';
@@ -29,18 +29,33 @@ export function GridOverlay({ item }: GridOverlayProps) {
   const mode = useGridModeStore((state) => state.mode);
   const stored = useGridModeStore((state) => state.cursor);
   const setCursor = useGridModeStore((state) => state.setCursor);
-  const cursor = stored && stored.itemId === item.id ? stored : null;
-  const input = useRef<HTMLInputElement | null>(null);
   const size = { rows: geometry.rows, cols: geometry.cols };
+  // Ein gespeicherter Cursor bleibt im Raster, auch wenn es kleiner geworden ist.
+  const cursor =
+    stored && stored.itemId === item.id
+      ? {
+          itemId: item.id,
+          row: Math.min(stored.row, size.rows - 1),
+          col: Math.min(stored.col, size.cols - 1),
+        }
+      : null;
+  const input = useRef<HTMLInputElement | null>(null);
+  const composing = useRef(false);
   const offset = (col: number) =>
     geometry.columnWidths.slice(0, col).reduce((sum, width) => sum + width, 0);
   const width = (col: number) => geometry.columnWidths[col] ?? item.cellWidth;
   const labelAt = (row: number, col: number) =>
     item.cells.find((cell) => cell.row === row && cell.col === col)?.label;
 
-  useEffect(() => {
-    if (cursor && document.activeElement !== input.current) input.current?.focus();
-  }, [cursor]);
+  // Abwählen (Overlay verschwindet) beendet das Schreiben: Beim nächsten Auswählen
+  // gehören Entf und Pfeile wieder dem Feld.
+  useEffect(
+    () => () => {
+      const current = useGridModeStore.getState().cursor;
+      if (current?.itemId === item.id) useGridModeStore.getState().setCursor(null);
+    },
+    [item.id],
+  );
 
   const toggle = (row: number, col: number) => {
     const current = item.cells.find((cell) => cell.row === row && cell.col === col);
@@ -155,7 +170,6 @@ export function GridOverlay({ item }: GridOverlayProps) {
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          value=""
           style={
             cursor
               ? {
@@ -164,8 +178,22 @@ export function GridOverlay({ item }: GridOverlayProps) {
                 }
               : undefined
           }
-          onChange={(event) => {
-            if (event.target.value) write(event.target.value);
+          onChange={(event: ChangeEvent<HTMLInputElement>) => {
+            // Während die Bildschirmtastatur ein Zeichen zusammensetzt, noch nichts schreiben.
+            if (composing.current) return;
+            const text = event.target.value;
+            event.target.value = '';
+            if (text) write(text);
+          }}
+          onCompositionStart={() => {
+            composing.current = true;
+          }}
+          onCompositionEnd={(event) => {
+            composing.current = false;
+            const field = event.currentTarget;
+            const text = event.data || field.value;
+            field.value = '';
+            if (text) write(text);
           }}
           onKeyDown={onKeyDown}
           onBlur={() => {

@@ -3,7 +3,7 @@ import { createDocument, type GridItem } from '@abgen/model';
 import { itemsOnPage, useEditorStore } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { createItemOfType } from './factories.js';
-import { gridSetCellLabel, gridToggleCell } from './tableActions.js';
+import { gridSetCellLabel, gridSetLabels, gridToggleCell } from './tableActions.js';
 import { moveGridCursor } from './gridCursor.js';
 
 let id = '';
@@ -52,6 +52,20 @@ describe('Zeichen in ein Kästchen', () => {
     useEditorStore.getState().undo();
     expect(cell(0, 1)).toBeUndefined();
     expect(cell(0, 0)!.label).toBe('1');
+  });
+});
+
+describe('Zeichen über das Eingabefeld der Eigenschaften', () => {
+  it('lässt Ausmalen stehen, beim Schreiben und beim Löschen', () => {
+    gridToggleCell(id, 0, 0, 'filled', '#c0392b');
+    gridSetCellLabel(id, 0, 0, '5');
+    gridSetLabels(id, '57');
+    expect(cell(0, 0)).toMatchObject({ state: 'filled', color: '#c0392b', label: '5' });
+    expect(cell(0, 1)).toMatchObject({ state: 'empty', label: '7' });
+    gridSetLabels(id, '');
+    expect(cell(0, 0)).toMatchObject({ state: 'filled', color: '#c0392b' });
+    expect(cell(0, 0)!.label).toBeUndefined();
+    expect(cell(0, 1)).toBeUndefined();
   });
 });
 

@@ -1,4 +1,14 @@
-import type { CalcLineConfig } from '@abgen/model';
+import type { CalcLineConfig, Cell } from '@abgen/model';
+import type { Capacity, TaskGenerator } from '../contract.js';
+import type { Rng } from '../rng.js';
+import {
+  attempt,
+  checkBaseConfig,
+  fitCount,
+  hasCrossing,
+  matchesCrossings,
+  warn,
+} from '../blocks.js';
 
 /**
  * Rechenstrich (Dezember 2026): Rechenwege für Plus und Minus als Folge von
@@ -153,3 +163,142 @@ export function normalizeCalcLineConfig(config: CalcLineConfig): CalcLineConfig 
     config.strategy && strategies.includes(config.strategy) ? config.strategy : strategies[0]!;
   return { ...config, operations, second, strategy, arcs: config.arcs ?? 'given' };
 }
+
+// ---------------------------------------------------------------------------
+// Generator
+// ---------------------------------------------------------------------------
+
+/** Höhe einer Zeile (Gleichung, Bögen, Strich, Stationen) in mm. */
+export const CALC_LINE_ROW_MM = 22;
+
+/** Wie oft eine Aufgabe neu gezogen wird, bevor Wiederholungen erlaubt sind. */
+const UNIQUE_TRIES = 200;
+
+interface CalcLineRow {
+  a: number;
+  b: number;
+  operation: CalcLineOperation;
+  path: CalcLinePath;
+}
+
+function firstRange(max: number, operation: CalcLineOperation): [number, number] {
+  if (max <= 20) return operation === 'add' ? [2, 9] : [11, Math.min(19, max)];
+  if (max <= 100) return [10, Math.min(99, max)];
+  return [100, Math.min(999, max)];
+}
+
+function secondRange(second: CalcLineSecond): [number, number] {
+  if (second === 'units') return [2, 9];
+  if (second === 'tensUnits') return [11, 99];
+  return [101, 999];
+}
+
+function drawRow(config: CalcLineConfig, rng: Rng): CalcLineRow | null {
+  const max = config.range.max;
+  const operations = config.operations ?? ['add'];
+  const second = config.second ?? 'tensUnits';
+  const strategy = config.strategy ?? 'stepwise';
+  const operation = rng.pick(operations);
+  const [aMin, aMax] = firstRange(max, operation);
+  const [bMin, bMax] = secondRange(second);
+  if (aMin > aMax) return null;
+  const a = rng.int(aMin, aMax);
+  const b = rng.int(bMin, bMax);
+  if (b % 10 === 0) return null;
+  const result = operation === 'add' ? a + b : a - b;
+  if (result < 0 || result > max) return null;
+
+  if (second === 'units') {
+    // Einerform: immer über den Zehner, sonst gäbe es nur einen Sprung.
+    if (!hasCrossing(a, b, operation, 'tens')) return null;
+  } else if (!matchesCrossings(a, b, operation, config.crossing)) {
+    return null;
+  }
+
+  // Plusaufgaben in einem Feld mit „Ergänzen“ werden schrittweise gelöst.
+  const rowStrategy: CalcLineStrategy =
+    strategy === 'complement' && operation === 'add'
+      ? second === 'units'
+        ? 'tensStop'
+        : 'stepwise'
+      : strategy;
+  if (rowStrategy === 'compensate' && ![7, 8, 9].includes(b % 10)) return null;
+  if (rowStrategy === 'complement' && result > max / 4) return null;
+
+  const path = calcLinePath(a, b, operation, rowStrategy);
+  if (path.jumps.length < 2) return null;
+  const outside = path.jumps.some((jump) => jump.to < 0 || jump.to > max);
+  if (outside) return null;
+  return { a, b, operation, path };
+}
+
+function rowCells(index: number, row: CalcLineRow, arcs: 'given' | 'empty'): Cell[] {
+  const prefix = `r${index}`;
+  const given = arcs === 'given';
+  const stations = [row.path.start, ...row.path.jumps.map((jump) => jump.to)];
+  return [
+    { slot: `${prefix}.a`, value: row.a, role: 'given' },
+    { slot: `${prefix}.op`, value: row.operation === 'add' ? '+' : MINUS, role: 'given' },
+    { slot: `${prefix}.b`, value: row.b, role: 'given' },
+    { slot: `${prefix}.result`, value: row.path.result, role: 'solution' },
+    ...stations.map(
+      (station, k): Cell => ({
+        slot: `${prefix}.s${k}`,
+        value: station,
+        role: given && k === 0 ? 'given' : 'solution',
+      }),
+    ),
+    ...row.path.jumps.map(
+      (jump, k): Cell => ({
+        slot: `${prefix}.j${k}`,
+        value: jump.label,
+        role: given ? 'given' : 'solution',
+      }),
+    ),
+  ];
+}
+
+/**
+ * Rechenstrich: je Zeile `r{i}` die Gleichung (`a`, `op`, `b`, `result`), die
+ * Stationen `s{k}` (s0 = Start) und die Sprünge `j{k}` (Wert = Beschriftung).
+ */
+export const calcLineGenerator: TaskGenerator<CalcLineConfig> = {
+  kind: 'calcLine',
+  version: '1.0.0',
+
+  generate(raw, rng, capacity: Capacity): Cell[] {
+    const config = normalizeCalcLineConfig(raw);
+    const count = fitCount(capacity, CALC_LINE_ROW_MM);
+    const seen = new Set<string>();
+    const cells: Cell[] = [];
+    for (let index = 0; index < count; index += 1) {
+      let tries = 0;
+      const row = attempt(() => {
+        const candidate = drawRow(config, rng);
+        if (!candidate) return null;
+        tries += 1;
+        const key = `${candidate.a}${candidate.operation}${candidate.b}`;
+        if (seen.has(key) && tries < UNIQUE_TRIES) return null;
+        seen.add(key);
+        return candidate;
+      }, 'Mit diesen Einstellungen lässt sich kein Rechenstrich bilden');
+      cells.push(...rowCells(index, row, config.arcs ?? 'given'));
+    }
+    return cells;
+  },
+
+  validate(config) {
+    const problems = checkBaseConfig(config);
+    const operations = config.operations ?? ['add'];
+    const second = config.second ?? allowedSeconds(config.range.max)[0]!;
+    if (config.strategy === 'complement' && !operations.includes('sub')) {
+      problems.push(warn('strategy', 'Ergänzen geht nur bei Minusaufgaben.'));
+    } else if (config.strategy && !allowedStrategies(second, operations).includes(config.strategy)) {
+      problems.push(warn('strategy', 'Dieser Rechenweg passt nicht zur zweiten Zahl.'));
+    }
+    if (config.second && !allowedSeconds(config.range.max).includes(config.second)) {
+      problems.push(warn('second', 'Diese zweite Zahl passt nicht zum Zahlenraum.'));
+    }
+    return problems;
+  },
+};

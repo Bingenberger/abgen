@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import type { CalcLineConfig, Cell } from '@abgen/model';
+import { createRng } from '../rng.js';
+import { ImpossibleConfiguration } from '../blocks.js';
 import {
   allowedSeconds,
+  calcLineGenerator,
   allowedStrategies,
   calcLinePath,
   normalizeCalcLineConfig,
@@ -90,5 +94,131 @@ describe('Erlaubte Formen und Wege', () => {
       arcs: 'given',
       second: 'tensUnits',
     });
+  });
+});
+
+const capacity = { width: 170, height: 66 };
+const generate = (config: CalcLineConfig, seed = 1, cap: typeof capacity & { maxTasks?: number } = capacity) =>
+  calcLineGenerator.generate(normalizeCalcLineConfig(config), createRng('rechenstrich', seed), cap);
+const value = (cells: Cell[], slot: string) => cells.find((cell) => cell.slot === slot);
+const rows = (cells: Cell[]) =>
+  [...new Set(cells.map((cell) => cell.slot.split('.')[0]!))].map((row) => {
+    const of = (name: string) => value(cells, `${row}.${name}`);
+    const stations: number[] = [];
+    const jumps: string[] = [];
+    for (let k = 0; of(`s${k}`); k += 1) stations.push(Number(of(`s${k}`)!.value));
+    for (let k = 0; of(`j${k}`); k += 1) jumps.push(String(of(`j${k}`)!.value));
+    return {
+      a: Number(of('a')!.value),
+      b: Number(of('b')!.value),
+      op: String(of('op')!.value),
+      result: Number(of('result')!.value),
+      stations,
+      jumps,
+      cell: of,
+    };
+  });
+const jumpValue = (label: string) => (label.startsWith('−') ? -1 : 1) * Number(label.slice(1));
+
+describe('Generator Rechenstrich', () => {
+  const cases: [number, 'units' | 'tensUnits' | 'hundredsTensUnits'][] = [
+    [20, 'units'],
+    [100, 'tensUnits'],
+    [100, 'units'],
+    [1000, 'tensUnits'],
+    [1000, 'hundredsTensUnits'],
+  ];
+  for (const [max, second] of cases)
+    for (const strategy of ['stepwise', 'tensStop', 'compensate', 'complement'] as const) {
+      if (!allowedStrategies(second, ['add', 'sub']).includes(strategy)) continue;
+      it(`bis ${max}, ${second}, ${strategy}: Wege gehen auf`, () => {
+        for (let seed = 1; seed <= 40; seed += 1) {
+          const cells = generate(
+            { range: { min: 0, max }, taskType: 'fill', operations: ['add', 'sub'], strategy, second },
+            seed,
+          );
+          for (const row of rows(cells)) {
+            expect(row.jumps.length).toBeGreaterThanOrEqual(2);
+            expect(row.stations).toHaveLength(row.jumps.length + 1);
+            row.jumps.forEach((label, k) =>
+              expect(row.stations[k]! + jumpValue(label)).toBe(row.stations[k + 1]),
+            );
+            for (const station of row.stations) {
+              expect(station).toBeGreaterThanOrEqual(0);
+              expect(station).toBeLessThanOrEqual(max);
+            }
+            expect(row.result).toBe(row.op === '+' ? row.a + row.b : row.a - row.b);
+            expect(row.result).toBeGreaterThanOrEqual(0);
+            expect(row.result).toBeLessThanOrEqual(max);
+            const digits = { units: 1, tensUnits: 2, hundredsTensUnits: 3 }[second];
+            expect(String(row.b)).toHaveLength(digits);
+            expect(row.b % 10).not.toBe(0);
+            if (second === 'units') expect(Math.floor(row.a / 10)).not.toBe(Math.floor(row.result / 10));
+            if (strategy === 'compensate') expect([7, 8, 9]).toContain(row.b % 10);
+            if (strategy === 'complement' && row.op === '−') {
+              expect(row.a - row.b).toBeLessThanOrEqual(max / 4);
+              expect(row.stations[0]).toBe(row.b);
+              expect(row.stations.at(-1)).toBe(row.a);
+            }
+          }
+        }
+      });
+    }
+
+  it('Rollen je Darstellung', () => {
+    const base = { range: { min: 0, max: 100 }, taskType: 'fill', operations: ['add' as const] };
+    const [given] = rows(generate({ ...base, arcs: 'given' }));
+    expect(given!.cell('a')!.role).toBe('given');
+    expect(given!.cell('op')!.role).toBe('given');
+    expect(given!.cell('b')!.role).toBe('given');
+    expect(given!.cell('result')!.role).toBe('solution');
+    expect(given!.cell('s0')!.role).toBe('given');
+    expect(given!.cell('s1')!.role).toBe('solution');
+    expect(given!.cell('j0')!.role).toBe('given');
+    const [empty] = rows(generate({ ...base, arcs: 'empty' }));
+    expect(empty!.cell('s0')!.role).toBe('solution');
+    expect(empty!.cell('j0')!.role).toBe('solution');
+    expect(empty!.cell('result')!.role).toBe('solution');
+  });
+
+  it('Anzahl Zeilen aus der Höhe oder der Höchstzahl', () => {
+    const config = { range: { min: 0, max: 100 }, taskType: 'fill' };
+    expect(rows(generate(config))).toHaveLength(3);
+    expect(rows(generate(config, 1, { ...capacity, maxTasks: 5 }))).toHaveLength(5);
+  });
+
+  it('unerfüllbare Einstellung wirft ImpossibleConfiguration', () => {
+    expect(() =>
+      generate({
+        // Bis 10 gibt es keinen Zehnerübergang, die Einerform braucht ihn aber.
+        range: { min: 0, max: 10 },
+        taskType: 'fill',
+        operations: ['add'],
+        strategy: 'tensStop',
+        second: 'units',
+      }),
+    ).toThrow(ImpossibleConfiguration);
+  });
+
+  it('sparsame Konfiguration nutzt die Vorgaben', () => {
+    const cells = calcLineGenerator.generate(
+      { range: { min: 0, max: 100 }, taskType: 'fill' },
+      createRng('rechenstrich', 3),
+      capacity,
+    );
+    const [row] = rows(cells);
+    expect(row!.op).toBe('+');
+    expect(String(row!.b)).toHaveLength(2);
+    expect(row!.cell('j0')!.role).toBe('given');
+  });
+
+  it('validate warnt bei Ergänzen ohne Minus', () => {
+    const warnings = calcLineGenerator.validate({
+      range: { min: 0, max: 100 },
+      taskType: 'fill',
+      operations: ['add'],
+      strategy: 'complement',
+    });
+    expect(warnings.map((warning) => warning.path)).toContain('strategy');
   });
 });

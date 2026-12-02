@@ -305,6 +305,7 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
   const set = propertySetter(items);
   // Schreiblernhaus und Linienverhältnis gibt es nur mit Ober- und Unterband (Klasse 1/2).
   const fourLines = items.every((item) => item.grade <= 2);
+  const hasBand = items.every((item) => item.grade <= 3);
   const backdrop = common(items.map((item) => item.backdrop ?? null));
   const hasBackdrop = items.every((item) => item.backdrop);
   return (
@@ -349,23 +350,30 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
           onChange={(value) => set('ratio', (value ?? 'auto') as LinedTextItem['ratio'])}
         />
       ) : null}
-      <Checkbox
-        label="Hauptzeile hervorheben"
-        checked={items.every((item) => item.highlightMainRow)}
-        onChange={(value) => set('highlightMainRow', value)}
-      />
-      <div className="grid-two">
-        <ColorField
-          label="Hauptzeile"
-          value={common(items.map((item) => item.rowFill ?? null))}
-          onChange={(value) => set('rowFill', value ?? undefined)}
+      {/* Klasse 3 färbt nur ihren Kasten (Hauptzeile), Klasse 4 hat keine Bänder. */}
+      {hasBand ? (
+        <Checkbox
+          label="Hauptzeile hervorheben"
+          checked={items.every((item) => item.highlightMainRow)}
+          onChange={(value) => set('highlightMainRow', value)}
         />
-        <ColorField
-          label="Oberband"
-          value={common(items.map((item) => item.gapFill ?? null))}
-          onChange={(value) => set('gapFill', value ?? undefined)}
-        />
-      </div>
+      ) : null}
+      {hasBand ? (
+        <div className="grid-two">
+          <ColorField
+            label="Hauptzeile"
+            value={common(items.map((item) => item.rowFill ?? null))}
+            onChange={(value) => set('rowFill', value ?? undefined)}
+          />
+          {fourLines ? (
+            <ColorField
+              label="Oberband"
+              value={common(items.map((item) => item.gapFill ?? null))}
+              onChange={(value) => set('gapFill', value ?? undefined)}
+            />
+          ) : null}
+        </div>
+      ) : null}
       <Checkbox
         label="Hintergrund"
         checked={hasBackdrop}

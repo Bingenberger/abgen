@@ -97,7 +97,7 @@ const textShape = {
   align: z.enum(['left', 'center', 'right', 'justify']).optional(),
   valign: z.enum(['top', 'middle', 'bottom']).optional(),
   /** Zeilenabstand in Prozent der Schriftgröße (Phase 2.1). */
-  lineHeightPercent: z.number().min(80).max(400).optional(),
+  lineHeightPercent: z.number().min(80).max(600).optional(),
   /** Innenabstand in mm. */
   padding: mmSchema.optional(),
   /** Höhe folgt dem Inhalt. */

@@ -163,7 +163,8 @@ export function lineatureFontSizePt(geometry: LineatureGeometry): number {
 /** Zeilenabstand in Prozent der Schriftgröße, damit eine Textzeile genau eine Schreibzeile hoch ist. */
 export function lineHeightForRow(rowHeight: Mm, fontSizePt: number): number {
   const percent = (rowHeight / (fontSizePt * MM_PER_PT)) * 100;
-  return Math.min(400, Math.max(80, Math.round(percent * 100) / 100));
+  // Bis 600 %: Mit großem Zeilenabstand ist der Vorschub ein Vielfaches der Schrift.
+  return Math.min(600, Math.max(80, Math.round(percent * 100) / 100));
 }
 
 /**

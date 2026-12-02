@@ -28,9 +28,15 @@ export function LinedTextContent({
   const right = item.width - geometry.inset;
   const span = right - left;
   const houseWidth = Math.min(span * 0.12, geometry.rowHeight * 0.46);
-  // Schreiblernhaus und getönte Bänder nur bei Klasse 1/2 – sonst fehlen die Bänder.
+  // Schreiblernhaus und Ober-/Unterband nur bei Klasse 1/2; Klasse 3 färbt nur ihren
+  // Mittelband-Kasten, Klasse 4 hat keine Bänder.
   const four = geometry.lines === 'four';
-  const fills = four ? bandFills(item) : {};
+  const allFills = bandFills(item);
+  const fills = four
+    ? allFills
+    : geometry.lines === 'band' && (item.rowFill || item.highlightMainRow)
+      ? { floor: item.rowFill ?? '#fdf3d3' }
+      : {};
   const horizontal = (y: number, width: number, dash?: string) => (
     <line
       x1={left}

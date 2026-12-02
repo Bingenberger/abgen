@@ -38,7 +38,7 @@ describe('Lineatur-Geometrie', () => {
   });
 
   it('hält den Zeilenabstand im erlaubten Bereich', () => {
-    expect(lineHeightForRow(100, 8)).toBe(400);
+    expect(lineHeightForRow(100, 8)).toBe(600);
     expect(lineHeightForRow(1, 40)).toBe(80);
   });
 
@@ -123,5 +123,21 @@ describe('Lineatur je Klassenstufe', () => {
     expect(lineatureFontSizePt(lineatureGeometry(shape(4)))).toBe(
       Math.round(3.5 / 0.52 / (25.4 / 72)),
     );
+  });
+});
+
+describe('Textzeile so hoch wie der Zeilenvorschub', () => {
+  it('auch bei großem Abstand (Klasse 2, 30 mm): nicht bei 400 % gekappt', () => {
+    const geometry = lineatureGeometry({
+      grade: 2,
+      ratio: 'auto',
+      lineHeightPercent: 100,
+      height: 100,
+      width: 100,
+      rowGap: 30,
+    });
+    const font = lineatureFontSizePt(geometry);
+    const percent = lineHeightForRow(geometry.pitch, font);
+    expect(((font * 25.4) / 72) * (percent / 100)).toBeCloseTo(geometry.pitch, 1);
   });
 });

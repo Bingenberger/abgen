@@ -1,6 +1,7 @@
 import { newId } from './common.js';
 import { createDocument, defaultFrame, type NewDocumentOptions } from './factory.js';
 import type { Item, TableCell } from './items.js';
+import { LINEATURE_STYLE } from './lineature.js';
 import type { TaskConfig, TaskKind } from './task.js';
 import { emptyRichText } from './text.js';
 import type { WorksheetDocument } from './document.js';
@@ -76,6 +77,7 @@ function lined(x: number, y: number, width: number, height: number, grade: 1 | 2
     lineHeightPercent: 100,
     ratio: '1:1:1',
     highlightMainRow: false,
+    rowGap: LINEATURE_STYLE[grade].gap,
   };
 }
 

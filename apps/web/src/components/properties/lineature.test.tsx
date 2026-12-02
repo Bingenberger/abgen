@@ -114,3 +114,16 @@ describe('Neue Lineatur', () => {
     expect(third.rowGap).toBe(12);
   });
 });
+
+describe('Färbung je Klassenstufe', () => {
+  it('Klasse 3: Hauptzeile ja, Oberband nein; Klasse 4: keine Bandfarben', async () => {
+    await render([lined({ grade: 3 })]);
+    expect(group('Hauptzeile')).not.toBeNull();
+    expect(checkbox('Hauptzeile hervorheben')).toBeDefined();
+    expect(group('Oberband')).toBeNull();
+    await render([lined({ grade: 4 })]);
+    expect(group('Hauptzeile')).toBeNull();
+    expect(group('Oberband')).toBeNull();
+    expect(checkbox('Hauptzeile hervorheben')).toBeUndefined();
+  });
+});

@@ -342,6 +342,18 @@ describe('Lineatur (2.7)', () => {
     expect(vertical.map((line) => line.getAttribute('x1'))).toEqual(['3', '77']);
   });
 
+  it('Klasse 3: hervorgehobene oder gefärbte Hauptzeile füllt den Kasten', () => {
+    const fill = (item: LinedTextItem) => {
+      const host = document.createElement('div');
+      host.innerHTML = markup(item);
+      return Array.from(host.querySelectorAll('rect'))
+        .filter((rect) => rect.getAttribute('y') === '0' && rect.getAttribute('height') === '5')
+        .map((rect) => rect.getAttribute('fill'));
+    };
+    expect(fill(lined({ grade: 3, height: 5, highlightMainRow: true }))).toContain('#fdf3d3');
+    expect(fill(lined({ grade: 3, height: 5, rowFill: '#ff0000' }))).toContain('#ff0000');
+  });
+
   it('ohne Hintergrund kein Rechteck dahinter', () => {
     expect(markup(lined({ height: 12 }))).not.toContain('ab-lined-backdrop');
   });

@@ -132,9 +132,10 @@ export type WrittenMethodConfig = z.infer<typeof writtenMethodConfigSchema>;
 /**
  * Rechenstrich: Plus und Minus mit Rechenweg und Bögen. `strategy` wird immer
  * gespeichert – sonst passt die Konfiguration zuerst auf die Rechenpäckchen und
- * verlöre `arcs` und `second`.
+ * verlöre `arcs` und `second`. Lose, weil alle eigenen Felder optional sind: so
+ * passt auch die Konfiguration anderer Arten hierauf und darf dabei nichts verlieren.
  */
-export const calcLineConfigSchema = z.object({
+export const calcLineConfigSchema = z.looseObject({
   ...baseTaskConfigShape,
   operations: z.array(z.enum(['add', 'sub'])).min(1).optional(),
   strategy: z.enum(['stepwise', 'tensStop', 'compensate', 'complement']).optional(),

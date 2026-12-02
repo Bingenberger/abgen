@@ -184,9 +184,11 @@ export function generateTask(
     reseed: item.generator.reseed,
     variantIndex: options.variantIndex ?? 0,
   });
+  // „Größe“ vergrößert den Inhalt: Platz ist Rahmen ÷ Größe, sonst werden Zeilen abgeschnitten.
+  const scale = item.contentScale ?? 1;
   const capacity: Capacity = options.capacity ?? {
-    width: item.width,
-    height: item.height,
+    width: item.width / scale,
+    height: item.height / scale,
     ...(item.display.maxTasks !== undefined && typeof item.display.maxTasks === 'number'
       ? { maxTasks: item.display.maxTasks }
       : {}),

@@ -7,7 +7,6 @@ import {
   fitCount,
   hasCrossing,
   matchesCrossings,
-  warn,
 } from '../blocks.js';
 
 /**
@@ -288,17 +287,9 @@ export const calcLineGenerator: TaskGenerator<CalcLineConfig> = {
   },
 
   validate(config) {
+    // Form und Weg zieht normalizeCalcLineConfig ohnehin auf Passendes (auch das
+    // Eigenschaftenfeld zeigt das an); eine Warnung bliebe sonst grundlos stehen.
     const problems = checkBaseConfig(config);
-    const operations = config.operations ?? ['add'];
-    const second = config.second ?? allowedSeconds(config.range.max)[0]!;
-    if (config.strategy === 'complement' && !operations.includes('sub')) {
-      problems.push(warn('strategy', 'Ergänzen geht nur bei Minusaufgaben.'));
-    } else if (config.strategy && !allowedStrategies(second, operations).includes(config.strategy)) {
-      problems.push(warn('strategy', 'Dieser Rechenweg passt nicht zur zweiten Zahl.'));
-    }
-    if (config.second && !allowedSeconds(config.range.max).includes(config.second)) {
-      problems.push(warn('second', 'Diese zweite Zahl passt nicht zum Zahlenraum.'));
-    }
     return problems;
   },
 };

@@ -17,6 +17,8 @@ const EQUATION = 40;
 /** Abstand der Stationen mindestens, damit Zahlen nicht übereinanderliegen. */
 const MIN_GAP = 9;
 const LINE_Y = 13;
+/** Grundlinie des Ausgleichsbogens: unter den Stationszahlen (Kästchen bis 19,8 mm). */
+const BELOW_Y = 20.3;
 const HINT = 'Auch andere Wege sind richtig.';
 
 function round2(value: number): number {
@@ -144,41 +146,42 @@ function Arc({
   color: string;
 }) {
   const width = Math.abs(to - from);
-  const height = below ? 4.4 : Math.min(7, 2.2 + width * 0.12);
+  // Über dem Strich: Bogen vom Strich aus. Darunter (Ausgleich): unter den
+  // Stationszahlen, damit er Zahlen und Kästchen nicht durchstreicht.
+  const y0 = below ? BELOW_Y : LINE_Y;
+  const height = below ? 1.3 : Math.min(7, 2.2 + width * 0.12);
   const sign = below ? 1 : -1;
   const middle = (from + to) / 2;
-  const controlY = LINE_Y + sign * height * 2;
+  const controlY = y0 + sign * height * 2;
   // Pfeilspitze in Richtung der Tangente am Ziel (Kontrollpunkt → Ziel).
   const dx = to - middle;
-  const dy = LINE_Y - controlY;
+  const dy = y0 - controlY;
   const norm = Math.hypot(dx, dy) || 1;
   const [ux, uy] = [dx / norm, dy / norm];
   const head = 1.6;
   const half = 0.75;
   const baseX = to - ux * head;
-  const baseY = LINE_Y - uy * head;
+  const baseY = y0 - uy * head;
   const points = [
-    `${round2(to)},${LINE_Y}`,
+    `${round2(to)},${y0}`,
     `${round2(baseX - uy * half)},${round2(baseY + ux * half)}`,
     `${round2(baseX + uy * half)},${round2(baseY - ux * half)}`,
   ].join(' ');
+  // Beschriftung: über dem Scheitel, beim Ausgleich neben der Ausgangsstation
+  // (nach außen – dort liegt beim Hilfsweg keine weitere Zahl).
+  const labelX = below ? from + (from >= to ? 1 : -1) * 5.5 : middle;
+  const labelY = below ? BELOW_Y + 1.2 : LINE_Y - height - 1;
   return (
     <g>
       <path
         className="ab-calcline-arc"
-        d={`M${round2(from)} ${LINE_Y} Q${round2(middle)} ${round2(controlY)} ${round2(to)} ${LINE_Y}`}
+        d={`M${round2(from)} ${round2(y0)} Q${round2(middle)} ${round2(controlY)} ${round2(to)} ${round2(y0)}`}
         fill="none"
         stroke={color}
         strokeWidth={0.35}
       />
       <polygon className="ab-calcline-head" points={points} fill={color} />
-      <text
-        x={round2(middle)}
-        y={round2(below ? LINE_Y + height + 3.4 : LINE_Y - height - 1)}
-        textAnchor="middle"
-        fontSize={3.2}
-        fill={color}
-      >
+      <text x={round2(labelX)} y={round2(labelY)} textAnchor="middle" fontSize={3.2} fill={color}>
         {label}
       </text>
     </g>
@@ -202,7 +205,8 @@ export function CalcLineField({ item, context }: { item: TaskItem; context: Rend
   ].sort((p, q) => Number(p.slice(1)) - Number(q.slice(1)));
   const lineStart = EQUATION + 2;
   const lineEnd = width - 2;
-  const inner = Math.max(10, lineEnd - lineStart - 8);
+  // 7 mm Rand je Seite: Platz für die Beschriftung des Ausgleichsbogens neben der Station.
+  const inner = Math.max(10, lineEnd - lineStart - 14);
   const arcsEmpty = (item.config as { arcs?: string }).arcs === 'empty';
 
   return (
@@ -222,7 +226,7 @@ export function CalcLineField({ item, context }: { item: TaskItem; context: Rend
           inner,
           MIN_GAP,
         );
-        const at = (k: number) => lineStart + 4 + x[k]!;
+        const at = (k: number) => lineStart + 7 + x[k]!;
         const equation = [cell('a'), cell('op'), cell('b')].map((part) => shown(part, context));
         return (
           <g

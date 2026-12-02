@@ -166,3 +166,20 @@ describe('Aufgaben erzeugen (3.1)', () => {
     expect(new Set(packet.cells.map((cell) => cell.slot.split('.')[0])).size).toBe(3);
   });
 });
+
+describe('Platz für Aufgaben bei „Größe“', () => {
+  it('zählt Zeilen in Rahmen ÷ Größe', () => {
+    const item = taskItem({
+      kind: 'calcLine',
+      width: 340,
+      height: 132,
+      contentScale: 2,
+      config: { range: { min: 0, max: 100 }, taskType: 'fill', strategy: 'stepwise' },
+      generator: { version: 'calcLine@1.0.0', reseed: 0 },
+    } as Partial<TaskItem>);
+    const rows = new Set(generateTask(document_, item).cells.map((cell) => cell.slot.split('.')[0]));
+    // 132 mm ÷ 2 = 66 mm → drei Zeilen à 22 mm, nicht sechs.
+    expect(rows.size).toBe(3);
+  });
+});
+

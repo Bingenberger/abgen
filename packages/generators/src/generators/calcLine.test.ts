@@ -212,13 +212,23 @@ describe('Generator Rechenstrich', () => {
     expect(row!.cell('j0')!.role).toBe('given');
   });
 
-  it('validate warnt bei Ergänzen ohne Minus', () => {
+  it('validate warnt nicht über das, was die Bereinigung ohnehin korrigiert', () => {
+    // „bis“ = 20 getippt, gespeichert steht noch ZE und schrittweise.
     const warnings = calcLineGenerator.validate({
-      range: { min: 0, max: 100 },
+      range: { min: 0, max: 20 },
       taskType: 'fill',
       operations: ['add'],
-      strategy: 'complement',
+      strategy: 'stepwise',
+      second: 'tensUnits',
     });
-    expect(warnings.map((warning) => warning.path)).toContain('strategy');
+    expect(warnings).toEqual([]);
+    expect(
+      calcLineGenerator.validate({
+        range: { min: 0, max: 100 },
+        taskType: 'fill',
+        operations: ['add'],
+        strategy: 'complement',
+      }),
+    ).toEqual([]);
   });
 });

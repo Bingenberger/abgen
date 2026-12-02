@@ -123,6 +123,40 @@ describe('Rechenstrich: Zeichnung', () => {
   });
 });
 
+describe('Rechenstrich: Ausgleichsbogen', () => {
+  it('liegt unter den Stationszahlen, nicht in ihnen', () => {
+    const p = 'r0';
+    const item = calcLine('given', {
+      resolved: [
+        { slot: `${p}.a`, value: 47, role: 'given' },
+        { slot: `${p}.op`, value: '+', role: 'given' },
+        { slot: `${p}.b`, value: 38, role: 'given' },
+        { slot: `${p}.result`, value: 85, role: 'solution' },
+        { slot: `${p}.s0`, value: 47, role: 'given' },
+        { slot: `${p}.s1`, value: 87, role: 'solution' },
+        { slot: `${p}.s2`, value: 85, role: 'solution' },
+        { slot: `${p}.j0`, value: '+40', role: 'given' },
+        { slot: `${p}.j1`, value: '−2', role: 'given' },
+      ],
+    } as Partial<Item>);
+    const host = render(item, 'print');
+    const boxes = [...host.querySelectorAll('[data-slot="r0.s1"] rect, [data-slot="r0.s2"] rect')];
+    const boxBottom = Math.max(
+      ...boxes.map((box) => Number(box.getAttribute('y')) + Number(box.getAttribute('height'))),
+    );
+    const below = host.querySelectorAll('.ab-calcline-arc')[1]!;
+    const ys = below
+      .getAttribute('d')!
+      .match(/-?[\d.]+/gu)!
+      .map(Number)
+      .filter((_, index) => index % 2 === 1);
+    for (const y of ys) expect(y).toBeGreaterThan(boxBottom);
+    // Die Beschriftung „−2“ steht ganz im Feld (Station 87 liegt am rechten Rand).
+    const label = [...host.querySelectorAll('text')].find((text) => text.textContent === '−2')!;
+    expect(Number(label.getAttribute('x')) + 2.5).toBeLessThanOrEqual(170);
+  });
+});
+
 describe('Rechenstrich: Selbstkontrolle', () => {
   it('nimmt nur die Ergebnisse', () => {
     const check = {

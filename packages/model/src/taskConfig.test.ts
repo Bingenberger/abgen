@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { taskConfigSchema } from './task.js';
+
+describe('Konfiguration einer Aufgabe beim Laden', () => {
+  it('generische Konfiguration behält ihre Zusatzschlüssel (Zahlenstrahl)', () => {
+    const config = {
+      range: { min: 0, max: 20 },
+      taskType: 'labels',
+      step: 1,
+      labelEvery: 5,
+      jumps: 0,
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
+
+  it('Rechenstrich behält Bögen und zweite Zahl', () => {
+    const config = {
+      range: { min: 0, max: 100 },
+      taskType: 'fill',
+      operations: ['add'],
+      strategy: 'stepwise',
+      arcs: 'empty',
+      second: 'tensUnits',
+      crossing: { tens: 'with' },
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
+});

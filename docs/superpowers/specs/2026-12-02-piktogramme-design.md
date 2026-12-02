@@ -46,7 +46,7 @@ heute 12 selbst gezeichnete Symbole. Für die Grundschule fehlen vor allem Arbei
 
 - Keine Suche nach beliebigen Tabler-Symbolen, keine Bildsuche (dafür gibt es das Bildfeld
   mit ARASAAC/BildWort).
-- Keine farbigen Piktogramme, keine Lehrkraft-eigenen Symbole.
+- Keine mehrfarbigen Symbole (eine Symbolfarbe, wahlweise eine Kachelfarbe), keine Lehrkraft-eigenen Symbole.
 
 ## Anti-Ziele
 

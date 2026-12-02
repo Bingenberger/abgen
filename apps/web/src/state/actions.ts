@@ -449,7 +449,7 @@ export function setDerivedHeight(id: string, height: number): void {
 }
 
 export function applyRects(
-  entries: readonly { id: string; rect?: Rect; rotation?: number }[],
+  entries: readonly { id: string; rect?: Rect; rotation?: number; patch?: Partial<Item> }[],
   label: string,
   coalesceKey?: string,
 ): void {
@@ -472,6 +472,8 @@ export function applyRects(
           });
         }
         if (entry.rotation !== undefined) item.rotation = entry.rotation;
+        // Mitwachsender Inhalt (Ecke ziehen, „Größe“): Kästchen, Schrift, contentScale.
+        if (entry.patch) Object.assign(item, entry.patch);
       }
     },
     coalesceKey ? { coalesceKey } : undefined,

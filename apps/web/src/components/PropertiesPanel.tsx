@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { isRotatable, type Item } from '@abgen/model';
-import { ITEM_TYPE_LABEL } from '@abgen/render';
+import { contentScaleOf, ITEM_TYPE_LABEL, SCALES_CONTENT } from '@abgen/render';
+import { setContentScale } from '../state/contentScale.js';
 import { useEditorStore, itemsOnPage } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { applyRects, toggleLockSelection } from '../state/actions.js';
@@ -196,6 +197,18 @@ function PlacementTab({
             )
           }
         />
+        {items.every((item) => SCALES_CONTENT.has(item.type)) ? (
+          <NumberField
+            label="Größe"
+            unit="%"
+            step={5}
+            min={25}
+            max={400}
+            value={common(items.map((item) => Math.round(contentScaleOf(item) * 100)))}
+            disabled={locked}
+            onChange={(value) => setContentScale(items, value)}
+          />
+        ) : null}
       </div>
       <label className="check">
         <input

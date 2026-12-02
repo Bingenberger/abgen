@@ -42,6 +42,35 @@ describe('Lineaturen als Einrastziel', () => {
   });
 });
 
+describe('Einrasten mit Abstand zwischen den Zeilen', () => {
+  it('Klasse 3: Zeilenvorschub 17 mm, Schrift nach dem 5-mm-Band', () => {
+    const [target] = lineatureTargets([lined({ grade: 3, height: 60 })]);
+    expect(target!.rowHeight).toBe(17);
+    expect(target!.baselines).toEqual([55, 72, 89, 106]);
+    expect(target!.fontSizePt).toBe(Math.round(5 / 0.52 / (25.4 / 72)));
+  });
+
+  it('Klasse 3: rastet auf der zweiten Zeile ein, Textzeile so hoch wie der Vorschub', () => {
+    const targets = lineatureTargets([lined({ grade: 3, height: 60 })]);
+    const fontSizePt = targets[0]!.fontSizePt;
+    const fit = snapTextToLineature({
+      rect: { x: 30, y: 72 - offset(fontSizePt) + 1, width: 60, height: 20 },
+      targets,
+      baselineOffset: offset,
+    });
+    expect(fit!.baseline).toBe(72);
+    expect(ptToMm(fit!.fontSizePt) * (fit!.lineHeightPercent / 100)).toBeCloseTo(17, 1);
+  });
+
+  it('Hintergrund: Einrastziel um 3 mm eingerückt', () => {
+    const [target] = lineatureTargets([
+      lined({ grade: 1, rowGap: 6, height: 54, backdrop: '#e8ecf4' }),
+    ]);
+    expect(target!.rect).toEqual({ x: 23, y: 53, width: 144, height: 48 });
+    expect(target!.baselines).toEqual([62, 80, 98]);
+  });
+});
+
 describe('Text auf der Lineatur', () => {
   const targets = lineatureTargets([lined()]);
 

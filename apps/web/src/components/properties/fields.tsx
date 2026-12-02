@@ -20,7 +20,7 @@ import type {
   TableItem,
   TextItem,
 } from '@abgen/model';
-import { availableFonts, type Grade } from '@abgen/model';
+import { availableFonts, LINEATURE_STYLE, rowGapOf, type Grade } from '@abgen/model';
 import { useEditorStore, itemsOnPage } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
 import {
@@ -303,13 +303,21 @@ export function TextProperties({ items }: { items: (TextItem | BubbleItem)[] }) 
 /** Schreiblineatur (Phase 2.7) – nur Linien; Text darauf ist ein eigenes Textfeld. */
 export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
   const set = propertySetter(items);
+  // Schreiblernhaus und Linienverhältnis gibt es nur mit Ober- und Unterband (Klasse 1/2).
+  const fourLines = items.every((item) => item.grade <= 2);
+  const backdrop = common(items.map((item) => item.backdrop ?? null));
+  const hasBackdrop = items.every((item) => item.backdrop);
   return (
     <>
       <Select
         label="Klassenstufe"
         value={String(common(items.map((item) => item.grade)) ?? '')}
         options={[1, 2, 3, 4].map((grade) => ({ value: String(grade), label: `Klasse ${grade}` }))}
-        onChange={(value) => set('grade', (Number(value) || 1) as Grade)}
+        onChange={(value) => {
+          const grade = (Number(value) || 1) as Grade;
+          set('grade', grade);
+          set('rowGap', LINEATURE_STYLE[grade].gap);
+        }}
       />
       <NumberField
         label="Lineaturhöhe"
@@ -320,16 +328,27 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
         value={common(items.map((item) => item.lineHeightPercent))}
         onChange={(value) => set('lineHeightPercent', value)}
       />
-      <Select
-        label="Linienverhältnis"
-        value={common(items.map((item) => item.ratio))}
-        options={[
-          { value: 'auto', label: 'automatisch' },
-          { value: '1:1:1', label: '1 : 1 : 1' },
-          { value: '1:2:1', label: '1 : 2 : 1' },
-        ]}
-        onChange={(value) => set('ratio', (value ?? 'auto') as LinedTextItem['ratio'])}
+      <NumberField
+        label="Zeilenabstand"
+        unit="mm"
+        step={0.5}
+        min={0}
+        max={30}
+        value={common(items.map((item) => rowGapOf(item)))}
+        onChange={(value) => set('rowGap', value)}
       />
+      {fourLines ? (
+        <Select
+          label="Linienverhältnis"
+          value={common(items.map((item) => item.ratio))}
+          options={[
+            { value: 'auto', label: 'automatisch' },
+            { value: '1:1:1', label: '1 : 1 : 1' },
+            { value: '1:2:1', label: '1 : 2 : 1' },
+          ]}
+          onChange={(value) => set('ratio', (value ?? 'auto') as LinedTextItem['ratio'])}
+        />
+      ) : null}
       <Checkbox
         label="Hauptzeile hervorheben"
         checked={items.every((item) => item.highlightMainRow)}
@@ -347,21 +366,36 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
           onChange={(value) => set('gapFill', value ?? undefined)}
         />
       </div>
-      <Select
-        label="Schreiblernhaus"
-        value={common(items.map((item) => item.writingHouse ?? null))}
-        allowEmpty
-        emptyLabel="ohne"
-        options={[
-          { value: 'left', label: 'links' },
-          { value: 'right', label: 'rechts' },
-          { value: 'both', label: 'links und rechts' },
-        ]}
-        onChange={(value) =>
-          set('writingHouse', (value ?? undefined) as LinedTextItem['writingHouse'])
-        }
+      <Checkbox
+        label="Hintergrund"
+        checked={hasBackdrop}
+        onChange={(value) => set('backdrop', value ? (backdrop ?? '#e8ecf4') : undefined)}
       />
-      {items.some((item) => item.writingHouse) ? (
+      {hasBackdrop ? (
+        <ColorField
+          label="Hintergrundfarbe"
+          value={backdrop}
+          allowEmpty={false}
+          onChange={(value) => set('backdrop', value ?? '#e8ecf4')}
+        />
+      ) : null}
+      {fourLines ? (
+        <Select
+          label="Schreiblernhaus"
+          value={common(items.map((item) => item.writingHouse ?? null))}
+          allowEmpty
+          emptyLabel="ohne"
+          options={[
+            { value: 'left', label: 'links' },
+            { value: 'right', label: 'rechts' },
+            { value: 'both', label: 'links und rechts' },
+          ]}
+          onChange={(value) =>
+            set('writingHouse', (value ?? undefined) as LinedTextItem['writingHouse'])
+          }
+        />
+      ) : null}
+      {fourLines && items.some((item) => item.writingHouse) ? (
         <Select
           label="Haus-Farbe"
           value={common(items.map((item) => item.writingHouseStyle ?? 'color'))}

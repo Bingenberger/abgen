@@ -129,14 +129,15 @@ describe('An Lineatur einrasten', () => {
 
   it('setzt ein neues Textfeld über einer Lineatur auf eine Schreibzeile', () => {
     lineatureAt(60);
-    // Klasse 1: 12 mm Zeilen, Grundlinien bei 69, 81, 93, 105.
+    // Klasse 1: 12 mm Zeilen mit 6 mm Abstand, Grundlinien bei 69, 87, 105.
     useViewStore.setState({ visibleCenter: () => ({ x: 60, y: 80 }) });
     insertItem('text');
     const text = items()[1] as Extract<Item, { type: 'text' }>;
     expect(text.fontSize).toBeDefined();
     expect(text.lineHeightPercent).toBeDefined();
     const lineMm = ((text.fontSize! * 25.4) / 72) * (text.lineHeightPercent! / 100);
-    expect(lineMm).toBeCloseTo(12, 1);
+    // Eine Textzeile ist so hoch wie der Zeilenvorschub (Zeile plus Abstand).
+    expect(lineMm).toBeCloseTo(18, 1);
   });
 
   it('lässt den Text frei, wenn das Einrasten an der Lineatur aus ist', () => {

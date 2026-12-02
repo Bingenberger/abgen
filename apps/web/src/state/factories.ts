@@ -1,5 +1,6 @@
 import {
   emptyRichText,
+  LINEATURE_STYLE,
   newId,
   type Grade,
   type Item,
@@ -367,6 +368,7 @@ export function createItemOfType(
         lineHeightPercent: 100,
         ratio: '1:1:1',
         highlightMainRow: false,
+        rowGap: LINEATURE_STYLE[options.grade ?? 1].gap,
       };
 
     case 'table': {

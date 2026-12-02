@@ -450,6 +450,11 @@ export const PICTOGRAM_PATHS: Record<PictogramItem['symbol'], string> = {
   ...OWN_PATHS,
 };
 
+/** Kachel: Eckenradius 22 %, Symbol rundum 15 % Abstand (Raster 24). */
+const TILE_RADIUS = 5.28;
+const TILE_INSET = 3.6;
+const TILE_SCALE = 0.7;
+
 export function PictogramContent({
   item,
   context,
@@ -461,18 +466,16 @@ export function PictogramContent({
   const color = resolveColor(item.color ?? styles.textColor, setup);
   // Das Symbol bleibt im handgezeichneten Stil exakt: krumm würden Würfel oder
   // Rechenrahmen unleserlich.
-  const symbol = (
-    <svg viewBox="0 0 24 24" role="img" aria-label={item.label ?? item.symbol}>
-      <path
-        d={PICTOGRAM_PATHS[item.symbol]}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        data-ab-exact=""
-      />
-    </svg>
+  const path = (
+    <path
+      d={PICTOGRAM_PATHS[item.symbol]}
+      fill="none"
+      stroke={color}
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      data-ab-exact=""
+    />
   );
 
   return (
@@ -481,16 +484,24 @@ export function PictogramContent({
       style={{ ...fontStyle(undefined, styles.defaultFont), color }}
       data-symbol={item.symbol}
     >
-      {item.background ? (
-        <div
-          className="ab-pictogram-tile"
-          style={{ background: resolveColor(item.background, setup) }}
-        >
-          {symbol}
-        </div>
-      ) : (
-        symbol
-      )}
+      <svg viewBox="0 0 24 24" role="img" aria-label={item.label ?? item.symbol}>
+        {item.background ? (
+          <>
+            {/* Kachel im Symbolraster: bleibt quadratisch und druckt immer mit. */}
+            <rect
+              className="ab-pictogram-tile"
+              width="24"
+              height="24"
+              rx={TILE_RADIUS}
+              fill={resolveColor(item.background, setup)}
+              data-ab-exact=""
+            />
+            <g transform={`translate(${TILE_INSET} ${TILE_INSET}) scale(${TILE_SCALE})`}>{path}</g>
+          </>
+        ) : (
+          path
+        )}
+      </svg>
       {item.label ? <span className="ab-pictogram-label">{item.label}</span> : null}
     </div>
   );

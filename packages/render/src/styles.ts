@@ -445,26 +445,6 @@ export const FIELD_CSS = `
   min-height: 0;
 }
 
-/* Farbige Kachel hinter dem Symbol: quadratisch, bleibt im Feld, druckt mit. */
-.ab-pictogram-tile {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: 1;
-  max-height: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 15%;
-  border-radius: 22%;
-  display: flex;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.ab-pictogram-tile svg {
-  width: 100%;
-  height: 100%;
-}
-
 .ab-pictogram-label {
   font-size: 0.6em;
   line-height: 1.1;

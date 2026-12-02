@@ -32,6 +32,7 @@
 ### Task 1: Symbole – Modell, Tabler-Übernahme, eigene Zeichnungen
 
 **Files:**
+
 - Modify: `package.json` (devDependency, Skript `"pictograms": "node scripts/pictograms.mjs"`)
 - Create: `scripts/pictograms.mjs`
 - Create: `packages/render/src/fields/pictograms.generated.ts` (Ausgabe des Skripts, eingecheckt)
@@ -41,24 +42,43 @@
 - Test: `packages/model/src/pictogram.test.ts` (neu), `packages/render/src/fields/pictograms.test.ts` (neu)
 
 **Interfaces:**
+
 - Produces: `PICTOGRAM_SYMBOLS` (readonly Tupel der 39 Schlüssel in der Reihenfolge der Spec-Tabellen) exportiert aus `@abgen/model`; `pictogramItemSchema.symbol = z.enum(PICTOGRAM_SYMBOLS)`; `PictogramItem['background']?: Color`.
 - Produces: `PICTOGRAM_PATHS: Record<PictogramSymbol, string>` (weiter aus `formats.tsx` exportiert), zusammengesetzt aus `TABLER_PATHS` (generated) und `OWN_PATHS` (`circleTime glue encircle pencils`). Typ `PictogramSymbol = PictogramItem['symbol']`.
 
 - [ ] **Step 1: Failing tests schreiben**
 
 `packages/model/src/pictogram.test.ts`:
+
 ```ts
 it('kennt 39 Symbole, darunter alle bisherigen', () => {
   expect(PICTOGRAM_SYMBOLS).toHaveLength(39);
-  for (const old of ['cut','glue','paint','read','write','listen','speak','partner','group','think','check','computer'])
+  for (const old of [
+    'cut',
+    'glue',
+    'paint',
+    'read',
+    'write',
+    'listen',
+    'speak',
+    'partner',
+    'group',
+    'think',
+    'check',
+    'computer',
+  ])
     expect(PICTOGRAM_SYMBOLS).toContain(old);
 });
-it('alte Schlüssel: Blatt ohne background ist gültig', () => { /* pictogramItemSchema.parse je alter Schlüssel ohne background → ok */ });
+it('alte Schlüssel: Blatt ohne background ist gültig', () => {
+  /* pictogramItemSchema.parse je alter Schlüssel ohne background → ok */
+});
 it('background nimmt Farbe oder Token, lehnt Unsinn ab', () => {
   // '#1f5fbf' ok, 'accent' ok, 'blau' → Fehler
 });
 ```
+
 `packages/render/src/fields/pictograms.test.ts`:
+
 ```ts
 it('jedes Symbol hat einen Pfad ohne Tabler-Hintergrundrechteck', () => {
   for (const symbol of PICTOGRAM_SYMBOLS) {
@@ -66,7 +86,9 @@ it('jedes Symbol hat einen Pfad ohne Tabler-Hintergrundrechteck', () => {
     expect(PICTOGRAM_PATHS[symbol]).not.toContain('M0 0h24v24H0z');
   }
 });
-it('eigene Zeichnungen bleiben im Raster 0–24', () => { /* alle Zahlen in OWN_PATHS-Absolutkoordinaten zwischen 0 und 24 – grob per Regex auf Zahlen nach M/L */ });
+it('eigene Zeichnungen bleiben im Raster 0–24', () => {
+  /* alle Zahlen in OWN_PATHS-Absolutkoordinaten zwischen 0 und 24 – grob per Regex auf Zahlen nach M/L */
+});
 ```
 
 - [ ] **Step 2: Tests laufen lassen**
@@ -94,27 +116,36 @@ Expected: alles grün; zweiter Skriptlauf ändert nichts.
 ### Task 2: Darstellung – Kachel und Ausnahme im handgezeichneten Stil
 
 **Files:**
+
 - Modify: `packages/render/src/fields/formats.tsx` (`PictogramContent`)
 - Modify: `packages/render/src/styles.ts:431-452`
 - Test: `packages/render/src/fields/fields.test.tsx` (Block bei Zeile ~1490), `packages/render/src/handDrawn/exceptions.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `PictogramItem.background`, `PICTOGRAM_PATHS` (Task 1), `resolveColor(color, setup)`, `EXACT`, `roughenSvg`, `collectHtmlOutlines` aus `handDrawn/collect.ts`.
 - Produces: DOM `div.ab-pictogram > div.ab-pictogram-tile[style background] > svg[data-ab-exact]` (Kachel-`div` nur mit `background`), danach `span.ab-pictogram-label`.
 
 - [ ] **Step 1: Failing tests**
 
 In `fields.test.tsx`:
+
 ```ts
-it('Piktogramm ohne Hintergrund: keine Kachel', () => { expect(html).not.toContain('ab-pictogram-tile'); });
+it('Piktogramm ohne Hintergrund: keine Kachel', () => {
+  expect(html).not.toContain('ab-pictogram-tile');
+});
 it('Piktogramm mit Hintergrund: Kachel in Farbe, Beschriftung außerhalb', () => {
   // background '#1f5fbf', color '#ffffff'
   // .ab-pictogram-tile vorhanden, style background enthält #1f5fbf, svg stroke #ffffff,
   // .ab-pictogram-label ist kein Nachfahre von .ab-pictogram-tile
 });
-it('Kachel-Token wird aufgelöst', () => { /* background 'accent' → resolveColor-Ergebnis im style */ });
+it('Kachel-Token wird aufgelöst', () => {
+  /* background 'accent' → resolveColor-Ergebnis im style */
+});
 ```
+
 In `exceptions.test.tsx`:
+
 ```ts
 it('Piktogramm bleibt exakt, Kachel bleibt glatt', () => {
   // render pictogram mit background
@@ -122,6 +153,7 @@ it('Piktogramm bleibt exakt, Kachel bleibt glatt', () => {
   // collectHtmlOutlines(host, offsetMeasure).outlines → Länge 0 (Kachel hat keinen Rand)
 });
 ```
+
 CSS-Test (in `fields.test.tsx` oder bestehendem Styles-Test): `FIELD_CSS` enthält `.ab-pictogram-tile` mit `aspect-ratio: 1`, `max-height: 100%`, `border-radius: 22%`, `padding: 15%`, `print-color-adjust: exact`.
 
 - [ ] **Step 2: Run** `pnpm --filter @abgen/render test` → Expected: die neuen Tests FAIL.
@@ -137,6 +169,7 @@ CSS-Test (in `fields.test.tsx` oder bestehendem Styles-Test): `FIELD_CSS` enthä
 ### Task 3: Auswahl im Eigenschaftenfeld
 
 **Files:**
+
 - Create: `apps/web/src/components/properties/pictograms.ts` (Gruppen und Beschriftungen)
 - Create: `apps/web/src/components/properties/PictogramPicker.tsx`
 - Modify: `apps/web/src/components/properties/media.tsx:23-70`
@@ -144,24 +177,46 @@ CSS-Test (in `fields.test.tsx` oder bestehendem Styles-Test): `FIELD_CSS` enthä
 - Test: `apps/web/src/components/properties/PictogramPicker.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `PICTOGRAM_SYMBOLS`, `PictogramItem` (Task 1), `PICTOGRAM_PATHS` aus `@abgen/render` (Export ergänzen, falls `index.ts` ihn nicht weiterreicht), `ColorField` aus `shared.tsx`, `setItemProperty`.
 - Produces: `PICTOGRAM_GROUPS: { title: string; symbols: { value: PictogramSymbol; label: string }[] }[]` (Titel: „Arbeitsformen“, „Tätigkeiten“, „Material“, „Organisation“; Beschriftungen exakt wie Spec-Tabellen); `pictogramLabel(symbol): string`; `<PictogramPicker value onChange />` – ein Element `role="radiogroup" aria-label="Symbol"`, darin je Gruppe `<h4>` und Buttons `role="radio" aria-checked data-choice-value={symbol}` mit kleinem SVG und Beschriftung; roving `tabIndex` wie `IconChoices`.
 
 - [ ] **Step 1: Failing tests** (`PictogramPicker.test.tsx`, Stil wie `IconChoices.test.tsx`):
+
 ```ts
 it('Gruppen decken alle 39 Symbole genau einmal ab', () => {
-  expect(PICTOGRAM_GROUPS.flatMap(g => g.symbols.map(s => s.value)).sort()).toEqual([...PICTOGRAM_SYMBOLS].sort());
-  expect(PICTOGRAM_GROUPS.map(g => g.title)).toEqual(['Arbeitsformen','Tätigkeiten','Material','Organisation']);
+  expect(PICTOGRAM_GROUPS.flatMap((g) => g.symbols.map((s) => s.value)).sort()).toEqual(
+    [...PICTOGRAM_SYMBOLS].sort(),
+  );
+  expect(PICTOGRAM_GROUPS.map((g) => g.title)).toEqual([
+    'Arbeitsformen',
+    'Tätigkeiten',
+    'Material',
+    'Organisation',
+  ]);
 });
-it('zeigt Überschriften und markiert das gewählte Symbol', () => { /* value 'ruler' → [data-choice-value=ruler][aria-checked=true], Text „Material“ */ });
-it('Klick meldet den Schlüssel', () => { /* click abacus → onChange('abacus') */ });
-it('Pfeil rechts springt über die Gruppengrenze', () => { /* Fokus auf 'quiet' (letztes Arbeitsformen), ArrowRight → onChange('read') und Fokus dort */ });
+it('zeigt Überschriften und markiert das gewählte Symbol', () => {
+  /* value 'ruler' → [data-choice-value=ruler][aria-checked=true], Text „Material“ */
+});
+it('Klick meldet den Schlüssel', () => {
+  /* click abacus → onChange('abacus') */
+});
+it('Pfeil rechts springt über die Gruppengrenze', () => {
+  /* Fokus auf 'quiet' (letztes Arbeitsformen), ArrowRight → onChange('read') und Fokus dort */
+});
 ```
+
 In einem Test für `PictogramProperties` (gleiche Datei):
+
 ```ts
-it('Beschriftung zieht nur mit, solange sie eine Vorgabe ist', () => { /* label 'Ausschneiden' → Wahl 'ruler' setzt 'Lineal'; label 'Mein Text' bleibt */ });
-it('zeigt Symbolfarbe und Hintergrund, Hintergrund startet mit „ohne“', () => { /* radiogroups 'Symbolfarbe' und 'Hintergrund'; Hintergrund value '' checked */ });
+it('Beschriftung zieht nur mit, solange sie eine Vorgabe ist', () => {
+  /* label 'Ausschneiden' → Wahl 'ruler' setzt 'Lineal'; label 'Mein Text' bleibt */
+});
+it('zeigt Symbolfarbe und Hintergrund, Hintergrund startet mit „ohne“', () => {
+  /* radiogroups 'Symbolfarbe' und 'Hintergrund'; Hintergrund value '' checked */
+});
 ```
+
 Store-Aufrufe über `vi.mock('../../state/actions.js')` beobachten (`setItemProperty`).
 
 - [ ] **Step 2: Run** `pnpm --filter @abgen/web test -- PictogramPicker` → Expected: FAIL (Module fehlen).
@@ -177,21 +232,33 @@ Store-Aufrufe über `vi.mock('../../state/actions.js')` beobachten (`setItemProp
 ### Task 4: Browserprüfung, Doku, Lizenz
 
 **Files:**
+
 - Modify: `e2e/endausbau.spec.ts:118-124`
 - Create: `e2e/piktogramme.spec.ts`
 - Create: `docs/lizenzen/tabler-icons.txt` (MIT-Text aus `node_modules/@tabler/icons/LICENSE`)
 - Modify: `README.md` (Abschnitt „Lizenzen“), `CHANGELOG.md`, `docs/entscheidungen.md` (neuer Eintrag „E-Piktogramme“: Tabler, alle ersetzt, Kachel, exakt im handgezeichneten Stil)
 
 **Interfaces:**
+
 - Consumes: `insertFromToolbar`, `chooseProperty`, `openPrintView`, `signInWithDocument` aus `e2e/helpers.ts`; DOM aus Task 2/3.
 
 - [ ] **Step 1: E2E schreiben** (`piktogramme.spec.ts`):
+
 ```ts
-test('Lineal wählen, Beschriftung zieht mit', /* chooseProperty(props,'Symbol','ruler') → data-symbol=ruler, Text 'Lineal' */);
-test('Hintergrund Blau mit weißem Symbol erscheint in der Druckansicht', /* chooseProperty 'Hintergrund' '#1f5fbf', 'Symbolfarbe' '#ffffff', speichern, Druckansicht: .ab-pictogram-tile computed backgroundColor 'rgb(31, 95, 191)', border-radius > 0 */);
-test('handgezeichneter Stil: Piktogramm ohne krumme Linien', /* setHandDrawn an, .item-pictogram [data-ab-rough-gen] path → Anzahl 0 */);
-test('Sichtprobe aller 39 Symbole', /* nur bei SICHTPROBE=dir und desktop-chromium; je Symbol wählen und Feld-Screenshot */);
+test(
+  'Lineal wählen, Beschriftung zieht mit' /* chooseProperty(props,'Symbol','ruler') → data-symbol=ruler, Text 'Lineal' */,
+);
+test(
+  'Hintergrund Blau mit weißem Symbol erscheint in der Druckansicht' /* chooseProperty 'Hintergrund' '#1f5fbf', 'Symbolfarbe' '#ffffff', speichern, Druckansicht: .ab-pictogram-tile computed backgroundColor 'rgb(31, 95, 191)', border-radius > 0 */,
+);
+test(
+  'handgezeichneter Stil: Piktogramm ohne krumme Linien' /* setHandDrawn an, .item-pictogram [data-ab-rough-gen] path → Anzahl 0 */,
+);
+test(
+  'Sichtprobe aller 39 Symbole' /* nur bei SICHTPROBE=dir und desktop-chromium; je Symbol wählen und Feld-Screenshot */,
+);
 ```
+
 Bestehender Test in `endausbau.spec.ts` bleibt gültig (Radiogruppe heißt weiter „Symbol“); nur prüfen.
 
 - [ ] **Step 2: Run** Pakete bauen, API-Server auf :3000 stoppen, dann `$S/e2e.sh piktogramme` und `$S/e2e.sh endausbau` (iPad mit `--workers=2`). Expected: grün in allen drei Projekten (Sichtprobe übersprungen).
@@ -214,4 +281,5 @@ circleTime: Mitte Kreis r=3 um (12,12) + 6 Köpfe r=1.6 bei (19,12) (15.5,18.06)
 encircle:   ['M5 9c2 -3 6 -4 10 -3.5s6 3 5.5 6s-4 6 -9 6s-8 -2.5 -8 -5.5c0 -1.5 1 -3 2.5 -4', 'M9 11h6', 'M9 14h4']
 pencils:    je Stift 'M{x} 21v-12l1.5 -4l1.5 4v12' + 'M{x} 9h3' für x = 5, 10.5, 16
 ```
+
 Kreise als zwei Bögen: `M{cx} {cy}m-{r} 0a{r} {r} 0 1 0 {2r} 0a{r} {r} 0 1 0 -{2r} 0`.

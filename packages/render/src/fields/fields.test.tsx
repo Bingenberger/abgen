@@ -16,7 +16,6 @@ import {
 } from '@abgen/model';
 import { numberingMap, resolveColor, type RenderContext, type RenderMode } from '../context.js';
 import { FieldContent } from './index.js';
-import { FIELD_CSS } from '../styles.js';
 import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
 import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
@@ -1522,32 +1521,31 @@ describe('Neue Formate (8.2)', () => {
 
   it('Piktogramm mit Hintergrund: Kachel in Farbe, Beschriftung außerhalb', () => {
     const host = pictogram({ background: '#1f5fbf', color: '#ffffff' });
-    const tile = host.querySelector<HTMLElement>('.ab-pictogram-tile')!;
+    const tile = host.querySelector('.ab-pictogram-tile')!;
     expect(tile).not.toBeNull();
-    expect(tile.getAttribute('style')).toContain('#1f5fbf');
-    expect(tile.querySelector('path')!.getAttribute('stroke')).toBe('#ffffff');
+    expect(tile.getAttribute('fill')).toBe('#1f5fbf');
+    expect(host.querySelector('svg path')!.getAttribute('stroke')).toBe('#ffffff');
     const label = host.querySelector('.ab-pictogram-label')!;
     expect(label.textContent).toBe('Lineal');
-    expect(tile.contains(label)).toBe(false);
+    expect(host.querySelector('svg')!.contains(label)).toBe(false);
   });
 
   it('Kachel-Token wird aufgelöst', () => {
     const tile = pictogram({ background: 'accent' }).querySelector('.ab-pictogram-tile')!;
-    expect(tile.getAttribute('style')).toContain(resolveColor('accent', doc.setup));
+    expect(tile.getAttribute('fill')).toBe(resolveColor('accent', doc.setup));
   });
 
-  it('Kachel: quadratisch, im Feld, runde Ecken, druckt mit', () => {
-    const rule = FIELD_CSS.slice(FIELD_CSS.indexOf('.ab-pictogram-tile {'));
-    const block = rule.slice(0, rule.indexOf('}'));
-    for (const declaration of [
-      'aspect-ratio: 1',
-      'max-height: 100%',
-      'max-width: 100%',
-      'border-radius: 22%',
-      'padding: 15%',
-      'print-color-adjust: exact',
-    ])
-      expect(block, declaration).toContain(declaration);
+  it('Kachel: quadratisch im Symbolraster, runde Ecken, Symbol mit 15 % Abstand', () => {
+    const host = pictogram({ background: '#1f5fbf' });
+    const tile = host.querySelector('.ab-pictogram-tile')!;
+    expect(tile.tagName.toLowerCase()).toBe('rect');
+    expect([tile.getAttribute('width'), tile.getAttribute('height')]).toEqual(['24', '24']);
+    expect(Number(tile.getAttribute('rx'))).toBeCloseTo(24 * 0.22, 2);
+    expect(host.querySelector('svg g')!.getAttribute('transform')).toBe(
+      'translate(3.6 3.6) scale(0.7)',
+    );
+    // Ohne Kachel bleibt das Symbol in voller Größe.
+    expect(pictogram().querySelector('svg g')).toBeNull();
   });
 });
 

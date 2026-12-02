@@ -68,62 +68,62 @@ Schlüssel (Modell) · Beschriftung · Quelle. „bisher“ = vorhandener Schlü
 
 **Arbeitsformen**
 
-| Schlüssel | Beschriftung | Quelle |
-|---|---|---|
-| `single` | Einzelarbeit | Tabler `user` |
-| `partner` (bisher) | Partnerarbeit | Tabler `users` |
-| `group` (bisher) | Gruppenarbeit | Tabler `users-group` |
-| `circleTime` | Sitzkreis | selbst gezeichnet |
-| `present` | Vortragen | Tabler `presentation` |
-| `quiet` | Leise arbeiten | Tabler `volume-off` |
+| Schlüssel          | Beschriftung   | Quelle                |
+| ------------------ | -------------- | --------------------- |
+| `single`           | Einzelarbeit   | Tabler `user`         |
+| `partner` (bisher) | Partnerarbeit  | Tabler `users`        |
+| `group` (bisher)   | Gruppenarbeit  | Tabler `users-group`  |
+| `circleTime`       | Sitzkreis      | selbst gezeichnet     |
+| `present`          | Vortragen      | Tabler `presentation` |
+| `quiet`            | Leise arbeiten | Tabler `volume-off`   |
 
 **Tätigkeiten**
 
-| Schlüssel | Beschriftung | Quelle |
-|---|---|---|
-| `read` (bisher) | Lesen | Tabler `book` |
-| `write` (bisher) | Schreiben | Tabler `pencil` |
-| `paint` (bisher) | Anmalen | Tabler `brush` |
-| `cut` (bisher) | Ausschneiden | Tabler `scissors` |
-| `glue` (bisher) | Aufkleben | selbst gezeichnet (Klebestift) |
-| `listen` (bisher) | Zuhören | Tabler `ear` |
-| `speak` (bisher) | Sprechen | Tabler `message-circle` |
-| `think` (bisher) | Nachdenken | Tabler `bubble` |
-| `check` (bisher) | Kontrollieren | Tabler `circle-check` |
-| `tick` | Ankreuzen | Tabler `square-check` |
-| `underline` | Unterstreichen | Tabler `underline` |
-| `encircle` | Einkreisen | selbst gezeichnet |
-| `connect` | Verbinden | Tabler `line` |
-| `calculate` | Rechnen | Tabler `math-symbols` |
-| `lay` | Legen | Tabler `puzzle` |
-| `point` | Zeigen | Tabler `hand-finger` |
-| `lookup` | Nachschlagen | Tabler `search` |
-| `computer` (bisher) | Am Gerät | Tabler `device-laptop` |
+| Schlüssel           | Beschriftung   | Quelle                         |
+| ------------------- | -------------- | ------------------------------ |
+| `read` (bisher)     | Lesen          | Tabler `book`                  |
+| `write` (bisher)    | Schreiben      | Tabler `pencil`                |
+| `paint` (bisher)    | Anmalen        | Tabler `brush`                 |
+| `cut` (bisher)      | Ausschneiden   | Tabler `scissors`              |
+| `glue` (bisher)     | Aufkleben      | selbst gezeichnet (Klebestift) |
+| `listen` (bisher)   | Zuhören        | Tabler `ear`                   |
+| `speak` (bisher)    | Sprechen       | Tabler `message-circle`        |
+| `think` (bisher)    | Nachdenken     | Tabler `bubble`                |
+| `check` (bisher)    | Kontrollieren  | Tabler `circle-check`          |
+| `tick`              | Ankreuzen      | Tabler `square-check`          |
+| `underline`         | Unterstreichen | Tabler `underline`             |
+| `encircle`          | Einkreisen     | selbst gezeichnet              |
+| `connect`           | Verbinden      | Tabler `line`                  |
+| `calculate`         | Rechnen        | Tabler `math-symbols`          |
+| `lay`               | Legen          | Tabler `puzzle`                |
+| `point`             | Zeigen         | Tabler `hand-finger`           |
+| `lookup`            | Nachschlagen   | Tabler `search`                |
+| `computer` (bisher) | Am Gerät       | Tabler `device-laptop`         |
 
 **Material**
 
-| Schlüssel | Beschriftung | Quelle |
-|---|---|---|
-| `ruler` | Lineal | Tabler `ruler-2` |
-| `eraser` | Radiergummi | Tabler `eraser` |
-| `pencils` | Buntstifte | selbst gezeichnet |
-| `notebook` | Heft | Tabler `notebook` |
-| `book` | Buch | Tabler `book-2` |
-| `dictionary` | Wörterbuch | Tabler `abc` |
-| `abacus` | Rechenrahmen | Tabler `abacus` |
-| `dice` | Würfel | Tabler `dice-5` |
-| `counters` | Plättchen | Tabler `circles` |
-| `tablet` | Tablet | Tabler `device-tablet` |
-| `headphones` | Kopfhörer | Tabler `headphones` |
+| Schlüssel    | Beschriftung | Quelle                 |
+| ------------ | ------------ | ---------------------- |
+| `ruler`      | Lineal       | Tabler `ruler-2`       |
+| `eraser`     | Radiergummi  | Tabler `eraser`        |
+| `pencils`    | Buntstifte   | selbst gezeichnet      |
+| `notebook`   | Heft         | Tabler `notebook`      |
+| `book`       | Buch         | Tabler `book-2`        |
+| `dictionary` | Wörterbuch   | Tabler `abc`           |
+| `abacus`     | Rechenrahmen | Tabler `abacus`        |
+| `dice`       | Würfel       | Tabler `dice-5`        |
+| `counters`   | Plättchen    | Tabler `circles`       |
+| `tablet`     | Tablet       | Tabler `device-tablet` |
+| `headphones` | Kopfhörer    | Tabler `headphones`    |
 
 **Organisation**
 
-| Schlüssel | Beschriftung | Quelle |
-|---|---|---|
-| `time` | Zeit | Tabler `hourglass` |
-| `tip` | Tipp | Tabler `bulb` |
-| `extra` | Zusatzaufgabe | Tabler `star` |
-| `homework` | Hausaufgabe | Tabler `home` |
+| Schlüssel  | Beschriftung  | Quelle             |
+| ---------- | ------------- | ------------------ |
+| `time`     | Zeit          | Tabler `hourglass` |
+| `tip`      | Tipp          | Tabler `bulb`      |
+| `extra`    | Zusatzaufgabe | Tabler `star`      |
+| `homework` | Hausaufgabe   | Tabler `home`      |
 
 Vier Symbole zeichne ich selbst im Tabler-Raster (24 × 24, nur Linien, runde Enden):
 Sitzkreis, Aufkleben, Einkreisen, Buntstifte. Die Skizzen der Vorschauseite sind der

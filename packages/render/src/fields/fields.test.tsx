@@ -1500,6 +1500,53 @@ describe('Neue Formate (8.2)', () => {
     expect(html).toContain('Ausschneiden');
     expect(html).toContain('<path');
   });
+
+  const pictogram = (extra: Record<string, unknown> = {}) => {
+    const host = document.createElement('div');
+    host.innerHTML = markup({
+      ...base,
+      width: 20,
+      height: 24,
+      type: 'pictogram',
+      symbol: 'ruler',
+      label: 'Lineal',
+      ...extra,
+    } as Item);
+    return host;
+  };
+
+  it('Piktogramm ohne Hintergrund: keine Kachel', () => {
+    expect(pictogram().querySelector('.ab-pictogram-tile')).toBeNull();
+  });
+
+  it('Piktogramm mit Hintergrund: Kachel in Farbe, Beschriftung außerhalb', () => {
+    const host = pictogram({ background: '#1f5fbf', color: '#ffffff' });
+    const tile = host.querySelector('.ab-pictogram-tile')!;
+    expect(tile).not.toBeNull();
+    expect(tile.getAttribute('fill')).toBe('#1f5fbf');
+    expect(host.querySelector('svg path')!.getAttribute('stroke')).toBe('#ffffff');
+    const label = host.querySelector('.ab-pictogram-label')!;
+    expect(label.textContent).toBe('Lineal');
+    expect(host.querySelector('svg')!.contains(label)).toBe(false);
+  });
+
+  it('Kachel-Token wird aufgelöst', () => {
+    const tile = pictogram({ background: 'accent' }).querySelector('.ab-pictogram-tile')!;
+    expect(tile.getAttribute('fill')).toBe(resolveColor('accent', doc.setup));
+  });
+
+  it('Kachel: quadratisch im Symbolraster, runde Ecken, Symbol mit 15 % Abstand', () => {
+    const host = pictogram({ background: '#1f5fbf' });
+    const tile = host.querySelector('.ab-pictogram-tile')!;
+    expect(tile.tagName.toLowerCase()).toBe('rect');
+    expect([tile.getAttribute('width'), tile.getAttribute('height')]).toEqual(['24', '24']);
+    expect(Number(tile.getAttribute('rx'))).toBeCloseTo(24 * 0.22, 2);
+    expect(host.querySelector('svg g')!.getAttribute('transform')).toBe(
+      'translate(3.6 3.6) scale(0.7)',
+    );
+    // Ohne Kachel bleibt das Symbol in voller Größe.
+    expect(pictogram().querySelector('svg g')).toBeNull();
+  });
 });
 
 describe('Textaufgabe', () => {

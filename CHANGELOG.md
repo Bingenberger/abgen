@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Piktogramme
+
+- **39 Piktogramme** für Arbeitsaufträge in vier Gruppen: Arbeitsformen (Einzelarbeit,
+  Sitzkreis, Vortragen, leise arbeiten …), Tätigkeiten (ankreuzen, unterstreichen, einkreisen,
+  verbinden, rechnen …), Material (Lineal, Radiergummi, Buntstifte, Rechenrahmen, Würfel,
+  Plättchen …) und Organisation (Zeit, Tipp, Zusatzaufgabe, Hausaufgabe). Gezeichnet im Stil
+  von Tabler Icons; die bisherigen zwölf Symbole sehen jetzt ebenso aus, gespeicherte Blätter
+  bleiben gültig.
+- **Auswahl als Bildraster** nach Gruppen statt Textliste.
+- **Farbige Kachel:** Unter „Hintergrund“ eine Farbe wählen, und das Symbol steht auf einer
+  Kachel mit runden Ecken. Neu ist auch die Wahl der **Symbolfarbe** (z. B. Weiß auf Blau).
+- Im handgezeichneten Stil bleiben Piktogramme exakt.
+
 ### Handgezeichnet
 
 - **Handgezeichneter Stil** (Seiteneinrichtung) wirkt jetzt: Kästchen, Rahmen und Formen –

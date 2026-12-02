@@ -22,11 +22,13 @@
     "fonts:fetch": "node scripts/fetch-fonts.mjs",
     "db:generate": "pnpm --filter @abgen/server db:generate",
     "db:migrate": "pnpm --filter @abgen/server db:migrate",
-    "dict:fetch": "node scripts/fetch-dictionaries.mjs"
+    "dict:fetch": "node scripts/fetch-dictionaries.mjs",
+    "pictograms": "node scripts/pictograms.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",
+    "@tabler/icons": "3.55.0",
     "@types/node": "^26.6.5",
     "dictionary-de": "^3.0.0",
     "dictionary-de-at": "^3.0.0",

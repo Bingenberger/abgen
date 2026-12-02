@@ -576,3 +576,18 @@ bzw. `.ab-solution-stroke` (Abgelesenes). Startwert aus Feld-ID und Linienindex 
 Neu gezeichnet wird bei Änderung im Feld, Größenänderung und nachgeladenen Schriften, nicht
 während der Textbearbeitung (`.is-editing`). Die Druckansicht setzt `data-print-ready` erst
 nach `document.fonts.ready` und `roughSettled()`. Rahmen aus Pseudo-Elementen bleiben glatt.
+
+### E-Piktogramme – Piktogramme aus Tabler Icons (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-piktogramme-design.md`. Quelle ist Tabler Icons
+3.55.0 (MIT): Linien im Raster 24 × 24 wie die bisherigen Symbole, viele Schulsymbole, kein
+Hinweis auf dem Blatt nötig. Verworfen: ARASAAC (farbig, Hinweis auf jedem Blatt), METACOM
+(kostenpflichtig), Lucide (zu wenige Schulsymbole). `scripts/pictograms.mjs` kopiert die
+gewählten Pfade nach `packages/render/src/fields/pictograms.generated.ts` (eingecheckt,
+Prettier-formatiert, ein zweiter Lauf ändert nichts); `@tabler/icons` ist nur
+Entwicklungsabhängigkeit, zur Laufzeit wird nichts geladen. Sitzkreis, Aufkleben, Einkreisen und
+Buntstifte sind eigene Zeichnungen (`pictograms.own.ts`). Alle zwölf alten Schlüssel bleiben und
+zeigen die Tabler-Fassung. Die Kachel (`background`) ist ein `<rect rx>` im selben SVG, das
+Symbol rückt auf 70 % ein: So bleibt sie in jedem Feldformat quadratisch und druckt ohne
+„Hintergrundgrafiken“ mit (ein CSS-`aspect-ratio` im Flex-Layout hielt das Quadrat nicht).
+Piktogramme tragen `data-ab-exact` und bleiben im handgezeichneten Stil glatt.

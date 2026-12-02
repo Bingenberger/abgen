@@ -1,7 +1,9 @@
 import { LEVELS, type Item, type Level, type PictogramItem, type QrItem } from '@abgen/model';
 import { LEVEL_MARK } from '@abgen/render';
 import { setItemProperty } from '../../state/actions.js';
-import { Checkbox, Select } from './shared.js';
+import { Checkbox, ColorField } from './shared.js';
+import { PictogramPicker } from './PictogramPicker.js';
+import { isDefaultLabel, pictogramLabel } from './pictograms.js';
 
 /** Einstellungen des QR-Codes (Phase 7.4), des Piktogramms und des Tafel-Verhaltens. */
 
@@ -20,22 +22,6 @@ export function QrProperties({ item }: { item: QrItem }) {
   );
 }
 
-/** Symbole für Arbeitsaufträge (Phase 8.2). */
-const PICTOGRAMS: { value: PictogramItem['symbol']; label: string }[] = [
-  { value: 'cut', label: 'Ausschneiden' },
-  { value: 'glue', label: 'Aufkleben' },
-  { value: 'paint', label: 'Anmalen' },
-  { value: 'read', label: 'Lesen' },
-  { value: 'write', label: 'Schreiben' },
-  { value: 'listen', label: 'Zuhören' },
-  { value: 'speak', label: 'Sprechen' },
-  { value: 'partner', label: 'Partnerarbeit' },
-  { value: 'group', label: 'Gruppenarbeit' },
-  { value: 'think', label: 'Nachdenken' },
-  { value: 'check', label: 'Kontrollieren' },
-  { value: 'computer', label: 'Am Gerät' },
-];
-
 export function PictogramProperties({ item }: { item: PictogramItem }) {
   const set = <K extends keyof PictogramItem>(key: K, value: PictogramItem[K]) => {
     setItemProperty([item.id], key as keyof Item, value as never);
@@ -43,19 +29,12 @@ export function PictogramProperties({ item }: { item: PictogramItem }) {
 
   return (
     <>
-      <Select
-        label="Symbol"
-        presentation="choices"
+      <PictogramPicker
         value={item.symbol}
-        options={PICTOGRAMS.map((entry) => ({ value: entry.value, label: entry.label }))}
-        onChange={(symbol) => {
-          const next = (symbol ?? 'cut') as PictogramItem['symbol'];
+        onChange={(next) => {
           set('symbol', next);
           // Beschriftung mitziehen, solange sie der Vorgabe entspricht.
-          const label = PICTOGRAMS.find((entry) => entry.value === next)?.label;
-          if (label && PICTOGRAMS.some((entry) => entry.label === item.label)) {
-            set('label', label);
-          }
+          if (isDefaultLabel(item.label)) set('label', pictogramLabel(next));
         }}
       />
       <label className="field">
@@ -66,6 +45,16 @@ export function PictogramProperties({ item }: { item: PictogramItem }) {
           onChange={(event) => set('label', event.target.value)}
         />
       </label>
+      <ColorField
+        label="Symbolfarbe"
+        value={item.color}
+        onChange={(color) => set('color', color ?? undefined)}
+      />
+      <ColorField
+        label="Hintergrund"
+        value={item.background}
+        onChange={(background) => set('background', background ?? undefined)}
+      />
     </>
   );
 }

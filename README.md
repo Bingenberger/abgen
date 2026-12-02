@@ -140,3 +140,7 @@ Englisch (Arbeitsauftrag, Abschnitt 2).
 
 Schriften stehen unter OFL 1.1 bzw. CC BY 3.0; die Lizenzdateien liegen neben den
 Schriftdateien in `assets/fonts/<id>/`. Siehe [`docs/schriften.md`](docs/schriften.md).
+
+Die Piktogramme stammen größtenteils aus [Tabler Icons](https://tabler.io/icons) (MIT,
+© Paweł Kuna); Lizenztext in [`docs/lizenzen/tabler-icons.txt`](docs/lizenzen/tabler-icons.txt).
+Übernommen werden sie mit `pnpm pictograms`.

@@ -997,6 +997,18 @@ textarea {
   width: 21px;
   height: 21px;
 }
+.pictogram-group-title {
+  margin: 10px 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.pictogram-picker .choice-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pictogram-picker .choice-options button {
+  min-height: 52px;
+}
 .choice-mixed {
   display: block;
   font-size: 10px;

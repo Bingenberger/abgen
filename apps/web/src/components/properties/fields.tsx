@@ -7,7 +7,7 @@ import {
 } from '@phosphor-icons/react';
 import { allTextHas, textColor } from '../../text/wholeText.js';
 import { setWholeTextMark } from '../../state/actions.js';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type {
   BubbleItem,
   Fill,
@@ -25,6 +25,7 @@ import { useEditorStore, itemsOnPage } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
 import {
   gridLabelsToText,
+  normalizeGridText,
   gridSetLabels,
   tableAddColumn,
   tableAddRow,
@@ -575,6 +576,12 @@ export function GridProperties({ items }: { items: GridItem[] }) {
   const set = propertySetter(items);
   const first = items[0]!;
   const [labels, setLabels] = useState(() => gridLabelsToText(first.cells));
+  // Direkt ins Kästchen Getipptes hier nachziehen; eigene Eingaben (auch mit
+  // Leerzeichen am Ende) bleiben, solange sie dasselbe Raster beschreiben.
+  const fromCells = gridLabelsToText(first.cells);
+  useEffect(() => {
+    setLabels((current) => (normalizeGridText(current) === fromCells ? current : fromCells));
+  }, [fromCells]);
 
   return (
     <>

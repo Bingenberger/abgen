@@ -169,20 +169,28 @@ export function tableSplitCell(id: string, row: number, col: number): void {
  */
 export function gridSetLabels(id: string, text: string): void {
   withItem(id, 'grid', 'Zeichen setzen', (grid) => {
-    const cells: GridCell[] = [];
+    const labels = new Map<string, string>();
     text.split('\n').forEach((line, row) => {
       [...line].forEach((character, col) => {
-        if (character === ' ') return;
-        cells.push({ row, col, state: 'empty', label: character });
+        if (character !== ' ') labels.set(`${row}:${col}`, character);
       });
     });
-    const kept = grid.cells.filter((cell) => cell.state !== 'empty' || !cell.label);
-    grid.cells = [
-      ...kept.filter(
-        (cell) => !cells.some((entry) => entry.row === cell.row && entry.col === cell.col),
-      ),
-      ...cells,
-    ];
+    // Ausmalen und Farbe bleiben; nur die Zeichen werden neu gesetzt.
+    const cells: GridCell[] = [];
+    for (const cell of grid.cells) {
+      const key = `${cell.row}:${cell.col}`;
+      const label = labels.get(key);
+      labels.delete(key);
+      const next: GridCell = { ...cell };
+      if (label) next.label = label;
+      else delete next.label;
+      if (next.state !== 'empty' || next.label !== undefined) cells.push(next);
+    }
+    for (const [key, label] of labels) {
+      const [row, col] = key.split(':').map(Number) as [number, number];
+      cells.push({ row, col, state: 'empty', label });
+    }
+    grid.cells = cells;
   });
 }
 
@@ -208,6 +216,30 @@ export function gridToggleCell(
   });
 }
 
+/**
+ * Ein Zeichen in ein Kästchen schreiben (oder mit `null` löschen). Ausmalen und
+ * Farbe des Kästchens bleiben; ein leeres Kästchen ohne Zeichen verschwindet.
+ */
+export function gridSetCellLabel(id: string, row: number, col: number, label: string | null): void {
+  const character = label ? [...label][0] : undefined;
+  withItem(id, 'grid', character ? 'Zeichen setzen' : 'Zeichen löschen', (grid) => {
+    const index = grid.cells.findIndex((cell) => cell.row === row && cell.col === col);
+    const current = index >= 0 ? grid.cells[index]! : null;
+    const next: GridCell = {
+      row,
+      col,
+      state: current?.state ?? 'empty',
+      ...(current?.color ? { color: current.color } : {}),
+      ...(character ? { label: character } : {}),
+    };
+    const keep = next.state !== 'empty' || next.label !== undefined;
+    if (index >= 0) {
+      if (keep) grid.cells[index] = next;
+      else grid.cells.splice(index, 1);
+    } else if (keep) grid.cells.push(next);
+  });
+}
+
 /** Text der Kästchen als mehrzeiliger String (für das Eigenschaften-Panel). */
 export function gridLabelsToText(cells: readonly GridCell[]): string {
   if (cells.length === 0) return '';
@@ -221,6 +253,15 @@ export function gridLabelsToText(cells: readonly GridCell[]): string {
       .join('')
       .replace(/\s+$/, ''),
   )
+    .join('\n')
+    .replace(/\n+$/, '');
+}
+
+/** Eingabetext so, wie gridLabelsToText ihn liefern würde (Leerzeichen am Ende weg). */
+export function normalizeGridText(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => line.replace(/\s+$/, ''))
     .join('\n')
     .replace(/\n+$/, '');
 }

@@ -208,6 +208,30 @@ export function gridToggleCell(
   });
 }
 
+/**
+ * Ein Zeichen in ein Kästchen schreiben (oder mit `null` löschen). Ausmalen und
+ * Farbe des Kästchens bleiben; ein leeres Kästchen ohne Zeichen verschwindet.
+ */
+export function gridSetCellLabel(id: string, row: number, col: number, label: string | null): void {
+  const character = label ? [...label][0] : undefined;
+  withItem(id, 'grid', character ? 'Zeichen setzen' : 'Zeichen löschen', (grid) => {
+    const index = grid.cells.findIndex((cell) => cell.row === row && cell.col === col);
+    const current = index >= 0 ? grid.cells[index]! : null;
+    const next: GridCell = {
+      row,
+      col,
+      state: current?.state ?? 'empty',
+      ...(current?.color ? { color: current.color } : {}),
+      ...(character ? { label: character } : {}),
+    };
+    const keep = next.state !== 'empty' || next.label !== undefined;
+    if (index >= 0) {
+      if (keep) grid.cells[index] = next;
+      else grid.cells.splice(index, 1);
+    } else if (keep) grid.cells.push(next);
+  });
+}
+
 /** Text der Kästchen als mehrzeiliger String (für das Eigenschaften-Panel). */
 export function gridLabelsToText(cells: readonly GridCell[]): string {
   if (cells.length === 0) return '';

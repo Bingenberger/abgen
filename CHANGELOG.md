@@ -5,6 +5,15 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Karofeld
+
+- **Direkt ins Kästchen tippen:** Kästchen anklicken und Zahlen oder Rechenzeichen tippen –
+  ein Zeichen je Kästchen, der Cursor springt weiter. Pfeiltasten, Rücktaste, Entf, Enter
+  und Esc wie erwartet; auf dem Tablet erscheint die Bildschirmtastatur.
+- **Schreiben / Ausmalen** in der Feld-Karte: Im Modus „Ausmalen“ schaltet ein Klick wie
+  bisher leer → ausgemalt → durchgestrichen. Ausgemaltes und Zeichen bleiben zusammen erhalten.
+- Das Eingabefeld „Zeichen“ in den Eigenschaften zeigt immer den aktuellen Stand.
+
 ### Lineatur
 
 - **Klassenstufen wie in der Schule:** Klasse 1 und 2 mit Ober-, Mittel-, Grund- und

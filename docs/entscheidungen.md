@@ -603,3 +603,14 @@ Fehlt `rowGap`, bleiben Klasse 1/2 ohne Abstand; Klasse 3/4 bekommen die Vorgabe
 ihre Form ohnehin ändert. Text auf der Lineatur rastet mit Zeilenhöhe = Vorschub ein. Die
 Migration von Schemaversion 1 rechnet mit `legacyLineatureGeometry`, damit dort
 umgewandelter Text gleich bleibt.
+
+### E-Karofeld-Tippen – Zeichen direkt ins Kästchen (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-karofeld-tippen-design.md`. Ein Umschalter
+„Schreiben / Ausmalen“ in der Feld-Karte (Sitzungszustand `gridModeStore`, nicht im Dokument)
+entscheidet, was ein Klick ins Kästchen tut; verworfen wurde „Doppelklick malt aus“, weil
+das auf dem Tablet fummelig ist. Beim Schreiben hält ein unsichtbares Eingabefeld den Fokus:
+So erscheint die Bildschirmtastatur, und die Kürzel des Editors (Entf, Pfeile) greifen
+nicht. Strg+Z/Y ruft dort selbst Rückgängig/Wiederholen auf. `gridSetCellLabel` setzt ein
+Zeichen und lässt Ausmalen und Farbe stehen; `moveGridCursor` zählt Spalten (schmale
+Komma-Spalten wie jede andere) und bleibt am Rasterende stehen.

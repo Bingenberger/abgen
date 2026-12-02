@@ -797,8 +797,34 @@ test.describe('2.8 Karofeld', () => {
     await expect(page.locator('.item-grid svg text').first()).toHaveText('1');
   });
 
+  test('tippt Zahlen direkt ins Kästchen', async ({ page }) => {
+    await insertTool(page, 'Karofeld');
+    await page.locator('.grid-cell-hit[data-cell="0:0"]').click();
+    await page.keyboard.type('12+3');
+    const texts = page.locator('.item-grid svg text');
+    await expect(texts).toHaveText(['1', '2', '+', '3']);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.type('4');
+    await expect(texts).toHaveCount(5);
+    await page.keyboard.press('Backspace');
+    await expect(texts).toHaveCount(4);
+    await page.keyboard.press('Control+z');
+    await expect(texts).toHaveCount(5);
+    // Entf wirkt im Kästchen, nicht auf das ganze Feld.
+    await page.keyboard.press('Delete');
+    await expect(texts).toHaveCount(4);
+    await expect(page.locator('.item-grid')).toHaveCount(1);
+    await expect(page.getByLabel('Zeichen (ein Zeichen je Kästchen, je Zeile)')).toHaveValue(
+      '12+3',
+    );
+  });
+
   test('setzt Punkte mit einem Klick ins Kästchen', async ({ page }) => {
     await insertTool(page, 'Karofeld');
+    await page
+      .getByRole('region', { name: 'Feld-Karte' })
+      .getByRole('button', { name: 'Ausmalen' })
+      .click();
     const cell = page.locator('.grid-cell-hit[data-cell="0:1"]');
     await cell.click();
     await expect(page.locator('.item-grid svg rect[fill="#1f5fbf"]')).toHaveCount(1);

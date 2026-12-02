@@ -603,4 +603,3 @@ Fehlt `rowGap`, bleiben Klasse 1/2 ohne Abstand; Klasse 3/4 bekommen die Vorgabe
 ihre Form ohnehin ändert. Text auf der Lineatur rastet mit Zeilenhöhe = Vorschub ein. Die
 Migration von Schemaversion 1 rechnet mit `legacyLineatureGeometry`, damit dort
 umgewandelter Text gleich bleibt.
-

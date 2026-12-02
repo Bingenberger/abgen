@@ -45,6 +45,7 @@ import {
   writtenMethodGenerator,
 } from './generators/methods.js';
 import { wordProblemGenerator } from './wordProblems/generator.js';
+import { calcLineGenerator } from './generators/calcLine.js';
 
 export * from './generators/operations.js';
 export * from './generators/numberWall.js';
@@ -54,6 +55,7 @@ export * from './generators/representations.js';
 export * from './generators/methods.js';
 export * from './generators/advanced.js';
 export * from './generators/formats.js';
+export * from './generators/calcLine.js';
 export * from './wordProblems/generator.js';
 export * from './wordProblems/templates.js';
 export * from './wordProblems/expression.js';
@@ -97,6 +99,8 @@ export function registerBuiltInGenerators(): void {
     syllablePuzzleGenerator,
     phonicsTableGenerator,
     wordProblemGenerator,
+    // Dezember 2026
+    calcLineGenerator,
   ];
   for (const generator of all) {
     try {
@@ -123,6 +127,7 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'hundredFrame',
   'hundredChart',
   'numberLine',
+  'calcLine',
   'clock',
   'writtenMethod',
   'partialWrittenMethod',
@@ -179,9 +184,11 @@ export function generateTask(
     reseed: item.generator.reseed,
     variantIndex: options.variantIndex ?? 0,
   });
+  // „Größe“ vergrößert den Inhalt: Platz ist Rahmen ÷ Größe, sonst werden Zeilen abgeschnitten.
+  const scale = item.contentScale ?? 1;
   const capacity: Capacity = options.capacity ?? {
-    width: item.width,
-    height: item.height,
+    width: item.width / scale,
+    height: item.height / scale,
     ...(item.display.maxTasks !== undefined && typeof item.display.maxTasks === 'number'
       ? { maxTasks: item.display.maxTasks }
       : {}),

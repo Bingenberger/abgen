@@ -57,6 +57,8 @@ export const TASK_KINDS = [
   'crossword',
   'syllablePuzzle',
   'phonicsTable',
+  // Rechenstrich (Dezember 2026)
+  'calcLine',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });
@@ -127,6 +129,24 @@ export const writtenMethodConfigSchema = z.object({
 });
 export type WrittenMethodConfig = z.infer<typeof writtenMethodConfigSchema>;
 
+/**
+ * Rechenstrich: Plus und Minus mit Rechenweg und Bögen. `strategy` wird immer
+ * gespeichert – sonst passt die Konfiguration zuerst auf die Rechenpäckchen und
+ * verlöre `arcs` und `second`. Lose, weil alle eigenen Felder optional sind: so
+ * passt auch die Konfiguration anderer Arten hierauf und darf dabei nichts verlieren.
+ */
+export const calcLineConfigSchema = z.looseObject({
+  ...baseTaskConfigShape,
+  operations: z.array(z.enum(['add', 'sub'])).min(1).optional(),
+  strategy: z.enum(['stepwise', 'tensStop', 'compensate', 'complement']).optional(),
+  arcs: z.enum(['given', 'empty']).optional(),
+  second: z.enum(['units', 'tensUnits', 'hundredsTensUnits']).optional(),
+  crossing: z
+    .object({ tens: crossingSchema.optional(), hundreds: crossingSchema.optional() })
+    .optional(),
+});
+export type CalcLineConfig = z.infer<typeof calcLineConfigSchema>;
+
 /** Zahlenhaus: Zielzahl im Dach, je Stockwerk eine Zerlegung (Phase 3.3). */
 export const numberHouseConfigSchema = z.object({
   ...baseTaskConfigShape,
@@ -155,6 +175,7 @@ export const taskConfigSchema = z.union([
   operationsConfigSchema,
   writtenMethodConfigSchema,
   clockConfigSchema,
+  calcLineConfigSchema,
   genericTaskConfigSchema,
 ]);
 export type TaskConfig = z.infer<typeof taskConfigSchema>;
@@ -166,6 +187,7 @@ export const TASK_CONFIG_SCHEMAS: Partial<Record<TaskKind, z.ZodType>> = {
   operations: operationsConfigSchema,
   writtenMethod: writtenMethodConfigSchema,
   clock: clockConfigSchema,
+  calcLine: calcLineConfigSchema,
 };
 
 // ---------------------------------------------------------------------------

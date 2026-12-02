@@ -75,6 +75,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'hundredFrame',
       'hundredChart',
       'numberLine',
+      'calcLine',
       'placeValueTable',
       'baseTenBlocks',
     ],

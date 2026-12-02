@@ -9,6 +9,7 @@ import { ADVANCED_FIELDS } from './advanced.js';
 import { FORMAT_FIELDS } from './formats.js';
 
 import { WordProblemField } from './wordProblem.js';
+import { CalcLineField } from './calcLine.js';
 /**
  * Mathematikfelder aus Phase 6.1: Punktefelder, Hundertertafel, Zahlenstrahl,
  * Uhr, Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle, schriftliche und
@@ -698,6 +699,7 @@ export const MATH_FIELDS: Partial<Record<TaskItem['kind'], (props: FieldProps) =
   hundredFrame: FrameField,
   hundredChart: HundredChartField,
   numberLine: NumberLineField,
+  calcLine: CalcLineField,
   clock: ClockField,
   numberTriangle: NumberTriangleField,
   arrowChain: ChainField,

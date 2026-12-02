@@ -625,3 +625,21 @@ Lösung für alle über 40 Übungsarten statt Umrechnung jeder Innenmaße. Der h
 liegt im selben Kasten. Tabelle und Karofeld wachsen mit echten Werten (`scaleContentPatch`),
 damit ihre mm-Angaben stimmen. Textfelder passen ihre Höhe dem Inhalt an; dort wächst an der
 Ecke nur die Breite proportional, die Höhe folgt dem Text.
+
+### E-Rechenstrich – Rechenstrich mit Rechenwegen (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-rechenstrich-design.md`.
+
+- Eigene Aufgabenart `calcLine` statt Erweiterung des Zahlenstrahls: der Zahlenstrahl
+  denkt in gleichabständigen Strichen, der Rechenstrich setzt Bögen nach dem Rechenweg.
+- Bögen „ungefähr nach Größe“: Breite wächst mit der Wurzel des Sprungs, Mindestabstand
+  der Stationen 9 mm; nicht maßstäblich, damit nicht abgezählt wird.
+- Selbstkontrolle nur mit Ergebnissen – Zwischenschritte gäben einen Weg als den richtigen vor.
+- Bis 1000: Hilfsaufgabe rundet auf den nächsten Zehner (238 → +240, −2); Zehnerstopp teilt
+  jeden Sprung am nächsten Zehner bzw. Hunderter; Ergänzen: bis zum Zehner, bis zum
+  Hunderter, Hunderter, Zehner, Rest.
+- Ausgleichsbogen der Hilfsaufgabe unter dem Strich.
+- Ergänzen nur bei Unterschied ≤ ¼ des Zahlenraums; Plusaufgaben in einem Feld mit
+  „Ergänzen“ werden schrittweise (Einerform: Zehnerstopp) gelöst.
+- `strategy` wird immer gespeichert: ohne sie passt die Konfiguration im Schema zuerst auf
+  die Rechenpäckchen und verlöre `arcs` und `second`.

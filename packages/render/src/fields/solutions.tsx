@@ -156,6 +156,11 @@ export function linkedAnswers(item: SelfCheckItem, document_: WorksheetDocument)
       // Textaufgabe: nur das Endergebnis, so wie es gedruckt ist („8 €“).
       const result = linked.resolved.find((cell) => cell.slot === 'result');
       if (result && result.value !== null) answers.push(String(result.value));
+    } else if (linked.type === 'task' && linked.kind === 'calcLine') {
+      // Rechenstrich: nur Ergebnisse – Zwischenschritte gäben einen Weg als den richtigen vor.
+      for (const cell of linked.resolved) {
+        if (/\.result$/u.test(cell.slot) && cell.value !== null) answers.push(String(cell.value));
+      }
     } else if (linked.type === 'task') {
       for (const cell of linked.resolved) {
         if (cell.role === 'solution' && cell.value !== null) answers.push(String(cell.value));

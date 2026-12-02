@@ -459,6 +459,21 @@ export function PictogramContent({
 }) {
   const { styles, setup } = context.document;
   const color = resolveColor(item.color ?? styles.textColor, setup);
+  // Das Symbol bleibt im handgezeichneten Stil exakt: krumm würden Würfel oder
+  // Rechenrahmen unleserlich.
+  const symbol = (
+    <svg viewBox="0 0 24 24" role="img" aria-label={item.label ?? item.symbol}>
+      <path
+        d={PICTOGRAM_PATHS[item.symbol]}
+        fill="none"
+        stroke={color}
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        data-ab-exact=""
+      />
+    </svg>
+  );
 
   return (
     <div
@@ -466,16 +481,16 @@ export function PictogramContent({
       style={{ ...fontStyle(undefined, styles.defaultFont), color }}
       data-symbol={item.symbol}
     >
-      <svg viewBox="0 0 24 24" role="img" aria-label={item.label ?? item.symbol}>
-        <path
-          d={PICTOGRAM_PATHS[item.symbol]}
-          fill="none"
-          stroke={color}
-          strokeWidth={1.6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      {item.background ? (
+        <div
+          className="ab-pictogram-tile"
+          style={{ background: resolveColor(item.background, setup) }}
+        >
+          {symbol}
+        </div>
+      ) : (
+        symbol
+      )}
       {item.label ? <span className="ab-pictogram-label">{item.label}</span> : null}
     </div>
   );

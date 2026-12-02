@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createDocument, type Item } from '@abgen/model';
 import { numberingMap, type RenderMode } from '../context.js';
 import { FieldContent } from '../fields/index.js';
-import { roughenSvg, ROUGH_SOURCE } from './collect.js';
+import { collectHtmlOutlines, offsetMeasure, roughenSvg, ROUGH_SOURCE } from './collect.js';
 
 /** Was beim handgezeichneten Stil exakt bleiben muss (Lineatur, Abgelesenes). */
 
@@ -162,5 +162,18 @@ describe('Ausnahmen des handgezeichneten Stils', () => {
     const lines = Array.from(host.querySelectorAll('.ab-write-line'));
     expect(lines.length).toBeGreaterThan(0);
     for (const line of lines) expect(line.closest('[data-ab-straight]')).not.toBeNull();
+  });
+
+  it('Piktogramm bleibt exakt, Kachel bleibt glatt', () => {
+    const host = render({
+      ...base,
+      type: 'pictogram',
+      symbol: 'abacus',
+      label: 'Rechenrahmen',
+      background: '#1f5fbf',
+    } as Item);
+    expect(host.querySelector('.ab-pictogram-tile')).not.toBeNull();
+    expect(roughened(host).replaced).toHaveLength(0);
+    expect(collectHtmlOutlines(host, offsetMeasure).outlines).toHaveLength(0);
   });
 });

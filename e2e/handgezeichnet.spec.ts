@@ -70,6 +70,22 @@ test.describe('Handgezeichneter Stil', () => {
     );
   });
 
+  test('Knopf in der Kopfzeile schaltet den Stil ein und aus', async ({ page }) => {
+    await insertTool(page, 'Form');
+    const toggle = page.getByRole('banner').getByRole('button', { name: 'Handgezeichneter Stil' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(roughPaths(item(page, 'shape')).first()).toBeAttached();
+    await runCommand(page, 'Seiteneinrichtung');
+    const dialog = page.getByRole('dialog', { name: 'Seiteneinrichtung' });
+    await expect(dialog.getByRole('checkbox', { name: 'Handgezeichneter Stil' })).toBeChecked();
+    await dialog.getByRole('button', { name: 'Schließen' }).click();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(roughPaths(item(page, 'shape'))).toHaveCount(0);
+  });
+
   test('Tabelle ohne Doppelstriche', async ({ page }) => {
     await insertTool(page, 'Tabelle');
     await setHandDrawn(page, true);

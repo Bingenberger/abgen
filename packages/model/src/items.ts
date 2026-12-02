@@ -142,6 +142,10 @@ export const linedTextItemSchema = z.object({
   writingHouse: z.enum(['left', 'right', 'both']).optional(),
   /** Schreiblernhaus bunt (Vorgabe) oder schwarz-weiß als Umrisszeichnung. */
   writingHouseStyle: z.enum(['color', 'mono']).optional(),
+  /** Abstand zwischen den Zeilen in mm; ohne Angabe siehe rowGapOf. */
+  rowGap: z.number().min(0).max(30).optional(),
+  /** Gefülltes Rechteck hinter dem ganzen Block; die Zeilen rücken 3 mm ein. */
+  backdrop: colorSchema.optional(),
   // Seit Schemaversion 2 trägt die Lineatur keinen Text; Text darauf ist ein Textfeld.
 });
 export type LinedTextItem = z.infer<typeof linedTextItemSchema>;

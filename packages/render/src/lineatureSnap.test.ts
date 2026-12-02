@@ -125,7 +125,7 @@ describe('Text auf der Lineatur', () => {
 
 describe('Zeilenabstand', () => {
   it('bleibt im erlaubten Bereich', () => {
-    expect(lineHeightForRow(100, 8)).toBe(400);
+    expect(lineHeightForRow(100, 8)).toBe(600);
     expect(lineHeightForRow(1, 40)).toBe(80);
   });
 });

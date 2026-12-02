@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Lineatur
+
+- **Klassenstufen wie in der Schule:** Klasse 1 und 2 mit Ober-, Mittel-, Grund- und
+  Unterlinie, Klasse 3 als geschlossener 5-mm-Kasten mit kräftiger Grundlinie (neue Zeile
+  alle 17 mm, nach der Vorlage der Klaus-Groth-Schule), Klasse 4 nur Grundlinien im Abstand
+  10 mm.
+- **Seitlich geschlossen:** Jede Zeile hat links und rechts einen senkrechten Strich.
+- **Zeilenabstand** einstellbar (mm); neue Lineaturen bekommen den Abstand ihrer Stufe.
+- **Hintergrund:** Auf Wunsch liegt ein farbiges Rechteck hinter dem Block, die Zeilen sind
+  weiß und rücken 3 mm ein.
+- Ältere Blätter der Klassen 1 und 2 bleiben ohne Abstand; Klasse 3 und 4 zeigen die neue Form.
+
 ### Piktogramme
 
 - **39 Piktogramme** für Arbeitsaufträge in vier Gruppen: Arbeitsformen (Einzelarbeit,

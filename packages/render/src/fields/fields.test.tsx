@@ -248,7 +248,8 @@ describe('Lineatur (2.7)', () => {
 
   it('zählt die Zeilen aus der Feldhöhe', () => {
     expect(lineatureGeometry(lined({ height: 60 })).rows).toHaveLength(5);
-    expect(lineatureGeometry(lined({ grade: 4, height: 60 })).rows).toHaveLength(10);
+    // Klasse 4: Grundlinie alle 10 mm (3,5 mm + 6,5 mm Abstand).
+    expect(lineatureGeometry(lined({ grade: 4, height: 60 })).rows).toHaveLength(6);
   });
 
   it('streckt die Zeilen mit lineHeightPercent', () => {
@@ -261,15 +262,100 @@ describe('Lineatur (2.7)', () => {
     expect(row.baseline - row.xHeight).toBeCloseTo(4, 1);
   });
 
-  it('zeichnet in Klasse 4 nur die Grundlinie', () => {
-    // Klasse 4: 6 mm Zeilenhöhe, bei 6 mm Feldhöhe also genau eine Zeile.
-    const lines = (markup(lined({ grade: 4, height: 6 })).match(/<line/g) ?? []).length;
-    expect(lines).toBe(1);
+  /** Linien der Lineatur, getrennt nach waagrecht und senkrecht. */
+  const linesOf = (item: LinedTextItem) => {
+    const host = document.createElement('div');
+    host.innerHTML = markup(item);
+    const all = Array.from(host.querySelectorAll('line'));
+    const horizontal = all.filter((line) => line.getAttribute('y1') === line.getAttribute('y2'));
+    const vertical = all.filter((line) => line.getAttribute('x1') === line.getAttribute('x2'));
+    return { host, horizontal, vertical };
+  };
+
+  it('zeichnet in Klasse 4 nur die Grundlinie, ohne seitliche Striche', () => {
+    const { horizontal, vertical } = linesOf(lined({ grade: 4, height: 10 }));
+    expect(horizontal).toHaveLength(1);
+    expect(horizontal[0]!.getAttribute('y1')).toBe('3.5');
+    expect(vertical).toHaveLength(0);
   });
 
-  it('zeichnet in Klasse 1 vier Linien je Zeile', () => {
-    const lines = (markup(lined({ grade: 1, height: 12 })).match(/<line/g) ?? []).length;
-    expect(lines).toBe(4);
+  it('zeichnet in Klasse 1 vier Linien je Zeile und schließt seitlich', () => {
+    const { horizontal, vertical } = linesOf(lined({ grade: 1, height: 12, width: 80 }));
+    expect(horizontal).toHaveLength(4);
+    expect(
+      vertical.map((line) => [
+        line.getAttribute('x1'),
+        line.getAttribute('y1'),
+        line.getAttribute('y2'),
+      ]),
+    ).toEqual([
+      ['0', '0', '12'],
+      ['80', '0', '12'],
+    ]);
+  });
+
+  it('Klasse 3: geschlossener 5-mm-Kasten mit kräftiger Grundlinie, ohne Ober- und Unterlinie', () => {
+    const { host, horizontal, vertical } = linesOf(lined({ grade: 3, height: 22 }));
+    const boxes = Array.from(host.querySelectorAll('rect.ab-lined-band'));
+    expect(boxes).toHaveLength(2);
+    expect(boxes.map((box) => [box.getAttribute('y'), box.getAttribute('height')])).toEqual([
+      ['0', '5'],
+      ['17', '5'],
+    ]);
+    expect(boxes[0]!.getAttribute('stroke-width')).toBe('0.2');
+    expect(boxes[0]!.getAttribute('fill')).toBe('none');
+    // Nur die Grundlinien (kräftig); seitlich schließt der Kasten selbst.
+    expect(horizontal.map((line) => line.getAttribute('y1'))).toEqual(['5', '22']);
+    expect(horizontal[0]!.getAttribute('stroke-width')).toBe('0.4');
+    expect(vertical).toHaveLength(0);
+  });
+
+  it('kein Schreiblernhaus bei Klasse 3 und 4', () => {
+    for (const grade of [3, 4] as const)
+      expect(markup(lined({ grade, writingHouse: 'both', height: 20 }))).not.toContain('#f07167');
+  });
+
+  it('Hintergrund: Rechteck über das ganze Feld, Zeilen eingerückt und weiß hinterlegt', () => {
+    const { host, horizontal, vertical } = linesOf(
+      lined({ grade: 1, height: 18, width: 80, backdrop: '#e8ecf4' }),
+    );
+    const backdrop = host.querySelector('rect.ab-lined-backdrop')!;
+    expect(backdrop).not.toBeNull();
+    expect(['x', 'y', 'width', 'height', 'fill'].map((key) => backdrop.getAttribute(key))).toEqual([
+      '0',
+      '0',
+      '80',
+      '18',
+      '#e8ecf4',
+    ]);
+    expect(host.querySelector('svg')!.firstElementChild).toBe(backdrop);
+    const paper = host.querySelector('rect.ab-lined-paper')!;
+    expect(['x', 'y', 'width', 'height', 'fill'].map((key) => paper.getAttribute(key))).toEqual([
+      '3',
+      '3',
+      '74',
+      '12',
+      '#ffffff',
+    ]);
+    expect(horizontal[0]!.getAttribute('x1')).toBe('3');
+    expect(horizontal[0]!.getAttribute('x2')).toBe('77');
+    expect(vertical.map((line) => line.getAttribute('x1'))).toEqual(['3', '77']);
+  });
+
+  it('Klasse 3: hervorgehobene oder gefärbte Hauptzeile füllt den Kasten', () => {
+    const fill = (item: LinedTextItem) => {
+      const host = document.createElement('div');
+      host.innerHTML = markup(item);
+      return Array.from(host.querySelectorAll('rect'))
+        .filter((rect) => rect.getAttribute('y') === '0' && rect.getAttribute('height') === '5')
+        .map((rect) => rect.getAttribute('fill'));
+    };
+    expect(fill(lined({ grade: 3, height: 5, highlightMainRow: true }))).toContain('#fdf3d3');
+    expect(fill(lined({ grade: 3, height: 5, rowFill: '#ff0000' }))).toContain('#ff0000');
+  });
+
+  it('ohne Hintergrund kein Rechteck dahinter', () => {
+    expect(markup(lined({ height: 12 }))).not.toContain('ab-lined-backdrop');
   });
 
   it('zeichnet das Schreiblernhaus', () => {

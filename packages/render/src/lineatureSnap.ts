@@ -22,6 +22,7 @@ export interface LineatureTarget {
   rect: Rect;
   /** Grundlinien aller Schreibzeilen, in Feldkoordinaten der Seite. */
   baselines: Mm[];
+  /** Zeilenvorschub (Zeile plus Abstand) – so hoch wird eine Textzeile. */
   rowHeight: Mm;
   /** Schriftgröße, bei der die Kleinbuchstaben das Mittelband füllen. */
   fontSizePt: number;
@@ -41,9 +42,14 @@ export function lineatureTargets(
       const geometry = lineatureGeometry(item);
       return {
         id: item.id,
-        rect: { x: item.x, y: item.y, width: item.width, height: item.height },
+        rect: {
+          x: round2(item.x + geometry.inset),
+          y: round2(item.y + geometry.inset),
+          width: round2(item.width - 2 * geometry.inset),
+          height: round2(item.height - 2 * geometry.inset),
+        },
         baselines: geometry.rows.map((row) => round2(item.y + row.baseline)),
-        rowHeight: geometry.rowHeight,
+        rowHeight: geometry.pitch,
         fontSizePt: lineatureFontSizePt(geometry),
       };
     })

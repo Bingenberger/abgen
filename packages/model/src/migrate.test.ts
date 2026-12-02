@@ -7,7 +7,11 @@ import { createDocument } from './factory.js';
 import { emptyRichText, richTextToPlain } from './text.js';
 import type { WorksheetDocument } from './document.js';
 import type { LinedTextItem, TextItem } from './items.js';
-import { estimatedBaselineOffset, lineatureFontSizePt, lineatureGeometry } from './lineature.js';
+import {
+  estimatedBaselineOffset,
+  lineatureFontSizePt,
+  legacyLineatureGeometry,
+} from './lineature.js';
 
 describe('migrate', () => {
   it('ist für die aktuelle Version ein No-op', () => {
@@ -87,7 +91,7 @@ describe('Migration 1→2: Lineatur ohne Text', () => {
     expect(richTextToPlain(text.content)).toBe('Mama');
     expect(text.autoHeight).toBe(true);
     expect(text.pendingLineatureFit).toBe(true);
-    const geometry = lineatureGeometry({
+    const geometry = legacyLineatureGeometry({
       grade: 1,
       ratio: '1:2:1',
       lineHeightPercent: 100,
@@ -99,6 +103,15 @@ describe('Migration 1→2: Lineatur ohne Text', () => {
     const baseline = text.y + estimatedBaselineOffset(text.fontSize!, text.lineHeightPercent!, 1);
     // Lage auf 0,1 mm gerundet.
     expect(Math.abs(baseline - (50 + geometry.rows[0]!.baseline))).toBeLessThanOrEqual(0.051);
+  });
+
+  it('Klasse 3: Textfeld wie vor der neuen Lineatur (alte Geometrie)', () => {
+    const text = upgraded([lineature({ grade: 3 })]).pages[0]!.items[1] as TextItem;
+    expect({ fontSize: text.fontSize, lineHeightPercent: text.lineHeightPercent }).toEqual({
+      fontSize: 22,
+      lineHeightPercent: 103.08,
+    });
+    expect([text.x, text.y, text.width]).toEqual([10.5, 48.7, 169]);
   });
 
   it('lässt leere Lineaturen ohne Textfeld', () => {
@@ -140,7 +153,7 @@ describe('Migration 1→2: Lineatur ohne Text', () => {
     expect(lined.lineHeightPercent).toBeGreaterThanOrEqual(100);
     expect(lined.lineHeightPercent).toBeLessThanOrEqual(300);
     const before = ((20 * 25.4) / 72) * 2 * 1.5;
-    expect(lineatureGeometry(lined).rowHeight).toBeCloseTo(before, 1);
+    expect(legacyLineatureGeometry(lined).rowHeight).toBeCloseTo(before, 1);
   });
 
   it('das Ergebnis besteht das Schema 2', () => {
@@ -180,7 +193,7 @@ describe('Migration 1→2: Gutachten I1–I3', () => {
   it('hält bei ratio "font" mit kleiner Schrift die Zeilenhöhe (I1)', () => {
     const [lined] = upgrade({ ...base, ratio: 'font', fontSize: 16, content: emptyRichText('') });
     const before = ((16 * 25.4) / 72) * 2;
-    expect(lineatureGeometry(lined as LinedTextItem).rowHeight).toBeCloseTo(before, 1);
+    expect(legacyLineatureGeometry(lined as LinedTextItem).rowHeight).toBeCloseTo(before, 1);
     expect(
       documentSchema.safeParse({
         ...createDocument(),

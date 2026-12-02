@@ -97,7 +97,7 @@ const textShape = {
   align: z.enum(['left', 'center', 'right', 'justify']).optional(),
   valign: z.enum(['top', 'middle', 'bottom']).optional(),
   /** Zeilenabstand in Prozent der Schriftgröße (Phase 2.1). */
-  lineHeightPercent: z.number().min(80).max(400).optional(),
+  lineHeightPercent: z.number().min(80).max(600).optional(),
   /** Innenabstand in mm. */
   padding: mmSchema.optional(),
   /** Höhe folgt dem Inhalt. */
@@ -142,6 +142,10 @@ export const linedTextItemSchema = z.object({
   writingHouse: z.enum(['left', 'right', 'both']).optional(),
   /** Schreiblernhaus bunt (Vorgabe) oder schwarz-weiß als Umrisszeichnung. */
   writingHouseStyle: z.enum(['color', 'mono']).optional(),
+  /** Abstand zwischen den Zeilen in mm; ohne Angabe siehe rowGapOf. */
+  rowGap: z.number().min(0).max(30).optional(),
+  /** Gefülltes Rechteck hinter dem ganzen Block; die Zeilen rücken 3 mm ein. */
+  backdrop: colorSchema.optional(),
   // Seit Schemaversion 2 trägt die Lineatur keinen Text; Text darauf ist ein Textfeld.
 });
 export type LinedTextItem = z.infer<typeof linedTextItemSchema>;

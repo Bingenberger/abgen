@@ -22,10 +22,35 @@ export function LinedTextContent({
   const { setup } = context.document;
   const geometry = lineatureGeometry(item);
   const ink = resolveColor('#1a1a1a', setup);
-  const thin = lineWeight(0.25, setup);
+  const thin = lineWeight(geometry.lines === 'band' ? 0.2 : 0.25, setup);
   const strong = lineWeight(0.4, setup);
-  const houseWidth = Math.min(item.width * 0.12, geometry.rowHeight * 0.46);
-  const fills = bandFills(item);
+  const left = geometry.inset;
+  const right = item.width - geometry.inset;
+  const span = right - left;
+  const houseWidth = Math.min(span * 0.12, geometry.rowHeight * 0.46);
+  // Schreiblernhaus und Ober-/Unterband nur bei Klasse 1/2; Klasse 3 färbt nur ihren
+  // Mittelband-Kasten, Klasse 4 hat keine Bänder.
+  const four = geometry.lines === 'four';
+  const allFills = bandFills(item);
+  const fills = four
+    ? allFills
+    : geometry.lines === 'band' && (item.rowFill || item.highlightMainRow)
+      ? { floor: item.rowFill ?? '#fdf3d3' }
+      : {};
+  const horizontal = (y: number, width: number, dash?: string) => (
+    <line
+      x1={left}
+      y1={y}
+      x2={right}
+      y2={y}
+      stroke={ink}
+      strokeWidth={width}
+      strokeDasharray={dash}
+    />
+  );
+  const vertical = (x: number, from: number, to: number) => (
+    <line x1={x} y1={from} x2={x} y2={to} stroke={ink} strokeWidth={thin} />
+  );
 
   return (
     <div className="ab-field ab-lined" data-ab-straight="">
@@ -36,85 +61,91 @@ export function LinedTextContent({
         preserveAspectRatio="none"
         aria-hidden="true"
       >
+        {item.backdrop ? (
+          <rect
+            className="ab-lined-backdrop"
+            x={0}
+            y={0}
+            width={item.width}
+            height={item.height}
+            fill={resolveColor(item.backdrop, setup)}
+          />
+        ) : null}
         {geometry.rows.map((row, index) => (
           <g key={index}>
+            {item.backdrop && geometry.lines !== 'baseline' ? (
+              <rect
+                className="ab-lined-paper"
+                x={left}
+                y={row.ascender}
+                width={span}
+                height={row.descender - row.ascender}
+                fill="#ffffff"
+              />
+            ) : null}
             {fills.sky ? (
               <rect
-                x={0}
+                x={left}
                 y={row.ascender}
-                width={item.width}
+                width={span}
                 height={row.xHeight - row.ascender}
                 fill={resolveColor(fills.sky, setup)}
               />
             ) : null}
             {fills.floor ? (
               <rect
-                x={0}
+                x={left}
                 y={row.xHeight}
-                width={item.width}
+                width={span}
                 height={row.baseline - row.xHeight}
                 fill={resolveColor(fills.floor, setup)}
               />
             ) : null}
             {fills.cellar ? (
               <rect
-                x={0}
+                x={left}
                 y={row.baseline}
-                width={item.width}
+                width={span}
                 height={row.descender - row.baseline}
                 fill={resolveColor(fills.cellar, setup)}
               />
             ) : null}
 
-            {/* Oberlinie: nur in den Klassen 1 und 2 */}
-            {item.grade <= 2 ? (
-              <line
-                x1={0}
-                y1={row.ascender}
-                x2={item.width}
-                y2={row.ascender}
-                stroke={ink}
-                strokeWidth={thin}
-              />
+            {four ? (
+              <>
+                {/* Ober-, Mittel-, Grund- und Unterlinie, seitlich geschlossen */}
+                {horizontal(row.ascender, thin)}
+                {horizontal(row.xHeight, thin)}
+                {horizontal(row.baseline, strong)}
+                {horizontal(row.descender, thin)}
+                {vertical(left, row.ascender, row.descender)}
+                {vertical(right, row.ascender, row.descender)}
+              </>
             ) : null}
-            {/* Mittellinie */}
-            {item.grade <= 3 ? (
-              <line
-                x1={0}
-                y1={row.xHeight}
-                x2={item.width}
-                y2={row.xHeight}
-                stroke={ink}
-                strokeWidth={thin}
-                strokeDasharray={item.grade === 3 ? `${1.5} ${1.5}` : undefined}
-              />
+            {geometry.lines === 'band' ? (
+              <>
+                {/* Klasse 3: geschlossener Mittelband-Kasten, Grundlinie kräftig */}
+                <rect
+                  className="ab-lined-band"
+                  x={left}
+                  y={row.xHeight}
+                  width={span}
+                  height={row.baseline - row.xHeight}
+                  fill="none"
+                  stroke={ink}
+                  strokeWidth={thin}
+                />
+                {horizontal(row.baseline, strong)}
+              </>
             ) : null}
-            {/* Grundlinie – immer */}
-            <line
-              x1={0}
-              y1={row.baseline}
-              x2={item.width}
-              y2={row.baseline}
-              stroke={ink}
-              strokeWidth={strong}
-            />
-            {/* Unterlinie */}
-            {item.grade <= 2 ? (
-              <line
-                x1={0}
-                y1={row.descender}
-                x2={item.width}
-                y2={row.descender}
-                stroke={ink}
-                strokeWidth={thin}
-              />
-            ) : null}
+            {geometry.lines === 'baseline' ? horizontal(row.baseline, strong) : null}
 
-            {item.writingHouse ? (
+            {four && item.writingHouse ? (
               <WritingHouse
                 row={row}
                 width={houseWidth}
-                fieldWidth={item.width}
+                fieldWidth={span}
+                offset={left}
                 side={item.writingHouse}
                 palette={item.writingHouseStyle === 'mono' ? monoHouse(ink) : COLOR_HOUSE}
               />
@@ -186,20 +217,23 @@ function WritingHouse({
   fieldWidth,
   side,
   palette,
+  offset = 0,
 }: {
   row: LineatureRow;
   width: Mm;
   fieldWidth: Mm;
+  /** Linker Rand der Zeilen (Einzug bei Hintergrund). */
+  offset?: Mm;
   side: 'left' | 'right' | 'both';
   palette: HousePalette;
 }) {
   const inset = Math.min(0.6, width * 0.1);
   const positions =
     side === 'both'
-      ? [inset, fieldWidth - width - inset]
+      ? [offset + inset, offset + fieldWidth - width - inset]
       : side === 'left'
-        ? [inset]
-        : [fieldWidth - width - inset];
+        ? [offset + inset]
+        : [offset + fieldWidth - width - inset];
   const body = row.baseline - row.xHeight;
   const cellar = row.descender - row.baseline;
   const radius = Math.min(1, width * 0.12);

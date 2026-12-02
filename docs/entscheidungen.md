@@ -591,3 +591,15 @@ zeigen die Tabler-Fassung. Die Kachel (`background`) ist ein `<rect rx>` im selb
 Symbol rückt auf 70 % ein: So bleibt sie in jedem Feldformat quadratisch und druckt ohne
 „Hintergrundgrafiken“ mit (ein CSS-`aspect-ratio` im Flex-Layout hielt das Quadrat nicht).
 Piktogramme tragen `data-ab-exact` und bleiben im handgezeichneten Stil glatt.
+
+### E-Lineatur – Klassenformen, Abstand und Hintergrund (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-02-lineatur-design.md`. Die Geometrie im Modell
+(`lineatureGeometry`) kennt jetzt die Form je Stufe (`LINEATURE_STYLE`: vier Linien,
+Mittelband-Kasten, nur Grundlinie), den Abstand (`rowGap`, Regel `rowGapOf`), den
+Zeilenvorschub (`pitch`) und den Einzug bei Hintergrund (`LINEATURE_INSET`, 3 mm). Klasse 3
+folgt dem PDF der Lehrkraft (Kasten 5 mm, Linien 0,2 mm, Grundlinie 0,4 mm, Vorschub 17 mm).
+Fehlt `rowGap`, bleiben Klasse 1/2 ohne Abstand; Klasse 3/4 bekommen die Vorgabe, weil sich
+ihre Form ohnehin ändert. Text auf der Lineatur rastet mit Zeilenhöhe = Vorschub ein. Die
+Migration von Schemaversion 1 rechnet mit `legacyLineatureGeometry`, damit dort
+umgewandelter Text gleich bleibt.

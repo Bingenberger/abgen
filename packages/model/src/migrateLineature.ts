@@ -4,7 +4,7 @@ import {
   estimatedBaselineOffset,
   GRADE_ROW_HEIGHT,
   lineatureFontSizePt,
-  lineatureGeometry,
+  legacyLineatureGeometry,
   lineHeightForRow,
 } from './lineature.js';
 
@@ -79,7 +79,7 @@ export function migrateLineatureText(doc: Raw): Raw {
       items.push(lined);
       if (!hasText(item.content) && !flowTargets.has(String(item.id))) continue;
 
-      const geometry = lineatureGeometry({
+      const geometry = legacyLineatureGeometry({
         grade,
         ratio: lined.ratio as 'auto' | '1:1:1' | '1:2:1',
         lineHeightPercent: lined.lineHeightPercent as number,

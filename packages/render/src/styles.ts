@@ -25,6 +25,12 @@ export const FIELD_CSS = `
   overflow: hidden;
 }
 
+/* Inhalt mit „Größe“ ≠ 100 %: in Rahmen ÷ Größe gelegt, dann vergrößert. */
+.ab-scaled {
+  position: relative;
+  transform-origin: 0 0;
+}
+
 .ab-text,
 .ab-bubble-text,
 .ab-lined-text,

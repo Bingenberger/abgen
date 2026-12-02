@@ -15,7 +15,7 @@ import {
   type WorksheetDocument,
 } from '@abgen/model';
 import { numberingMap, resolveColor, type RenderContext, type RenderMode } from '../context.js';
-import { FieldContent } from './index.js';
+import { contentScaleOf, FieldContent, SCALES_CONTENT } from './index.js';
 import { lineatureGeometry, GRADE_ROW_HEIGHT } from './lineature.js';
 import { gridGeometry } from './grid.js';
 import { fractionSectors, polygonPoints, starPoints } from './shapes.js';
@@ -1823,6 +1823,69 @@ describe('Bild als Lösung', () => {
     );
     expect(render(item({ correctAssetId: '', distractorAssetIds: [] }))).not.toContain(
       'Bild wählen',
+    );
+  });
+});
+
+describe('Inhalt skalieren (Größe in %)', () => {
+  const exercise = (extra: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      width: 80,
+      height: 40,
+      type: 'task',
+      kind: 'operations',
+      mode: 'generated',
+      config: { range: { min: 0, max: 20 }, taskType: 'x' },
+      generator: { version: 'operations@1.0.0', reseed: 0 },
+      display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },
+      resolved: [],
+      ...extra,
+    }) as Item;
+  const host = (item: Item) => {
+    const element = document.createElement('div');
+    element.innerHTML = markup(item);
+    return element;
+  };
+
+  it('ohne contentScale kein Wrapper (alte Blätter unverändert)', () => {
+    expect(host(exercise()).querySelector('.ab-scaled')).toBeNull();
+    expect(contentScaleOf(exercise())).toBe(1);
+  });
+
+  it('Übung mit 125 %: Inhalt in 80 % Breite gelegt und um 1,25 vergrößert', () => {
+    const wrapper = host(exercise({ contentScale: 1.25 })).querySelector<HTMLElement>(
+      '.ab-scaled',
+    )!;
+    expect(wrapper).not.toBeNull();
+    expect(wrapper.style.transform).toBe('scale(1.25)');
+    expect(wrapper.style.width).toBe('80%');
+    expect(wrapper.style.height).toBe('80%');
+  });
+
+  it('handgezeichnete Linien liegen im skalierten Inhalt', () => {
+    const document_ = { ...doc, setup: { ...doc.setup, handDrawn: true } };
+    const element = document.createElement('div');
+    element.innerHTML = markup(exercise({ contentScale: 2 }), 'print', document_);
+    expect(element.querySelector('.ab-scaled > .ab-rough-overlay')).not.toBeNull();
+  });
+
+  it('Textfeld skaliert seinen Inhalt nicht', () => {
+    const text = {
+      ...base,
+      type: 'text',
+      content: emptyRichText('Hallo'),
+      effects: [],
+      padding: 1,
+      contentScale: 2,
+    } as Item;
+    expect(host(text).querySelector('.ab-scaled')).toBeNull();
+    expect(contentScaleOf(text)).toBe(1);
+  });
+
+  it('gilt für alle Übungstypen aus „Üben“', () => {
+    expect([...SCALES_CONTENT].sort()).toEqual(
+      ['letterCloud', 'selfCheck', 'solutionImage', 'solutionText', 'task', 'wordSearch'].sort(),
     );
   });
 });

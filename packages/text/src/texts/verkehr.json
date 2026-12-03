@@ -11,5 +11,145 @@
       "mittel": "Paul putzt sein Fahrrad. Er pumpt die Reifen auf und ölt die Kette. Zuerst prüft er die Bremsen und die Klingel. Auch das Licht funktioniert. Dann setzt er den Helm auf und fährt zum Sportplatz. Unterwegs hält er an der Ampel und schaut nach links und rechts. An der Kreuzung zeigt er mit dem Arm, dass er abbiegen will. Am Sportplatz schließt er sein Rad ab. Seine Freundin Ayla wartet schon. Gemeinsam drehen sie noch eine Runde um den Platz. Danach spielen sie Fußball, bis es langsam dunkel wird. Paul schießt zwei Tore.",
       "lang": "Paul putzt sein Fahrrad. Er pumpt die Reifen auf und ölt die Kette. Zuerst prüft er die Bremsen und die Klingel. Auch das Licht funktioniert. Dann setzt er den Helm auf und fährt zum Sportplatz. Unterwegs hält er an der Ampel und schaut nach links und rechts. An der Kreuzung zeigt er mit dem Arm, dass er abbiegen will. Am Sportplatz schließt er sein Rad ab. Seine Freundin Ayla wartet schon. Gemeinsam drehen sie noch eine Runde um den Platz. Danach spielen sie Fußball, bis es langsam dunkel wird. Paul schießt zwei Tore.\n\nAuf dem Heimweg schaltet Paul sein Licht ein. Die Straße ist jetzt voller Autos, weil viele Leute von der Arbeit kommen. Paul fährt ganz rechts und achtet auf parkende Autos, denn ihre Türen können sich plötzlich öffnen. Zu Hause stellt er sein Fahrrad ordentlich in die Garage und hängt den Helm an den Haken. Er ist müde, aber sehr froh über den schönen Nachmittag."
     }
+  },
+  {
+    "id": "an-der-ampel",
+    "title": "An der Ampel",
+    "topic": "verkehr",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Nina und Papa gehen zur Schule. An der Straße steht eine Ampel. Die Ampel ist rot. Nina bleibt stehen.",
+      "mittel": "Nina und Papa gehen zur Schule. An der Straße steht eine Ampel. Die Ampel ist rot. Nina bleibt stehen.\n\nViele Autos fahren vorbei. Ein Bus hält an. Ein Hund will über die Straße. Sein Herrchen hält ihn fest.",
+      "lang": "Nina und Papa gehen zur Schule. An der Straße steht eine Ampel. Die Ampel ist rot. Nina bleibt stehen.\n\nViele Autos fahren vorbei. Ein Bus hält an. Ein Hund will über die Straße. Sein Herrchen hält ihn fest.\n\nJetzt wird die Ampel grün. Nina schaut nach links und nach rechts. Dann geht sie mit Papa über die Straße. Auf der anderen Seite wartet ihre Freundin Ela. Zusammen laufen sie zur Schule."
+    }
+  },
+  {
+    "id": "raetsel-bus",
+    "title": "Was bin ich?",
+    "topic": "verkehr",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich bin lang und habe viele Fenster. Ich halte an vielen Haltestellen. Viele Leute fahren mit mir. Der Fahrer lenkt mich. Was bin ich?"
+    },
+    "solution": "der Bus"
+  },
+  {
+    "id": "ampel-gedicht",
+    "title": "Die Ampel",
+    "topic": "verkehr",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["adjektive"],
+    "variants": {
+      "mittel": "Bei Rot bleib stehn,\nbei Grün darfst du gehn.\nDoch schau erst links, dann rechts genau,\nso macht es jedes Kind, ganz schlau.\nUnd kommt ein Auto doch heran,\ndann wartest du, bis es halten kann."
+    }
+  },
+  {
+    "id": "mein-schulweg",
+    "title": "Mein Schulweg",
+    "topic": "verkehr",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Jeden Morgen gehe ich zu Fuß zur Schule. Zuerst laufe ich an der Bäckerei vorbei. Dann komme ich zum Zebrastreifen. Dort warte ich, bis die Autos anhalten. Erst dann gehe ich hinüber.",
+      "mittel": "Jeden Morgen gehe ich zu Fuß zur Schule. Zuerst laufe ich an der Bäckerei vorbei. Dann komme ich zum Zebrastreifen. Dort warte ich, bis die Autos anhalten. Erst dann gehe ich hinüber.\n\nAn der großen Kreuzung steht ein Schülerlotse. Er trägt eine gelbe Weste und hält eine Kelle. Er hilft den Kindern über die Straße. Ich sage ihm immer: „Guten Morgen!“",
+      "lang": "Jeden Morgen gehe ich zu Fuß zur Schule. Zuerst laufe ich an der Bäckerei vorbei. Dann komme ich zum Zebrastreifen. Dort warte ich, bis die Autos anhalten. Erst dann gehe ich hinüber.\n\nAn der großen Kreuzung steht ein Schülerlotse. Er trägt eine gelbe Weste und hält eine Kelle. Er hilft den Kindern über die Straße. Ich sage ihm immer: „Guten Morgen!“\n\nDanach treffe ich meine Freunde Emil und Zeynep am Spielplatz. Wir gehen den Rest gemeinsam. Unterwegs zählen wir die roten Autos. Im Winter trage ich eine Jacke mit Leuchtstreifen. So sehen mich die Autofahrer besser. Nach zehn Minuten sind wir an der Schule."
+    }
+  },
+  {
+    "id": "mit-dem-zug-zur-tante",
+    "title": "Mit dem Zug zur Tante",
+    "topic": "verkehr",
+    "grade": 2,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Mittwoch, 2. April\n\nHeute bin ich mit Mama mit dem Zug zu Tante Sarah gefahren. Am Bahnhof haben wir lange auf den Zug gewartet. Er ist zehn Minuten zu spät gekommen.",
+      "mittel": "Mittwoch, 2. April\n\nHeute bin ich mit Mama mit dem Zug zu Tante Sarah gefahren. Am Bahnhof haben wir lange auf den Zug gewartet. Er ist zehn Minuten zu spät gekommen.\n\nIm Zug haben wir einen Platz am Fenster gefunden. Ich habe Kühe, Pferde und einen Fluss gesehen. Der Schaffner hat unsere Fahrkarten kontrolliert. Er hat mir einen Aufkleber geschenkt.",
+      "lang": "Mittwoch, 2. April\n\nHeute bin ich mit Mama mit dem Zug zu Tante Sarah gefahren. Am Bahnhof haben wir lange auf den Zug gewartet. Er ist zehn Minuten zu spät gekommen.\n\nIm Zug haben wir einen Platz am Fenster gefunden. Ich habe Kühe, Pferde und einen Fluss gesehen. Der Schaffner hat unsere Fahrkarten kontrolliert. Er hat mir einen Aufkleber geschenkt.\n\nUnterwegs haben wir unsere Brote gegessen. Dann habe ich ein Buch gelesen. Zweimal mussten wir umsteigen. Nach drei Stunden sind wir endlich angekommen. Tante Sarah hat uns mit einem großen Blumenstrauß am Gleis abgeholt. Ich habe sie ganz fest umarmt."
+    }
+  },
+  {
+    "id": "der-platte-reifen",
+    "title": "Der platte Reifen",
+    "topic": "verkehr",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Am Samstag machte Familie Novak eine Radtour. Sie fuhren auf einem Feldweg. Plötzlich zischte es an Jakubs Fahrrad. „Mein Reifen ist platt!“, rief er. Alle hielten an. „Hat jemand Flickzeug dabei?“, fragte Papa.",
+      "mittel": "Am Samstag machte Familie Novak eine Radtour. Sie fuhren auf einem Feldweg. Plötzlich zischte es an Jakubs Fahrrad. „Mein Reifen ist platt!“, rief er. Alle hielten an. „Hat jemand Flickzeug dabei?“, fragte Papa.\n\nZum Glück hatte Mama eine kleine Tasche mit Werkzeug eingepackt. Papa nahm den Reifen ab. Er pumpte den Schlauch auf und hielt ihn in eine Pfütze. An einer Stelle stiegen Blasen auf.",
+      "lang": "Am Samstag machte Familie Novak eine Radtour. Sie fuhren auf einem Feldweg. Plötzlich zischte es an Jakubs Fahrrad. „Mein Reifen ist platt!“, rief er. Alle hielten an. „Hat jemand Flickzeug dabei?“, fragte Papa.\n\nZum Glück hatte Mama eine kleine Tasche mit Werkzeug eingepackt. Papa nahm den Reifen ab. Er pumpte den Schlauch auf und hielt ihn in eine Pfütze. An einer Stelle stiegen Blasen auf.\n\n„Da ist das Loch!“, sagte Jakub. Papa raute die Stelle auf und klebte einen Flicken darauf. Jakub durfte den Schlauch wieder aufpumpen. Nach einer Viertelstunde war das Rad repariert. Weiter ging die Fahrt bis zum See. Dort sprangen alle zur Belohnung ins Wasser."
+    }
+  },
+  {
+    "id": "das-sichere-fahrrad",
+    "title": "Ist dein Fahrrad verkehrssicher?",
+    "topic": "verkehr",
+    "grade": 3,
+    "type": "anleitung",
+    "focus": ["verben", "komposita"],
+    "variants": {
+      "kurz": "Ein verkehrssicheres Fahrrad schützt dich und andere. Bevor du mit dem Fahrrad auf die Straße fährst, prüfe deshalb, ob alles in Ordnung ist. Lege dir dafür am besten eine Liste an. Drücke zuerst beide Bremsen. Schiebe dabei das Rad nach vorn. Die Räder müssen sofort stehen bleiben. Prüfe dann die Klingel. Sie muss laut und deutlich klingeln.",
+      "mittel": "Ein verkehrssicheres Fahrrad schützt dich und andere. Bevor du mit dem Fahrrad auf die Straße fährst, prüfe deshalb, ob alles in Ordnung ist. Lege dir dafür am besten eine Liste an. Drücke zuerst beide Bremsen. Schiebe dabei das Rad nach vorn. Die Räder müssen sofort stehen bleiben. Prüfe dann die Klingel. Sie muss laut und deutlich klingeln.\n\nSchalte nun das Licht ein. Vorne muss ein weißer Scheinwerfer leuchten, hinten ein rotes Rücklicht. Lass das Licht ein paar Sekunden brennen und schau, ob es nicht flackert. Kontrolliere auch die Rückstrahler. Vorne ist ein weißer, hinten ein roter Rückstrahler. An den Pedalen und an den Speichen oder Reifen brauchst du gelbe Rückstrahler oder weiße Leuchtstreifen.",
+      "lang": "Ein verkehrssicheres Fahrrad schützt dich und andere. Bevor du mit dem Fahrrad auf die Straße fährst, prüfe deshalb, ob alles in Ordnung ist. Lege dir dafür am besten eine Liste an. Drücke zuerst beide Bremsen. Schiebe dabei das Rad nach vorn. Die Räder müssen sofort stehen bleiben. Prüfe dann die Klingel. Sie muss laut und deutlich klingeln.\n\nSchalte nun das Licht ein. Vorne muss ein weißer Scheinwerfer leuchten, hinten ein rotes Rücklicht. Lass das Licht ein paar Sekunden brennen und schau, ob es nicht flackert. Kontrolliere auch die Rückstrahler. Vorne ist ein weißer, hinten ein roter Rückstrahler. An den Pedalen und an den Speichen oder Reifen brauchst du gelbe Rückstrahler oder weiße Leuchtstreifen.\n\nDrücke mit dem Daumen auf die Reifen. Sie sollen prall sein. Sonst pumpst du sie auf. Wackele am Lenker und am Sattel. Sie dürfen sich nicht drehen. Wenn etwas locker ist, bitte einen Erwachsenen, es festzuschrauben. Setze zum Schluss deinen Fahrradhelm auf. Er muss fest sitzen und darf nicht wackeln. Jetzt kann die Fahrt losgehen! Wiederhole die Prüfung am besten einmal im Monat und vor jeder längeren Tour."
+    }
+  },
+  {
+    "id": "brief-aus-der-grossstadt",
+    "title": "Post aus der Großstadt",
+    "topic": "verkehr",
+    "grade": 3,
+    "type": "brief",
+    "focus": ["perfekt", "komposita"],
+    "variants": {
+      "kurz": "Lieber Mirko,\n\nich bin gerade bei meinem Onkel in der Großstadt. Hier ist alles ganz anders als bei uns im Dorf! Mein Onkel hat mir eine Fahrkarte gekauft. Gestern sind wir mit der U-Bahn gefahren. Die fährt unter der Erde in einem langen Tunnel. Alle paar Minuten kommt ein neuer Zug. Im Wagen habe ich viele Menschen gesehen. Ich habe mich ganz fest an der Haltestange festgehalten.\n\nBis bald\n\ndeine Jana",
+      "mittel": "Lieber Mirko,\n\nich bin gerade bei meinem Onkel in der Großstadt. Hier ist alles ganz anders als bei uns im Dorf! Mein Onkel hat mir eine Fahrkarte gekauft. Gestern sind wir mit der U-Bahn gefahren. Die fährt unter der Erde in einem langen Tunnel. Alle paar Minuten kommt ein neuer Zug. Im Wagen habe ich viele Menschen gesehen. Ich habe mich ganz fest an der Haltestange festgehalten.\n\nDanach haben wir eine Stadtrundfahrt in einem Doppeldeckerbus gemacht. Wir haben oben ganz vorn gesessen. Von dort habe ich den Fernsehturm, das Rathaus und einen riesigen Bahnhof gesehen. Der Busfahrer hat zu jedem Gebäude eine Geschichte erzählt.\n\nBis bald\n\ndeine Jana",
+      "lang": "Lieber Mirko,\n\nich bin gerade bei meinem Onkel in der Großstadt. Hier ist alles ganz anders als bei uns im Dorf! Mein Onkel hat mir eine Fahrkarte gekauft. Gestern sind wir mit der U-Bahn gefahren. Die fährt unter der Erde in einem langen Tunnel. Alle paar Minuten kommt ein neuer Zug. Im Wagen habe ich viele Menschen gesehen. Ich habe mich ganz fest an der Haltestange festgehalten.\n\nDanach haben wir eine Stadtrundfahrt in einem Doppeldeckerbus gemacht. Wir haben oben ganz vorn gesessen. Von dort habe ich den Fernsehturm, das Rathaus und einen riesigen Bahnhof gesehen. Der Busfahrer hat zu jedem Gebäude eine Geschichte erzählt.\n\nHeute haben wir uns Leihfahrräder ausgeliehen. In der Stadt gibt es breite Radwege, die sogar eine eigene Ampel haben. Mein Onkel ist immer hinter mir gefahren und hat auf mich aufgepasst. An einer Kreuzung haben bestimmt hundert Fahrräder gleichzeitig gewartet. Abends ist es hier nie richtig dunkel, weil überall Lichter brennen. Trotzdem freue ich mich auf unser ruhiges Dorf und auf dich. Nächste Woche bin ich wieder da.\n\nBis bald\n\ndeine Jana"
+    }
+  },
+  {
+    "id": "die-erste-fahrt-allein",
+    "title": "Die erste Fahrt allein",
+    "topic": "verkehr",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "pronomen"],
+    "variants": {
+      "kurz": "Lange hatte Samir darum gebeten, endlich allein mit dem Bus zum Schwimmtraining fahren zu dürfen. Am Montag erlaubten es ihm seine Eltern endlich zum ersten Mal. Seine Mutter hatte ihm eine Monatskarte gekauft und die Abfahrtszeiten auf einen Zettel geschrieben. Den steckte er in seine Jackentasche. Am Abend davor waren sie die Strecke noch einmal gemeinsam gefahren. Sie gab ihm außerdem ihr altes Handy mit, damit er sie anrufen konnte.",
+      "mittel": "Lange hatte Samir darum gebeten, endlich allein mit dem Bus zum Schwimmtraining fahren zu dürfen. Am Montag erlaubten es ihm seine Eltern endlich zum ersten Mal. Seine Mutter hatte ihm eine Monatskarte gekauft und die Abfahrtszeiten auf einen Zettel geschrieben. Den steckte er in seine Jackentasche. Am Abend davor waren sie die Strecke noch einmal gemeinsam gefahren. Sie gab ihm außerdem ihr altes Handy mit, damit er sie anrufen konnte.\n\nAn der Haltestelle wartete Samir aufgeregt. Pünktlich kam der Bus mit der Nummer zwölf. Samir zeigte dem Fahrer seine Karte und setzte sich auf einen Platz am Fenster. Er zählte die Haltestellen mit: Marktplatz, Rathaus, Krankenhaus. Bei jeder Durchsage hörte er genau hin. Doch dann sprach ihn eine ältere Dame an und fragte nach dem Weg zur Post. Er erklärte ihn ihr freundlich.",
+      "lang": "Lange hatte Samir darum gebeten, endlich allein mit dem Bus zum Schwimmtraining fahren zu dürfen. Am Montag erlaubten es ihm seine Eltern endlich zum ersten Mal. Seine Mutter hatte ihm eine Monatskarte gekauft und die Abfahrtszeiten auf einen Zettel geschrieben. Den steckte er in seine Jackentasche. Am Abend davor waren sie die Strecke noch einmal gemeinsam gefahren. Sie gab ihm außerdem ihr altes Handy mit, damit er sie anrufen konnte.\n\nAn der Haltestelle wartete Samir aufgeregt. Pünktlich kam der Bus mit der Nummer zwölf. Samir zeigte dem Fahrer seine Karte und setzte sich auf einen Platz am Fenster. Er zählte die Haltestellen mit: Marktplatz, Rathaus, Krankenhaus. Bei jeder Durchsage hörte er genau hin. Doch dann sprach ihn eine ältere Dame an und fragte nach dem Weg zur Post. Er erklärte ihn ihr freundlich.\n\nAls die Dame ausstieg, bemerkte Samir, dass der Bus gerade an der Schwimmhalle vorbeifuhr. Er hatte seine Haltestelle verpasst! Kurz wurde ihm heiß. Doch dann erinnerte er sich daran, was sein Vater ihm gesagt hatte: „Wenn du dich verfährst, steigst du an der nächsten Haltestelle aus und fährst zurück.“ Genau das tat er. Er drückte den Halteknopf, stieg aus und überquerte vorsichtig an der Ampel die Straße. Auf der anderen Seite nahm er den Bus in die Gegenrichtung. Er kam nur fünf Minuten zu spät zum Training. Am Abend erzählte er seinen Eltern alles. Sie waren stolz auf ihn, weil er so ruhig geblieben war."
+    }
+  },
+  {
+    "id": "verkehr-der-zukunft",
+    "title": "Unterwegs in der Zukunft",
+    "topic": "verkehr",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["futur", "komposita"],
+    "variants": {
+      "kurz": "Wie werden Menschen in vielen Jahren unterwegs sein? Das weiß niemand genau, aber Forscherinnen und Forscher haben viele Ideen. Schon heute fahren immer mehr Autos und Busse mit Strom statt mit Benzin oder Diesel. In Zukunft werden wahrscheinlich noch viel mehr Elektrofahrzeuge auf den Straßen fahren. Sie werden leiser sein und keine Abgase in die Stadtluft blasen. Ihren Strom werden sie an Ladesäulen tanken, die es dann an vielen Straßenecken geben wird.",
+      "mittel": "Wie werden Menschen in vielen Jahren unterwegs sein? Das weiß niemand genau, aber Forscherinnen und Forscher haben viele Ideen. Schon heute fahren immer mehr Autos und Busse mit Strom statt mit Benzin oder Diesel. In Zukunft werden wahrscheinlich noch viel mehr Elektrofahrzeuge auf den Straßen fahren. Sie werden leiser sein und keine Abgase in die Stadtluft blasen. Ihren Strom werden sie an Ladesäulen tanken, die es dann an vielen Straßenecken geben wird.\n\nManche Fachleute glauben, dass Autos eines Tages ganz ohne Fahrer fahren werden. Kameras und Sensoren werden die Straße beobachten, und ein Computer wird lenken und bremsen. In einigen Städten werden solche Fahrzeuge schon getestet. Ob sie sich durchsetzen werden, ist aber noch offen. Viele Städte planen auch mehr Radwege und Fußgängerzonen. Dann wird man für kurze Strecken öfter das Fahrrad nehmen.",
+      "lang": "Wie werden Menschen in vielen Jahren unterwegs sein? Das weiß niemand genau, aber Forscherinnen und Forscher haben viele Ideen. Schon heute fahren immer mehr Autos und Busse mit Strom statt mit Benzin oder Diesel. In Zukunft werden wahrscheinlich noch viel mehr Elektrofahrzeuge auf den Straßen fahren. Sie werden leiser sein und keine Abgase in die Stadtluft blasen. Ihren Strom werden sie an Ladesäulen tanken, die es dann an vielen Straßenecken geben wird.\n\nManche Fachleute glauben, dass Autos eines Tages ganz ohne Fahrer fahren werden. Kameras und Sensoren werden die Straße beobachten, und ein Computer wird lenken und bremsen. In einigen Städten werden solche Fahrzeuge schon getestet. Ob sie sich durchsetzen werden, ist aber noch offen. Viele Städte planen auch mehr Radwege und Fußgängerzonen. Dann wird man für kurze Strecken öfter das Fahrrad nehmen.\n\nAuch über neue Ideen für Busse und Bahnen wird nachgedacht. Vielleicht werden Menschen mit einer einzigen App Bus, Bahn, Leihrad und Carsharing-Auto buchen können. Statt eines eigenen Autos werden sich dann mehrere Familien ein Auto teilen. Für Pakete wird es vielleicht kleine Lieferroboter oder Drohnen geben. Manche Erfinder träumen sogar von Flugtaxis, die über die Dächer der Städte schweben werden. Sicher ist nur eines: Der Verkehr wird sich verändern. Und vielleicht wirst du später selbst eine gute Idee dazu haben."
+    }
+  },
+  {
+    "id": "die-fahrradpruefung",
+    "title": "Die Fahrradprüfung",
+    "topic": "verkehr",
+    "grade": 4,
+    "type": "tagebuch",
+    "focus": ["perfekt", "satzglieder"],
+    "variants": {
+      "kurz": "Dienstag, 6. Mai\n\nHeute habe ich die Fahrradprüfung gemacht. Seit Wochen haben wir in der Schule die Verkehrsregeln geübt. Wir haben Verkehrszeichen gelernt. Wir haben auf dem Schulhof Kurven und Handzeichen trainiert. Ein Polizist hat uns dabei geholfen. Am Morgen war ich sehr nervös. Ich habe kaum etwas gefrühstückt. Mama hat mir Glück gewünscht. Mein großer Bruder hat mir noch einmal alle Handzeichen vorgemacht. Er hat die Prüfung vor zwei Jahren bestanden.",
+      "mittel": "Dienstag, 6. Mai\n\nHeute habe ich die Fahrradprüfung gemacht. Seit Wochen haben wir in der Schule die Verkehrsregeln geübt. Wir haben Verkehrszeichen gelernt. Wir haben auf dem Schulhof Kurven und Handzeichen trainiert. Ein Polizist hat uns dabei geholfen. Am Morgen war ich sehr nervös. Ich habe kaum etwas gefrühstückt. Mama hat mir Glück gewünscht. Mein großer Bruder hat mir noch einmal alle Handzeichen vorgemacht. Er hat die Prüfung vor zwei Jahren bestanden.\n\nZuerst haben wir die schriftliche Prüfung geschrieben. Ich habe nur einen Fehler gemacht. Danach sind wir mit den Fahrrädern auf eine echte Straße gefahren. An vier Stellen haben Eltern als Beobachter gestanden. Sie haben auf Klemmbrettern notiert, ob wir alles richtig gemacht haben. Ich habe vor dem Abbiegen immer über die Schulter geschaut. Ich habe auch deutlich mit dem Arm angezeigt, wohin ich fahren wollte.",
+      "lang": "Dienstag, 6. Mai\n\nHeute habe ich die Fahrradprüfung gemacht. Seit Wochen haben wir in der Schule die Verkehrsregeln geübt. Wir haben Verkehrszeichen gelernt. Wir haben auf dem Schulhof Kurven und Handzeichen trainiert. Ein Polizist hat uns dabei geholfen. Am Morgen war ich sehr nervös. Ich habe kaum etwas gefrühstückt. Mama hat mir Glück gewünscht. Mein großer Bruder hat mir noch einmal alle Handzeichen vorgemacht. Er hat die Prüfung vor zwei Jahren bestanden.\n\nZuerst haben wir die schriftliche Prüfung geschrieben. Ich habe nur einen Fehler gemacht. Danach sind wir mit den Fahrrädern auf eine echte Straße gefahren. An vier Stellen haben Eltern als Beobachter gestanden. Sie haben auf Klemmbrettern notiert, ob wir alles richtig gemacht haben. Ich habe vor dem Abbiegen immer über die Schulter geschaut. Ich habe auch deutlich mit dem Arm angezeigt, wohin ich fahren wollte.\n\nAn einer Kreuzung ist mir ein Fehler passiert. Ich habe beim Linksabbiegen zu spät nach hinten geschaut. Das hat der Beobachter bemerkt. Trotzdem habe ich die Prüfung bestanden. Am Ende hat der Polizist jedem Kind einen Fahrradführerschein überreicht. Meinen habe ich sofort zu Hause an die Pinnwand gehängt. Papa hat mir einen neuen Reflektor für mein Rad geschenkt. Morgen darf ich zum ersten Mal allein mit dem Fahrrad zur Schule fahren. Darauf freue ich mich riesig. Ich habe meinen Helm schon an die Garderobe gehängt. Den Schulterblick werde ich jetzt bestimmt nicht mehr vergessen."
+    }
   }
 ]

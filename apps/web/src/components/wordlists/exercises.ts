@@ -9,7 +9,14 @@ import type { ToolType } from '../../state/factories.js';
  */
 
 export type ExerciseId =
-  'wordSearch' | 'scramble' | 'crossword' | 'syllablePuzzle' | 'gapWords' | 'abcOrder';
+  | 'wordSearch'
+  | 'scramble'
+  | 'crossword'
+  | 'syllablePuzzle'
+  | 'gapWords'
+  | 'abcOrder'
+  | 'pictureWrite'
+  | 'wordPictureMatch';
 
 export interface ExerciseOption {
   id: ExerciseId;
@@ -41,6 +48,8 @@ export function exerciseOptions(): ExerciseOption[] {
     { id: 'syllablePuzzle', label: 'Silbenrätsel', needsPictures: false },
     { id: 'gapWords', label: 'Lückenwörter', needsPictures: false },
     { id: 'abcOrder', label: 'ABC-Ordnen', needsPictures: false },
+    { id: 'pictureWrite', label: 'Schreib das Wort zum Bild', needsPictures: true },
+    { id: 'wordPictureMatch', label: 'Wort und Bild verbinden', needsPictures: true },
   ];
 }
 
@@ -79,6 +88,13 @@ export function exerciseInsert(
     }
     case 'abcOrder':
       return [task('abcOrder', { words })];
+    case 'pictureWrite':
+    case 'wordPictureMatch': {
+      const pictures = context.pictures ?? {};
+      const withPicture = words.filter((word) => pictures[word]);
+      const used = Object.fromEntries(withPicture.map((word) => [word, pictures[word]!]));
+      return [task(id, { words: withPicture, pictures: used })];
+    }
     case 'syllablePuzzle':
       return [
         task('syllablePuzzle', {

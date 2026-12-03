@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { WordEntry } from '@abgen/text';
-import { insertItem } from '../../state/actions.js';
+import { addAssets, insertItem } from '../../state/actions.js';
 import { exerciseInsert, exerciseOptions, type ExerciseId } from './exercises.js';
 import { PicturePanel } from './PicturePanel.js';
 import { pictureAssets } from './pictures.js';
@@ -29,6 +29,7 @@ export function WordListWorkshop({ open, onClose }: { open: boolean; onClose(): 
       if (option.needsPictures) {
         const assets = await pictureAssets(selected.map((entry) => entry.word));
         for (const [word, asset] of Object.entries(assets)) pictures[word] = asset.id;
+        addAssets(Object.values(assets));
         entries = selected.filter((entry) => pictures[entry.word]);
         if (!entries.length) {
           setNotice('Zu keinem ausgewählten Wort gibt es ein Bild.');

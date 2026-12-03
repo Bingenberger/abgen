@@ -174,4 +174,44 @@ test.describe('Wortlisten-Werkstatt', () => {
     await expect(page.locator('.item-task .ab-gap-word')).toHaveCount(2);
     await expect(page.locator('.item-task [data-slot="w0.p0"]')).toHaveText('D');
   });
+
+  test('Übung erstellen: Wort und Bild verbinden holt die Bilder und lässt Wörter ohne Bild weg', async ({
+    page,
+  }) => {
+    const asset = await uploadTestImage(page, 'Dieb');
+    await page.route('**/api/images/first', async (route) => {
+      const { words } = route.request().postDataJSON() as { words: string[] };
+      await route.fulfill({
+        json: {
+          items: words.map((word) =>
+            word === 'Brief'
+              ? { word, source: null, image: null }
+              : {
+                  word,
+                  source: 'arasaac',
+                  image: {
+                    id: word,
+                    title: word,
+                    thumb: 'https://x/t.png',
+                    full: 'https://x/f.png',
+                  },
+                },
+          ),
+        },
+      });
+    });
+    await page.route('**/api/images/import', (route) =>
+      route.fulfill({ status: 201, json: { asset } }),
+    );
+
+    const dialog = await openWorkshop(page);
+    await dialog.getByLabel('Enthält alle von').fill('ie');
+    for (const word of ['Dieb', 'Brief', 'Ziege']) await hit(dialog, word).check();
+    await dialog.getByLabel('Übung erstellen').selectOption({ label: 'Wort und Bild verbinden' });
+    await expect(dialog).toBeHidden();
+    const field = page.locator('.item-task .ab-match');
+    await expect(field.locator('image')).toHaveCount(2);
+    await expect(field).toContainText('Ziege');
+    await expect(field).not.toContainText('Brief');
+  });
 });

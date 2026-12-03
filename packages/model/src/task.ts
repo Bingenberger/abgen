@@ -68,6 +68,8 @@ export const TASK_KINDS = [
   'sentencePuzzle',
   'gapWords',
   'abcOrder',
+  'pictureWrite',
+  'wordPictureMatch',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });

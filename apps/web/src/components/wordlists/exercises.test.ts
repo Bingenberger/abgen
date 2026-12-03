@@ -72,6 +72,19 @@ describe('Übung aus der Auswahl', () => {
     });
   });
 
+  it('Bildformate: nur Wörter mit Bild, Zuordnung Wort → Asset', () => {
+    const [entry] = exerciseInsert('pictureWrite', words, {
+      pictures: { Biene: 'a1', Tasche: 'a2' },
+    });
+    expect(entry!.options).toEqual({
+      taskKind: 'pictureWrite',
+      taskConfig: { words: ['Biene', 'Tasche'], pictures: { Biene: 'a1', Tasche: 'a2' } },
+    });
+    expect(
+      exerciseOptions().find((option) => option.id === 'wordPictureMatch')!.needsPictures,
+    ).toBe(true);
+  });
+
   it('Silbenrätsel: Silben aus der Liste, sonst aus dem Silbenmodul', () => {
     const [entry] = exerciseInsert('syllablePuzzle', words, {});
     const config = entry!.options.taskConfig as { words: string[] };

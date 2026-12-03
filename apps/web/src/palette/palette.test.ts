@@ -103,6 +103,8 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Satzpuzzle',
       'Lückenwörter',
       'ABC-Ordnen',
+      'Wort zum Bild',
+      'Wort und Bild',
     ]);
     expect(labels('Lösen & Prüfen')).toEqual([
       'Richtig/Falsch',

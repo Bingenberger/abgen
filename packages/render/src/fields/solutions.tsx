@@ -158,7 +158,9 @@ export function linkedAnswers(item: SelfCheckItem, document_: WorksheetDocument)
       if (result && result.value !== null) answers.push(String(result.value));
     } else if (
       linked.type === 'task' &&
-      ['gridPattern', 'readColor', 'sentencePuzzle'].includes(linked.kind)
+      ['gridPattern', 'readColor', 'sentencePuzzle', 'pictureWrite', 'wordPictureMatch'].includes(
+        linked.kind,
+      )
     ) {
       // Ausmalen und Kästchen: keine Antwort, die man abhaken könnte.
     } else if (

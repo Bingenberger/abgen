@@ -54,6 +54,8 @@ const NO_RANGE_KINDS = new Set<TaskKind>([
   'sentencePuzzle',
   'gapWords',
   'abcOrder',
+  'pictureWrite',
+  'wordPictureMatch',
 ]);
 
 const CROSSINGS = [
@@ -1088,6 +1090,29 @@ function Phase6Fields({ item }: { item: TaskItem }) {
           ) : null}
         </>
       );
+
+    case 'pictureWrite':
+    case 'wordPictureMatch': {
+      const pictures = (config.pictures as Record<string, string> | undefined) ?? {};
+      const words = Array.isArray(config.words) ? (config.words as string[]) : [];
+      const without = words.filter((word) => !pictures[word]);
+      return (
+        <>
+          <p className="hint">
+            Bilder kommen aus den Wortlisten: Wörter auswählen, dann „Übung erstellen“.
+            {without.length ? ` Ohne Bild (nicht auf dem Blatt): ${without.join(', ')}.` : ''}
+          </p>
+          <WordLines item={item} words={config.words} label="Wörter (eines je Zeile)" set={set} />
+          {item.kind === 'pictureWrite' ? (
+            <Checkbox
+              label="Schreiblinie (aus: Kästchen je Buchstabe)"
+              checked={config.lines !== false}
+              onChange={(lines) => set({ lines })}
+            />
+          ) : null}
+        </>
+      );
+    }
 
     case 'abcOrder':
       return (

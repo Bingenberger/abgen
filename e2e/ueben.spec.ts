@@ -122,6 +122,8 @@ const KINDS = [
   'sentencePuzzle',
   'gapWords',
   'abcOrder',
+  'pictureWrite',
+  'wordPictureMatch',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

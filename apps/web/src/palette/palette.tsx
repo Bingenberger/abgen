@@ -350,6 +350,8 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'sentencePuzzle',
       'gapWords',
       'abcOrder',
+      'pictureWrite',
+      'wordPictureMatch',
     ],
   ],
   [

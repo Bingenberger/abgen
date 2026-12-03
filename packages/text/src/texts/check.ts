@@ -35,9 +35,14 @@ const NOT_PRAETERITUM = new Set(
   weiten breite breiten kalte kalten alte alten bunte bunten harte harten leichte leichten rechte
   rechten schlechte sanfte laute lauten leise satte satten nette netten feste festen rechte zarte
   zarten weiße weißen späte späten halbe halben weite fette fetten glatte glatten echte echten
-  bekannte bekannten verwandte verwandten konkrete flotte flotten stille stillen vierten`.split(
-    /\s+/u,
-  ),
+  bekannte bekannten verwandte verwandten konkrete flotte flotten stille stillen vierten
+  unten hinten mitten selten sechsten weiten halten haltet warten wartet arbeiten arbeitet bitten
+  bittet raten retten rettet gelten leiten leitet streiten streitet reiten reitet achten achtet
+  betrachten betrachtet beobachten beobachtet fürchten fürchtet richten richtet leuchten leuchtet
+  kosten kostet testen testet rasten husten hustet pusten pustet rösten röstet antworten antwortet
+  starten startet schalten schaltet gestalten gestaltet falten faltet heiraten zelten zeltet
+  bieten bietet mieten mietet beten betet braten treten melden meldet tasten tastet trösten
+  tröstet hüten hütet`.split(/\s+/u),
 );
 
 const PERFEKT_AUX = /^(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)$/u;
@@ -58,7 +63,7 @@ function praeteritumCount(text: string): number {
       return PRAETERITUM_IRREGULAR.has(word.toLocaleLowerCase('de-DE'));
     if (PRAETERITUM_IRREGULAR.has(word)) return true;
     if (NOT_PRAETERITUM.has(word)) return false;
-    return /(te|ten|test|tet)$/u.test(word) && word.length > 4;
+    return /(te|ten)$/u.test(word) && word.length > 4;
   }).length;
 }
 

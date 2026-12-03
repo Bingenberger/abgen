@@ -83,6 +83,8 @@ export interface InsertOptions extends CreateItemOptions {
   asset?: Asset;
   /** Eigenschaften, die nach dem Anlegen gesetzt werden (z. B. Wörter der Wortsuche). */
   patch?: Record<string, unknown>;
+  /** `false`: Textfeld nicht gleich zum Schreiben öffnen (fertiger Inhalt, z. B. Textbibliothek). */
+  write?: boolean;
 }
 
 /** Versatz, wenn ein neues Feld genau auf einem vorhandenen landen würde. */
@@ -197,7 +199,7 @@ export function insertItem(type: ToolType, options: InsertOptions = {}): string 
   selection().select([item.id]);
   // Aufgabenfelder bekommen gleich ihre Zellen (Phase 3.2).
   if (item.type === 'task') regenerateTask(item.id);
-  if (WRITE_ON_INSERT.includes(type)) {
+  if (WRITE_ON_INSERT.includes(type) && options.write !== false) {
     freshTexts.add(item.id);
     selection().startEditing(item.id);
   }

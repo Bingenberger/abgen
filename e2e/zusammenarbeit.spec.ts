@@ -7,47 +7,13 @@ import {
   runCommand,
 } from './helpers.js';
 
-/** Phase 8.3/8.4: Bibliothek, Schulbibliothek und gemeinsames Bearbeiten. */
+/** Phase 8.4: Schulbibliothek und gemeinsames Bearbeiten (Texte: `texte.spec.ts`). */
 
 async function openMenu(page: Page, menu: string, entry: string) {
   // Einfügen steckt im Federmäppchen, alles andere im ☰-Menü.
   if (menu === 'Einfügen') await clickPaletteTile(page, entry.replace(/ …$/, ''));
   else await runCommand(page, entry);
 }
-
-test.describe('8.3 Bibliothek', () => {
-  test.beforeEach(async ({ page }) => {
-    await signInWithDocument(page);
-  });
-
-  test('setzt einen Lesetext aus der Bibliothek ein', async ({ page }) => {
-    await openMenu(page, 'Einfügen', 'Bibliothek …');
-    const dialog = page.getByRole('dialog', { name: 'Bibliothek' });
-    await expect(dialog).toBeVisible();
-
-    await dialog.getByLabel('Thema').selectOption('Tiere');
-    await expect(dialog.locator('.library-list li')).not.toHaveCount(0);
-    await dialog.getByLabel('Enthält das Lesewort').fill('Ameise');
-    await expect(dialog.locator('.library-list button')).toHaveCount(1);
-
-    await dialog.locator('.library-list button').first().click();
-    await expect(page.locator('.item-text')).toHaveCount(1);
-    await expect(page.locator('.item-text')).toContainText('Ameise');
-  });
-
-  test('setzt ein Bild der Bibliothek ein', async ({ page }) => {
-    await openMenu(page, 'Einfügen', 'Bibliothek …');
-    const dialog = page.getByRole('dialog', { name: 'Bibliothek' });
-    await dialog.getByRole('tab', { name: 'Bilder' }).click();
-    await expect(dialog.locator('.library-images li')).not.toHaveCount(0);
-
-    await dialog
-      .getByRole('button', { name: /als Umriss einsetzen/ })
-      .first()
-      .click();
-    await expect(page.locator('.item-image')).toHaveCount(1);
-  });
-});
 
 test.describe('8.4 Schulbibliothek', () => {
   test('gibt ein Blatt frei und kopiert es als zweite Lehrkraft', async ({

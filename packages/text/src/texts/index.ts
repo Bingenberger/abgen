@@ -99,10 +99,9 @@ export function countWords(text: string): number {
 }
 
 const cache = new Map<string, LibraryText[]>();
-const DEFAULT_DIR = fileURLToPath(new URL('./', import.meta.url));
 
 /** Alle Texte der Bibliothek (einmal gelesen). */
-export function libraryTexts(dir = DEFAULT_DIR): LibraryText[] {
+export function libraryTexts(dir = fileURLToPath(new URL('./', import.meta.url))): LibraryText[] {
   const known = cache.get(dir);
   if (known) return known;
   const texts = readdirSync(dir)

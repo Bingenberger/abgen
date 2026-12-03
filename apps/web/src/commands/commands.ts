@@ -58,7 +58,7 @@ export interface CommandContext {
   openBoard?: () => void;
   /** Phase 5.1: Dialog „Silbentrennung korrigieren“. */
   openSyllables?: () => void;
-  /** Phase 8.3: Bibliothek mit Texten, Wörtern und Bildern. */
+  /** Textbibliothek (Lese-, Abschreib- und Grammatiktexte). */
   openLibrary?: () => void;
   openWordLists?: () => void;
 }
@@ -153,7 +153,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: 'insert.library',
-    label: 'Bibliothek …',
+    label: 'Texte …',
     group: 'einfuegen',
     enabled: (context) => !!context.openLibrary,
     run: (context) => context.openLibrary?.(),

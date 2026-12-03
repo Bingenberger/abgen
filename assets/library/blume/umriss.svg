@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Blume">
-  <path d="M32 14a7 7 0 110 14 7 7 0 010-14zM20 24a7 7 0 110 14 7 7 0 010-14zM44 24a7 7 0 110 14 7 7 0 010-14zM26 36a7 7 0 110 14 7 7 0 010-14zM38 36a7 7 0 110 14 7 7 0 010-14z" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 30a5 5 0 110 10 5 5 0 010-10z" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 50v8" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>

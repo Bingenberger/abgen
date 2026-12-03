@@ -652,35 +652,40 @@ describe('Ohne digitales Arbeitsblatt', () => {
 });
 
 describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
-  it('filtert Lesetexte und Wörter', async () => {
-    const texts = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'GET',
-      url: '/api/library/texts?topic=Tiere',
-      ...auth(),
-    });
+  it('filtert die Textbibliothek und nennt die Facetten', async () => {
+    const get = (query: string) =>
+      app.inject({
+        headers: { 'X-Abgen-Request': '1' },
+        method: 'GET',
+        url: `/api/library/texts${query}`,
+        ...auth(),
+      });
+    const texts = await get('?topic=tiere&grade=3&length=lang&type=sachtext&focus=praesens');
     expect(texts.statusCode).toBe(200);
-    const body = texts.json() as { texts: { topic: string }[]; topics: string[] };
+    const body = texts.json() as {
+      texts: { topic: string; grade: number; variants: Record<string, string> }[];
+      facets: { topics: { id: string; label: string; count: number }[] };
+    };
     expect(body.texts.length).toBeGreaterThan(0);
-    for (const entry of body.texts) expect(entry.topic).toBe('Tiere');
-    expect(body.topics).toContain('Schule');
+    for (const entry of body.texts) {
+      expect(entry.topic).toBe('tiere');
+      expect(entry.grade).toBe(3);
+      expect(entry.variants.lang).toBeTruthy();
+    }
+    expect(body.facets.topics.find((topic) => topic.id === 'schule')!.label).toBe('Schule');
+    expect((await get('?contains=ameise')).json().texts.length).toBeGreaterThan(0);
+    expect((await get('?length=xxl')).statusCode).toBe(400);
+    expect((await get('?grade=7')).statusCode).toBe(400);
   });
 
-  it('nennt die Bilder der Bibliothek mit Stilvarianten', async () => {
+  it('die Bildbibliothek gibt es nicht mehr', async () => {
     const response = await app.inject({
       headers: { 'X-Abgen-Request': '1' },
       method: 'GET',
       url: '/api/library/images',
       ...auth(),
     });
-    const body = response.json() as {
-      images: { id: string; styles: string[]; urls: Record<string, string> }[];
-      license: string;
-    };
-    expect(body.license).toBe('CC0-1.0');
-    expect(body.images.length).toBeGreaterThanOrEqual(10);
-    expect(body.images[0]!.styles).toContain('umriss');
-    expect(body.images[0]!.urls.farbe).toMatch(/^\/api\/library\/files\//);
+    expect(response.statusCode).toBe(404);
   });
 
   it('lässt Bibliotheken nur angemeldet lesen', async () => {

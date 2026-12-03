@@ -37,7 +37,6 @@ export interface BuildAppOptions {
 
 const fontsDir = fileURLToPath(new URL('../../../assets/fonts', import.meta.url));
 const dictionariesDir = fileURLToPath(new URL('../../../assets/dictionaries', import.meta.url));
-const libraryDir = fileURLToPath(new URL('../../../assets/library', import.meta.url));
 
 /** Baut die API-Anwendung; `listen` erfolgt in `index.ts`. */
 export async function buildApp({
@@ -121,15 +120,6 @@ export async function buildApp({
     await app.register(fastifyStatic, {
       root: dictionariesDir,
       prefix: '/dictionaries/',
-      decorateReply: false,
-    });
-  }
-
-  if (existsSync(libraryDir)) {
-    await app.register(fastifyStatic, {
-      root: libraryDir,
-      // Unter /api/, damit Entwicklungs- und Betriebs-Proxy die Dateien finden.
-      prefix: '/api/library/files/',
       decorateReply: false,
     });
   }

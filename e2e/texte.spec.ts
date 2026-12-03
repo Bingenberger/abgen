@@ -48,6 +48,12 @@ test.describe('Textbibliothek', () => {
     await dialog.getByLabel('Enthält').fill('');
     await dialog.getByLabel('Länge').selectOption('lang');
     await expect(list.getByRole('button').first()).toBeVisible();
+    // Die Vorschau zeigt die gefilterte Länge.
+    const fassung = dialog.getByRole('group', { name: 'Fassung' });
+    await expect(fassung.getByRole('button', { name: /^lang/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   test('als Abschreibtext: Text und Schreiblinien in der Lineatur der Klasse', async ({ page }) => {

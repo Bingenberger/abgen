@@ -120,9 +120,12 @@ export function TextLibraryDialog({ open, onClose }: TextLibraryDialogProps) {
           [1, 2, 3, 4].map((grade) => ({ id: String(grade), label: `Klasse ${grade}` })),
           (grade) => set({ grade: grade ? Number(grade) : undefined }),
         )}
-        {select('Länge', filter.length, LENGTHS, (value) =>
-          set({ length: (value || undefined) as TextLength | undefined }),
-        )}
+        {select('Länge', filter.length, LENGTHS, (value) => {
+          const chosenLength = (value || undefined) as TextLength | undefined;
+          set({ length: chosenLength });
+          // Die Vorschau zeigt die gefilterte Fassung (und fügt sie ein).
+          if (chosenLength) setLength(chosenLength);
+        })}
         {select('Textsorte', filter.type, facets?.types ?? [], (type) =>
           set({ type: type || undefined }),
         )}

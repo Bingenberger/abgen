@@ -16,8 +16,9 @@ Zahlen schnell sehen (Kraft der Fünf). Je Stange 10 Kugeln: 5 rot, 5 weiß
 
 - **Größe:** Zwanzigerrahmen (2 Stangen) oder Hunderterrahmen (10 Stangen).
 - **Aufgabe „Ablesen“:** Kugeln sind nach links geschoben, das Kind schreibt die Zahl.
-- **Aufgabe „Einzeichnen“:** Die Zahl steht da, alle Kugeln sind Umrisse; das
-  Kind malt von links so viele Kugeln an. Lösung: angemalte Kugeln.
+- **Aufgabe „Einzeichnen“:** Die Zahl steht da, alle Kugeln sind Umrisse (links
+  bündig, Lücke nach der fünften); das Kind malt von links so viele Kugeln an.
+  Lösung: die Kugeln in der Lösungsfarbe ausgemalt.
 - Zahlen werden stangenweise gelegt (37 = drei volle Stangen und 7).
 - Mehrere Rahmen je Feld, so viele wie passen. Slots `t{i}.value`.
 
@@ -30,7 +31,7 @@ mit Schreiblinien.
 - **Rechenart:** Plus oder Minus.
 - **Musterbruch (wählbar):** Eine der Aufgaben 3–5 passt nicht zur Regel. Im
   Lösungsblatt ist sie eingekreist.
-- **Lösung der Schreiblinien:** die Regel in einem Satz, etwa „Die erste Zahl wird
+- **Lösung der Schreiblinien:** die Regel in einem Satz (eng gesetzt ab der ersten Linie), etwa „Die erste Zahl wird
   um 1 größer, die zweite um 1 kleiner. Das Ergebnis bleibt gleich.“
 - Slots `p{i}.t{k}.a/op/b/result`, `p{i}.break`, `p{i}.rule`.
 
@@ -59,10 +60,15 @@ Kein neuer Baustein: die Lineatur bekommt die Eigenschaft **Schwungübung**.
 „Lies und male“: kurze Sätze wie „Male den Fisch blau an.“ und darunter
 Umrissbilder (die schlichten Lautbilder, die abgen schon hat).
 
-- **Anzahl Sätze** wählbar; zusätzlich 0–3 Bilder ohne Satz (bleiben weiß).
+- **Anzahl Sätze** wählbar (1–8); zusätzlich 0–4 Bilder ohne Satz (bleiben weiß).
 - Farben: rot, blau, gelb, grün, braun, orange.
 - Lösungsblatt: die Bilder in der genannten Farbe ausgemalt.
 - Slots `s{k}` (Satz), `p{j}.word`, `p{j}.color`.
+
+## Selbstkontrolle
+
+Entdeckerpäckchen liefern nur die Ergebnisse (nicht Regelsatz und Musterbruch);
+Kästchenmuster und Lesemalblatt liefern keine Antworten; Rechenrahmen „Ablesen“ die Zahlen.
 
 ## Nicht dabei
 

@@ -33,3 +33,16 @@ test.describe('Entdeckerpäckchen', () => {
     await expect(field(page).locator('.ab-packet-break')).toHaveCount(3);
   });
 });
+
+test.describe('Kästchenmuster', () => {
+  test('Spiegeln mit Achse, Wechsel zum Bandornament ohne Achswahl', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertExercise(page, 'gridPattern');
+    await expect(field(page).locator('.ab-grid-axis')).toHaveCount(1);
+    await expect(properties(page).getByText('Zahlenraum von')).toHaveCount(0);
+    await chooseProperty(properties(page), 'Aufgabe', 'ornament');
+    await expect(field(page).locator('.ab-grid-band')).toHaveCount(1);
+    await expect(field(page).locator('.ab-grid-axis')).toHaveCount(0);
+    await expect(properties(page).getByText('Spiegelachse')).toHaveCount(0);
+  });
+});

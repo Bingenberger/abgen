@@ -62,6 +62,7 @@ export const TASK_KINDS = [
   // Lernbausteine (Dezember 2026)
   'abacus',
   'discoveryPacket',
+  'gridPattern',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });

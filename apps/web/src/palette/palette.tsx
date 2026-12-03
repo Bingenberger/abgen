@@ -323,7 +323,7 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'baseTenBlocks',
     ],
   ],
-  ['groessen', 'Größen & Geometrie', ['clock', 'money', 'geoboard']],
+  ['groessen', 'Größen & Geometrie', ['clock', 'money', 'geoboard', 'gridPattern']],
   [
     'sprache',
     'Sprache & Rätsel',

@@ -48,6 +48,7 @@ import { wordProblemGenerator } from './wordProblems/generator.js';
 import { calcLineGenerator } from './generators/calcLine.js';
 import { abacusGenerator } from './generators/abacus.js';
 import { discoveryPacketGenerator } from './generators/discoveryPacket.js';
+import { gridPatternGenerator } from './generators/gridPattern.js';
 
 export * from './generators/operations.js';
 export * from './generators/numberWall.js';
@@ -60,6 +61,7 @@ export * from './generators/formats.js';
 export * from './generators/calcLine.js';
 export * from './generators/abacus.js';
 export * from './generators/discoveryPacket.js';
+export * from './generators/gridPattern.js';
 export * from './wordProblems/generator.js';
 export * from './wordProblems/templates.js';
 export * from './wordProblems/expression.js';
@@ -107,6 +109,7 @@ export function registerBuiltInGenerators(): void {
     calcLineGenerator,
     abacusGenerator,
     discoveryPacketGenerator,
+    gridPatternGenerator,
   ];
   for (const generator of all) {
     try {
@@ -156,6 +159,7 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'wordProblem',
   'abacus',
   'discoveryPacket',
+  'gridPattern',
 ];
 
 export function hasGenerator(kind: TaskKind): boolean {

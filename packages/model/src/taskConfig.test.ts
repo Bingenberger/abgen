@@ -41,4 +41,14 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Kästchenmuster behält Achse und Schwierigkeit', () => {
+    const config = {
+      range: { min: 0, max: 0 },
+      taskType: 'mirror',
+      axis: 'horizontal',
+      difficulty: 'hard',
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
 });

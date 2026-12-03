@@ -86,7 +86,12 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Stellenwerttafel',
       'Mehrsystemblöcke',
     ]);
-    expect(labels('Größen & Geometrie')).toEqual(['Uhr', 'Rechengeld', 'Geobrett']);
+    expect(labels('Größen & Geometrie')).toEqual([
+      'Uhr',
+      'Rechengeld',
+      'Geobrett',
+      'Kästchenmuster',
+    ]);
     expect(labels('Sprache & Rätsel')).toEqual([
       'Wortsuche',
       'Schüttelwort',

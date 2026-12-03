@@ -82,7 +82,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'baseTenBlocks',
     ],
   },
-  { label: 'Alltag & Geometrie', kinds: ['clock', 'money', 'geoboard'] },
+  { label: 'Alltag & Geometrie', kinds: ['clock', 'money', 'geoboard', 'gridPattern'] },
   {
     label: 'Sprache & Wissen',
     kinds: [

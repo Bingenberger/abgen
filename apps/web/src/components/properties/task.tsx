@@ -23,6 +23,7 @@ import type {
   NumberWallConfig,
   OperationsConfig,
   TaskItem,
+  TaskKind,
   Operation,
 } from '@abgen/model';
 import { TASK_KINDS } from '../../state/factories.js';
@@ -44,6 +45,9 @@ const OPERATIONS: { value: Operation; label: string }[] = [
   { value: 'mul', label: 'Mal' },
   { value: 'div', label: 'Geteilt' },
 ];
+
+/** Aufgabenarten ohne Zahlen: kein Zahlenraum, keine Null. */
+const NO_RANGE_KINDS = new Set<TaskKind>(['gridPattern']);
 
 const CROSSINGS = [
   { value: 'any', label: 'beliebig' },
@@ -96,38 +100,42 @@ export function TaskProperties({ item }: { item: TaskItem }) {
         onChange={(value) => setTaskMode(item.id, value === 'manual' ? 'manual' : 'generated')}
       />
 
-      <div className="grid-two">
-        <NumberField
-          label="Zahlenraum von"
-          step={1}
-          min={0}
-          max={100000}
-          value={(config.range as { min: number }).min}
-          onChange={(min) =>
-            setTaskConfig(item.id, {
-              range: { ...(config.range as { min: number; max: number }), min },
-            })
-          }
-        />
-        <NumberField
-          label="bis"
-          step={1}
-          min={1}
-          max={100000}
-          value={(config.range as { max: number }).max}
-          onChange={(max) =>
-            setTaskConfig(item.id, {
-              range: { ...(config.range as { min: number; max: number }), max },
-            })
-          }
-        />
-      </div>
+      {NO_RANGE_KINDS.has(item.kind) ? null : (
+        <>
+          <div className="grid-two">
+            <NumberField
+              label="Zahlenraum von"
+              step={1}
+              min={0}
+              max={100000}
+              value={(config.range as { min: number }).min}
+              onChange={(min) =>
+                setTaskConfig(item.id, {
+                  range: { ...(config.range as { min: number; max: number }), min },
+                })
+              }
+            />
+            <NumberField
+              label="bis"
+              step={1}
+              min={1}
+              max={100000}
+              value={(config.range as { max: number }).max}
+              onChange={(max) =>
+                setTaskConfig(item.id, {
+                  range: { ...(config.range as { min: number; max: number }), max },
+                })
+              }
+            />
+          </div>
 
-      <Checkbox
-        label="Null erlaubt"
-        checked={config.allowZero === true}
-        onChange={(allowZero) => setTaskConfig(item.id, { allowZero })}
-      />
+          <Checkbox
+            label="Null erlaubt"
+            checked={config.allowZero === true}
+            onChange={(allowZero) => setTaskConfig(item.id, { allowZero })}
+          />
+        </>
+      )}
 
       {item.kind === 'operations' ? <OperationsFields item={item} /> : null}
       {item.kind === 'numberWall' ? <NumberWallFields item={item} /> : null}
@@ -917,6 +925,44 @@ function Phase6Fields({ item }: { item: TaskItem }) {
             max={3}
             value={number('writingLines', 2)}
             onChange={(writingLines) => set({ writingLines })}
+          />
+        </>
+      );
+
+    case 'gridPattern':
+      return (
+        <>
+          <Select
+            label="Aufgabe"
+            value={config.taskType === 'ornament' ? 'ornament' : 'mirror'}
+            options={[
+              { value: 'mirror', label: 'Spiegeln' },
+              { value: 'ornament', label: 'Bandornament fortsetzen' },
+            ]}
+            onChange={(value) => set({ taskType: value === 'ornament' ? 'ornament' : 'mirror' })}
+          />
+          {config.taskType === 'ornament' ? null : (
+            <Select
+              label="Spiegelachse"
+              value={config.axis === 'horizontal' ? 'horizontal' : 'vertical'}
+              options={[
+                { value: 'vertical', label: 'senkrecht' },
+                { value: 'horizontal', label: 'waagerecht' },
+              ]}
+              onChange={(value) =>
+                set({ axis: value === 'horizontal' ? 'horizontal' : 'vertical' })
+              }
+            />
+          )}
+          <Select
+            label="Schwierigkeit"
+            value={(config.difficulty as string) ?? 'medium'}
+            options={[
+              { value: 'easy', label: 'leicht' },
+              { value: 'medium', label: 'mittel' },
+              { value: 'hard', label: 'schwer' },
+            ]}
+            onChange={(value) => set({ difficulty: value ?? 'medium' })}
           />
         </>
       );

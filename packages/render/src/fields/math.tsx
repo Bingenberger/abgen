@@ -12,6 +12,7 @@ import { WordProblemField } from './wordProblem.js';
 import { CalcLineField } from './calcLine.js';
 import { AbacusField } from './abacus.js';
 import { DiscoveryPacketField } from './discoveryPacket.js';
+import { GridPatternField } from './gridPattern.js';
 /**
  * Mathematikfelder aus Phase 6.1: Punktefelder, Hundertertafel, Zahlenstrahl,
  * Uhr, Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle, schriftliche und
@@ -704,6 +705,7 @@ export const MATH_FIELDS: Partial<Record<TaskItem['kind'], (props: FieldProps) =
   calcLine: CalcLineField,
   abacus: AbacusField,
   discoveryPacket: DiscoveryPacketField,
+  gridPattern: GridPatternField,
   clock: ClockField,
   numberTriangle: NumberTriangleField,
   arrowChain: ChainField,

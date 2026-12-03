@@ -39,6 +39,30 @@ export interface ExerciseContext {
 
 /** Höchstens so viele Schüttelwörter auf einmal: jedes wird eine eigene Wolke. */
 export const MAX_SCRAMBLE = 8;
+/** Mehr Silbenkärtchen passen nicht ins Feld. */
+export const MAX_SYLLABLE_WORDS = 8;
+/** Mehr Bilder holen, als ins Feld passen, füllte nur das Bildlager. */
+export const MAX_PICTURE_WORDS = 12;
+
+const syllableForm = (entry: WordEntry) => entry.syllables ?? syllables(entry.word).join('=');
+
+/** Welche der ausgewählten Wörter eine Übung nimmt (vor dem Holen von Bildern). */
+export function exerciseWords(id: ExerciseId, entries: readonly WordEntry[]): WordEntry[] {
+  switch (id) {
+    case 'scramble':
+      return entries.slice(0, MAX_SCRAMBLE);
+    case 'syllablePuzzle':
+      // Einsilbige Wörter lassen sich nicht zerlegen.
+      return entries
+        .filter((entry) => syllableForm(entry).includes('='))
+        .slice(0, MAX_SYLLABLE_WORDS);
+    case 'pictureWrite':
+    case 'wordPictureMatch':
+      return entries.slice(0, MAX_PICTURE_WORDS);
+    default:
+      return [...entries];
+  }
+}
 
 export function exerciseOptions(): ExerciseOption[] {
   return [
@@ -64,7 +88,8 @@ export function exerciseInsert(
   entries: readonly WordEntry[],
   context: ExerciseContext,
 ): ExerciseInsert[] {
-  const words = entries.map((entry) => entry.word);
+  const chosen = exerciseWords(id, entries);
+  const words = chosen.map((entry) => entry.word);
   switch (id) {
     case 'wordSearch': {
       // Das längste Wort muss in eine Zeile passen (Vorgabe 10 × 10, höchstens 30).
@@ -72,9 +97,7 @@ export function exerciseInsert(
       return [{ type: 'wordSearch', options: { patch: { words, cols: size, rows: size } } }];
     }
     case 'scramble':
-      return words
-        .slice(0, MAX_SCRAMBLE)
-        .map((text) => ({ type: 'letterCloud', options: { patch: { text } } }));
+      return words.map((text) => ({ type: 'letterCloud', options: { patch: { text } } }));
     case 'crossword':
       return [task('crossword', { entries: words.map((word) => ({ word, clue: '' })) })];
     case 'gapWords': {
@@ -98,7 +121,7 @@ export function exerciseInsert(
     case 'syllablePuzzle':
       return [
         task('syllablePuzzle', {
-          words: entries.map((entry) => entry.syllables ?? syllables(entry.word).join('=')),
+          words: chosen.map(syllableForm),
         }),
       ];
   }

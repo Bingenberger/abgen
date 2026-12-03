@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exerciseInsert, exerciseOptions } from './exercises.js';
+import { exerciseInsert, exerciseOptions, exerciseWords } from './exercises.js';
 
 const words = [
   { word: 'Biene', syllables: 'Bie=ne' },
@@ -86,10 +86,21 @@ describe('Übung aus der Auswahl', () => {
   });
 
   it('Silbenrätsel: Silben aus der Liste, sonst aus dem Silbenmodul', () => {
-    const [entry] = exerciseInsert('syllablePuzzle', words, {});
+    const [entry] = exerciseInsert('syllablePuzzle', [...words, { word: 'Schule' }], {});
     const config = entry!.options.taskConfig as { words: string[] };
-    expect(config.words[0]).toBe('Bie=ne');
-    expect(config.words[2]).toBe('Ta=sche');
-    expect(config.words[1]).toBe('Brief');
+    expect(config.words).toEqual(['Bie=ne', 'Ta=sche', 'Schu=le']);
+  });
+
+  it('Silbenrätsel: ohne einsilbige Wörter, höchstens acht', () => {
+    const [entry] = exerciseInsert('syllablePuzzle', [{ word: 'ab' }, ...words], {});
+    expect((entry!.options.taskConfig as { words: string[] }).words).toEqual(['Bie=ne', 'Ta=sche']);
+    const many = Array.from({ length: 30 }, (_, i) => ({ word: `Ta${i}`, syllables: `Ta=${i}` }));
+    expect(exerciseWords('syllablePuzzle', many)).toHaveLength(8);
+  });
+
+  it('Bildformate holen höchstens zwölf Bilder', () => {
+    const many = Array.from({ length: 100 }, (_, i) => ({ word: `W${i}` }));
+    expect(exerciseWords('pictureWrite', many)).toHaveLength(12);
+    expect(exerciseWords('wordSearch', many)).toHaveLength(100);
   });
 });

@@ -74,6 +74,8 @@ test.describe('8.2 Neue Formate', () => {
   });
 
   test('legt die neuen Formate an', async ({ page }) => {
+    // Neun Felder nacheinander über das Federmäppchen: auf dem iPad länger als 30 s.
+    test.slow();
     const kinds = [
       'placeValueTable',
       'money',

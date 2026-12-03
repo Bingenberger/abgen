@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { WordEntry } from '@abgen/text';
 import { addAssets, insertItem } from '../../state/actions.js';
-import { exerciseInsert, exerciseOptions, type ExerciseId } from './exercises.js';
+import { exerciseInsert, exerciseOptions, exerciseWords, type ExerciseId } from './exercises.js';
 import { PicturePanel } from './PicturePanel.js';
 import { pictureAssets } from './pictures.js';
 import { WordListDialog } from './WordListDialog.js';
@@ -24,13 +24,13 @@ export function WordListWorkshop({ open, onClose }: { open: boolean; onClose(): 
     setBusy(true);
     setNotice('');
     try {
-      let entries = selected;
+      let entries = exerciseWords(id, selected);
       const pictures: Record<string, string> = {};
       if (option.needsPictures) {
-        const assets = await pictureAssets(selected.map((entry) => entry.word));
+        const assets = await pictureAssets(entries.map((entry) => entry.word));
         for (const [word, asset] of Object.entries(assets)) pictures[word] = asset.id;
         addAssets(Object.values(assets));
-        entries = selected.filter((entry) => pictures[entry.word]);
+        entries = entries.filter((entry) => pictures[entry.word]);
         if (!entries.length) {
           setNotice('Zu keinem ausgewählten Wort gibt es ein Bild.');
           return;

@@ -173,6 +173,8 @@ test.describe('Wortlisten-Werkstatt', () => {
     await expect(dialog).toBeHidden();
     await expect(page.locator('.item-task .ab-gap-word')).toHaveCount(2);
     await expect(page.locator('.item-task [data-slot="w0.p0"]')).toHaveText('D');
+    // Im Editor ist die Lösung sichtbar: die Lücke ist „ie“.
+    await expect(page.locator('.item-task [data-slot="w0.p1"]')).toHaveText('ie');
   });
 
   test('Übung erstellen: Wort und Bild verbinden holt die Bilder und lässt Wörter ohne Bild weg', async ({

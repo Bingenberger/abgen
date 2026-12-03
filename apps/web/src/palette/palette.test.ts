@@ -73,6 +73,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Operatorfeld',
       'Rechenrad',
       'Mal-Tabelle mit Summen',
+      'Entdeckerpäckchen',
     ]);
     expect(labels('Zahlen & Mengen')).toEqual([
       'Zehnerfeld',

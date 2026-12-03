@@ -305,6 +305,7 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'operatorWheel',
       'calcWheel',
       'multiplicationGrid',
+      'discoveryPacket',
     ],
   ],
   [

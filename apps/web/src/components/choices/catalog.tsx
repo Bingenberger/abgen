@@ -65,6 +65,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'operatorWheel',
       'calcWheel',
       'multiplicationGrid',
+      'discoveryPacket',
     ],
   },
   {

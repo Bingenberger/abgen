@@ -45,7 +45,7 @@ test('ändert die Aufgabenart über den Katalog mit Vorschauen', async ({ page }
   );
   await page.getByRole('button', { name: 'Aufgabenart ändern' }).click();
   const change = page.getByRole('dialog', { name: 'Aufgabenart ändern', exact: true });
-  await expect(change.locator('.catalog-tile')).toHaveCount(34);
+  await expect(change.locator('.catalog-tile')).toHaveCount(35);
   await change.getByRole('button', { name: 'Uhr', exact: true }).click();
   await expect(page.locator('.item-task')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Aufgabenart ändern' })).toContainText('Uhr');

@@ -20,3 +20,16 @@ test.describe('Rechenrahmen', () => {
     ).toHaveCount(10);
   });
 });
+
+test.describe('Entdeckerpäckchen', () => {
+  test('drei Päckchen nebeneinander, Musterbruch schaltbar', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertExercise(page, 'discoveryPacket');
+    await expect(field(page).locator('.ab-packet-unit')).toHaveCount(3);
+    await expect(field(page).locator('.ab-packet-task')).toHaveCount(15);
+    await expect(field(page).locator('.ab-packet-break')).toHaveCount(0);
+    await properties(page).getByLabel('Musterbruch (eine Aufgabe passt nicht)').check();
+    // Im Editor ist die Lösung sichtbar: je Päckchen ein eingekreister Bruch.
+    await expect(field(page).locator('.ab-packet-break')).toHaveCount(3);
+  });
+});

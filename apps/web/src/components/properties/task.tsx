@@ -893,6 +893,34 @@ function Phase6Fields({ item }: { item: TaskItem }) {
       );
     }
 
+    case 'discoveryPacket':
+      return (
+        <>
+          <Select
+            label="Rechenart"
+            value={config.operation === 'sub' ? 'sub' : 'add'}
+            options={[
+              { value: 'add', label: 'Plus' },
+              { value: 'sub', label: 'Minus' },
+            ]}
+            onChange={(value) => set({ operation: value === 'sub' ? 'sub' : 'add' })}
+          />
+          <Checkbox
+            label="Musterbruch (eine Aufgabe passt nicht)"
+            checked={config.breakPattern === true}
+            onChange={(breakPattern) => set({ breakPattern })}
+          />
+          <NumberField
+            label="Schreiblinien „Was fällt dir auf?“"
+            step={1}
+            min={0}
+            max={3}
+            value={number('writingLines', 2)}
+            onChange={(writingLines) => set({ writingLines })}
+          />
+        </>
+      );
+
     case 'calcLine': {
       // Angezeigt wird, was der Generator tatsächlich nimmt; jede Änderung
       // läuft durch normalizeCalcLineConfig, damit nie Unpassendes stehen bleibt.

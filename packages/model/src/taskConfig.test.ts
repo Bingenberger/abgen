@@ -30,4 +30,15 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     const config = { range: { min: 0, max: 100 }, taskType: 'draw', size: 100 };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Entdeckerpäckchen behält Rechenart, Musterbruch und Schreiblinien', () => {
+    const config = {
+      range: { min: 0, max: 20 },
+      taskType: 'fill',
+      operation: 'sub',
+      breakPattern: true,
+      writingLines: 3,
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
 });

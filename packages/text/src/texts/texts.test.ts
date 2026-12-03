@@ -166,3 +166,22 @@ describe('checkCoverage', () => {
     expect(problems.some((p) => p.includes('Brief'))).toBe(true);
   });
 });
+
+describe('mitgelieferte Bibliothek', () => {
+  it('erfüllt die Mindestabdeckung der Spec', () => {
+    expect(checkCoverage(libraryTexts())).toEqual([]);
+  });
+
+  it('hat 180 Texte, je Thema und Klasse drei', () => {
+    const texts = libraryTexts();
+    expect(texts).toHaveLength(180);
+    for (const topic of TOPICS) {
+      for (const grade of [1, 2, 3, 4]) {
+        expect(
+          texts.filter((t) => t.topic === topic.id && t.grade === grade),
+          `${topic.id} Klasse ${grade}`,
+        ).toHaveLength(3);
+      }
+    }
+  });
+});

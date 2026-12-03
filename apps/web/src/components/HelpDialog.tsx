@@ -77,6 +77,16 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                 </dd>
               </div>
               <div>
+                <dt>Texte</dt>
+                <dd>
+                  Üben → Fertiges → Texte: 180 Lese- und Übungstexte für Klasse 1–4, filterbar nach
+                  Thema, Klasse, Länge, Textsorte und Grammatik-Schwerpunkt (z. B. Präteritum oder
+                  wörtliche Rede). Die meisten gibt es kurz, mittel und lang. „Als Lesetext“ setzt
+                  den Text aufs Blatt, „Als Abschreibtext“ dazu Schreiblinien in der Lineatur der
+                  Klasse.
+                </dd>
+              </div>
+              <div>
                 <dt>Karte am Feld</dt>
                 <dd>
                   Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“ mit

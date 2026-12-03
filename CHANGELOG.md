@@ -5,6 +5,22 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Textbibliothek
+
+- **Texte** (Üben → Fertiges, ersetzt die Bibliothek): 180 neu geschriebene Texte für Klasse 1–4
+  in 15 Themen (Familie bis Medien & Technik), sieben Textsorten (Erzählung, Sachtext,
+  Brief/Nachricht, Tagebuch, Anleitung, Gedicht, Rätsel) und zwölf Grammatik-Schwerpunkten
+  (Nomen, Verben, Adjektive, Pronomen, Präsens, Präteritum, Perfekt, Futur, wörtliche Rede,
+  Satzarten, zusammengesetzte Nomen, Satzglieder).
+- **Filter** nach Thema, Klasse, Länge, Textsorte, Schwerpunkt und enthaltenem Wort.
+- **Fassungen:** die meisten Texte kurz, mittel und lang (dieselbe Geschichte, mehr oder weniger
+  ausführlich); in der Vorschau umschaltbar, mit Wortzahl.
+- **Als Lesetext** (Textfeld, Titel fett) oder **als Abschreibtext** (Text und darunter
+  Schreiblinien in der Lineatur der Klasse, so viele Zeilen wie nötig und wie auf die Seite
+  passen). Rätsellösungen werden nicht mit eingefügt.
+- **Entfallen:** die Bilder der Bibliothek (die Bildsuche ist umfassender); bereits eingefügte
+  Bilder bleiben im Dokument.
+
 ### Wortlisten-Werkstatt
 
 - **Wortlisten** (Üben → Fertiges, ersetzt das Wörterbuch der Bibliothek): Grundwortschatz von

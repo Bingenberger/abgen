@@ -8,7 +8,8 @@ import type { ToolType } from '../../state/factories.js';
  * Wörter (keine Verknüpfung); danach lassen sie sich in ihren Einstellungen ändern.
  */
 
-export type ExerciseId = 'wordSearch' | 'scramble' | 'crossword' | 'syllablePuzzle';
+export type ExerciseId =
+  'wordSearch' | 'scramble' | 'crossword' | 'syllablePuzzle' | 'gapWords' | 'abcOrder';
 
 export interface ExerciseOption {
   id: ExerciseId;
@@ -38,6 +39,8 @@ export function exerciseOptions(): ExerciseOption[] {
     { id: 'scramble', label: 'Schüttelwörter', needsPictures: false },
     { id: 'crossword', label: 'Kreuzworträtsel', needsPictures: false },
     { id: 'syllablePuzzle', label: 'Silbenrätsel', needsPictures: false },
+    { id: 'gapWords', label: 'Lückenwörter', needsPictures: false },
+    { id: 'abcOrder', label: 'ABC-Ordnen', needsPictures: false },
   ];
 }
 
@@ -50,7 +53,7 @@ const task = (taskKind: TaskKind, taskConfig: Record<string, unknown>): Exercise
 export function exerciseInsert(
   id: ExerciseId,
   entries: readonly WordEntry[],
-  _context: ExerciseContext,
+  context: ExerciseContext,
 ): ExerciseInsert[] {
   const words = entries.map((entry) => entry.word);
   switch (id) {
@@ -65,6 +68,17 @@ export function exerciseInsert(
         .map((text) => ({ type: 'letterCloud', options: { patch: { text } } }));
     case 'crossword':
       return [task('crossword', { entries: words.map((word) => ({ word, clue: '' })) })];
+    case 'gapWords': {
+      const letters = context.containsAll?.trim();
+      return [
+        task('gapWords', {
+          words,
+          ...(letters ? { gaps: 'letters', letters } : { gaps: 'vowels' }),
+        }),
+      ];
+    }
+    case 'abcOrder':
+      return [task('abcOrder', { words })];
     case 'syllablePuzzle':
       return [
         task('syllablePuzzle', {

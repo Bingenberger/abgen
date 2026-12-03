@@ -79,6 +79,8 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'readColor', label: 'Lesemalblatt' },
   { kind: 'syllableCarpet', label: 'Silbenteppich' },
   { kind: 'sentencePuzzle', label: 'Satzpuzzle' },
+  { kind: 'gapWords', label: 'Lückenwörter' },
+  { kind: 'abcOrder', label: 'ABC-Ordnen' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -174,6 +176,10 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       };
     case 'sentencePuzzle':
       return { range: { min: 0, max: 0 }, taskType: 'order', texts: [] };
+    case 'gapWords':
+      return { range: { min: 0, max: 0 }, taskType: 'fill', words: [], gaps: 'vowels' };
+    case 'abcOrder':
+      return { range: { min: 0, max: 0 }, taskType: 'order', words: [] };
     case 'gridPattern':
       return {
         range: { min: 0, max: 0 },
@@ -307,6 +313,10 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 170, height: 48 };
     case 'sentencePuzzle':
       return { width: 170, height: 66 };
+    case 'gapWords':
+      return { width: 170, height: 56 };
+    case 'abcOrder':
+      return { width: 170, height: 50 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':

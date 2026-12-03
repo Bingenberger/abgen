@@ -15,6 +15,7 @@ import { DiscoveryPacketField } from './discoveryPacket.js';
 import { GridPatternField } from './gridPattern.js';
 import { ReadColorField } from './readColor.js';
 import { SentencePuzzleField, SyllableCarpetField } from './language.js';
+import { AbcOrderField, GapWordsField } from './wordExercises.js';
 /**
  * Mathematikfelder aus Phase 6.1: Punktefelder, Hundertertafel, Zahlenstrahl,
  * Uhr, Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle, schriftliche und
@@ -711,6 +712,8 @@ export const MATH_FIELDS: Partial<Record<TaskItem['kind'], (props: FieldProps) =
   readColor: ReadColorField,
   syllableCarpet: SyllableCarpetField,
   sentencePuzzle: SentencePuzzleField,
+  gapWords: GapWordsField,
+  abcOrder: AbcOrderField,
   clock: ClockField,
   numberTriangle: NumberTriangleField,
   arrowChain: ChainField,

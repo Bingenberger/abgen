@@ -95,6 +95,8 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'readColor',
       'syllableCarpet',
       'sentencePuzzle',
+      'gapWords',
+      'abcOrder',
     ],
   },
 ];

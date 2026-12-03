@@ -164,4 +164,14 @@ test.describe('Wortlisten-Werkstatt', () => {
     await dialog.getByLabel('Übung erstellen').selectOption({ label: 'Schüttelwörter' });
     await expect(page.locator('.item-letterCloud')).toHaveCount(3);
   });
+
+  test('Übung erstellen: Lückenwörter mit den Buchstaben aus dem Filter', async ({ page }) => {
+    const dialog = await openWorkshop(page);
+    await dialog.getByLabel('Enthält alle von').fill('ie');
+    for (const word of ['Dieb', 'Brief']) await hit(dialog, word).check();
+    await dialog.getByLabel('Übung erstellen').selectOption({ label: 'Lückenwörter' });
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('.item-task .ab-gap-word')).toHaveCount(2);
+    await expect(page.locator('.item-task [data-slot="w0.p0"]')).toHaveText('D');
+  });
 });

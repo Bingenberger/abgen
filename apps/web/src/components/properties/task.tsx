@@ -52,6 +52,8 @@ const NO_RANGE_KINDS = new Set<TaskKind>([
   'readColor',
   'syllableCarpet',
   'sentencePuzzle',
+  'gapWords',
+  'abcOrder',
 ]);
 
 const CROSSINGS = [
@@ -1054,6 +1056,49 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </label>
       );
 
+    case 'gapWords':
+      return (
+        <>
+          <WordLines
+            item={item}
+            words={config.words}
+            label="Wörter (eines je Zeile, leer: Beispielwörter)"
+            set={set}
+          />
+          <label className="field">
+            <span>Lücken</span>
+            <select
+              value={(config.gaps as string) ?? 'vowels'}
+              onChange={(event) => set({ gaps: event.target.value })}
+            >
+              <option value="vowels">Vokale (au, ei, eu, ie als eine Lücke)</option>
+              <option value="letters">bestimmte Buchstaben</option>
+              <option value="random">ein Buchstabe, zufällig</option>
+            </select>
+          </label>
+          {config.gaps === 'letters' ? (
+            <label className="field">
+              <span>Fehlende Buchstaben (z. B. ie oder sch ck)</span>
+              <input
+                key={item.id + String(config.letters ?? '')}
+                defaultValue={(config.letters as string) ?? ''}
+                onBlur={(event) => set({ letters: event.target.value.trim() })}
+              />
+            </label>
+          ) : null}
+        </>
+      );
+
+    case 'abcOrder':
+      return (
+        <WordLines
+          item={item}
+          words={config.words}
+          label="Wörter (eines je Zeile, leer: Beispielwörter)"
+          set={set}
+        />
+      );
+
     case 'calcLine': {
       // Angezeigt wird, was der Generator tatsächlich nimmt; jede Änderung
       // läuft durch normalizeCalcLineConfig, damit nie Unpassendes stehen bleibt.
@@ -1670,3 +1715,37 @@ const CALC_LINE_STRATEGY_LABEL: Record<CalcLineStrategy, string> = {
   compensate: 'Hilfsaufgabe',
   complement: 'Ergänzen',
 };
+
+/** Wörter einer Wortübung, eines je Zeile. */
+function WordLines({
+  item,
+  words,
+  label,
+  set,
+}: {
+  item: { id: string };
+  words: unknown;
+  label: string;
+  set(patch: Record<string, unknown>): void;
+}) {
+  const list = Array.isArray(words) ? (words as string[]) : [];
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <textarea
+        key={item.id + JSON.stringify(list)}
+        aria-label="Wörter"
+        rows={5}
+        defaultValue={list.join('\n')}
+        onBlur={(event) =>
+          set({
+            words: event.target.value
+              .split('\n')
+              .map((word) => word.trim())
+              .filter((word) => word.length > 0),
+          })
+        }
+      />
+    </label>
+  );
+}

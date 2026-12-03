@@ -348,6 +348,8 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'readColor',
       'syllableCarpet',
       'sentencePuzzle',
+      'gapWords',
+      'abcOrder',
     ],
   ],
   [

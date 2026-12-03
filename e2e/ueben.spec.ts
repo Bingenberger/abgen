@@ -120,6 +120,8 @@ const KINDS = [
   'readColor',
   'syllableCarpet',
   'sentencePuzzle',
+  'gapWords',
+  'abcOrder',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

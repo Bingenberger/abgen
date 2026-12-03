@@ -50,6 +50,28 @@ describe('Übung aus der Auswahl', () => {
     ]);
   });
 
+  it('Lückenwörter: Filter „Enthält alle von“ gibt die Lücken vor, sonst Vokale', () => {
+    expect(exerciseInsert('gapWords', words, { containsAll: 'ie' })).toEqual([
+      {
+        type: 'task',
+        options: {
+          taskKind: 'gapWords',
+          taskConfig: { words: ['Biene', 'Brief', 'Tasche'], gaps: 'letters', letters: 'ie' },
+        },
+      },
+    ]);
+    const [plain] = exerciseInsert('gapWords', words, {});
+    expect(plain!.options.taskConfig).toMatchObject({ gaps: 'vowels' });
+  });
+
+  it('ABC-Ordnen: die Wörter', () => {
+    const [entry] = exerciseInsert('abcOrder', words, {});
+    expect(entry!.options).toEqual({
+      taskKind: 'abcOrder',
+      taskConfig: { words: ['Biene', 'Brief', 'Tasche'] },
+    });
+  });
+
   it('Silbenrätsel: Silben aus der Liste, sonst aus dem Silbenmodul', () => {
     const [entry] = exerciseInsert('syllablePuzzle', words, {});
     const config = entry!.options.taskConfig as { words: string[] };

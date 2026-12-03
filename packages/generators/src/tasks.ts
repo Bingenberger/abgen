@@ -51,6 +51,7 @@ import { discoveryPacketGenerator } from './generators/discoveryPacket.js';
 import { gridPatternGenerator } from './generators/gridPattern.js';
 import { readColorGenerator } from './generators/readColor.js';
 import { sentencePuzzleGenerator, syllableCarpetGenerator } from './generators/language.js';
+import { abcOrderGenerator, gapWordsGenerator } from './generators/wordExercises.js';
 
 export * from './generators/operations.js';
 export * from './generators/numberWall.js';
@@ -66,6 +67,7 @@ export * from './generators/discoveryPacket.js';
 export * from './generators/gridPattern.js';
 export * from './generators/readColor.js';
 export * from './generators/language.js';
+export * from './generators/wordExercises.js';
 export * from './wordProblems/generator.js';
 export * from './wordProblems/templates.js';
 export * from './wordProblems/expression.js';
@@ -117,6 +119,8 @@ export function registerBuiltInGenerators(): void {
     readColorGenerator,
     syllableCarpetGenerator,
     sentencePuzzleGenerator,
+    gapWordsGenerator,
+    abcOrderGenerator,
   ];
   for (const generator of all) {
     try {
@@ -170,6 +174,8 @@ export const AVAILABLE_KINDS: TaskKind[] = [
   'readColor',
   'syllableCarpet',
   'sentencePuzzle',
+  'gapWords',
+  'abcOrder',
 ];
 
 export function hasGenerator(kind: TaskKind): boolean {

@@ -101,6 +101,8 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Lesemalblatt',
       'Silbenteppich',
       'Satzpuzzle',
+      'Lückenwörter',
+      'ABC-Ordnen',
     ]);
     expect(labels('Lösen & Prüfen')).toEqual([
       'Richtig/Falsch',

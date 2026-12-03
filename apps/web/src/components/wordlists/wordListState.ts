@@ -8,10 +8,13 @@ import type { FoundImage, ImageSource } from '../../api/assets.js';
  * Wer den Dialog schließt und wieder öffnet, findet Liste, Filter und Auswahl wieder.
  */
 
-/** Bild zu einem Wort: Treffer einer Sammlung, nach der Übernahme mit Asset. */
+/**
+ * Bild zu einem Wort: Treffer einer Sammlung (noch nicht übernommen) und/oder das Asset im
+ * Bildlager. Nach der ersten Übernahme ist `asset` gesetzt, damit nichts doppelt kommt.
+ */
 export interface PictureChoice {
   source: ImageSource;
-  image: FoundImage;
+  image?: FoundImage;
   asset?: Asset;
 }
 

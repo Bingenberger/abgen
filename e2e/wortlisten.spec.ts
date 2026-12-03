@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { clickPaletteTile, signInWithDocument } from './helpers.js';
+import { clickPaletteTile, signInWithDocument, TEST_PNG, uploadTestImage } from './helpers.js';
 
 /** Wortlisten-Werkstatt (Dezember 2026). */
 
@@ -77,5 +77,72 @@ test.describe('Wortlisten-Werkstatt', () => {
     await expect(dialog.getByText('696 Treffer')).toBeVisible();
     await dialog.getByRole('checkbox', { name: 'Klasse 1/2' }).check();
     await expect(dialog.getByText('299 Treffer')).toBeVisible();
+  });
+
+  test('Bilder holen: je Wort ein Treffer, „kein Bild“, einzeln und alle aufs Blatt', async ({
+    page,
+  }) => {
+    const asset = await uploadTestImage(page, 'Dieb');
+    const asked: string[][] = [];
+    await page.route('**/api/images/first', async (route) => {
+      const { words } = route.request().postDataJSON() as { words: string[] };
+      asked.push(words);
+      await route.fulfill({
+        json: {
+          items: words.map((word) =>
+            word === 'Brief'
+              ? { word, source: null, image: null }
+              : {
+                  word,
+                  source: 'bildwort',
+                  image: {
+                    id: word,
+                    title: word,
+                    thumb: `https://symbole.urff.app/files/${word}.png`,
+                    full: `https://symbole.urff.app/files/${word}.svg`,
+                  },
+                },
+          ),
+        },
+      });
+    });
+    await page.route('**/api/images/preview?*', (route) =>
+      route.fulfill({ body: TEST_PNG, contentType: 'image/png' }),
+    );
+    let imports = 0;
+    await page.route('**/api/images/import', async (route) => {
+      imports += 1;
+      await route.fulfill({ status: 201, json: { asset } });
+    });
+
+    const dialog = await openWorkshop(page);
+    await dialog.getByLabel('Enthält alle von').fill('ie');
+    for (const word of ['Dieb', 'Brief', 'Ziege']) await hit(dialog, word).check();
+    await dialog.getByRole('button', { name: 'Bilder holen' }).click();
+
+    const pictures = dialog.getByRole('region', { name: 'Bilder zur Auswahl' });
+    await expect(pictures.getByText('2 von 3 Wörtern mit Bild')).toBeVisible();
+    await expect(pictures.getByRole('img', { name: 'Dieb' })).toHaveAttribute(
+      'src',
+      /^\/api\/images\/preview\?/,
+    );
+    await expect(pictures.getByText('kein Bild')).toBeVisible();
+    expect(asked).toEqual([['Dieb', 'Brief', 'Ziege']]);
+
+    await pictures.getByRole('button', { name: 'Dieb aufs Blatt' }).click();
+    await expect(pictures.getByText('Ein Bild ist auf dem Blatt.')).toBeVisible();
+    await pictures.getByRole('button', { name: 'Alle aufs Blatt' }).click();
+    await expect(pictures.getByText('2 Bilder sind auf dem Blatt.')).toBeVisible();
+    // „Dieb“ war schon übernommen: nur „Ziege“ wird neu geholt.
+    expect(imports).toBe(2);
+
+    // Zurück und wieder hin: gemerkte Treffer werden nicht neu gesucht.
+    await pictures.getByRole('button', { name: '← Zurück zu den Wörtern' }).click();
+    await dialog.getByRole('button', { name: 'Bilder holen' }).click();
+    await expect(pictures.getByText('2 von 3 Wörtern mit Bild')).toBeVisible();
+    expect(asked).toHaveLength(1);
+
+    await dialog.getByRole('button', { name: 'Schließen' }).click();
+    await expect(page.locator('.item-image')).toHaveCount(3);
   });
 });

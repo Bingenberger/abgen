@@ -17,6 +17,8 @@ export interface WordListDialogProps {
   onClose(): void;
   /** Platz für die Knöpfe unter der Auswahl (Bilder, Übungen). */
   actions?: (selected: WordEntry[]) => ReactNode;
+  /** Ersetzt Filter und Trefferliste (z. B. die Bilder zur Auswahl). */
+  panel?: ReactNode;
 }
 
 /** Zahl aus einem Eingabefeld; leer = kein Filter. */
@@ -129,7 +131,7 @@ function TagFilter({ tags }: { tags: WordListTag[] }) {
   );
 }
 
-export function WordListDialog({ open, onClose, actions }: WordListDialogProps) {
+export function WordListDialog({ open, onClose, actions, panel }: WordListDialogProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const [infos, setInfos] = useState<WordListInfo[]>([]);
   const [own, setOwn] = useState<Record<string, string[]>>({});
@@ -320,72 +322,74 @@ export function WordListDialog({ open, onClose, actions }: WordListDialogProps) 
 
       {problem ? <p className="hint wordlist-problem">{problem}</p> : null}
 
-      <div className="wordlist-body">
-        <aside className="wordlist-filters" aria-label="Filter">
-          <TextFilter label="Enthält alle von" field="containsAll" placeholder="z. B. ie" />
-          <TextFilter label="Enthält eines von" field="containsAny" placeholder="z. B. ei au" />
-          <TextFilter label="Enthält nicht" field="containsNone" />
-          <TextFilter
-            label="Nur aus diesen Buchstaben"
-            field="onlyLetters"
-            placeholder="z. B. m a l i sch"
-          />
-          <div className="grid-two">
-            <TextFilter label="Beginnt mit" field="startsWith" />
-            <TextFilter label="Endet auf" field="endsWith" />
-          </div>
-          <RangeFilter label="Silben" min="syllablesMin" max="syllablesMax" />
-          <RangeFilter label="Buchstaben" min="lengthMin" max="lengthMax" />
-          <label className="field">
-            <span>Großschreibung (Nomen)</span>
-            <select
-              aria-label="Großschreibung"
-              value={filter.nouns ?? ''}
-              onChange={(event) =>
-                useWordListStore.getState().setFilter({
-                  nouns: (event.target.value || undefined) as WordListFilter['nouns'],
-                })
-              }
-            >
-              <option value="">alle Wörter</option>
-              <option value="only">nur Nomen</option>
-              <option value="none">keine Nomen</option>
-            </select>
-          </label>
-          <TagFilter tags={info?.tags ?? []} />
-          <button type="button" onClick={resetFilter}>
-            Filter zurücksetzen
-          </button>
-        </aside>
+      {panel ?? (
+        <div className="wordlist-body">
+          <aside className="wordlist-filters" aria-label="Filter">
+            <TextFilter label="Enthält alle von" field="containsAll" placeholder="z. B. ie" />
+            <TextFilter label="Enthält eines von" field="containsAny" placeholder="z. B. ei au" />
+            <TextFilter label="Enthält nicht" field="containsNone" />
+            <TextFilter
+              label="Nur aus diesen Buchstaben"
+              field="onlyLetters"
+              placeholder="z. B. m a l i sch"
+            />
+            <div className="grid-two">
+              <TextFilter label="Beginnt mit" field="startsWith" />
+              <TextFilter label="Endet auf" field="endsWith" />
+            </div>
+            <RangeFilter label="Silben" min="syllablesMin" max="syllablesMax" />
+            <RangeFilter label="Buchstaben" min="lengthMin" max="lengthMax" />
+            <label className="field">
+              <span>Großschreibung (Nomen)</span>
+              <select
+                aria-label="Großschreibung"
+                value={filter.nouns ?? ''}
+                onChange={(event) =>
+                  useWordListStore.getState().setFilter({
+                    nouns: (event.target.value || undefined) as WordListFilter['nouns'],
+                  })
+                }
+              >
+                <option value="">alle Wörter</option>
+                <option value="only">nur Nomen</option>
+                <option value="none">keine Nomen</option>
+              </select>
+            </label>
+            <TagFilter tags={info?.tags ?? []} />
+            <button type="button" onClick={resetFilter}>
+              Filter zurücksetzen
+            </button>
+          </aside>
 
-        <section className="wordlist-results" aria-label="Treffer">
-          <div className="wordlist-count">
-            <strong>{found.length} Treffer</strong>
-            <button type="button" onClick={() => selectAll(found.map((entry) => entry.word))}>
-              Alle
-            </button>
-            <button type="button" onClick={clear}>
-              Keine
-            </button>
-          </div>
-          <ul>
-            {found.map((entry) => (
-              <li key={entry.word}>
-                <label>
-                  <input
-                    type="checkbox"
-                    aria-label={entry.word}
-                    checked={selected.includes(entry.word)}
-                    onChange={() => toggle(entry.word)}
-                  />
-                  {entry.word}
-                </label>
-              </li>
-            ))}
-          </ul>
-          {found.length === 0 ? <p className="hint">Kein Wort passt zu diesen Filtern.</p> : null}
-        </section>
-      </div>
+          <section className="wordlist-results" aria-label="Treffer">
+            <div className="wordlist-count">
+              <strong>{found.length} Treffer</strong>
+              <button type="button" onClick={() => selectAll(found.map((entry) => entry.word))}>
+                Alle
+              </button>
+              <button type="button" onClick={clear}>
+                Keine
+              </button>
+            </div>
+            <ul>
+              {found.map((entry) => (
+                <li key={entry.word}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      aria-label={entry.word}
+                      checked={selected.includes(entry.word)}
+                      onChange={() => toggle(entry.word)}
+                    />
+                    {entry.word}
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {found.length === 0 ? <p className="hint">Kein Wort passt zu diesen Filtern.</p> : null}
+          </section>
+        </div>
+      )}
 
       <footer className="wordlist-footer">
         <div className="wordlist-selected" aria-label="Auswahl">

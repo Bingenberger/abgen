@@ -2071,3 +2071,65 @@ button.link {
   border: 1px solid var(--border);
   border-radius: 6px;
 }
+
+.wordlist-pictures {
+  padding: 0.75rem 1rem;
+  overflow: auto;
+}
+
+.wordlist-picture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wordlist-picture-grid li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wordlist-picture-grid figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.wordlist-picture-grid img,
+.wordlist-no-picture {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+}
+
+.wordlist-no-picture {
+  color: var(--muted, #6b7280);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+.wordlist-picture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.wordlist-picture-actions button {
+  flex: 1;
+  font-size: 0.8rem;
+}
+
+.wordlist-replace {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}

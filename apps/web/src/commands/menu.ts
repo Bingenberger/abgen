@@ -26,6 +26,7 @@ export const VISIBLE_ELSEWHERE: Readonly<Record<string, string>> = {
   'file.share': 'Kopfzeile (Teilen)',
   'file.close': 'Kopfzeile (Logo)',
   'insert.library': 'Federmäppchen (Üben)',
+  'insert.wordlists': 'Federmäppchen (Üben)',
   'edit.syllables': 'Kopfzeile (Prüfen)',
   'edit.undo': 'Kopfzeile',
   'edit.redo': 'Kopfzeile',

@@ -101,6 +101,10 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Lesemalblatt',
       'Silbenteppich',
       'Satzpuzzle',
+      'Lückenwörter',
+      'ABC-Ordnen',
+      'Wort zum Bild',
+      'Wort und Bild',
     ]);
     expect(labels('Lösen & Prüfen')).toEqual([
       'Richtig/Falsch',
@@ -111,7 +115,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Selbstkontrolle',
       'Nummer',
     ]);
-    expect(labels('Fertiges')).toEqual(['Bibliothek', 'Vorlage einfügen']);
+    expect(labels('Fertiges')).toEqual(['Wortlisten', 'Bibliothek', 'Vorlage einfügen']);
   });
 
   it('jede Aufgabenart steht genau einmal unter Üben, keine Sammelkachel „Aufgabe“', () => {

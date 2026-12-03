@@ -1,0 +1,4835 @@
+{
+ "id": "be",
+ "title": "Grundwortschatz Berlin",
+ "state": "Berlin",
+ "source": {
+  "publisher": "LISUM Berlin-Brandenburg / Senatsverwaltung für Bildung Berlin",
+  "title": "Planungshilfe mit aktualisiertem Berliner Grundwortschatz (gültig ab 1. 9. 2025)",
+  "url": "https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/faecher/sprachen/deutsch/Grundschule/aktualisierter_Berliner_Grundwortschatz_Planungshilfe_2025-1.pdf",
+  "retrieved": "2026-12-03"
+ },
+ "tags": [
+  {
+   "id": "haeufig",
+   "label": "Häufigkeitswort",
+   "group": "Liste"
+  },
+  {
+   "id": "k12",
+   "label": "Klasse 1/2",
+   "group": "Klassenstufe"
+  },
+  {
+   "id": "k34",
+   "label": "Klasse 3/4",
+   "group": "Klassenstufe"
+  },
+  {
+   "id": "nomen",
+   "label": "Nomen",
+   "group": "Wortart"
+  },
+  {
+   "id": "artikel-der",
+   "label": "der",
+   "group": "Artikel"
+  },
+  {
+   "id": "artikel-die",
+   "label": "die",
+   "group": "Artikel"
+  },
+  {
+   "id": "artikel-das",
+   "label": "das",
+   "group": "Artikel"
+  }
+ ],
+ "words": [
+  {
+   "word": "ab",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Abend",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "aber",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "acht",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "alle",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "als",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "also",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "alt",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "am",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Ampel",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "an",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "anders",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Angst",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Antwort",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Apfel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "April",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "arbeiten",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Arm",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Arzt",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Ast",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "auch",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "auf",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Aufgabe",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "aufwachen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Auge",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "August",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "aus",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Auto",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Baby",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "backen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "baden",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Bahn",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bald",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Ball",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Bank",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Bauch",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bauen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Baum",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "beginnen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bei",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Bein",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Beispiel",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "beißen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "belohnen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "beobachten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bequem",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bereits",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Berg",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Beruf",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "besser",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Bett",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bevor",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bewegen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bezahlen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "biegen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Biene",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Bild",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bin",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Birne",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bis",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "bisschen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "bitten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Blatt",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "blau",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "bleiben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "blicken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "blind",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Blitz",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bloß",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Blume",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "blühen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Blüte",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Boden",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bohren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Boot",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "boxen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Brand",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "braun",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "brennen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Brief",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Brille",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bringen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Brot",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Bruder",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Brücke",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Buch",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "bunt",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Burg",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Busch",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "böse",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Cent",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Computer",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "da",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "danken",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "dann",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "das",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "dass",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Decke",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "dein",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "dem",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "den",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "denken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "denn",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "der",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "des",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "deutsch",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Dezember",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "dich",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "dick",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "die",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Dienstag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "diese",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "dieser",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "doch",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Donner",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Donnerstag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Dose",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "draußen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "drehen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "drei",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Druck",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "du",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "dumm",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "dunkel",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "durch",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Durst",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "dünn",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "dürfen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Ecke",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ehrlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Ei",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "eigentlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Eimer",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ein",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "eine",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "einem",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "einen",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "einer",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "eines",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "einmal",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "eins",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "einzelnen",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "elf",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Eltern",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Ende",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "eng",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "entdecken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Ente",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "entfernen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "entwickeln",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "er",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Erde",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "erklären",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "erlauben",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "erleben",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "ernähren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "erschrecken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "erwarten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "erzählen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "es",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "essen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "euch",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Eule",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Euro",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Europa",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fahren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Fahrrad",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fallen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Familie",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fangen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Februar",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fehler",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Feld",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fenster",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Ferien",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fernseher",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fertig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "fett",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "feucht",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Feuer",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Feuerwehr",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "finden",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Finger",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Flasche",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fleiß",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fliegen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "fließen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Flugzeug",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fluss",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Flügel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "flüssig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "fragen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Frau",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "frei",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Freitag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fremd",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "fressen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "freuen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Freund",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Frieden",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "frieren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "frisch",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Frucht",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fröhlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Frühling",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "frühstücken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Fuchs",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Fuß",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "fühlen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "füllen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "fünf",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "für",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Gabel",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ganz",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Garten",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "geben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Geburt",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gebäude",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gefahr",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "gefallen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "gegen",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "geheim",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "gehen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "gelb",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Geld",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gemeinde",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gemüse",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Geschäft",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gesetz",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gesicht",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "gestern",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "gesund",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "gewinnen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Gewitter",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "gießen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "glatt",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Glück",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "glühen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Gott",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Gras",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "groß",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Gruß",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "grün",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "gut",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Haar",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "habe",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "haben",
+   "tags": [
+    "haeufig",
+    "k12"
+   ]
+  },
+  {
+   "word": "Hals",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "halten",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Hand",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Handy",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hart",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Hase",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hat",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "hatte",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Haus",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Haut",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Hecke",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "heizen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "heiß",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "heißen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "helfen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "hell",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Hemd",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Herbst",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Herr",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "heute",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Hexe",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hier",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Hilfe",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Himmel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Hitze",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hoffen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "hohl",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Hose",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Hund",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hundert",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Hunger",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hängen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "häufig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Höhe",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "hören",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "ich",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Igel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ihm",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ihn",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ihnen",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ihr",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ihre",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "im",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "immer",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "impfen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "in",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "informieren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Interesse",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ist",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ja",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Jahr",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Januar",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "jede",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "jemand",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "jetzt",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Juli",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "jung",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Junge",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Juni",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Kalender",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "kalt",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Kamm",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "kann",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "kaputt",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Katze",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "kaufen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "kennen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Kind",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "klar",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Klasse",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Kleid",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "klein",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "klettern",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "kommen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Kopf",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Kraft",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "krank",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "kratzen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Kreuzung",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "kriechen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Krieg",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Kuh",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Kuss",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Käfer",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Käfig",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "können",
+   "tags": [
+    "haeufig",
+    "k12"
+   ]
+  },
+  {
+   "word": "Körper",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Küche",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "kühl",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "lachen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Land",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "lang",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "langsam",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "lassen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Laub",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "laufen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "laut",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "leben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "legen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Lehrer",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "leicht",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "leise",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "lernen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "lesen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "letzte",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "leuchten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Lexikon",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Licht",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "lieb",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Lied",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "liegen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "links",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Lärm",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Löffel",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "machen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Magnet",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Mai",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "malen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "man",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Mann",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Maschine",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Maus",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Meer",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "mehr",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "meine",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "messen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Messer",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "mich",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Miete",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Milch",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Minute",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "mir",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "mit",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Mittag",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Mitte",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Mittwoch",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "mixen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Monat",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Montag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Moos",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "morgen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Mund",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "muss",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Mutter",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Mädchen",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "März",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "mögen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Müll",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "müssen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "nach",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Nachmittag",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Nacht",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "nah",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Nahrung",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Name",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Nase",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "nass",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Natur",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Nebel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "nehmen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "nein",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "neu",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "neun",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "nicht",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "nie",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "niemand",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "noch",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "November",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Nummer",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "nun",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "nur",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Nuss",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "nächste",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "nähen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "nützlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "ob",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Obst",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "oder",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "offen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "oft",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "ohne",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Ohr",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Oktober",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Onkel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Ostern",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "packen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Paket",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Papier",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "passen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Pferd",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "pflanzen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "pflegen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Pilz",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Pizza",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Platz",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "plötzlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Programm",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Puppe",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Quadrat",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "quaken",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Quelle",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "quälen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Radio",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "raten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Raum",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Raupe",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "rechnen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "rechts",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "reden",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Regen",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Reh",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "reich",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "reisen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "reißen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "rennen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "richtig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "riechen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Rock",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "rollen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "rot",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "rufen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Ruhe",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Rücken",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "rühren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Saft",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sagen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Salz",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sammeln",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Samstag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Sand",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Satz",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schalten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "scharf",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schatten",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schauen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "scheinen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Schere",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schieben",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "schief",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schiff",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schlafen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schlagen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schließen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "schließlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schloss",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Schlüssel",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schmecken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schmutz",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Schnee",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schneiden",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schnell",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schon",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Schreck",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schreiben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schreien",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schuh",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Schule",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Schutz",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schwarz",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "schweigen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Schwester",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "schwierig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "schwimmen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "schwitzen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "schön",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "sechs",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "See",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sehen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "sehr",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Seife",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sein",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "seine",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "seiner",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "seit",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Seite",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Sekunde",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "selbst",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "September",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sich",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "sie",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "sieben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "sind",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "singen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "sitzen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "so",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Sohn",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "sollen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Sommer",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Sonne",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Sonntag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Spaziergang",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Spaß",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Spiegel",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "spielen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "spitz",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Sport",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "spät",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Stadt",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Stamm",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Stange",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "stark",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "stehen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "stellen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Stiel",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Stift",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "still",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "stimmen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Stoff",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Strand",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Strauch",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Strauß",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Straße",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "streiten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Stuhl",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Stunde",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Sturm",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Stück",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "suchen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "süß",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Tabelle",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tag",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tanne",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tante",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tasche",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tasse",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "tausend",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Taxi",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Technik",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tee",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Telefon",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Teller",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Temperatur",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Text",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Theater",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Thermometer",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "tief",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Tier",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Tochter",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "toll",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "tragen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Traum",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "treffen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "trinken",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "trocken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Träne",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "turnen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Uhr",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "um",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "und",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "ungefähr",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "uns",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "unter",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Unterricht",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Urlaub",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Vase",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Vater",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "verbieten",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "verbrauchen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "verbrennen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "vergessen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Verkehr",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "verletzen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "verlieren",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "verpacken",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "verschmutzen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "versuchen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "viel",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "vielleicht",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "vier",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Vogel",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "voll",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "vom",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "von",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "vor",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Vorfahrt",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Vorsicht",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wachsen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Wald",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wann",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "war",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "warm",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "warten",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "warum",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "was",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "waschen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Wasser",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wechseln",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Wecker",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "weg",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Weg",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Weihnachten",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "weil",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "weit",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "weiß",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "welche",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wenig",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "wenn",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wer",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "werden",
+   "tags": [
+    "haeufig",
+    "k12"
+   ]
+  },
+  {
+   "word": "Wetter",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wichtig",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "wie",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wieder",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wiegen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Wiese",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wild",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Wind",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Winter",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wir",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wird",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "wissen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "wo",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Woche",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wohnen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Wolke",
+   "tags": [
+    "k12",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wollen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Wort",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Wunsch",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Wurzel",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "wählen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "während",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Zahl",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zahn",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zeh",
+   "tags": [
+    "k12",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "zehn",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "zeichnen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "zeigen",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Zeit",
+   "tags": [
+    "haeufig",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zeitung",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zeugnis",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "ziehen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "Ziel",
+   "tags": [
+    "k34",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zimmer",
+   "tags": [
+    "k12",
+    "artikel-das",
+    "nomen"
+   ]
+  },
+  {
+   "word": "zu",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "Zucker",
+   "tags": [
+    "k34",
+    "artikel-der",
+    "nomen"
+   ]
+  },
+  {
+   "word": "Zukunft",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "zum",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "zur",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "zurück",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "zusammen",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "zwei",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "Zwiebel",
+   "tags": [
+    "k34",
+    "artikel-die",
+    "nomen"
+   ]
+  },
+  {
+   "word": "zwölf",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "ähnlich",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "ändern",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "ärgern",
+   "tags": [
+    "k34"
+   ]
+  },
+  {
+   "word": "üben",
+   "tags": [
+    "k12"
+   ]
+  },
+  {
+   "word": "über",
+   "tags": [
+    "haeufig"
+   ]
+  },
+  {
+   "word": "überqueren",
+   "tags": [
+    "k34"
+   ]
+  }
+ ]
+}

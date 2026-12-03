@@ -81,6 +81,8 @@ export interface InsertOptions extends CreateItemOptions {
   rect?: Rect;
   /** Asset, das mit dem Feld ins Dokument kommt (Bildfeld). */
   asset?: Asset;
+  /** Eigenschaften, die nach dem Anlegen gesetzt werden (z. B. Wörter der Wortsuche). */
+  patch?: Record<string, unknown>;
 }
 
 /** Versatz, wenn ein neues Feld genau auf einem vorhandenen landen würde. */
@@ -182,7 +184,7 @@ export function insertItem(type: ToolType, options: InsertOptions = {}): string 
         pageIndex,
         !options.at,
       );
-  const item = createItemOfType(type, rect, options);
+  const item = { ...createItemOfType(type, rect, options), ...options.patch } as Item;
   settleOnLineature(item, editor().document, pageIndex);
   editor().apply(
     'Feld einfügen',

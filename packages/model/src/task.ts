@@ -66,6 +66,10 @@ export const TASK_KINDS = [
   'readColor',
   'syllableCarpet',
   'sentencePuzzle',
+  'gapWords',
+  'abcOrder',
+  'pictureWrite',
+  'wordPictureMatch',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });
@@ -144,7 +148,10 @@ export type WrittenMethodConfig = z.infer<typeof writtenMethodConfigSchema>;
  */
 export const calcLineConfigSchema = z.looseObject({
   ...baseTaskConfigShape,
-  operations: z.array(z.enum(['add', 'sub'])).min(1).optional(),
+  operations: z
+    .array(z.enum(['add', 'sub']))
+    .min(1)
+    .optional(),
   strategy: z.enum(['stepwise', 'tensStop', 'compensate', 'complement']).optional(),
   arcs: z.enum(['given', 'empty']).optional(),
   second: z.enum(['units', 'tensUnits', 'hundredsTensUnits']).optional(),

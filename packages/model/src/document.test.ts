@@ -122,3 +122,32 @@ describe('Import unbekannter Schriften', () => {
     expect(doc.styles.defaultFont.family).toBe('andika');
   });
 });
+
+describe('Bildübungen der Wortlisten-Werkstatt', () => {
+  it('ein fehlendes Bild in config.pictures macht das Dokument nicht ungültig', () => {
+    const doc = createDocument({ seed: 1, now: new Date(0) });
+    doc.pages[0]!.items.push({
+      id: 'pw',
+      x: 10,
+      y: 10,
+      width: 170,
+      height: 80,
+      rotation: 0,
+      locked: false,
+      type: 'task',
+      kind: 'pictureWrite',
+      mode: 'generated',
+      config: {
+        range: { min: 0, max: 0 },
+        taskType: 'write',
+        words: ['Hund'],
+        pictures: { Hund: 'gibt-es-nicht' },
+      },
+      generator: { version: 'pictureWrite@1.0.0', reseed: 0 },
+      display: {},
+      resolved: [{ slot: 'w0.img', value: 'gibt-es-nicht', role: 'given' }],
+    } as never);
+    const result = safeParseDocument(JSON.parse(JSON.stringify(doc)));
+    expect(result.ok ? [] : result.problems).toEqual([]);
+  });
+});

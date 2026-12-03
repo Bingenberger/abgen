@@ -5,6 +5,25 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Wortlisten-Werkstatt
+
+- **Wortlisten** (Üben → Fertiges, ersetzt das Wörterbuch der Bibliothek): Grundwortschatz von
+  Nordrhein-Westfalen, Baden-Württemberg, Bayern, Berlin, Hessen, Rheinland-Pfalz und
+  Schleswig-Holstein mit Quellenangabe, dazu die allgemeine abgen-Liste und eigene Listen.
+- **Filter:** enthält alle von / eines von / keines von (auch „ie“, „sch“), nur aus diesen
+  Buchstaben, Anfang, Ende, Silben- und Buchstabenzahl, Nomen, Kennzeichen der Liste
+  (Klassenstufe, Merkwort, Rechtschreibphänomen, Wortart).
+- **Auswahl:** Wörter ankreuzen, als eigene Liste speichern; neue Listen anlegen und löschen.
+- **Bilder holen:** je Wort der erste Treffer aus BildWort oder ARASAAC, austauschbar über
+  „Anderes Bild“, einzeln oder alle als Raster aufs Blatt.
+- **Übung erstellen** aus der Auswahl: Wortsuche (Gitter wächst mit dem längsten Wort),
+  Schüttelwörter, Kreuzworträtsel, Silbenrätsel, Lückenwörter, ABC-Ordnen, Schreib das Wort zum
+  Bild, Wort und Bild verbinden.
+- **Neue Aufgabenarten** (Üben → Sprache & Rätsel): **Lückenwörter** (Vokale, bestimmte
+  Buchstaben wie „ie“ oder ein zufälliger Buchstabe), **ABC-Ordnen** (Wörter gemischt,
+  Lösungsblatt alphabetisch), **Wort zum Bild** (Schreiblinie oder Kästchen je Buchstabe),
+  **Wort und Bild** (verbinden; das Lösungsblatt zieht die Linien).
+
 ### Silbenteppich, Satzpuzzle, Rechenstrich-Nachbesserung
 
 - **Silbenteppich** (Üben → Sprache & Rätsel): offene Silben im Kästchenraster aus eigenen

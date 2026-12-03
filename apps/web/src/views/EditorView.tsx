@@ -11,6 +11,7 @@ import { ShareDialog } from '../components/ShareDialog.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
 import { LibraryDialog } from '../components/LibraryDialog.js';
+import { WordListWorkshop } from '../components/wordlists/WordListWorkshop.js';
 import { ImageUploadDialog } from '../components/ImageUploadDialog.js';
 import { ImageEditorDialog } from '../components/ImageEditor.js';
 import { insertUploadedImages, useImageImportStore } from '../state/imageImport.js';
@@ -50,6 +51,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
   const [shareOpen, setShareOpen] = useState(false);
   const [syllablesOpen, setSyllablesOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [wordListsOpen, setWordListsOpen] = useState(false);
   const remoteId = useEditorStore((state) => state.remoteId);
   const [itemsUnderPointer, setItemsUnderPointer] = useState<(() => string[]) | null>(null);
   // Nur das abonnieren, was hier gebraucht wird: Beim Tippen ändert sich das
@@ -78,6 +80,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       openTemplate: () => setTemplateOpen(true),
       openSyllables: () => setSyllablesOpen(true),
       openLibrary: () => setLibraryOpen(true),
+      openWordLists: () => setWordListsOpen(true),
       ...(remoteId
         ? {
             openPrintView: () => {
@@ -193,6 +196,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
       <SyllableDialog open={syllablesOpen} onClose={() => setSyllablesOpen(false)} />
       <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <WordListWorkshop open={wordListsOpen} onClose={() => setWordListsOpen(false)} />
       {/* Hineingezogene oder eingefügte Bilder: Lizenz bestätigen, dann einfügen. */}
       <ImageUploadDialog
         open={importFiles.length > 0}

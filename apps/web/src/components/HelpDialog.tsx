@@ -67,6 +67,16 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                 </dd>
               </div>
               <div>
+                <dt>Wortlisten</dt>
+                <dd>
+                  Üben → Fertiges → Wortlisten: Grundwortschatz der Länder oder eigene Listen,
+                  filtern (z. B. „Enthält alle von: ie“ oder „Nur aus diesen Buchstaben: m a l e
+                  n“), Wörter ankreuzen. „Bilder holen“ sucht je Wort ein Bild bei BildWort oder
+                  ARASAAC; „Übung erstellen“ macht aus der Auswahl Wortsuche, Schüttelwörter,
+                  Kreuzworträtsel, Silbenrätsel, Lückenwörter, ABC-Ordnen oder Bildübungen.
+                </dd>
+              </div>
+              <div>
                 <dt>Karte am Feld</dt>
                 <dd>
                   Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“ mit

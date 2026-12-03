@@ -70,4 +70,23 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     const puzzle = { range: { min: 0, max: 0 }, taskType: 'order', texts: ['Tim liest.'] };
     expect(taskConfigSchema.parse(puzzle)).toEqual(puzzle);
   });
+
+  it('Wortübungen behalten Wörter, Lückenart und Bilder', () => {
+    const gaps = {
+      range: { min: 0, max: 0 },
+      taskType: 'fill',
+      words: ['Biene', 'Brief'],
+      gaps: 'letters',
+      letters: 'ie',
+    };
+    expect(taskConfigSchema.parse(gaps)).toEqual(gaps);
+    const pictures = {
+      range: { min: 0, max: 0 },
+      taskType: 'write',
+      words: ['Hund'],
+      pictures: { Hund: 'asset-1' },
+      lines: true,
+    };
+    expect(taskConfigSchema.parse(pictures)).toEqual(pictures);
+  });
 });

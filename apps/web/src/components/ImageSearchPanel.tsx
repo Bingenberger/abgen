@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Asset } from '@abgen/model';
 import {
   importImage,
@@ -28,14 +28,16 @@ export interface ImageSearchPanelProps {
   source: ImageSource;
   /** Gewähltes Bild ist im Bildlager. */
   onPicked(asset: Asset): void;
+  /** Suchwort, mit dem gleich gesucht wird (Wortlisten-Werkstatt: „Anderes Bild“). */
+  initialQuery?: string;
 }
 
 /**
  * Suche in einer Bildsammlung. Vorschauen und Übernahme laufen über den eigenen
  * Server; das gewählte Bild landet mit seiner Lizenz im Bildlager.
  */
-export function ImageSearchPanel({ source, onPicked }: ImageSearchPanelProps) {
-  const [query, setQuery] = useState('');
+export function ImageSearchPanel({ source, onPicked, initialQuery }: ImageSearchPanelProps) {
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [items, setItems] = useState<FoundImage[]>([]);
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(false);
@@ -59,6 +61,11 @@ export function ImageSearchPanel({ source, onPicked }: ImageSearchPanelProps) {
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    if (initialQuery?.trim()) void search(1);
+    // Nur beim Öffnen mit einem Suchwort; danach sucht die Lehrkraft selbst.
+  }, [source]);
 
   const pick = async (item: FoundImage) => {
     setPicking(item.id);

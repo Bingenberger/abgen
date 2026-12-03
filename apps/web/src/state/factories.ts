@@ -79,6 +79,10 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'readColor', label: 'Lesemalblatt' },
   { kind: 'syllableCarpet', label: 'Silbenteppich' },
   { kind: 'sentencePuzzle', label: 'Satzpuzzle' },
+  { kind: 'gapWords', label: 'Lückenwörter' },
+  { kind: 'abcOrder', label: 'ABC-Ordnen' },
+  { kind: 'pictureWrite', label: 'Wort zum Bild' },
+  { kind: 'wordPictureMatch', label: 'Wort und Bild' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -174,6 +178,14 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       };
     case 'sentencePuzzle':
       return { range: { min: 0, max: 0 }, taskType: 'order', texts: [] };
+    case 'gapWords':
+      return { range: { min: 0, max: 0 }, taskType: 'fill', words: [], gaps: 'vowels' };
+    case 'abcOrder':
+      return { range: { min: 0, max: 0 }, taskType: 'order', words: [] };
+    case 'pictureWrite':
+      return { range: { min: 0, max: 0 }, taskType: 'write', words: [], pictures: {}, lines: true };
+    case 'wordPictureMatch':
+      return { range: { min: 0, max: 0 }, taskType: 'match', words: [], pictures: {} };
     case 'gridPattern':
       return {
         range: { min: 0, max: 0 },
@@ -307,6 +319,14 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 170, height: 48 };
     case 'sentencePuzzle':
       return { width: 170, height: 66 };
+    case 'gapWords':
+      return { width: 170, height: 56 };
+    case 'abcOrder':
+      return { width: 170, height: 50 };
+    case 'pictureWrite':
+      return { width: 160, height: 80 };
+    case 'wordPictureMatch':
+      return { width: 140, height: 96 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':
@@ -369,6 +389,8 @@ export interface CreateItemOptions {
   assetId?: string;
   /** Darstellung des Karofelds. */
   display?: Extract<Item, { type: 'grid' }>['display'];
+  /** Einstellungen der Aufgabe, die die Vorgaben überschreiben (Wortlisten-Werkstatt). */
+  taskConfig?: Record<string, unknown>;
 }
 
 function emptyCell(): TableCell {
@@ -484,7 +506,7 @@ export function createItemOfType(
         type: 'task',
         kind,
         mode: 'generated',
-        config: defaultTaskConfig(kind),
+        config: { ...defaultTaskConfig(kind), ...options.taskConfig },
         generator: { version: `${kind}@1.0.0`, reseed: 0 },
         resolved: [],
         display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },

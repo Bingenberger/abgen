@@ -4,9 +4,9 @@ import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 
 /**
- * Bibliothek (Phase 8.3): Lesetexte mit Filtern, Wörterbuch aus dem
- * Grundwortschatz und Bilder in zwei Stilvarianten. Alles kommt aus der
- * eigenen Instanz.
+ * Bibliothek (Phase 8.3): Lesetexte mit Filtern und Bilder in zwei Stilvarianten.
+ * Alles kommt aus der eigenen Instanz. Das Wörterbuch ist in der Wortlisten-Werkstatt
+ * aufgegangen (Dezember 2026).
  */
 
 interface LibraryText {
@@ -24,7 +24,7 @@ interface LibraryImage {
   urls: Record<string, string>;
 }
 
-type Tab = 'texts' | 'words' | 'images';
+type Tab = 'texts' | 'images';
 
 export interface LibraryDialogProps {
   open: boolean;
@@ -37,15 +37,9 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
   const [texts, setTexts] = useState<LibraryText[]>([]);
   const [topics, setTopics] = useState<string[]>([]);
   const [images, setImages] = useState<LibraryImage[]>([]);
-  const [words, setWords] = useState<string[]>([]);
-  const [wordCount, setWordCount] = useState(0);
   const [topic, setTopic] = useState('');
   const [maxWords, setMaxWords] = useState('');
   const [contains, setContains] = useState('');
-  const [startsWith, setStartsWith] = useState('');
-  const [letters, setLetters] = useState('');
-  const [syllableCount, setSyllableCount] = useState('');
-  const [picked, setPicked] = useState<string[]>([]);
   const apply = useEditorStore((state) => state.apply);
   const pageIndex = useSelectionStore((state) => state.pageIndex);
 
@@ -70,30 +64,15 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
     setTopics(body.topics);
   }, [topic, maxWords, contains]);
 
-  const loadWords = useCallback(async () => {
-    const params = new URLSearchParams({ limit: '120' });
-    if (startsWith) params.set('startsWith', startsWith);
-    if (letters) params.set('contains', letters);
-    if (syllableCount) params.set('syllables', syllableCount);
-    const response = await fetch(`/api/library/words?${params.toString()}`, {
-      credentials: 'same-origin',
-    });
-    if (!response.ok) return;
-    const body = (await response.json()) as { words: string[]; total: number };
-    setWords(body.words);
-    setWordCount(body.total);
-  }, [startsWith, letters, syllableCount]);
-
   useEffect(() => {
     if (!open) return;
     if (tab === 'texts') void loadTexts();
-    if (tab === 'words') void loadWords();
     if (tab === 'images') {
       void fetch('/api/library/images', { credentials: 'same-origin' })
         .then((response) => (response.ok ? response.json() : { images: [] }))
         .then((body: { images: LibraryImage[] }) => setImages(body.images));
     }
-  }, [open, tab, loadTexts, loadWords]);
+  }, [open, tab, loadTexts]);
 
   /** Einen Text als Textfeld auf die Seite setzen. */
   const insertText = (entry: LibraryText) => {
@@ -112,28 +91,6 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
         effects: [],
       });
     });
-    onClose();
-  };
-
-  /** Ausgewählte Wörter als Textfeld einsetzen. */
-  const insertWords = () => {
-    if (picked.length === 0) return;
-    apply('Wörter aus der Bibliothek', (draft) => {
-      draft.pages[pageIndex]?.items.push({
-        id: newId(),
-        type: 'text',
-        x: 0,
-        y: 0,
-        width: 170,
-        height: 20,
-        rotation: 0,
-        locked: false,
-        padding: 1,
-        content: emptyRichText(picked.join(' · ')),
-        effects: [],
-      });
-    });
-    setPicked([]);
     onClose();
   };
 
@@ -201,11 +158,13 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
       </header>
 
       <div className="print-body">
+        <p className="hint">
+          Wörter aus dem Grundwortschatz findest du jetzt unter Federmäppchen → Üben → Wortlisten.
+        </p>
         <div className="library-tabs" role="tablist">
           {(
             [
               ['texts', 'Texte'],
-              ['words', 'Wörter'],
               ['images', 'Bilder'],
             ] as const
           ).map(([value, label]) => (
@@ -271,66 +230,6 @@ export function LibraryDialog({ open, onClose }: LibraryDialogProps) {
               ))}
               {texts.length === 0 ? <li className="hint">Dazu gibt es keinen Text.</li> : null}
             </ul>
-          </>
-        ) : null}
-
-        {tab === 'words' ? (
-          <>
-            <div className="grid-two">
-              <label className="field">
-                <span>Beginnt mit</span>
-                <input
-                  aria-label="Beginnt mit"
-                  value={startsWith}
-                  onChange={(event) => setStartsWith(event.target.value)}
-                />
-              </label>
-              <label className="field">
-                <span>Enthält</span>
-                <input
-                  aria-label="Enthält"
-                  value={letters}
-                  onChange={(event) => setLetters(event.target.value)}
-                />
-              </label>
-            </div>
-            <label className="field">
-              <span>Silbenzahl</span>
-              <select
-                aria-label="Silbenzahl"
-                value={syllableCount}
-                onChange={(event) => setSyllableCount(event.target.value)}
-              >
-                <option value="">beliebig</option>
-                <option value="1">eine Silbe</option>
-                <option value="2">zwei Silben</option>
-                <option value="3">drei Silben</option>
-                <option value="4">vier Silben</option>
-              </select>
-            </label>
-            <p className="hint">{wordCount} Wörter gefunden.</p>
-            <div className="library-words">
-              {words.map((word) => (
-                <button
-                  key={word}
-                  type="button"
-                  aria-pressed={picked.includes(word)}
-                  className={picked.includes(word) ? 'is-picked' : ''}
-                  onClick={() =>
-                    setPicked((current) =>
-                      current.includes(word)
-                        ? current.filter((entry) => entry !== word)
-                        : [...current, word],
-                    )
-                  }
-                >
-                  {word}
-                </button>
-              ))}
-            </div>
-            <button type="button" disabled={picked.length === 0} onClick={insertWords}>
-              {picked.length} Wörter einsetzen
-            </button>
           </>
         ) : null}
 

@@ -677,3 +677,23 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
   Hilfe sichtbar. Kärtchen werden bei langen Sätzen kleiner gesetzt (bis 2 mm Schrift), nicht
   umbrochen.
 - Beide ohne Zahlenraum; die Selbstkontrolle nimmt aus dem Satzpuzzle nichts.
+
+### E-Wortlisten – Wortlisten-Werkstatt (Dezember 2026)
+
+- Grundwortschatz nur aus frei abrufbaren, amtlichen Listen, mit Herausgeber, Titel, Adresse
+  und Abrufdatum; Umwandlung reproduzierbar über `scripts/wordlists/`. Nicht enthalten (keine
+  frei abrufbare oder aktuelle Liste gefunden): Brandenburg, Sachsen-Anhalt, Hamburg, Sachsen,
+  Thüringen, Niedersachsen, Saarland, Bremen, Mecklenburg-Vorpommern.
+- Eigene Listen sind die Themenlisten der Wortsuche (`wordsearchTopics`): eine Ablage, in
+  beiden Stellen nutzbar.
+- Übungen bekommen eine Kopie der Wörter, keine Verknüpfung zur Liste; danach in den
+  Eigenschaften änderbar.
+- Bilder: BildWort vor ARASAAC (Grundschul-Symbole zuerst); Treffer werden erst beim Einfügen
+  ins Bildlager übernommen. Der Browser spricht nie selbst mit den Bilddiensten.
+- Kein Ziehen aus der Werkstatt aufs Blatt (sie ist ein Dialog); „Aufs Blatt“ / „Alle aufs
+  Blatt“ fügen direkt ein.
+- Lückenwörter aus der Werkstatt nehmen „Enthält alle von“ als Lückenbuchstaben, sonst Vokale;
+  Zwielaute und „ie“ sind eine Lücke. Lücken als Unterstriche im Textfluss.
+- Bildübungen: Wörter ohne Bild fallen weg; ein fehlendes Bild macht das Dokument nicht
+  ungültig (Platzhalter nur im Editor). Kästchen je Buchstabe nur ab 4,5 mm, sonst Linie.
+  Selbstkontrolle nimmt aus beiden nichts.

@@ -21,6 +21,7 @@ import { ExercisePreview } from './ExercisePreview.js';
 import { FieldCatalog, type CatalogType } from '../choices/FieldCatalog.js';
 import { ImageUploadDialog } from '../ImageUploadDialog.js';
 import { LibraryDialog } from '../LibraryDialog.js';
+import { WordListWorkshop } from '../wordlists/WordListWorkshop.js';
 import { TemplatePicker } from './TemplatePicker.js';
 
 export interface PencilCaseProps {
@@ -47,6 +48,7 @@ export function PencilCase({ pages }: PencilCaseProps) {
   const [catalog, setCatalog] = useState<CatalogType | null>(null);
   const [imageTab, setImageTab] = useState<'upload' | ImageSource | null>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [wordListsOpen, setWordListsOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
   const buttons = useRef(new Map<ThemeId, HTMLButtonElement>());
@@ -101,6 +103,10 @@ export function PencilCase({ pages }: PencilCaseProps) {
         return;
       case 'library':
         setLibraryOpen(true);
+        close();
+        return;
+      case 'wordlists':
+        setWordListsOpen(true);
         close();
         return;
       case 'template':
@@ -299,6 +305,7 @@ export function PencilCase({ pages }: PencilCaseProps) {
         onUploaded={(assets) => insertUploadedImages(assets)}
       />
       <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <WordListWorkshop open={wordListsOpen} onClose={() => setWordListsOpen(false)} />
       <TemplatePicker open={templateOpen} onClose={() => setTemplateOpen(false)} />
     </div>
   );

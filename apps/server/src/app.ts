@@ -20,6 +20,7 @@ import { printRoutes } from './routes/print.js';
 import { templateRoutes } from './routes/templates.js';
 import { exchangeRoutes, MAX_EXCHANGE_BYTES } from './routes/exchange.js';
 import { libraryRoutes } from './routes/library.js';
+import { wordListRoutes } from './routes/wordlists.js';
 import { collabRoutes } from './routes/collab.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
@@ -166,6 +167,7 @@ export async function buildApp({
   await app.register(templateRoutes({ storage }));
   await app.register(exchangeRoutes({ storage, version: SERVER_VERSION }));
   await app.register(libraryRoutes({ storage }));
+  await app.register(wordListRoutes({ storage }));
   await app.register(collabRoutes({ storage }));
 
   const webRoot = resolve(process.env.WEB_ROOT ?? 'apps/web/dist');

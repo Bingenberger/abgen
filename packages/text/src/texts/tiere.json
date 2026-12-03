@@ -24,5 +24,132 @@
       "mittel": "Eine Ameise ist winzig, aber sehr stark. Sie trägt Blätter, die viel schwerer sind als sie selbst. Gemeinsam bauen die Ameisen einen großen Hügel aus Nadeln und kleinen Zweigen. Jede Ameise hat dabei ihre Aufgabe. Ameisen leben in großen Gruppen, die man Staaten nennt. In jedem Staat gibt es eine Königin, die Eier legt.\n\nDie Arbeiterinnen sammeln Futter, pflegen die Larven und verteidigen den Bau. Wenn eine Ameise Futter findet, legt sie auf dem Rückweg eine Duftspur. Andere Ameisen folgen dieser Spur und finden so schnell den Weg zum Futter. Bald läuft eine lange Ameisenstraße hin und her.",
       "lang": "Eine Ameise ist winzig, aber sehr stark. Sie trägt Blätter, die viel schwerer sind als sie selbst. Gemeinsam bauen die Ameisen einen großen Hügel aus Nadeln und kleinen Zweigen. Jede Ameise hat dabei ihre Aufgabe. Ameisen leben in großen Gruppen, die man Staaten nennt. In jedem Staat gibt es eine Königin, die Eier legt.\n\nDie Arbeiterinnen sammeln Futter, pflegen die Larven und verteidigen den Bau. Wenn eine Ameise Futter findet, legt sie auf dem Rückweg eine Duftspur. Andere Ameisen folgen dieser Spur und finden so schnell den Weg zum Futter. Bald läuft eine lange Ameisenstraße hin und her.\n\nIm Wald sind Ameisen sehr nützlich. Sie fressen Schädlinge und räumen tote Insekten weg. Deshalb nennt man die Waldameisen auch die Gesundheitspolizei des Waldes. Die Rote Waldameise steht unter Schutz. Ihre Hügel darf man nicht zerstören. Wer einen Ameisenhügel entdeckt, schaut ihn sich am besten in Ruhe an und stochert nicht mit einem Stock darin herum."
     }
+  },
+  {
+    "id": "die-katze-mimi",
+    "title": "Die Katze Mimi",
+    "topic": "tiere",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Mimi ist eine kleine Katze. Sie hat ein weiches, graues Fell. Ihre Augen sind grün. Mimi schläft gern auf dem warmen Sofa.",
+      "mittel": "Mimi ist eine kleine Katze. Sie hat ein weiches, graues Fell. Ihre Augen sind grün. Mimi schläft gern auf dem warmen Sofa.\n\nAm Morgen ist Mimi hungrig. Sie miaut laut. Dann bekommt sie ihr Futter. Sie trinkt auch frisches Wasser aus ihrer blauen Schale.",
+      "lang": "Mimi ist eine kleine Katze. Sie hat ein weiches, graues Fell. Ihre Augen sind grün. Mimi schläft gern auf dem warmen Sofa.\n\nAm Morgen ist Mimi hungrig. Sie miaut laut. Dann bekommt sie ihr Futter. Sie trinkt auch frisches Wasser aus ihrer blauen Schale.\n\nAm Nachmittag spielt Mimi mit einem bunten Wollknäuel. Sie springt hoch und rollt über den Boden. Danach ist sie müde. Sie rollt sich ein und schnurrt leise."
+    }
+  },
+  {
+    "id": "wer-bin-ich-igel",
+    "title": "Wer bin ich?",
+    "topic": "tiere",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich bin klein und rund. Ich habe viele Stacheln. Am Tag schlafe ich unter Laub. In der Nacht suche ich Käfer. Im Winter schlafe ich lange. Wer bin ich?"
+    },
+    "solution": "der Igel"
+  },
+  {
+    "id": "der-igel",
+    "title": "Der Igel",
+    "topic": "tiere",
+    "grade": 2,
+    "type": "sachtext",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Der Igel ist ein kleines Säugetier. Auf seinem Rücken trägt er viele spitze Stacheln. Wenn er Angst hat, rollt er sich zu einer Kugel zusammen. Dann sind seine Nase und seine Beine gut geschützt.",
+      "mittel": "Der Igel ist ein kleines Säugetier. Auf seinem Rücken trägt er viele spitze Stacheln. Wenn er Angst hat, rollt er sich zu einer Kugel zusammen. Dann sind seine Nase und seine Beine gut geschützt.\n\nIgel sind in der Nacht unterwegs. Sie fressen Käfer, Regenwürmer, Raupen und Schnecken. Am Tag schlafen sie in einem Nest aus Blättern, zum Beispiel unter einer Hecke.",
+      "lang": "Der Igel ist ein kleines Säugetier. Auf seinem Rücken trägt er viele spitze Stacheln. Wenn er Angst hat, rollt er sich zu einer Kugel zusammen. Dann sind seine Nase und seine Beine gut geschützt.\n\nIgel sind in der Nacht unterwegs. Sie fressen Käfer, Regenwürmer, Raupen und Schnecken. Am Tag schlafen sie in einem Nest aus Blättern, zum Beispiel unter einer Hecke.\n\nIm Herbst frisst sich der Igel ein dickes Fettpolster an. Im Winter hält er Winterschlaf. Er schläft dann mehrere Monate lang in seinem Nest. Erst im Frühling wacht er wieder auf. Wer Igeln helfen möchte, lässt im Garten einen Haufen Laub liegen. Milch darf man Igeln nicht geben, denn davon bekommen sie Bauchweh."
+    }
+  },
+  {
+    "id": "im-zoo-tagebuch",
+    "title": "Ein Tag im Zoo",
+    "topic": "tiere",
+    "grade": 2,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Sonntag, 7. Mai\n\nHeute sind wir in den Zoo gegangen. Zuerst haben wir die Pinguine besucht. Sie sind ins Wasser gesprungen und schnell geschwommen. Ein Pinguin hat einen großen Fisch gefangen.",
+      "mittel": "Sonntag, 7. Mai\n\nHeute sind wir in den Zoo gegangen. Zuerst haben wir die Pinguine besucht. Sie sind ins Wasser gesprungen und schnell geschwommen. Ein Pinguin hat einen großen Fisch gefangen.\n\nDanach haben wir die Elefanten gesehen. Ein kleiner Elefant hat mit seinem Rüssel Wasser gespritzt. Papa ist ganz nass geworden. Wir haben sehr gelacht.",
+      "lang": "Sonntag, 7. Mai\n\nHeute sind wir in den Zoo gegangen. Zuerst haben wir die Pinguine besucht. Sie sind ins Wasser gesprungen und schnell geschwommen. Ein Pinguin hat einen großen Fisch gefangen.\n\nDanach haben wir die Elefanten gesehen. Ein kleiner Elefant hat mit seinem Rüssel Wasser gespritzt. Papa ist ganz nass geworden. Wir haben sehr gelacht.\n\nAm Mittag haben wir auf einer Wiese gepicknickt. Ein frecher Spatz hat ein Stück von meinem Brötchen geklaut. Am Nachmittag haben wir noch die Giraffen gefüttert. Ihre Zunge ist lang und blau. Auf der Heimfahrt bin ich im Auto eingeschlafen."
+    }
+  },
+  {
+    "id": "die-schnecke-gedicht",
+    "title": "Die Schnecke",
+    "topic": "tiere",
+    "grade": 2,
+    "type": "gedicht",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Die Schnecke kriecht ganz langsam fort,\nsie trägt ihr Haus von Ort zu Ort.\nSie hat es niemals eilig, nein,\nsie kriecht bei Regen und bei Sonnenschein.\nUnd wird es ihr zu nass und kalt,\nzieht sie sich ein und macht ganz Halt."
+    }
+  },
+  {
+    "id": "der-entlaufene-hamster",
+    "title": "Der entlaufene Hamster",
+    "topic": "tiere",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Als Malik am Morgen in sein Zimmer kam, war der Käfig leer. Die kleine Tür stand offen. „Krümel ist weg!“, rief er erschrocken. Seine Schwester Amira kam sofort angelaufen. „Wo hast du schon gesucht?“, fragte sie. Gemeinsam suchten sie unter dem Bett, hinter dem Schrank und in allen Schuhen. Sie schauten sogar in den Wäschekorb und in die Spielzeugkiste. Doch der Hamster blieb verschwunden.",
+      "mittel": "Als Malik am Morgen in sein Zimmer kam, war der Käfig leer. Die kleine Tür stand offen. „Krümel ist weg!“, rief er erschrocken. Seine Schwester Amira kam sofort angelaufen. „Wo hast du schon gesucht?“, fragte sie. Gemeinsam suchten sie unter dem Bett, hinter dem Schrank und in allen Schuhen. Sie schauten sogar in den Wäschekorb und in die Spielzeugkiste. Doch der Hamster blieb verschwunden.\n\nDa hatte Amira eine Idee. „Hamster mögen Körner“, sagte sie. „Wir legen in jedes Zimmer ein paar Sonnenblumenkerne und schauen morgen nach.“ Am Abend verteilten die beiden kleine Häufchen in der ganzen Wohnung. Malik konnte vor Sorge kaum einschlafen. Immer wieder lauschte er, ob er ein leises Rascheln hörte.",
+      "lang": "Als Malik am Morgen in sein Zimmer kam, war der Käfig leer. Die kleine Tür stand offen. „Krümel ist weg!“, rief er erschrocken. Seine Schwester Amira kam sofort angelaufen. „Wo hast du schon gesucht?“, fragte sie. Gemeinsam suchten sie unter dem Bett, hinter dem Schrank und in allen Schuhen. Sie schauten sogar in den Wäschekorb und in die Spielzeugkiste. Doch der Hamster blieb verschwunden.\n\nDa hatte Amira eine Idee. „Hamster mögen Körner“, sagte sie. „Wir legen in jedes Zimmer ein paar Sonnenblumenkerne und schauen morgen nach.“ Am Abend verteilten die beiden kleine Häufchen in der ganzen Wohnung. Malik konnte vor Sorge kaum einschlafen. Immer wieder lauschte er, ob er ein leises Rascheln hörte.\n\nAm nächsten Morgen waren die Kerne in der Küche verschwunden. Malik legte sich flach auf den Boden und leuchtete mit einer Taschenlampe unter den Kühlschrank. Zwei kleine Augen blinzelten ihn an. „Da ist er!“, flüsterte Malik. Vorsichtig lockte er Krümel mit einer Nuss heraus. Der Hamster hatte dicke Backen voller Kerne. Malik setzte ihn behutsam zurück in sein Häuschen. Seitdem schließt Malik die Käfigtür jeden Abend zweimal ab."
+    }
+  },
+  {
+    "id": "meisenknoedel",
+    "title": "Futter für Vögel im Winter",
+    "topic": "tiere",
+    "grade": 3,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Im Winter finden manche Vögel wenig Futter. Willst du ihnen helfen? Dann bastle einen Futtertopf! Er ist schnell gemacht und hält viele Tage. Du brauchst Kokosfett, Haferflocken, Sonnenblumenkerne, einen Blumentopf aus Ton und eine Schnur. Außerdem brauchst du einen alten Kochtopf und einen Löffel. Bitte einen Erwachsenen um Hilfe, denn das Fett wird heiß!",
+      "mittel": "Im Winter finden manche Vögel wenig Futter. Willst du ihnen helfen? Dann bastle einen Futtertopf! Er ist schnell gemacht und hält viele Tage. Du brauchst Kokosfett, Haferflocken, Sonnenblumenkerne, einen Blumentopf aus Ton und eine Schnur. Außerdem brauchst du einen alten Kochtopf und einen Löffel. Bitte einen Erwachsenen um Hilfe, denn das Fett wird heiß!\n\nZiehe zuerst die Schnur durch das Loch im Blumentopf. Mache innen einen dicken Knoten. Lass einen Erwachsenen das Kokosfett in einem Topf langsam schmelzen. Rühre dann die Haferflocken und die Kerne hinein. Nimm ungefähr gleich viel Fett wie Körner. Rühre so lange, bis alles gut vermischt ist. Die Masse soll dick und klebrig sein.",
+      "lang": "Im Winter finden manche Vögel wenig Futter. Willst du ihnen helfen? Dann bastle einen Futtertopf! Er ist schnell gemacht und hält viele Tage. Du brauchst Kokosfett, Haferflocken, Sonnenblumenkerne, einen Blumentopf aus Ton und eine Schnur. Außerdem brauchst du einen alten Kochtopf und einen Löffel. Bitte einen Erwachsenen um Hilfe, denn das Fett wird heiß!\n\nZiehe zuerst die Schnur durch das Loch im Blumentopf. Mache innen einen dicken Knoten. Lass einen Erwachsenen das Kokosfett in einem Topf langsam schmelzen. Rühre dann die Haferflocken und die Kerne hinein. Nimm ungefähr gleich viel Fett wie Körner. Rühre so lange, bis alles gut vermischt ist. Die Masse soll dick und klebrig sein.\n\nFülle die warme Masse vorsichtig in den Blumentopf. Stelle den Topf an einen kühlen Ort, bis das Fett fest geworden ist. Das dauert ein paar Stunden. Hänge den Futtertopf dann mit der Öffnung nach unten an einen Ast. Wähle einen Platz, an dem Katzen nicht hinkommen. Welche Vögel kommen wohl zu Besuch? Beobachte sie vom Fenster aus! Oft siehst du Meisen, Spatzen oder Rotkehlchen. Wenn der Topf leer ist, kannst du ihn wieder füllen."
+    }
+  },
+  {
+    "id": "zugvoegel",
+    "title": "Zugvögel",
+    "topic": "tiere",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["komposita", "satzglieder"],
+    "variants": {
+      "kurz": "Im Herbst verlassen viele Vögel Deutschland. Man nennt sie Zugvögel. Im Winter finden sie hier zu wenig Nahrung. Insekten, Würmer und Früchte gibt es in der kalten Jahreszeit kaum. Deshalb fliegen die Vögel in wärmere Länder, wo es auch im Winter genug zu fressen gibt. Manche Arten legen dabei viele Tausend Kilometer zurück. Die Weißstörche zum Beispiel fliegen bis nach Afrika. Auch die Rauchschwalben überwintern dort. Andere Vögel wie manche Kraniche bleiben in Südeuropa, zum Beispiel in Spanien.",
+      "mittel": "Im Herbst verlassen viele Vögel Deutschland. Man nennt sie Zugvögel. Im Winter finden sie hier zu wenig Nahrung. Insekten, Würmer und Früchte gibt es in der kalten Jahreszeit kaum. Deshalb fliegen die Vögel in wärmere Länder, wo es auch im Winter genug zu fressen gibt. Manche Arten legen dabei viele Tausend Kilometer zurück. Die Weißstörche zum Beispiel fliegen bis nach Afrika. Auch die Rauchschwalben überwintern dort. Andere Vögel wie manche Kraniche bleiben in Südeuropa, zum Beispiel in Spanien.\n\nFür ihre Reise brauchen die Vögel viel Kraft. Vor dem Abflug fressen sie sich deshalb ein Fettpolster an. Manche Zugvögel fliegen in großen Schwärmen. Kraniche bilden am Himmel oft eine Keilform. So sparen die hinteren Vögel Kraft. Die Vögel orientieren sich unter anderem an der Sonne und an den Sternen. Auch Flüsse, Küsten und Gebirge helfen ihnen. Unterwegs machen viele Zugvögel Pausen an Seen und Feuchtwiesen. Dort ruhen sie sich aus und fressen.",
+      "lang": "Im Herbst verlassen viele Vögel Deutschland. Man nennt sie Zugvögel. Im Winter finden sie hier zu wenig Nahrung. Insekten, Würmer und Früchte gibt es in der kalten Jahreszeit kaum. Deshalb fliegen die Vögel in wärmere Länder, wo es auch im Winter genug zu fressen gibt. Manche Arten legen dabei viele Tausend Kilometer zurück. Die Weißstörche zum Beispiel fliegen bis nach Afrika. Auch die Rauchschwalben überwintern dort. Andere Vögel wie manche Kraniche bleiben in Südeuropa, zum Beispiel in Spanien.\n\nFür ihre Reise brauchen die Vögel viel Kraft. Vor dem Abflug fressen sie sich deshalb ein Fettpolster an. Manche Zugvögel fliegen in großen Schwärmen. Kraniche bilden am Himmel oft eine Keilform. So sparen die hinteren Vögel Kraft. Die Vögel orientieren sich unter anderem an der Sonne und an den Sternen. Auch Flüsse, Küsten und Gebirge helfen ihnen. Unterwegs machen viele Zugvögel Pausen an Seen und Feuchtwiesen. Dort ruhen sie sich aus und fressen.\n\nIm Frühling kehren die Zugvögel zurück. Viele Störche finden sogar ihr altes Nest wieder. Dort brüten sie und ziehen ihre Jungen groß. Nicht alle Vögel ziehen im Herbst fort. Amseln, Meisen und Spatzen bleiben das ganze Jahr bei uns. Man nennt sie Standvögel. Im Winter freuen sie sich über Futterstellen in Gärten. Forscherinnen und Forscher beobachten die Zugvögel sehr genau. Manche Vögel tragen dafür einen kleinen Ring am Bein. So erfährt man, wohin sie fliegen und wann sie zurückkommen. Wer im Herbst genau zum Himmel schaut, kann die Vogelschwärme oft selbst entdecken und manchmal sogar ihre Rufe hören."
+    }
+  },
+  {
+    "id": "brief-ans-tierheim",
+    "title": "Ein Brief an das Tierheim",
+    "topic": "tiere",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Liebe Frau Petersen,\n\nvielen Dank, dass wir Sie letzte Woche im Tierheim besuchen durften. Meine Klasse hat beschlossen, Ihnen zu helfen. Wir werden im nächsten Monat einen Kuchenbasar veranstalten. Das Geld werden wir Ihnen dann für Futter und Decken bringen. Unsere Lehrerin wird uns dabei helfen. Werden Sie zur Übergabe in unsere Schule kommen? Wir werden Ihnen dann auch ein Stück Kuchen aufheben, versprochen!\n\nHerzliche Grüße\n\nIhre Klasse 4c, für alle geschrieben von Paulina",
+      "mittel": "Liebe Frau Petersen,\n\nvielen Dank, dass wir Sie letzte Woche im Tierheim besuchen durften. Meine Klasse hat beschlossen, Ihnen zu helfen. Wir werden im nächsten Monat einen Kuchenbasar veranstalten. Das Geld werden wir Ihnen dann für Futter und Decken bringen. Unsere Lehrerin wird uns dabei helfen. Werden Sie zur Übergabe in unsere Schule kommen? Wir werden Ihnen dann auch ein Stück Kuchen aufheben, versprochen!\n\nAußerdem werden wir für die Hunde Spielzeug basteln. Wir haben gelesen, dass man aus alten Handtüchern feste Zerrseile knoten kann. Jedes Kind wird zwei Handtücher von zu Hause mitbringen. Ich werde mit meinem Freund Kemal die Seile knoten, denn er kennt sich gut mit Knoten aus. Für die Katzen werden Lotta und Jonas kleine Bälle aus Wollresten wickeln. Wir hoffen, dass die Tiere damit viel Spaß haben werden.\n\nHerzliche Grüße\n\nIhre Klasse 4c, für alle geschrieben von Paulina",
+      "lang": "Liebe Frau Petersen,\n\nvielen Dank, dass wir Sie letzte Woche im Tierheim besuchen durften. Meine Klasse hat beschlossen, Ihnen zu helfen. Wir werden im nächsten Monat einen Kuchenbasar veranstalten. Das Geld werden wir Ihnen dann für Futter und Decken bringen. Unsere Lehrerin wird uns dabei helfen. Werden Sie zur Übergabe in unsere Schule kommen? Wir werden Ihnen dann auch ein Stück Kuchen aufheben, versprochen!\n\nAußerdem werden wir für die Hunde Spielzeug basteln. Wir haben gelesen, dass man aus alten Handtüchern feste Zerrseile knoten kann. Jedes Kind wird zwei Handtücher von zu Hause mitbringen. Ich werde mit meinem Freund Kemal die Seile knoten, denn er kennt sich gut mit Knoten aus. Für die Katzen werden Lotta und Jonas kleine Bälle aus Wollresten wickeln. Wir hoffen, dass die Tiere damit viel Spaß haben werden.\n\nAm meisten hat uns der alte Hund Bruno gefallen. Er hat uns so traurig angeschaut. Wir hoffen sehr, dass er bald eine neue Familie finden wird. Bitte schreiben Sie uns, wie es ihm geht. Wenn wir groß sind, werden einige von uns bestimmt selbst einem Tier aus dem Tierheim ein Zuhause geben. Ich selbst wünsche mir schon lange einen Hund. Meine Eltern sagen, dass wir darüber reden werden, wenn wir in eine größere Wohnung ziehen. Bis dahin werde ich weiter Bücher über Hunde lesen. Wir freuen uns schon darauf, Sie bald wiederzusehen.\n\nHerzliche Grüße\n\nIhre Klasse 4c, für alle geschrieben von Paulina"
+    }
+  },
+  {
+    "id": "der-fuchs-in-der-stadt",
+    "title": "Der Fuchs in der Stadt",
+    "topic": "tiere",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "adjektive"],
+    "variants": {
+      "kurz": "Es war ein kalter, nebliger Morgen im November. Ella stand am Fenster und wartete auf den Schulbus. Plötzlich entdeckte sie im Garten der Nachbarn ein rotbraunes Tier mit einem buschigen Schwanz. Zuerst hielt sie es für eine Katze. Doch dann sah sie die spitzen Ohren und die schmale, schwarze Schnauze. Es war ein Fuchs! Mitten in der Stadt! Ella hielt den Atem an und rührte sich nicht. Sie wollte das schöne Tier auf keinen Fall verscheuchen.",
+      "mittel": "Es war ein kalter, nebliger Morgen im November. Ella stand am Fenster und wartete auf den Schulbus. Plötzlich entdeckte sie im Garten der Nachbarn ein rotbraunes Tier mit einem buschigen Schwanz. Zuerst hielt sie es für eine Katze. Doch dann sah sie die spitzen Ohren und die schmale, schwarze Schnauze. Es war ein Fuchs! Mitten in der Stadt! Ella hielt den Atem an und rührte sich nicht. Sie wollte das schöne Tier auf keinen Fall verscheuchen.\n\nDer Fuchs schnüffelte neugierig an der Mülltonne und scharrte im feuchten Laub. Dann hob er den Kopf und schaute direkt zu Ella hinauf. Für einen kurzen Augenblick sahen sie sich an. Danach lief der Fuchs mit leisen, schnellen Schritten unter der Hecke hindurch und verschwand. In der Schule erzählte Ella sofort davon. Ihr Lehrer erklärte, dass viele Füchse inzwischen in Städten leben.",
+      "lang": "Es war ein kalter, nebliger Morgen im November. Ella stand am Fenster und wartete auf den Schulbus. Plötzlich entdeckte sie im Garten der Nachbarn ein rotbraunes Tier mit einem buschigen Schwanz. Zuerst hielt sie es für eine Katze. Doch dann sah sie die spitzen Ohren und die schmale, schwarze Schnauze. Es war ein Fuchs! Mitten in der Stadt! Ella hielt den Atem an und rührte sich nicht. Sie wollte das schöne Tier auf keinen Fall verscheuchen.\n\nDer Fuchs schnüffelte neugierig an der Mülltonne und scharrte im feuchten Laub. Dann hob er den Kopf und schaute direkt zu Ella hinauf. Für einen kurzen Augenblick sahen sie sich an. Danach lief der Fuchs mit leisen, schnellen Schritten unter der Hecke hindurch und verschwand. In der Schule erzählte Ella sofort davon. Ihr Lehrer erklärte, dass viele Füchse inzwischen in Städten leben.\n\nEr erklärte weiter, dass Füchse in Städten genug Nahrung finden: Mäuse, Regenwürmer, Obst und leider auch Essensreste aus offenen Mülltonnen. In Parks, alten Schuppen oder unter Gartenhäusern bauen sie ihre Höhlen. Füttern sollte man sie aber nicht, sonst verlieren sie ihre natürliche Scheu. Am Abend legte sich Ella mit einer warmen Decke ans Fenster. Lange wartete sie geduldig. Gerade als sie aufgeben wollte, huschte ein dunkler Schatten über den Rasen. Ella lächelte. Ihr neuer Nachbar war wieder da."
+    }
   }
 ]

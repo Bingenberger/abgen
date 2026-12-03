@@ -24,5 +24,130 @@
       "mittel": "Jeden Morgen schreibt die Klasse 4b das Wetter auf. Dafür haben die Kinder im Schulgarten eine kleine Wetterstation gebaut. Die Kinder lesen am Thermometer die Temperatur ab, zählen die Wolken und schauen an der Fahne auf dem Schuldach, aus welcher Richtung der Wind weht. In einem Becher sammeln sie das Regenwasser. Am Ende des Monats zeichnen sie ein Diagramm. So sehen sie, an wie vielen Tagen es geregnet hat und welcher Tag der wärmste war. Die Ergebnisse hängen im Klassenzimmer an der Pinnwand.\n\nAuch die Wolken verraten etwas über das Wetter. Kleine weiße Schäfchenwolken bringen meist schönes Wetter. Hohe, dunkle Wolkentürme können ein Gewitter ankündigen. Wenn die Wolkendecke grau und dicht ist, regnet es oft den ganzen Tag. Feine, hohe Schleierwolken zeigen manchmal, dass sich das Wetter bald ändert. Die Kinder vergleichen ihre Beobachtungen mit dem Wetterbericht im Radio und in der Zeitung. Oft stimmen beide überein, manchmal aber auch nicht.",
       "lang": "Jeden Morgen schreibt die Klasse 4b das Wetter auf. Dafür haben die Kinder im Schulgarten eine kleine Wetterstation gebaut. Die Kinder lesen am Thermometer die Temperatur ab, zählen die Wolken und schauen an der Fahne auf dem Schuldach, aus welcher Richtung der Wind weht. In einem Becher sammeln sie das Regenwasser. Am Ende des Monats zeichnen sie ein Diagramm. So sehen sie, an wie vielen Tagen es geregnet hat und welcher Tag der wärmste war. Die Ergebnisse hängen im Klassenzimmer an der Pinnwand.\n\nAuch die Wolken verraten etwas über das Wetter. Kleine weiße Schäfchenwolken bringen meist schönes Wetter. Hohe, dunkle Wolkentürme können ein Gewitter ankündigen. Wenn die Wolkendecke grau und dicht ist, regnet es oft den ganzen Tag. Feine, hohe Schleierwolken zeigen manchmal, dass sich das Wetter bald ändert. Die Kinder vergleichen ihre Beobachtungen mit dem Wetterbericht im Radio und in der Zeitung. Oft stimmen beide überein, manchmal aber auch nicht.\n\nWetterforscher arbeiten ähnlich, nur mit viel mehr Messgeräten. Überall im Land stehen Wetterstationen. Sie messen rund um die Uhr Temperatur, Luftdruck, Wind und Regenmenge. Satelliten fotografieren die Wolken aus dem Weltall. Aus all diesen Daten berechnen Computer, wie das Wetter in den nächsten Tagen wird. Für morgen ist eine Vorhersage meistens recht genau. Für die nächste Woche ist sie schon viel unsicherer, weil sich das Wetter ständig verändert. Ganz sicher ist eine Wettervorhersage deshalb nie. Trotzdem ist sie sehr wichtig: Bauern, Piloten, Seeleute und auch die Klasse 4b planen danach ihren Tag."
     }
+  },
+  {
+    "id": "der-schneemann",
+    "title": "Der Schneemann",
+    "topic": "jahreszeiten",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Es schneit. Ole und Mia laufen nach draußen. Sie rollen eine große Kugel. Dann rollen sie eine kleine Kugel.",
+      "mittel": "Es schneit. Ole und Mia laufen nach draußen. Sie rollen eine große Kugel. Dann rollen sie eine kleine Kugel.\n\nOle hebt die kleine Kugel hoch. Mia holt zwei Steine für die Augen. Eine Möhre wird die Nase. Der Schneemann lacht mit einem Mund aus Ästen.",
+      "lang": "Es schneit. Ole und Mia laufen nach draußen. Sie rollen eine große Kugel. Dann rollen sie eine kleine Kugel.\n\nOle hebt die kleine Kugel hoch. Mia holt zwei Steine für die Augen. Eine Möhre wird die Nase. Der Schneemann lacht mit einem Mund aus Ästen.\n\nZum Schluss bekommt der Schneemann einen alten Hut. Mia bindet ihm ihren Schal um. Die Kinder tanzen um ihn herum. Dann gehen sie ins Haus. Dort trinken sie heißen Kakao."
+    }
+  },
+  {
+    "id": "raetsel-schneeflocke",
+    "title": "Was bin ich?",
+    "topic": "jahreszeiten",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich falle vom Himmel. Ich bin weiß und kalt. Ich bin ganz klein und leicht. Auf deiner warmen Hand schmelze ich. Was bin ich?"
+    },
+    "solution": "die Schneeflocke"
+  },
+  {
+    "id": "fruehling-gedicht",
+    "title": "Frühling",
+    "topic": "jahreszeiten",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Die Sonne lacht, der Schnee ist fort,\nes blüht und summt an jedem Ort.\nDer Vogel singt im grünen Baum,\ndie Wiese ist ein bunter Traum.\nDer Hase hoppelt übers Feld,\nder Frühling ist so schön, die Welt!"
+    }
+  },
+  {
+    "id": "der-drachen",
+    "title": "Der Drachen",
+    "topic": "jahreszeiten",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Im Oktober wehte ein kräftiger Wind. Tarek und seine Mutter gingen mit einem roten Drachen auf das Feld. „Halt die Schnur gut fest!“, rief Mama. Tarek rannte los. Der Drachen stieg hoch in den Himmel. „Er fliegt!“, jubelte Tarek.",
+      "mittel": "Im Oktober wehte ein kräftiger Wind. Tarek und seine Mutter gingen mit einem roten Drachen auf das Feld. „Halt die Schnur gut fest!“, rief Mama. Tarek rannte los. Der Drachen stieg hoch in den Himmel. „Er fliegt!“, jubelte Tarek.\n\nPlötzlich kam ein starker Windstoß. Die Schnur rutschte Tarek aus der Hand. „Mein Drachen!“, schrie er. Der Drachen flog über das Feld und landete in einem Baum.",
+      "lang": "Im Oktober wehte ein kräftiger Wind. Tarek und seine Mutter gingen mit einem roten Drachen auf das Feld. „Halt die Schnur gut fest!“, rief Mama. Tarek rannte los. Der Drachen stieg hoch in den Himmel. „Er fliegt!“, jubelte Tarek.\n\nPlötzlich kam ein starker Windstoß. Die Schnur rutschte Tarek aus der Hand. „Mein Drachen!“, schrie er. Der Drachen flog über das Feld und landete in einem Baum.\n\nTarek war traurig. Doch da kam ein Bauer mit einer langen Leiter. Er kletterte hinauf und holte den Drachen vorsichtig herunter. Nur ein kleines Loch war im Papier. „Das kleben wir zu Hause wieder“, sagte Mama. Tarek bedankte sich bei dem Bauern. Am nächsten Wochenende ließ er den Drachen wieder steigen. Diesmal band er die Schnur an seinem Handgelenk fest."
+    }
+  },
+  {
+    "id": "die-vier-jahreszeiten",
+    "title": "Die vier Jahreszeiten",
+    "topic": "jahreszeiten",
+    "grade": 2,
+    "type": "sachtext",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Ein Jahr hat vier Jahreszeiten: Frühling, Sommer, Herbst und Winter. Im Frühling wird es wärmer. Die Bäume bekommen neue Blätter, und viele Blumen blühen. Die Zugvögel kommen aus dem Süden zurück.",
+      "mittel": "Ein Jahr hat vier Jahreszeiten: Frühling, Sommer, Herbst und Winter. Im Frühling wird es wärmer. Die Bäume bekommen neue Blätter, und viele Blumen blühen. Die Zugvögel kommen aus dem Süden zurück.\n\nIm Sommer sind die Tage lang und warm. Die Kinder gehen ins Freibad. Auf den Feldern wird das Getreide reif. Im Herbst werden die Blätter bunt und fallen von den Bäumen.",
+      "lang": "Ein Jahr hat vier Jahreszeiten: Frühling, Sommer, Herbst und Winter. Im Frühling wird es wärmer. Die Bäume bekommen neue Blätter, und viele Blumen blühen. Die Zugvögel kommen aus dem Süden zurück.\n\nIm Sommer sind die Tage lang und warm. Die Kinder gehen ins Freibad. Auf den Feldern wird das Getreide reif. Im Herbst werden die Blätter bunt und fallen von den Bäumen.\n\nIm Herbst ernten die Menschen Äpfel, Birnen und Kürbisse. Oft ist es windig und neblig. Im Winter ist es kalt. Die Tage sind kurz, und es wird früh dunkel. Manchmal schneit es, und die Seen frieren zu. Viele Tiere halten Winterschlaf. Dann beginnt das Jahr wieder von vorn mit dem Frühling."
+    }
+  },
+  {
+    "id": "sommer-am-see-tagebuch",
+    "title": "Sommer am See",
+    "topic": "jahreszeiten",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt", "komposita"],
+    "variants": {
+      "kurz": "Donnerstag, 18. Juli\n\nHeute war der heißeste Tag des Jahres. Das Thermometer hat am Mittag fast 35 Grad angezeigt. Deshalb sind wir mit den Fahrrädern zum Badesee gefahren. Ich habe meine neue Taucherbrille ausprobiert. Unter Wasser habe ich kleine Fische und grüne Wasserpflanzen gesehen. Mein Bruder hat die ganze Zeit Steine ins Wasser geworfen.",
+      "mittel": "Donnerstag, 18. Juli\n\nHeute war der heißeste Tag des Jahres. Das Thermometer hat am Mittag fast 35 Grad angezeigt. Deshalb sind wir mit den Fahrrädern zum Badesee gefahren. Ich habe meine neue Taucherbrille ausprobiert. Unter Wasser habe ich kleine Fische und grüne Wasserpflanzen gesehen. Mein Bruder hat die ganze Zeit Steine ins Wasser geworfen.\n\nAm Nachmittag haben wir uns unter einen großen Sonnenschirm gelegt. Mama hat uns immer wieder mit Sonnencreme eingecremt. Wir haben Wassermelone gegessen und Kirschkerne um die Wette gespuckt. Ich habe gewonnen! Danach habe ich mit meinem Bruder eine Sandburg am Ufer gebaut. Eine Welle hat den Burggraben mit Wasser gefüllt.",
+      "lang": "Donnerstag, 18. Juli\n\nHeute war der heißeste Tag des Jahres. Das Thermometer hat am Mittag fast 35 Grad angezeigt. Deshalb sind wir mit den Fahrrädern zum Badesee gefahren. Ich habe meine neue Taucherbrille ausprobiert. Unter Wasser habe ich kleine Fische und grüne Wasserpflanzen gesehen. Mein Bruder hat die ganze Zeit Steine ins Wasser geworfen.\n\nAm Nachmittag haben wir uns unter einen großen Sonnenschirm gelegt. Mama hat uns immer wieder mit Sonnencreme eingecremt. Wir haben Wassermelone gegessen und Kirschkerne um die Wette gespuckt. Ich habe gewonnen! Danach habe ich mit meinem Bruder eine Sandburg am Ufer gebaut. Eine Welle hat den Burggraben mit Wasser gefüllt.\n\nGegen Abend sind am Himmel dunkle Wolken aufgezogen. Plötzlich hat es gedonnert. Alle Leute sind schnell aus dem Wasser gekommen. Wir haben unsere Sachen gepackt und sind nach Hause geradelt. Kurz bevor wir angekommen sind, hat es angefangen zu regnen. Die Regentropfen waren warm. Wir sind klatschnass geworden, aber es hat uns nichts ausgemacht. Zu Hause haben wir heiß geduscht und Nudeln gegessen. Das war ein toller Sommertag."
+    }
+  },
+  {
+    "id": "der-regenbogen",
+    "title": "Wie entsteht ein Regenbogen?",
+    "topic": "jahreszeiten",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Ein Regenbogen ist ein buntes Band am Himmel. Man sieht ihn nur, wenn gleichzeitig die Sonne scheint und es regnet. Außerdem muss die Sonne hinter dir stehen, und der Regen muss vor dir fallen. Am häufigsten sieht man Regenbögen deshalb am Morgen oder am späten Nachmittag, wenn die Sonne tief steht.",
+      "mittel": "Ein Regenbogen ist ein buntes Band am Himmel. Man sieht ihn nur, wenn gleichzeitig die Sonne scheint und es regnet. Außerdem muss die Sonne hinter dir stehen, und der Regen muss vor dir fallen. Am häufigsten sieht man Regenbögen deshalb am Morgen oder am späten Nachmittag, wenn die Sonne tief steht.\n\nDas Sonnenlicht sieht für uns weiß aus. In Wirklichkeit besteht es aber aus vielen Farben. Wenn das Licht in einen Regentropfen fällt, wird es gebrochen und in seine Farben zerlegt. Jeder Tropfen wirkt dabei wie ein winziges Prisma. Ein Prisma ist ein geschliffenes Glas, das Licht in Farben aufteilt.",
+      "lang": "Ein Regenbogen ist ein buntes Band am Himmel. Man sieht ihn nur, wenn gleichzeitig die Sonne scheint und es regnet. Außerdem muss die Sonne hinter dir stehen, und der Regen muss vor dir fallen. Am häufigsten sieht man Regenbögen deshalb am Morgen oder am späten Nachmittag, wenn die Sonne tief steht.\n\nDas Sonnenlicht sieht für uns weiß aus. In Wirklichkeit besteht es aber aus vielen Farben. Wenn das Licht in einen Regentropfen fällt, wird es gebrochen und in seine Farben zerlegt. Jeder Tropfen wirkt dabei wie ein winziges Prisma. Ein Prisma ist ein geschliffenes Glas, das Licht in Farben aufteilt.\n\nDie Farben des Regenbogens haben immer die gleiche Reihenfolge: außen Rot, dann Orange, Gelb, Grün, Blau und innen Violett. Manchmal sieht man sogar einen zweiten, schwächeren Regenbogen darüber. Bei ihm ist die Reihenfolge der Farben genau umgekehrt. Einen kleinen Regenbogen kannst du selbst machen: Stelle dich an einem sonnigen Tag mit dem Rücken zur Sonne und sprühe mit einem Gartenschlauch feine Wassertropfen in die Luft. Mit etwas Glück leuchtet vor dir ein Regenbogen."
+    }
+  },
+  {
+    "id": "herbstwind-gedicht",
+    "title": "Der Herbstwind",
+    "topic": "jahreszeiten",
+    "grade": 3,
+    "type": "gedicht",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Der Herbstwind pfeift ums ganze Haus,\ner bläst die letzten Blätter raus.\nEr rüttelt wild an Tür und Tor\nund singt uns laut sein Lied ins Ohr.\n\nEr wirbelt Laub in Gelb und Rot\nund schaukelt hoch das kleine Boot.\nDoch kommt die Nacht, dann wird er still\nund schläft, so lang er schlafen will."
+    }
+  },
+  {
+    "id": "brief-aus-der-skifreizeit",
+    "title": "Brief aus der Skifreizeit",
+    "topic": "jahreszeiten",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Liebe Oma,\n\nich schreibe dir aus den Bergen! Wir sind gestern in der Skihütte angekommen. Hier liegt so viel Schnee, dass die Autos wie weiße Hügel aussehen. Morgen werde ich zum ersten Mal auf Skiern stehen. Ein Skilehrer wird uns zeigen, wie man bremst und Kurven fährt. Meine Freundin Alina wird auch dabei sein. Sie kann schon ein bisschen Ski fahren und wird mir helfen.\n\nGanz liebe Grüße aus dem Schnee\n\ndeine Merle",
+      "mittel": "Liebe Oma,\n\nich schreibe dir aus den Bergen! Wir sind gestern in der Skihütte angekommen. Hier liegt so viel Schnee, dass die Autos wie weiße Hügel aussehen. Morgen werde ich zum ersten Mal auf Skiern stehen. Ein Skilehrer wird uns zeigen, wie man bremst und Kurven fährt. Meine Freundin Alina wird auch dabei sein. Sie kann schon ein bisschen Ski fahren und wird mir helfen.\n\nAm Mittwoch werden wir eine Wanderung mit Schneeschuhen machen. Die sehen aus wie große Tennisschläger, die man unter die Stiefel schnallt. Damit wird man nicht so tief im Schnee einsinken. Ich bin schon sehr gespannt, ob ich damit laufen kann oder ob ich ständig hinfallen werde. Unser Betreuer hat gesagt, dass wir vielleicht Spuren von Gämsen sehen werden.\n\nGanz liebe Grüße aus dem Schnee\n\ndeine Merle",
+      "lang": "Liebe Oma,\n\nich schreibe dir aus den Bergen! Wir sind gestern in der Skihütte angekommen. Hier liegt so viel Schnee, dass die Autos wie weiße Hügel aussehen. Morgen werde ich zum ersten Mal auf Skiern stehen. Ein Skilehrer wird uns zeigen, wie man bremst und Kurven fährt. Meine Freundin Alina wird auch dabei sein. Sie kann schon ein bisschen Ski fahren und wird mir helfen.\n\nAm Mittwoch werden wir eine Wanderung mit Schneeschuhen machen. Die sehen aus wie große Tennisschläger, die man unter die Stiefel schnallt. Damit wird man nicht so tief im Schnee einsinken. Ich bin schon sehr gespannt, ob ich damit laufen kann oder ob ich ständig hinfallen werde. Unser Betreuer hat gesagt, dass wir vielleicht Spuren von Gämsen sehen werden.\n\nFür Donnerstag ist ein Schneesturm angesagt. Dann werden wir in der Hütte bleiben und Spiele spielen. Am Abend wird es ein Fondue mit Käse geben, darauf freue ich mich schon. Am Freitag werden wir zum Abschluss ein Rodelrennen veranstalten. Ich werde mit meinem Schlitten gegen Alina antreten. Ich glaube, sie wird gewinnen, denn ihr Schlitten ist viel schneller. Wenn ich zurück bin, werde ich dich sofort besuchen. Dann werde ich dir alle Fotos zeigen. Bitte backe bis dahin wieder deine leckeren Zimtschnecken! Ich werde dir dafür eine kleine Holzgämse aus dem Andenkenladen mitbringen.\n\nGanz liebe Grüße aus dem Schnee\n\ndeine Merle"
+    }
+  },
+  {
+    "id": "der-erste-schnee",
+    "title": "Der erste Schnee",
+    "topic": "jahreszeiten",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["satzarten", "praeteritum"],
+    "variants": {
+      "kurz": "Als Jaro am Morgen die Vorhänge aufzog, traute er seinen Augen kaum. Die ganze Straße war weiß! Auf den Autos lag eine dicke Schneeschicht, und von den Dächern hingen Eiszapfen. „Es hat geschneit!“, rief er so laut, dass seine kleine Schwester Nele aus dem Bett fiel. Sie rieb sich die Augen. „Wirklich? Ist es viel?“, fragte sie verschlafen. Jaro nickte begeistert und zeigte aus dem Fenster. Auch auf dem Spielplatz gegenüber lag eine dicke, glitzernde Decke.",
+      "mittel": "Als Jaro am Morgen die Vorhänge aufzog, traute er seinen Augen kaum. Die ganze Straße war weiß! Auf den Autos lag eine dicke Schneeschicht, und von den Dächern hingen Eiszapfen. „Es hat geschneit!“, rief er so laut, dass seine kleine Schwester Nele aus dem Bett fiel. Sie rieb sich die Augen. „Wirklich? Ist es viel?“, fragte sie verschlafen. Jaro nickte begeistert und zeigte aus dem Fenster. Auch auf dem Spielplatz gegenüber lag eine dicke, glitzernde Decke.\n\nIn Windeseile zogen die beiden ihre Schneehosen, Mützen und Handschuhe an. Das Frühstück schlangen sie hinunter. Draußen knirschte der Schnee unter ihren Stiefeln. Nele ließ sich rückwärts in den Schnee fallen und machte einen Schneeengel. Wie schön das aussah! Jaro formte einen Schneeball und warf ihn gegen den Gartenzaun. Plötzlich traf ihn selbst ein Schneeball am Rücken. Wer war das gewesen?",
+      "lang": "Als Jaro am Morgen die Vorhänge aufzog, traute er seinen Augen kaum. Die ganze Straße war weiß! Auf den Autos lag eine dicke Schneeschicht, und von den Dächern hingen Eiszapfen. „Es hat geschneit!“, rief er so laut, dass seine kleine Schwester Nele aus dem Bett fiel. Sie rieb sich die Augen. „Wirklich? Ist es viel?“, fragte sie verschlafen. Jaro nickte begeistert und zeigte aus dem Fenster. Auch auf dem Spielplatz gegenüber lag eine dicke, glitzernde Decke.\n\nIn Windeseile zogen die beiden ihre Schneehosen, Mützen und Handschuhe an. Das Frühstück schlangen sie hinunter. Draußen knirschte der Schnee unter ihren Stiefeln. Nele ließ sich rückwärts in den Schnee fallen und machte einen Schneeengel. Wie schön das aussah! Jaro formte einen Schneeball und warf ihn gegen den Gartenzaun. Plötzlich traf ihn selbst ein Schneeball am Rücken. Wer war das gewesen?\n\nHinter der Hecke kicherte jemand. Es war Herr Lindner, der alte Nachbar. Er hielt schon den nächsten Schneeball in der Hand. „Na, wollt ihr eine Schneeballschlacht?“, rief er. Was für eine Frage! Eine halbe Stunde lang flogen die Schneebälle hin und her. Am Ende waren alle drei völlig außer Atem und lachten. Herr Lindner lud die Kinder zu heißem Tee ein. Er erzählte, dass er als Junge im Winter mit dem Schlitten zur Schule gefahren war. Kaum zu glauben! Als die beiden nach Hause gingen, fielen schon wieder dicke Flocken vom Himmel."
+    }
   }
 ]

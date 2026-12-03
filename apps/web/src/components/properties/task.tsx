@@ -47,7 +47,7 @@ const OPERATIONS: { value: Operation; label: string }[] = [
 ];
 
 /** Aufgabenarten ohne Zahlen: kein Zahlenraum, keine Null. */
-const NO_RANGE_KINDS = new Set<TaskKind>(['gridPattern']);
+const NO_RANGE_KINDS = new Set<TaskKind>(['gridPattern', 'readColor']);
 
 const CROSSINGS = [
   { value: 'any', label: 'beliebig' },
@@ -965,6 +965,28 @@ function Phase6Fields({ item }: { item: TaskItem }) {
             onChange={(value) => set({ difficulty: value ?? 'medium' })}
           />
         </>
+      );
+
+    case 'readColor':
+      return (
+        <div className="grid-two">
+          <NumberField
+            label="Sätze"
+            step={1}
+            min={1}
+            max={8}
+            value={number('sentences', 4)}
+            onChange={(sentences) => set({ sentences })}
+          />
+          <NumberField
+            label="Bilder ohne Satz"
+            step={1}
+            min={0}
+            max={4}
+            value={number('distractors', 2)}
+            onChange={(distractors) => set({ distractors })}
+          />
+        </div>
       );
 
     case 'calcLine': {

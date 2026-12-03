@@ -63,6 +63,7 @@ export const TASK_KINDS = [
   'abacus',
   'discoveryPacket',
   'gridPattern',
+  'readColor',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });

@@ -117,6 +117,7 @@ const KINDS = [
   'abacus',
   'discoveryPacket',
   'gridPattern',
+  'readColor',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

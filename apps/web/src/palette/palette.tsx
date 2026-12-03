@@ -327,7 +327,7 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
   [
     'sprache',
     'Sprache & Rätsel',
-    ['wordSearch', 'letterCloud', 'crossword', 'syllablePuzzle', 'phonicsTable'],
+    ['wordSearch', 'letterCloud', 'crossword', 'syllablePuzzle', 'phonicsTable', 'readColor'],
   ],
   [
     'pruefen',

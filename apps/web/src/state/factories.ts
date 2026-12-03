@@ -76,6 +76,7 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'abacus', label: 'Rechenrahmen' },
   { kind: 'discoveryPacket', label: 'Entdeckerpäckchen' },
   { kind: 'gridPattern', label: 'Kästchenmuster' },
+  { kind: 'readColor', label: 'Lesemalblatt' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -158,6 +159,8 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
       };
     case 'abacus':
       return { range: { min: 1, max: 20 }, taskType: 'read', size: 20 };
+    case 'readColor':
+      return { range: { min: 0, max: 0 }, taskType: 'color', sentences: 4, distractors: 2 };
     case 'gridPattern':
       return {
         range: { min: 0, max: 0 },
@@ -285,6 +288,8 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 170, height: 66 };
     case 'gridPattern':
       return { width: 170, height: 80 };
+    case 'readColor':
+      return { width: 170, height: 100 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':

@@ -46,3 +46,18 @@ test.describe('Kästchenmuster', () => {
     await expect(properties(page).getByText('Spiegelachse')).toHaveCount(0);
   });
 });
+
+test.describe('Lesemalblatt', () => {
+  test('Sätze und Bilder; mehr Sätze ergeben mehr Bilder', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertExercise(page, 'readColor');
+    await expect(field(page).locator('.ab-readcolor-sentence')).toHaveCount(4);
+    await expect(field(page).locator('.ab-readcolor-picture')).toHaveCount(6);
+    await expect(properties(page).getByText('Zahlenraum von')).toHaveCount(0);
+    const sentences = properties(page).getByLabel('Sätze', { exact: true });
+    await sentences.fill('6');
+    await sentences.blur();
+    await expect(field(page).locator('.ab-readcolor-sentence')).toHaveCount(6);
+    await expect(field(page).locator('.ab-readcolor-picture')).toHaveCount(8);
+  });
+});

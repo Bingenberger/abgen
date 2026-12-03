@@ -51,4 +51,9 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Lesemalblatt behält Satz- und Bilderzahl', () => {
+    const config = { range: { min: 0, max: 0 }, taskType: 'color', sentences: 6, distractors: 1 };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
 });

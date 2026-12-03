@@ -44,6 +44,16 @@ const PICTURES: Record<string, string> = {
   Schule: 'M6 27L32 7L58 27ZM11 27v30h42V27M27 57V40h10v17M17 32h5v5h-5Zm25 0h5v5h-5Z',
   Buch: 'M5 12Q18 5 32 12Q46 5 59 12V52Q46 45 32 52Q18 45 5 52ZM32 12v40',
 };
+/** Gibt es zu diesem Wort ein Lautbild? */
+export function hasPhonicsPicture(word: string): boolean {
+  return Object.hasOwn(PICTURES, word);
+}
+
+/** Pfad des Lautbilds (Raster 64 × 64) oder `undefined`. */
+export function phonicsPicturePath(word: string): string | undefined {
+  return hasPhonicsPicture(word) ? PICTURES[word] : undefined;
+}
+
 export function PhonicsPicture({ word }: { word: string }) {
   const path = PICTURES[word];
   return path ? (

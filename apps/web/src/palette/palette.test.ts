@@ -98,6 +98,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Kreuzworträtsel',
       'Silbenrätsel',
       'Anlauttabelle',
+      'Lesemalblatt',
     ]);
     expect(labels('Lösen & Prüfen')).toEqual([
       'Richtig/Falsch',

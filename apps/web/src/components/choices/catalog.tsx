@@ -92,6 +92,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'crossword',
       'syllablePuzzle',
       'phonicsTable',
+      'readColor',
     ],
   },
 ];

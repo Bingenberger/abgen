@@ -96,6 +96,9 @@ export function TextLibraryDialog({ open, onClose }: TextLibraryDialogProps) {
     </label>
   );
 
+  // Geschlossen nicht im DOM: Filter und Vorschau sollen keine Beschriftungen der Seite doppeln.
+  if (!open) return null;
+
   return (
     <dialog
       className="help-dialog textlib-dialog"

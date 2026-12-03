@@ -138,12 +138,14 @@ function Arc({
   below,
   label,
   color,
+  slot,
 }: {
   from: number;
   to: number;
   below: boolean;
   label: string;
   color: string;
+  slot?: string;
 }) {
   const width = Math.abs(to - from);
   // Über dem Strich: Bogen vom Strich aus. Darunter (Ausgleich): unter den
@@ -181,7 +183,14 @@ function Arc({
         strokeWidth={0.35}
       />
       <polygon className="ab-calcline-head" points={points} fill={color} />
-      <text x={round2(labelX)} y={round2(labelY)} textAnchor="middle" fontSize={3.2} fill={color}>
+      <text
+        data-slot={slot}
+        x={round2(labelX)}
+        y={round2(labelY)}
+        textAnchor="middle"
+        fontSize={3.2}
+        fill={color}
+      >
         {label}
       </text>
     </g>
@@ -227,7 +236,7 @@ export function CalcLineField({ item, context }: { item: TaskItem; context: Rend
           MIN_GAP,
         );
         const at = (k: number) => lineStart + 7 + x[k]!;
-        const equation = [cell('a'), cell('op'), cell('b')].map((part) => shown(part, context));
+        const equation = [cell('a'), cell('op'), cell('b')];
         return (
           <g
             key={id}
@@ -235,7 +244,13 @@ export function CalcLineField({ item, context }: { item: TaskItem; context: Rend
             transform={index ? `translate(0 ${index * ROW})` : undefined}
           >
             <text x={1} y={LINE_Y + 1.3} fontSize={4.2} fill={look.stroke}>
-              {`${equation.join(' ')} =`}
+              {equation.map((part) => [
+                <tspan key={part?.slot} data-slot={part?.slot}>
+                  {shown(part, context)}
+                </tspan>,
+                ' ',
+              ])}
+              =
             </text>
             <Slot
               cell={cell('result')}
@@ -264,6 +279,7 @@ export function CalcLineField({ item, context }: { item: TaskItem; context: Rend
                   to={at(k + 1)}
                   below={below[k] ?? false}
                   label={String(jump.value)}
+                  slot={jump.slot}
                   color={jump.role === 'solution' ? look.solution : look.stroke}
                 />
               );

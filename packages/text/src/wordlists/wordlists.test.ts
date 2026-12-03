@@ -15,6 +15,28 @@ describe('eingebaute Wortlisten', () => {
     expect(builtInWordList('nrw')!.source!.publisher).toContain('QUA-LiS');
   });
 
+  it.each([
+    // [id, Wörter, Kennzeichen-Zählungen] – Zahlen aus der jeweiligen Quelle bzw. ihrer Auswertung
+    ['bw', 857, { k12: 414, k34: 451 }], // Schülerlisten 1/2 und 3/4; Quelle: „ca. 870“
+    ['be', 696, { haeufig: 100, k12: 299, k34: 300 }], // Quelle: 100 + ca. 300 + ca. 300
+    ['by', 573, { haeufig: 70 }], // je Wort ein Schwerpunkt, Paare wie „Baum – Bäume“
+    ['he', 890, {}], // Quelle: „rund 850“, dazu Paarformen
+    ['rp', 890, {}], // übernimmt die hessische Liste („Hessen“ → „Lehrerin“)
+    ['sh', 805, { funktionswort: 109, k12: 352, k34: 347 }],
+  ] as const)('Liste %s: %i Wörter', (id, words, tags) => {
+    expect(builtInWordList(id)!.words).toHaveLength(words);
+    for (const [tag, n] of Object.entries(tags)) expect(count(id, tag), tag).toBe(n);
+  });
+
+  it('Kennzeichen einer Liste kommen auch vor', () => {
+    for (const info of builtInWordLists())
+      for (const tag of info.tags)
+        expect(
+          builtInWordList(info.id)!.words.some((entry) => entry.tags?.includes(tag.id)),
+          `${info.id}: ${tag.id}`,
+        ).toBe(true);
+  });
+
   it('jede Liste: keine doppelten Wörter, Anzahl stimmt, Quelle gesetzt (außer abgen)', () => {
     for (const info of builtInWordLists()) {
       const list = builtInWordList(info.id)!;

@@ -62,7 +62,10 @@ function load(): Map<string, WordList> {
     .filter((name) => name.endsWith('.json'))
     .map((name) => {
       const list = JSON.parse(readFileSync(here(`./${name}`), 'utf8')) as Omit<WordList, 'count'>;
-      return { ...list, count: list.words.length } as WordList;
+      // Nur Kennzeichen anbieten, die in der Liste vorkommen.
+      const used = new Set(list.words.flatMap((entry) => entry.tags ?? []));
+      const tags = list.tags.filter((tag) => used.has(tag.id));
+      return { ...list, tags, count: list.words.length } as WordList;
     })
     .sort((a, b) => (a.state ?? a.title).localeCompare(b.state ?? b.title, 'de'));
   cache = new Map([...lists, general()].map((list) => [list.id, list]));

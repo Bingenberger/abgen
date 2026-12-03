@@ -864,6 +864,35 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </>
       );
 
+    case 'abacus': {
+      const size = config.size === 100 ? 100 : 20;
+      return (
+        <>
+          <Select
+            label="Rechenrahmen"
+            value={String(size)}
+            options={[
+              { value: '20', label: 'Zwanzigerrahmen' },
+              { value: '100', label: 'Hunderterrahmen' },
+            ]}
+            onChange={(value) => {
+              const next = value === '100' ? 100 : 20;
+              set({ size: next, range: { min: 1, max: next } });
+            }}
+          />
+          <Select
+            label="Gesucht"
+            value={config.taskType === 'draw' ? 'draw' : 'read'}
+            options={[
+              { value: 'read', label: 'Zahl ablesen' },
+              { value: 'draw', label: 'Kugeln einzeichnen' },
+            ]}
+            onChange={(value) => set({ taskType: value === 'draw' ? 'draw' : 'read' })}
+          />
+        </>
+      );
+    }
+
     case 'calcLine': {
       // Angezeigt wird, was der Generator tatsächlich nimmt; jede Änderung
       // läuft durch normalizeCalcLineConfig, damit nie Unpassendes stehen bleibt.

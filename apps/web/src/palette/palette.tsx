@@ -317,6 +317,7 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'hundredChart',
       'numberLine',
       'calcLine',
+      'abacus',
       'placeValueTable',
       'baseTenBlocks',
     ],

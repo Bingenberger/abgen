@@ -73,6 +73,7 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'hundredChart', label: 'Hundertertafel' },
   { kind: 'numberLine', label: 'Zahlenstrahl' },
   { kind: 'calcLine', label: 'Rechenstrich' },
+  { kind: 'abacus', label: 'Rechenrahmen' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -153,6 +154,8 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
         second: 'tensUnits',
         crossing: { tens: 'with' },
       };
+    case 'abacus':
+      return { range: { min: 1, max: 20 }, taskType: 'read', size: 20 };
     case 'clock':
       return {
         range: { min: 0, max: 12 },
@@ -259,6 +262,8 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 170, height: 30 };
     case 'calcLine':
       return { width: 170, height: 66 };
+    case 'abacus':
+      return { width: 140, height: 56 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':

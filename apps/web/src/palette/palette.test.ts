@@ -81,6 +81,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Hundertertafel',
       'Zahlenstrahl',
       'Rechenstrich',
+      'Rechenrahmen',
       'Stellenwerttafel',
       'Mehrsystemblöcke',
     ]);

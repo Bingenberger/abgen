@@ -25,4 +25,9 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Rechenrahmen behält Größe', () => {
+    const config = { range: { min: 0, max: 100 }, taskType: 'draw', size: 100 };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
 });

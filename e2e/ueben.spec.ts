@@ -114,6 +114,7 @@ const KINDS = [
   'phonicsTable',
   'wordProblem',
   'calcLine',
+  'abacus',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

@@ -768,6 +768,18 @@ test.describe('2.7 Lineatur', () => {
     await expect(page.locator('.item-linedText svg rect')).not.toHaveCount(0);
   });
 
+  test('Schwungübung: Vorlage und Nachspurmuster je Zeile, Fortsetzen ohne Nachspuren', async ({
+    page,
+  }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'Höhe', 48);
+    await chooseProperty(page, 'Schwungübung', 'garland');
+    await expect(page.locator('.item-linedText .ab-swing-model')).toHaveCount(3);
+    await expect(page.locator('.item-linedText .ab-swing-trace')).toHaveCount(3);
+    await chooseProperty(page, 'Vorgabe', 'continue');
+    await expect(page.locator('.item-linedText .ab-swing-trace')).toHaveCount(0);
+  });
+
   test('streckt die Lineatur', async ({ page }) => {
     await insertTool(page, 'Lineatur');
     await setShape(page, 'Höhe', 48);

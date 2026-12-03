@@ -98,7 +98,7 @@ export const TOOLS: readonly Tool[] = [
   {
     type: 'linedText',
     label: 'Lineatur',
-    hint: 'Schreiblineatur Klasse 1–4',
+    hint: 'Schreiblineatur Klasse 1–4, auch mit Schwungübung',
     icon: <TextAlignLeftIcon />,
   },
   {

@@ -126,4 +126,20 @@ describe('Färbung je Klassenstufe', () => {
     expect(group('Oberband')).toBeNull();
     expect(checkbox('Hauptzeile hervorheben')).toBeUndefined();
   });
+
+  it('Schwungübung wählen; „Vorgabe“ erst mit Muster', async () => {
+    await render([lined()]);
+    expect(group('Vorgabe')).toBeNull();
+    await act(async () =>
+      group('Schwungübung')!
+        .querySelector<HTMLButtonElement>('[data-choice-value="wave"]')!
+        .click(),
+    );
+    expect(setItemProperty).toHaveBeenCalledWith(['l-1'], 'swing', 'wave');
+    await render([lined({ swing: 'wave' })]);
+    await act(async () =>
+      group('Vorgabe')!.querySelector<HTMLButtonElement>('[data-choice-value="continue"]')!.click(),
+    );
+    expect(setItemProperty).toHaveBeenCalledWith(['l-1'], 'swingMode', 'continue');
+  });
 });

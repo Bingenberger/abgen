@@ -145,4 +145,23 @@ test.describe('Wortlisten-Werkstatt', () => {
     await dialog.getByRole('button', { name: 'Schließen' }).click();
     await expect(page.locator('.item-image')).toHaveCount(3);
   });
+
+  test('Übung erstellen: Wortsuche und Silbenrätsel mit den ausgewählten Wörtern', async ({
+    page,
+  }) => {
+    const dialog = await openWorkshop(page);
+    await dialog.getByLabel('Enthält alle von').fill('ie');
+    for (const word of ['Dieb', 'Brief', 'Ziege']) await hit(dialog, word).check();
+    await dialog.getByLabel('Übung erstellen').selectOption({ label: 'Wortsuche' });
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('.item-wordSearch')).toHaveCount(1);
+    await expect(page.locator('.ab-wordsearch-words')).toContainText('DIEB');
+    await expect(page.locator('.ab-wordsearch-words')).toContainText('ZIEGE');
+
+    // Die Auswahl bleibt für die nächste Übung erhalten.
+    await clickPaletteTile(page, 'Wortlisten');
+    await expect(dialog.getByText('3 ausgewählt')).toBeVisible();
+    await dialog.getByLabel('Übung erstellen').selectOption({ label: 'Schüttelwörter' });
+    await expect(page.locator('.item-letterCloud')).toHaveCount(3);
+  });
 });

@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { exerciseInsert, exerciseOptions } from './exercises.js';
+
+const words = [
+  { word: 'Biene', syllables: 'Bie=ne' },
+  { word: 'Brief' },
+  { word: 'Tasche', syllables: 'Ta=sche' },
+];
+
+describe('Übung aus der Auswahl', () => {
+  it('bietet die vorhandenen Formate an', () => {
+    expect(exerciseOptions().map((option) => option.label)).toEqual(
+      expect.arrayContaining(['Wortsuche', 'Schüttelwörter', 'Kreuzworträtsel', 'Silbenrätsel']),
+    );
+  });
+
+  it('Wortsuche: die Wörter als Wortliste, Gitter groß genug für das längste Wort', () => {
+    expect(exerciseInsert('wordSearch', words, {})).toEqual([
+      {
+        type: 'wordSearch',
+        options: { patch: { words: ['Biene', 'Brief', 'Tasche'], cols: 10, rows: 10 } },
+      },
+    ]);
+    const long = exerciseInsert('wordSearch', [{ word: 'Schmetterling' }], {});
+    expect(long[0]!.options.patch).toMatchObject({ cols: 13, rows: 13 });
+  });
+
+  it('Schüttelwörter: je Wort eine Wolke, höchstens acht', () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ word: `Wort${i}` }));
+    const out = exerciseInsert('scramble', many, {});
+    expect(out).toHaveLength(8);
+    expect(out[0]).toEqual({ type: 'letterCloud', options: { patch: { text: 'Wort0' } } });
+  });
+
+  it('Kreuzworträtsel: Einträge ohne Hinweis', () => {
+    expect(exerciseInsert('crossword', words, {})).toEqual([
+      {
+        type: 'task',
+        options: {
+          taskKind: 'crossword',
+          taskConfig: {
+            entries: [
+              { word: 'Biene', clue: '' },
+              { word: 'Brief', clue: '' },
+              { word: 'Tasche', clue: '' },
+            ],
+          },
+        },
+      },
+    ]);
+  });
+
+  it('Silbenrätsel: Silben aus der Liste, sonst aus dem Silbenmodul', () => {
+    const [entry] = exerciseInsert('syllablePuzzle', words, {});
+    const config = entry!.options.taskConfig as { words: string[] };
+    expect(config.words[0]).toBe('Bie=ne');
+    expect(config.words[2]).toBe('Ta=sche');
+    expect(config.words[1]).toBe('Brief');
+  });
+});

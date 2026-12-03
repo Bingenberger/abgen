@@ -2133,3 +2133,13 @@ button.link {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+.wordlist-exercise select {
+  min-height: var(--touch-target);
+  padding: 0 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}

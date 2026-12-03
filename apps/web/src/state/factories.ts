@@ -369,6 +369,8 @@ export interface CreateItemOptions {
   assetId?: string;
   /** Darstellung des Karofelds. */
   display?: Extract<Item, { type: 'grid' }>['display'];
+  /** Einstellungen der Aufgabe, die die Vorgaben überschreiben (Wortlisten-Werkstatt). */
+  taskConfig?: Record<string, unknown>;
 }
 
 function emptyCell(): TableCell {
@@ -484,7 +486,7 @@ export function createItemOfType(
         type: 'task',
         kind,
         mode: 'generated',
-        config: defaultTaskConfig(kind),
+        config: { ...defaultTaskConfig(kind), ...options.taskConfig },
         generator: { version: `${kind}@1.0.0`, reseed: 0 },
         resolved: [],
         display: { cellWidth: 12, cellHeight: 8, placeholder: 'box' },

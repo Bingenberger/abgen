@@ -1,0 +1,154 @@
+[
+  {
+    "id": "das-wettrennen",
+    "title": "Das Wettrennen",
+    "topic": "sport",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Lisa und Kofi stehen am Start. Sie wollen um die Wette rennen. Opa ruft: „Los!“ Beide laufen schnell.",
+      "mittel": "Lisa und Kofi stehen am Start. Sie wollen um die Wette rennen. Opa ruft: „Los!“ Beide laufen schnell.\n\nKofi ist vorn. Doch dann stolpert er. Er fällt ins Gras. Lisa bleibt stehen. Sie hilft Kofi auf.",
+      "lang": "Lisa und Kofi stehen am Start. Sie wollen um die Wette rennen. Opa ruft: „Los!“ Beide laufen schnell.\n\nKofi ist vorn. Doch dann stolpert er. Er fällt ins Gras. Lisa bleibt stehen. Sie hilft Kofi auf.\n\nKofi lacht. Ihm tut nichts weh. Jetzt laufen beide zusammen weiter. Sie halten sich an der Hand. Gleichzeitig kommen sie am Ziel an. Opa klatscht. Heute gibt es zwei Sieger."
+    }
+  },
+  {
+    "id": "raetsel-ball",
+    "title": "Was bin ich?",
+    "topic": "sport",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich bin rund. Du kannst mich werfen und fangen. Du kannst mich auch treten. Ich hüpfe auf dem Boden. Was bin ich?"
+    },
+    "solution": "der Ball"
+  },
+  {
+    "id": "im-schwimmbad",
+    "title": "Im Schwimmbad",
+    "topic": "sport",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Heute ist es heiß. Ida geht ins Schwimmbad. Das Wasser ist blau und kühl. Ida trägt bunte Schwimmflügel.",
+      "mittel": "Heute ist es heiß. Ida geht ins Schwimmbad. Das Wasser ist blau und kühl. Ida trägt bunte Schwimmflügel.\n\nIda springt vom Rand ins Wasser. Es spritzt sehr. Ihr großer Bruder Max taucht nach einem roten Ring. Er holt ihn vom Boden.",
+      "lang": "Heute ist es heiß. Ida geht ins Schwimmbad. Das Wasser ist blau und kühl. Ida trägt bunte Schwimmflügel.\n\nIda springt vom Rand ins Wasser. Es spritzt sehr. Ihr großer Bruder Max taucht nach einem roten Ring. Er holt ihn vom Boden.\n\nDann rutschen sie auf der langen Rutsche. Ida ruft laut. Danach essen sie ein kaltes Eis. Ida ist müde und froh. Morgen will sie wieder ins Schwimmbad."
+    }
+  },
+  {
+    "id": "feuer-wasser-sturm",
+    "title": "Feuer, Wasser, Sturm",
+    "topic": "sport",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Für dieses Spiel brauchst du viele Mitspieler und eine Turnhalle oder eine Wiese. Ein Kind ist der Spielleiter. Alle anderen laufen frei herum. Pass auf, dass niemand zusammenstößt! Der Spielleiter ruft eines von drei Wörtern. Was müssen die Kinder dann tun?",
+      "mittel": "Für dieses Spiel brauchst du viele Mitspieler und eine Turnhalle oder eine Wiese. Ein Kind ist der Spielleiter. Alle anderen laufen frei herum. Pass auf, dass niemand zusammenstößt! Der Spielleiter ruft eines von drei Wörtern. Was müssen die Kinder dann tun?\n\nRuft er „Feuer!“, rennen alle in eine Ecke. Ruft er „Wasser!“, klettern alle auf eine Bank oder einen Kasten. Ruft er „Sturm!“, legen sich alle flach auf den Boden.",
+      "lang": "Für dieses Spiel brauchst du viele Mitspieler und eine Turnhalle oder eine Wiese. Ein Kind ist der Spielleiter. Alle anderen laufen frei herum. Pass auf, dass niemand zusammenstößt! Der Spielleiter ruft eines von drei Wörtern. Was müssen die Kinder dann tun?\n\nRuft er „Feuer!“, rennen alle in eine Ecke. Ruft er „Wasser!“, klettern alle auf eine Bank oder einen Kasten. Ruft er „Sturm!“, legen sich alle flach auf den Boden.\n\nWer zu spät reagiert, scheidet aus und setzt sich an den Rand. Das letzte Kind im Spiel hat gewonnen. Es wird in der nächsten Runde Spielleiter. Ihr könnt euch auch neue Wörter ausdenken. Wie wäre es mit „Blitz!“? Dann bleiben alle wie eine Statue stehen. Viel Spaß beim Spielen!"
+    }
+  },
+  {
+    "id": "mein-erstes-turnier",
+    "title": "Mein erstes Turnier",
+    "topic": "sport",
+    "grade": 2,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Samstag, 9. März\n\nHeute habe ich mein erstes Handballturnier gespielt. Wir sind früh aufgestanden und mit dem Auto zur Sporthalle gefahren. Ich habe mein neues Trikot mit der Nummer sieben getragen. Vor dem ersten Spiel habe ich ganz doll Bauchkribbeln gehabt.",
+      "mittel": "Samstag, 9. März\n\nHeute habe ich mein erstes Handballturnier gespielt. Wir sind früh aufgestanden und mit dem Auto zur Sporthalle gefahren. Ich habe mein neues Trikot mit der Nummer sieben getragen. Vor dem ersten Spiel habe ich ganz doll Bauchkribbeln gehabt.\n\nDas erste Spiel haben wir verloren. Im zweiten Spiel habe ich ein Tor geworfen! Meine Mama hat auf der Tribüne laut gejubelt. Am Ende haben wir es knapp gewonnen.",
+      "lang": "Samstag, 9. März\n\nHeute habe ich mein erstes Handballturnier gespielt. Wir sind früh aufgestanden und mit dem Auto zur Sporthalle gefahren. Ich habe mein neues Trikot mit der Nummer sieben getragen. Vor dem ersten Spiel habe ich ganz doll Bauchkribbeln gehabt.\n\nDas erste Spiel haben wir verloren. Im zweiten Spiel habe ich ein Tor geworfen! Meine Mama hat auf der Tribüne laut gejubelt. Am Ende haben wir es knapp gewonnen.\n\nNach dem Turnier hat jedes Kind eine Medaille bekommen. Wir sind Dritter geworden. Unsere Trainerin hat gesagt, dass sie sehr stolz auf uns ist. Danach sind wir alle zusammen Pizza essen gegangen. Ich habe meine Medaille über mein Bett gehängt."
+    }
+  },
+  {
+    "id": "sport-gedicht",
+    "title": "Bewegung",
+    "topic": "sport",
+    "grade": 2,
+    "type": "gedicht",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Ich springe hoch, ich laufe schnell,\nich turne hin und her ganz hell.\nIch schwimme wie ein kleiner Fisch\nund klettre über Bank und Tisch.\nIch tanze, hüpfe, roll mich rund,\ndenn das hält mich fit und gesund."
+    }
+  },
+  {
+    "id": "die-olympischen-spiele",
+    "title": "Die Olympischen Spiele",
+    "topic": "sport",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["komposita", "nomen"],
+    "variants": {
+      "kurz": "Die Olympischen Spiele sind das größte Sportfest der Welt. Sportlerinnen und Sportler aus fast allen Ländern treten dort gegeneinander an. Es gibt Sommerspiele und Winterspiele. Beide finden alle vier Jahre statt, aber nicht im selben Jahr. Bei den Sommerspielen gibt es zum Beispiel Leichtathletik, Schwimmen und Turnen. Bei den Winterspielen messen sich die Sportler unter anderem im Skispringen, Eiskunstlauf und Biathlon.",
+      "mittel": "Die Olympischen Spiele sind das größte Sportfest der Welt. Sportlerinnen und Sportler aus fast allen Ländern treten dort gegeneinander an. Es gibt Sommerspiele und Winterspiele. Beide finden alle vier Jahre statt, aber nicht im selben Jahr. Bei den Sommerspielen gibt es zum Beispiel Leichtathletik, Schwimmen und Turnen. Bei den Winterspielen messen sich die Sportler unter anderem im Skispringen, Eiskunstlauf und Biathlon.\n\nDie Idee ist sehr alt. Schon vor fast dreitausend Jahren gab es im antiken Griechenland Wettkämpfe in dem Ort Olympia. Daher kommt der Name. Die modernen Spiele gibt es seit dem Jahr 1896. Damals fanden sie in Athen statt, der Hauptstadt von Griechenland. Seitdem wechselt die Gastgeberstadt jedes Mal.",
+      "lang": "Die Olympischen Spiele sind das größte Sportfest der Welt. Sportlerinnen und Sportler aus fast allen Ländern treten dort gegeneinander an. Es gibt Sommerspiele und Winterspiele. Beide finden alle vier Jahre statt, aber nicht im selben Jahr. Bei den Sommerspielen gibt es zum Beispiel Leichtathletik, Schwimmen und Turnen. Bei den Winterspielen messen sich die Sportler unter anderem im Skispringen, Eiskunstlauf und Biathlon.\n\nDie Idee ist sehr alt. Schon vor fast dreitausend Jahren gab es im antiken Griechenland Wettkämpfe in dem Ort Olympia. Daher kommt der Name. Die modernen Spiele gibt es seit dem Jahr 1896. Damals fanden sie in Athen statt, der Hauptstadt von Griechenland. Seitdem wechselt die Gastgeberstadt jedes Mal.\n\nDas Zeichen der Olympischen Spiele sind fünf bunte Ringe, die ineinander verschlungen sind. Sie stehen für fünf Erdteile, die bei den Spielen friedlich zusammenkommen. Vor jeden Spielen wird in Olympia ein Feuer entzündet. Mit einer Fackel wird es dann von Läuferinnen und Läufern bis in die Stadt der Spiele getragen. Dort brennt es während des ganzen Sportfests. Die Besten in jeder Sportart bekommen eine Goldmedaille, eine Silbermedaille oder eine Bronzemedaille. Kurz nach den Olympischen Spielen finden die Paralympics statt, bei denen Menschen mit Behinderung antreten."
+    }
+  },
+  {
+    "id": "das-seepferdchen",
+    "title": "Das Seepferdchen",
+    "topic": "sport",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Seit Wochen übte Henry im Hallenbad für sein Seepferdchen. Er konnte schon gut schwimmen, aber vor dem Tauchen hatte er Angst. Er mochte es nicht, wenn Wasser in seine Nase kam. Am Prüfungstag stand er zitternd am Beckenrand. „Du schaffst das!“, rief ihm seine Schwimmlehrerin zu. „Zuerst springst du ins Wasser und schwimmst eine Bahn.“",
+      "mittel": "Seit Wochen übte Henry im Hallenbad für sein Seepferdchen. Er konnte schon gut schwimmen, aber vor dem Tauchen hatte er Angst. Er mochte es nicht, wenn Wasser in seine Nase kam. Am Prüfungstag stand er zitternd am Beckenrand. „Du schaffst das!“, rief ihm seine Schwimmlehrerin zu. „Zuerst springst du ins Wasser und schwimmst eine Bahn.“\n\nHenry atmete tief durch und sprang. Das Wasser war kühler als sonst. Er schwamm mit ruhigen Zügen bis zum anderen Ende. „Super gemacht“, sagte die Lehrerin. „Jetzt kommt noch der Ring.“ Henry schaute auf den roten Ring, der am Boden lag. Er schluckte. Das Becken kam ihm plötzlich viel tiefer vor als sonst.",
+      "lang": "Seit Wochen übte Henry im Hallenbad für sein Seepferdchen. Er konnte schon gut schwimmen, aber vor dem Tauchen hatte er Angst. Er mochte es nicht, wenn Wasser in seine Nase kam. Am Prüfungstag stand er zitternd am Beckenrand. „Du schaffst das!“, rief ihm seine Schwimmlehrerin zu. „Zuerst springst du ins Wasser und schwimmst eine Bahn.“\n\nHenry atmete tief durch und sprang. Das Wasser war kühler als sonst. Er schwamm mit ruhigen Zügen bis zum anderen Ende. „Super gemacht“, sagte die Lehrerin. „Jetzt kommt noch der Ring.“ Henry schaute auf den roten Ring, der am Boden lag. Er schluckte. Das Becken kam ihm plötzlich viel tiefer vor als sonst.\n\nDann dachte er an seine große Schwester, die ihm gesagt hatte: „Mach einfach die Augen auf, dann ist es gar nicht schlimm.“ Henry holte Luft, tauchte unter und öffnete die Augen. Alles sah blau und verschwommen aus, aber er erkannte den Ring. Er griff danach und tauchte prustend wieder auf. Stolz hielt er den Ring in die Höhe. Die anderen Kinder klatschten. Am Ende bekam Henry seine Urkunde und das Abzeichen. Am Abend nähte Papa es auf seine Badehose."
+    }
+  },
+  {
+    "id": "raetsel-schach",
+    "title": "Welches Spiel ist das?",
+    "topic": "sport",
+    "grade": 3,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Man spielt es zu zweit an einem Brett mit vierundsechzig Feldern. Jeder hat sechzehn Figuren, entweder weiße oder schwarze. Die wichtigste Figur ist der König. Man muss ihn gut beschützen. Wenn der eigene König nicht mehr fliehen kann, hat man verloren. Dieses Spiel braucht viel Geduld und Nachdenken. Wie heißt es?"
+    },
+    "solution": "Schach"
+  },
+  {
+    "id": "das-entscheidende-tor",
+    "title": "Das entscheidende Tor",
+    "topic": "sport",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["satzarten", "praeteritum"],
+    "variants": {
+      "kurz": "Es war das letzte Spiel der Saison. Die Mädchenmannschaft des FC Lindenau brauchte nur noch ein Unentschieden, um Meister zu werden. Doch zur Halbzeit stand es eins zu null für die Gegnerinnen. In der Kabine war es still. Einige Spielerinnen starrten auf ihre Schuhe. Wer sollte jetzt noch ein Tor schießen? Torhüterin Malin stand auf. „Wir haben die ganze Saison zusammen gekämpft!“, rief sie. „Wir geben jetzt nicht auf!“ Die anderen nickten und standen auf.",
+      "mittel": "Es war das letzte Spiel der Saison. Die Mädchenmannschaft des FC Lindenau brauchte nur noch ein Unentschieden, um Meister zu werden. Doch zur Halbzeit stand es eins zu null für die Gegnerinnen. In der Kabine war es still. Einige Spielerinnen starrten auf ihre Schuhe. Wer sollte jetzt noch ein Tor schießen? Torhüterin Malin stand auf. „Wir haben die ganze Saison zusammen gekämpft!“, rief sie. „Wir geben jetzt nicht auf!“ Die anderen nickten und standen auf.\n\nIn der zweiten Halbzeit spielten die Lindenauerinnen mutiger. Immer wieder stürmten sie nach vorn, aber der Ball wollte nicht ins Tor. Einmal traf Sanaa nur den Pfosten, einmal hielt die gegnerische Torhüterin glänzend. Die Zuschauer am Spielfeldrand wurden immer unruhiger. Einige Eltern konnten kaum noch hinsehen. Konnte es noch klappen? Der Schiedsrichter blickte schon auf seine Uhr.",
+      "lang": "Es war das letzte Spiel der Saison. Die Mädchenmannschaft des FC Lindenau brauchte nur noch ein Unentschieden, um Meister zu werden. Doch zur Halbzeit stand es eins zu null für die Gegnerinnen. In der Kabine war es still. Einige Spielerinnen starrten auf ihre Schuhe. Wer sollte jetzt noch ein Tor schießen? Torhüterin Malin stand auf. „Wir haben die ganze Saison zusammen gekämpft!“, rief sie. „Wir geben jetzt nicht auf!“ Die anderen nickten und standen auf.\n\nIn der zweiten Halbzeit spielten die Lindenauerinnen mutiger. Immer wieder stürmten sie nach vorn, aber der Ball wollte nicht ins Tor. Einmal traf Sanaa nur den Pfosten, einmal hielt die gegnerische Torhüterin glänzend. Die Zuschauer am Spielfeldrand wurden immer unruhiger. Einige Eltern konnten kaum noch hinsehen. Konnte es noch klappen? Der Schiedsrichter blickte schon auf seine Uhr.\n\nIn der letzten Minute bekam Lindenau einen Eckball. Alle Spielerinnen liefen in den Strafraum, sogar Malin. Sanaa schoss den Ball hoch vor das Tor. Malin sprang höher als alle anderen und köpfte den Ball ins Netz. Tor! Dann pfiff der Schiedsrichter ab. Die Spielerinnen fielen sich jubelnd in die Arme. Was für ein Ende! Malin konnte es kaum fassen. Eine Torhüterin hatte das entscheidende Tor geschossen! Bei der Siegerehrung bekam jede Spielerin eine Medaille. Den Pokal durften Malin und Sanaa gemeinsam hochheben. Am Abend feierte die ganze Mannschaft mit ihren Familien im Vereinsheim."
+    }
+  },
+  {
+    "id": "der-sponsorenlauf",
+    "title": "Der Sponsorenlauf",
+    "topic": "sport",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["futur", "satzglieder"],
+    "variants": {
+      "kurz": "Nächsten Freitag wird unsere Schule einen Sponsorenlauf veranstalten. Jedes Kind wird eine Stunde lang Runden um den Sportplatz laufen. Vorher sucht sich jedes Kind Sponsoren. Das können Eltern, Großeltern, Tanten, Onkel oder Nachbarn sein. Sie werden für jede gelaufene Runde einen kleinen Betrag spenden. Das Geld wird an ein Kinderkrankenhaus gehen. Dort werden davon neue Spielsachen und Bücher für das Spielzimmer gekauft. Die Kinder im Krankenhaus werden sich bestimmt darüber freuen.",
+      "mittel": "Nächsten Freitag wird unsere Schule einen Sponsorenlauf veranstalten. Jedes Kind wird eine Stunde lang Runden um den Sportplatz laufen. Vorher sucht sich jedes Kind Sponsoren. Das können Eltern, Großeltern, Tanten, Onkel oder Nachbarn sein. Sie werden für jede gelaufene Runde einen kleinen Betrag spenden. Das Geld wird an ein Kinderkrankenhaus gehen. Dort werden davon neue Spielsachen und Bücher für das Spielzimmer gekauft. Die Kinder im Krankenhaus werden sich bestimmt darüber freuen.\n\nIch habe schon vier Sponsoren gefunden. Meine Oma wird mir für jede Runde einen Euro geben. Mein Nachbar Herr Abdi wird fünfzig Cent pro Runde spenden. Ich werde mindestens zwanzig Runden schaffen. Das habe ich mir fest vorgenommen. Mein Freund Luca wird mit mir zusammen laufen. Wir werden uns gegenseitig anfeuern. Ich werde jeden Abend eine kleine Runde um den Block laufen, damit ich gut vorbereitet bin.",
+      "lang": "Nächsten Freitag wird unsere Schule einen Sponsorenlauf veranstalten. Jedes Kind wird eine Stunde lang Runden um den Sportplatz laufen. Vorher sucht sich jedes Kind Sponsoren. Das können Eltern, Großeltern, Tanten, Onkel oder Nachbarn sein. Sie werden für jede gelaufene Runde einen kleinen Betrag spenden. Das Geld wird an ein Kinderkrankenhaus gehen. Dort werden davon neue Spielsachen und Bücher für das Spielzimmer gekauft. Die Kinder im Krankenhaus werden sich bestimmt darüber freuen.\n\nIch habe schon vier Sponsoren gefunden. Meine Oma wird mir für jede Runde einen Euro geben. Mein Nachbar Herr Abdi wird fünfzig Cent pro Runde spenden. Ich werde mindestens zwanzig Runden schaffen. Das habe ich mir fest vorgenommen. Mein Freund Luca wird mit mir zusammen laufen. Wir werden uns gegenseitig anfeuern. Ich werde jeden Abend eine kleine Runde um den Block laufen, damit ich gut vorbereitet bin.\n\nAm Rand der Bahn wird es einen Stand mit Wasser und Bananen geben. Für jede Runde wird man einen Stempel auf eine Laufkarte bekommen. Die Eltern werden am Zaun stehen und klatschen. Der Musiklehrer wird mit der Schulband spielen. Nach dem Lauf werden die Klassenlehrer die Stempel zählen. Dann werden wir die Sponsoren besuchen und das Geld einsammeln. Im Dezember werden zwei Kinder aus jeder Klasse den Scheck im Krankenhaus überreichen. Ich hoffe sehr, dass ich dabei sein werde. Vor allem aber werde ich am Freitag einfach mein Bestes geben. Denn jede Runde wird helfen."
+    }
+  },
+  {
+    "id": "kletterhalle-brief",
+    "title": "Nachricht aus der Kletterhalle",
+    "topic": "sport",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["perfekt", "pronomen"],
+    "variants": {
+      "kurz": "Hallo Finja,\n\ndu hast mich gestern gefragt, wie es in der Kletterhalle war. Es war fantastisch! Zuerst hat uns ein Trainer gezeigt, wie man den Klettergurt richtig anzieht. Dann haben wir gelernt, wie man den wichtigen Knoten macht. Er heißt Achterknoten, weil er wie eine Acht aussieht. Jeder hat ihn dreimal geübt, bevor wir an die Wand durften. Der Trainer hat jeden Knoten genau kontrolliert.\n\nBis morgen in der Schule\n\nAnouk",
+      "mittel": "Hallo Finja,\n\ndu hast mich gestern gefragt, wie es in der Kletterhalle war. Es war fantastisch! Zuerst hat uns ein Trainer gezeigt, wie man den Klettergurt richtig anzieht. Dann haben wir gelernt, wie man den wichtigen Knoten macht. Er heißt Achterknoten, weil er wie eine Acht aussieht. Jeder hat ihn dreimal geübt, bevor wir an die Wand durften. Der Trainer hat jeden Knoten genau kontrolliert.\n\nMeine erste Route war gelb und ganz leicht. Ich bin bis nach oben geklettert und habe die Glocke geläutet. Danach habe ich die blaue Route probiert. Sie war viel schwieriger. In der Mitte bin ich abgerutscht, aber mein Vater hat mich am Seil gesichert. Ich bin nur ein kleines Stück gefallen und habe vor Schreck gelacht. Danach habe ich eine Pause gemacht und etwas getrunken.\n\nBis morgen in der Schule\n\nAnouk",
+      "lang": "Hallo Finja,\n\ndu hast mich gestern gefragt, wie es in der Kletterhalle war. Es war fantastisch! Zuerst hat uns ein Trainer gezeigt, wie man den Klettergurt richtig anzieht. Dann haben wir gelernt, wie man den wichtigen Knoten macht. Er heißt Achterknoten, weil er wie eine Acht aussieht. Jeder hat ihn dreimal geübt, bevor wir an die Wand durften. Der Trainer hat jeden Knoten genau kontrolliert.\n\nMeine erste Route war gelb und ganz leicht. Ich bin bis nach oben geklettert und habe die Glocke geläutet. Danach habe ich die blaue Route probiert. Sie war viel schwieriger. In der Mitte bin ich abgerutscht, aber mein Vater hat mich am Seil gesichert. Ich bin nur ein kleines Stück gefallen und habe vor Schreck gelacht. Danach habe ich eine Pause gemacht und etwas getrunken.\n\nBeim zweiten Versuch habe ich mir die Griffe vorher genau angeschaut. Diesmal habe ich es fast bis oben geschafft. Mir haben am Ende die Arme gezittert. Der Trainer hat gesagt, dass man beim Klettern vor allem mit den Beinen arbeiten muss, nicht mit den Armen. Das habe ich mir gemerkt. Hast du Lust, nächsten Samstag mitzukommen? Ich habe meinen Vater schon gefragt, er hat Ja gesagt. Du kannst dir in der Halle Schuhe und Gurt ausleihen. Zieh am besten eine bequeme Hose an.\n\nBis morgen in der Schule\n\nAnouk"
+    }
+  }
+]

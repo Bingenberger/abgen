@@ -1,0 +1,154 @@
+[
+  {
+    "id": "mein-geburtstag",
+    "title": "Mein Geburtstag",
+    "topic": "feste",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Heute ist mein Geburtstag. Ich werde sieben Jahre alt. Auf dem Tisch steht ein Kuchen. Darauf brennen sieben Kerzen.",
+      "mittel": "Heute ist mein Geburtstag. Ich werde sieben Jahre alt. Auf dem Tisch steht ein Kuchen. Darauf brennen sieben Kerzen.\n\nIch puste alle Kerzen aus. Dann darf ich mir etwas wünschen. Mama und Papa singen ein Lied. Mein Hund bellt dazu.",
+      "lang": "Heute ist mein Geburtstag. Ich werde sieben Jahre alt. Auf dem Tisch steht ein Kuchen. Darauf brennen sieben Kerzen.\n\nIch puste alle Kerzen aus. Dann darf ich mir etwas wünschen. Mama und Papa singen ein Lied. Mein Hund bellt dazu.\n\nAm Nachmittag kommen meine Freunde. Sie bringen Geschenke mit. Wir spielen Topfschlagen und Sackhüpfen. Zum Schluss gibt es Würstchen und Saft. Das ist der schönste Tag im Jahr."
+    }
+  },
+  {
+    "id": "raetsel-kerze",
+    "title": "Was bin ich?",
+    "topic": "feste",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich stehe auf dem Kuchen. Oben brenne ich hell. Ich werde jeden Tag kleiner. Wenn du pustest, gehe ich aus. Was bin ich?"
+    },
+    "solution": "die Kerze"
+  },
+  {
+    "id": "laterne-gedicht",
+    "title": "Meine Laterne",
+    "topic": "feste",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Ich gehe mit meiner Laterne,\nam Himmel leuchten Mond und Sterne.\nMein Licht ist rot, mein Licht ist klein,\nes leuchtet in die Nacht hinein.\nDie Kinder singen laut und froh,\nim Dunkeln leuchtet es nur so."
+    }
+  },
+  {
+    "id": "muffins-backen",
+    "title": "Muffins backen",
+    "topic": "feste",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Für zwölf Muffins brauchst du zwei Eier, 100 Gramm Zucker, 100 Milliliter Öl, 200 Milliliter Milch, 250 Gramm Mehl und ein Päckchen Backpulver. Außerdem brauchst du eine Schüssel und einen Schneebesen. Lass einen Erwachsenen den Backofen auf 180 Grad vorheizen.",
+      "mittel": "Für zwölf Muffins brauchst du zwei Eier, 100 Gramm Zucker, 100 Milliliter Öl, 200 Milliliter Milch, 250 Gramm Mehl und ein Päckchen Backpulver. Außerdem brauchst du eine Schüssel und einen Schneebesen. Lass einen Erwachsenen den Backofen auf 180 Grad vorheizen.\n\nVerrühre die Eier mit dem Zucker in einer Schüssel. Gib das Öl und die Milch dazu. Mische das Mehl mit dem Backpulver und rühre es unter den Teig.",
+      "lang": "Für zwölf Muffins brauchst du zwei Eier, 100 Gramm Zucker, 100 Milliliter Öl, 200 Milliliter Milch, 250 Gramm Mehl und ein Päckchen Backpulver. Außerdem brauchst du eine Schüssel und einen Schneebesen. Lass einen Erwachsenen den Backofen auf 180 Grad vorheizen.\n\nVerrühre die Eier mit dem Zucker in einer Schüssel. Gib das Öl und die Milch dazu. Mische das Mehl mit dem Backpulver und rühre es unter den Teig.\n\nStelle zwölf Papierförmchen in ein Muffinblech. Fülle den Teig mit einem Löffel hinein. Die Förmchen sollen nur zu zwei Dritteln voll sein. Backe die Muffins etwa 20 Minuten. Mit einem Holzstäbchen prüfst du, ob sie fertig sind: Wenn kein Teig mehr daran klebt, nimmt ein Erwachsener das Blech heraus. Lass die Muffins abkühlen. Dann kannst du sie mit Zuckerguss und bunten Streuseln verzieren."
+    }
+  },
+  {
+    "id": "einladung-zum-geburtstag",
+    "title": "Eine Einladung",
+    "topic": "feste",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["satzarten"],
+    "variants": {
+      "kurz": "Liebe Hannah,\n\nich habe am Samstag Geburtstag! Ich möchte dich zu meiner Feier einladen. Kannst du um 15 Uhr zu mir kommen? Wir feiern im Garten.\n\nAhoi und bis bald\n\ndein Kapitän Levi",
+      "mittel": "Liebe Hannah,\n\nich habe am Samstag Geburtstag! Ich möchte dich zu meiner Feier einladen. Kannst du um 15 Uhr zu mir kommen? Wir feiern im Garten.\n\nWir machen eine Piratenparty. Bitte komm verkleidet! Du kannst ein Kopftuch tragen und dir einen Bart malen. Wir suchen zusammen einen Schatz. Weißt du schon, wo er versteckt ist? Ich verrate es nicht!\n\nAhoi und bis bald\n\ndein Kapitän Levi",
+      "lang": "Liebe Hannah,\n\nich habe am Samstag Geburtstag! Ich möchte dich zu meiner Feier einladen. Kannst du um 15 Uhr zu mir kommen? Wir feiern im Garten.\n\nWir machen eine Piratenparty. Bitte komm verkleidet! Du kannst ein Kopftuch tragen und dir einen Bart malen. Wir suchen zusammen einen Schatz. Weißt du schon, wo er versteckt ist? Ich verrate es nicht!\n\nUm 18 Uhr holt dich deine Mama wieder ab. Bitte sag mir bis Mittwoch Bescheid, ob du kommen kannst. Ich freue mich riesig auf dich! Es gibt auch Kuchen mit einer Schatzkarte aus Zucker.\n\nAhoi und bis bald\n\ndein Kapitän Levi"
+    }
+  },
+  {
+    "id": "das-zuckerfest",
+    "title": "Das Zuckerfest",
+    "topic": "feste",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Heute feiert Yasemins Familie das Zuckerfest. Es ist ein Fest am Ende des Fastenmonats Ramadan. Yasemin zieht ihr neues Kleid an. Ihr Bruder Emre trägt ein neues Hemd. Zuerst besuchen sie die Großeltern.",
+      "mittel": "Heute feiert Yasemins Familie das Zuckerfest. Es ist ein Fest am Ende des Fastenmonats Ramadan. Yasemin zieht ihr neues Kleid an. Ihr Bruder Emre trägt ein neues Hemd. Zuerst besuchen sie die Großeltern.\n\nBei Oma und Opa gibt es ein großes Frühstück. Auf dem Tisch stehen Börek, Oliven, Käse und süßes Gebäck. Die Kinder küssen die Hand der Großeltern. Dafür bekommen sie Süßigkeiten und ein kleines Geschenk.",
+      "lang": "Heute feiert Yasemins Familie das Zuckerfest. Es ist ein Fest am Ende des Fastenmonats Ramadan. Yasemin zieht ihr neues Kleid an. Ihr Bruder Emre trägt ein neues Hemd. Zuerst besuchen sie die Großeltern.\n\nBei Oma und Opa gibt es ein großes Frühstück. Auf dem Tisch stehen Börek, Oliven, Käse und süßes Gebäck. Die Kinder küssen die Hand der Großeltern. Dafür bekommen sie Süßigkeiten und ein kleines Geschenk.\n\nAm Nachmittag kommen Tanten, Onkel und Cousinen zu Besuch. Alle sind fröhlich. Die Erwachsenen trinken Tee, und die Kinder spielen im Hof Fangen. Yasemin teilt ihre Süßigkeiten mit ihrer Freundin Klara aus dem Nachbarhaus. Das Zuckerfest dauert drei Tage. Yasemin findet, dass es eines der schönsten Feste im ganzen Jahr ist."
+    }
+  },
+  {
+    "id": "feste-in-aller-welt",
+    "title": "Feste in aller Welt",
+    "topic": "feste",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["komposita", "praesens"],
+    "variants": {
+      "kurz": "Überall auf der Welt feiern Menschen Feste, oft mit Musik, Tanz und gutem Essen. In Indien feiern viele Menschen im Frühling das Holi-Fest. Dabei bewerfen sie sich gegenseitig mit buntem Farbpulver. Am Ende sind alle von Kopf bis Fuß bunt. Es wird gesungen, getanzt und viel gelacht. Das Fest begrüßt den Frühling und soll Freude bringen.",
+      "mittel": "Überall auf der Welt feiern Menschen Feste, oft mit Musik, Tanz und gutem Essen. In Indien feiern viele Menschen im Frühling das Holi-Fest. Dabei bewerfen sie sich gegenseitig mit buntem Farbpulver. Am Ende sind alle von Kopf bis Fuß bunt. Es wird gesungen, getanzt und viel gelacht. Das Fest begrüßt den Frühling und soll Freude bringen.\n\nIn China ist das Neujahrsfest das wichtigste Fest des Jahres. Es findet zwischen Ende Januar und Mitte Februar statt. Die Straßen sind mit roten Laternen geschmückt, denn Rot gilt als Glücksfarbe. Bei Umzügen tanzen Drachen und Löwen durch die Straßen. Unter den großen Figuren stecken Tänzerinnen und Tänzer. Kinder bekommen oft Geld in roten Umschlägen geschenkt.",
+      "lang": "Überall auf der Welt feiern Menschen Feste, oft mit Musik, Tanz und gutem Essen. In Indien feiern viele Menschen im Frühling das Holi-Fest. Dabei bewerfen sie sich gegenseitig mit buntem Farbpulver. Am Ende sind alle von Kopf bis Fuß bunt. Es wird gesungen, getanzt und viel gelacht. Das Fest begrüßt den Frühling und soll Freude bringen.\n\nIn China ist das Neujahrsfest das wichtigste Fest des Jahres. Es findet zwischen Ende Januar und Mitte Februar statt. Die Straßen sind mit roten Laternen geschmückt, denn Rot gilt als Glücksfarbe. Bei Umzügen tanzen Drachen und Löwen durch die Straßen. Unter den großen Figuren stecken Tänzerinnen und Tänzer. Kinder bekommen oft Geld in roten Umschlägen geschenkt.\n\nIm jüdischen Glauben gibt es das Lichterfest Chanukka. Es dauert acht Tage. An jedem Abend zündet die Familie eine Kerze mehr am Chanukka-Leuchter an. Kinder spielen mit einem Kreisel und essen in Öl gebackene Krapfen. In Mexiko erinnern sich die Familien Anfang November am Tag der Toten an ihre verstorbenen Angehörigen. Sie schmücken die Gräber mit Blumen und Kerzen und feiern ein buntes Fest. So verschieden die Feste sind, eines haben sie gemeinsam: Die Menschen kommen zusammen."
+    }
+  },
+  {
+    "id": "sommerfest-tagebuch",
+    "title": "Unser Sommerfest",
+    "topic": "feste",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Freitag, 28. Juni\n\nHeute hat unsere Schule ein großes Sommerfest gefeiert. Am Morgen haben wir die Tische auf dem Schulhof aufgebaut. Unsere Klasse hat einen Stand mit Waffeln betreut. Ich habe den Teig gerührt, und Selin hat die Waffeln verkauft. Bis zum Mittag haben wir über hundert Waffeln gebacken. Der ganze Schulhof hat nach Vanille gerochen.",
+      "mittel": "Freitag, 28. Juni\n\nHeute hat unsere Schule ein großes Sommerfest gefeiert. Am Morgen haben wir die Tische auf dem Schulhof aufgebaut. Unsere Klasse hat einen Stand mit Waffeln betreut. Ich habe den Teig gerührt, und Selin hat die Waffeln verkauft. Bis zum Mittag haben wir über hundert Waffeln gebacken. Der ganze Schulhof hat nach Vanille gerochen.\n\nDanach habe ich mit Papa die anderen Stände besucht. Beim Dosenwerfen habe ich alle Dosen umgeworfen. Dafür habe ich einen kleinen Plüschfrosch gewonnen. Am Kinderschminkstand hat mich eine Mutter in einen Tiger verwandelt. Papa hat sich als Schmetterling schminken lassen. Darüber haben alle gelacht.",
+      "lang": "Freitag, 28. Juni\n\nHeute hat unsere Schule ein großes Sommerfest gefeiert. Am Morgen haben wir die Tische auf dem Schulhof aufgebaut. Unsere Klasse hat einen Stand mit Waffeln betreut. Ich habe den Teig gerührt, und Selin hat die Waffeln verkauft. Bis zum Mittag haben wir über hundert Waffeln gebacken. Der ganze Schulhof hat nach Vanille gerochen.\n\nDanach habe ich mit Papa die anderen Stände besucht. Beim Dosenwerfen habe ich alle Dosen umgeworfen. Dafür habe ich einen kleinen Plüschfrosch gewonnen. Am Kinderschminkstand hat mich eine Mutter in einen Tiger verwandelt. Papa hat sich als Schmetterling schminken lassen. Darüber haben alle gelacht.\n\nAm Nachmittag hat der Schulchor auf der Bühne gesungen. Ich habe ganz vorn gestanden und war sehr aufgeregt. Zum Glück habe ich keinen Text vergessen. Alle haben laut geklatscht. Zum Schluss hat unser Schulleiter die Gewinner der Tombola verkündet. Meine Oma hat einen Gutschein für die Eisdiele gewonnen. Am Abend sind wir müde, aber glücklich nach Hause gegangen. Das war das beste Schulfest überhaupt. Im nächsten Jahr möchte ich beim Dosenwerfen helfen."
+    }
+  },
+  {
+    "id": "die-ueberraschungsparty",
+    "title": "Die Überraschungsparty",
+    "topic": "feste",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Frau Becker, die Klassenlehrerin der 3b, wurde fünfzig Jahre alt. Die Kinder wollten sie überraschen. „Wir schmücken heimlich die Klasse“, schlug Moritz vor. „Und wir singen ihr ein Lied“, ergänzte Leyla. Alle waren begeistert. Sie verabredeten sich für den nächsten Morgen um halb acht vor dem Schultor. Niemand durfte Frau Becker etwas verraten.",
+      "mittel": "Frau Becker, die Klassenlehrerin der 3b, wurde fünfzig Jahre alt. Die Kinder wollten sie überraschen. „Wir schmücken heimlich die Klasse“, schlug Moritz vor. „Und wir singen ihr ein Lied“, ergänzte Leyla. Alle waren begeistert. Sie verabredeten sich für den nächsten Morgen um halb acht vor dem Schultor. Niemand durfte Frau Becker etwas verraten.\n\nDer Hausmeister schloss ihnen die Klasse auf. Schnell hängten die Kinder Girlanden und Luftballons auf. Jonte malte ein riesiges Plakat mit der Zahl Fünfzig. Auf das Pult stellten sie einen Kuchen, den Leylas Vater gebacken hatte. Paul und Mila übten leise noch einmal das Lied. Dann löschten sie das Licht und warteten gespannt.",
+      "lang": "Frau Becker, die Klassenlehrerin der 3b, wurde fünfzig Jahre alt. Die Kinder wollten sie überraschen. „Wir schmücken heimlich die Klasse“, schlug Moritz vor. „Und wir singen ihr ein Lied“, ergänzte Leyla. Alle waren begeistert. Sie verabredeten sich für den nächsten Morgen um halb acht vor dem Schultor. Niemand durfte Frau Becker etwas verraten.\n\nDer Hausmeister schloss ihnen die Klasse auf. Schnell hängten die Kinder Girlanden und Luftballons auf. Jonte malte ein riesiges Plakat mit der Zahl Fünfzig. Auf das Pult stellten sie einen Kuchen, den Leylas Vater gebacken hatte. Paul und Mila übten leise noch einmal das Lied. Dann löschten sie das Licht und warteten gespannt.\n\nUm acht Uhr hörten sie Schritte auf dem Flur. „Psst, sie kommt!“, flüsterte Moritz. Alle versteckten sich hinter den Tischen. Als Frau Becker die Tür öffnete, sprangen die Kinder auf und riefen: „Überraschung!“ Frau Becker ließ vor Schreck ihre Tasche fallen. Dann lachte sie und hatte Tränen in den Augen. Die Kinder sangen ihr Lied, und danach aß die ganze Klasse Kuchen. „So einen Geburtstag hatte ich noch nie“, sagte Frau Becker gerührt."
+    }
+  },
+  {
+    "id": "einladung-zum-klassenfest",
+    "title": "Einladung zum Klassenfest",
+    "topic": "feste",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Liebe Eltern, liebe Geschwister, liebe Großeltern,\n\ndas Schuljahr geht bald zu Ende, und unsere Klasse 4a wird sich von der Grundschule verabschieden. Deshalb laden wir Sie und euch herzlich zu unserem Abschiedsfest ein. Es wird am Freitag, dem 12. Juli, um 16 Uhr in der Turnhalle stattfinden. Wir werden ein kleines Programm vorbereiten, und danach wird es ein Buffet geben. Das Fest wird ungefähr drei Stunden dauern.\n\nHerzliche Grüße\n\nIhre und eure Klasse 4a mit Frau Demir",
+      "mittel": "Liebe Eltern, liebe Geschwister, liebe Großeltern,\n\ndas Schuljahr geht bald zu Ende, und unsere Klasse 4a wird sich von der Grundschule verabschieden. Deshalb laden wir Sie und euch herzlich zu unserem Abschiedsfest ein. Es wird am Freitag, dem 12. Juli, um 16 Uhr in der Turnhalle stattfinden. Wir werden ein kleines Programm vorbereiten, und danach wird es ein Buffet geben. Das Fest wird ungefähr drei Stunden dauern.\n\nZu Beginn werden wir ein Theaterstück aufführen, das wir selbst geschrieben haben. Es wird von einer Klasse handeln, die auf einer Zeitreise in die Steinzeit landet. Danach werden einige von uns auf ihren Instrumenten spielen. Eine Gruppe wird eine Diashow mit Fotos aus vier Schuljahren zeigen. Sie wird bestimmt für einige Lacher sorgen.\n\nHerzliche Grüße\n\nIhre und eure Klasse 4a mit Frau Demir",
+      "lang": "Liebe Eltern, liebe Geschwister, liebe Großeltern,\n\ndas Schuljahr geht bald zu Ende, und unsere Klasse 4a wird sich von der Grundschule verabschieden. Deshalb laden wir Sie und euch herzlich zu unserem Abschiedsfest ein. Es wird am Freitag, dem 12. Juli, um 16 Uhr in der Turnhalle stattfinden. Wir werden ein kleines Programm vorbereiten, und danach wird es ein Buffet geben. Das Fest wird ungefähr drei Stunden dauern.\n\nZu Beginn werden wir ein Theaterstück aufführen, das wir selbst geschrieben haben. Es wird von einer Klasse handeln, die auf einer Zeitreise in die Steinzeit landet. Danach werden einige von uns auf ihren Instrumenten spielen. Eine Gruppe wird eine Diashow mit Fotos aus vier Schuljahren zeigen. Sie wird bestimmt für einige Lacher sorgen.\n\nFür das Buffet bitten wir jede Familie, eine Kleinigkeit mitzubringen, zum Beispiel einen Salat, belegte Brote oder einen Kuchen. Getränke werden wir selbst besorgen. Bitte tragen Sie auf der Liste an der Klassentür ein, was Sie mitbringen werden. Damit wir genug Stühle aufstellen, geben Sie bitte bis zum 5. Juli Bescheid, wie viele Personen kommen werden. Wir freuen uns sehr auf Sie und euch und auf einen fröhlichen, vielleicht auch ein bisschen traurigen Nachmittag. Wer möchte, kann zum Abschluss mit uns ein Erinnerungsfoto vor der Schule machen.\n\nHerzliche Grüße\n\nIhre und eure Klasse 4a mit Frau Demir"
+    }
+  },
+  {
+    "id": "schnitzeljagd-planen",
+    "title": "Eine Schnitzeljagd planen",
+    "topic": "feste",
+    "grade": 4,
+    "type": "anleitung",
+    "focus": ["verben", "satzglieder"],
+    "variants": {
+      "kurz": "Eine Schnitzeljagd passt gut zu einem Kindergeburtstag. Zuerst überlegst du dir eine Strecke. Sie führt zum Beispiel durch einen Park oder durch den Wald. Plane etwa sechs bis acht Stationen ein. Zwischen den Stationen sollten jeweils einige Minuten Fußweg liegen. Die Strecke sollte nicht länger als zwei Kilometer sein. Frage einen Erwachsenen, ob der Weg sicher ist. Am Ende versteckt ihr einen Schatz, zum Beispiel eine Kiste mit kleinen Überraschungen.",
+      "mittel": "Eine Schnitzeljagd passt gut zu einem Kindergeburtstag. Zuerst überlegst du dir eine Strecke. Sie führt zum Beispiel durch einen Park oder durch den Wald. Plane etwa sechs bis acht Stationen ein. Zwischen den Stationen sollten jeweils einige Minuten Fußweg liegen. Die Strecke sollte nicht länger als zwei Kilometer sein. Frage einen Erwachsenen, ob der Weg sicher ist. Am Ende versteckt ihr einen Schatz, zum Beispiel eine Kiste mit kleinen Überraschungen.\n\nSchreibe nun für jede Station eine Aufgabe auf einen Zettel. Die Aufgaben können lustig sein: Die Gruppe singt ein Lied rückwärts. Jedes Kind sammelt drei verschiedene Blätter. Alle hüpfen auf einem Bein bis zur nächsten Laterne. Jeder Zettel verrät zum Schluss, wo die nächste Station liegt. Stecke die Zettel in kleine Plastiktüten. So bleiben sie auch bei Regen trocken. Nummeriere die Zettel, damit du nichts durcheinanderbringst.",
+      "lang": "Eine Schnitzeljagd passt gut zu einem Kindergeburtstag. Zuerst überlegst du dir eine Strecke. Sie führt zum Beispiel durch einen Park oder durch den Wald. Plane etwa sechs bis acht Stationen ein. Zwischen den Stationen sollten jeweils einige Minuten Fußweg liegen. Die Strecke sollte nicht länger als zwei Kilometer sein. Frage einen Erwachsenen, ob der Weg sicher ist. Am Ende versteckt ihr einen Schatz, zum Beispiel eine Kiste mit kleinen Überraschungen.\n\nSchreibe nun für jede Station eine Aufgabe auf einen Zettel. Die Aufgaben können lustig sein: Die Gruppe singt ein Lied rückwärts. Jedes Kind sammelt drei verschiedene Blätter. Alle hüpfen auf einem Bein bis zur nächsten Laterne. Jeder Zettel verrät zum Schluss, wo die nächste Station liegt. Stecke die Zettel in kleine Plastiktüten. So bleiben sie auch bei Regen trocken. Nummeriere die Zettel, damit du nichts durcheinanderbringst.\n\nAm Tag vor dem Fest versteckt ein Erwachsener die Zettel an den Stationen. Markiere den Weg dazwischen mit Pfeilen aus Kreide oder mit bunten Bändern. Teile die Gäste am Fest in zwei Gruppen ein. Jede Gruppe bekommt eine Karte mit dem Startpunkt. Ein Erwachsener begleitet jede Gruppe. Am Ende treffen sich alle am Schatz. Teilt den Schatz gerecht auf. Entferne nach dem Spiel alle Bänder und Zettel aus dem Wald. So bleibt die Natur sauber. Wer mag, malt zum Schluss mit allen Kindern eine Karte von der Strecke als Erinnerung."
+    }
+  },
+  {
+    "id": "raetsel-silvester",
+    "title": "Welches Fest ist das?",
+    "topic": "feste",
+    "grade": 4,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Es ist das letzte Fest im Jahr. Viele Menschen bleiben an diesem Abend lange wach. Sie feiern mit ihren Freunden und warten auf Mitternacht. Kurz vorher zählen sie gemeinsam die Sekunden rückwärts. Um zwölf Uhr wünschen sie sich gegenseitig alles Gute. Danach leuchtet der Himmel oft bunt, denn viele zünden Raketen an. Am nächsten Morgen beginnt ein neues Jahr. Viele Menschen nehmen sich dann etwas Neues vor, zum Beispiel mehr Sport zu machen. Wie heißt dieses Fest?"
+    },
+    "solution": "Silvester"
+  }
+]

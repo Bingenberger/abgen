@@ -28,6 +28,18 @@ const searchSchema = z.object({
   page: z.coerce.number().int().min(1).max(50).default(1),
 });
 
+const firstSchema = z.object({
+  words: z.array(z.string().trim().min(1).max(60)).min(1).max(40),
+  sources: z
+    .array(z.enum(['bildwort', 'arasaac']))
+    .min(1)
+    .max(2)
+    .default(['bildwort', 'arasaac']),
+});
+
+/** Gleichzeitige Anfragen an die Sammlungen bei „erstes Bild je Wort“. */
+const FIRST_PARALLEL = 4;
+
 const importSchema = z.object({
   source: z.enum(IMAGE_SOURCES),
   id: z.string().min(1).max(200),
@@ -114,6 +126,38 @@ export const imageSearchRoutes =
         }
         throw error;
       }
+    });
+
+    // Wortlisten-Werkstatt: je Wort der erste Treffer, Quellen der Reihe nach. Eine gestörte
+    // Sammlung zählt als „kein Treffer“, damit die übrigen Wörter trotzdem Bilder bekommen.
+    app.post('/api/images/first', async (request, reply) => {
+      const user = await currentUser(request, storage);
+      if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
+      const body = firstSchema.safeParse(request.body ?? {});
+      if (!body.success) return reply.status(400).send({ error: 'Ungültige Angaben' });
+      const setup = await sourceConfig();
+      const { words, sources } = body.data;
+      const lookup = async (word: string) => {
+        for (const source of sources) {
+          try {
+            const image = (await searchImages(source, word, 1, setup)).items[0];
+            if (image) return { word, source, image };
+          } catch {
+            // nächste Quelle
+          }
+        }
+        return { word, source: null, image: null };
+      };
+      const items: Awaited<ReturnType<typeof lookup>>[] = new Array(words.length);
+      let next = 0;
+      const worker = async () => {
+        while (next < words.length) {
+          const index = next++;
+          items[index] = await lookup(words[index]!);
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(FIRST_PARALLEL, words.length) }, worker));
+      return { items };
     });
 
     // Vorschaubilder über den eigenen Server: Der Browser spricht keine fremden Dienste an.

@@ -666,3 +666,14 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
 - Nachbesserung (3. Dezember 2026): Der Rechenstrich beachtet „Zahlenraum von“ (erste Zahl und
   Ergebnis), zieht in schmalen Feldern nur Wege mit so vielen Stationen, wie mit 9 mm Abstand
   passen (unter 76 mm Breite: Meldung), und markiert jede Zahl mit ihrem Slot.
+- Zehnerstopp verlangt je Zeile mindestens einen geteilten Sprung; sonst wäre er von
+  „schrittweise“ nicht zu unterscheiden.
+
+### E-Sprache-Anfangsunterricht – Silbenteppich und Satzpuzzle (Dezember 2026)
+
+- Silbenteppich ohne Lösung (Leseblatt). Konsonanten frei eingebbar, auch mehrbuchstabig
+  („Sch“); Vorgabe „M L“. Gemischt: keine gleiche Silbe direkt nebeneinander.
+- Satzpuzzle: Satzzeichen als eigenes Kärtchen; die Großschreibung des Satzanfangs bleibt als
+  Hilfe sichtbar. Kärtchen werden bei langen Sätzen kleiner gesetzt (bis 2 mm Schrift), nicht
+  umbrochen.
+- Beide ohne Zahlenraum; die Selbstkontrolle nimmt aus dem Satzpuzzle nichts.

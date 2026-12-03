@@ -118,6 +118,8 @@ const KINDS = [
   'discoveryPacket',
   'gridPattern',
   'readColor',
+  'syllableCarpet',
+  'sentencePuzzle',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

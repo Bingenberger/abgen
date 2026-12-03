@@ -73,6 +73,14 @@ describe('Selbstkontrolle mit Lernbausteinen', () => {
     ).toEqual([]);
   });
 
+  it('Satzpuzzle liefert keine Antworten (ganze Sätze sind nichts zum Abhaken)', () => {
+    expect(
+      answers(
+        task('sentencePuzzle', [{ slot: 's0.solution', value: 'Tim liest.', role: 'solution' }]),
+      ),
+    ).toEqual([]);
+  });
+
   it('Rechenrahmen „Ablesen“: die Zahlen', () => {
     expect(answers(task('abacus', [{ slot: 't0.value', value: 13, role: 'solution' }]))).toEqual([
       '13',

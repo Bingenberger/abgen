@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Silbenteppich, Satzpuzzle, Rechenstrich-Nachbesserung
+
+- **Silbenteppich** (Üben → Sprache & Rätsel): offene Silben im Kästchenraster aus eigenen
+  Konsonanten („M L Sch“) und a e i o u (wahlweise auch au ei eu), geordnet je Konsonant oder
+  gemischt zum flüssigen Lesen, groß oder klein; jede zweite Zeile hell hinterlegt.
+- **Satzpuzzle** (Üben → Sprache & Rätsel): Wörter eines Satzes gemischt als Kärtchen, das
+  Satzzeichen eigens, darunter eine Schreiblinie; das Lösungsblatt schreibt den Satz darauf.
+  Eigene Sätze (einer je Zeile) oder Beispielsätze für Klasse 1/2.
+- **Rechenstrich:** Zehnerstopp bis 1000 ohne holprige Teile (612 − 478 → −400, −70, −2, −6)
+  und immer mit echtem Stopp; „Zahlenraum von“ gilt für erste Zahl und Ergebnis; in schmalen
+  Feldern nur Wege, deren Stationen nebeneinander passen (unter 76 mm Breite eine Meldung);
+  jede Zahl trägt ihren Slot.
+
 ### Lernbausteine
 
 - **Rechenrahmen** (Üben → Zahlen & Mengen): Zwanziger- oder Hunderterrahmen, je Stange fünf rote

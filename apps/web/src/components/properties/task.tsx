@@ -47,7 +47,12 @@ const OPERATIONS: { value: Operation; label: string }[] = [
 ];
 
 /** Aufgabenarten ohne Zahlen: kein Zahlenraum, keine Null. */
-const NO_RANGE_KINDS = new Set<TaskKind>(['gridPattern', 'readColor']);
+const NO_RANGE_KINDS = new Set<TaskKind>([
+  'gridPattern',
+  'readColor',
+  'syllableCarpet',
+  'sentencePuzzle',
+]);
 
 const CROSSINGS = [
   { value: 'any', label: 'beliebig' },
@@ -989,6 +994,66 @@ function Phase6Fields({ item }: { item: TaskItem }) {
         </div>
       );
 
+    case 'syllableCarpet':
+      return (
+        <>
+          <label className="field">
+            <span>Konsonanten</span>
+            <input
+              key={item.id + String(config.consonants ?? '')}
+              aria-label="Konsonanten"
+              placeholder="z. B. M L S"
+              defaultValue={(config.consonants as string) ?? 'M L'}
+              onBlur={(event) => set({ consonants: event.target.value.trim() })}
+            />
+          </label>
+          <Select
+            label="Vokale"
+            value={config.vowels === 'extended' ? 'extended' : 'basic'}
+            options={[
+              { value: 'basic', label: 'a e i o u' },
+              { value: 'extended', label: 'mit au ei eu' },
+            ]}
+            onChange={(value) => set({ vowels: value === 'extended' ? 'extended' : 'basic' })}
+          />
+          <Select
+            label="Anordnung"
+            value={config.layout === 'mixed' ? 'mixed' : 'ordered'}
+            options={[
+              { value: 'ordered', label: 'geordnet' },
+              { value: 'mixed', label: 'gemischt' },
+            ]}
+            onChange={(value) => set({ layout: value === 'mixed' ? 'mixed' : 'ordered' })}
+          />
+          <Checkbox
+            label="Silben großschreiben („Ma“)"
+            checked={config.capital !== false}
+            onChange={(capital) => set({ capital })}
+          />
+        </>
+      );
+
+    case 'sentencePuzzle':
+      return (
+        <label className="field">
+          <span>Eigene Sätze (einer je Zeile, leer: Beispielsätze)</span>
+          <textarea
+            key={item.id + JSON.stringify(config.texts ?? [])}
+            aria-label="Eigene Sätze"
+            rows={4}
+            defaultValue={((config.texts as string[]) ?? []).join('\n')}
+            onBlur={(event) =>
+              set({
+                texts: event.target.value
+                  .split('\n')
+                  .map((text) => text.trim())
+                  .filter((text) => text.length > 0),
+              })
+            }
+          />
+        </label>
+      );
+
     case 'calcLine': {
       // Angezeigt wird, was der Generator tatsächlich nimmt; jede Änderung
       // läuft durch normalizeCalcLineConfig, damit nie Unpassendes stehen bleibt.
@@ -1605,4 +1670,3 @@ const CALC_LINE_STRATEGY_LABEL: Record<CalcLineStrategy, string> = {
   compensate: 'Hilfsaufgabe',
   complement: 'Ergänzen',
 };
-

@@ -56,4 +56,18 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     const config = { range: { min: 0, max: 0 }, taskType: 'color', sentences: 6, distractors: 1 };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Silbenteppich und Satzpuzzle behalten ihre Eingaben', () => {
+    const carpet = {
+      range: { min: 0, max: 0 },
+      taskType: 'read',
+      consonants: 'M L Sch',
+      vowels: 'extended',
+      layout: 'mixed',
+      capital: false,
+    };
+    expect(taskConfigSchema.parse(carpet)).toEqual(carpet);
+    const puzzle = { range: { min: 0, max: 0 }, taskType: 'order', texts: ['Tim liest.'] };
+    expect(taskConfigSchema.parse(puzzle)).toEqual(puzzle);
+  });
 });

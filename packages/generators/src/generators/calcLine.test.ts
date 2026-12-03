@@ -287,4 +287,26 @@ describe('Generator Rechenstrich', () => {
       generate({ range: { min: 21, max: 29 }, taskType: 'fill', second: 'units' }),
     ).toThrow(/Zahlenraum von 21 bis 29/u);
   });
+
+  it('Zehnerstopp: jede Zeile hat wirklich einen Stopp (mehr Sprünge als Stellen)', () => {
+    for (const max of [100, 1000]) {
+      for (const operation of ['add', 'sub'] as const) {
+        for (const seed of [1, 2, 3, 4, 5]) {
+          const config = {
+            range: { min: 0, max },
+            taskType: 'fill',
+            operations: [operation],
+            strategy: 'tensStop' as const,
+            second: max > 100 ? ('hundredsTensUnits' as const) : ('tensUnits' as const),
+          };
+          for (const row of rows(generate(config, seed))) {
+            const places = String(row.b)
+              .split('')
+              .filter((digit) => digit !== '0').length;
+            expect(row.jumps.length).toBeGreaterThan(places);
+          }
+        }
+      }
+    }
+  });
 });

@@ -61,3 +61,32 @@ test.describe('Lesemalblatt', () => {
     await expect(field(page).locator('.ab-readcolor-picture')).toHaveCount(8);
   });
 });
+
+test.describe('Silbenteppich', () => {
+  test('geordnet je Konsonant, eigene Konsonanten übernehmen', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertExercise(page, 'syllableCarpet');
+    await expect(field(page).locator('.ab-carpet-cell')).toHaveCount(10);
+    const consonants = properties(page).getByLabel('Konsonanten', { exact: true });
+    await consonants.fill('M L S');
+    await consonants.blur();
+    await expect(field(page).locator('.ab-carpet-cell')).toHaveCount(15);
+    await expect(field(page).locator('[data-slot="c2_0"]')).toHaveText('Sa');
+  });
+});
+
+test.describe('Satzpuzzle', () => {
+  test('Beispielsätze, dann eigener Satz mit Lösung', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertExercise(page, 'sentencePuzzle');
+    await expect(field(page).locator('.ab-puzzle-line')).toHaveCount(3);
+    const texts = properties(page).getByLabel('Eigene Sätze', { exact: true });
+    await texts.fill('Tim liest ein Buch.');
+    await texts.blur();
+    await expect(field(page).locator('.ab-puzzle-line')).toHaveCount(1);
+    await expect(field(page).locator('.ab-puzzle-card')).toHaveCount(5);
+    await expect(field(page).locator('[data-slot="s0.solution"]')).toHaveText(
+      'Tim liest ein Buch.',
+    );
+  });
+});

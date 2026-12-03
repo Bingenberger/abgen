@@ -242,6 +242,8 @@ function drawRow(config: CalcLineConfig, rng: Rng, maxStations: number): CalcLin
 
   const path = calcLinePath(a, b, operation, rowStrategy);
   if (path.jumps.length < 2 || path.jumps.length + 1 > maxStations) return null;
+  // Zehnerstopp nur, wenn wirklich ein Sprung geteilt wird – sonst wäre es „schrittweise“.
+  if (rowStrategy === 'tensStop' && path.jumps.length <= placeParts(b).length) return null;
   const outside = path.jumps.some((jump) => jump.to < 0 || jump.to > max);
   if (outside) return null;
   return { a, b, operation, path };

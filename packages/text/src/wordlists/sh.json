@@ -1,4883 +1,3270 @@
 {
- "id": "sh",
- "title": "Grundwortschatz Schleswig-Holstein",
- "state": "Schleswig-Holstein",
- "source": {
-  "publisher": "Ministerium für Bildung Schleswig-Holstein / IQSH",
-  "title": "Leitfaden Grundwortschatz (Funktions- und Modellwörter)",
-  "url": "https://fachportal.lernnetz.de/files/Fachanforderungen%20und%20Leitf%C3%A4den/Grundschule_Primarstufe/Leitf%C3%A4den/Grundwortschatz.pdf",
-  "retrieved": "2026-12-03"
- },
- "tags": [
-  {
-   "id": "funktionswort",
-   "label": "Funktionswort",
-   "group": "Liste"
-  },
-  {
-   "id": "k12",
-   "label": "Klasse 1/2",
-   "group": "Klassenstufe"
-  },
-  {
-   "id": "k34",
-   "label": "Klasse 3/4",
-   "group": "Klassenstufe"
-  },
-  {
-   "id": "nomen",
-   "label": "Nomen",
-   "group": "Wortart"
-  },
-  {
-   "id": "artikel-der",
-   "label": "der",
-   "group": "Artikel"
-  },
-  {
-   "id": "artikel-die",
-   "label": "die",
-   "group": "Artikel"
-  },
-  {
-   "id": "artikel-das",
-   "label": "das",
-   "group": "Artikel"
-  }
- ],
- "words": [
-  {
-   "word": "ab",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Abend",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "aber",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "acht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Advent",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Affe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "alle",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "allein",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "als",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "also",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "alt",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "am",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Ampel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "an",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "anders",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Angst",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "antworten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Apfel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "April",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "arbeiten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Arm",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Arzt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ast",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "auch",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "auf",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Aufgabe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "aufräumen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "aufwachen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Auge",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "August",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "aus",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Auto",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "außen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Baby",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "backen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Bad",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Bahn",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bald",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Ball",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Bank",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bauen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Beere",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "beginnen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bei",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Bein",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Beispiel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "beißen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "beobachten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bequem",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bereits",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Berg",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Beruf",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "besser",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Bett",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bevor",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bewegen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bezahlen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "biegen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Biene",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Bild",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bin",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Birne",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bis",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "bisschen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bist",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "bitten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Blatt",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "blau",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bleiben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "blicken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "blind",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Blitz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Block",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bloß",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Blume",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "blühen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Blüte",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bohren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Boot",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "boxen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Brand",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "brauchen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "braun",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "brav",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "breit",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "brennen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Brief",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Brille",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "bringen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Brot",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Bruder",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Brücke",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Buch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "bunt",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Bus",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Busch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Butter",
-   "tags": [
-    "k12",
-    "k34"
-   ]
-  },
-  {
-   "word": "Bär",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "böse",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Cent",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Chance",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Chef",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Chor",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Clown",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Comic",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Computer",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "da",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "danach",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "danken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "dann",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "das",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "dass",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "davon",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Decke",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "dem",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "den",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "denken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "denn",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "der",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "des",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "deutlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Deutschland",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Dezember",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "dich",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "dick",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "die",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Dienstag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "dies",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "dir",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "doch",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Donnerstag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "doppelt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dort",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Draht",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "draußen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dreckig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "drehen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "drei",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "drucken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "drücken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "du",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "dumm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dunkel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "durch",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Durst",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dünn",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "dürfen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "E-Mail",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ecke",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ehrlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ei",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "eigentlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "einfach",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "einmal",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "eins",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "elf",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Eltern",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "empfinden",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ende",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "endlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "eng",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Ente",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Entfernung",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "entgegen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "entwickeln",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "er",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Erde",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Ergebnis",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erklären",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erkältet",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erlauben",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erleben",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erwarten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "erzählen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "es",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "essen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "etwas",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "euch",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "euer",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Eule",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Euro",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Europa",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Fach",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fahren",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Fahrrad",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fair",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fallen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Familie",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fangen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Farbe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Februar",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Fehler",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fein",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Feld",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Fenster",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Ferien",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Fernseher",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fertig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fett",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "feucht",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Feuer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "finden",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Finger",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fleißig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fliegen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fließen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Flugzeug",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Fluss",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Flügel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "flüssig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "flüstern",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fragen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Frau",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Freiheit",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Freitag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fremd",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Freude",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "freuen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Freund",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Frieden",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "frieren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "frisch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Frucht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "früh",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Frühling",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Frühstück",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Fuchs",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Fuß",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Fußball",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "fühlen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "führen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Füller",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "fünf",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "für",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ganz",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Garten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "geben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Geburtstag",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gefahr",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "gegen",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Geheimnis",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "gehen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "gelb",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Geld",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Gemüse",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "genug",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "geschehen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gesetz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gesicht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "gestern",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "gesund",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "gewinnen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gewitter",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "gießen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "glatt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "gleich",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Glück",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gott",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Gras",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "groß",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "grün",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "grüßen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "gut",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Haare",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "haben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "hallo",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hals",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "halten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hand",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Handy",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hart",
-   "tags": [
-    "k12",
-    "k34"
-   ]
-  },
-  {
-   "word": "Hase",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Haus",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Heft",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Heizung",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "heiß",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "heißen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "helfen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "hell",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hemd",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "her",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Herbst",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Herr",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "herstellen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Herz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Hessen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "heute",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hexe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "hier",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Himmel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "hin",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "hinter",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Hitze",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hoch",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hoffen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hoffentlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "holen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hose",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hund",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "hundert",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Hunger",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hängen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Höhle",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "hören",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "ich",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Idee",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Igel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "ihm",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ihn",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ihr",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "im",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "immer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "impfen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "in",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Information",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ins",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "interessant",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "international",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Internet",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Interview",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ist",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ja",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Jacke",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Jahr",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Januar",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "jede",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "jemand",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "jetzt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Jugend",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Juli",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "jung",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Junge",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Juni",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kalender",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kalt",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kamm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "kaputt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Katze",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kaufen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "kennen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Kiefer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Kind",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kirche",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Klasse",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kleben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kleid",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "klein",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "klettern",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "klug",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "kochen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kommen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kompass",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Kopf",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "krank",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kratzen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Kreis",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kreuz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "kriechen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Krieg",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Kuchen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Kuh",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kurz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Käfer",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Käfig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "kämpfen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Käse",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "König",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "können",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Körper",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Küche",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "kühl",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "lachen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Land",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "lang",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "langsam",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "lassen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Laub",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "laufen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "laut",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "leben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "lecker",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "leer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "legen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Lehrer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "leicht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "leider",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "leise",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "lernen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "lesen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "letzte",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "leuchten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Leute",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Lexikon",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Licht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "lieb",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Lied",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "liegen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Lineal",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Linie",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "links",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Liter",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Lärm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Löffel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "machen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Magnet",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Mai",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "malen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "man",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "manchmal",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Mann",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Mannschaft",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Maschine",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Maß",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Medien",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Meer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "mehr",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "mein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Mensch",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "messen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Messer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "mich",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Miete",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Milch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Minute",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "mir",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "mit",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Mittag",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Mitte",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Mittwoch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "mixen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Monat",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Montag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "morgen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Mund",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Musik",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "mutig",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Mutter",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Mädchen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "März",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "möchten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Müll",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "müssen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Mütze",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "nach",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Nachbar",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Nacht",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "nah",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Name",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Nase",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "nass",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Natur",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Nebel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "nehmen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "nein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "nett",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "neu",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "neun",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "nicht",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "nichts",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "nie",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "niemals",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "niemand",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "noch",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "November",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Nummer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "nun",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "nur",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Nuss",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "nächste",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "nämlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ob",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Obst",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "oder",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "offen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "oft",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ohne",
-   "tags": [
-    "funktionswort",
-    "k34"
-   ]
-  },
-  {
-   "word": "Ohr",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Oktober",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Onkel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Ordnung",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ostern",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "paar",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "packen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Paket",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Papier",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Pass",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "passen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "passieren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pferd",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "pflanzen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Pflaster",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pflaume",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "pflegen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "pflücken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pilz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pizza",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Platz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "plötzlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pommes",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Pony",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "probieren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Programm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Pullover",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Punkt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Puppe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "putzen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Pyramide",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Quadrat",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "quaken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Quark",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Quatsch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Quelle",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "quer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Quiz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Rad",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Radio",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Raupe",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rechnen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rechts",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "reden",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Regen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Reh",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "reich",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Reihe",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "reisen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "reißen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "rennen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "richtig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "riechen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "riesig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ring",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Rock",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rollen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rot",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rufen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Ruhe",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "rund",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Rücken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "rühren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Saft",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sagen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Salz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sammeln",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Samstag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sand",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Satz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schaffen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schall",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schalten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "scharf",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schatten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schatz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schauen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "scheinen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schenken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schere",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schieben",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schief",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schiff",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schimpfen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schlafen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schlagen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schlange",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schließen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schließlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schloss",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schlüssel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schmecken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schmutz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Schnee",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schneiden",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schnell",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schon",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Schrank",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schreck",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schreiben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schreien",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schrift",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schuh",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schule",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schutz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schwarz",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schweigen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schwer",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Schwester",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schwierig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schwimmen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schwitzen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "schön",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "schütteln",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "sechs",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "See",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "sehen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sehr",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Seife",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sein",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "seit",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Sekunde",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "selbst",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "September",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sessel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "setzen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "sich",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "sie",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "sieben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Silvester",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "sind",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "singen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sitzen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "so",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Sohn",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sollen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sommer",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sonne",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sonntag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Soße",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "sparen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Spaziergang",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Spaß",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Spiegel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "spielen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Spinne",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "spitz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Sport",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "sprechen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "springen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "spät",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stadt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stamm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "stark",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "stehen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Stein",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "stellen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Stern",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Steuer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stiel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stift",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "still",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Stimme",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Stoff",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "stolz",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Strand",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Strauch",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Straße",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "streichen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "streiten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Strom",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stuhl",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stunde",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Sturm",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Stück",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "suchen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "surfen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "süß",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Tablet-PC",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Tag",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tanne",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Tante",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tasche",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tasse",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "tausend",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Taxi",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Technik",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Teddy",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tee",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Telefon",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Teller",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Temperatur",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Text",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Theater",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Thema",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Thermometer",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "tief",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Tier",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tiger",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Tochter",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Tod",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "toll",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "tot",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "tragen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "trainieren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "treffen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "treu",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "trinken",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "trocken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Träne",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "turnen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Uhr",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "um",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "umkehren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "und",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "ungefähr",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "uns",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "unten",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "unter",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Unterricht",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Urlaub",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Vase",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Vater",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "verbieten",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "verbrauchen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Verein",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vergessen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Verkehr",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "verletzen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "verlieren",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "verstecken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Versuch",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "verwandt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "viel",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "viele",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "vielleicht",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vier",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Virus",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Vogel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "voll",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vollständig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vom",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "von",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "vor",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "voraus",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Vorfahrt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vorne",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "vorsichtig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Vulkan",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Waage",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wachsen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Wald",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wann",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "warm",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "warten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "warum",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "was",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "waschen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Wasser",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wechseln",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wecken",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Weg",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Weihnachten",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "weil",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "weit",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "weiter",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "weiß",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "welche",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Welt",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wem",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wen",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wenig",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wenn",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wer",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "werden",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Wetter",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wichtig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wie",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wieder",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wiegen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Wiese",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wild",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Wind",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Winter",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wir",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "wirklich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wissen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "witzig",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wo",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Woche",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wohnen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "wollen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Wort",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Wurst",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Wurzel",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "während",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "wünschen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zahl",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zahn",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zeh",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "zehn",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "zeichnen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "zeigen",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zeit",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zeitung",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Zeugnis",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ziehen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Ziel",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Zimmer",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zoo",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "zu",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "Zucker",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "Zug",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "Zukunft",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "zuletzt",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "zum",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "zur",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "zurück",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "zusammen",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "zwei",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "zwölf",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "ähnlich",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "ärgern",
-   "tags": [
-    "k34"
-   ]
-  },
-  {
-   "word": "üben",
-   "tags": [
-    "k12"
-   ]
-  },
-  {
-   "word": "über",
-   "tags": [
-    "funktionswort"
-   ]
-  },
-  {
-   "word": "überqueren",
-   "tags": [
-    "k34"
-   ]
-  }
- ]
+  "id": "sh",
+  "title": "Grundwortschatz Schleswig-Holstein",
+  "state": "Schleswig-Holstein",
+  "source": {
+    "publisher": "Ministerium für Bildung Schleswig-Holstein / IQSH",
+    "title": "Leitfaden Grundwortschatz (Funktions- und Modellwörter)",
+    "url": "https://fachportal.lernnetz.de/files/Fachanforderungen%20und%20Leitf%C3%A4den/Grundschule_Primarstufe/Leitf%C3%A4den/Grundwortschatz.pdf",
+    "retrieved": "2026-12-03"
+  },
+  "tags": [
+    {
+      "id": "funktionswort",
+      "label": "Funktionswort",
+      "group": "Liste"
+    },
+    {
+      "id": "k12",
+      "label": "Klasse 1/2",
+      "group": "Klassenstufe"
+    },
+    {
+      "id": "k34",
+      "label": "Klasse 3/4",
+      "group": "Klassenstufe"
+    },
+    {
+      "id": "nomen",
+      "label": "Nomen",
+      "group": "Wortart"
+    },
+    {
+      "id": "artikel-der",
+      "label": "der",
+      "group": "Artikel"
+    },
+    {
+      "id": "artikel-die",
+      "label": "die",
+      "group": "Artikel"
+    },
+    {
+      "id": "artikel-das",
+      "label": "das",
+      "group": "Artikel"
+    }
+  ],
+  "words": [
+    {
+      "word": "ab",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Abend",
+      "tags": ["k12"]
+    },
+    {
+      "word": "aber",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "acht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Advent",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Affe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "alle",
+      "tags": ["k12"]
+    },
+    {
+      "word": "allein",
+      "tags": ["k34"]
+    },
+    {
+      "word": "als",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "also",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "alt",
+      "tags": ["k12"]
+    },
+    {
+      "word": "am",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Ampel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "an",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "anders",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Angst",
+      "tags": ["k34"]
+    },
+    {
+      "word": "antworten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Apfel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "April",
+      "tags": ["k12"]
+    },
+    {
+      "word": "arbeiten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Arm",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Arzt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ast",
+      "tags": ["k12"]
+    },
+    {
+      "word": "auch",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "auf",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Aufgabe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "aufräumen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "aufwachen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Auge",
+      "tags": ["k12"]
+    },
+    {
+      "word": "August",
+      "tags": ["k12"]
+    },
+    {
+      "word": "aus",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Auto",
+      "tags": ["k12"]
+    },
+    {
+      "word": "außen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Baby",
+      "tags": ["k34"]
+    },
+    {
+      "word": "backen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Bad",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Bahn",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bald",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Ball",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Bank",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bauen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Beere",
+      "tags": ["k34"]
+    },
+    {
+      "word": "beginnen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bei",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Bein",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Beispiel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "beißen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "beobachten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bequem",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bereits",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Berg",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Beruf",
+      "tags": ["k34"]
+    },
+    {
+      "word": "besser",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Bett",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bevor",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bewegen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bezahlen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "biegen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Biene",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Bild",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bin",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Birne",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bis",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "bisschen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bist",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "bitten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Blatt",
+      "tags": ["k12"]
+    },
+    {
+      "word": "blau",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bleiben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "blicken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "blind",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Blitz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Block",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bloß",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Blume",
+      "tags": ["k12"]
+    },
+    {
+      "word": "blühen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Blüte",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bohren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Boot",
+      "tags": ["k34"]
+    },
+    {
+      "word": "boxen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Brand",
+      "tags": ["k34"]
+    },
+    {
+      "word": "brauchen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "braun",
+      "tags": ["k12"]
+    },
+    {
+      "word": "brav",
+      "tags": ["k34"]
+    },
+    {
+      "word": "breit",
+      "tags": ["k12"]
+    },
+    {
+      "word": "brennen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Brief",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Brille",
+      "tags": ["k34"]
+    },
+    {
+      "word": "bringen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Brot",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Bruder",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Brücke",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Buch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "bunt",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Bus",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Busch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Butter",
+      "tags": ["k12", "k34"]
+    },
+    {
+      "word": "Bär",
+      "tags": ["k12"]
+    },
+    {
+      "word": "böse",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Cent",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Chance",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Chef",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Chor",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Clown",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Comic",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Computer",
+      "tags": ["k12"]
+    },
+    {
+      "word": "da",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "danach",
+      "tags": ["k34"]
+    },
+    {
+      "word": "danken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "dann",
+      "tags": ["k34"]
+    },
+    {
+      "word": "das",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "dass",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "davon",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Decke",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "dem",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "den",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "denken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "denn",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "der",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "des",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "deutlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Deutschland",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Dezember",
+      "tags": ["k12"]
+    },
+    {
+      "word": "dich",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "dick",
+      "tags": ["k34"]
+    },
+    {
+      "word": "die",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Dienstag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "dies",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "dir",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "doch",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Donnerstag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "doppelt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dort",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Draht",
+      "tags": ["k34"]
+    },
+    {
+      "word": "draußen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dreckig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "drehen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "drei",
+      "tags": ["k12"]
+    },
+    {
+      "word": "drucken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "drücken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "du",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "dumm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dunkel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "durch",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Durst",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dünn",
+      "tags": ["k34"]
+    },
+    {
+      "word": "dürfen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "E-Mail",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ecke",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ehrlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ei",
+      "tags": ["k12"]
+    },
+    {
+      "word": "eigentlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "einfach",
+      "tags": ["k34"]
+    },
+    {
+      "word": "einmal",
+      "tags": ["k34"]
+    },
+    {
+      "word": "eins",
+      "tags": ["k12"]
+    },
+    {
+      "word": "elf",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Eltern",
+      "tags": ["k12"]
+    },
+    {
+      "word": "empfinden",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ende",
+      "tags": ["k12"]
+    },
+    {
+      "word": "endlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "eng",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Ente",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Entfernung",
+      "tags": ["k34"]
+    },
+    {
+      "word": "entgegen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "entwickeln",
+      "tags": ["k34"]
+    },
+    {
+      "word": "er",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Erde",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Ergebnis",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erklären",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erkältet",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erlauben",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erleben",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erwarten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "erzählen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "es",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "essen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "etwas",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "euch",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "euer",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Eule",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Euro",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Europa",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Fach",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fahren",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Fahrrad",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fair",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fallen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Familie",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fangen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Farbe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Februar",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Fehler",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fein",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Feld",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Fenster",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Ferien",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Fernseher",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fertig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fett",
+      "tags": ["k34"]
+    },
+    {
+      "word": "feucht",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Feuer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "finden",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Finger",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fleißig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fliegen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fließen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Flugzeug",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Fluss",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Flügel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "flüssig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "flüstern",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fragen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Frau",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Freiheit",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Freitag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fremd",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Freude",
+      "tags": ["k12"]
+    },
+    {
+      "word": "freuen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Freund",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Frieden",
+      "tags": ["k34"]
+    },
+    {
+      "word": "frieren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "frisch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Frucht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "früh",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Frühling",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Frühstück",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Fuchs",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Fuß",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Fußball",
+      "tags": ["k34"]
+    },
+    {
+      "word": "fühlen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "führen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Füller",
+      "tags": ["k12"]
+    },
+    {
+      "word": "fünf",
+      "tags": ["k12"]
+    },
+    {
+      "word": "für",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ganz",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Garten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "geben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Geburtstag",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gefahr",
+      "tags": ["k34"]
+    },
+    {
+      "word": "gegen",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Geheimnis",
+      "tags": ["k34"]
+    },
+    {
+      "word": "gehen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "gelb",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Geld",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Gemüse",
+      "tags": ["k12"]
+    },
+    {
+      "word": "genug",
+      "tags": ["k34"]
+    },
+    {
+      "word": "geschehen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gesetz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gesicht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "gestern",
+      "tags": ["k12"]
+    },
+    {
+      "word": "gesund",
+      "tags": ["k12"]
+    },
+    {
+      "word": "gewinnen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gewitter",
+      "tags": ["k34"]
+    },
+    {
+      "word": "gießen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "glatt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "gleich",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Glück",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gott",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Gras",
+      "tags": ["k12"]
+    },
+    {
+      "word": "groß",
+      "tags": ["k12"]
+    },
+    {
+      "word": "grün",
+      "tags": ["k12"]
+    },
+    {
+      "word": "grüßen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "gut",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Haare",
+      "tags": ["k12"]
+    },
+    {
+      "word": "haben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "hallo",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hals",
+      "tags": ["k12"]
+    },
+    {
+      "word": "halten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hand",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Handy",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hart",
+      "tags": ["k12", "k34"]
+    },
+    {
+      "word": "Hase",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Haus",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Heft",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Heizung",
+      "tags": ["k34"]
+    },
+    {
+      "word": "heiß",
+      "tags": ["k12"]
+    },
+    {
+      "word": "heißen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "helfen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "hell",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hemd",
+      "tags": ["k12"]
+    },
+    {
+      "word": "her",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Herbst",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Herr",
+      "tags": ["k12"]
+    },
+    {
+      "word": "herstellen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Herz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Hessen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "heute",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hexe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "hier",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Himmel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "hin",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "hinter",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Hitze",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hoch",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hoffen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hoffentlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "holen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hose",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hund",
+      "tags": ["k12"]
+    },
+    {
+      "word": "hundert",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Hunger",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hängen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Höhle",
+      "tags": ["k34"]
+    },
+    {
+      "word": "hören",
+      "tags": ["k12"]
+    },
+    {
+      "word": "ich",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Idee",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Igel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "ihm",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ihn",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ihr",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "im",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "immer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "impfen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "in",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Information",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ins",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "interessant",
+      "tags": ["k34"]
+    },
+    {
+      "word": "international",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Internet",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Interview",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ist",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ja",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Jacke",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Jahr",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Januar",
+      "tags": ["k12"]
+    },
+    {
+      "word": "jede",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "jemand",
+      "tags": ["k34"]
+    },
+    {
+      "word": "jetzt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Jugend",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Juli",
+      "tags": ["k12"]
+    },
+    {
+      "word": "jung",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Junge",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Juni",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kalender",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kalt",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kamm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "kaputt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Katze",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kaufen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "kennen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Kiefer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Kind",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kirche",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Klasse",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kleben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kleid",
+      "tags": ["k12"]
+    },
+    {
+      "word": "klein",
+      "tags": ["k12"]
+    },
+    {
+      "word": "klettern",
+      "tags": ["k34"]
+    },
+    {
+      "word": "klug",
+      "tags": ["k34"]
+    },
+    {
+      "word": "kochen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kommen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kompass",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Kopf",
+      "tags": ["k12"]
+    },
+    {
+      "word": "krank",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kratzen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Kreis",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kreuz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "kriechen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Krieg",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Kuchen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Kuh",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kurz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Käfer",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Käfig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "kämpfen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Käse",
+      "tags": ["k12"]
+    },
+    {
+      "word": "König",
+      "tags": ["k12"]
+    },
+    {
+      "word": "können",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Körper",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Küche",
+      "tags": ["k12"]
+    },
+    {
+      "word": "kühl",
+      "tags": ["k34"]
+    },
+    {
+      "word": "lachen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Land",
+      "tags": ["k34"]
+    },
+    {
+      "word": "lang",
+      "tags": ["k34"]
+    },
+    {
+      "word": "langsam",
+      "tags": ["k34"]
+    },
+    {
+      "word": "lassen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Laub",
+      "tags": ["k34"]
+    },
+    {
+      "word": "laufen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "laut",
+      "tags": ["k12"]
+    },
+    {
+      "word": "leben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "lecker",
+      "tags": ["k12"]
+    },
+    {
+      "word": "leer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "legen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Lehrer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "leicht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "leider",
+      "tags": ["k12"]
+    },
+    {
+      "word": "leise",
+      "tags": ["k12"]
+    },
+    {
+      "word": "lernen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "lesen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "letzte",
+      "tags": ["k34"]
+    },
+    {
+      "word": "leuchten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Leute",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Lexikon",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Licht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "lieb",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Lied",
+      "tags": ["k34"]
+    },
+    {
+      "word": "liegen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Lineal",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Linie",
+      "tags": ["k34"]
+    },
+    {
+      "word": "links",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Liter",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Lärm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Löffel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "machen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Magnet",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Mai",
+      "tags": ["k12"]
+    },
+    {
+      "word": "malen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "man",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "manchmal",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Mann",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Mannschaft",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Maschine",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Maß",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Medien",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Meer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "mehr",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "mein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Mensch",
+      "tags": ["k34"]
+    },
+    {
+      "word": "messen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Messer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "mich",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Miete",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Milch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Minute",
+      "tags": ["k12"]
+    },
+    {
+      "word": "mir",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "mit",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Mittag",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Mitte",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Mittwoch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "mixen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Monat",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Montag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "morgen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Mund",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Musik",
+      "tags": ["k12"]
+    },
+    {
+      "word": "mutig",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Mutter",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Mädchen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "März",
+      "tags": ["k12"]
+    },
+    {
+      "word": "möchten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Müll",
+      "tags": ["k34"]
+    },
+    {
+      "word": "müssen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Mütze",
+      "tags": ["k34"]
+    },
+    {
+      "word": "nach",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Nachbar",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Nacht",
+      "tags": ["k12"]
+    },
+    {
+      "word": "nah",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Name",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Nase",
+      "tags": ["k12"]
+    },
+    {
+      "word": "nass",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Natur",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Nebel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "nehmen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "nein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "nett",
+      "tags": ["k12"]
+    },
+    {
+      "word": "neu",
+      "tags": ["k12"]
+    },
+    {
+      "word": "neun",
+      "tags": ["k12"]
+    },
+    {
+      "word": "nicht",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "nichts",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "nie",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "niemals",
+      "tags": ["k34"]
+    },
+    {
+      "word": "niemand",
+      "tags": ["k34"]
+    },
+    {
+      "word": "noch",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "November",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Nummer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "nun",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "nur",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Nuss",
+      "tags": ["k34"]
+    },
+    {
+      "word": "nächste",
+      "tags": ["k34"]
+    },
+    {
+      "word": "nämlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ob",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Obst",
+      "tags": ["k12"]
+    },
+    {
+      "word": "oder",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "offen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "oft",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ohne",
+      "tags": ["funktionswort", "k34"]
+    },
+    {
+      "word": "Ohr",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Oktober",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Onkel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Ordnung",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ostern",
+      "tags": ["k12"]
+    },
+    {
+      "word": "paar",
+      "tags": ["k34"]
+    },
+    {
+      "word": "packen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Paket",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Papier",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Pass",
+      "tags": ["k34"]
+    },
+    {
+      "word": "passen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "passieren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pferd",
+      "tags": ["k12"]
+    },
+    {
+      "word": "pflanzen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Pflaster",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pflaume",
+      "tags": ["k12"]
+    },
+    {
+      "word": "pflegen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "pflücken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pilz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pizza",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Platz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "plötzlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pommes",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Pony",
+      "tags": ["k12"]
+    },
+    {
+      "word": "probieren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Programm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Pullover",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Punkt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Puppe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "putzen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Pyramide",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Quadrat",
+      "tags": ["k12"]
+    },
+    {
+      "word": "quaken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Quark",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Quatsch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Quelle",
+      "tags": ["k34"]
+    },
+    {
+      "word": "quer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Quiz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Rad",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Radio",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Raupe",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rechnen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rechts",
+      "tags": ["k34"]
+    },
+    {
+      "word": "reden",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Regen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Reh",
+      "tags": ["k34"]
+    },
+    {
+      "word": "reich",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Reihe",
+      "tags": ["k34"]
+    },
+    {
+      "word": "reisen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "reißen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "rennen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "richtig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "riechen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "riesig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ring",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Rock",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rollen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rot",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rufen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Ruhe",
+      "tags": ["k34"]
+    },
+    {
+      "word": "rund",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Rücken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "rühren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Saft",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sagen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Salz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sammeln",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Samstag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sand",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Satz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schaffen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schall",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schalten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "scharf",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schatten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schatz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schauen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "scheinen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schenken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schere",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schieben",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schief",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schiff",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schimpfen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schlafen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schlagen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schlange",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schließen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schließlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schloss",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schlüssel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schmecken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schmutz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Schnee",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schneiden",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schnell",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schon",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Schrank",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schreck",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schreiben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schreien",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schrift",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schuh",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schule",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schutz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schwarz",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schweigen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schwer",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Schwester",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schwierig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schwimmen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schwitzen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "schön",
+      "tags": ["k12"]
+    },
+    {
+      "word": "schütteln",
+      "tags": ["k34"]
+    },
+    {
+      "word": "sechs",
+      "tags": ["k12"]
+    },
+    {
+      "word": "See",
+      "tags": ["k34"]
+    },
+    {
+      "word": "sehen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sehr",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Seife",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sein",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "seit",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Sekunde",
+      "tags": ["k12"]
+    },
+    {
+      "word": "selbst",
+      "tags": ["k34"]
+    },
+    {
+      "word": "September",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sessel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "setzen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "sich",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "sie",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "sieben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Silvester",
+      "tags": ["k34"]
+    },
+    {
+      "word": "sind",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "singen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sitzen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "so",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Sohn",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sollen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sommer",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sonne",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sonntag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Soße",
+      "tags": ["k34"]
+    },
+    {
+      "word": "sparen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Spaziergang",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Spaß",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Spiegel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "spielen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Spinne",
+      "tags": ["k12"]
+    },
+    {
+      "word": "spitz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Sport",
+      "tags": ["k12"]
+    },
+    {
+      "word": "sprechen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "springen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "spät",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stadt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stamm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "stark",
+      "tags": ["k34"]
+    },
+    {
+      "word": "stehen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Stein",
+      "tags": ["k12"]
+    },
+    {
+      "word": "stellen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Stern",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Steuer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stiel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stift",
+      "tags": ["k12"]
+    },
+    {
+      "word": "still",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Stimme",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Stoff",
+      "tags": ["k34"]
+    },
+    {
+      "word": "stolz",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Strand",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Strauch",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Straße",
+      "tags": ["k34"]
+    },
+    {
+      "word": "streichen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "streiten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Strom",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stuhl",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stunde",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Sturm",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Stück",
+      "tags": ["k34"]
+    },
+    {
+      "word": "suchen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "surfen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "süß",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Tablet-PC",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Tag",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tanne",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Tante",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tasche",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tasse",
+      "tags": ["k34"]
+    },
+    {
+      "word": "tausend",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Taxi",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Technik",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Teddy",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tee",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Telefon",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Teller",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Temperatur",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Text",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Theater",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Thema",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Thermometer",
+      "tags": ["k34"]
+    },
+    {
+      "word": "tief",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Tier",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tiger",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Tochter",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Tod",
+      "tags": ["k34"]
+    },
+    {
+      "word": "toll",
+      "tags": ["k12"]
+    },
+    {
+      "word": "tot",
+      "tags": ["k34"]
+    },
+    {
+      "word": "tragen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "trainieren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "treffen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "treu",
+      "tags": ["k34"]
+    },
+    {
+      "word": "trinken",
+      "tags": ["k12"]
+    },
+    {
+      "word": "trocken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Träne",
+      "tags": ["k34"]
+    },
+    {
+      "word": "turnen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Uhr",
+      "tags": ["k12"]
+    },
+    {
+      "word": "um",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "umkehren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "und",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "ungefähr",
+      "tags": ["k34"]
+    },
+    {
+      "word": "uns",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "unten",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "unter",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Unterricht",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Urlaub",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Vase",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Vater",
+      "tags": ["k12"]
+    },
+    {
+      "word": "verbieten",
+      "tags": ["k34"]
+    },
+    {
+      "word": "verbrauchen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Verein",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vergessen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Verkehr",
+      "tags": ["k12"]
+    },
+    {
+      "word": "verletzen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "verlieren",
+      "tags": ["k34"]
+    },
+    {
+      "word": "verstecken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Versuch",
+      "tags": ["k34"]
+    },
+    {
+      "word": "verwandt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "viel",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "viele",
+      "tags": ["k12"]
+    },
+    {
+      "word": "vielleicht",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vier",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Virus",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Vogel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "voll",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vollständig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vom",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "von",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "vor",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "voraus",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Vorfahrt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vorne",
+      "tags": ["k34"]
+    },
+    {
+      "word": "vorsichtig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Vulkan",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Waage",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wachsen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Wald",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wann",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "warm",
+      "tags": ["k12"]
+    },
+    {
+      "word": "warten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "warum",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "was",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "waschen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Wasser",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wechseln",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wecken",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Weg",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Weihnachten",
+      "tags": ["k12"]
+    },
+    {
+      "word": "weil",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "weit",
+      "tags": ["k12"]
+    },
+    {
+      "word": "weiter",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "weiß",
+      "tags": ["k12"]
+    },
+    {
+      "word": "welche",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Welt",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wem",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wen",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wenig",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wenn",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wer",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "werden",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Wetter",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wichtig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wie",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wieder",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wiegen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Wiese",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wild",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Wind",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Winter",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wir",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "wirklich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wissen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "witzig",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wo",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Woche",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wohnen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "wollen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Wort",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Wurst",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Wurzel",
+      "tags": ["k12"]
+    },
+    {
+      "word": "während",
+      "tags": ["k34"]
+    },
+    {
+      "word": "wünschen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zahl",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zahn",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zeh",
+      "tags": ["k12"]
+    },
+    {
+      "word": "zehn",
+      "tags": ["k12"]
+    },
+    {
+      "word": "zeichnen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "zeigen",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zeit",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zeitung",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Zeugnis",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ziehen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Ziel",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Zimmer",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zoo",
+      "tags": ["k12"]
+    },
+    {
+      "word": "zu",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "Zucker",
+      "tags": ["k12"]
+    },
+    {
+      "word": "Zug",
+      "tags": ["k34"]
+    },
+    {
+      "word": "Zukunft",
+      "tags": ["k34"]
+    },
+    {
+      "word": "zuletzt",
+      "tags": ["k34"]
+    },
+    {
+      "word": "zum",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "zur",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "zurück",
+      "tags": ["k34"]
+    },
+    {
+      "word": "zusammen",
+      "tags": ["k34"]
+    },
+    {
+      "word": "zwei",
+      "tags": ["k12"]
+    },
+    {
+      "word": "zwölf",
+      "tags": ["k12"]
+    },
+    {
+      "word": "ähnlich",
+      "tags": ["k34"]
+    },
+    {
+      "word": "ärgern",
+      "tags": ["k34"]
+    },
+    {
+      "word": "üben",
+      "tags": ["k12"]
+    },
+    {
+      "word": "über",
+      "tags": ["funktionswort"]
+    },
+    {
+      "word": "überqueren",
+      "tags": ["k34"]
+    }
+  ]
 }

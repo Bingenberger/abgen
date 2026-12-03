@@ -1,0 +1,15 @@
+[
+  {
+    "id": "am-meer",
+    "title": "Am Meer",
+    "topic": "reisen",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut.",
+      "mittel": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut. Ida sammelt Muscheln. Sie legt sie auf die Mauer der Burg. Jonas gräbt einen Graben. Bald fließt Wasser hinein. Nun hat die Burg einen kleinen See.",
+      "lang": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut. Ida sammelt Muscheln. Sie legt sie auf die Mauer der Burg. Jonas gräbt einen Graben. Bald fließt Wasser hinein. Nun hat die Burg einen kleinen See.\n\nAm Nachmittag kommt die Flut. Die Wellen werden größer. Langsam holt sich das Meer die Burg zurück. Jonas und Ida sind nicht traurig. Morgen bauen sie einfach eine neue, noch größere Burg mit vielen Türmen."
+    }
+  }
+]

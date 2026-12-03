@@ -1,4343 +1,2872 @@
 {
- "id": "by",
- "title": "Grundwortschatz Bayern",
- "state": "Bayern",
- "source": {
-  "publisher": "ISB Bayern – LehrplanPLUS Grundschule",
-  "title": "Grundwortschatz für die Jahrgangsstufen 1 und 2 sowie 3 und 4",
-  "url": "https://www.lehrplanplus.bayern.de/serviceinformation/l43303",
-  "retrieved": "2026-12-03"
- },
- "tags": [
-  {
-   "id": "k12",
-   "label": "Klasse 1/2",
-   "group": "Klassenstufe"
-  },
-  {
-   "id": "k34",
-   "label": "Klasse 3/4",
-   "group": "Klassenstufe"
-  },
-  {
-   "id": "haeufig",
-   "label": "Häufigkeitswort",
-   "group": "Liste"
-  },
-  {
-   "id": "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen",
-   "label": "Wörter beim Schreiben in Silben gegliedert mitsprechen",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-er",
-   "label": "Wörter mit <er>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-el",
-   "label": "Wörter mit <el>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-en",
-   "label": "Wörter mit <en>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-ei-ei",
-   "label": "Wörter mit <Ei>/<ei>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-eu-eu",
-   "label": "Wörter mit <Eu>/<eu>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-ng",
-   "label": "Wörter mit <ng>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-nk",
-   "label": "Wörter mit <nk>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-sp-sp",
-   "label": "Wörter mit <Sp>/<sp>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-st-st",
-   "label": "Wörter mit <St>/<st>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-ch",
-   "label": "Wörter mit <ch>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-sch-sch",
-   "label": "Wörter mit <Sch>/<sch>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-pf-pf",
-   "label": "Wörter mit <Pf>/<pf>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-qu",
-   "label": "Wörter mit <Qu>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-r-nach-vokal-vokalisiertes-r",
-   "label": "Wörter mit <r> nach Vokal (vokalisiertes <r>)",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-ie",
-   "label": "Wörter mit <ie>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-mitlautverdopplung",
-   "label": "Wörter mit Mitlautverdopplung",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-umlautung",
-   "label": "Umlautung",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-verhaertungen",
-   "label": "Verhärtungen",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-sz",
-   "label": "<ß>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-tz",
-   "label": "<tz>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ck",
-   "label": "<ck>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-c",
-   "label": "<C>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-v-v",
-   "label": "<V>/<v>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-y",
-   "label": "<y>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-x",
-   "label": "<x>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-nicht-hoerbares-h",
-   "label": "nicht hörbares <h>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ae-ohne-ableitung",
-   "label": "<ä> ohne Ableitung",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ai-fuer-laut-a",
-   "label": "<ai> für Laut /aɪ/",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen",
-   "label": "Wörter, wenn möglich, nach Schreibsilben am Zeilenende trennen",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-mitlautverdopplung",
-   "label": "Mitlautverdopplung",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-tz",
-   "label": "Wörter mit <tz>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-ck",
-   "label": "Wörter mit <ck>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-woerter-mit-silbentrennendem-h",
-   "label": "Wörter mit silbentrennendem <h>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-verhaertung",
-   "label": "Verhärtung",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben",
-   "label": "Flektierte Wörter im Satzzusammenhang richtig schreiben",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert",
-   "label": "Umlautung und Auslautverhärtung, auch miteinander und mit anderen Fällen kombiniert",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten",
-   "label": "Flexions- und Präteritumsformen von Verben richtig schreiben, auf Vokallänge achten",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ch",
-   "label": "<Ch>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ks-laut",
-   "label": "/ks/-Laut",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-zz",
-   "label": "<zz>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-dt",
-   "label": "<dt>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-dehnungs-h",
-   "label": "Dehnungs <h>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-doppelvokal",
-   "label": "Doppelvokal",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-i-statt-ie",
-   "label": "<i> statt <ie>",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ai-fuer-den-laut-a",
-   "label": "<ai> für den Laut /aɪ/",
-   "group": "Rechtschreibung"
-  }
- ],
- "words": [
-  {
-   "word": "ab",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Abend",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Abende",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "abends",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "aber",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "alle",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "als",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "also",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "alt",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "am",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Ameise",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "an",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "antworten",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Apfel",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "arbeiten",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Arm",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Arzt",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Ast",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "auf",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Aufgabe",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Auge",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "aus",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Auto",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "außer",
-   "tags": [
-    "k34",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "aßen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Baby",
-   "tags": [
-    "k12",
-    "rs-y"
-   ]
-  },
-  {
-   "word": "backen",
-   "tags": [
-    "k12",
-    "rs-ck",
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "baden",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Band",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Bank",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-nk"
-   ]
-  },
-  {
-   "word": "Baum",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "bei",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Beispiel",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Berg",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Berge",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Biene",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Bild",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Bilder",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "bin",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Birne",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "bis",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "bist",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "blau",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "bleiben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "bleibt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "blieben",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Blume",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "blühen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "Blüte",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Boden",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "brauchen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ch"
-   ]
-  },
-  {
-   "word": "braun",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Brief",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Briefe",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "bringen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ng"
-   ]
-  },
-  {
-   "word": "Brot",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Bruder",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-er"
-   ]
-  },
-  {
-   "word": "Bub",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Buben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Buch",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "bunt",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Bäcker",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Bänder",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Bäume",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "böse",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Cent",
-   "tags": [
-    "k12",
-    "rs-c"
-   ]
-  },
-  {
-   "word": "Christ",
-   "tags": [
-    "k34",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Clown",
-   "tags": [
-    "k12",
-    "rs-c"
-   ]
-  },
-  {
-   "word": "Computer",
-   "tags": [
-    "k12",
-    "rs-c"
-   ]
-  },
-  {
-   "word": "da",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "danken",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-nk"
-   ]
-  },
-  {
-   "word": "dann",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "darf",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "das",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dein",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "deinem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "deinen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "dem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "den",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "denken",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-nk"
-   ]
-  },
-  {
-   "word": "der",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "des",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dich",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dick",
-   "tags": [
-    "k12",
-    "rs-ck"
-   ]
-  },
-  {
-   "word": "die",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dies",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "diesem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "diesen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Ding",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "dir",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "doch",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Dorf",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "dort",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Dose",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "draußen",
-   "tags": [
-    "k34",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "drehen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "du",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dumm",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "dunkel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "durch",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "dürfen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Ei",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "ein",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "einem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "einen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Eis",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "Eltern",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Ende",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "eng",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ng"
-   ]
-  },
-  {
-   "word": "Ente",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "er",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Erde",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "erlauben",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "erlaubt",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "erschrecken",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "erst",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "erzählen",
-   "tags": [
-    "k34",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "es",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Esel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "essen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "etwas",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "euer",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "eurem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "euren",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Euro",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-eu-eu"
-   ]
-  },
-  {
-   "word": "fahren",
-   "tags": [
-    "k34",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "fallen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Familie",
-   "tags": [
-    "k34",
-    "rs-i-statt-ie"
-   ]
-  },
-  {
-   "word": "Feder",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-er"
-   ]
-  },
-  {
-   "word": "fein",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "Fenster",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-er"
-   ]
-  },
-  {
-   "word": "fielen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "finden",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Finger",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Fisch",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Flasche",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "fragen",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "fragt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Frau",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "fremd",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "fremder",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Freund",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Freunde",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "frisch",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sch-sch"
-   ]
-  },
-  {
-   "word": "Frühling",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "Fuchs",
-   "tags": [
-    "k34",
-    "rs-ks-laut"
-   ]
-  },
-  {
-   "word": "Fuß",
-   "tags": [
-    "k12",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "Füller",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "für",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Gabel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "gaben",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "ganz",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ganzem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ganzen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Garten",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "geben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "gegen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "gehen",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h",
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "geht",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "gehören",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "gelb",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "gelbe",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Geld",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Gelder",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Gemüse",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "genau",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "gerade",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "gern",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Geschichte",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "geschrieben",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Gesicht",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "gestern",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "gesund",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "gesunde",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "gibt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "gingen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "gleich",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Glück",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "glücklich",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "Gras",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "groß",
-   "tags": [
-    "k12",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "Gräser",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "grün",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "gut",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Haar",
-   "tags": [
-    "k34",
-    "rs-doppelvokal"
-   ]
-  },
-  {
-   "word": "haben",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Hai",
-   "tags": [
-    "k12",
-    "rs-ai-fuer-laut-a"
-   ]
-  },
-  {
-   "word": "Hals",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "halten",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Hand",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Handy",
-   "tags": [
-    "k34",
-    "rs-y"
-   ]
-  },
-  {
-   "word": "Hase",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Haus",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "heißen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "helfen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "her",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "heute",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Hexe",
-   "tags": [
-    "k12",
-    "rs-x"
-   ]
-  },
-  {
-   "word": "hielten",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "hier",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "hießen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Himmel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "hin",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "hinter",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "hoch",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ch"
-   ]
-  },
-  {
-   "word": "holen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Hose",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Hund",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Hunde",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Hände",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Häuser",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "hören",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "ich",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "ihm",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihn",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihnen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihr",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihre",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihrem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ihren",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "im",
-   "tags": [
-    "k12",
-    "haeufig",
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "immer",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "in",
-   "tags": [
-    "k12",
-    "haeufig",
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "ins",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "ist",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "ja",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Jahr",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "jede",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "jedem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "jeden",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Junge",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ng"
-   ]
-  },
-  {
-   "word": "Kaiser",
-   "tags": [
-    "k12",
-    "rs-ai-fuer-laut-a"
-   ]
-  },
-  {
-   "word": "kamen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Katze",
-   "tags": [
-    "k12",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "kaufen",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "kein",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "keinem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "keinen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Kind",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Kinder",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Kiste",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Klasse",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Kleid",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Kleider",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "klein",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "kommen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "konnten",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Kopf",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-pf-pf"
-   ]
-  },
-  {
-   "word": "krank",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-nk"
-   ]
-  },
-  {
-   "word": "Kuh",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "kurz",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Käfer",
-   "tags": [
-    "k34",
-    "rs-ae-ohne-ableitung"
-   ]
-  },
-  {
-   "word": "Käfig",
-   "tags": [
-    "k34",
-    "rs-ae-ohne-ableitung"
-   ]
-  },
-  {
-   "word": "können",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Kühe",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "lachen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "lagen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Laib",
-   "tags": [
-    "k34",
-    "rs-ai-fuer-den-laut-a"
-   ]
-  },
-  {
-   "word": "Land",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "lang",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "lasen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "lassen",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "laufen",
-   "tags": [
-    "k12",
-    "rs-umlautung",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "laut",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "leben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "lebt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "legen",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "legt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "leicht",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ch"
-   ]
-  },
-  {
-   "word": "leise",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "lernen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "lesen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Leute",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-eu-eu"
-   ]
-  },
-  {
-   "word": "Licht",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "lieben",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie",
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "liebt",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "liefen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "liegen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie",
-    "k34",
-    "rs-verhaertung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "liegt",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "liest",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "ließen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "links",
-   "tags": [
-    "k34",
-    "rs-ks-laut"
-   ]
-  },
-  {
-   "word": "Loch",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Luft",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Länder",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "länger",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "lässt",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "läuft",
-   "tags": [
-    "k12",
-    "rs-umlautung",
-    "k34"
-   ]
-  },
-  {
-   "word": "Löwe",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "machen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ch",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Mai",
-   "tags": [
-    "k12",
-    "rs-ai-fuer-laut-a"
-   ]
-  },
-  {
-   "word": "malen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "man",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Mann",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Maschine",
-   "tags": [
-    "k34",
-    "rs-i-statt-ie"
-   ]
-  },
-  {
-   "word": "Maus",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Meer",
-   "tags": [
-    "k34",
-    "rs-doppelvokal"
-   ]
-  },
-  {
-   "word": "mein",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "meinem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "meinen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Mensch",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "merken",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "mich",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Milch",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "mir",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "mit",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "morgen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "mussten",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Mutter",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Mädchen",
-   "tags": [
-    "k12",
-    "rs-ae-ohne-ableitung"
-   ]
-  },
-  {
-   "word": "Männer",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Märchen",
-   "tags": [
-    "k34",
-    "rs-ae-ohne-ableitung"
-   ]
-  },
-  {
-   "word": "Mäuse",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "müssen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "nach",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Nacht",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Nadel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "Name",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Nase",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Nebel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "neben",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "nein",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "neu",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-eu-eu",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "nicht",
-   "tags": [
-    "k12",
-    "haeufig",
-    "k34"
-   ]
-  },
-  {
-   "word": "nichts",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "nie",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "niemals",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "nun",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "nur",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Nächte",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "ob",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "oben",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "oder",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "oft",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Oma",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Onkel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "Opa",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Partner",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Pferd",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Pferde",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Pflanze",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-pf-pf"
-   ]
-  },
-  {
-   "word": "Pfütze",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-tz"
-   ]
-  },
-  {
-   "word": "Pinsel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "Pizza",
-   "tags": [
-    "k34",
-    "rs-zz"
-   ]
-  },
-  {
-   "word": "Platz",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-tz"
-   ]
-  },
-  {
-   "word": "plötzlich",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-tz"
-   ]
-  },
-  {
-   "word": "Quadrat",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-qu"
-   ]
-  },
-  {
-   "word": "Quatsch",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-qu"
-   ]
-  },
-  {
-   "word": "Quelle",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-qu"
-   ]
-  },
-  {
-   "word": "Rabe",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Rad",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Raupe",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "rechnen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "reden",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Regen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "reich",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "reisen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "reiten",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "riechen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "riecht",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "riefen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Ring",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ng"
-   ]
-  },
-  {
-   "word": "rollen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "rot",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "rufen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "rund",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "runder",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Räder",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Sache",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Saft",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "sagen",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "sagt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Salz",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "sangen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Satz",
-   "tags": [
-    "k12",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "saßen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Schaf",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "scheinen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sch-sch",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schenken",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Schere",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "schieben",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schiebt",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "schienen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schlafen",
-   "tags": [
-    "k12",
-    "rs-umlautung",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schlecht",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "schliefen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schlimm",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "schläft",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Schnee",
-   "tags": [
-    "k34",
-    "rs-doppelvokal"
-   ]
-  },
-  {
-   "word": "schneiden",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sch-sch",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schnell",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "schnitten",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schoben",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schon",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Schreck",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "schreiben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schreibt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "schrieben",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Schuh",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "Schuhe",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "Schule",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "schwammen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schwarz",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "schwer",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Schwester",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-er"
-   ]
-  },
-  {
-   "word": "schwierig",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "schwimmen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "schön",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "schützen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-tz"
-   ]
-  },
-  {
-   "word": "sechs",
-   "tags": [
-    "k34",
-    "rs-ks-laut"
-   ]
-  },
-  {
-   "word": "See",
-   "tags": [
-    "k34",
-    "rs-doppelvokal"
-   ]
-  },
-  {
-   "word": "sehen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "sehr",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Seife",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "sein",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "seinem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "seinen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "seit",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Seite",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "sie",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "sieben",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "sind",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "singen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ng",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "sitzen",
-   "tags": [
-    "k12",
-    "rs-tz",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "sitzt",
-   "tags": [
-    "k12",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "Skizze",
-   "tags": [
-    "k34",
-    "rs-zz"
-   ]
-  },
-  {
-   "word": "so",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "sofort",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "sollen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Sommer",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Sonne",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "sparen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp"
-   ]
-  },
-  {
-   "word": "spielen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "spielt",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp"
-   ]
-  },
-  {
-   "word": "Sport",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp"
-   ]
-  },
-  {
-   "word": "sprechen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "spricht",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sp-sp"
-   ]
-  },
-  {
-   "word": "springen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Stadt",
-   "tags": [
-    "k34",
-    "rs-dt"
-   ]
-  },
-  {
-   "word": "stark",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "stehen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "steigen",
-   "tags": [
-    "k34",
-    "rs-verhaertung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "steigt",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "Stein",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-st-st",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "stellen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Stern",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-st-st"
-   ]
-  },
-  {
-   "word": "stiegen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Straße",
-   "tags": [
-    "k34",
-    "rs-sz"
-   ]
-  },
-  {
-   "word": "Stunde",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-st-st"
-   ]
-  },
-  {
-   "word": "stärker",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Stück",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "suchen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en",
-    "rs-woerter-mit-ch"
-   ]
-  },
-  {
-   "word": "Säfte",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Sätze",
-   "tags": [
-    "k12",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "Tag",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Tage",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "tanken",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Tante",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Tasche",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sch-sch",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Taxi",
-   "tags": [
-    "k34",
-    "rs-ks-laut"
-   ]
-  },
-  {
-   "word": "Telefon",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Text",
-   "tags": [
-    "k34",
-    "rs-ks-laut"
-   ]
-  },
-  {
-   "word": "tief",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "tiefer",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Tier",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Tiere",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Tiger",
-   "tags": [
-    "k34",
-    "rs-i-statt-ie"
-   ]
-  },
-  {
-   "word": "Tisch",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-sch-sch"
-   ]
-  },
-  {
-   "word": "Tomate",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "tragen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "tranken",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "trinken",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-nk",
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "trugen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "tun",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "turnen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Tür",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Uhr",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "um",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "und",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "uns",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "unserem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "unseren",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "Vase",
-   "tags": [
-    "k12",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "Vater",
-   "tags": [
-    "k12",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "vergaßen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "vergessen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "Verkäufer",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "verlieren",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "verstecken",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "verwandt",
-   "tags": [
-    "k34",
-    "rs-dt"
-   ]
-  },
-  {
-   "word": "viel",
-   "tags": [
-    "k12",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "vielleicht",
-   "tags": [
-    "k34",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "vier",
-   "tags": [
-    "k34",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "Vogel",
-   "tags": [
-    "k12",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "voll",
-   "tags": [
-    "k34",
-    "haeufig",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "vom",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "von",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "vor",
-   "tags": [
-    "k12",
-    "rs-v-v"
-   ]
-  },
-  {
-   "word": "Wagen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "wahr",
-   "tags": [
-    "k34",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "Wald",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "wann",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "warten",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "warum",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "was",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Wasser",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Weg",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Wege",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "weil",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "weinen",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "weit",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "weiter",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "welche",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "welchem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "welchen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "wem",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "wen",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "wenig",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "wer",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "werden",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "werfen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "wie",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "wieder",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Wiese",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Wind",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Winde",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Winter",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-er"
-   ]
-  },
-  {
-   "word": "wir",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "wird",
-   "tags": [
-    "k34",
-    "rs-verhaertung"
-   ]
-  },
-  {
-   "word": "wo",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "Woche",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ch",
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Wolf",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "Wolke",
-   "tags": [
-    "k12",
-    "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"
-   ]
-  },
-  {
-   "word": "wollen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "Wort",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Wurst",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Wurzel",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-el"
-   ]
-  },
-  {
-   "word": "Wälder",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "wünschen",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-en"
-   ]
-  },
-  {
-   "word": "Zahl",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "zahlen",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "Zahn",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "Zeh",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "Zehen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-silbentrennendem-h"
-   ]
-  },
-  {
-   "word": "zehn",
-   "tags": [
-    "k34",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "zeigen",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "zeigt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "Zeit",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "Zeitung",
-   "tags": [
-    "k34",
-    "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
-   ]
-  },
-  {
-   "word": "Ziege",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "ziehen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "zieht",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "zielen",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "zielt",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "Zimmer",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung"
-   ]
-  },
-  {
-   "word": "zogen",
-   "tags": [
-    "k34",
-    "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
-   ]
-  },
-  {
-   "word": "zu",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "zuletzt",
-   "tags": [
-    "k34",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "zum",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "zur",
-   "tags": [
-    "k34",
-    "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
-   ]
-  },
-  {
-   "word": "zurück",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ck"
-   ]
-  },
-  {
-   "word": "zusammen",
-   "tags": [
-    "k34",
-    "rs-mitlautverdopplung",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "zwei",
-   "tags": [
-    "k12",
-    "rs-woerter-mit-ei-ei"
-   ]
-  },
-  {
-   "word": "Zwiebel",
-   "tags": [
-    "k34",
-    "rs-woerter-mit-ie"
-   ]
-  },
-  {
-   "word": "zählen",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "Zähne",
-   "tags": [
-    "k12",
-    "rs-nicht-hoerbares-h"
-   ]
-  },
-  {
-   "word": "älter",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Äpfel",
-   "tags": [
-    "k12",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "Ärzte",
-   "tags": [
-    "k34",
-    "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
-   ]
-  },
-  {
-   "word": "Äste",
-   "tags": [
-    "k34",
-    "rs-umlautung"
-   ]
-  },
-  {
-   "word": "üben",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  },
-  {
-   "word": "über",
-   "tags": [
-    "k12",
-    "haeufig"
-   ]
-  },
-  {
-   "word": "übt",
-   "tags": [
-    "k12",
-    "rs-verhaertungen"
-   ]
-  }
- ]
+  "id": "by",
+  "title": "Grundwortschatz Bayern",
+  "state": "Bayern",
+  "source": {
+    "publisher": "ISB Bayern – LehrplanPLUS Grundschule",
+    "title": "Grundwortschatz für die Jahrgangsstufen 1 und 2 sowie 3 und 4",
+    "url": "https://www.lehrplanplus.bayern.de/serviceinformation/l43303",
+    "retrieved": "2026-12-03"
+  },
+  "tags": [
+    {
+      "id": "k12",
+      "label": "Klasse 1/2",
+      "group": "Klassenstufe"
+    },
+    {
+      "id": "k34",
+      "label": "Klasse 3/4",
+      "group": "Klassenstufe"
+    },
+    {
+      "id": "haeufig",
+      "label": "Häufigkeitswort",
+      "group": "Liste"
+    },
+    {
+      "id": "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen",
+      "label": "Wörter beim Schreiben in Silben gegliedert mitsprechen",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-er",
+      "label": "Wörter mit <er>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-el",
+      "label": "Wörter mit <el>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-en",
+      "label": "Wörter mit <en>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-ei-ei",
+      "label": "Wörter mit <Ei>/<ei>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-eu-eu",
+      "label": "Wörter mit <Eu>/<eu>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-ng",
+      "label": "Wörter mit <ng>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-nk",
+      "label": "Wörter mit <nk>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-sp-sp",
+      "label": "Wörter mit <Sp>/<sp>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-st-st",
+      "label": "Wörter mit <St>/<st>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-ch",
+      "label": "Wörter mit <ch>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-sch-sch",
+      "label": "Wörter mit <Sch>/<sch>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-pf-pf",
+      "label": "Wörter mit <Pf>/<pf>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-qu",
+      "label": "Wörter mit <Qu>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-r-nach-vokal-vokalisiertes-r",
+      "label": "Wörter mit <r> nach Vokal (vokalisiertes <r>)",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-ie",
+      "label": "Wörter mit <ie>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-mitlautverdopplung",
+      "label": "Wörter mit Mitlautverdopplung",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-umlautung",
+      "label": "Umlautung",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-verhaertungen",
+      "label": "Verhärtungen",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-sz",
+      "label": "<ß>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-tz",
+      "label": "<tz>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ck",
+      "label": "<ck>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-c",
+      "label": "<C>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-v-v",
+      "label": "<V>/<v>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-y",
+      "label": "<y>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-x",
+      "label": "<x>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-nicht-hoerbares-h",
+      "label": "nicht hörbares <h>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ae-ohne-ableitung",
+      "label": "<ä> ohne Ableitung",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ai-fuer-laut-a",
+      "label": "<ai> für Laut /aɪ/",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen",
+      "label": "Wörter, wenn möglich, nach Schreibsilben am Zeilenende trennen",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-mitlautverdopplung",
+      "label": "Mitlautverdopplung",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-tz",
+      "label": "Wörter mit <tz>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-ck",
+      "label": "Wörter mit <ck>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-woerter-mit-silbentrennendem-h",
+      "label": "Wörter mit silbentrennendem <h>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-verhaertung",
+      "label": "Verhärtung",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben",
+      "label": "Flektierte Wörter im Satzzusammenhang richtig schreiben",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert",
+      "label": "Umlautung und Auslautverhärtung, auch miteinander und mit anderen Fällen kombiniert",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten",
+      "label": "Flexions- und Präteritumsformen von Verben richtig schreiben, auf Vokallänge achten",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ch",
+      "label": "<Ch>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ks-laut",
+      "label": "/ks/-Laut",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-zz",
+      "label": "<zz>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-dt",
+      "label": "<dt>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-dehnungs-h",
+      "label": "Dehnungs <h>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-doppelvokal",
+      "label": "Doppelvokal",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-i-statt-ie",
+      "label": "<i> statt <ie>",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ai-fuer-den-laut-a",
+      "label": "<ai> für den Laut /aɪ/",
+      "group": "Rechtschreibung"
+    }
+  ],
+  "words": [
+    {
+      "word": "ab",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Abend",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Abende",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "abends",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "aber",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "alle",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "als",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "also",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "alt",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "am",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Ameise",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "an",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "antworten",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Apfel",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "arbeiten",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Arm",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Arzt",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Ast",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "auf",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Aufgabe",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Auge",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "aus",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Auto",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "außer",
+      "tags": ["k34", "rs-sz"]
+    },
+    {
+      "word": "aßen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Baby",
+      "tags": ["k12", "rs-y"]
+    },
+    {
+      "word": "backen",
+      "tags": [
+        "k12",
+        "rs-ck",
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "baden",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Band",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Bank",
+      "tags": ["k12", "rs-woerter-mit-nk"]
+    },
+    {
+      "word": "Baum",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "bei",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Beispiel",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Berg",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Berge",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Biene",
+      "tags": ["k12", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Bild",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Bilder",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "bin",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Birne",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "bis",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "bist",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "blau",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "bleiben",
+      "tags": [
+        "k12",
+        "rs-verhaertungen",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "bleibt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "blieben",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Blume",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "blühen",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "Blüte",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Boden",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "brauchen",
+      "tags": ["k12", "rs-woerter-mit-ch"]
+    },
+    {
+      "word": "braun",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Brief",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Briefe",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "bringen",
+      "tags": ["k12", "rs-woerter-mit-ng"]
+    },
+    {
+      "word": "Brot",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Bruder",
+      "tags": ["k12", "rs-woerter-mit-er"]
+    },
+    {
+      "word": "Bub",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Buben",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Buch",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "bunt",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Bäcker",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Bänder",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Bäume",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "böse",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Cent",
+      "tags": ["k12", "rs-c"]
+    },
+    {
+      "word": "Christ",
+      "tags": ["k34", "rs-ch"]
+    },
+    {
+      "word": "Clown",
+      "tags": ["k12", "rs-c"]
+    },
+    {
+      "word": "Computer",
+      "tags": ["k12", "rs-c"]
+    },
+    {
+      "word": "da",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "danken",
+      "tags": ["k12", "rs-woerter-mit-nk"]
+    },
+    {
+      "word": "dann",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "darf",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "das",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dein",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "deinem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "deinen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "dem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "den",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "denken",
+      "tags": ["k12", "rs-woerter-mit-nk"]
+    },
+    {
+      "word": "der",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "des",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dich",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dick",
+      "tags": ["k12", "rs-ck"]
+    },
+    {
+      "word": "die",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dies",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "diesem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "diesen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Ding",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "dir",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "doch",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Dorf",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "dort",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Dose",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "draußen",
+      "tags": ["k34", "rs-sz"]
+    },
+    {
+      "word": "drehen",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "du",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dumm",
+      "tags": ["k34", "rs-mitlautverdopplung"]
+    },
+    {
+      "word": "dunkel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "durch",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "dürfen",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Ei",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "ein",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "einem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "einen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Eis",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "Eltern",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Ende",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "eng",
+      "tags": ["k12", "rs-woerter-mit-ng"]
+    },
+    {
+      "word": "Ente",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "er",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Erde",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "erlauben",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "erlaubt",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "erschrecken",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "erst",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "erzählen",
+      "tags": ["k34", "rs-dehnungs-h"]
+    },
+    {
+      "word": "es",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Esel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "essen",
+      "tags": [
+        "k34",
+        "rs-mitlautverdopplung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "etwas",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "euer",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "eurem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "euren",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Euro",
+      "tags": ["k12", "rs-woerter-mit-eu-eu"]
+    },
+    {
+      "word": "fahren",
+      "tags": ["k34", "rs-dehnungs-h"]
+    },
+    {
+      "word": "fallen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Familie",
+      "tags": ["k34", "rs-i-statt-ie"]
+    },
+    {
+      "word": "Feder",
+      "tags": ["k12", "rs-woerter-mit-er"]
+    },
+    {
+      "word": "fein",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "Fenster",
+      "tags": ["k12", "rs-woerter-mit-er"]
+    },
+    {
+      "word": "fielen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "finden",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Finger",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Fisch",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Flasche",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "fragen",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "fragt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Frau",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "fremd",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "fremder",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Freund",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Freunde",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "frisch",
+      "tags": ["k12", "rs-woerter-mit-sch-sch"]
+    },
+    {
+      "word": "Frühling",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "Fuchs",
+      "tags": ["k34", "rs-ks-laut"]
+    },
+    {
+      "word": "Fuß",
+      "tags": ["k12", "rs-sz"]
+    },
+    {
+      "word": "Füller",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "für",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Gabel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "gaben",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "ganz",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ganzem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ganzen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Garten",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "geben",
+      "tags": [
+        "k12",
+        "rs-verhaertungen",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "gegen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "gehen",
+      "tags": [
+        "k12",
+        "rs-nicht-hoerbares-h",
+        "k34",
+        "rs-woerter-mit-silbentrennendem-h",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "geht",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "gehören",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "gelb",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "gelbe",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Geld",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Gelder",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Gemüse",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "genau",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "gerade",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "gern",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Geschichte",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "geschrieben",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Gesicht",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "gestern",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "gesund",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "gesunde",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "gibt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "gingen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "gleich",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Glück",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "glücklich",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "Gras",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "groß",
+      "tags": ["k12", "rs-sz"]
+    },
+    {
+      "word": "Gräser",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "grün",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "gut",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Haar",
+      "tags": ["k34", "rs-doppelvokal"]
+    },
+    {
+      "word": "haben",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Hai",
+      "tags": ["k12", "rs-ai-fuer-laut-a"]
+    },
+    {
+      "word": "Hals",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "halten",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Hand",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Handy",
+      "tags": ["k34", "rs-y"]
+    },
+    {
+      "word": "Hase",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Haus",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "heißen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten",
+        "rs-sz"
+      ]
+    },
+    {
+      "word": "helfen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "her",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "heute",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Hexe",
+      "tags": ["k12", "rs-x"]
+    },
+    {
+      "word": "hielten",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "hier",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "hießen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Himmel",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "hin",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "hinter",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "hoch",
+      "tags": ["k12", "rs-woerter-mit-ch"]
+    },
+    {
+      "word": "holen",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Hose",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Hund",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Hunde",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Hände",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Häuser",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "hören",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "ich",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "ihm",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihn",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihnen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihr",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihre",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihrem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "ihren",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "im",
+      "tags": [
+        "k12",
+        "haeufig",
+        "k34",
+        "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
+      ]
+    },
+    {
+      "word": "immer",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "in",
+      "tags": [
+        "k12",
+        "haeufig",
+        "k34",
+        "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"
+      ]
+    },
+    {
+      "word": "ins",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "ist",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "ja",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Jahr",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "jede",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "jedem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "jeden",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Junge",
+      "tags": ["k12", "rs-woerter-mit-ng"]
+    },
+    {
+      "word": "Kaiser",
+      "tags": ["k12", "rs-ai-fuer-laut-a"]
+    },
+    {
+      "word": "kamen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Katze",
+      "tags": ["k12", "rs-tz"]
+    },
+    {
+      "word": "kaufen",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "kein",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "keinem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "keinen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Kind",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Kinder",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Kiste",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Klasse",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Kleid",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Kleider",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "klein",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "kommen",
+      "tags": [
+        "k34",
+        "rs-mitlautverdopplung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "konnten",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Kopf",
+      "tags": ["k12", "rs-woerter-mit-pf-pf"]
+    },
+    {
+      "word": "krank",
+      "tags": ["k12", "rs-woerter-mit-nk"]
+    },
+    {
+      "word": "Kuh",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "kurz",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Käfer",
+      "tags": ["k34", "rs-ae-ohne-ableitung"]
+    },
+    {
+      "word": "Käfig",
+      "tags": ["k34", "rs-ae-ohne-ableitung"]
+    },
+    {
+      "word": "können",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-mitlautverdopplung",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Kühe",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "lachen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "lagen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Laib",
+      "tags": ["k34", "rs-ai-fuer-den-laut-a"]
+    },
+    {
+      "word": "Land",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "lang",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "lasen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "lassen",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "laufen",
+      "tags": [
+        "k12",
+        "rs-umlautung",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "laut",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "leben",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "lebt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "legen",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "legt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "leicht",
+      "tags": ["k12", "rs-woerter-mit-ch"]
+    },
+    {
+      "word": "leise",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "lernen",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "lesen",
+      "tags": [
+        "k34",
+        "rs-woerter-mit-ie",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Leute",
+      "tags": ["k12", "rs-woerter-mit-eu-eu"]
+    },
+    {
+      "word": "Licht",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "lieben",
+      "tags": ["k12", "rs-woerter-mit-ie", "k34", "rs-verhaertung"]
+    },
+    {
+      "word": "liebt",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "liefen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "liegen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-ie",
+        "k34",
+        "rs-verhaertung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "liegt",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "liest",
+      "tags": [
+        "k34",
+        "rs-woerter-mit-ie",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "ließen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "links",
+      "tags": ["k34", "rs-ks-laut"]
+    },
+    {
+      "word": "Loch",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Luft",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Länder",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "länger",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "lässt",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "läuft",
+      "tags": ["k12", "rs-umlautung", "k34"]
+    },
+    {
+      "word": "Löwe",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "machen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-ch",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "Mai",
+      "tags": ["k12", "rs-ai-fuer-laut-a"]
+    },
+    {
+      "word": "malen",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "man",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Mann",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Maschine",
+      "tags": ["k34", "rs-i-statt-ie"]
+    },
+    {
+      "word": "Maus",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "Meer",
+      "tags": ["k34", "rs-doppelvokal"]
+    },
+    {
+      "word": "mein",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "meinem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "meinen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Mensch",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "merken",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "mich",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Milch",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "mir",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "mit",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "morgen",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "mussten",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Mutter",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Mädchen",
+      "tags": ["k12", "rs-ae-ohne-ableitung"]
+    },
+    {
+      "word": "Männer",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Märchen",
+      "tags": ["k34", "rs-ae-ohne-ableitung"]
+    },
+    {
+      "word": "Mäuse",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "müssen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-mitlautverdopplung",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "nach",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Nacht",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "Nadel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "Name",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Nase",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Nebel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "neben",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "nein",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "neu",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-eu-eu",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "nicht",
+      "tags": ["k12", "haeufig", "k34"]
+    },
+    {
+      "word": "nichts",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "nie",
+      "tags": ["k34", "rs-woerter-mit-ie", "haeufig"]
+    },
+    {
+      "word": "niemals",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "nun",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "nur",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Nächte",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "ob",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "oben",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "oder",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "oft",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Oma",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Onkel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "Opa",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Partner",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Pferd",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Pferde",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Pflanze",
+      "tags": ["k12", "rs-woerter-mit-pf-pf"]
+    },
+    {
+      "word": "Pfütze",
+      "tags": ["k34", "rs-woerter-mit-tz"]
+    },
+    {
+      "word": "Pinsel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "Pizza",
+      "tags": ["k34", "rs-zz"]
+    },
+    {
+      "word": "Platz",
+      "tags": ["k34", "rs-woerter-mit-tz"]
+    },
+    {
+      "word": "plötzlich",
+      "tags": ["k34", "rs-woerter-mit-tz"]
+    },
+    {
+      "word": "Quadrat",
+      "tags": ["k12", "rs-woerter-mit-qu"]
+    },
+    {
+      "word": "Quatsch",
+      "tags": ["k12", "rs-woerter-mit-qu"]
+    },
+    {
+      "word": "Quelle",
+      "tags": ["k12", "rs-woerter-mit-qu"]
+    },
+    {
+      "word": "Rabe",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Rad",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Raupe",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "rechnen",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "reden",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Regen",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "reich",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "reisen",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "reiten",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "riechen",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "riecht",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "riefen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Ring",
+      "tags": ["k12", "rs-woerter-mit-ng"]
+    },
+    {
+      "word": "rollen",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "rot",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "rufen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-en",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "rund",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "runder",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Räder",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Sache",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Saft",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "sagen",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "sagt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Salz",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "sangen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Satz",
+      "tags": ["k12", "rs-tz"]
+    },
+    {
+      "word": "saßen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Schaf",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "scheinen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-sch-sch",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schenken",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Schere",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "schieben",
+      "tags": [
+        "k34",
+        "rs-woerter-mit-ie",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schiebt",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "schienen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schlafen",
+      "tags": [
+        "k12",
+        "rs-umlautung",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schlecht",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "schliefen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schlimm",
+      "tags": ["k34", "rs-mitlautverdopplung"]
+    },
+    {
+      "word": "schläft",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "Schnee",
+      "tags": ["k34", "rs-doppelvokal"]
+    },
+    {
+      "word": "schneiden",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-sch-sch",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schnell",
+      "tags": ["k34", "rs-mitlautverdopplung"]
+    },
+    {
+      "word": "schnitten",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schoben",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schon",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Schreck",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "schreiben",
+      "tags": [
+        "k12",
+        "rs-verhaertungen",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schreibt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "schrieben",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Schuh",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "Schuhe",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "Schule",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "schwammen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schwarz",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "schwer",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Schwester",
+      "tags": ["k12", "rs-woerter-mit-er"]
+    },
+    {
+      "word": "schwierig",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "schwimmen",
+      "tags": [
+        "k34",
+        "rs-mitlautverdopplung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "schön",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "schützen",
+      "tags": ["k34", "rs-woerter-mit-tz"]
+    },
+    {
+      "word": "sechs",
+      "tags": ["k34", "rs-ks-laut"]
+    },
+    {
+      "word": "See",
+      "tags": ["k34", "rs-doppelvokal"]
+    },
+    {
+      "word": "sehen",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "sehr",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Seife",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "sein",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "seinem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "seinen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "seit",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Seite",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "sie",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "sieben",
+      "tags": ["k12", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "sind",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "singen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-ng",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "sitzen",
+      "tags": [
+        "k12",
+        "rs-tz",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "sitzt",
+      "tags": ["k12", "rs-tz"]
+    },
+    {
+      "word": "Skizze",
+      "tags": ["k34", "rs-zz"]
+    },
+    {
+      "word": "so",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "sofort",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "sollen",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Sommer",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Sonne",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "sparen",
+      "tags": ["k12", "rs-woerter-mit-sp-sp"]
+    },
+    {
+      "word": "spielen",
+      "tags": ["k12", "rs-woerter-mit-sp-sp", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "spielt",
+      "tags": ["k12", "rs-woerter-mit-sp-sp"]
+    },
+    {
+      "word": "Sport",
+      "tags": ["k12", "rs-woerter-mit-sp-sp"]
+    },
+    {
+      "word": "sprechen",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-sp-sp",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "spricht",
+      "tags": ["k12", "rs-woerter-mit-sp-sp"]
+    },
+    {
+      "word": "springen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Stadt",
+      "tags": ["k34", "rs-dt"]
+    },
+    {
+      "word": "stark",
+      "tags": [
+        "k34",
+        "rs-woerter-mit-r-nach-vokal-vokalisiertes-r",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "stehen",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "steigen",
+      "tags": [
+        "k34",
+        "rs-verhaertung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "steigt",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "Stein",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-st-st",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "stellen",
+      "tags": ["k34", "rs-mitlautverdopplung"]
+    },
+    {
+      "word": "Stern",
+      "tags": ["k12", "rs-woerter-mit-st-st"]
+    },
+    {
+      "word": "stiegen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Straße",
+      "tags": ["k34", "rs-sz"]
+    },
+    {
+      "word": "Stunde",
+      "tags": ["k12", "rs-woerter-mit-st-st"]
+    },
+    {
+      "word": "stärker",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Stück",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "suchen",
+      "tags": ["k12", "rs-woerter-mit-en", "rs-woerter-mit-ch"]
+    },
+    {
+      "word": "Säfte",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "Sätze",
+      "tags": ["k12", "rs-tz"]
+    },
+    {
+      "word": "Tag",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Tage",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "tanken",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Tante",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Tasche",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-sch-sch",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "Taxi",
+      "tags": ["k34", "rs-ks-laut"]
+    },
+    {
+      "word": "Telefon",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Text",
+      "tags": ["k34", "rs-ks-laut"]
+    },
+    {
+      "word": "tief",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "tiefer",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Tier",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Tiere",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Tiger",
+      "tags": ["k34", "rs-i-statt-ie"]
+    },
+    {
+      "word": "Tisch",
+      "tags": ["k12", "rs-woerter-mit-sch-sch"]
+    },
+    {
+      "word": "Tomate",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "tragen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "tranken",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "trinken",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-nk",
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "trugen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "tun",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "turnen",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Tür",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Uhr",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "um",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "und",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "uns",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "unserem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "unseren",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "Vase",
+      "tags": ["k12", "rs-v-v"]
+    },
+    {
+      "word": "Vater",
+      "tags": ["k12", "rs-v-v"]
+    },
+    {
+      "word": "vergaßen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "vergessen",
+      "tags": [
+        "k34",
+        "rs-mitlautverdopplung",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "Verkäufer",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "verlieren",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "verstecken",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "verwandt",
+      "tags": ["k34", "rs-dt"]
+    },
+    {
+      "word": "viel",
+      "tags": ["k12", "rs-v-v"]
+    },
+    {
+      "word": "vielleicht",
+      "tags": ["k34", "rs-v-v"]
+    },
+    {
+      "word": "vier",
+      "tags": ["k34", "rs-v-v"]
+    },
+    {
+      "word": "Vogel",
+      "tags": ["k12", "rs-v-v"]
+    },
+    {
+      "word": "voll",
+      "tags": ["k34", "haeufig", "rs-v-v"]
+    },
+    {
+      "word": "vom",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "von",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "vor",
+      "tags": ["k12", "rs-v-v"]
+    },
+    {
+      "word": "Wagen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "wahr",
+      "tags": ["k34", "rs-dehnungs-h"]
+    },
+    {
+      "word": "Wald",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "wann",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "warten",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "warum",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "was",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Wasser",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Weg",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Wege",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "weil",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "weinen",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "weit",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "weiter",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "welche",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "welchem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "welchen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "wem",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "wen",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "wenig",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "wer",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "werden",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "werfen",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "wie",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "wieder",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "Wiese",
+      "tags": ["k12", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Wind",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Winde",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Winter",
+      "tags": ["k12", "rs-woerter-mit-er"]
+    },
+    {
+      "word": "wir",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "wird",
+      "tags": ["k34", "rs-verhaertung"]
+    },
+    {
+      "word": "wo",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "Woche",
+      "tags": [
+        "k12",
+        "rs-woerter-mit-ch",
+        "k34",
+        "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"
+      ]
+    },
+    {
+      "word": "Wolf",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "Wolke",
+      "tags": ["k12", "rs-woerter-beim-schreiben-in-silben-gegliedert-mitsprechen"]
+    },
+    {
+      "word": "wollen",
+      "tags": ["k12", "rs-woerter-mit-mitlautverdopplung"]
+    },
+    {
+      "word": "Wort",
+      "tags": ["k12", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Wurst",
+      "tags": ["k34", "rs-woerter-mit-r-nach-vokal-vokalisiertes-r"]
+    },
+    {
+      "word": "Wurzel",
+      "tags": ["k12", "rs-woerter-mit-el"]
+    },
+    {
+      "word": "Wälder",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "wünschen",
+      "tags": ["k12", "rs-woerter-mit-en"]
+    },
+    {
+      "word": "Zahl",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "zahlen",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "Zahn",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "Zeh",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "Zehen",
+      "tags": ["k34", "rs-woerter-mit-silbentrennendem-h"]
+    },
+    {
+      "word": "zehn",
+      "tags": ["k34", "rs-dehnungs-h"]
+    },
+    {
+      "word": "zeigen",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "zeigt",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "Zeit",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "Zeitung",
+      "tags": ["k34", "rs-woerter-wenn-moeglich-nach-schreibsilben-am-zeilenende-trennen"]
+    },
+    {
+      "word": "Ziege",
+      "tags": ["k12", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "ziehen",
+      "tags": [
+        "k34",
+        "rs-woerter-mit-ie",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "zieht",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "zielen",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "zielt",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "Zimmer",
+      "tags": ["k34", "rs-mitlautverdopplung"]
+    },
+    {
+      "word": "zogen",
+      "tags": [
+        "k34",
+        "rs-flexions-und-praeteritumsformen-von-verben-richtig-schreiben-auf-vokallaenge-achten"
+      ]
+    },
+    {
+      "word": "zu",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben", "haeufig"]
+    },
+    {
+      "word": "zuletzt",
+      "tags": ["k34", "haeufig"]
+    },
+    {
+      "word": "zum",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "zur",
+      "tags": ["k34", "rs-flektierte-woerter-im-satzzusammenhang-richtig-schreiben"]
+    },
+    {
+      "word": "zurück",
+      "tags": ["k34", "rs-woerter-mit-ck"]
+    },
+    {
+      "word": "zusammen",
+      "tags": ["k34", "rs-mitlautverdopplung", "haeufig"]
+    },
+    {
+      "word": "zwei",
+      "tags": ["k12", "rs-woerter-mit-ei-ei"]
+    },
+    {
+      "word": "Zwiebel",
+      "tags": ["k34", "rs-woerter-mit-ie"]
+    },
+    {
+      "word": "zählen",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "Zähne",
+      "tags": ["k12", "rs-nicht-hoerbares-h"]
+    },
+    {
+      "word": "älter",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "Äpfel",
+      "tags": ["k12", "rs-umlautung"]
+    },
+    {
+      "word": "Ärzte",
+      "tags": [
+        "k34",
+        "rs-umlautung-und-auslautverhaertung-auch-miteinander-und-mit-anderen-faellen-kombiniert"
+      ]
+    },
+    {
+      "word": "Äste",
+      "tags": ["k34", "rs-umlautung"]
+    },
+    {
+      "word": "üben",
+      "tags": ["k12", "rs-verhaertungen"]
+    },
+    {
+      "word": "über",
+      "tags": ["k12", "haeufig"]
+    },
+    {
+      "word": "übt",
+      "tags": ["k12", "rs-verhaertungen"]
+    }
+  ]
 }

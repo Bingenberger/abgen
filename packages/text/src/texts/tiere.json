@@ -1,0 +1,28 @@
+[
+  {
+    "id": "der-hund",
+    "title": "Der Hund",
+    "topic": "tiere",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Bello ist ein Hund. Er bellt laut. Er läuft schnell. Am Abend schläft er in seinem Korb.",
+      "mittel": "Bello ist ein Hund. Er hat ein braunes Fell. Er bellt laut. Er läuft schnell über die Wiese. Lukas wirft einen Ball. Bello holt ihn sofort zurück. Am Abend schläft er in seinem Korb.",
+      "lang": "Bello ist ein Hund. Er hat ein braunes Fell. Er bellt laut. Er läuft schnell über die Wiese. Lukas wirft einen Ball. Bello holt ihn sofort zurück. Dann bekommt er sein Futter. Er frisst die ganze Schüssel leer. Danach trinkt er noch Wasser. Lukas streichelt ihn. Bello wedelt mit dem Schwanz. Am Abend schläft er in seinem Korb."
+    }
+  },
+  {
+    "id": "die-ameise",
+    "title": "Die Ameise",
+    "topic": "tiere",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Eine Ameise ist winzig, aber sehr stark. Sie trägt Blätter, die viel schwerer sind als sie selbst. Gemeinsam bauen die Ameisen einen großen Hügel aus Nadeln und kleinen Zweigen. Jede Ameise hat dabei ihre Aufgabe. Ameisen leben in großen Gruppen, die man Staaten nennt. In jedem Staat gibt es eine Königin, die Eier legt.",
+      "mittel": "Eine Ameise ist winzig, aber sehr stark. Sie trägt Blätter, die viel schwerer sind als sie selbst. Gemeinsam bauen die Ameisen einen großen Hügel aus Nadeln und kleinen Zweigen. Jede Ameise hat dabei ihre Aufgabe. Ameisen leben in großen Gruppen, die man Staaten nennt. In jedem Staat gibt es eine Königin, die Eier legt.\n\nDie Arbeiterinnen sammeln Futter, pflegen die Larven und verteidigen den Bau. Wenn eine Ameise Futter findet, legt sie auf dem Rückweg eine Duftspur. Andere Ameisen folgen dieser Spur und finden so schnell den Weg zum Futter. Bald läuft eine lange Ameisenstraße hin und her.",
+      "lang": "Eine Ameise ist winzig, aber sehr stark. Sie trägt Blätter, die viel schwerer sind als sie selbst. Gemeinsam bauen die Ameisen einen großen Hügel aus Nadeln und kleinen Zweigen. Jede Ameise hat dabei ihre Aufgabe. Ameisen leben in großen Gruppen, die man Staaten nennt. In jedem Staat gibt es eine Königin, die Eier legt.\n\nDie Arbeiterinnen sammeln Futter, pflegen die Larven und verteidigen den Bau. Wenn eine Ameise Futter findet, legt sie auf dem Rückweg eine Duftspur. Andere Ameisen folgen dieser Spur und finden so schnell den Weg zum Futter. Bald läuft eine lange Ameisenstraße hin und her.\n\nIm Wald sind Ameisen sehr nützlich. Sie fressen Schädlinge und räumen tote Insekten weg. Deshalb nennt man die Waldameisen auch die Gesundheitspolizei des Waldes. Die Rote Waldameise steht unter Schutz. Ihre Hügel darf man nicht zerstören. Wer einen Ameisenhügel entdeckt, schaut ihn sich am besten in Ruhe an und stochert nicht mit einem Stock darin herum."
+    }
+  }
+]

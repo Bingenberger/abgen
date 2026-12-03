@@ -1,7 +1,7 @@
 /**
  * Kopiert die Datendateien des Sprachpakets neben das kompilierte JavaScript.
  * TypeScript übernimmt nur `.ts`-Dateien; der Testkorpus (Phase 5.1) und die
- * eingebauten Wortlisten (Dezember 2026, nur `.json`) müssen mit.
+ * eingebauten Wortlisten und die Textbibliothek (Dezember 2026, nur `.json`) müssen mit.
  */
 import { cp, mkdir, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -15,4 +15,9 @@ await mkdir(path('dist/wordlists'), { recursive: true });
 for (const name of await readdir(path('src/wordlists'))) {
   if (name.endsWith('.json'))
     await cp(path(`src/wordlists/${name}`), path(`dist/wordlists/${name}`));
+}
+
+await mkdir(path('dist/texts'), { recursive: true });
+for (const name of await readdir(path('src/texts'))) {
+  if (name.endsWith('.json')) await cp(path(`src/texts/${name}`), path(`dist/texts/${name}`));
 }

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "der-winter",
+    "title": "Winter",
+    "topic": "jahreszeiten",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Über Nacht hat es geschneit. Der Garten ist ganz weiß. Die Kinder ziehen warme Jacken an. Sie bauen einen Schneemann. Sie geben ihm einen Hut und eine Nase aus einer Karotte.",
+      "mittel": "Über Nacht hat es geschneit. Der Garten ist ganz weiß. Die Kinder ziehen warme Jacken an. Sie bauen einen Schneemann. Sie geben ihm einen Hut und eine Nase aus einer Karotte. Danach holen sie den Schlitten aus dem Keller. Sie fahren den kleinen Berg hinunter. Der Schnee spritzt hoch. Ihre Wangen werden rot vor Kälte.",
+      "lang": "Über Nacht hat es geschneit. Der Garten ist ganz weiß. Die Kinder ziehen warme Jacken an. Sie bauen einen Schneemann. Sie geben ihm einen Hut und eine Nase aus einer Karotte. Danach holen sie den Schlitten aus dem Keller. Sie fahren den kleinen Berg hinunter. Der Schnee spritzt hoch. Ihre Wangen werden rot vor Kälte.\n\nZu Hause wartet Papa mit heißem Kakao. Die nassen Handschuhe liegen auf der Heizung. Die Kinder wärmen ihre Hände an den Tassen. Draußen fallen schon wieder dicke, weiche Flocken. Morgen wollen sie eine große Schneeburg bauen."
+    }
+  },
+  {
+    "id": "das-wetter",
+    "title": "Wetter beobachten",
+    "topic": "jahreszeiten",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Jeden Morgen schreibt die Klasse 4b das Wetter auf. Dafür haben die Kinder im Schulgarten eine kleine Wetterstation gebaut. Die Kinder lesen am Thermometer die Temperatur ab, zählen die Wolken und schauen an der Fahne auf dem Schuldach, aus welcher Richtung der Wind weht. In einem Becher sammeln sie das Regenwasser. Am Ende des Monats zeichnen sie ein Diagramm. So sehen sie, an wie vielen Tagen es geregnet hat und welcher Tag der wärmste war. Die Ergebnisse hängen im Klassenzimmer an der Pinnwand.",
+      "mittel": "Jeden Morgen schreibt die Klasse 4b das Wetter auf. Dafür haben die Kinder im Schulgarten eine kleine Wetterstation gebaut. Die Kinder lesen am Thermometer die Temperatur ab, zählen die Wolken und schauen an der Fahne auf dem Schuldach, aus welcher Richtung der Wind weht. In einem Becher sammeln sie das Regenwasser. Am Ende des Monats zeichnen sie ein Diagramm. So sehen sie, an wie vielen Tagen es geregnet hat und welcher Tag der wärmste war. Die Ergebnisse hängen im Klassenzimmer an der Pinnwand.\n\nAuch die Wolken verraten etwas über das Wetter. Kleine weiße Schäfchenwolken bringen meist schönes Wetter. Hohe, dunkle Wolkentürme können ein Gewitter ankündigen. Wenn die Wolkendecke grau und dicht ist, regnet es oft den ganzen Tag. Feine, hohe Schleierwolken zeigen manchmal, dass sich das Wetter bald ändert. Die Kinder vergleichen ihre Beobachtungen mit dem Wetterbericht im Radio und in der Zeitung. Oft stimmen beide überein, manchmal aber auch nicht.",
+      "lang": "Jeden Morgen schreibt die Klasse 4b das Wetter auf. Dafür haben die Kinder im Schulgarten eine kleine Wetterstation gebaut. Die Kinder lesen am Thermometer die Temperatur ab, zählen die Wolken und schauen an der Fahne auf dem Schuldach, aus welcher Richtung der Wind weht. In einem Becher sammeln sie das Regenwasser. Am Ende des Monats zeichnen sie ein Diagramm. So sehen sie, an wie vielen Tagen es geregnet hat und welcher Tag der wärmste war. Die Ergebnisse hängen im Klassenzimmer an der Pinnwand.\n\nAuch die Wolken verraten etwas über das Wetter. Kleine weiße Schäfchenwolken bringen meist schönes Wetter. Hohe, dunkle Wolkentürme können ein Gewitter ankündigen. Wenn die Wolkendecke grau und dicht ist, regnet es oft den ganzen Tag. Feine, hohe Schleierwolken zeigen manchmal, dass sich das Wetter bald ändert. Die Kinder vergleichen ihre Beobachtungen mit dem Wetterbericht im Radio und in der Zeitung. Oft stimmen beide überein, manchmal aber auch nicht.\n\nWetterforscher arbeiten ähnlich, nur mit viel mehr Messgeräten. Überall im Land stehen Wetterstationen. Sie messen rund um die Uhr Temperatur, Luftdruck, Wind und Regenmenge. Satelliten fotografieren die Wolken aus dem Weltall. Aus all diesen Daten berechnen Computer, wie das Wetter in den nächsten Tagen wird. Für morgen ist eine Vorhersage meistens recht genau. Für die nächste Woche ist sie schon viel unsicherer, weil sich das Wetter ständig verändert. Ganz sicher ist eine Wettervorhersage deshalb nie. Trotzdem ist sie sehr wichtig: Bauern, Piloten, Seeleute und auch die Klasse 4b planen danach ihren Tag."
+    }
+  }
+]

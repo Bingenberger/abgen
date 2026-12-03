@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im-garten",
+    "title": "Im Garten",
+    "topic": "natur",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Im Garten blühen bunte Blumen. Eine kleine Biene summt. Ein Vogel sitzt im hohen Baum. Die Sonne scheint warm.",
+      "mittel": "Im Garten blühen Blumen. Sie sind rot, gelb und blau. Eine kleine Biene summt von Blüte zu Blüte. Ein Vogel sitzt im hohen Baum und singt. Die Sonne scheint warm. Im grünen Gras krabbelt ein Käfer.",
+      "lang": "Im Garten blühen Blumen. Sie sind rot, gelb und blau. Eine kleine Biene summt von Blüte zu Blüte. Ein Vogel sitzt im hohen Baum und singt. Die Sonne scheint warm. Im grünen Gras krabbelt ein Käfer. Papa gießt die Beete. Lea pflückt Erdbeeren. Sie sind süß und reif. Eine Schnecke kriecht langsam über den Weg. Am Abend ist es kühl und still."
+    }
+  },
+  {
+    "id": "der-wald",
+    "title": "Im Wald",
+    "topic": "natur",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Im Wald riecht es nach Moos und Pilzen. Ein Specht klopft an einen Stamm. Zwischen den Bäumen huscht ein Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.",
+      "mittel": "Im Wald riecht es nach Moos und Pilzen. Ein bunter Specht klopft an einen dicken Stamm. Zwischen den Bäumen huscht ein flinkes Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein scheues Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.\n\nHoch oben in den Baumkronen zwitschern Vögel. Ein klarer Bach plätschert zwischen glatten Steinen. Ein roter Fuchs schleicht vorbei und verschwindet im dichten Gebüsch. Überall raschelt und knackt es. Der Wald ist voller Leben.",
+      "lang": "Im Wald riecht es nach Moos und Pilzen. Ein bunter Specht klopft an einen dicken Stamm. Zwischen den Bäumen huscht ein flinkes Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein scheues Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.\n\nHoch oben in den Baumkronen zwitschern Vögel. Ein klarer Bach plätschert zwischen glatten Steinen. Ein roter Fuchs schleicht vorbei und verschwindet im dichten Gebüsch. Überall raschelt und knackt es. Der Wald ist voller Leben.\n\nAm späten Nachmittag wird es dunkler zwischen den hohen Bäumen. Die Vögel singen leiser. Eine Eule sitzt still auf einem Ast und wartet auf die Nacht. Die Familie macht sich auf den Heimweg. Unterwegs findet die kleine Nele einen glänzenden Kastanienzweig mit stacheligen Früchten. Sie nimmt ihn mit nach Hause, denn er soll ab heute ihr Zimmer schmücken."
+    }
+  }
+]

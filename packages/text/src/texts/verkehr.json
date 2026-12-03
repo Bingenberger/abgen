@@ -1,0 +1,15 @@
+[
+  {
+    "id": "das-fahrrad",
+    "title": "Das Fahrrad",
+    "topic": "verkehr",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Paul putzt sein Fahrrad. Er pumpt die Reifen auf und ölt die Kette. Dann setzt er den Helm auf und fährt zum Sportplatz. Unterwegs hält er an der Ampel und schaut nach links und rechts. An der Kreuzung zeigt er mit dem Arm, dass er abbiegen will. Am Sportplatz schließt er sein Rad ab.",
+      "mittel": "Paul putzt sein Fahrrad. Er pumpt die Reifen auf und ölt die Kette. Zuerst prüft er die Bremsen und die Klingel. Auch das Licht funktioniert. Dann setzt er den Helm auf und fährt zum Sportplatz. Unterwegs hält er an der Ampel und schaut nach links und rechts. An der Kreuzung zeigt er mit dem Arm, dass er abbiegen will. Am Sportplatz schließt er sein Rad ab. Seine Freundin Ayla wartet schon. Gemeinsam drehen sie noch eine Runde um den Platz. Danach spielen sie Fußball, bis es langsam dunkel wird. Paul schießt zwei Tore.",
+      "lang": "Paul putzt sein Fahrrad. Er pumpt die Reifen auf und ölt die Kette. Zuerst prüft er die Bremsen und die Klingel. Auch das Licht funktioniert. Dann setzt er den Helm auf und fährt zum Sportplatz. Unterwegs hält er an der Ampel und schaut nach links und rechts. An der Kreuzung zeigt er mit dem Arm, dass er abbiegen will. Am Sportplatz schließt er sein Rad ab. Seine Freundin Ayla wartet schon. Gemeinsam drehen sie noch eine Runde um den Platz. Danach spielen sie Fußball, bis es langsam dunkel wird. Paul schießt zwei Tore.\n\nAuf dem Heimweg schaltet Paul sein Licht ein. Die Straße ist jetzt voller Autos, weil viele Leute von der Arbeit kommen. Paul fährt ganz rechts und achtet auf parkende Autos, denn ihre Türen können sich plötzlich öffnen. Zu Hause stellt er sein Fahrrad ordentlich in die Garage und hängt den Helm an den Haken. Er ist müde, aber sehr froh über den schönen Nachmittag."
+    }
+  }
+]

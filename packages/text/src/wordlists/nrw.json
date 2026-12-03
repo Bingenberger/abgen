@@ -1,5229 +1,2886 @@
 {
- "id": "nrw",
- "title": "Grundwortschatz NRW",
- "state": "Nordrhein-Westfalen",
- "source": {
-  "publisher": "QUA-LiS NRW / Ministerium für Schule und Bildung NRW",
-  "title": "Grundwortschatz NRW – Wortliste (533 Wörter)",
-  "url": "https://www.qua-lis.nrw.de/schulentwicklung/unterricht/sprache/grundwortschatz-nrw",
-  "retrieved": "2026-12-03"
- },
- "tags": [
-  {
-   "id": "nachdenk",
-   "label": "Nachdenkwort",
-   "group": "Liste"
-  },
-  {
-   "id": "artikel-der",
-   "label": "der",
-   "group": "Artikel"
-  },
-  {
-   "id": "artikel-die",
-   "label": "die",
-   "group": "Artikel"
-  },
-  {
-   "id": "artikel-das",
-   "label": "das",
-   "group": "Artikel"
-  },
-  {
-   "id": "merk",
-   "label": "Merkwort",
-   "group": "Liste"
-  },
-  {
-   "id": "rs-kurzes-u",
-   "label": "kurzes u",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-   "label": "kurzes i (vor r in NRW oft lang gesprochen)",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ie",
-   "label": "ie",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ng",
-   "label": "ng",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-sch",
-   "label": "sch",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ch",
-   "label": "ch",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-pf",
-   "label": "pf",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ei",
-   "label": "ei",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-eu",
-   "label": "eu",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-au",
-   "label": "au",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-er-ern",
-   "label": "er, ern",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-en",
-   "label": "en",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-el-eln",
-   "label": "el, eln",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-e",
-   "label": "e",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-vokalisiertes-r",
-   "label": "vokalisiertes r",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-silbentrennendes-h",
-   "label": "silbentrennendes -h",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-sp",
-   "label": "sp",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-st",
-   "label": "st",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-pp",
-   "label": "pp",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-tt",
-   "label": "tt",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ss",
-   "label": "ss",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ll",
-   "label": "ll",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-mm",
-   "label": "mm",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-nn",
-   "label": "nn",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ck",
-   "label": "ck",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-tz",
-   "label": "tz",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-dehnungs-h",
-   "label": "Dehnungs-h",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-doppelvokale",
-   "label": "Doppelvokale",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-sz",
-   "label": "ß",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ae",
-   "label": "ä",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-aeu",
-   "label": "äu",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-oe",
-   "label": "ö",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ue",
-   "label": "ü",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-d-t",
-   "label": "d/t",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-g-k",
-   "label": "g/k",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-b-p",
-   "label": "b/p",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-komposita",
-   "label": "Komposita",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ver",
-   "label": "ver",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-vor",
-   "label": "vor",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "rs-ge",
-   "label": "ge",
-   "group": "Rechtschreibung"
-  },
-  {
-   "id": "nomen",
-   "label": "Nomen",
-   "group": "Wortart"
-  },
-  {
-   "id": "verb",
-   "label": "Verb",
-   "group": "Wortart"
-  },
-  {
-   "id": "adjektiv",
-   "label": "Adjektiv",
-   "group": "Wortart"
-  },
-  {
-   "id": "unregelmaessig",
-   "label": "unregelmäßiges Verb",
-   "group": "Wortart"
-  },
-  {
-   "id": "bildwort",
-   "label": "Bild-Wort-Schatz",
-   "group": "Liste"
-  }
- ],
- "words": [
-  {
-   "word": "ab",
-   "tags": [
-    "merk",
-    "rs-b-p"
-   ]
-  },
-  {
-   "word": "Abend",
-   "tags": [
-    "artikel-der",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "aber",
-   "tags": [
-    "merk",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "Advent",
-   "tags": [
-    "artikel-der",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Affe",
-   "tags": [
-    "artikel-der",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Afrika",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "alle",
-   "tags": [
-    "rs-e",
-    "rs-ll",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "allein",
-   "tags": [
-    "rs-ei",
-    "rs-ll",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "als",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "also",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "alt",
-   "tags": [
-    "rs-ae",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "am",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "Amerika",
-   "tags": [
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "an",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "andere",
-   "tags": [
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Angst",
-   "tags": [
-    "artikel-die",
-    "rs-ng",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "antworten",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Apfel",
-   "tags": [
-    "artikel-der",
-    "rs-pf",
-    "rs-el-eln",
-    "rs-ae",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Arzt",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Asien",
-   "tags": [
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "auch",
-   "tags": [
-    "merk",
-    "rs-ch",
-    "rs-au"
-   ]
-  },
-  {
-   "word": "auf",
-   "tags": [
-    "merk",
-    "rs-au"
-   ]
-  },
-  {
-   "word": "aufpassen",
-   "tags": [
-    "rs-au",
-    "rs-en",
-    "rs-ss",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "aufwachen",
-   "tags": [
-    "rs-ch",
-    "rs-au",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Auge",
-   "tags": [
-    "artikel-das",
-    "rs-au",
-    "rs-e",
-    "rs-aeu",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "aus",
-   "tags": [
-    "merk",
-    "rs-au"
-   ]
-  },
-  {
-   "word": "außerdem",
-   "tags": [
-    "rs-au",
-    "rs-er-ern",
-    "rs-sz",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Australien",
-   "tags": [
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Auto",
-   "tags": [
-    "artikel-das",
-    "rs-au",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bald",
-   "tags": [
-    "merk",
-    "rs-d-t"
-   ]
-  },
-  {
-   "word": "Ball",
-   "tags": [
-    "artikel-der",
-    "rs-ll",
-    "rs-ae",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Banane",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bauen",
-   "tags": [
-    "rs-au",
-    "rs-en",
-    "rs-aeu",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Baum",
-   "tags": [
-    "artikel-der",
-    "rs-au",
-    "rs-aeu",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "befehlen",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "befiehlt",
-   "tags": [
-    "rs-ie",
-    "rs-dehnungs-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "begegnen",
-   "tags": [
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bei",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Beispiel",
-   "tags": [
-    "artikel-das",
-    "rs-ie",
-    "rs-ei",
-    "rs-sp",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bekommen",
-   "tags": [
-    "rs-en",
-    "rs-mm",
-    "rs-oe",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "belohnen",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Berg",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "rs-g-k",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "besiegen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "besser",
-   "tags": [
-    "rs-er-ern",
-    "rs-ss",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "beste",
-   "tags": [
-    "rs-e",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Bett",
-   "tags": [
-    "artikel-das",
-    "rs-tt",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bevor",
-   "tags": [
-    "rs-vor",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bin",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "verb",
-    "unregelmaessig"
-   ]
-  },
-  {
-   "word": "Birne",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bis",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"
-   ]
-  },
-  {
-   "word": "bisschen",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "rs-ss"
-   ]
-  },
-  {
-   "word": "bist",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bitten",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-tt",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bleiben",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Boot",
-   "tags": [
-    "artikel-das",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "böse",
-   "tags": [
-    "rs-e",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "brauchen",
-   "tags": [
-    "rs-ch",
-    "rs-au",
-    "rs-en",
-    "rs-aeu",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Brief",
-   "tags": [
-    "artikel-der",
-    "rs-ie",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "bringen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ng",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Brot",
-   "tags": [
-    "artikel-das",
-    "rs-oe",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Bruder",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-ue",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "brummen",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-en",
-    "rs-mm",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Buch",
-   "tags": [
-    "artikel-das",
-    "rs-ch",
-    "rs-ue",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Burg",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-vokalisiertes-r",
-    "rs-g-k",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Bus",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Cent",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Chor",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Computer",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "da",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "danach",
-   "tags": [
-    "merk",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "dann",
-   "tags": [
-    "merk",
-    "rs-nn"
-   ]
-  },
-  {
-   "word": "darf",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "das",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "davor",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "rs-vor",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "dein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "denken",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "denn",
-   "tags": [
-    "merk",
-    "rs-nn"
-   ]
-  },
-  {
-   "word": "der",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Detektiv",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "dich",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "die",
-   "tags": [
-    "merk",
-    "rs-ie"
-   ]
-  },
-  {
-   "word": "Dieb",
-   "tags": [
-    "artikel-der",
-    "rs-ie",
-    "rs-b-p",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Dienstag",
-   "tags": [
-    "artikel-der",
-    "rs-ie",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "dies",
-   "tags": [
-    "merk",
-    "rs-ie"
-   ]
-  },
-  {
-   "word": "dir",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "doch",
-   "tags": [
-    "merk",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Donnerstag",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-nn",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "doof",
-   "tags": [
-    "rs-doppelvokale",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "doppelt",
-   "tags": [
-    "rs-el-eln",
-    "rs-pp",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "dort",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Dose",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "draußen",
-   "tags": [
-    "rs-au",
-    "rs-en",
-    "rs-sz",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "drei",
-   "tags": [
-    "rs-ei",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "dumm",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-mm",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "durch",
-   "tags": [
-    "merk",
-    "rs-kurzes-u",
-    "rs-ch",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "dürfen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Durst",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Ei",
-   "tags": [
-    "artikel-das",
-    "rs-ei",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "eigentlich",
-   "tags": [
-    "merk",
-    "rs-ch",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Eimer",
-   "tags": [
-    "artikel-der",
-    "rs-ei",
-    "rs-er-ern",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "einmal",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "eins",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Eis",
-   "tags": [
-    "artikel-das",
-    "rs-ei",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Elefant",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Eltern",
-   "tags": [
-    "artikel-die",
-    "rs-er-ern",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "endlich",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "rs-d-t",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "er",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Erdbeere",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "rs-doppelvokale",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Ergebnis",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-ss",
-    "rs-b-p",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "erklären",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "erschrecken",
-   "tags": [
-    "rs-sch",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ck",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "erschrickt",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-ck",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "erstens",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "erzählen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "es",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "essen",
-   "tags": [
-    "rs-en",
-    "rs-ss",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "euch",
-   "tags": [
-    "merk",
-    "rs-ch",
-    "rs-eu"
-   ]
-  },
-  {
-   "word": "Eule",
-   "tags": [
-    "artikel-die",
-    "rs-eu",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Europa",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fährt",
-   "tags": [
-    "rs-dehnungs-h",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fahren",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Fahrrad",
-   "tags": [
-    "artikel-das",
-    "rs-dehnungs-h",
-    "rs-ae",
-    "rs-d-t",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fällt",
-   "tags": [
-    "rs-ll",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fallen",
-   "tags": [
-    "rs-en",
-    "rs-ll",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fängt",
-   "tags": [
-    "rs-ng",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fangen",
-   "tags": [
-    "rs-ng",
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fast",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "fehlen",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Ferien",
-   "tags": [
-    "artikel-die",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Fernseher",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-vokalisiertes-r",
-    "rs-silbentrennendes-h",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fertig",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Feuerwehr",
-   "tags": [
-    "artikel-die",
-    "rs-eu",
-    "rs-er-ern",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "finden",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-d-t",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Fisch",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Flasche",
-   "tags": [
-    "artikel-die",
-    "rs-sch",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fliegen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Flugzeug",
-   "tags": [
-    "artikel-das",
-    "rs-eu",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fragen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Frau",
-   "tags": [
-    "artikel-die",
-    "rs-au",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Freitag",
-   "tags": [
-    "artikel-der",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "fressen",
-   "tags": [
-    "rs-en",
-    "rs-ss",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "freuen",
-   "tags": [
-    "rs-eu",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Freund",
-   "tags": [
-    "artikel-der",
-    "rs-eu",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "frisst",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ss",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Frühstück",
-   "tags": [
-    "artikel-das",
-    "rs-silbentrennendes-h",
-    "rs-st",
-    "rs-ck",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Fuchs",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "für",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "Fuß",
-   "tags": [
-    "artikel-der",
-    "rs-sz",
-    "rs-ue",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "füttern",
-   "tags": [
-    "rs-er-ern",
-    "rs-tt",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Gabel",
-   "tags": [
-    "artikel-die",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ganz",
-   "tags": [
-    "merk",
-    "rs-ae",
-    "adjektiv"
-   ]
-  },
-  {
-   "word": "geben",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Geburt",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-vokalisiertes-r",
-    "rs-ue",
-    "rs-ge",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gefährlich",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "rs-ae",
-    "rs-ge",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gefallen",
-   "tags": [
-    "rs-en",
-    "rs-ll",
-    "rs-ae",
-    "rs-ge",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gehen",
-   "tags": [
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gelb",
-   "tags": [
-    "rs-b-p",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "genug",
-   "tags": [
-    "rs-g-k",
-    "rs-ge",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gerade",
-   "tags": [
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gern",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "geschehen",
-   "tags": [
-    "rs-sch",
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "rs-ge",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Geschichte",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-e",
-    "rs-ge",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gestern",
-   "tags": [
-    "rs-er-ern",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gesund",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-d-t",
-    "rs-ge",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gewinnen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-nn",
-    "rs-ge",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Gewitter",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-er-ern",
-    "rs-tt",
-    "rs-ge",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gibt",
-   "tags": [
-    "rs-b-p",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gießen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-sz",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Giraffe",
-   "tags": [
-    "artikel-die",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Glück",
-   "tags": [
-    "artikel-das",
-    "rs-ck",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "groß",
-   "tags": [
-    "rs-sz",
-    "rs-oe",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Gruppe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-pp",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "grüßen",
-   "tags": [
-    "rs-en",
-    "rs-sz",
-    "rs-ue",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "gucken",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-en",
-    "rs-ck",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Haar",
-   "tags": [
-    "artikel-das",
-    "rs-vokalisiertes-r",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "haben",
-   "tags": [
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "halb",
-   "tags": [
-    "rs-b-p",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hallo",
-   "tags": [
-    "rs-ll",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hält",
-   "tags": [
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "halten",
-   "tags": [
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hand",
-   "tags": [
-    "artikel-die",
-    "rs-ae",
-    "rs-d-t",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Handy",
-   "tags": [
-    "artikel-das",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hase",
-   "tags": [
-    "artikel-der",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hat",
-   "tags": [
-    "merk",
-    "rs-ae",
-    "verb"
-   ]
-  },
-  {
-   "word": "hatte",
-   "tags": [
-    "rs-e",
-    "rs-tt",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Haus",
-   "tags": [
-    "artikel-das",
-    "rs-au",
-    "rs-aeu",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Heft",
-   "tags": [
-    "artikel-das",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "heißen",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "rs-sz",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "helfen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "heraus",
-   "tags": [
-    "merk",
-    "rs-au"
-   ]
-  },
-  {
-   "word": "herein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "heute",
-   "tags": [
-    "rs-eu",
-    "rs-e",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hexe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hier",
-   "tags": [
-    "merk",
-    "rs-ie",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "hilft",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hinein",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "hinter",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "hoffen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hören",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hose",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-oe",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hummel",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-el-eln",
-    "rs-mm",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hund",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-d-t",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Hunger",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-ng",
-    "rs-er-ern",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "hungrig",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-ng",
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ich",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Idee",
-   "tags": [
-    "artikel-die",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ihm",
-   "tags": [
-    "merk",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "ihn",
-   "tags": [
-    "merk",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "ihr",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "im",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"
-   ]
-  },
-  {
-   "word": "immer",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-er-ern",
-    "rs-mm"
-   ]
-  },
-  {
-   "word": "in",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"
-   ]
-  },
-  {
-   "word": "ins",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ist",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "verb",
-    "unregelmaessig"
-   ]
-  },
-  {
-   "word": "isst",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ss",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ja",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "Jacke",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-ck",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Jahr",
-   "tags": [
-    "artikel-das",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "jede",
-   "tags": [
-    "merk",
-    "rs-e"
-   ]
-  },
-  {
-   "word": "jetzt",
-   "tags": [
-    "merk",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "jung",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-ng",
-    "rs-ue",
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Junge",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-ng",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kämpfen",
-   "tags": [
-    "rs-pf",
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kann",
-   "tags": [
-    "rs-nn",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kaputt",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-tt",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Karten",
-   "tags": [
-    "artikel-die",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Käse",
-   "tags": [
-    "artikel-der",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Katze",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-tz",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kaufen",
-   "tags": [
-    "rs-au",
-    "rs-en",
-    "rs-aeu",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "kennen",
-   "tags": [
-    "rs-en",
-    "rs-nn",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kind",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kirche",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kirsche",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "klappen",
-   "tags": [
-    "rs-en",
-    "rs-pp",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Klasse",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-ss",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "klein",
-   "tags": [
-    "rs-ei",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "klettern",
-   "tags": [
-    "rs-er-ern",
-    "rs-tt",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "klug",
-   "tags": [
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Knopf",
-   "tags": [
-    "artikel-der",
-    "rs-pf",
-    "rs-oe",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kochen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "rs-oe",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kommen",
-   "tags": [
-    "rs-en",
-    "rs-mm",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "können",
-   "tags": [
-    "rs-en",
-    "rs-nn",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kopf",
-   "tags": [
-    "artikel-der",
-    "rs-pf",
-    "rs-oe",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Korb",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "rs-oe",
-    "rs-b-p",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "krabbeln",
-   "tags": [
-    "rs-el-eln",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kreuz",
-   "tags": [
-    "artikel-das",
-    "rs-eu",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kriegen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Küche",
-   "tags": [
-    "artikel-die",
-    "rs-ch",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Kuh",
-   "tags": [
-    "artikel-die",
-    "rs-silbentrennendes-h",
-    "rs-ue",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "kurz",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-vokalisiertes-r",
-    "rs-ue",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lachen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lang",
-   "tags": [
-    "rs-ng",
-    "rs-ae",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "langsam",
-   "tags": [
-    "rs-ng",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lässt",
-   "tags": [
-    "rs-ss",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lassen",
-   "tags": [
-    "rs-en",
-    "rs-ss",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Laub",
-   "tags": [
-    "artikel-das",
-    "rs-b-p",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "läuft",
-   "tags": [
-    "rs-aeu",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "laufen",
-   "tags": [
-    "rs-au",
-    "rs-en",
-    "rs-aeu",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "leer",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "rs-doppelvokale",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Lehrer",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-dehnungs-h",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lernen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "lesen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "letzte",
-   "tags": [
-    "merk",
-    "rs-e",
-    "rs-tz"
-   ]
-  },
-  {
-   "word": "lieb",
-   "tags": [
-    "rs-ie",
-    "rs-b-p",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "liegen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "liest",
-   "tags": [
-    "rs-ie",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Löffel",
-   "tags": [
-    "artikel-der",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "löschen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "loslassen",
-   "tags": [
-    "rs-en",
-    "rs-ss",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Löwe",
-   "tags": [
-    "artikel-der",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "machen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "mag",
-   "tags": [
-    "rs-g-k",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "malen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mama",
-   "tags": [
-    "artikel-die",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "man",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "Mann",
-   "tags": [
-    "artikel-der",
-    "rs-nn",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mappe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-pp",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Maus",
-   "tags": [
-    "artikel-die",
-    "rs-au",
-    "rs-aeu",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Meer",
-   "tags": [
-    "artikel-das",
-    "rs-vokalisiertes-r",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "mehr",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "adjektiv"
-   ]
-  },
-  {
-   "word": "mein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "meistens",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Messer",
-   "tags": [
-    "artikel-das",
-    "rs-er-ern",
-    "rs-ss",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "mich",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Milch",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Minute",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-ue",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "mir",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "mit",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"
-   ]
-  },
-  {
-   "word": "mitnehmen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mittag",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mittwoch",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-tt",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "möchten",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "mögen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mond",
-   "tags": [
-    "artikel-der",
-    "rs-d-t",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Montag",
-   "tags": [
-    "artikel-der",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "morgen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mund",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-ue",
-    "rs-d-t",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "müssen",
-   "tags": [
-    "rs-en",
-    "rs-ss",
-    "rs-ue",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "muss",
-   "tags": [
-    "rs-ss",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mutter",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-er-ern",
-    "rs-tt",
-    "rs-ue",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Mütze",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-tz",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nach",
-   "tags": [
-    "merk",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Nachbar",
-   "tags": [
-    "artikel-der",
-    "rs-ch",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Nachmittag",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "rs-tt",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nächste",
-   "tags": [
-    "merk",
-    "rs-ch",
-    "rs-e",
-    "rs-ae"
-   ]
-  },
-  {
-   "word": "Nähe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-silbentrennendes-h",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nämlich",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Nase",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Nashorn",
-   "tags": [
-    "artikel-das",
-    "rs-vokalisiertes-r",
-    "rs-oe",
-    "rs-komposita",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nehmen",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nein",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Nest",
-   "tags": [
-    "artikel-das",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nett",
-   "tags": [
-    "rs-tt",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "neu",
-   "tags": [
-    "rs-eu",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nicht",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "nichts",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "nie",
-   "tags": [
-    "merk",
-    "rs-ie"
-   ]
-  },
-  {
-   "word": "nimmt",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-mm",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nirgendwo",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-d-t",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "noch",
-   "tags": [
-    "merk",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "Note",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "nun",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "nur",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "ob",
-   "tags": [
-    "merk",
-    "rs-b-p"
-   ]
-  },
-  {
-   "word": "oder",
-   "tags": [
-    "merk",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "oft",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "ohne",
-   "tags": [
-    "merk",
-    "rs-e",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "Oma",
-   "tags": [
-    "artikel-die",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Opa",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "paar",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r",
-    "rs-doppelvokale"
-   ]
-  },
-  {
-   "word": "Papa",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Papagei",
-   "tags": [
-    "artikel-der",
-    "rs-ei",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pappe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-pp",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "passieren",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ss",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pferd",
-   "tags": [
-    "artikel-das",
-    "rs-pf",
-    "rs-vokalisiertes-r",
-    "rs-d-t",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pflanze",
-   "tags": [
-    "artikel-die",
-    "rs-pf",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pflaster",
-   "tags": [
-    "artikel-das",
-    "rs-pf",
-    "rs-er-ern",
-    "rs-st",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "pflücken",
-   "tags": [
-    "rs-pf",
-    "rs-en",
-    "rs-ck",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pinsel",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Platz",
-   "tags": [
-    "artikel-der",
-    "rs-tz",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "plötzlich",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch",
-    "rs-tz",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Pullover",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-er-ern",
-    "rs-ll",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Puppe",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-e",
-    "rs-pp",
-    "rs-ue",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Rauch",
-   "tags": [
-    "artikel-der",
-    "rs-ch",
-    "rs-au",
-    "rs-aeu",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "rechnen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Regen",
-   "tags": [
-    "artikel-der",
-    "rs-en",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "reiten",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "rennen",
-   "tags": [
-    "rs-en",
-    "rs-nn",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Rettung",
-   "tags": [
-    "artikel-die",
-    "rs-ng",
-    "rs-tt",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Rock",
-   "tags": [
-    "artikel-der",
-    "rs-ck",
-    "rs-oe",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "rufen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ruhig",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-silbentrennendes-h",
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Sache",
-   "tags": [
-    "artikel-die",
-    "rs-ch",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sagen",
-   "tags": [
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sammeln",
-   "tags": [
-    "rs-el-eln",
-    "rs-mm",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Samstag",
-   "tags": [
-    "artikel-der",
-    "rs-g-k",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schaf",
-   "tags": [
-    "artikel-das",
-    "rs-sch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schaffen",
-   "tags": [
-    "rs-sch",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schal",
-   "tags": [
-    "artikel-der",
-    "rs-sch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schauen",
-   "tags": [
-    "rs-sch",
-    "rs-au",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schaufel",
-   "tags": [
-    "artikel-die",
-    "rs-sch",
-    "rs-au",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schaukel",
-   "tags": [
-    "artikel-die",
-    "rs-sch",
-    "rs-au",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schaukeln",
-   "tags": [
-    "rs-sch",
-    "rs-au",
-    "rs-el-eln",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schenken",
-   "tags": [
-    "rs-sch",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schiff",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schimpfen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-pf",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schläft",
-   "tags": [
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schlafen",
-   "tags": [
-    "rs-sch",
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schlecht",
-   "tags": [
-    "rs-sch",
-    "rs-ch",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schlimm",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "rs-mm",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schloss",
-   "tags": [
-    "artikel-das",
-    "rs-sch",
-    "rs-ss",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schluss",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-sch",
-    "rs-ss",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schmetterling",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ng",
-    "rs-sch",
-    "rs-er-ern",
-    "rs-tt",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schmutzig",
-   "tags": [
-    "rs-kurzes-u",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-tz",
-    "rs-g-k",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schnee",
-   "tags": [
-    "artikel-der",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schneiden",
-   "tags": [
-    "rs-sch",
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schnell",
-   "tags": [
-    "rs-sch",
-    "rs-ll",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schnupfen",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-u",
-    "rs-pf",
-    "rs-en",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schon",
-   "tags": [
-    "merk",
-    "rs-sch"
-   ]
-  },
-  {
-   "word": "schön",
-   "tags": [
-    "rs-sch",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schrank",
-   "tags": [
-    "artikel-der",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schrecklich",
-   "tags": [
-    "rs-sch",
-    "rs-ch",
-    "rs-ck",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schreiben",
-   "tags": [
-    "rs-sch",
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schreien",
-   "tags": [
-    "rs-sch",
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schule",
-   "tags": [
-    "artikel-die",
-    "rs-sch",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schwarz",
-   "tags": [
-    "rs-sch",
-    "rs-vokalisiertes-r",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Schwein",
-   "tags": [
-    "artikel-das",
-    "rs-sch",
-    "rs-ei",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "schwimmen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "rs-en",
-    "rs-mm",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "See",
-   "tags": [
-    "artikel-der",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sehen",
-   "tags": [
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sehr",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h"
-   ]
-  },
-  {
-   "word": "sein",
-   "tags": [
-    "merk",
-    "rs-ei",
-    "verb",
-    "unregelmaessig"
-   ]
-  },
-  {
-   "word": "seit",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Seite",
-   "tags": [
-    "artikel-die",
-    "rs-ei",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "selbst",
-   "tags": [
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sich",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ch"
-   ]
-  },
-  {
-   "word": "sie",
-   "tags": [
-    "merk",
-    "rs-ie"
-   ]
-  },
-  {
-   "word": "sieht",
-   "tags": [
-    "rs-ie",
-    "rs-silbentrennendes-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sind",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-d-t",
-    "verb"
-   ]
-  },
-  {
-   "word": "singen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ng",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sitzen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-tz",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "sollen",
-   "tags": [
-    "rs-en",
-    "rs-ll",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Sonne",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-nn",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Sonntag",
-   "tags": [
-    "artikel-der",
-    "rs-nn",
-    "rs-ae",
-    "rs-g-k",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Spaß",
-   "tags": [
-    "artikel-der",
-    "rs-sp",
-    "rs-sz",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "spät",
-   "tags": [
-    "rs-sp",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Spiegel",
-   "tags": [
-    "artikel-der",
-    "rs-ie",
-    "rs-el-eln",
-    "rs-sp",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "spielen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-sp",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Spinne",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sp",
-    "rs-nn",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Sport",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "rs-sp",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "springen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ng",
-    "rs-en",
-    "rs-sp",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "spritzen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-sp",
-    "rs-tz",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Stadt",
-   "tags": [
-    "artikel-die",
-    "rs-st",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "stehen",
-   "tags": [
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "rs-st",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "steigen",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "rs-st",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Stein",
-   "tags": [
-    "artikel-der",
-    "rs-ei",
-    "rs-st",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "stellen",
-   "tags": [
-    "rs-en",
-    "rs-st",
-    "rs-ll",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Stern",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "rs-st",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Straße",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-st",
-    "rs-sz",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "streiten",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "rs-st",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Stück",
-   "tags": [
-    "artikel-das",
-    "rs-st",
-    "rs-ck",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Stunde",
-   "tags": [
-    "artikel-die",
-    "rs-kurzes-u",
-    "rs-e",
-    "rs-st",
-    "rs-ue",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "süß",
-   "tags": [
-    "rs-sz",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tafel",
-   "tags": [
-    "artikel-die",
-    "rs-el-eln",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tag",
-   "tags": [
-    "artikel-der",
-    "rs-ae",
-    "rs-g-k",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tasche",
-   "tags": [
-    "artikel-die",
-    "rs-sch",
-    "rs-e",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tasse",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-ss",
-    "rs-ae",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Teller",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-ll",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tipp",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-pp",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "tippen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-pp",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tisch",
-   "tags": [
-    "artikel-der",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-sch",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Tod",
-   "tags": [
-    "artikel-der",
-    "rs-oe",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "toll",
-   "tags": [
-    "rs-ll",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "tot",
-   "tags": [
-    "rs-oe",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "trägt",
-   "tags": [
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "tragen",
-   "tags": [
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Treppe",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-pp",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "trinken",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "tun",
-   "tags": [
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "über",
-   "tags": [
-    "merk",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "Uhr",
-   "tags": [
-    "artikel-die",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Uhu",
-   "tags": [
-    "artikel-der",
-    "rs-silbentrennendes-h",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "um",
-   "tags": [
-    "merk",
-    "rs-kurzes-u"
-   ]
-  },
-  {
-   "word": "und",
-   "tags": [
-    "merk",
-    "rs-kurzes-u"
-   ]
-  },
-  {
-   "word": "Ungeheuer",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-u",
-    "rs-eu",
-    "rs-er-ern",
-    "rs-silbentrennendes-h",
-    "rs-ge",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "uns",
-   "tags": [
-    "merk",
-    "rs-kurzes-u"
-   ]
-  },
-  {
-   "word": "unter",
-   "tags": [
-    "merk",
-    "rs-kurzes-u",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "Urlaub",
-   "tags": [
-    "artikel-der",
-    "rs-au",
-    "rs-vokalisiertes-r",
-    "rs-b-p",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vampir",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vater",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-ae",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verbieten",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ver",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verdoppeln",
-   "tags": [
-    "rs-el-eln",
-    "rs-vokalisiertes-r",
-    "rs-pp",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vergessen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ss",
-    "rs-ver",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vergisst",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-ss",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Verkäufer",
-   "tags": [
-    "artikel-der",
-    "rs-er-ern",
-    "rs-vokalisiertes-r",
-    "rs-aeu",
-    "rs-ver",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verletzen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-tz",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verlieren",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ver",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vermissen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ss",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verrückt",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "rs-ck",
-    "rs-ver",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "versprechen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-sp",
-    "rs-ver",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verspricht",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "verstecken",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-st",
-    "rs-ck",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "versuchen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "rs-ver",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "viel",
-   "tags": [
-    "merk",
-    "rs-ie",
-    "adjektiv"
-   ]
-  },
-  {
-   "word": "vielleicht",
-   "tags": [
-    "rs-ie",
-    "rs-ch",
-    "rs-ei",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vier",
-   "tags": [
-    "rs-ie",
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vogel",
-   "tags": [
-    "artikel-der",
-    "rs-el-eln",
-    "rs-oe",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "voll",
-   "tags": [
-    "rs-ll",
-    "rs-b-p",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vom",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "von",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "vor",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r",
-    "rs-vor"
-   ]
-  },
-  {
-   "word": "voraus",
-   "tags": [
-    "rs-au",
-    "rs-vokalisiertes-r",
-    "rs-vor",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vorbei",
-   "tags": [
-    "merk",
-    "rs-ei",
-    "rs-vokalisiertes-r",
-    "rs-vor"
-   ]
-  },
-  {
-   "word": "Vorfahrt",
-   "tags": [
-    "artikel-die",
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "rs-vor",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vorname",
-   "tags": [
-    "artikel-der",
-    "rs-e",
-    "rs-vokalisiertes-r",
-    "rs-vor",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vorschlag",
-   "tags": [
-    "artikel-der",
-    "rs-vokalisiertes-r",
-    "rs-ae",
-    "rs-g-k",
-    "rs-vor",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "vorsichtig",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-g-k",
-    "rs-vor",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Vorteil",
-   "tags": [
-    "artikel-der",
-    "rs-ei",
-    "rs-vokalisiertes-r",
-    "rs-vor",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Waage",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wachen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wächst",
-   "tags": [
-    "rs-ae",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wachsen",
-   "tags": [
-    "rs-ch",
-    "rs-en",
-    "rs-ae",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wahr",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "rs-dehnungs-h",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Wald",
-   "tags": [
-    "artikel-der",
-    "rs-ae",
-    "rs-d-t",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wann",
-   "tags": [
-    "merk",
-    "rs-nn"
-   ]
-  },
-  {
-   "word": "warum",
-   "tags": [
-    "merk",
-    "rs-kurzes-u"
-   ]
-  },
-  {
-   "word": "was",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "Wasser",
-   "tags": [
-    "artikel-das",
-    "rs-er-ern",
-    "rs-ss",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "weg",
-   "tags": [
-    "merk",
-    "rs-g-k"
-   ]
-  },
-  {
-   "word": "Weg",
-   "tags": [
-    "artikel-der",
-    "rs-ae",
-    "rs-g-k",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Weihnachten",
-   "tags": [
-    "artikel-das",
-    "rs-ch",
-    "rs-ei",
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "rs-komposita",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "weil",
-   "tags": [
-    "merk",
-    "rs-ei"
-   ]
-  },
-  {
-   "word": "Weile",
-   "tags": [
-    "artikel-die",
-    "rs-ei",
-    "rs-e",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "weinen",
-   "tags": [
-    "rs-ei",
-    "rs-en",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "weiß",
-   "tags": [
-    "rs-ei",
-    "rs-sz",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "weiter",
-   "tags": [
-    "rs-ei",
-    "rs-er-ern",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "welcher",
-   "tags": [
-    "rs-ch",
-    "rs-er-ern",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Welt",
-   "tags": [
-    "artikel-die",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wem",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "wen",
-   "tags": [
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wenig",
-   "tags": [
-    "merk",
-    "rs-g-k",
-    "adjektiv"
-   ]
-  },
-  {
-   "word": "wenn",
-   "tags": [
-    "merk",
-    "rs-nn"
-   ]
-  },
-  {
-   "word": "wer",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "werden",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "werfen",
-   "tags": [
-    "rs-en",
-    "rs-vokalisiertes-r",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wie",
-   "tags": [
-    "merk",
-    "rs-ie"
-   ]
-  },
-  {
-   "word": "wieder",
-   "tags": [
-    "merk",
-    "rs-ie",
-    "rs-er-ern"
-   ]
-  },
-  {
-   "word": "will",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-ll",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wir",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "wird",
-   "tags": [
-    "merk",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "rs-d-t",
-    "verb"
-   ]
-  },
-  {
-   "word": "wirft",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-vokalisiertes-r",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wissen",
-   "tags": [
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-en",
-    "rs-ss",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wohnen",
-   "tags": [
-    "rs-en",
-    "rs-dehnungs-h",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Wolke",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "rs-oe",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wollen",
-   "tags": [
-    "rs-en",
-    "rs-ll",
-    "verb",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "wütend",
-   "tags": [
-    "rs-en",
-    "rs-ue",
-    "rs-d-t",
-    "adjektiv",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zahn",
-   "tags": [
-    "artikel-der",
-    "rs-dehnungs-h",
-    "rs-ae",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zeit",
-   "tags": [
-    "artikel-die",
-    "rs-ei",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Ziege",
-   "tags": [
-    "artikel-die",
-    "rs-ie",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "ziehen",
-   "tags": [
-    "rs-ie",
-    "rs-en",
-    "rs-silbentrennendes-h",
-    "verb",
-    "unregelmaessig",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zimmer",
-   "tags": [
-    "artikel-das",
-    "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
-    "rs-er-ern",
-    "rs-mm",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zitrone",
-   "tags": [
-    "artikel-die",
-    "rs-e",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zoo",
-   "tags": [
-    "artikel-der",
-    "rs-doppelvokale",
-    "nomen",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "zu",
-   "tags": [
-    "merk"
-   ]
-  },
-  {
-   "word": "zuerst",
-   "tags": [
-    "rs-vokalisiertes-r",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "Zug",
-   "tags": [
-    "artikel-der",
-    "rs-ue",
-    "rs-g-k",
-    "nomen",
-    "bildwort",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "zum",
-   "tags": [
-    "merk",
-    "rs-kurzes-u"
-   ]
-  },
-  {
-   "word": "zur",
-   "tags": [
-    "merk",
-    "rs-vokalisiertes-r"
-   ]
-  },
-  {
-   "word": "zurück",
-   "tags": [
-    "rs-ck",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "zusammen",
-   "tags": [
-    "rs-en",
-    "rs-mm",
-    "nachdenk"
-   ]
-  },
-  {
-   "word": "zwei",
-   "tags": [
-    "rs-ei",
-    "nachdenk"
-   ]
-  }
- ]
+  "id": "nrw",
+  "title": "Grundwortschatz NRW",
+  "state": "Nordrhein-Westfalen",
+  "source": {
+    "publisher": "QUA-LiS NRW / Ministerium für Schule und Bildung NRW",
+    "title": "Grundwortschatz NRW – Wortliste (533 Wörter)",
+    "url": "https://www.qua-lis.nrw.de/schulentwicklung/unterricht/sprache/grundwortschatz-nrw",
+    "retrieved": "2026-12-03"
+  },
+  "tags": [
+    {
+      "id": "nachdenk",
+      "label": "Nachdenkwort",
+      "group": "Liste"
+    },
+    {
+      "id": "artikel-der",
+      "label": "der",
+      "group": "Artikel"
+    },
+    {
+      "id": "artikel-die",
+      "label": "die",
+      "group": "Artikel"
+    },
+    {
+      "id": "artikel-das",
+      "label": "das",
+      "group": "Artikel"
+    },
+    {
+      "id": "merk",
+      "label": "Merkwort",
+      "group": "Liste"
+    },
+    {
+      "id": "rs-kurzes-u",
+      "label": "kurzes u",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+      "label": "kurzes i (vor r in NRW oft lang gesprochen)",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ie",
+      "label": "ie",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ng",
+      "label": "ng",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-sch",
+      "label": "sch",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ch",
+      "label": "ch",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-pf",
+      "label": "pf",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ei",
+      "label": "ei",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-eu",
+      "label": "eu",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-au",
+      "label": "au",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-er-ern",
+      "label": "er, ern",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-en",
+      "label": "en",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-el-eln",
+      "label": "el, eln",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-e",
+      "label": "e",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-vokalisiertes-r",
+      "label": "vokalisiertes r",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-silbentrennendes-h",
+      "label": "silbentrennendes -h",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-sp",
+      "label": "sp",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-st",
+      "label": "st",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-pp",
+      "label": "pp",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-tt",
+      "label": "tt",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ss",
+      "label": "ss",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ll",
+      "label": "ll",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-mm",
+      "label": "mm",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-nn",
+      "label": "nn",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ck",
+      "label": "ck",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-tz",
+      "label": "tz",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-dehnungs-h",
+      "label": "Dehnungs-h",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-doppelvokale",
+      "label": "Doppelvokale",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-sz",
+      "label": "ß",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ae",
+      "label": "ä",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-aeu",
+      "label": "äu",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-oe",
+      "label": "ö",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ue",
+      "label": "ü",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-d-t",
+      "label": "d/t",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-g-k",
+      "label": "g/k",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-b-p",
+      "label": "b/p",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-komposita",
+      "label": "Komposita",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ver",
+      "label": "ver",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-vor",
+      "label": "vor",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "rs-ge",
+      "label": "ge",
+      "group": "Rechtschreibung"
+    },
+    {
+      "id": "nomen",
+      "label": "Nomen",
+      "group": "Wortart"
+    },
+    {
+      "id": "verb",
+      "label": "Verb",
+      "group": "Wortart"
+    },
+    {
+      "id": "adjektiv",
+      "label": "Adjektiv",
+      "group": "Wortart"
+    },
+    {
+      "id": "unregelmaessig",
+      "label": "unregelmäßiges Verb",
+      "group": "Wortart"
+    },
+    {
+      "id": "bildwort",
+      "label": "Bild-Wort-Schatz",
+      "group": "Liste"
+    }
+  ],
+  "words": [
+    {
+      "word": "ab",
+      "tags": ["merk", "rs-b-p"]
+    },
+    {
+      "word": "Abend",
+      "tags": ["artikel-der", "rs-d-t", "nomen", "nachdenk"]
+    },
+    {
+      "word": "aber",
+      "tags": ["merk", "rs-er-ern"]
+    },
+    {
+      "word": "Advent",
+      "tags": ["artikel-der", "rs-d-t", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Affe",
+      "tags": ["artikel-der", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Afrika",
+      "tags": ["rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "alle",
+      "tags": ["rs-e", "rs-ll", "nachdenk"]
+    },
+    {
+      "word": "allein",
+      "tags": ["rs-ei", "rs-ll", "nachdenk"]
+    },
+    {
+      "word": "als",
+      "tags": ["merk"]
+    },
+    {
+      "word": "also",
+      "tags": ["merk"]
+    },
+    {
+      "word": "alt",
+      "tags": ["rs-ae", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "am",
+      "tags": ["merk"]
+    },
+    {
+      "word": "Amerika",
+      "tags": ["nomen", "nachdenk"]
+    },
+    {
+      "word": "an",
+      "tags": ["merk"]
+    },
+    {
+      "word": "andere",
+      "tags": ["rs-e", "rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "Angst",
+      "tags": ["artikel-die", "rs-ng", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "antworten",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Apfel",
+      "tags": ["artikel-der", "rs-pf", "rs-el-eln", "rs-ae", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Arzt",
+      "tags": ["artikel-der", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Asien",
+      "tags": ["nomen", "nachdenk"]
+    },
+    {
+      "word": "auch",
+      "tags": ["merk", "rs-ch", "rs-au"]
+    },
+    {
+      "word": "auf",
+      "tags": ["merk", "rs-au"]
+    },
+    {
+      "word": "aufpassen",
+      "tags": ["rs-au", "rs-en", "rs-ss", "verb", "nachdenk"]
+    },
+    {
+      "word": "aufwachen",
+      "tags": ["rs-ch", "rs-au", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Auge",
+      "tags": ["artikel-das", "rs-au", "rs-e", "rs-aeu", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "aus",
+      "tags": ["merk", "rs-au"]
+    },
+    {
+      "word": "außerdem",
+      "tags": ["rs-au", "rs-er-ern", "rs-sz", "nachdenk"]
+    },
+    {
+      "word": "Australien",
+      "tags": ["nomen", "nachdenk"]
+    },
+    {
+      "word": "Auto",
+      "tags": ["artikel-das", "rs-au", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "bald",
+      "tags": ["merk", "rs-d-t"]
+    },
+    {
+      "word": "Ball",
+      "tags": ["artikel-der", "rs-ll", "rs-ae", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Banane",
+      "tags": ["artikel-die", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "bauen",
+      "tags": ["rs-au", "rs-en", "rs-aeu", "verb", "nachdenk"]
+    },
+    {
+      "word": "Baum",
+      "tags": ["artikel-der", "rs-au", "rs-aeu", "nomen", "nachdenk"]
+    },
+    {
+      "word": "befehlen",
+      "tags": ["rs-en", "rs-dehnungs-h", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "befiehlt",
+      "tags": ["rs-ie", "rs-dehnungs-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "begegnen",
+      "tags": ["verb", "nachdenk"]
+    },
+    {
+      "word": "bei",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Beispiel",
+      "tags": ["artikel-das", "rs-ie", "rs-ei", "rs-sp", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "bekommen",
+      "tags": ["rs-en", "rs-mm", "rs-oe", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "belohnen",
+      "tags": ["rs-en", "rs-dehnungs-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "Berg",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "rs-g-k", "nomen", "nachdenk"]
+    },
+    {
+      "word": "besiegen",
+      "tags": ["rs-ie", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "besser",
+      "tags": ["rs-er-ern", "rs-ss", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "beste",
+      "tags": ["rs-e", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Bett",
+      "tags": ["artikel-das", "rs-tt", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "bevor",
+      "tags": ["rs-vor", "nachdenk"]
+    },
+    {
+      "word": "bin",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "verb", "unregelmaessig"]
+    },
+    {
+      "word": "Birne",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-e",
+        "rs-vokalisiertes-r",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "bis",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"]
+    },
+    {
+      "word": "bisschen",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch", "rs-ss"]
+    },
+    {
+      "word": "bist",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "verb", "nachdenk"]
+    },
+    {
+      "word": "bitten",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-tt",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "bleiben",
+      "tags": ["rs-ei", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Boot",
+      "tags": ["artikel-das", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "böse",
+      "tags": ["rs-e", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "brauchen",
+      "tags": ["rs-ch", "rs-au", "rs-en", "rs-aeu", "verb", "nachdenk"]
+    },
+    {
+      "word": "Brief",
+      "tags": ["artikel-der", "rs-ie", "nomen", "nachdenk"]
+    },
+    {
+      "word": "bringen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ng",
+        "rs-en",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Brot",
+      "tags": ["artikel-das", "rs-oe", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Bruder",
+      "tags": ["artikel-der", "rs-er-ern", "rs-ue", "nomen", "nachdenk"]
+    },
+    {
+      "word": "brummen",
+      "tags": ["rs-kurzes-u", "rs-en", "rs-mm", "verb", "nachdenk"]
+    },
+    {
+      "word": "Buch",
+      "tags": ["artikel-das", "rs-ch", "rs-ue", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Burg",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-u",
+        "rs-vokalisiertes-r",
+        "rs-g-k",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Bus",
+      "tags": ["artikel-der", "rs-kurzes-u", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Cent",
+      "tags": ["artikel-der", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Chor",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Computer",
+      "tags": ["artikel-der", "rs-er-ern", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "da",
+      "tags": ["merk"]
+    },
+    {
+      "word": "danach",
+      "tags": ["merk", "rs-ch"]
+    },
+    {
+      "word": "dann",
+      "tags": ["merk", "rs-nn"]
+    },
+    {
+      "word": "darf",
+      "tags": ["rs-vokalisiertes-r", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "das",
+      "tags": ["merk"]
+    },
+    {
+      "word": "davor",
+      "tags": ["rs-vokalisiertes-r", "rs-vor", "nachdenk"]
+    },
+    {
+      "word": "dein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "denken",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "denn",
+      "tags": ["merk", "rs-nn"]
+    },
+    {
+      "word": "der",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "Detektiv",
+      "tags": ["artikel-der", "nomen", "nachdenk"]
+    },
+    {
+      "word": "dich",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "die",
+      "tags": ["merk", "rs-ie"]
+    },
+    {
+      "word": "Dieb",
+      "tags": ["artikel-der", "rs-ie", "rs-b-p", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Dienstag",
+      "tags": ["artikel-der", "rs-ie", "rs-g-k", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "dies",
+      "tags": ["merk", "rs-ie"]
+    },
+    {
+      "word": "dir",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "doch",
+      "tags": ["merk", "rs-ch"]
+    },
+    {
+      "word": "Donnerstag",
+      "tags": ["artikel-der", "rs-er-ern", "rs-nn", "rs-g-k", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "doof",
+      "tags": ["rs-doppelvokale", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "doppelt",
+      "tags": ["rs-el-eln", "rs-pp", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "dort",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "Dose",
+      "tags": ["artikel-die", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "draußen",
+      "tags": ["rs-au", "rs-en", "rs-sz", "nachdenk"]
+    },
+    {
+      "word": "drei",
+      "tags": ["rs-ei", "nachdenk"]
+    },
+    {
+      "word": "dumm",
+      "tags": ["rs-kurzes-u", "rs-mm", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "durch",
+      "tags": ["merk", "rs-kurzes-u", "rs-ch", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "dürfen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Durst",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Ei",
+      "tags": ["artikel-das", "rs-ei", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "eigentlich",
+      "tags": ["merk", "rs-ch", "rs-ei"]
+    },
+    {
+      "word": "Eimer",
+      "tags": ["artikel-der", "rs-ei", "rs-er-ern", "nomen", "nachdenk"]
+    },
+    {
+      "word": "ein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "einmal",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "eins",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Eis",
+      "tags": ["artikel-das", "rs-ei", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Elefant",
+      "tags": ["artikel-der", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Eltern",
+      "tags": ["artikel-die", "rs-er-ern", "nomen", "nachdenk"]
+    },
+    {
+      "word": "endlich",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch", "rs-d-t", "nachdenk"]
+    },
+    {
+      "word": "er",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "Erdbeere",
+      "tags": [
+        "artikel-die",
+        "rs-e",
+        "rs-vokalisiertes-r",
+        "rs-doppelvokale",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Ergebnis",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-ss",
+        "rs-b-p",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "erklären",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "erschrecken",
+      "tags": ["rs-sch", "rs-en", "rs-vokalisiertes-r", "rs-ck", "verb", "nachdenk"]
+    },
+    {
+      "word": "erschrickt",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-ck",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "erstens",
+      "tags": ["rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "erzählen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "rs-dehnungs-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "es",
+      "tags": ["merk"]
+    },
+    {
+      "word": "essen",
+      "tags": ["rs-en", "rs-ss", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "euch",
+      "tags": ["merk", "rs-ch", "rs-eu"]
+    },
+    {
+      "word": "Eule",
+      "tags": ["artikel-die", "rs-eu", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Europa",
+      "tags": ["rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "fährt",
+      "tags": ["rs-dehnungs-h", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "fahren",
+      "tags": ["rs-en", "rs-dehnungs-h", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "Fahrrad",
+      "tags": [
+        "artikel-das",
+        "rs-dehnungs-h",
+        "rs-ae",
+        "rs-d-t",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "fällt",
+      "tags": ["rs-ll", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "fallen",
+      "tags": ["rs-en", "rs-ll", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "fängt",
+      "tags": ["rs-ng", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "fangen",
+      "tags": ["rs-ng", "rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "fast",
+      "tags": ["merk"]
+    },
+    {
+      "word": "fehlen",
+      "tags": ["rs-en", "rs-dehnungs-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "Ferien",
+      "tags": ["artikel-die", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Fernseher",
+      "tags": [
+        "artikel-der",
+        "rs-er-ern",
+        "rs-vokalisiertes-r",
+        "rs-silbentrennendes-h",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "fertig",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-g-k",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Feuerwehr",
+      "tags": [
+        "artikel-die",
+        "rs-eu",
+        "rs-er-ern",
+        "rs-vokalisiertes-r",
+        "rs-dehnungs-h",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "finden",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-d-t",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Fisch",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Flasche",
+      "tags": ["artikel-die", "rs-sch", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "fliegen",
+      "tags": ["rs-ie", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Flugzeug",
+      "tags": ["artikel-das", "rs-eu", "rs-g-k", "rs-komposita", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "fragen",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Frau",
+      "tags": ["artikel-die", "rs-au", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Freitag",
+      "tags": ["artikel-der", "rs-g-k", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "fressen",
+      "tags": ["rs-en", "rs-ss", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "freuen",
+      "tags": ["rs-eu", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Freund",
+      "tags": ["artikel-der", "rs-eu", "rs-d-t", "nomen", "nachdenk"]
+    },
+    {
+      "word": "frisst",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ss", "verb", "nachdenk"]
+    },
+    {
+      "word": "Frühstück",
+      "tags": [
+        "artikel-das",
+        "rs-silbentrennendes-h",
+        "rs-st",
+        "rs-ck",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Fuchs",
+      "tags": ["artikel-der", "rs-kurzes-u", "nomen", "nachdenk"]
+    },
+    {
+      "word": "für",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "Fuß",
+      "tags": ["artikel-der", "rs-sz", "rs-ue", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "füttern",
+      "tags": ["rs-er-ern", "rs-tt", "verb", "nachdenk"]
+    },
+    {
+      "word": "Gabel",
+      "tags": ["artikel-die", "rs-el-eln", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "ganz",
+      "tags": ["merk", "rs-ae", "adjektiv"]
+    },
+    {
+      "word": "geben",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Geburt",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-u",
+        "rs-vokalisiertes-r",
+        "rs-ue",
+        "rs-ge",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "gefährlich",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-dehnungs-h",
+        "rs-ae",
+        "rs-ge",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "gefallen",
+      "tags": ["rs-en", "rs-ll", "rs-ae", "rs-ge", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "gehen",
+      "tags": ["rs-en", "rs-silbentrennendes-h", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "gelb",
+      "tags": ["rs-b-p", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "genug",
+      "tags": ["rs-g-k", "rs-ge", "nachdenk"]
+    },
+    {
+      "word": "gerade",
+      "tags": ["adjektiv", "nachdenk"]
+    },
+    {
+      "word": "gern",
+      "tags": ["rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "geschehen",
+      "tags": [
+        "rs-sch",
+        "rs-en",
+        "rs-silbentrennendes-h",
+        "rs-ge",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Geschichte",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-e",
+        "rs-ge",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "gestern",
+      "tags": ["rs-er-ern", "nachdenk"]
+    },
+    {
+      "word": "gesund",
+      "tags": ["rs-kurzes-u", "rs-d-t", "rs-ge", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "gewinnen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-nn",
+        "rs-ge",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Gewitter",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-er-ern",
+        "rs-tt",
+        "rs-ge",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "gibt",
+      "tags": ["rs-b-p", "verb", "nachdenk"]
+    },
+    {
+      "word": "gießen",
+      "tags": ["rs-ie", "rs-en", "rs-sz", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Giraffe",
+      "tags": ["artikel-die", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Glück",
+      "tags": ["artikel-das", "rs-ck", "nomen", "nachdenk"]
+    },
+    {
+      "word": "groß",
+      "tags": ["rs-sz", "rs-oe", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Gruppe",
+      "tags": ["artikel-die", "rs-e", "rs-pp", "nomen", "nachdenk"]
+    },
+    {
+      "word": "grüßen",
+      "tags": ["rs-en", "rs-sz", "rs-ue", "verb", "nachdenk"]
+    },
+    {
+      "word": "gucken",
+      "tags": ["rs-kurzes-u", "rs-en", "rs-ck", "verb", "nachdenk"]
+    },
+    {
+      "word": "Haar",
+      "tags": ["artikel-das", "rs-vokalisiertes-r", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "haben",
+      "tags": ["rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "halb",
+      "tags": ["rs-b-p", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "hallo",
+      "tags": ["rs-ll", "nachdenk"]
+    },
+    {
+      "word": "hält",
+      "tags": ["rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "halten",
+      "tags": ["rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Hand",
+      "tags": ["artikel-die", "rs-ae", "rs-d-t", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Handy",
+      "tags": ["artikel-das", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Hase",
+      "tags": ["artikel-der", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "hat",
+      "tags": ["merk", "rs-ae", "verb"]
+    },
+    {
+      "word": "hatte",
+      "tags": ["rs-e", "rs-tt", "verb", "nachdenk"]
+    },
+    {
+      "word": "Haus",
+      "tags": ["artikel-das", "rs-au", "rs-aeu", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Heft",
+      "tags": ["artikel-das", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "heißen",
+      "tags": ["rs-ei", "rs-en", "rs-sz", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "helfen",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "heraus",
+      "tags": ["merk", "rs-au"]
+    },
+    {
+      "word": "herein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "heute",
+      "tags": ["rs-eu", "rs-e", "nachdenk"]
+    },
+    {
+      "word": "Hexe",
+      "tags": ["artikel-die", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "hier",
+      "tags": ["merk", "rs-ie", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "hilft",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "verb", "nachdenk"]
+    },
+    {
+      "word": "hinein",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ei"]
+    },
+    {
+      "word": "hinter",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-er-ern"]
+    },
+    {
+      "word": "hoffen",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "hören",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Hose",
+      "tags": ["artikel-die", "rs-e", "rs-oe", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Hummel",
+      "tags": ["artikel-die", "rs-kurzes-u", "rs-el-eln", "rs-mm", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Hund",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-d-t", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Hunger",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-ng", "rs-er-ern", "nomen", "nachdenk"]
+    },
+    {
+      "word": "hungrig",
+      "tags": ["rs-kurzes-u", "rs-ng", "rs-g-k", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "ich",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch", "nachdenk"]
+    },
+    {
+      "word": "Idee",
+      "tags": ["artikel-die", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "ihm",
+      "tags": ["merk", "rs-dehnungs-h"]
+    },
+    {
+      "word": "ihn",
+      "tags": ["merk", "rs-dehnungs-h"]
+    },
+    {
+      "word": "ihr",
+      "tags": ["merk", "rs-vokalisiertes-r", "rs-dehnungs-h"]
+    },
+    {
+      "word": "im",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"]
+    },
+    {
+      "word": "immer",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-er-ern", "rs-mm"]
+    },
+    {
+      "word": "in",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"]
+    },
+    {
+      "word": "ins",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "nachdenk"]
+    },
+    {
+      "word": "ist",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "verb", "unregelmaessig"]
+    },
+    {
+      "word": "isst",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ss", "verb", "nachdenk"]
+    },
+    {
+      "word": "ja",
+      "tags": ["merk"]
+    },
+    {
+      "word": "Jacke",
+      "tags": ["artikel-die", "rs-e", "rs-ck", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Jahr",
+      "tags": ["artikel-das", "rs-vokalisiertes-r", "rs-dehnungs-h", "nomen", "nachdenk"]
+    },
+    {
+      "word": "jede",
+      "tags": ["merk", "rs-e"]
+    },
+    {
+      "word": "jetzt",
+      "tags": ["merk", "rs-tz"]
+    },
+    {
+      "word": "jung",
+      "tags": ["rs-kurzes-u", "rs-ng", "rs-ue", "rs-g-k", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Junge",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-ng", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "kämpfen",
+      "tags": ["rs-pf", "rs-en", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "kann",
+      "tags": ["rs-nn", "verb", "nachdenk"]
+    },
+    {
+      "word": "kaputt",
+      "tags": ["rs-kurzes-u", "rs-tt", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Karten",
+      "tags": ["artikel-die", "rs-en", "rs-vokalisiertes-r", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Käse",
+      "tags": ["artikel-der", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Katze",
+      "tags": ["artikel-die", "rs-e", "rs-tz", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "kaufen",
+      "tags": ["rs-au", "rs-en", "rs-aeu", "verb", "nachdenk"]
+    },
+    {
+      "word": "kein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "kennen",
+      "tags": ["rs-en", "rs-nn", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Kind",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-d-t",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Kirche",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ch",
+        "rs-e",
+        "rs-vokalisiertes-r",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Kirsche",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "rs-e",
+        "rs-vokalisiertes-r",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "klappen",
+      "tags": ["rs-en", "rs-pp", "verb", "nachdenk"]
+    },
+    {
+      "word": "Klasse",
+      "tags": ["artikel-die", "rs-e", "rs-ss", "nomen", "nachdenk"]
+    },
+    {
+      "word": "klein",
+      "tags": ["rs-ei", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "klettern",
+      "tags": ["rs-er-ern", "rs-tt", "verb", "nachdenk"]
+    },
+    {
+      "word": "klug",
+      "tags": ["rs-g-k", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Knopf",
+      "tags": ["artikel-der", "rs-pf", "rs-oe", "nomen", "nachdenk"]
+    },
+    {
+      "word": "kochen",
+      "tags": ["rs-ch", "rs-en", "rs-oe", "verb", "nachdenk"]
+    },
+    {
+      "word": "kommen",
+      "tags": ["rs-en", "rs-mm", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "können",
+      "tags": ["rs-en", "rs-nn", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Kopf",
+      "tags": ["artikel-der", "rs-pf", "rs-oe", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Korb",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "rs-oe", "rs-b-p", "nomen", "nachdenk"]
+    },
+    {
+      "word": "krabbeln",
+      "tags": ["rs-el-eln", "verb", "nachdenk"]
+    },
+    {
+      "word": "Kreuz",
+      "tags": ["artikel-das", "rs-eu", "nomen", "nachdenk"]
+    },
+    {
+      "word": "kriegen",
+      "tags": ["rs-ie", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Küche",
+      "tags": ["artikel-die", "rs-ch", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Kuh",
+      "tags": ["artikel-die", "rs-silbentrennendes-h", "rs-ue", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "kurz",
+      "tags": ["rs-kurzes-u", "rs-vokalisiertes-r", "rs-ue", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "lachen",
+      "tags": ["rs-ch", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "lang",
+      "tags": ["rs-ng", "rs-ae", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "langsam",
+      "tags": ["rs-ng", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "lässt",
+      "tags": ["rs-ss", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "lassen",
+      "tags": ["rs-en", "rs-ss", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Laub",
+      "tags": ["artikel-das", "rs-b-p", "nomen", "nachdenk"]
+    },
+    {
+      "word": "läuft",
+      "tags": ["rs-aeu", "verb", "nachdenk"]
+    },
+    {
+      "word": "laufen",
+      "tags": ["rs-au", "rs-en", "rs-aeu", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "leer",
+      "tags": ["rs-vokalisiertes-r", "rs-doppelvokale", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Lehrer",
+      "tags": ["artikel-der", "rs-er-ern", "rs-dehnungs-h", "nomen", "nachdenk"]
+    },
+    {
+      "word": "lernen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "verb", "nachdenk"]
+    },
+    {
+      "word": "lesen",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "letzte",
+      "tags": ["merk", "rs-e", "rs-tz"]
+    },
+    {
+      "word": "lieb",
+      "tags": ["rs-ie", "rs-b-p", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "liegen",
+      "tags": ["rs-ie", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "liest",
+      "tags": ["rs-ie", "verb", "nachdenk"]
+    },
+    {
+      "word": "Löffel",
+      "tags": ["artikel-der", "rs-el-eln", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "löschen",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "loslassen",
+      "tags": ["rs-en", "rs-ss", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Löwe",
+      "tags": ["artikel-der", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "machen",
+      "tags": ["rs-ch", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "mag",
+      "tags": ["rs-g-k", "verb", "nachdenk"]
+    },
+    {
+      "word": "malen",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Mama",
+      "tags": ["artikel-die", "nomen", "nachdenk"]
+    },
+    {
+      "word": "man",
+      "tags": ["merk"]
+    },
+    {
+      "word": "Mann",
+      "tags": ["artikel-der", "rs-nn", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Mappe",
+      "tags": ["artikel-die", "rs-e", "rs-pp", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Maus",
+      "tags": ["artikel-die", "rs-au", "rs-aeu", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Meer",
+      "tags": ["artikel-das", "rs-vokalisiertes-r", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "mehr",
+      "tags": ["merk", "rs-vokalisiertes-r", "rs-dehnungs-h", "adjektiv"]
+    },
+    {
+      "word": "mein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "meistens",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Messer",
+      "tags": ["artikel-das", "rs-er-ern", "rs-ss", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "mich",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "Milch",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ch",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Minute",
+      "tags": ["artikel-die", "rs-e", "rs-ue", "nomen", "nachdenk"]
+    },
+    {
+      "word": "mir",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "mit",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen"]
+    },
+    {
+      "word": "mitnehmen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-dehnungs-h",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Mittag",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-g-k",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Mittwoch",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-tt",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "möchten",
+      "tags": ["rs-ch", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "mögen",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Mond",
+      "tags": ["artikel-der", "rs-d-t", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Montag",
+      "tags": ["artikel-der", "rs-g-k", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "morgen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "Mund",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-ue", "rs-d-t", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "müssen",
+      "tags": ["rs-en", "rs-ss", "rs-ue", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "muss",
+      "tags": ["rs-ss", "verb", "nachdenk"]
+    },
+    {
+      "word": "Mutter",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-u",
+        "rs-er-ern",
+        "rs-tt",
+        "rs-ue",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Mütze",
+      "tags": ["artikel-die", "rs-e", "rs-tz", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "nach",
+      "tags": ["merk", "rs-ch"]
+    },
+    {
+      "word": "Nachbar",
+      "tags": ["artikel-der", "rs-ch", "rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Nachmittag",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ch",
+        "rs-tt",
+        "rs-g-k",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "nächste",
+      "tags": ["merk", "rs-ch", "rs-e", "rs-ae"]
+    },
+    {
+      "word": "Nähe",
+      "tags": ["artikel-die", "rs-e", "rs-silbentrennendes-h", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "nämlich",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "Nase",
+      "tags": ["artikel-die", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Nashorn",
+      "tags": [
+        "artikel-das",
+        "rs-vokalisiertes-r",
+        "rs-oe",
+        "rs-komposita",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "nehmen",
+      "tags": ["rs-en", "rs-dehnungs-h", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "nein",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Nest",
+      "tags": ["artikel-das", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "nett",
+      "tags": ["rs-tt", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "neu",
+      "tags": ["rs-eu", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "nicht",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "nichts",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "nie",
+      "tags": ["merk", "rs-ie"]
+    },
+    {
+      "word": "nimmt",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-mm", "verb", "nachdenk"]
+    },
+    {
+      "word": "nirgendwo",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-d-t",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "noch",
+      "tags": ["merk", "rs-ch"]
+    },
+    {
+      "word": "Note",
+      "tags": ["artikel-die", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "nun",
+      "tags": ["merk"]
+    },
+    {
+      "word": "nur",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "ob",
+      "tags": ["merk", "rs-b-p"]
+    },
+    {
+      "word": "oder",
+      "tags": ["merk", "rs-er-ern"]
+    },
+    {
+      "word": "oft",
+      "tags": ["merk"]
+    },
+    {
+      "word": "ohne",
+      "tags": ["merk", "rs-e", "rs-dehnungs-h"]
+    },
+    {
+      "word": "Oma",
+      "tags": ["artikel-die", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Opa",
+      "tags": ["artikel-der", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "paar",
+      "tags": ["merk", "rs-vokalisiertes-r", "rs-doppelvokale"]
+    },
+    {
+      "word": "Papa",
+      "tags": ["artikel-der", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Papagei",
+      "tags": ["artikel-der", "rs-ei", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Pappe",
+      "tags": ["artikel-die", "rs-e", "rs-pp", "nomen", "nachdenk"]
+    },
+    {
+      "word": "passieren",
+      "tags": ["rs-ie", "rs-en", "rs-vokalisiertes-r", "rs-ss", "verb", "nachdenk"]
+    },
+    {
+      "word": "Pferd",
+      "tags": [
+        "artikel-das",
+        "rs-pf",
+        "rs-vokalisiertes-r",
+        "rs-d-t",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Pflanze",
+      "tags": ["artikel-die", "rs-pf", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Pflaster",
+      "tags": ["artikel-das", "rs-pf", "rs-er-ern", "rs-st", "nomen", "nachdenk"]
+    },
+    {
+      "word": "pflücken",
+      "tags": ["rs-pf", "rs-en", "rs-ck", "verb", "nachdenk"]
+    },
+    {
+      "word": "Pinsel",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-el-eln",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Platz",
+      "tags": ["artikel-der", "rs-tz", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "plötzlich",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ch",
+        "rs-tz",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Pullover",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-er-ern", "rs-ll", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Puppe",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-u",
+        "rs-e",
+        "rs-pp",
+        "rs-ue",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Rauch",
+      "tags": ["artikel-der", "rs-ch", "rs-au", "rs-aeu", "nomen", "nachdenk"]
+    },
+    {
+      "word": "rechnen",
+      "tags": ["rs-ch", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Regen",
+      "tags": ["artikel-der", "rs-en", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "reiten",
+      "tags": ["rs-ei", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "rennen",
+      "tags": ["rs-en", "rs-nn", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Rettung",
+      "tags": ["artikel-die", "rs-ng", "rs-tt", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Rock",
+      "tags": ["artikel-der", "rs-ck", "rs-oe", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "rufen",
+      "tags": ["rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "ruhig",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-silbentrennendes-h",
+        "rs-g-k",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Sache",
+      "tags": ["artikel-die", "rs-ch", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "sagen",
+      "tags": ["rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "sammeln",
+      "tags": ["rs-el-eln", "rs-mm", "verb", "nachdenk"]
+    },
+    {
+      "word": "Samstag",
+      "tags": ["artikel-der", "rs-g-k", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Schaf",
+      "tags": ["artikel-das", "rs-sch", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "schaffen",
+      "tags": ["rs-sch", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Schal",
+      "tags": ["artikel-der", "rs-sch", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "schauen",
+      "tags": ["rs-sch", "rs-au", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Schaufel",
+      "tags": ["artikel-die", "rs-sch", "rs-au", "rs-el-eln", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Schaukel",
+      "tags": ["artikel-die", "rs-sch", "rs-au", "rs-el-eln", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "schaukeln",
+      "tags": ["rs-sch", "rs-au", "rs-el-eln", "verb", "nachdenk"]
+    },
+    {
+      "word": "schenken",
+      "tags": ["rs-sch", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "Schiff",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "schimpfen",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-pf", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "schläft",
+      "tags": ["rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "schlafen",
+      "tags": ["rs-sch", "rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "schlecht",
+      "tags": ["rs-sch", "rs-ch", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "schlimm",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "rs-mm",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Schloss",
+      "tags": ["artikel-das", "rs-sch", "rs-ss", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Schluss",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-sch", "rs-ss", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Schmetterling",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ng",
+        "rs-sch",
+        "rs-er-ern",
+        "rs-tt",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "schmutzig",
+      "tags": [
+        "rs-kurzes-u",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-tz",
+        "rs-g-k",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Schnee",
+      "tags": ["artikel-der", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "schneiden",
+      "tags": ["rs-sch", "rs-ei", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "schnell",
+      "tags": ["rs-sch", "rs-ll", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Schnupfen",
+      "tags": ["artikel-der", "rs-kurzes-u", "rs-pf", "rs-en", "nomen", "nachdenk"]
+    },
+    {
+      "word": "schon",
+      "tags": ["merk", "rs-sch"]
+    },
+    {
+      "word": "schön",
+      "tags": ["rs-sch", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Schrank",
+      "tags": ["artikel-der", "nomen", "nachdenk"]
+    },
+    {
+      "word": "schrecklich",
+      "tags": ["rs-sch", "rs-ch", "rs-ck", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "schreiben",
+      "tags": ["rs-sch", "rs-ei", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "schreien",
+      "tags": ["rs-sch", "rs-ei", "rs-en", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Schule",
+      "tags": ["artikel-die", "rs-sch", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "schwarz",
+      "tags": ["rs-sch", "rs-vokalisiertes-r", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Schwein",
+      "tags": ["artikel-das", "rs-sch", "rs-ei", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "schwimmen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "rs-en",
+        "rs-mm",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "See",
+      "tags": ["artikel-der", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "sehen",
+      "tags": ["rs-en", "rs-silbentrennendes-h", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "sehr",
+      "tags": ["merk", "rs-vokalisiertes-r", "rs-dehnungs-h"]
+    },
+    {
+      "word": "sein",
+      "tags": ["merk", "rs-ei", "verb", "unregelmaessig"]
+    },
+    {
+      "word": "seit",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Seite",
+      "tags": ["artikel-die", "rs-ei", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "selbst",
+      "tags": ["nachdenk"]
+    },
+    {
+      "word": "sich",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ch"]
+    },
+    {
+      "word": "sie",
+      "tags": ["merk", "rs-ie"]
+    },
+    {
+      "word": "sieht",
+      "tags": ["rs-ie", "rs-silbentrennendes-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "sind",
+      "tags": ["merk", "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-d-t", "verb"]
+    },
+    {
+      "word": "singen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ng",
+        "rs-en",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "sitzen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-tz",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "sollen",
+      "tags": ["rs-en", "rs-ll", "verb", "nachdenk"]
+    },
+    {
+      "word": "Sonne",
+      "tags": ["artikel-die", "rs-e", "rs-nn", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Sonntag",
+      "tags": ["artikel-der", "rs-nn", "rs-ae", "rs-g-k", "rs-komposita", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Spaß",
+      "tags": ["artikel-der", "rs-sp", "rs-sz", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "spät",
+      "tags": ["rs-sp", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Spiegel",
+      "tags": ["artikel-der", "rs-ie", "rs-el-eln", "rs-sp", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "spielen",
+      "tags": ["rs-ie", "rs-en", "rs-sp", "verb", "nachdenk"]
+    },
+    {
+      "word": "Spinne",
+      "tags": [
+        "artikel-die",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sp",
+        "rs-nn",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Sport",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "rs-sp", "nomen", "nachdenk"]
+    },
+    {
+      "word": "springen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-ng",
+        "rs-en",
+        "rs-sp",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "spritzen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-sp",
+        "rs-tz",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Stadt",
+      "tags": ["artikel-die", "rs-st", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "stehen",
+      "tags": ["rs-en", "rs-silbentrennendes-h", "rs-st", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "steigen",
+      "tags": ["rs-ei", "rs-en", "rs-st", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Stein",
+      "tags": ["artikel-der", "rs-ei", "rs-st", "nomen", "nachdenk"]
+    },
+    {
+      "word": "stellen",
+      "tags": ["rs-en", "rs-st", "rs-ll", "verb", "nachdenk"]
+    },
+    {
+      "word": "Stern",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "rs-st", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Straße",
+      "tags": ["artikel-die", "rs-e", "rs-st", "rs-sz", "nomen", "nachdenk"]
+    },
+    {
+      "word": "streiten",
+      "tags": ["rs-ei", "rs-en", "rs-st", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Stück",
+      "tags": ["artikel-das", "rs-st", "rs-ck", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Stunde",
+      "tags": ["artikel-die", "rs-kurzes-u", "rs-e", "rs-st", "rs-ue", "nomen", "nachdenk"]
+    },
+    {
+      "word": "süß",
+      "tags": ["rs-sz", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Tafel",
+      "tags": ["artikel-die", "rs-el-eln", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Tag",
+      "tags": ["artikel-der", "rs-ae", "rs-g-k", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Tasche",
+      "tags": ["artikel-die", "rs-sch", "rs-e", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Tasse",
+      "tags": ["artikel-die", "rs-e", "rs-ss", "rs-ae", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Teller",
+      "tags": ["artikel-der", "rs-er-ern", "rs-ll", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Tipp",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-pp",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "tippen",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-en", "rs-pp", "verb", "nachdenk"]
+    },
+    {
+      "word": "Tisch",
+      "tags": [
+        "artikel-der",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-sch",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Tod",
+      "tags": ["artikel-der", "rs-oe", "rs-d-t", "nomen", "nachdenk"]
+    },
+    {
+      "word": "toll",
+      "tags": ["rs-ll", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "tot",
+      "tags": ["rs-oe", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "trägt",
+      "tags": ["rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "tragen",
+      "tags": ["rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Treppe",
+      "tags": ["artikel-die", "rs-e", "rs-pp", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "trinken",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "tun",
+      "tags": ["verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "über",
+      "tags": ["merk", "rs-er-ern"]
+    },
+    {
+      "word": "Uhr",
+      "tags": [
+        "artikel-die",
+        "rs-vokalisiertes-r",
+        "rs-dehnungs-h",
+        "nomen",
+        "bildwort",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Uhu",
+      "tags": ["artikel-der", "rs-silbentrennendes-h", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "um",
+      "tags": ["merk", "rs-kurzes-u"]
+    },
+    {
+      "word": "und",
+      "tags": ["merk", "rs-kurzes-u"]
+    },
+    {
+      "word": "Ungeheuer",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-u",
+        "rs-eu",
+        "rs-er-ern",
+        "rs-silbentrennendes-h",
+        "rs-ge",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "uns",
+      "tags": ["merk", "rs-kurzes-u"]
+    },
+    {
+      "word": "unter",
+      "tags": ["merk", "rs-kurzes-u", "rs-er-ern"]
+    },
+    {
+      "word": "Urlaub",
+      "tags": ["artikel-der", "rs-au", "rs-vokalisiertes-r", "rs-b-p", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Vampir",
+      "tags": ["artikel-der", "rs-vokalisiertes-r", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Vater",
+      "tags": ["artikel-der", "rs-er-ern", "rs-ae", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "verbieten",
+      "tags": [
+        "rs-ie",
+        "rs-en",
+        "rs-vokalisiertes-r",
+        "rs-ver",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "verdoppeln",
+      "tags": ["rs-el-eln", "rs-vokalisiertes-r", "rs-pp", "rs-ver", "verb", "nachdenk"]
+    },
+    {
+      "word": "vergessen",
+      "tags": [
+        "rs-en",
+        "rs-vokalisiertes-r",
+        "rs-ss",
+        "rs-ver",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "vergisst",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-ss",
+        "rs-ver",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Verkäufer",
+      "tags": [
+        "artikel-der",
+        "rs-er-ern",
+        "rs-vokalisiertes-r",
+        "rs-aeu",
+        "rs-ver",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "verletzen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "rs-tz", "rs-ver", "verb", "nachdenk"]
+    },
+    {
+      "word": "verlieren",
+      "tags": [
+        "rs-ie",
+        "rs-en",
+        "rs-vokalisiertes-r",
+        "rs-ver",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "vermissen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-vokalisiertes-r",
+        "rs-ss",
+        "rs-ver",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "verrückt",
+      "tags": ["rs-vokalisiertes-r", "rs-ck", "rs-ver", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "versprechen",
+      "tags": [
+        "rs-en",
+        "rs-vokalisiertes-r",
+        "rs-sp",
+        "rs-ver",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "verspricht",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-ver",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "verstecken",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "rs-st", "rs-ck", "rs-ver", "verb", "nachdenk"]
+    },
+    {
+      "word": "versuchen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "rs-ver", "verb", "nachdenk"]
+    },
+    {
+      "word": "viel",
+      "tags": ["merk", "rs-ie", "adjektiv"]
+    },
+    {
+      "word": "vielleicht",
+      "tags": ["rs-ie", "rs-ch", "rs-ei", "nachdenk"]
+    },
+    {
+      "word": "vier",
+      "tags": ["rs-ie", "rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "Vogel",
+      "tags": ["artikel-der", "rs-el-eln", "rs-oe", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "voll",
+      "tags": ["rs-ll", "rs-b-p", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "vom",
+      "tags": ["merk"]
+    },
+    {
+      "word": "von",
+      "tags": ["merk"]
+    },
+    {
+      "word": "vor",
+      "tags": ["merk", "rs-vokalisiertes-r", "rs-vor"]
+    },
+    {
+      "word": "voraus",
+      "tags": ["rs-au", "rs-vokalisiertes-r", "rs-vor", "nachdenk"]
+    },
+    {
+      "word": "vorbei",
+      "tags": ["merk", "rs-ei", "rs-vokalisiertes-r", "rs-vor"]
+    },
+    {
+      "word": "Vorfahrt",
+      "tags": ["artikel-die", "rs-vokalisiertes-r", "rs-dehnungs-h", "rs-vor", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Vorname",
+      "tags": ["artikel-der", "rs-e", "rs-vokalisiertes-r", "rs-vor", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Vorschlag",
+      "tags": [
+        "artikel-der",
+        "rs-vokalisiertes-r",
+        "rs-ae",
+        "rs-g-k",
+        "rs-vor",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "vorsichtig",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-g-k",
+        "rs-vor",
+        "adjektiv",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Vorteil",
+      "tags": ["artikel-der", "rs-ei", "rs-vokalisiertes-r", "rs-vor", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Waage",
+      "tags": ["artikel-die", "rs-e", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "wachen",
+      "tags": ["rs-ch", "rs-en", "rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "wächst",
+      "tags": ["rs-ae", "verb", "nachdenk"]
+    },
+    {
+      "word": "wachsen",
+      "tags": ["rs-ch", "rs-en", "rs-ae", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "wahr",
+      "tags": ["rs-vokalisiertes-r", "rs-dehnungs-h", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Wald",
+      "tags": ["artikel-der", "rs-ae", "rs-d-t", "nomen", "nachdenk"]
+    },
+    {
+      "word": "wann",
+      "tags": ["merk", "rs-nn"]
+    },
+    {
+      "word": "warum",
+      "tags": ["merk", "rs-kurzes-u"]
+    },
+    {
+      "word": "was",
+      "tags": ["merk"]
+    },
+    {
+      "word": "Wasser",
+      "tags": ["artikel-das", "rs-er-ern", "rs-ss", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "weg",
+      "tags": ["merk", "rs-g-k"]
+    },
+    {
+      "word": "Weg",
+      "tags": ["artikel-der", "rs-ae", "rs-g-k", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Weihnachten",
+      "tags": [
+        "artikel-das",
+        "rs-ch",
+        "rs-ei",
+        "rs-en",
+        "rs-silbentrennendes-h",
+        "rs-komposita",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "weil",
+      "tags": ["merk", "rs-ei"]
+    },
+    {
+      "word": "Weile",
+      "tags": ["artikel-die", "rs-ei", "rs-e", "nomen", "nachdenk"]
+    },
+    {
+      "word": "weinen",
+      "tags": ["rs-ei", "rs-en", "verb", "nachdenk"]
+    },
+    {
+      "word": "weiß",
+      "tags": ["rs-ei", "rs-sz", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "weiter",
+      "tags": ["rs-ei", "rs-er-ern", "nachdenk"]
+    },
+    {
+      "word": "welcher",
+      "tags": ["rs-ch", "rs-er-ern", "nachdenk"]
+    },
+    {
+      "word": "Welt",
+      "tags": ["artikel-die", "nomen", "nachdenk"]
+    },
+    {
+      "word": "wem",
+      "tags": ["merk"]
+    },
+    {
+      "word": "wen",
+      "tags": ["nachdenk"]
+    },
+    {
+      "word": "wenig",
+      "tags": ["merk", "rs-g-k", "adjektiv"]
+    },
+    {
+      "word": "wenn",
+      "tags": ["merk", "rs-nn"]
+    },
+    {
+      "word": "wer",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "werden",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "werfen",
+      "tags": ["rs-en", "rs-vokalisiertes-r", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "wie",
+      "tags": ["merk", "rs-ie"]
+    },
+    {
+      "word": "wieder",
+      "tags": ["merk", "rs-ie", "rs-er-ern"]
+    },
+    {
+      "word": "will",
+      "tags": ["rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen", "rs-ll", "verb", "nachdenk"]
+    },
+    {
+      "word": "wir",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "wird",
+      "tags": [
+        "merk",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "rs-d-t",
+        "verb"
+      ]
+    },
+    {
+      "word": "wirft",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-vokalisiertes-r",
+        "verb",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "wissen",
+      "tags": [
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-en",
+        "rs-ss",
+        "verb",
+        "unregelmaessig",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "wohnen",
+      "tags": ["rs-en", "rs-dehnungs-h", "verb", "nachdenk"]
+    },
+    {
+      "word": "Wolke",
+      "tags": ["artikel-die", "rs-e", "rs-oe", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "wollen",
+      "tags": ["rs-en", "rs-ll", "verb", "nachdenk"]
+    },
+    {
+      "word": "wütend",
+      "tags": ["rs-en", "rs-ue", "rs-d-t", "adjektiv", "nachdenk"]
+    },
+    {
+      "word": "Zahn",
+      "tags": ["artikel-der", "rs-dehnungs-h", "rs-ae", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Zeit",
+      "tags": ["artikel-die", "rs-ei", "nomen", "nachdenk"]
+    },
+    {
+      "word": "Ziege",
+      "tags": ["artikel-die", "rs-ie", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "ziehen",
+      "tags": ["rs-ie", "rs-en", "rs-silbentrennendes-h", "verb", "unregelmaessig", "nachdenk"]
+    },
+    {
+      "word": "Zimmer",
+      "tags": [
+        "artikel-das",
+        "rs-kurzes-i-vor-r-in-nrw-oft-lang-gesprochen",
+        "rs-er-ern",
+        "rs-mm",
+        "nomen",
+        "nachdenk"
+      ]
+    },
+    {
+      "word": "Zitrone",
+      "tags": ["artikel-die", "rs-e", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "Zoo",
+      "tags": ["artikel-der", "rs-doppelvokale", "nomen", "nachdenk"]
+    },
+    {
+      "word": "zu",
+      "tags": ["merk"]
+    },
+    {
+      "word": "zuerst",
+      "tags": ["rs-vokalisiertes-r", "nachdenk"]
+    },
+    {
+      "word": "Zug",
+      "tags": ["artikel-der", "rs-ue", "rs-g-k", "nomen", "bildwort", "nachdenk"]
+    },
+    {
+      "word": "zum",
+      "tags": ["merk", "rs-kurzes-u"]
+    },
+    {
+      "word": "zur",
+      "tags": ["merk", "rs-vokalisiertes-r"]
+    },
+    {
+      "word": "zurück",
+      "tags": ["rs-ck", "nachdenk"]
+    },
+    {
+      "word": "zusammen",
+      "tags": ["rs-en", "rs-mm", "nachdenk"]
+    },
+    {
+      "word": "zwei",
+      "tags": ["rs-ei", "nachdenk"]
+    }
+  ]
 }

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "die-schule",
+    "title": "In der Pause",
+    "topic": "schule",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Tim malt mit Kreide ein Bild auf den Boden. Dann klingelt die Glocke und alle gehen zurück in die Klasse.",
+      "mittel": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Sie zählt laut mit. Tim malt mit Kreide ein Bild auf den Boden. Es zeigt ein Haus mit einem großen Garten. Ali und Sara spielen Fangen. Sie rennen um den Baum herum. Dann klingelt die Glocke und alle gehen zurück in die Klasse.",
+      "lang": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Sie zählt laut mit. Tim malt mit Kreide ein Bild auf den Boden. Es zeigt ein Haus mit einem großen Garten. Ali und Sara spielen Fangen. Sie rennen um den Baum herum. Dann klingelt die Glocke und alle gehen zurück in die Klasse.\n\nFrau Klein wartet schon an der Tür. Die Kinder hängen ihre Jacken auf. Sie setzen sich an ihre Plätze und holen die Hefte heraus. Jetzt beginnt die Mathestunde. Heute rechnen alle mit großen Zahlen bis hundert."
+    }
+  },
+  {
+    "id": "die-bibliothek",
+    "title": "In der Bibliothek",
+    "topic": "schule",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.",
+      "mittel": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.\n\nFür Kinder gibt es meist eine eigene Kinderecke mit Sitzkissen und Bilderbüchern. Die Bücher sind dort nach Themen sortiert: Tierbücher, Abenteuergeschichten, Sachbücher über Ritter oder den Weltraum. Wer Fragen hat, kann die Bibliothekarin oder den Bibliothekar fragen. Sie helfen gern bei der Suche und geben Tipps, welche Bücher gut zum eigenen Alter passen. An einigen Tischen kann man auch Hausaufgaben machen oder an Computern im Internet recherchieren.",
+      "lang": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.\n\nFür Kinder gibt es meist eine eigene Kinderecke mit Sitzkissen und Bilderbüchern. Die Bücher sind dort nach Themen sortiert: Tierbücher, Abenteuergeschichten, Sachbücher über Ritter oder den Weltraum. Wer Fragen hat, kann die Bibliothekarin oder den Bibliothekar fragen. Sie helfen gern bei der Suche und geben Tipps, welche Bücher gut zum eigenen Alter passen. An einigen Tischen kann man auch Hausaufgaben machen oder an Computern im Internet recherchieren.\n\nIn vielen Bibliotheken finden auch Veranstaltungen statt. Es gibt Vorlesestunden, Bastelnachmittage und Lesewettbewerbe. Manche Schulklassen besuchen die Bibliothek regelmäßig. Dort lernen die Kinder, wie man sich in den Regalen zurechtfindet und wie man im Lexikon etwas nachschlägt. Eine Bibliothek ist also viel mehr als ein Raum voller Bücher. Sie ist ein Ort zum Entdecken, Lernen und Träumen. Und das Beste daran: Für Kinder ist der Ausweis in vielen Städten kostenlos. Wer also neugierig ist, sollte unbedingt einmal vorbeischauen und sich ein spannendes Buch aussuchen."
+    }
+  }
+]

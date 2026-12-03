@@ -1,0 +1,15 @@
+[
+  {
+    "id": "oma-besuch",
+    "title": "Bei Oma",
+    "topic": "familie",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Mia geht zu Oma. Oma backt Kuchen. Mia hilft beim Rühren. Der Kuchen duftet gut.",
+      "mittel": "Mia geht zu Oma. Oma backt einen Kuchen. Mia hilft beim Rühren. Sie gibt Eier und Mehl dazu. Dann kommt der Kuchen in den Ofen. Bald duftet es gut. Mia und Oma decken den Tisch.",
+      "lang": "Mia geht zu Oma. Oma backt einen Kuchen. Mia hilft beim Rühren. Sie gibt Eier und Mehl dazu. Dann kommt der Kuchen in den Ofen. Bald duftet es gut. Mia und Oma decken den Tisch. Opa kommt aus dem Garten. Er bringt bunte Blumen mit. Alle drei essen ein großes Stück. Der Kuchen ist noch warm. Mia lacht und sagt: „Morgen backen wir wieder!“"
+    }
+  }
+]

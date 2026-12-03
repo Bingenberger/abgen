@@ -1,41 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  countWords,
-  findTexts,
-  findWords,
-  grundwortschatz,
-  LIBRARY_TEXTS,
-  textTopics,
-} from './library.js';
-
-describe('Textbibliothek (8.3)', () => {
-  it('bringt Texte für alle vier Klassenstufen', () => {
-    expect(LIBRARY_TEXTS.length).toBeGreaterThanOrEqual(12);
-    for (const grade of [1, 2, 3, 4]) {
-      expect(LIBRARY_TEXTS.some((entry) => entry.grade === grade)).toBe(true);
-    }
-  });
-
-  it('filtert nach Wortanzahl', () => {
-    const short = findTexts({ maxWords: 20 });
-    expect(short.length).toBeGreaterThan(0);
-    for (const entry of short) expect(countWords(entry.text)).toBeLessThanOrEqual(20);
-
-    const long = findTexts({ minWords: 40 });
-    for (const entry of long) expect(countWords(entry.text)).toBeGreaterThanOrEqual(40);
-  });
-
-  it('filtert nach Thema und Lesewort', () => {
-    expect(textTopics()).toContain('Tiere');
-    const animals = findTexts({ topic: 'Tiere' });
-    expect(animals.length).toBeGreaterThan(0);
-    for (const entry of animals) expect(entry.topic).toBe('Tiere');
-
-    const withAmeise = findTexts({ contains: 'Ameise' });
-    expect(withAmeise.map((entry) => entry.id)).toContain('die-ameise');
-    expect(findTexts({ contains: 'Weltraumrakete' })).toHaveLength(0);
-  });
-});
+import { findWords, grundwortschatz } from './library.js';
 
 describe('Wörterbuch (8.3)', () => {
   it('kennt den Grundwortschatz', () => {

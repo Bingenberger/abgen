@@ -1,14 +1,14 @@
 import { readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { findTexts, findWords, textTopics } from '@abgen/text';
+import { findTexts, textTopics } from '@abgen/text';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { currentUser } from './auth.js';
 import type { Storage } from '../repositories/index.js';
 
 /**
- * Inhalte (Phase 8.3): Lesetexte mit Filtern, Wörterbuch aus dem
- * Grundwortschatz und die Bildbibliothek. Alles liegt in der Instanz – es
+ * Inhalte (Phase 8.3): Lesetexte mit Filtern und die Bildbibliothek. Wörter liefert
+ * seit Dezember 2026 die Wortlisten-Werkstatt (`routes/wordlists.ts`). Alles liegt in der Instanz – es
  * werden keine fremden Dienste angefragt (Rahmenbedingung 5).
  */
 
@@ -49,15 +49,6 @@ const textQuerySchema = z.object({
   contains: z.string().optional(),
 });
 
-const wordQuerySchema = z.object({
-  startsWith: z.string().optional(),
-  contains: z.string().optional(),
-  endsWith: z.string().optional(),
-  syllables: z.coerce.number().int().min(1).max(8).optional(),
-  maxLength: z.coerce.number().int().min(1).max(40).optional(),
-  limit: z.coerce.number().int().min(1).max(500).default(100),
-});
-
 export interface LibraryRoutesOptions {
   storage: Storage;
 }
@@ -73,15 +64,6 @@ export const libraryRoutes =
       const query = textQuerySchema.safeParse(request.query);
       if (!query.success) return reply.status(400).send({ error: 'Ungültiger Filter' });
       return { texts: findTexts(query.data), topics: textTopics() };
-    });
-
-    app.get('/api/library/words', async (request, reply) => {
-      const user = await currentUser(request, storage);
-      if (!user) return reply.status(401).send({ error: 'Nicht angemeldet' });
-      const query = wordQuerySchema.safeParse(request.query);
-      if (!query.success) return reply.status(400).send({ error: 'Ungültiger Filter' });
-      const found = findWords(query.data);
-      return { words: found, total: found.length };
     });
 
     app.get('/api/library/images', async (request, reply) => {

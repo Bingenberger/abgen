@@ -25,6 +25,7 @@ import {
   UploadSimpleIcon,
   DeviceMobileIcon,
   BooksIcon,
+  ListMagnifyingGlassIcon,
 } from '@phosphor-icons/react';
 import type { WorksheetDocument } from '@abgen/model';
 import type { ImageSource } from '../api/assets.js';
@@ -63,6 +64,7 @@ export type PaletteAction =
   | { kind: 'catalog'; type: CatalogToolType }
   | { kind: 'image'; tab: 'upload' | ImageSource }
   | { kind: 'library' }
+  | { kind: 'wordlists' }
   | { kind: 'template' }
   | { kind: 'recentImage'; assetId: string };
 
@@ -256,6 +258,16 @@ const EXTRA: Record<InsertThemeId, PaletteEntry[]> = {
 };
 
 const FERTIGES: PaletteEntry[] = [
+  {
+    key: 'wordlists',
+    theme: 'ueben',
+    label: 'Wortlisten',
+    hint: 'Grundwortschatz filtern, Bilder holen, Übungen erstellen',
+    icon: <ListMagnifyingGlassIcon />,
+    action: { kind: 'wordlists' },
+    section: 'Fertige Bausteine',
+    commandId: 'insert.wordlists',
+  },
   {
     key: 'library',
     theme: 'ueben',

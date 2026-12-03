@@ -60,6 +60,7 @@ export interface CommandContext {
   openSyllables?: () => void;
   /** Phase 8.3: Bibliothek mit Texten, Wörtern und Bildern. */
   openLibrary?: () => void;
+  openWordLists?: () => void;
 }
 
 export interface Command {
@@ -119,8 +120,7 @@ export const COMMANDS: Command[] = [
     label: 'Handgezeichneter Stil ein / aus',
     group: 'datei',
     enabled: always,
-    run: () =>
-      setPageSetup({ handDrawn: !useEditorStore.getState().document.setup.handDrawn }),
+    run: () => setPageSetup({ handDrawn: !useEditorStore.getState().document.setup.handDrawn }),
   },
   {
     id: 'file.frame',
@@ -143,6 +143,13 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openPrintView,
     run: (context) => context.openPrintView?.(),
+  },
+  {
+    id: 'insert.wordlists',
+    label: 'Wortlisten …',
+    group: 'einfuegen',
+    enabled: (context) => !!context.openWordLists,
+    run: (context) => context.openWordLists?.(),
   },
   {
     id: 'insert.library',

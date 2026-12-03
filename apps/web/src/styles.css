@@ -1938,3 +1938,136 @@ button.link {
 .upload-phone {
   padding: 1rem 1rem 0;
 }
+
+/* Wortlisten-Werkstatt (Dezember 2026) */
+.wordlist-dialog {
+  max-width: 68rem;
+}
+
+.wordlist-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.wordlist-top,
+.wordlist-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem 0;
+}
+
+.wordlist-create {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.wordlist-source {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.wordlist-problem {
+  padding: 0 1rem;
+  color: var(--danger, #b42318);
+}
+
+.wordlist-body {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) 1fr;
+  gap: 1rem;
+  min-height: 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+}
+
+.wordlist-filters {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.wordlist-range {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.wordlist-range > span:first-child {
+  grid-column: 1 / -1;
+}
+
+.wordlist-tags summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.wordlist-tags .checkbox {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.wordlist-count {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.wordlist-results ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.15rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wordlist-results label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.wordlist-footer {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.wordlist-selected,
+.wordlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.wordlist-chip {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+/* Erst auf dem Telefon untereinander: Auf dem Tablet sollen die Treffer neben den Filtern stehen. */
+@media (max-width: 640px) {
+  .wordlist-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wordlist-actions input {
+  min-height: var(--touch-target);
+  padding: 0 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}

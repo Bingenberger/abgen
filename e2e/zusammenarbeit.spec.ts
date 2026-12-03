@@ -35,22 +35,6 @@ test.describe('8.3 Bibliothek', () => {
     await expect(page.locator('.item-text')).toContainText('Ameise');
   });
 
-  test('sucht Wörter nach Buchstaben und Silben', async ({ page }) => {
-    await openMenu(page, 'Einfügen', 'Bibliothek …');
-    const dialog = page.getByRole('dialog', { name: 'Bibliothek' });
-    await dialog.getByRole('tab', { name: 'Wörter' }).click();
-
-    await dialog.getByLabel('Beginnt mit').fill('Sch');
-    await dialog.getByLabel('Silbenzahl').selectOption('2');
-    await expect(dialog.locator('.library-words button').first()).toBeVisible();
-
-    await dialog.locator('.library-words button').first().click();
-    // Erst nach dem Anklicken lesen: Die Liste lädt beim Filtern neu.
-    const picked = await dialog.locator('.library-words button[aria-pressed="true"]').innerText();
-    await dialog.getByRole('button', { name: /Wörter einsetzen/ }).click();
-    await expect(page.locator('.item-text')).toContainText(picked);
-  });
-
   test('setzt ein Bild der Bibliothek ein', async ({ page }) => {
     await openMenu(page, 'Einfügen', 'Bibliothek …');
     const dialog = page.getByRole('dialog', { name: 'Bibliothek' });

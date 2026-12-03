@@ -664,16 +664,6 @@ describe('8.3/8.4 Inhalte und Schulbibliothek', () => {
     expect(body.texts.length).toBeGreaterThan(0);
     for (const entry of body.texts) expect(entry.topic).toBe('Tiere');
     expect(body.topics).toContain('Schule');
-
-    const words = await app.inject({
-      headers: { 'X-Abgen-Request': '1' },
-      method: 'GET',
-      url: '/api/library/words?startsWith=Sch&limit=10',
-      ...auth(),
-    });
-    const list = (words.json() as { words: string[] }).words;
-    expect(list.length).toBeGreaterThan(0);
-    for (const word of list) expect(word.toLowerCase().startsWith('sch')).toBe(true);
   });
 
   it('nennt die Bilder der Bibliothek mit Stilvarianten', async () => {

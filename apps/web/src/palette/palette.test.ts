@@ -73,6 +73,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Operatorfeld',
       'Rechenrad',
       'Mal-Tabelle mit Summen',
+      'Entdeckerpäckchen',
     ]);
     expect(labels('Zahlen & Mengen')).toEqual([
       'Zehnerfeld',
@@ -81,16 +82,23 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Hundertertafel',
       'Zahlenstrahl',
       'Rechenstrich',
+      'Rechenrahmen',
       'Stellenwerttafel',
       'Mehrsystemblöcke',
     ]);
-    expect(labels('Größen & Geometrie')).toEqual(['Uhr', 'Rechengeld', 'Geobrett']);
+    expect(labels('Größen & Geometrie')).toEqual([
+      'Uhr',
+      'Rechengeld',
+      'Geobrett',
+      'Kästchenmuster',
+    ]);
     expect(labels('Sprache & Rätsel')).toEqual([
       'Wortsuche',
       'Schüttelwort',
       'Kreuzworträtsel',
       'Silbenrätsel',
       'Anlauttabelle',
+      'Lesemalblatt',
     ]);
     expect(labels('Lösen & Prüfen')).toEqual([
       'Richtig/Falsch',

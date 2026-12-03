@@ -98,7 +98,7 @@ export const TOOLS: readonly Tool[] = [
   {
     type: 'linedText',
     label: 'Lineatur',
-    hint: 'Schreiblineatur Klasse 1–4',
+    hint: 'Schreiblineatur Klasse 1–4, auch mit Schwungübung',
     icon: <TextAlignLeftIcon />,
   },
   {
@@ -305,6 +305,7 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'operatorWheel',
       'calcWheel',
       'multiplicationGrid',
+      'discoveryPacket',
     ],
   ],
   [
@@ -317,15 +318,16 @@ const TOPICS: readonly [string, string, readonly TopicItem[]][] = [
       'hundredChart',
       'numberLine',
       'calcLine',
+      'abacus',
       'placeValueTable',
       'baseTenBlocks',
     ],
   ],
-  ['groessen', 'Größen & Geometrie', ['clock', 'money', 'geoboard']],
+  ['groessen', 'Größen & Geometrie', ['clock', 'money', 'geoboard', 'gridPattern']],
   [
     'sprache',
     'Sprache & Rätsel',
-    ['wordSearch', 'letterCloud', 'crossword', 'syllablePuzzle', 'phonicsTable'],
+    ['wordSearch', 'letterCloud', 'crossword', 'syllablePuzzle', 'phonicsTable', 'readColor'],
   ],
   [
     'pruefen',

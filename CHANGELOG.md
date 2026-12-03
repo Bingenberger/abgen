@@ -5,6 +5,25 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Lernbausteine
+
+- **Rechenrahmen** (Üben → Zahlen & Mengen): Zwanziger- oder Hunderterrahmen, je Stange fünf rote
+  und fünf weiße Kugeln. „Zahl ablesen“ zeigt geschobene Kugeln, „Kugeln einzeichnen“ gibt die
+  Zahl vor; das Lösungsblatt malt die Kugeln aus. So viele Rahmen, wie ins Feld passen.
+- **Entdeckerpäckchen** (Üben → Rechenmuster): fünf Plus- oder Minusaufgaben mit einer Regel,
+  darunter „Was fällt dir auf?“ mit 0–3 Schreiblinien. Auf Wunsch passt eine Aufgabe nicht ins
+  Muster; das Lösungsblatt kreist sie ein und schreibt die Regel als Satz auf die Linien.
+- **Kästchenmuster** (Üben → Größen & Geometrie): auf Karo zu 5 mm eine Figur an einer
+  senkrechten oder waagerechten Spiegelachse ergänzen oder ein Bandornament fortsetzen,
+  leicht/mittel/schwer. Das Karo bleibt auch im handgezeichneten Stil gerade.
+- **Schwungübungen auf der Lineatur:** Girlande, Arkade, Welle, Zacken, Schleife oder Burg je
+  Zeile. Der Anfang ist schwarz vorgegeben, der Rest grau gestrichelt zum Nachspuren – oder
+  leer zum Fortsetzen.
+- **Lesemalblatt** (Üben → Sprache & Rätsel): „Male den Fisch blau an.“ – 1–8 Sätze und bis zu
+  vier Bilder ohne Satz; im Lösungsblatt sind die Bilder ausgemalt.
+- **Selbstkontrolle:** Entdeckerpäckchen liefern nur die Ergebnisse; Kästchenmuster und
+  Lesemalblatt liefern keine Antworten.
+
 ### Rechenstrich
 
 - **Neue Aufgabe „Rechenstrich“** (Üben → Zahlen & Mengen): mehrere Rechenstriche

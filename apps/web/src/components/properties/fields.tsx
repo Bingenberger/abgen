@@ -404,6 +404,32 @@ export function LineatureProperties({ items }: { items: LinedTextItem[] }) {
           }
         />
       ) : null}
+      <Select
+        label="Schwungübung"
+        value={common(items.map((item) => item.swing ?? null))}
+        allowEmpty
+        emptyLabel="ohne"
+        options={[
+          { value: 'garland', label: 'Girlande' },
+          { value: 'arcade', label: 'Arkade' },
+          { value: 'wave', label: 'Welle' },
+          { value: 'zigzag', label: 'Zacken' },
+          { value: 'loop', label: 'Schleife' },
+          { value: 'castle', label: 'Burg' },
+        ]}
+        onChange={(value) => set('swing', (value ?? undefined) as LinedTextItem['swing'])}
+      />
+      {items.some((item) => item.swing) ? (
+        <Select
+          label="Vorgabe"
+          value={common(items.map((item) => item.swingMode ?? 'trace'))}
+          options={[
+            { value: 'trace', label: 'nachspuren' },
+            { value: 'continue', label: 'fortsetzen' },
+          ]}
+          onChange={(value) => set('swingMode', value === 'continue' ? 'continue' : undefined)}
+        />
+      ) : null}
       {fourLines && items.some((item) => item.writingHouse) ? (
         <Select
           label="Haus-Farbe"

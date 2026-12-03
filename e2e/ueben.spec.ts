@@ -54,9 +54,9 @@ test.describe('Übungen im Federmäppchen', () => {
     await expect(tray.getByRole('button', { name: 'Aufgabe', exact: true })).toHaveCount(0);
     await topics.getByRole('tab', { name: 'Rechenmuster' }).click();
     const panel = tray.getByRole('tabpanel', { name: 'Rechenmuster' });
-    await expect(panel.locator('.palette-tile')).toHaveCount(10);
+    await expect(panel.locator('.palette-tile')).toHaveCount(11);
     // Jede Übung zeigt eine echte Vorschau statt eines Symbols.
-    await expect(panel.locator('.palette-tile .exercise-preview .ab-field')).toHaveCount(10);
+    await expect(panel.locator('.palette-tile .exercise-preview .ab-field')).toHaveCount(11);
     await panel.getByRole('button', { name: 'Zahlenmauer', exact: true }).click();
     await expect(page.locator('.item-task')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Aufgabenart ändern' })).toContainText(
@@ -114,6 +114,10 @@ const KINDS = [
   'phonicsTable',
   'wordProblem',
   'calcLine',
+  'abacus',
+  'discoveryPacket',
+  'gridPattern',
+  'readColor',
 ];
 
 test.describe('Übungen bleiben im Feld', () => {

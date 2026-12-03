@@ -65,6 +65,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'operatorWheel',
       'calcWheel',
       'multiplicationGrid',
+      'discoveryPacket',
     ],
   },
   {
@@ -76,11 +77,12 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'hundredChart',
       'numberLine',
       'calcLine',
+      'abacus',
       'placeValueTable',
       'baseTenBlocks',
     ],
   },
-  { label: 'Alltag & Geometrie', kinds: ['clock', 'money', 'geoboard'] },
+  { label: 'Alltag & Geometrie', kinds: ['clock', 'money', 'geoboard', 'gridPattern'] },
   {
     label: 'Sprache & Wissen',
     kinds: [
@@ -90,6 +92,7 @@ export const TASK_CATEGORIES: { label: string; kinds: TaskKind[] }[] = [
       'crossword',
       'syllablePuzzle',
       'phonicsTable',
+      'readColor',
     ],
   },
 ];

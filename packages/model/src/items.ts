@@ -151,6 +151,10 @@ export const linedTextItemSchema = z.object({
   rowGap: z.number().min(0).max(30).optional(),
   /** Gefülltes Rechteck hinter dem ganzen Block; die Zeilen rücken 3 mm ein. */
   backdrop: colorSchema.optional(),
+  /** Schwungübung (Dezember 2026): Muster je Zeile, Anfang schwarz vorgegeben. */
+  swing: z.enum(['garland', 'arcade', 'wave', 'zigzag', 'loop', 'castle']).optional(),
+  /** Nachspuren (Rest grau gestrichelt, Vorgabe) oder Fortsetzen (nur der Anfang). */
+  swingMode: z.enum(['trace', 'continue']).optional(),
   // Seit Schemaversion 2 trägt die Lineatur keinen Text; Text darauf ist ein Textfeld.
 });
 export type LinedTextItem = z.infer<typeof linedTextItemSchema>;

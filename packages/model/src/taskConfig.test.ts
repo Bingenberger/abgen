@@ -25,4 +25,35 @@ describe('Konfiguration einer Aufgabe beim Laden', () => {
     };
     expect(taskConfigSchema.parse(config)).toEqual(config);
   });
+
+  it('Rechenrahmen behält Größe', () => {
+    const config = { range: { min: 0, max: 100 }, taskType: 'draw', size: 100 };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
+
+  it('Entdeckerpäckchen behält Rechenart, Musterbruch und Schreiblinien', () => {
+    const config = {
+      range: { min: 0, max: 20 },
+      taskType: 'fill',
+      operation: 'sub',
+      breakPattern: true,
+      writingLines: 3,
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
+
+  it('Kästchenmuster behält Achse und Schwierigkeit', () => {
+    const config = {
+      range: { min: 0, max: 0 },
+      taskType: 'mirror',
+      axis: 'horizontal',
+      difficulty: 'hard',
+    };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
+
+  it('Lesemalblatt behält Satz- und Bilderzahl', () => {
+    const config = { range: { min: 0, max: 0 }, taskType: 'color', sentences: 6, distractors: 1 };
+    expect(taskConfigSchema.parse(config)).toEqual(config);
+  });
 });

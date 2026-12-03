@@ -1,6 +1,7 @@
 import type { LinedTextItem, Mm } from '@abgen/model';
 import { lineatureGeometry, type LineatureRow } from '@abgen/model';
 import { lineWeight, resolveColor, type RenderContext } from '../context.js';
+import { swingParts } from './swing.js';
 
 // Die Geometrie liegt seit Schemaversion 2 im Modell (die Migration braucht sie).
 export {
@@ -140,6 +141,46 @@ export function LinedTextContent({
             ) : null}
             {geometry.lines === 'baseline' ? horizontal(row.baseline, strong) : null}
 
+            {item.swing
+              ? (() => {
+                  // Neben einem Schreiblernhaus beginnt bzw. endet das Muster danach.
+                  const house = four && item.writingHouse ? item.writingHouse : null;
+                  const x0 = left + 2 + (house === 'left' || house === 'both' ? houseWidth + 1 : 0);
+                  const x1 =
+                    right - 2 - (house === 'right' || house === 'both' ? houseWidth + 1 : 0);
+                  const { model, rest } = swingParts(item.swing, {
+                    x0,
+                    x1,
+                    ascender: row.ascender,
+                    xHeight: row.xHeight,
+                    baseline: row.baseline,
+                  });
+                  return (
+                    <>
+                      <path
+                        className="ab-swing-model"
+                        d={model}
+                        fill="none"
+                        stroke={ink}
+                        strokeWidth={0.45}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      {item.swingMode !== 'continue' && rest ? (
+                        <path
+                          className="ab-swing-trace"
+                          d={rest}
+                          fill="none"
+                          stroke={resolveColor('#9a9a9a', setup)}
+                          strokeWidth={0.4}
+                          strokeDasharray="0.9 0.9"
+                          strokeLinecap="round"
+                        />
+                      ) : null}
+                    </>
+                  );
+                })()
+              : null}
             {four && item.writingHouse ? (
               <WritingHouse
                 row={row}

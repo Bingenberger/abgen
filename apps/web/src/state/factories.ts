@@ -73,6 +73,10 @@ export const TASK_KINDS: { kind: TaskKind; label: string }[] = [
   { kind: 'hundredChart', label: 'Hundertertafel' },
   { kind: 'numberLine', label: 'Zahlenstrahl' },
   { kind: 'calcLine', label: 'Rechenstrich' },
+  { kind: 'abacus', label: 'Rechenrahmen' },
+  { kind: 'discoveryPacket', label: 'Entdeckerpäckchen' },
+  { kind: 'gridPattern', label: 'Kästchenmuster' },
+  { kind: 'readColor', label: 'Lesemalblatt' },
   { kind: 'clock', label: 'Uhr' },
   { kind: 'writtenMethod', label: 'Schriftliches Rechnen' },
   { kind: 'partialWrittenMethod', label: 'Halbschriftliches Rechnen' },
@@ -152,6 +156,25 @@ export function defaultTaskConfig(kind: TaskKind): TaskConfig {
         arcs: 'given',
         second: 'tensUnits',
         crossing: { tens: 'with' },
+      };
+    case 'abacus':
+      return { range: { min: 1, max: 20 }, taskType: 'read', size: 20 };
+    case 'readColor':
+      return { range: { min: 0, max: 0 }, taskType: 'color', sentences: 4, distractors: 2 };
+    case 'gridPattern':
+      return {
+        range: { min: 0, max: 0 },
+        taskType: 'mirror',
+        axis: 'vertical',
+        difficulty: 'medium',
+      };
+    case 'discoveryPacket':
+      return {
+        range: { min: 0, max: 20 },
+        taskType: 'fill',
+        operation: 'add',
+        breakPattern: false,
+        writingLines: 2,
       };
     case 'clock':
       return {
@@ -259,6 +282,14 @@ export function defaultTaskSize(kind: TaskKind): { width: number; height: number
       return { width: 170, height: 30 };
     case 'calcLine':
       return { width: 170, height: 66 };
+    case 'abacus':
+      return { width: 140, height: 56 };
+    case 'discoveryPacket':
+      return { width: 170, height: 66 };
+    case 'gridPattern':
+      return { width: 170, height: 80 };
+    case 'readColor':
+      return { width: 170, height: 100 };
     case 'clock':
       return { width: 45, height: 55 };
     case 'numberTriangle':

@@ -643,3 +643,22 @@ Entwurf: `docs/superpowers/specs/2026-12-02-rechenstrich-design.md`.
   „Ergänzen“ werden schrittweise (Einerform: Zehnerstopp) gelöst.
 - `strategy` wird immer gespeichert: ohne sie passt die Konfiguration im Schema zuerst auf
   die Rechenpäckchen und verlöre `arcs` und `second`.
+
+### E-Lernbausteine – Rechenrahmen, Entdeckerpäckchen, Kästchenmuster, Schwungübungen, Lesemalblatt (Dezember 2026)
+
+Entwurf: `docs/superpowers/specs/2026-12-03-lernbausteine-design.md`. Rückfragen hat die
+Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vorschläge.
+
+- Rechenrahmen: Zahlen stangenweise (37 = drei volle Stangen und 7); kleine Lücke nach der
+  fünften Kugel. „Einzeichnen“ zeigt Umrisse links bündig – auf Papier lässt sich nichts schieben,
+  die Kinder malen an.
+- Entdeckerpäckchen: Regel aus Schritten −1/0/+1 (bis 100 auch ±10) für beide Zahlen; der
+  Musterbruch ändert nur die zweite Zahl einer der Aufgaben 3–5. Die Regel steht im
+  Lösungsblatt als Satz.
+- Kästchenmuster statt Linien: Ein Geobrett mit Linien gibt es schon; Kästchen ausmalen geht
+  auch für Klasse 1. Figur zusammenhängend, ein Kästchen Abstand zum Rand.
+- Schwungübungen als Eigenschaft der Lineatur, nicht als eigene Aufgabe: Höhe, Klassenstufe und
+  Schreiblernhaus gelten mit. Zwei Wiederholungen sind Vorlage.
+- Lesemalblatt mit den vorhandenen Lautbildern (kein externer Bilderdienst). Bis sechs Sätze
+  verschiedene Farben. Zählen in Mengen („Male zwei …“) bleibt für später.
+- Neue Aufgabenarten ohne Zahlen blenden Zahlenraum und „Null erlaubt“ aus.

@@ -59,6 +59,11 @@ export const TASK_KINDS = [
   'phonicsTable',
   // Rechenstrich (Dezember 2026)
   'calcLine',
+  // Lernbausteine (Dezember 2026)
+  'abacus',
+  'discoveryPacket',
+  'gridPattern',
+  'readColor',
 ] as const;
 
 export const taskKindSchema = z.enum(TASK_KINDS, { error: 'Unbekannte Aufgabenart' });

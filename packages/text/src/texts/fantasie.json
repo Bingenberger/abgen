@@ -1,0 +1,153 @@
+[
+  {
+    "id": "der-kleine-drache",
+    "title": "Der kleine Drache",
+    "topic": "fantasie",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Fumo ist ein kleiner Drache. Er ist grün und hat rote Flügel. Fumo kann noch nicht fliegen. Das macht ihn traurig.",
+      "mittel": "Fumo ist ein kleiner Drache. Er ist grün und hat rote Flügel. Fumo kann noch nicht fliegen. Das macht ihn traurig.\n\nJeden Tag übt Fumo auf dem hohen Hügel. Er läuft schnell und schlägt mit den Flügeln. Doch er fällt immer ins weiche Gras.",
+      "lang": "Fumo ist ein kleiner Drache. Er ist grün und hat rote Flügel. Fumo kann noch nicht fliegen. Das macht ihn traurig.\n\nJeden Tag übt Fumo auf dem hohen Hügel. Er läuft schnell und schlägt mit den Flügeln. Doch er fällt immer ins weiche Gras.\n\nEines Tages weht ein starker Wind. Fumo breitet die Flügel aus. Plötzlich hebt er ab! Er fliegt über den Wald und den blauen See. Unten winken die Tiere. Fumo lacht. Er ist so stolz und glücklich."
+    }
+  },
+  {
+    "id": "raetsel-gespenst",
+    "title": "Wer bin ich?",
+    "topic": "fantasie",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich bin weiß und durchsichtig. Ich wohne in einer alten Burg. Am Tag schlafe ich. In der Nacht schwebe ich herum und rufe: Huhu! Wer bin ich?"
+    },
+    "solution": "das Gespenst"
+  },
+  {
+    "id": "mondreise-gedicht",
+    "title": "Die Reise zum Mond",
+    "topic": "fantasie",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Ich bau mir eine Rakete,\naus Kisten und aus Pappe.\nIch fliege bis zum Mond hinauf\nmit meiner roten Kappe.\nDort winkt mir ein Sternchen zu,\ndann flieg ich heim in aller Ruh."
+    }
+  },
+  {
+    "id": "der-zauberstift",
+    "title": "Der Zauberstift",
+    "topic": "fantasie",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Auf dem Dachboden fand Lio einen alten, goldenen Stift. Er malte damit eine Katze auf ein Blatt. Plötzlich sprang die Katze aus dem Papier! „Miau“, sagte sie und rieb sich an seinem Bein. Lio staunte. „Das ist ja ein Zauberstift!“, rief er.",
+      "mittel": "Auf dem Dachboden fand Lio einen alten, goldenen Stift. Er malte damit eine Katze auf ein Blatt. Plötzlich sprang die Katze aus dem Papier! „Miau“, sagte sie und rieb sich an seinem Bein. Lio staunte. „Das ist ja ein Zauberstift!“, rief er.\n\nLio malte einen Ball, und der Ball hüpfte durch das Zimmer. Dann malte er einen Teller voller Kekse. Die Kekse schmeckten nach Schokolade und Zimt.",
+      "lang": "Auf dem Dachboden fand Lio einen alten, goldenen Stift. Er malte damit eine Katze auf ein Blatt. Plötzlich sprang die Katze aus dem Papier! „Miau“, sagte sie und rieb sich an seinem Bein. Lio staunte. „Das ist ja ein Zauberstift!“, rief er.\n\nLio malte einen Ball, und der Ball hüpfte durch das Zimmer. Dann malte er einen Teller voller Kekse. Die Kekse schmeckten nach Schokolade und Zimt.\n\nAm Abend wollte Lio einen riesigen Elefanten malen. Doch dann überlegte er. „Der passt doch gar nicht in mein Zimmer“, murmelte er. Stattdessen malte er ein kleines Bett für die Katze. Die Katze rollte sich darin zusammen und schnurrte. Den Zauberstift legte Lio sicher in seine Schatzkiste. Morgen wollte er seiner Freundin Jule davon erzählen."
+    }
+  },
+  {
+    "id": "brief-an-die-zahnfee",
+    "title": "Brief an die Zahnfee",
+    "topic": "fantasie",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["satzarten"],
+    "variants": {
+      "kurz": "Liebe Zahnfee,\n\nheute ist mein erster Zahn ausgefallen! Ich habe ihn unter mein Kopfkissen gelegt. Kommst du heute Nacht zu mir? Ich lasse das Fenster ein bisschen offen.\n\nDeine Amelie",
+      "mittel": "Liebe Zahnfee,\n\nheute ist mein erster Zahn ausgefallen! Ich habe ihn unter mein Kopfkissen gelegt. Kommst du heute Nacht zu mir? Ich lasse das Fenster ein bisschen offen.\n\nIch habe so viele Fragen an dich. Wie siehst du aus? Bist du so klein wie eine Biene? Was machst du mit all den Zähnen? Baust du daraus vielleicht ein Schloss?\n\nDeine Amelie",
+      "lang": "Liebe Zahnfee,\n\nheute ist mein erster Zahn ausgefallen! Ich habe ihn unter mein Kopfkissen gelegt. Kommst du heute Nacht zu mir? Ich lasse das Fenster ein bisschen offen.\n\nIch habe so viele Fragen an dich. Wie siehst du aus? Bist du so klein wie eine Biene? Was machst du mit all den Zähnen? Baust du daraus vielleicht ein Schloss?\n\nIch habe dir ein kleines Glas Saft und einen Keks auf die Fensterbank gestellt. Du hast bestimmt Hunger von deiner langen Reise. Bitte weck meinen Bruder nicht auf, er schläft ganz unten im Bett! Ich versuche, wach zu bleiben, damit ich dich sehe. Aber wenn ich doch einschlafe, ist das auch nicht schlimm.\n\nDeine Amelie"
+    }
+  },
+  {
+    "id": "schatzkarte-basteln",
+    "title": "Eine Schatzkarte basteln",
+    "topic": "fantasie",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Für eine alte Schatzkarte brauchst du ein weißes Blatt Papier, einen Becher mit kaltem Tee, einen Pinsel und Buntstifte. Zerknülle das Papier zuerst ganz fest. Falte es dann wieder auseinander.",
+      "mittel": "Für eine alte Schatzkarte brauchst du ein weißes Blatt Papier, einen Becher mit kaltem Tee, einen Pinsel und Buntstifte. Zerknülle das Papier zuerst ganz fest. Falte es dann wieder auseinander.\n\nTauche den Pinsel in den Tee und streiche das ganze Blatt damit an. Lass das Papier gut trocknen. Jetzt sieht es braun und alt aus.",
+      "lang": "Für eine alte Schatzkarte brauchst du ein weißes Blatt Papier, einen Becher mit kaltem Tee, einen Pinsel und Buntstifte. Zerknülle das Papier zuerst ganz fest. Falte es dann wieder auseinander.\n\nTauche den Pinsel in den Tee und streiche das ganze Blatt damit an. Lass das Papier gut trocknen. Jetzt sieht es braun und alt aus.\n\nMale nun eine Insel auf die Karte. Zeichne Palmen, Berge, einen Fluss und eine Höhle ein. Male gestrichelte Linien als Weg. Markiere das Versteck des Schatzes mit einem großen roten Kreuz. Reiße die Ränder ein bisschen ein. Rolle die Karte zusammen und binde eine Schnur darum. Nun kann die Schatzsuche beginnen."
+    }
+  },
+  {
+    "id": "der-roboter-im-keller",
+    "title": "Der Roboter im Keller",
+    "topic": "fantasie",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Als Mira mit ihrem Opa den Keller aufräumte, entdeckte sie unter einer staubigen Decke einen kleinen Roboter. Er hatte runde Augen aus Glas und eine Antenne auf dem Kopf. „Den habe ich vor vielen Jahren gebaut“, erzählte Opa. „Aber er hat nie richtig funktioniert.“ Mira wischte den Staub ab und drückte auf einen roten Knopf auf seinem Rücken. Nichts passierte.",
+      "mittel": "Als Mira mit ihrem Opa den Keller aufräumte, entdeckte sie unter einer staubigen Decke einen kleinen Roboter. Er hatte runde Augen aus Glas und eine Antenne auf dem Kopf. „Den habe ich vor vielen Jahren gebaut“, erzählte Opa. „Aber er hat nie richtig funktioniert.“ Mira wischte den Staub ab und drückte auf einen roten Knopf auf seinem Rücken. Nichts passierte.\n\nZusammen trugen sie den Roboter in Opas Werkstatt. Mira reichte Opa Schrauben und Kabel. Den ganzen Nachmittag bastelten sie. Opa erklärte ihr, wozu jedes Teil gut war. Schließlich setzten sie eine neue Batterie ein.",
+      "lang": "Als Mira mit ihrem Opa den Keller aufräumte, entdeckte sie unter einer staubigen Decke einen kleinen Roboter. Er hatte runde Augen aus Glas und eine Antenne auf dem Kopf. „Den habe ich vor vielen Jahren gebaut“, erzählte Opa. „Aber er hat nie richtig funktioniert.“ Mira wischte den Staub ab und drückte auf einen roten Knopf auf seinem Rücken. Nichts passierte.\n\nZusammen trugen sie den Roboter in Opas Werkstatt. Mira reichte Opa Schrauben und Kabel. Den ganzen Nachmittag bastelten sie. Opa erklärte ihr, wozu jedes Teil gut war. Schließlich setzten sie eine neue Batterie ein.\n\nDiesmal drückte Mira vorsichtig auf den Knopf. Die Augen des Roboters begannen zu leuchten. Er drehte den Kopf, piepste zweimal und sagte mit blecherner Stimme: „Guten Tag. Ich heiße Bolt. Was kann ich für euch tun?“ Mira und Opa schauten sich mit großen Augen an. „Das hat er früher nie gesagt!“, flüsterte Opa. Bolt rollte durch die Werkstatt und sortierte alle Schrauben nach ihrer Größe. Von da an half er Opa jeden Tag beim Basteln. Und wenn Mira zu Besuch kam, spielte er mit ihr Verstecken. Er gewann jedes Mal, denn er konnte um die Ecke sehen."
+    }
+  },
+  {
+    "id": "weltraum-tagebuch",
+    "title": "Tagebuch einer Weltraumreise",
+    "topic": "fantasie",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Tag 1\n\nHeute sind wir mit unserer Rakete gestartet. Beim Start hat alles gewackelt und gedröhnt. Ich habe mich ganz fest an meinen Sitz geklammert. Nach ein paar Minuten ist es plötzlich ganz still geworden. Wir sind schwerelos geworden. Mein Stift ist vor meiner Nase durch die Luft geschwebt. Durch das kleine Fenster habe ich die Erde gesehen. Sie hat blau und weiß geleuchtet.",
+      "mittel": "Tag 1\n\nHeute sind wir mit unserer Rakete gestartet. Beim Start hat alles gewackelt und gedröhnt. Ich habe mich ganz fest an meinen Sitz geklammert. Nach ein paar Minuten ist es plötzlich ganz still geworden. Wir sind schwerelos geworden. Mein Stift ist vor meiner Nase durch die Luft geschwebt. Durch das kleine Fenster habe ich die Erde gesehen. Sie hat blau und weiß geleuchtet.\n\nTag 3\n\nHeute haben wir zum ersten Mal im Weltraum gefrühstückt. Ein Tropfen Orangensaft ist als Kugel durch die Kabine geflogen. Ich habe ihn mit dem Mund gefangen. Unsere Kommandantin hat uns gezeigt, wie man im Schlafsack an der Wand schläft.",
+      "lang": "Tag 1\n\nHeute sind wir mit unserer Rakete gestartet. Beim Start hat alles gewackelt und gedröhnt. Ich habe mich ganz fest an meinen Sitz geklammert. Nach ein paar Minuten ist es plötzlich ganz still geworden. Wir sind schwerelos geworden. Mein Stift ist vor meiner Nase durch die Luft geschwebt. Durch das kleine Fenster habe ich die Erde gesehen. Sie hat blau und weiß geleuchtet.\n\nTag 3\n\nHeute haben wir zum ersten Mal im Weltraum gefrühstückt. Ein Tropfen Orangensaft ist als Kugel durch die Kabine geflogen. Ich habe ihn mit dem Mund gefangen. Unsere Kommandantin hat uns gezeigt, wie man im Schlafsack an der Wand schläft.\n\nTag 7\n\nHeute sind wir auf einem kleinen, fremden Planeten gelandet. Der Boden war lila und glitzerte. Wir haben unsere Raumanzüge angezogen und sind ausgestiegen. Jeder Schritt war wie ein riesiger Sprung. In einem Krater haben wir seltsame Steine gefunden, die von innen leuchten. Ich habe einen davon in meine Tasche gesteckt. Morgen fliegen wir zurück zur Erde. Ich habe schon jetzt ein bisschen Heimweh nach meinem Bett."
+    }
+  },
+  {
+    "id": "wenn-ich-zaubern-koennte",
+    "title": "Wenn ich zaubern könnte",
+    "topic": "fantasie",
+    "grade": 3,
+    "type": "gedicht",
+    "focus": ["adjektive"],
+    "variants": {
+      "kurz": "Wenn ich zaubern könnte, dann\nfinge ich ganz klein erst an:\nAus dem grauen, nassen Tag\nmach ich Sonne, wie ich’s mag.\n\nAus der Pfütze wird ein See,\naus dem Sand wird weicher Schnee,\nund mein alter, müder Hund\nwird ganz jung und kerngesund.\n\nDoch am schönsten wär es dann,\nwenn ich Lachen zaubern kann,\ndas in jedes Fenster scheint\nund die ganze Welt vereint."
+    }
+  },
+  {
+    "id": "die-stadt-unter-dem-meer",
+    "title": "Die Stadt unter dem Meer",
+    "topic": "fantasie",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "adjektive"],
+    "variants": {
+      "kurz": "Es war der letzte Ferientag am Meer, als Talia beim Schnorcheln eine glänzende, silberne Muschel entdeckte. Sie tauchte hinab und hob sie auf. Im selben Moment wurde das Wasser um sie herum hell und warm. Talia merkte erstaunt, dass sie unter Wasser atmen konnte. Ihre Taucherbrille brauchte sie plötzlich nicht mehr. Ein kleiner, türkisfarbener Fisch schwamm neben ihr und winkte mit seiner Flosse. „Folge mir“, blubberte er. „Ich zeige dir etwas, das noch kein Mensch gesehen hat.“",
+      "mittel": "Es war der letzte Ferientag am Meer, als Talia beim Schnorcheln eine glänzende, silberne Muschel entdeckte. Sie tauchte hinab und hob sie auf. Im selben Moment wurde das Wasser um sie herum hell und warm. Talia merkte erstaunt, dass sie unter Wasser atmen konnte. Ihre Taucherbrille brauchte sie plötzlich nicht mehr. Ein kleiner, türkisfarbener Fisch schwamm neben ihr und winkte mit seiner Flosse. „Folge mir“, blubberte er. „Ich zeige dir etwas, das noch kein Mensch gesehen hat.“\n\nDer Fisch führte sie zu einer gewaltigen Felswand. Dahinter lag eine Stadt, wie Talia noch nie eine gesehen hatte. Die Häuser bestanden aus rosa Korallen und glitzernden Perlmuttschalen. Auf den breiten Straßen schwammen Schildkröten mit kleinen Körben auf dem Rücken. Leuchtende Quallen hingen wie Laternen über den Plätzen. Die Bewohner der Stadt waren freundliche Wesen mit langen, grünen Haaren, die wie Seetang im Wasser schwebten.",
+      "lang": "Es war der letzte Ferientag am Meer, als Talia beim Schnorcheln eine glänzende, silberne Muschel entdeckte. Sie tauchte hinab und hob sie auf. Im selben Moment wurde das Wasser um sie herum hell und warm. Talia merkte erstaunt, dass sie unter Wasser atmen konnte. Ihre Taucherbrille brauchte sie plötzlich nicht mehr. Ein kleiner, türkisfarbener Fisch schwamm neben ihr und winkte mit seiner Flosse. „Folge mir“, blubberte er. „Ich zeige dir etwas, das noch kein Mensch gesehen hat.“\n\nDer Fisch führte sie zu einer gewaltigen Felswand. Dahinter lag eine Stadt, wie Talia noch nie eine gesehen hatte. Die Häuser bestanden aus rosa Korallen und glitzernden Perlmuttschalen. Auf den breiten Straßen schwammen Schildkröten mit kleinen Körben auf dem Rücken. Leuchtende Quallen hingen wie Laternen über den Plätzen. Die Bewohner der Stadt waren freundliche Wesen mit langen, grünen Haaren, die wie Seetang im Wasser schwebten.\n\nDie Bewohner zeigten Talia ihren prächtigen Palast und ihre Gärten aus bunten Seeanemonen. Doch dann wurden ihre Gesichter ernst. Sie führten Talia zu einem Feld, auf dem alte Plastiktüten, Flaschen und Netze lagen. „Das kommt von oben“, sagte die älteste Bewohnerin traurig. „Es wird jedes Jahr mehr.“ Talia schämte sich. Sie versprach, oben an Land davon zu erzählen. Da wurde das Wasser wieder kalt und dunkel. Prustend tauchte Talia auf. Ihr Vater winkte vom Strand. Hatte sie alles nur geträumt? In ihrer Hand lag noch immer die silberne Muschel. Am Nachmittag sammelte Talia mit ihrer Familie den Müll am Strand auf. Ein kleiner, türkisfarbener Fisch sprang dabei fröhlich aus den Wellen."
+    }
+  },
+  {
+    "id": "brief-aus-der-zukunft",
+    "title": "Ein Brief aus der Zukunft",
+    "topic": "fantasie",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Hallo, liebes Ich aus der vierten Klasse,\n\nich bin du, nur dreißig Jahre älter. Ich schreibe dir diesen Brief mit einer Zeitmaschine, die ich selbst gebaut habe. Du wirst es kaum glauben, aber du wirst Erfinderin werden! Du wirst in einer Werkstatt voller Kabel, Zahnräder und Bildschirme arbeiten. Und du wirst dort sehr glücklich sein. Erinnerst du dich an den Wecker, den du letzte Woche auseinandergeschraubt hast? Damit hat alles angefangen.\n\nAlles Liebe\n\ndein zukünftiges Ich, Frida",
+      "mittel": "Hallo, liebes Ich aus der vierten Klasse,\n\nich bin du, nur dreißig Jahre älter. Ich schreibe dir diesen Brief mit einer Zeitmaschine, die ich selbst gebaut habe. Du wirst es kaum glauben, aber du wirst Erfinderin werden! Du wirst in einer Werkstatt voller Kabel, Zahnräder und Bildschirme arbeiten. Und du wirst dort sehr glücklich sein. Erinnerst du dich an den Wecker, den du letzte Woche auseinandergeschraubt hast? Damit hat alles angefangen.\n\nIch möchte dir ein paar Dinge verraten. Nächstes Jahr wirst du auf eine neue Schule gehen. Am Anfang wirst du dort niemanden kennen. Aber dann wirst du Paul treffen. Er wird dein bester Freund werden, und ihr werdet zusammen euren ersten Roboter bauen. Er wird nicht funktionieren, und ihr werdet ihn „Klappergestell“ nennen. Gib trotzdem nicht auf. Paul wird dich immer zum Lachen bringen.\n\nAlles Liebe\n\ndein zukünftiges Ich, Frida",
+      "lang": "Hallo, liebes Ich aus der vierten Klasse,\n\nich bin du, nur dreißig Jahre älter. Ich schreibe dir diesen Brief mit einer Zeitmaschine, die ich selbst gebaut habe. Du wirst es kaum glauben, aber du wirst Erfinderin werden! Du wirst in einer Werkstatt voller Kabel, Zahnräder und Bildschirme arbeiten. Und du wirst dort sehr glücklich sein. Erinnerst du dich an den Wecker, den du letzte Woche auseinandergeschraubt hast? Damit hat alles angefangen.\n\nIch möchte dir ein paar Dinge verraten. Nächstes Jahr wirst du auf eine neue Schule gehen. Am Anfang wirst du dort niemanden kennen. Aber dann wirst du Paul treffen. Er wird dein bester Freund werden, und ihr werdet zusammen euren ersten Roboter bauen. Er wird nicht funktionieren, und ihr werdet ihn „Klappergestell“ nennen. Gib trotzdem nicht auf. Paul wird dich immer zum Lachen bringen.\n\nIn zehn Jahren wirst du einen Wettbewerb für junge Forscherinnen gewinnen. Deine Erfindung wird Wasser aus der Luft sammeln, damit Pflanzen auch in trockenen Gegenden wachsen können. Darauf wirst du sehr stolz sein. Es wird aber auch schwierige Zeiten geben. Manchmal werden deine Ideen nicht klappen, und du wirst traurig sein. Dann denk an diesen Brief. Jeder Fehler wird dich etwas Neues lehren. Und noch etwas: Hör auf Mama, wenn sie sagt, dass du deine Jacke anziehen sollst. Ich habe heute noch Schnupfen davon.\n\nAlles Liebe\n\ndein zukünftiges Ich, Frida"
+    }
+  },
+  {
+    "id": "die-zeitmaschine",
+    "title": "Die Zeitmaschine",
+    "topic": "fantasie",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["satzarten", "woertliche-rede"],
+    "variants": {
+      "kurz": "Konrad und seine Freundin Aylin saßen an einem regnerischen Nachmittag in der alten Gartenlaube. Vor ihnen stand ein seltsamer Kasten mit Hebeln, Knöpfen und einer großen Uhr. „Ist das wirklich eine Zeitmaschine?“, fragte Aylin misstrauisch. „Probieren wir es aus!“, antwortete Konrad. Er stellte die Uhr auf das Jahr 1500 und zog an dem größten Hebel. Es blitzte, es rauchte, und es zischte so laut, dass Aylin sich die Ohren zuhielt. Plötzlich war alles still.",
+      "mittel": "Konrad und seine Freundin Aylin saßen an einem regnerischen Nachmittag in der alten Gartenlaube. Vor ihnen stand ein seltsamer Kasten mit Hebeln, Knöpfen und einer großen Uhr. „Ist das wirklich eine Zeitmaschine?“, fragte Aylin misstrauisch. „Probieren wir es aus!“, antwortete Konrad. Er stellte die Uhr auf das Jahr 1500 und zog an dem größten Hebel. Es blitzte, es rauchte, und es zischte so laut, dass Aylin sich die Ohren zuhielt. Plötzlich war alles still.\n\nAls sich der Rauch verzogen hatte, standen die beiden auf einem Marktplatz. Es roch nach Pferden und frischem Brot. Menschen in langen Gewändern liefen an ihnen vorbei. Ein Mann führte ein Schwein an einer Leine. „Wo sind die Autos?“, flüsterte Aylin. „Es gibt noch keine!“, flüsterte Konrad zurück. Eine Marktfrau starrte auf ihre Turnschuhe. „Was tragt ihr da an den Füßen?“, fragte sie neugierig.",
+      "lang": "Konrad und seine Freundin Aylin saßen an einem regnerischen Nachmittag in der alten Gartenlaube. Vor ihnen stand ein seltsamer Kasten mit Hebeln, Knöpfen und einer großen Uhr. „Ist das wirklich eine Zeitmaschine?“, fragte Aylin misstrauisch. „Probieren wir es aus!“, antwortete Konrad. Er stellte die Uhr auf das Jahr 1500 und zog an dem größten Hebel. Es blitzte, es rauchte, und es zischte so laut, dass Aylin sich die Ohren zuhielt. Plötzlich war alles still.\n\nAls sich der Rauch verzogen hatte, standen die beiden auf einem Marktplatz. Es roch nach Pferden und frischem Brot. Menschen in langen Gewändern liefen an ihnen vorbei. Ein Mann führte ein Schwein an einer Leine. „Wo sind die Autos?“, flüsterte Aylin. „Es gibt noch keine!“, flüsterte Konrad zurück. Eine Marktfrau starrte auf ihre Turnschuhe. „Was tragt ihr da an den Füßen?“, fragte sie neugierig.\n\nEin Junge mit einer Ziege trat zu ihnen. Er hieß Mattes und zeigte ihnen den ganzen Markt. Sie sahen einen Schmied, der Hufeisen formte, und einen Bäcker, der Brot in einem Steinofen backte. Mattes staunte über Aylins Taschenlampe. Wie hell sie leuchtete! Doch plötzlich begann die Uhr an der Zeitmaschine zu piepen. „Die Batterie ist fast leer!“, rief Konrad erschrocken. „Wir müssen sofort zurück!“ Schnell verabschiedeten sie sich von Mattes. Aylin schenkte ihm die Taschenlampe. Dann zog Konrad den Hebel. Es blitzte und rauchte, und sie saßen wieder in der Gartenlaube. War das alles wirklich passiert? Aylin griff in ihre Tasche. Darin lag ein kleines, rundes Brot, noch warm."
+    }
+  }
+]

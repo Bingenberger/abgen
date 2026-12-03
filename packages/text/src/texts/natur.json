@@ -1,0 +1,153 @@
+[
+  {
+    "id": "im-garten",
+    "title": "Im Garten",
+    "topic": "natur",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Im Garten blühen bunte Blumen. Eine kleine Biene summt. Ein Vogel sitzt im hohen Baum. Die Sonne scheint warm.",
+      "mittel": "Im Garten blühen Blumen. Sie sind rot, gelb und blau. Eine kleine Biene summt von Blüte zu Blüte. Ein Vogel sitzt im hohen Baum und singt. Die Sonne scheint warm. Im grünen Gras krabbelt ein Käfer.",
+      "lang": "Im Garten blühen Blumen. Sie sind rot, gelb und blau. Eine kleine Biene summt von Blüte zu Blüte. Ein Vogel sitzt im hohen Baum und singt. Die Sonne scheint warm. Im grünen Gras krabbelt ein Käfer. Papa gießt die Beete. Lea pflückt Erdbeeren. Sie sind süß und reif. Eine Schnecke kriecht langsam über den Weg. Am Abend ist es kühl und still."
+    }
+  },
+  {
+    "id": "der-wald",
+    "title": "Im Wald",
+    "topic": "natur",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Im Wald riecht es nach Moos und Pilzen. Ein Specht klopft an einen Stamm. Zwischen den Bäumen huscht ein Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.",
+      "mittel": "Im Wald riecht es nach Moos und Pilzen. Ein bunter Specht klopft an einen dicken Stamm. Zwischen den Bäumen huscht ein flinkes Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein scheues Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.\n\nHoch oben in den Baumkronen zwitschern Vögel. Ein klarer Bach plätschert zwischen glatten Steinen. Ein roter Fuchs schleicht vorbei und verschwindet im dichten Gebüsch. Überall raschelt und knackt es. Der Wald ist voller Leben.",
+      "lang": "Im Wald riecht es nach Moos und Pilzen. Ein bunter Specht klopft an einen dicken Stamm. Zwischen den Bäumen huscht ein flinkes Eichhörnchen und versteckt eine Nuss. Wer leise ist, sieht am Waldrand ein scheues Reh. Unter einem Busch liegt ein Igel und schläft. Auf dem feuchten Boden wachsen Farne und kleine braune Pilze. Die Luft ist kühl und frisch.\n\nHoch oben in den Baumkronen zwitschern Vögel. Ein klarer Bach plätschert zwischen glatten Steinen. Ein roter Fuchs schleicht vorbei und verschwindet im dichten Gebüsch. Überall raschelt und knackt es. Der Wald ist voller Leben.\n\nAm späten Nachmittag wird es dunkler zwischen den hohen Bäumen. Die Vögel singen leiser. Eine Eule sitzt still auf einem Ast und wartet auf die Nacht. Die Familie macht sich auf den Heimweg. Unterwegs findet die kleine Nele einen glänzenden Kastanienzweig mit stacheligen Früchten. Sie nimmt ihn mit nach Hause, denn er soll ab heute ihr Zimmer schmücken."
+    }
+  },
+  {
+    "id": "der-regenwurm",
+    "title": "Der Regenwurm",
+    "topic": "natur",
+    "grade": 1,
+    "type": "sachtext",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Der Regenwurm lebt in der Erde. Er ist lang und dünn. Er hat keine Beine. Er hat auch keine Augen. Trotzdem spürt er Licht.",
+      "mittel": "Der Regenwurm lebt in der Erde. Er ist lang und dünn. Er hat keine Beine. Er hat auch keine Augen. Trotzdem spürt er Licht.\n\nDer Wurm frisst alte Blätter. Er gräbt viele Gänge. So kommt Luft in die Erde. Das ist gut für die Pflanzen im Garten.",
+      "lang": "Der Regenwurm lebt in der Erde. Er ist lang und dünn. Er hat keine Beine. Er hat auch keine Augen. Trotzdem spürt er Licht.\n\nDer Wurm frisst alte Blätter. Er gräbt viele Gänge. So kommt Luft in die Erde. Das ist gut für die Pflanzen im Garten.\n\nNach einem Regen kommen viele Würmer heraus. Dann liegen sie auf dem Weg. Pass gut auf und tritt nicht darauf. Du kannst einen Wurm vorsichtig zurück auf die Erde legen."
+    }
+  },
+  {
+    "id": "die-blume-gedicht",
+    "title": "Die Blume",
+    "topic": "natur",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Im Garten steht ein Blümchen klein,\nes wächst im hellen Sonnenschein.\nDer Regen gibt ihm Wasser fein,\ndie Biene summt und fliegt hinein.\nAm Abend wird es still und dann\nschläft auch das kleine Blümchen ein."
+    }
+  },
+  {
+    "id": "kastanien-sammeln",
+    "title": "Kastanien sammeln",
+    "topic": "natur",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "adjektive"],
+    "variants": {
+      "kurz": "Im Herbst ging Paula mit ihrem Opa in den Park. Unter einem großen Baum lagen viele grüne, stachelige Kugeln. Einige waren aufgeplatzt. Darin glänzten braune Kastanien. Paula sammelte eine ganze Tüte voll.",
+      "mittel": "Im Herbst ging Paula mit ihrem Opa in den Park. Unter einem großen Baum lagen viele grüne, stachelige Kugeln. Einige waren aufgeplatzt. Darin glänzten braune Kastanien. Paula sammelte eine ganze Tüte voll.\n\nZu Hause legten sie alle Kastanien auf den Tisch. Opa holte Streichhölzer, Zahnstocher und einen kleinen Bohrer. Er bohrte vorsichtig Löcher in die Kastanien.",
+      "lang": "Im Herbst ging Paula mit ihrem Opa in den Park. Unter einem großen Baum lagen viele grüne, stachelige Kugeln. Einige waren aufgeplatzt. Darin glänzten braune Kastanien. Paula sammelte eine ganze Tüte voll.\n\nZu Hause legten sie alle Kastanien auf den Tisch. Opa holte Streichhölzer, Zahnstocher und einen kleinen Bohrer. Er bohrte vorsichtig Löcher in die Kastanien.\n\nDann bastelte Paula lustige Tiere. Sie baute eine dicke Raupe, einen kleinen Igel und ein Pferd mit langen Beinen. Die Raupe bekam Augen aus Papier. Am Abend stellte Paula alle Tiere auf die Fensterbank. Mama staunte über den bunten Kastanienzoo."
+    }
+  },
+  {
+    "id": "raetsel-loewenzahn",
+    "title": "Was bin ich?",
+    "topic": "natur",
+    "grade": 2,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich wachse auf jeder Wiese. Zuerst bin ich eine gelbe Blume. Später werde ich eine weiße Kugel. Wenn du pustest, fliegen meine Schirmchen davon. Kinder nennen mich auch Pusteblume. Was bin ich?"
+    },
+    "solution": "der Löwenzahn"
+  },
+  {
+    "id": "sonnenblume-saeen",
+    "title": "Eine Sonnenblume säen",
+    "topic": "natur",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Für eine Sonnenblume brauchst du einen Blumentopf, Blumenerde und ein paar Sonnenblumenkerne. Fülle den Topf mit Erde. Drücke mit dem Finger ein Loch hinein. Es soll etwa zwei Zentimeter tief sein.",
+      "mittel": "Für eine Sonnenblume brauchst du einen Blumentopf, Blumenerde und ein paar Sonnenblumenkerne. Fülle den Topf mit Erde. Drücke mit dem Finger ein Loch hinein. Es soll etwa zwei Zentimeter tief sein.\n\nLege einen Kern in das Loch und bedecke ihn mit Erde. Gieße die Erde vorsichtig. Stelle den Topf an einen hellen, warmen Platz.",
+      "lang": "Für eine Sonnenblume brauchst du einen Blumentopf, Blumenerde und ein paar Sonnenblumenkerne. Fülle den Topf mit Erde. Drücke mit dem Finger ein Loch hinein. Es soll etwa zwei Zentimeter tief sein.\n\nLege einen Kern in das Loch und bedecke ihn mit Erde. Gieße die Erde vorsichtig. Stelle den Topf an einen hellen, warmen Platz.\n\nGieße die Erde regelmäßig, damit sie feucht bleibt. Nach ein bis zwei Wochen wächst ein kleiner, grüner Keim. Wenn die Pflanze größer ist, setzt du sie im Mai in den Garten oder in einen großen Kübel. Binde sie an einen Stab, damit der Wind sie nicht umknickt. Im Sommer blüht sie gelb und wird oft größer als du."
+    }
+  },
+  {
+    "id": "brief-aus-dem-zeltlager",
+    "title": "Brief aus dem Zeltlager",
+    "topic": "natur",
+    "grade": 3,
+    "type": "brief",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Liebe Mama, lieber Papa,\n\nmir geht es super im Zeltlager! Wir sind am Montag mit dem Bus angekommen und haben zuerst unsere Zelte aufgebaut. Ich schlafe mit Yusuf, Tim und Jakob in einem Zelt. In der ersten Nacht habe ich kaum geschlafen, weil draußen ein Käuzchen gerufen hat.\n\nViele Grüße und Küsse\n\neuer Anton",
+      "mittel": "Liebe Mama, lieber Papa,\n\nmir geht es super im Zeltlager! Wir sind am Montag mit dem Bus angekommen und haben zuerst unsere Zelte aufgebaut. Ich schlafe mit Yusuf, Tim und Jakob in einem Zelt. In der ersten Nacht habe ich kaum geschlafen, weil draußen ein Käuzchen gerufen hat.\n\nGestern haben wir eine Wanderung durch den Wald gemacht. Unsere Betreuerin hat uns gezeigt, wie man Bäume an ihren Blättern erkennt. Ich habe Eichenblätter, Ahornblätter und Buchenblätter gesammelt und in mein Heft geklebt. Am Bach haben wir sogar einen Feuersalamander gesehen.\n\nViele Grüße und Küsse\n\neuer Anton",
+      "lang": "Liebe Mama, lieber Papa,\n\nmir geht es super im Zeltlager! Wir sind am Montag mit dem Bus angekommen und haben zuerst unsere Zelte aufgebaut. Ich schlafe mit Yusuf, Tim und Jakob in einem Zelt. In der ersten Nacht habe ich kaum geschlafen, weil draußen ein Käuzchen gerufen hat.\n\nGestern haben wir eine Wanderung durch den Wald gemacht. Unsere Betreuerin hat uns gezeigt, wie man Bäume an ihren Blättern erkennt. Ich habe Eichenblätter, Ahornblätter und Buchenblätter gesammelt und in mein Heft geklebt. Am Bach haben wir sogar einen Feuersalamander gesehen.\n\nAm Abend haben wir am Lagerfeuer gesessen und Stockbrot gebacken. Meins ist ein bisschen schwarz geworden, aber es hat trotzdem geschmeckt. Danach haben wir Lieder gesungen. Heute haben wir ein Floß aus Ästen gebaut. Es ist tatsächlich geschwommen! Am Samstag komme ich wieder nach Hause. Ich habe euch viel zu erzählen. Bitte gebt meinem Kaninchen jeden Tag frisches Heu.\n\nViele Grüße und Küsse\n\neuer Anton"
+    }
+  },
+  {
+    "id": "der-baum-gedicht",
+    "title": "Der Baum im Jahr",
+    "topic": "natur",
+    "grade": 3,
+    "type": "gedicht",
+    "focus": ["nomen", "adjektive"],
+    "variants": {
+      "kurz": "Im Frühling treibt der Baum ganz sacht\ndie ersten Knospen über Nacht.\nIm Sommer steht er grün und breit\nund schenkt uns Schatten weit und breit.\n\nIm Herbst wird jedes Blatt so bunt,\ndann fällt es leis zum Erdengrund.\nIm Winter steht er kahl und still\nund wartet, bis es Frühling will."
+    }
+  },
+  {
+    "id": "warum-bienen-wichtig-sind",
+    "title": "Warum Bienen wichtig sind",
+    "topic": "natur",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["komposita", "praesens"],
+    "variants": {
+      "kurz": "Bienen sind kleine Insekten, aber sie haben eine große Aufgabe. Wenn eine Biene von Blüte zu Blüte fliegt, sammelt sie Nektar und Blütenstaub. Dabei bleiben Pollenkörner an ihrem pelzigen Körper hängen. In der nächsten Blüte streift die Biene einen Teil davon wieder ab. So bestäubt sie die Pflanzen. Nur bestäubte Blüten können Früchte und Samen bilden. Aus dem Nektar macht die Honigbiene später Honig, von dem sich das ganze Bienenvolk im Winter ernährt. Den Blütenstaub fressen vor allem die Larven.",
+      "mittel": "Bienen sind kleine Insekten, aber sie haben eine große Aufgabe. Wenn eine Biene von Blüte zu Blüte fliegt, sammelt sie Nektar und Blütenstaub. Dabei bleiben Pollenkörner an ihrem pelzigen Körper hängen. In der nächsten Blüte streift die Biene einen Teil davon wieder ab. So bestäubt sie die Pflanzen. Nur bestäubte Blüten können Früchte und Samen bilden. Aus dem Nektar macht die Honigbiene später Honig, von dem sich das ganze Bienenvolk im Winter ernährt. Den Blütenstaub fressen vor allem die Larven.\n\nViele Obstbäume brauchen Bienen und andere Insekten. Ohne Bestäubung gäbe es zum Beispiel viel weniger Äpfel, Kirschen und Erdbeeren. Die bekannteste Biene ist die Honigbiene. Sie lebt mit Tausenden anderen Bienen in einem Bienenstock. Daneben gibt es in Deutschland mehrere Hundert Arten von Wildbienen. Die meisten Wildbienen leben allein. Sie bauen ihre Nester in der Erde, in Pflanzenstängeln oder in Löchern im Holz. Auch Hummeln gehören zu den Wildbienen.",
+      "lang": "Bienen sind kleine Insekten, aber sie haben eine große Aufgabe. Wenn eine Biene von Blüte zu Blüte fliegt, sammelt sie Nektar und Blütenstaub. Dabei bleiben Pollenkörner an ihrem pelzigen Körper hängen. In der nächsten Blüte streift die Biene einen Teil davon wieder ab. So bestäubt sie die Pflanzen. Nur bestäubte Blüten können Früchte und Samen bilden. Aus dem Nektar macht die Honigbiene später Honig, von dem sich das ganze Bienenvolk im Winter ernährt. Den Blütenstaub fressen vor allem die Larven.\n\nViele Obstbäume brauchen Bienen und andere Insekten. Ohne Bestäubung gäbe es zum Beispiel viel weniger Äpfel, Kirschen und Erdbeeren. Die bekannteste Biene ist die Honigbiene. Sie lebt mit Tausenden anderen Bienen in einem Bienenstock. Daneben gibt es in Deutschland mehrere Hundert Arten von Wildbienen. Die meisten Wildbienen leben allein. Sie bauen ihre Nester in der Erde, in Pflanzenstängeln oder in Löchern im Holz. Auch Hummeln gehören zu den Wildbienen.\n\nVielen Wildbienen geht es heute nicht gut. Sie finden zu wenige Blumen und zu wenige Plätze für ihre Nester. Jeder kann ihnen helfen. Auf dem Balkon oder im Garten kann man Blumen pflanzen, die Bienen mögen, zum Beispiel Lavendel, Salbei oder Sonnenblumen. Auch eine wilde Ecke mit Wildblumen und trockenen Stängeln ist hilfreich. Manche Schulen bauen gemeinsam ein Insektenhotel. Wer Bienen beobachtet, bleibt ruhig stehen. Dann fliegen sie meistens einfach weiter. Wer nach ihnen schlägt, macht sie dagegen unruhig."
+    }
+  },
+  {
+    "id": "gewitter-im-wald",
+    "title": "Gewitter im Wald",
+    "topic": "natur",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Die Sonne brannte, als Familie Okafor zu ihrer Wanderung aufbrach. Chidi und seine Schwester Ada liefen voraus und sammelten Tannenzapfen für ihre Bastelkiste. Nach zwei Stunden wurde der Himmel plötzlich dunkel. In der Ferne grollte Donner. Ein kühler Wind ließ die Blätter rauschen. „Ein Gewitter!“, rief Ada. Ihre Mutter schaute auf die Karte. „Bis zum Parkplatz schaffen wir es nicht mehr“, sagte sie ruhig. „Wir gehen zu der Schutzhütte dort vorn.“",
+      "mittel": "Die Sonne brannte, als Familie Okafor zu ihrer Wanderung aufbrach. Chidi und seine Schwester Ada liefen voraus und sammelten Tannenzapfen für ihre Bastelkiste. Nach zwei Stunden wurde der Himmel plötzlich dunkel. In der Ferne grollte Donner. Ein kühler Wind ließ die Blätter rauschen. „Ein Gewitter!“, rief Ada. Ihre Mutter schaute auf die Karte. „Bis zum Parkplatz schaffen wir es nicht mehr“, sagte sie ruhig. „Wir gehen zu der Schutzhütte dort vorn.“\n\nKaum hatten sie die Hütte erreicht, prasselte der Regen auf das Dach. Blitze zuckten über den Himmel, und der Donner krachte so laut, dass Chidi sich die Ohren zuhielt. „Warum sind wir nicht unter den großen Baum gegangen?“, fragte er. „Er wäre doch viel näher gewesen.“ Sein Vater erklärte ihm, dass einzelne hohe Bäume bei Gewitter gefährlich sind, weil der Blitz gern in sie einschlägt.",
+      "lang": "Die Sonne brannte, als Familie Okafor zu ihrer Wanderung aufbrach. Chidi und seine Schwester Ada liefen voraus und sammelten Tannenzapfen für ihre Bastelkiste. Nach zwei Stunden wurde der Himmel plötzlich dunkel. In der Ferne grollte Donner. Ein kühler Wind ließ die Blätter rauschen. „Ein Gewitter!“, rief Ada. Ihre Mutter schaute auf die Karte. „Bis zum Parkplatz schaffen wir es nicht mehr“, sagte sie ruhig. „Wir gehen zu der Schutzhütte dort vorn.“\n\nKaum hatten sie die Hütte erreicht, prasselte der Regen auf das Dach. Blitze zuckten über den Himmel, und der Donner krachte so laut, dass Chidi sich die Ohren zuhielt. „Warum sind wir nicht unter den großen Baum gegangen?“, fragte er. „Er wäre doch viel näher gewesen.“ Sein Vater erklärte ihm, dass einzelne hohe Bäume bei Gewitter gefährlich sind, weil der Blitz gern in sie einschlägt.\n\nUm sich die Zeit zu vertreiben, zählten die Kinder nach jedem Blitz die Sekunden bis zum Donner. „Je länger es dauert, desto weiter ist das Gewitter weg“, sagte die Mutter. Zuerst kamen sie nur bis zwei, dann bis fünf und schließlich bis zwölf. Nach einer halben Stunde hörte der Regen auf. Die Luft roch frisch nach Erde und nassem Moos. Als die Familie weiterging, glitzerten überall Tropfen an den Blättern. Über dem Tal stand ein leuchtender Regenbogen. „Das war das spannendste Picknick überhaupt“, sagte Ada und biss in ihr nasses Brot."
+    }
+  },
+  {
+    "id": "die-baumpflanzaktion",
+    "title": "Die Baumpflanzaktion",
+    "topic": "natur",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["futur", "satzglieder"],
+    "variants": {
+      "kurz": "Am Samstag wird unsere Schule einen kleinen Wald pflanzen. Der Förster wird uns dabei helfen. Er wird junge Bäume mitbringen. Jedes Kind wird einen Baum einpflanzen. Unsere Klasse wird die Eichen übernehmen. Die anderen Klassen werden Buchen und Ahornbäume setzen. Am Rand werden wir eine Hecke aus Haselsträuchern anlegen. Dort werden später Vögel ihre Nester bauen. Im Herbst werden Eichhörnchen die Haselnüsse sammeln. Zum Schluss werden wir einen Zaun um die Fläche ziehen, damit die Rehe die jungen Triebe nicht abfressen.",
+      "mittel": "Am Samstag wird unsere Schule einen kleinen Wald pflanzen. Der Förster wird uns dabei helfen. Er wird junge Bäume mitbringen. Jedes Kind wird einen Baum einpflanzen. Unsere Klasse wird die Eichen übernehmen. Die anderen Klassen werden Buchen und Ahornbäume setzen. Am Rand werden wir eine Hecke aus Haselsträuchern anlegen. Dort werden später Vögel ihre Nester bauen. Im Herbst werden Eichhörnchen die Haselnüsse sammeln. Zum Schluss werden wir einen Zaun um die Fläche ziehen, damit die Rehe die jungen Triebe nicht abfressen.\n\nVorher werden wir die Löcher graben. Der Boden ist dort hart und steinig. Deshalb werden auch einige Eltern mit Spaten kommen. Mein Vater wird eine Schubkarre mitbringen. Jeder Baum wird ein kleines Schild bekommen. Darauf wird der Name des Kindes stehen. Ich werde meinen Baum „Kasimir“ nennen. Meine Freundin Mira wird ihren Baum „Frieda“ nennen. Unsere Bäume werden direkt nebeneinander stehen.",
+      "lang": "Am Samstag wird unsere Schule einen kleinen Wald pflanzen. Der Förster wird uns dabei helfen. Er wird junge Bäume mitbringen. Jedes Kind wird einen Baum einpflanzen. Unsere Klasse wird die Eichen übernehmen. Die anderen Klassen werden Buchen und Ahornbäume setzen. Am Rand werden wir eine Hecke aus Haselsträuchern anlegen. Dort werden später Vögel ihre Nester bauen. Im Herbst werden Eichhörnchen die Haselnüsse sammeln. Zum Schluss werden wir einen Zaun um die Fläche ziehen, damit die Rehe die jungen Triebe nicht abfressen.\n\nVorher werden wir die Löcher graben. Der Boden ist dort hart und steinig. Deshalb werden auch einige Eltern mit Spaten kommen. Mein Vater wird eine Schubkarre mitbringen. Jeder Baum wird ein kleines Schild bekommen. Darauf wird der Name des Kindes stehen. Ich werde meinen Baum „Kasimir“ nennen. Meine Freundin Mira wird ihren Baum „Frieda“ nennen. Unsere Bäume werden direkt nebeneinander stehen.\n\nNach der Arbeit werden alle zusammen auf der Wiese picknicken. Die Klasse 2b wird Waffeln backen. Der Bürgermeister wird eine kurze Rede halten. In den nächsten Wochen werden wir die Bäume regelmäßig gießen. Im Sommer wird es nämlich oft sehr trocken. Ein Baum braucht viele Jahre zum Wachsen. Wir werden also viel Geduld haben müssen. In zwanzig Jahren werden die Eichen schon höher als unser Schulhaus sein. Dann werde ich erwachsen sein. Vielleicht werde ich mit meinen eigenen Kindern hierherkommen. Dann werde ich ihnen meinen Baum zeigen. Ich werde ihnen erzählen, wie wir ihn an einem sonnigen Samstag gepflanzt haben."
+    }
+  }
+]

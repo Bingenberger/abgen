@@ -1,0 +1,155 @@
+[
+  {
+    "id": "am-meer",
+    "title": "Am Meer",
+    "topic": "reisen",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut.",
+      "mittel": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut. Ida sammelt Muscheln. Sie legt sie auf die Mauer der Burg. Jonas gräbt einen Graben. Bald fließt Wasser hinein. Nun hat die Burg einen kleinen See.",
+      "lang": "Am Strand bauen Jonas und Ida eine Burg aus Sand. Die Sonne scheint. Das Wasser ist kalt. Trotzdem gehen sie baden. Eine Möwe fliegt über das Meer und ruft laut. Ida sammelt Muscheln. Sie legt sie auf die Mauer der Burg. Jonas gräbt einen Graben. Bald fließt Wasser hinein. Nun hat die Burg einen kleinen See.\n\nAm Nachmittag kommt die Flut. Die Wellen werden größer. Langsam holt sich das Meer die Burg zurück. Jonas und Ida sind nicht traurig. Morgen bauen sie einfach eine neue, noch größere Burg mit vielen Türmen."
+    }
+  },
+  {
+    "id": "der-koffer",
+    "title": "Der Koffer",
+    "topic": "reisen",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Morgen fahren wir in den Urlaub. Ich packe meinen Koffer. Ich lege eine Hose hinein. Dazu kommen drei T-Shirts.",
+      "mittel": "Morgen fahren wir in den Urlaub. Ich packe meinen Koffer. Ich lege eine Hose hinein. Dazu kommen drei T-Shirts.\n\nDie Badehose darf nicht fehlen. Mein Sonnenhut kommt auch mit. Ich packe meine Zahnbürste und mein Buch ein. Der Koffer ist schon voll.",
+      "lang": "Morgen fahren wir in den Urlaub. Ich packe meinen Koffer. Ich lege eine Hose hinein. Dazu kommen drei T-Shirts.\n\nDie Badehose darf nicht fehlen. Mein Sonnenhut kommt auch mit. Ich packe meine Zahnbürste und mein Buch ein. Der Koffer ist schon voll.\n\nDann will ich noch meinen Teddy einpacken. Doch der Koffer geht nicht mehr zu. Papa lacht. Er setzt sich auf den Deckel. Klick! Jetzt ist der Koffer zu. Der Teddy sitzt oben auf meinem Rucksack."
+    }
+  },
+  {
+    "id": "raetsel-flugzeug",
+    "title": "Was bin ich?",
+    "topic": "reisen",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich habe zwei große Flügel. Ich bin aber kein Vogel. Ich fliege hoch über den Wolken. Viele Menschen sitzen in mir. Was bin ich?"
+    },
+    "solution": "das Flugzeug"
+  },
+  {
+    "id": "am-strand-gedicht",
+    "title": "Am Strand",
+    "topic": "reisen",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Am Strand, da liegt der warme Sand,\nich bau ein Schloss mit meiner Hand.\nDie Welle kommt und rollt heran\nund leckt am Schloss, so gut sie kann.\nIm Sand entdeck ich ein Muschelhaus,\ndas nehm ich mit und trag es nach Haus."
+    }
+  },
+  {
+    "id": "postkarte-aus-den-bergen",
+    "title": "Eine Postkarte aus den Bergen",
+    "topic": "reisen",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Liebe Frau Hoffmann,\n\nviele Grüße aus den Bergen! Wir wohnen in einer kleinen Hütte. Gestern sind wir auf einen hohen Berg gewandert. Oben haben wir Kühe mit Glocken gesehen. Papa hat ein Foto von mir gemacht.\n\nIhre Mila aus der Klasse 2a",
+      "mittel": "Liebe Frau Hoffmann,\n\nviele Grüße aus den Bergen! Wir wohnen in einer kleinen Hütte. Gestern sind wir auf einen hohen Berg gewandert. Oben haben wir Kühe mit Glocken gesehen. Papa hat ein Foto von mir gemacht.\n\nIch habe im kalten Bach meine Füße gebadet. Das hat ganz schön gekribbelt! Am Abend haben wir Käsespätzle gegessen.\n\nIhre Mila aus der Klasse 2a",
+      "lang": "Liebe Frau Hoffmann,\n\nviele Grüße aus den Bergen! Wir wohnen in einer kleinen Hütte. Gestern sind wir auf einen hohen Berg gewandert. Oben haben wir Kühe mit Glocken gesehen. Papa hat ein Foto von mir gemacht.\n\nIch habe im kalten Bach meine Füße gebadet. Das hat ganz schön gekribbelt! Am Abend haben wir Käsespätzle gegessen.\n\nHeute hat es geregnet. Wir haben in der Hütte Karten gespielt und Bilder gemalt. Ich habe Ihnen ein Edelweiß gemalt. Es ist eine Blume, die nur in den Bergen wächst. Morgen fahren wir mit einer Seilbahn. Bis bald in der Schule!\n\nIhre Mila aus der Klasse 2a"
+    }
+  },
+  {
+    "id": "ferien-auf-dem-bauernhof",
+    "title": "Ferien auf dem Bauernhof",
+    "topic": "reisen",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "adjektive"],
+    "variants": {
+      "kurz": "In den Herbstferien fuhr Familie Rahimi auf einen Bauernhof. Der Hof lag mitten in grünen Wiesen. Dort lebten viele Tiere: braune Kühe, dicke Schweine, freche Ziegen und ein alter Hofhund.",
+      "mittel": "In den Herbstferien fuhr Familie Rahimi auf einen Bauernhof. Der Hof lag mitten in grünen Wiesen. Dort lebten viele Tiere: braune Kühe, dicke Schweine, freche Ziegen und ein alter Hofhund.\n\nJeden Morgen half Darius im Stall. Er fütterte die kleinen Kälber mit einer großen Flasche. Seine Schwester Nora sammelte die frischen Eier aus dem Hühnerstall.",
+      "lang": "In den Herbstferien fuhr Familie Rahimi auf einen Bauernhof. Der Hof lag mitten in grünen Wiesen. Dort lebten viele Tiere: braune Kühe, dicke Schweine, freche Ziegen und ein alter Hofhund.\n\nJeden Morgen half Darius im Stall. Er fütterte die kleinen Kälber mit einer großen Flasche. Seine Schwester Nora sammelte die frischen Eier aus dem Hühnerstall.\n\nAm Nachmittag durften die Kinder auf einem ruhigen Pony reiten. Es hieß Krümel und hatte eine lange, blonde Mähne. Abends saßen alle in der gemütlichen Küche. Die Bäuerin backte einen warmen Apfelkuchen. Am letzten Tag wollte Darius gar nicht mehr nach Hause fahren. Er versprach dem Pony, im nächsten Jahr wiederzukommen."
+    }
+  },
+  {
+    "id": "ein-zelt-aufbauen",
+    "title": "Ein Zelt aufbauen",
+    "topic": "reisen",
+    "grade": 3,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Suche dir zuerst einen guten Platz für dein Zelt. Der Boden soll eben und trocken sein. Entferne Steine, Äste und Tannenzapfen, denn sie drücken nachts in den Rücken. Warum ist das so wichtig? Auf einem schiefen Boden rutschst du im Schlaf zur Seite. Baue dein Zelt nicht in einer Mulde auf! Wenn es regnet, sammelt sich dort das Wasser.",
+      "mittel": "Suche dir zuerst einen guten Platz für dein Zelt. Der Boden soll eben und trocken sein. Entferne Steine, Äste und Tannenzapfen, denn sie drücken nachts in den Rücken. Warum ist das so wichtig? Auf einem schiefen Boden rutschst du im Schlaf zur Seite. Baue dein Zelt nicht in einer Mulde auf! Wenn es regnet, sammelt sich dort das Wasser.\n\nBreite das Zelt auf dem Boden aus. Der Eingang sollte nicht in Richtung Wind zeigen. Stecke nun die Zeltstangen zusammen und schiebe sie durch die Kanäle am Zelt. Biege die Stangen und stecke ihre Enden in die Ösen an den Ecken. Jetzt steht das Zelt schon auf.",
+      "lang": "Suche dir zuerst einen guten Platz für dein Zelt. Der Boden soll eben und trocken sein. Entferne Steine, Äste und Tannenzapfen, denn sie drücken nachts in den Rücken. Warum ist das so wichtig? Auf einem schiefen Boden rutschst du im Schlaf zur Seite. Baue dein Zelt nicht in einer Mulde auf! Wenn es regnet, sammelt sich dort das Wasser.\n\nBreite das Zelt auf dem Boden aus. Der Eingang sollte nicht in Richtung Wind zeigen. Stecke nun die Zeltstangen zusammen und schiebe sie durch die Kanäle am Zelt. Biege die Stangen und stecke ihre Enden in die Ösen an den Ecken. Jetzt steht das Zelt schon auf.\n\nBefestige das Zelt mit Heringen am Boden. Schlage sie schräg mit einem Hammer oder einem Stein in die Erde. Ziehe danach das Überzelt über das Innenzelt. Spanne die Schnüre, damit das Zelt fest steht und nicht flattert. Ist alles gerade und straff? Dann kannst du deine Isomatte und deinen Schlafsack hineinlegen. Am besten übst du das Aufbauen einmal im Garten, bevor du auf Reisen gehst."
+    }
+  },
+  {
+    "id": "ferien-auf-der-insel",
+    "title": "Ferien auf der Insel",
+    "topic": "reisen",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt", "komposita"],
+    "variants": {
+      "kurz": "Montag, 21. Juli\n\nHeute sind wir mit der Fähre auf die Insel gefahren. Die Überfahrt hat eine Stunde gedauert. Ich habe die ganze Zeit an der Reling gestanden und den Möwen zugeschaut. Eine Möwe hat einem Mann sein Fischbrötchen aus der Hand geschnappt. Auf der Insel gibt es keine Autos. Unser Gepäck hat ein Pferdewagen zur Ferienwohnung gebracht.",
+      "mittel": "Montag, 21. Juli\n\nHeute sind wir mit der Fähre auf die Insel gefahren. Die Überfahrt hat eine Stunde gedauert. Ich habe die ganze Zeit an der Reling gestanden und den Möwen zugeschaut. Eine Möwe hat einem Mann sein Fischbrötchen aus der Hand geschnappt. Auf der Insel gibt es keine Autos. Unser Gepäck hat ein Pferdewagen zur Ferienwohnung gebracht.\n\nDienstag, 22. Juli\n\nHeute haben wir Fahrräder gemietet und sind einmal um die ganze Insel geradelt. Am Leuchtturm haben wir eine Pause gemacht. Wir sind die steile Wendeltreppe bis ganz nach oben gestiegen. Ich habe dabei die Stufen gezählt.",
+      "lang": "Montag, 21. Juli\n\nHeute sind wir mit der Fähre auf die Insel gefahren. Die Überfahrt hat eine Stunde gedauert. Ich habe die ganze Zeit an der Reling gestanden und den Möwen zugeschaut. Eine Möwe hat einem Mann sein Fischbrötchen aus der Hand geschnappt. Auf der Insel gibt es keine Autos. Unser Gepäck hat ein Pferdewagen zur Ferienwohnung gebracht.\n\nDienstag, 22. Juli\n\nHeute haben wir Fahrräder gemietet und sind einmal um die ganze Insel geradelt. Am Leuchtturm haben wir eine Pause gemacht. Wir sind die steile Wendeltreppe bis ganz nach oben gestiegen. Ich habe dabei die Stufen gezählt.\n\nVon oben haben wir über das ganze Meer geschaut. Weit draußen haben wir sogar Seehunde auf einer Sandbank entdeckt. Am Nachmittag haben wir am Strand einen Drachen steigen lassen. Der Wind hat so stark geweht, dass mein Bruder den Drachen kaum halten konnte. Am Abend haben wir Krabben gegessen. Ich habe sie zum ersten Mal selbst gepult. Das hat lange gedauert, aber es hat gut geschmeckt. Jetzt bin ich so müde, dass mir fast die Augen zufallen."
+    }
+  },
+  {
+    "id": "der-verlorene-rucksack",
+    "title": "Der verlorene Rucksack",
+    "topic": "reisen",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Familie Berger war mit dem Zug auf dem Weg in die Ferien. Als sie in der großen Stadt umsteigen mussten, rannten alle zum nächsten Gleis. Erst im neuen Zug bemerkte Juna, dass ihr Rucksack fehlte. „Mein Rucksack! Er liegt noch im anderen Zug!“, rief sie entsetzt. Darin waren ihr Kuscheltier, ihr Tagebuch und ihre Lieblingsmütze. „Bleib ruhig, wir finden eine Lösung“, sagte ihr Vater.",
+      "mittel": "Familie Berger war mit dem Zug auf dem Weg in die Ferien. Als sie in der großen Stadt umsteigen mussten, rannten alle zum nächsten Gleis. Erst im neuen Zug bemerkte Juna, dass ihr Rucksack fehlte. „Mein Rucksack! Er liegt noch im anderen Zug!“, rief sie entsetzt. Darin waren ihr Kuscheltier, ihr Tagebuch und ihre Lieblingsmütze. „Bleib ruhig, wir finden eine Lösung“, sagte ihr Vater.\n\nIhr Vater sprach sofort mit der Zugbegleiterin. Sie war sehr freundlich. „Ich rufe meine Kollegen im anderen Zug an“, sagte sie. „Vielleicht finden sie den Rucksack.“ Juna konnte nicht mehr still sitzen. Sie starrte aus dem Fenster und hoffte.",
+      "lang": "Familie Berger war mit dem Zug auf dem Weg in die Ferien. Als sie in der großen Stadt umsteigen mussten, rannten alle zum nächsten Gleis. Erst im neuen Zug bemerkte Juna, dass ihr Rucksack fehlte. „Mein Rucksack! Er liegt noch im anderen Zug!“, rief sie entsetzt. Darin waren ihr Kuscheltier, ihr Tagebuch und ihre Lieblingsmütze. „Bleib ruhig, wir finden eine Lösung“, sagte ihr Vater.\n\nIhr Vater sprach sofort mit der Zugbegleiterin. Sie war sehr freundlich. „Ich rufe meine Kollegen im anderen Zug an“, sagte sie. „Vielleicht finden sie den Rucksack.“ Juna konnte nicht mehr still sitzen. Sie starrte aus dem Fenster und hoffte.\n\nNach einer halben Stunde kam die Zugbegleiterin zurück und lächelte. „Gute Nachrichten! Der Rucksack ist gefunden worden“, erklärte sie. „Er wird morgen ins Fundbüro am Ferienort geschickt.“ Juna fiel ein Stein vom Herzen. Am nächsten Tag holten sie den Rucksack ab. Alles war noch da, sogar das Kuscheltier. Juna drückte es fest an sich. Seitdem zählt sie beim Umsteigen immer ihre Taschen. Und ihr Vater sagt jedes Mal: „Kontrolle, bevor wir rollen!“"
+    }
+  },
+  {
+    "id": "deutschland-entdecken",
+    "title": "Deutschland entdecken",
+    "topic": "reisen",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Viele Familien verreisen in den Ferien weit weg. Doch auch in Deutschland gibt es viel zu entdecken. Im Norden liegen die Nordsee und die Ostsee. An der Nordseeküste gibt es das Wattenmeer. Bei Ebbe zieht sich das Wasser zurück, und man kann über den Meeresboden wandern. Bei Flut kommt das Wasser zurück. An der Ostsee gibt es kaum Ebbe und Flut. Dort findet man lange Sandstrände und an manchen Orten weiße Kreidefelsen.",
+      "mittel": "Viele Familien verreisen in den Ferien weit weg. Doch auch in Deutschland gibt es viel zu entdecken. Im Norden liegen die Nordsee und die Ostsee. An der Nordseeküste gibt es das Wattenmeer. Bei Ebbe zieht sich das Wasser zurück, und man kann über den Meeresboden wandern. Bei Flut kommt das Wasser zurück. An der Ostsee gibt es kaum Ebbe und Flut. Dort findet man lange Sandstrände und an manchen Orten weiße Kreidefelsen.\n\nIm Süden erheben sich die Alpen. Dort liegt auch der höchste Berg Deutschlands, die Zugspitze. Im Winter kann man in den Alpen Ski fahren, im Sommer wandern und klettern. Zwischen dem Norden und dem Süden gibt es viele Mittelgebirge, zum Beispiel den Harz, den Schwarzwald oder das Erzgebirge. Dort gibt es dichte Wälder, Burgen und Höhlen.",
+      "lang": "Viele Familien verreisen in den Ferien weit weg. Doch auch in Deutschland gibt es viel zu entdecken. Im Norden liegen die Nordsee und die Ostsee. An der Nordseeküste gibt es das Wattenmeer. Bei Ebbe zieht sich das Wasser zurück, und man kann über den Meeresboden wandern. Bei Flut kommt das Wasser zurück. An der Ostsee gibt es kaum Ebbe und Flut. Dort findet man lange Sandstrände und an manchen Orten weiße Kreidefelsen.\n\nIm Süden erheben sich die Alpen. Dort liegt auch der höchste Berg Deutschlands, die Zugspitze. Im Winter kann man in den Alpen Ski fahren, im Sommer wandern und klettern. Zwischen dem Norden und dem Süden gibt es viele Mittelgebirge, zum Beispiel den Harz, den Schwarzwald oder das Erzgebirge. Dort gibt es dichte Wälder, Burgen und Höhlen.\n\nDurch Deutschland fließen große Flüsse wie der Rhein, die Elbe und die Donau. Auf manchen Abschnitten kann man mit dem Schiff fahren oder auf Radwegen am Ufer entlangradeln. Am Rhein stehen viele alte Burgen auf den Hügeln. Wer Städte mag, kann Museen, Zoos und Freizeitparks besuchen. Viele Städte haben eine Altstadt mit engen Gassen und Fachwerkhäusern. Es lohnt sich also, nicht immer nur in die Ferne zu schauen. Oft liegt ein spannendes Ausflugsziel ganz in der Nähe."
+    }
+  },
+  {
+    "id": "der-ferienplan",
+    "title": "Der Ferienplan",
+    "topic": "reisen",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["futur", "satzarten"],
+    "variants": {
+      "kurz": "In drei Wochen beginnen die Sommerferien. Am Küchentisch sitzt die ganze Familie Okonkwo zusammen. Wohin wird die Reise gehen? Jeder hat einen anderen Wunsch. Ada möchte unbedingt ans Meer. Ihr Bruder Kelechi will lieber in die hohen Berge. Papa träumt von einer Fahrradtour. Mama wünscht sich einfach Ruhe und ein gutes Buch. Wer wird sich durchsetzen? Wie werden sie sich nur einigen? „Wir werden eine Lösung finden!“, sagt Mama entschlossen.",
+      "mittel": "In drei Wochen beginnen die Sommerferien. Am Küchentisch sitzt die ganze Familie Okonkwo zusammen. Wohin wird die Reise gehen? Jeder hat einen anderen Wunsch. Ada möchte unbedingt ans Meer. Ihr Bruder Kelechi will lieber in die hohen Berge. Papa träumt von einer Fahrradtour. Mama wünscht sich einfach Ruhe und ein gutes Buch. Wer wird sich durchsetzen? Wie werden sie sich nur einigen? „Wir werden eine Lösung finden!“, sagt Mama entschlossen.\n\nAda hat eine Idee. „Wir werden alle Wünsche erfüllen!“, ruft sie. Zuerst werden sie eine Woche an einen See in den Bergen fahren. Dort wird Kelechi wandern können, und Ada wird schwimmen. Danach werden sie mit dem Zug an die Ostsee fahren. Papa wird dort Fahrräder ausleihen. Mama wird am Strand in der Sonne liegen und ein Buch lesen. Ist das nicht ein toller Plan?",
+      "lang": "In drei Wochen beginnen die Sommerferien. Am Küchentisch sitzt die ganze Familie Okonkwo zusammen. Wohin wird die Reise gehen? Jeder hat einen anderen Wunsch. Ada möchte unbedingt ans Meer. Ihr Bruder Kelechi will lieber in die hohen Berge. Papa träumt von einer Fahrradtour. Mama wünscht sich einfach Ruhe und ein gutes Buch. Wer wird sich durchsetzen? Wie werden sie sich nur einigen? „Wir werden eine Lösung finden!“, sagt Mama entschlossen.\n\nAda hat eine Idee. „Wir werden alle Wünsche erfüllen!“, ruft sie. Zuerst werden sie eine Woche an einen See in den Bergen fahren. Dort wird Kelechi wandern können, und Ada wird schwimmen. Danach werden sie mit dem Zug an die Ostsee fahren. Papa wird dort Fahrräder ausleihen. Mama wird am Strand in der Sonne liegen und ein Buch lesen. Ist das nicht ein toller Plan?\n\nAlle sind begeistert. Papa holt sofort eine große Landkarte. Gemeinsam suchen sie die Orte heraus. Kelechi wird die Wanderwege planen. Ada wird sich um die Zugfahrkarten kümmern. Sie wird dafür im Internet die Verbindungen heraussuchen. Wird alles klappen? Das wird sich zeigen. Am Abend schreibt Ada eine lange Packliste. Ganz oben steht: Badeanzug, Wanderschuhe und Sonnencreme! Ganz unten hat Kelechi etwas dazugeschrieben: Viel Geduld für lange Zugfahrten. Mama lacht, als sie das liest. Diese Ferien werden bestimmt unvergesslich werden."
+    }
+  },
+  {
+    "id": "verlaufen-in-der-altstadt",
+    "title": "Verlaufen in der Altstadt",
+    "topic": "reisen",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "satzglieder"],
+    "variants": {
+      "kurz": "Im Urlaub besuchte Familie Schulz eine alte Stadt in Italien. Die Gassen waren eng und verwinkelt. Überall standen kleine Läden mit Eis, Postkarten und Lederwaren. Ben blieb vor einem Schaufenster stehen. Darin lagen bunte Modellautos. Er betrachtete sie lange. Als er sich umdrehte, war seine Familie verschwunden. Ben erschrak. Sein Herz klopfte laut. Überall sah er fremde Gesichter. Die Menschen sprachen eine Sprache, die er nicht verstand. Ben drehte sich im Kreis.",
+      "mittel": "Im Urlaub besuchte Familie Schulz eine alte Stadt in Italien. Die Gassen waren eng und verwinkelt. Überall standen kleine Läden mit Eis, Postkarten und Lederwaren. Ben blieb vor einem Schaufenster stehen. Darin lagen bunte Modellautos. Er betrachtete sie lange. Als er sich umdrehte, war seine Familie verschwunden. Ben erschrak. Sein Herz klopfte laut. Überall sah er fremde Gesichter. Die Menschen sprachen eine Sprache, die er nicht verstand. Ben drehte sich im Kreis.\n\nZuerst wollte Ben loslaufen und suchen. Dann erinnerte er sich an die Regel seiner Eltern. Sie hatten sie ihm am ersten Tag erklärt. Wer verloren geht, bleibt an seinem Platz stehen. Die anderen kommen zurück. Also blieb Ben vor dem Schaufenster stehen. Er wartete. Eine Verkäuferin kam aus dem Laden. Sie sprach Italienisch. Ben verstand kein Wort. Die Frau schaute ihn freundlich an. Sie merkte, dass er allein war.",
+      "lang": "Im Urlaub besuchte Familie Schulz eine alte Stadt in Italien. Die Gassen waren eng und verwinkelt. Überall standen kleine Läden mit Eis, Postkarten und Lederwaren. Ben blieb vor einem Schaufenster stehen. Darin lagen bunte Modellautos. Er betrachtete sie lange. Als er sich umdrehte, war seine Familie verschwunden. Ben erschrak. Sein Herz klopfte laut. Überall sah er fremde Gesichter. Die Menschen sprachen eine Sprache, die er nicht verstand. Ben drehte sich im Kreis.\n\nZuerst wollte Ben loslaufen und suchen. Dann erinnerte er sich an die Regel seiner Eltern. Sie hatten sie ihm am ersten Tag erklärt. Wer verloren geht, bleibt an seinem Platz stehen. Die anderen kommen zurück. Also blieb Ben vor dem Schaufenster stehen. Er wartete. Eine Verkäuferin kam aus dem Laden. Sie sprach Italienisch. Ben verstand kein Wort. Die Frau schaute ihn freundlich an. Sie merkte, dass er allein war.\n\nBen zeigte auf die Straße und sagte nur: „Mama?“ Die Verkäuferin verstand sofort. Sie holte einen Stuhl und ein Glas Wasser für ihn. Ben setzte sich. Nach zehn Minuten hörte er eine bekannte Stimme. Seine Mutter rief seinen Namen. Sie kam um die Ecke gelaufen. Sie umarmte Ben ganz fest. Sein Vater und seine Schwester folgten ihr. Alle waren erleichtert. Die Eltern bedankten sich herzlich bei der Verkäuferin. Ben kaufte zum Dank ein kleines Modellauto bei ihr. Am Abend lobten ihn seine Eltern. Er hatte genau richtig gehandelt. Von da an hielt Ben in fremden Städten immer die Hand seiner Schwester."
+    }
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "die-schule",
+    "title": "In der Pause",
+    "topic": "schule",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Tim malt mit Kreide ein Bild auf den Boden. Dann klingelt die Glocke und alle gehen zurück in die Klasse.",
+      "mittel": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Sie zählt laut mit. Tim malt mit Kreide ein Bild auf den Boden. Es zeigt ein Haus mit einem großen Garten. Ali und Sara spielen Fangen. Sie rennen um den Baum herum. Dann klingelt die Glocke und alle gehen zurück in die Klasse.",
+      "lang": "In der Pause spielen die Kinder auf dem Schulhof. Lena springt Seil. Sie zählt laut mit. Tim malt mit Kreide ein Bild auf den Boden. Es zeigt ein Haus mit einem großen Garten. Ali und Sara spielen Fangen. Sie rennen um den Baum herum. Dann klingelt die Glocke und alle gehen zurück in die Klasse.\n\nFrau Klein wartet schon an der Tür. Die Kinder hängen ihre Jacken auf. Sie setzen sich an ihre Plätze und holen die Hefte heraus. Jetzt beginnt die Mathestunde. Heute rechnen alle mit großen Zahlen bis hundert."
+    }
+  },
+  {
+    "id": "die-bibliothek",
+    "title": "In der Bibliothek",
+    "topic": "schule",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.",
+      "mittel": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.\n\nFür Kinder gibt es meist eine eigene Kinderecke mit Sitzkissen und Bilderbüchern. Die Bücher sind dort nach Themen sortiert: Tierbücher, Abenteuergeschichten, Sachbücher über Ritter oder den Weltraum. Wer Fragen hat, kann die Bibliothekarin oder den Bibliothekar fragen. Sie helfen gern bei der Suche und geben Tipps, welche Bücher gut zum eigenen Alter passen. An einigen Tischen kann man auch Hausaufgaben machen oder an Computern im Internet recherchieren.",
+      "lang": "In der Stadtbibliothek stehen Tausende Bücher in langen Regalen. Es ist dort meistens angenehm ruhig, damit alle in Ruhe lesen können. Wer ein bestimmtes Buch sucht, schaut am Computer nach, in welchem Regal es steht. Jedes Buch hat eine Nummer auf dem Buchrücken. Mit dem Bibliotheksausweis kann man Bücher ausleihen. Ausgeliehene Bücher müssen nach einigen Wochen zurückgebracht werden. Wer zu spät kommt, zahlt oft eine kleine Gebühr. Viele Bibliotheken verleihen auch Hörbücher, Spiele, Zeitschriften und Filme.\n\nFür Kinder gibt es meist eine eigene Kinderecke mit Sitzkissen und Bilderbüchern. Die Bücher sind dort nach Themen sortiert: Tierbücher, Abenteuergeschichten, Sachbücher über Ritter oder den Weltraum. Wer Fragen hat, kann die Bibliothekarin oder den Bibliothekar fragen. Sie helfen gern bei der Suche und geben Tipps, welche Bücher gut zum eigenen Alter passen. An einigen Tischen kann man auch Hausaufgaben machen oder an Computern im Internet recherchieren.\n\nIn vielen Bibliotheken finden auch Veranstaltungen statt. Es gibt Vorlesestunden, Bastelnachmittage und Lesewettbewerbe. Manche Schulklassen besuchen die Bibliothek regelmäßig. Dort lernen die Kinder, wie man sich in den Regalen zurechtfindet und wie man im Lexikon etwas nachschlägt. Eine Bibliothek ist also viel mehr als ein Raum voller Bücher. Sie ist ein Ort zum Entdecken, Lernen und Träumen. Und das Beste daran: Für Kinder ist der Ausweis in vielen Städten kostenlos. Wer also neugierig ist, sollte unbedingt einmal vorbeischauen und sich ein spannendes Buch aussuchen."
+    }
+  },
+  {
+    "id": "mein-ranzen",
+    "title": "Mein Ranzen",
+    "topic": "schule",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Mein Ranzen ist blau. Er hat einen Stern. Im Ranzen sind ein Heft, ein Buch und eine Dose. In der Dose ist mein Brot.",
+      "mittel": "Mein Ranzen ist blau. Er hat einen Stern. Im Ranzen sind ein Heft, ein Buch und eine Dose. In der Dose ist mein Brot.\n\nIm Mäppchen liegen viele Stifte. Ich habe einen Bleistift, einen Radiergummi und einen Spitzer. Die Buntstifte sind rot, gelb, grün und blau.",
+      "lang": "Mein Ranzen ist blau. Er hat einen Stern. Im Ranzen sind ein Heft, ein Buch und eine Dose. In der Dose ist mein Brot.\n\nIm Mäppchen liegen viele Stifte. Ich habe einen Bleistift, einen Radiergummi und einen Spitzer. Die Buntstifte sind rot, gelb, grün und blau.\n\nAm Abend packe ich den Ranzen. Ich lege das Heft hinein. Ich lege das Buch dazu. Die Trinkflasche kommt in die Seitentasche. Jetzt bin ich bereit für den Morgen."
+    }
+  },
+  {
+    "id": "was-ist-das-tafel",
+    "title": "Was ist das?",
+    "topic": "schule",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich hänge vorn in der Klasse. Ich bin groß und grün. Die Lehrerin schreibt auf mich. Dann wische ich wieder sauber. Was bin ich?"
+    },
+    "solution": "die Tafel"
+  },
+  {
+    "id": "abc-gedicht",
+    "title": "Das ABC",
+    "topic": "schule",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "A wie Affe, B wie Ball,\nC wie Clown im Zirkusstall.\nD wie Dose, E wie Eis,\nF wie Fisch, ganz kalt und weiß.\nWer das ABC schon kann,\nfängt mit dem Lesen an."
+    }
+  },
+  {
+    "id": "mein-erster-schultag",
+    "title": "Mein erster Schultag",
+    "topic": "schule",
+    "grade": 2,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Samstag, 14. August\n\nHeute bin ich in die Schule gekommen. Ich habe eine große Schultüte bekommen. Sie war rot und hatte einen Drachen darauf. In der Aula haben die Großen ein Lied gesungen. Dann hat mich meine Lehrerin begrüßt. Papa hat ein Foto gemacht.",
+      "mittel": "Samstag, 14. August\n\nHeute bin ich in die Schule gekommen. Ich habe eine große Schultüte bekommen. Sie war rot und hatte einen Drachen darauf. In der Aula haben die Großen ein Lied gesungen. Dann hat mich meine Lehrerin begrüßt. Papa hat ein Foto gemacht.\n\nWir sind in unsere Klasse gegangen. Dort hat jedes Kind ein Namensschild bekommen. Ich sitze neben Emma. Wir haben zusammen ein Bild gemalt.",
+      "lang": "Samstag, 14. August\n\nHeute bin ich in die Schule gekommen. Ich habe eine große Schultüte bekommen. Sie war rot und hatte einen Drachen darauf. In der Aula haben die Großen ein Lied gesungen. Dann hat mich meine Lehrerin begrüßt. Papa hat ein Foto gemacht.\n\nWir sind in unsere Klasse gegangen. Dort hat jedes Kind ein Namensschild bekommen. Ich sitze neben Emma. Wir haben zusammen ein Bild gemalt.\n\nAm Nachmittag haben wir mit Oma und Opa gefeiert. Ich habe die Schultüte ausgepackt. Darin waren Stifte, ein Buch und Gummibärchen. Opa hat viele Fotos gemacht. Ich bin jetzt ein Schulkind! Am Montag geht es richtig los."
+    }
+  },
+  {
+    "id": "kresse-pflanzen",
+    "title": "Wir pflanzen Kresse",
+    "topic": "schule",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Was brauchst du? Du brauchst eine kleine Schale, etwas Watte, Wasser und Kressesamen. Lege die Watte in die Schale. Gieße so viel Wasser darauf, dass sie ganz feucht ist. Achte darauf, dass kein Wasser in der Schale steht!",
+      "mittel": "Was brauchst du? Du brauchst eine kleine Schale, etwas Watte, Wasser und Kressesamen. Lege die Watte in die Schale. Gieße so viel Wasser darauf, dass sie ganz feucht ist. Achte darauf, dass kein Wasser in der Schale steht!\n\nStreue nun die Samen auf die Watte. Drücke sie leicht an. Stelle die Schale an einen hellen Platz, zum Beispiel auf die Fensterbank.",
+      "lang": "Was brauchst du? Du brauchst eine kleine Schale, etwas Watte, Wasser und Kressesamen. Lege die Watte in die Schale. Gieße so viel Wasser darauf, dass sie ganz feucht ist. Achte darauf, dass kein Wasser in der Schale steht!\n\nStreue nun die Samen auf die Watte. Drücke sie leicht an. Stelle die Schale an einen hellen Platz, zum Beispiel auf die Fensterbank.\n\nPrüfe jeden Tag, ob die Watte noch feucht ist. Schon nach einem Tag siehst du kleine weiße Keime. Nach etwa einer Woche ist die Kresse grün und hoch gewachsen. Schneide sie mit einer Schere ab. Lege sie auf ein Brot mit Butter. Lecker!"
+    }
+  },
+  {
+    "id": "im-museum",
+    "title": "Im Museum",
+    "topic": "schule",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Am Freitag besuchte die Klasse 3a das Naturkundemuseum. In der großen Halle stand ein riesiges Dinosaurierskelett. Die Kinder legten den Kopf in den Nacken und staunten. „Der ist ja so groß wie ein Haus!“, rief Noah. Frau Schmidt lachte. „Das ist ein Diplodocus“, erklärte sie. „Er fraß nur Pflanzen und lebte vor sehr langer Zeit.“",
+      "mittel": "Am Freitag besuchte die Klasse 3a das Naturkundemuseum. In der großen Halle stand ein riesiges Dinosaurierskelett. Die Kinder legten den Kopf in den Nacken und staunten. „Der ist ja so groß wie ein Haus!“, rief Noah. Frau Schmidt lachte. „Das ist ein Diplodocus“, erklärte sie. „Er fraß nur Pflanzen und lebte vor sehr langer Zeit.“\n\nDanach gingen die Kinder in den Raum mit den Edelsteinen. Die Steine glitzerten in allen Farben. Einige waren rot wie Kirschen, andere grün wie Gras. Fatma zeichnete einen großen Bergkristall in ihr Heft. Ben las die kleinen Schilder laut vor, damit alle wussten, wie die Steine hießen.",
+      "lang": "Am Freitag besuchte die Klasse 3a das Naturkundemuseum. In der großen Halle stand ein riesiges Dinosaurierskelett. Die Kinder legten den Kopf in den Nacken und staunten. „Der ist ja so groß wie ein Haus!“, rief Noah. Frau Schmidt lachte. „Das ist ein Diplodocus“, erklärte sie. „Er fraß nur Pflanzen und lebte vor sehr langer Zeit.“\n\nDanach gingen die Kinder in den Raum mit den Edelsteinen. Die Steine glitzerten in allen Farben. Einige waren rot wie Kirschen, andere grün wie Gras. Fatma zeichnete einen großen Bergkristall in ihr Heft. Ben las die kleinen Schilder laut vor, damit alle wussten, wie die Steine hießen.\n\nZum Schluss durften alle in der Forscherwerkstatt selbst arbeiten. Mit Lupen betrachteten sie Muscheln, Federn und Schneckenhäuser. Noah entdeckte in einem Stein sogar einen versteinerten Abdruck. „Das ist ein Ammonit“, sagte die Museumsführerin. „Er ist viele Millionen Jahre alt.“ Noah konnte es kaum glauben. Auf der Rückfahrt im Bus redeten alle durcheinander. Jeder wollte erzählen, was ihm am besten gefallen hatte. Noah hielt dabei die ganze Zeit ein Bild von seinem Ammoniten in der Hand."
+    }
+  },
+  {
+    "id": "die-projektwoche",
+    "title": "Die Projektwoche",
+    "topic": "schule",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["futur"],
+    "variants": {
+      "kurz": "Nächste Woche wird an unserer Schule etwas Besonderes passieren. Es wird eine Projektwoche geben. Jedes Kind wird sich ein Projekt aussuchen. Unsere Klasse wird einen Schulgarten anlegen. Die Klasse 4b wird ein Theaterstück einüben. Andere Kinder werden eine Schülerzeitung schreiben. Eine Gruppe wird sogar einen eigenen Trickfilm drehen. In dieser Woche wird es keinen normalen Unterricht geben.",
+      "mittel": "Nächste Woche wird an unserer Schule etwas Besonderes passieren. Es wird eine Projektwoche geben. Jedes Kind wird sich ein Projekt aussuchen. Unsere Klasse wird einen Schulgarten anlegen. Die Klasse 4b wird ein Theaterstück einüben. Andere Kinder werden eine Schülerzeitung schreiben. Eine Gruppe wird sogar einen eigenen Trickfilm drehen. In dieser Woche wird es keinen normalen Unterricht geben.\n\nIch habe mich für den Schulgarten entschieden. Wir werden Beete umgraben, Kartoffeln setzen und Sonnenblumen säen. Herr Yilmaz wird uns zeigen, wie man einen Kompost anlegt. Ich werde meine alten Gummistiefel mitbringen, denn es wird bestimmt matschig. Meine Freundin Nora wird auch mitmachen. Wir werden zusammen ein Schild für unser Beet malen. Darauf wird in großen Buchstaben „Klasse 3a“ stehen.",
+      "lang": "Nächste Woche wird an unserer Schule etwas Besonderes passieren. Es wird eine Projektwoche geben. Jedes Kind wird sich ein Projekt aussuchen. Unsere Klasse wird einen Schulgarten anlegen. Die Klasse 4b wird ein Theaterstück einüben. Andere Kinder werden eine Schülerzeitung schreiben. Eine Gruppe wird sogar einen eigenen Trickfilm drehen. In dieser Woche wird es keinen normalen Unterricht geben.\n\nIch habe mich für den Schulgarten entschieden. Wir werden Beete umgraben, Kartoffeln setzen und Sonnenblumen säen. Herr Yilmaz wird uns zeigen, wie man einen Kompost anlegt. Ich werde meine alten Gummistiefel mitbringen, denn es wird bestimmt matschig. Meine Freundin Nora wird auch mitmachen. Wir werden zusammen ein Schild für unser Beet malen. Darauf wird in großen Buchstaben „Klasse 3a“ stehen.\n\nAm Freitag wird es ein großes Schulfest geben. Dann werden alle Klassen zeigen, was sie geschafft haben. Die Eltern werden kommen, und die Theatergruppe wird ihr Stück aufführen. Wir werden Kresse und Kräuter verkaufen. Das Geld werden wir für neue Gartengeräte sparen. Am Abend werden alle zusammen ein Lied singen, das die Musikgruppe geschrieben hat. Ich bin schon sehr gespannt, wie die Woche wird!"
+    }
+  },
+  {
+    "id": "schulen-in-anderen-laendern",
+    "title": "Schule in anderen Ländern",
+    "topic": "schule",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Kinder auf der ganzen Welt gehen zur Schule, aber die Schulen sehen sehr unterschiedlich aus. In Deutschland beginnt die Schule meistens im Alter von sechs Jahren, wenn die Kinder in die erste Klasse kommen. In England kommen Kinder schon mit vier oder fünf Jahren in die Schule. Dort tragen viele Kinder eine Schuluniform mit Pullover und Krawatte.",
+      "mittel": "Kinder auf der ganzen Welt gehen zur Schule, aber die Schulen sehen sehr unterschiedlich aus. In Deutschland beginnt die Schule meistens im Alter von sechs Jahren, wenn die Kinder in die erste Klasse kommen. In England kommen Kinder schon mit vier oder fünf Jahren in die Schule. Dort tragen viele Kinder eine Schuluniform mit Pullover und Krawatte.\n\nIn Japan putzen die Kinder ihr Klassenzimmer selbst. Nach dem Unterricht fegen sie den Boden und wischen die Tische ab. Das Mittagessen essen sie gemeinsam in der Klasse. In Finnland bekommen alle Kinder ein kostenloses Mittagessen in der Schule. Auch in vielen deutschen Ganztagsschulen essen die Kinder mittags gemeinsam in einer Mensa.",
+      "lang": "Kinder auf der ganzen Welt gehen zur Schule, aber die Schulen sehen sehr unterschiedlich aus. In Deutschland beginnt die Schule meistens im Alter von sechs Jahren, wenn die Kinder in die erste Klasse kommen. In England kommen Kinder schon mit vier oder fünf Jahren in die Schule. Dort tragen viele Kinder eine Schuluniform mit Pullover und Krawatte.\n\nIn Japan putzen die Kinder ihr Klassenzimmer selbst. Nach dem Unterricht fegen sie den Boden und wischen die Tische ab. Das Mittagessen essen sie gemeinsam in der Klasse. In Finnland bekommen alle Kinder ein kostenloses Mittagessen in der Schule. Auch in vielen deutschen Ganztagsschulen essen die Kinder mittags gemeinsam in einer Mensa.\n\nIn manchen Ländern ist der Schulweg sehr weit. In einigen Gegenden von Australien leben Familien so weit voneinander entfernt, dass die Kinder zu Hause lernen. Ihre Lehrkräfte sprechen über das Internet mit ihnen. Früher lief dieser Unterricht über Funkgeräte. In manchen Dörfern gibt es nur einen einzigen Klassenraum für alle Altersstufen. Trotz aller Unterschiede haben Schulkinder überall etwas gemeinsam: Sie lernen lesen, schreiben und rechnen und finden Freunde."
+    }
+  },
+  {
+    "id": "der-klassenrat",
+    "title": "Der Klassenrat",
+    "topic": "schule",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praesens", "satzglieder"],
+    "variants": {
+      "kurz": "In vielen Schulen gibt es einen Klassenrat. Der Klassenrat ist eine Versammlung aller Kinder einer Klasse. Er trifft sich meistens einmal in der Woche. Die Kinder sitzen dabei im Kreis. Jeder kann ein Thema einbringen. Die Themen stehen vorher auf einem Zettel an der Wandzeitung. Manchmal geht es um Streit in der Pause. Manchmal plant die Klasse einen Ausflug oder ein Fest. Die Lehrkraft hört meistens nur zu und hilft, wenn es nötig ist.",
+      "mittel": "In vielen Schulen gibt es einen Klassenrat. Der Klassenrat ist eine Versammlung aller Kinder einer Klasse. Er trifft sich meistens einmal in der Woche. Die Kinder sitzen dabei im Kreis. Jeder kann ein Thema einbringen. Die Themen stehen vorher auf einem Zettel an der Wandzeitung. Manchmal geht es um Streit in der Pause. Manchmal plant die Klasse einen Ausflug oder ein Fest. Die Lehrkraft hört meistens nur zu und hilft, wenn es nötig ist.\n\nIm Klassenrat gibt es feste Aufgaben. Ein Kind leitet die Sitzung. Ein anderes Kind schreibt das Protokoll. Ein drittes Kind achtet auf die Zeit. Ein viertes Kind passt auf die Gesprächsregeln auf. Die Aufgaben wechseln jede Woche. So lernt jedes Kind, Verantwortung zu übernehmen. Wer etwas sagen möchte, meldet sich. Niemand darf einen anderen auslachen. Alle sprechen freundlich miteinander.",
+      "lang": "In vielen Schulen gibt es einen Klassenrat. Der Klassenrat ist eine Versammlung aller Kinder einer Klasse. Er trifft sich meistens einmal in der Woche. Die Kinder sitzen dabei im Kreis. Jeder kann ein Thema einbringen. Die Themen stehen vorher auf einem Zettel an der Wandzeitung. Manchmal geht es um Streit in der Pause. Manchmal plant die Klasse einen Ausflug oder ein Fest. Die Lehrkraft hört meistens nur zu und hilft, wenn es nötig ist.\n\nIm Klassenrat gibt es feste Aufgaben. Ein Kind leitet die Sitzung. Ein anderes Kind schreibt das Protokoll. Ein drittes Kind achtet auf die Zeit. Ein viertes Kind passt auf die Gesprächsregeln auf. Die Aufgaben wechseln jede Woche. So lernt jedes Kind, Verantwortung zu übernehmen. Wer etwas sagen möchte, meldet sich. Niemand darf einen anderen auslachen. Alle sprechen freundlich miteinander.\n\nAm Ende jedes Themas stimmen die Kinder ab. Die Mehrheit entscheidet. Die Beschlüsse stehen im Protokoll. In der nächsten Sitzung prüft die Klasse, ob alles geklappt hat. Der Klassenrat hat viele Vorteile. Die Kinder lernen, ihre Meinung zu sagen und anderen zuzuhören. Sie lösen Probleme gemeinsam und fair. Außerdem merken sie, dass ihre Stimme zählt. Viele Erwachsene machen es übrigens genauso, zum Beispiel im Gemeinderat oder im Bundestag. Auch dort besprechen Menschen Probleme, hören einander zu und stimmen am Ende ab."
+    }
+  },
+  {
+    "id": "klassenfahrt-tagebuch",
+    "title": "Klassenfahrt an die Nordsee",
+    "topic": "schule",
+    "grade": 4,
+    "type": "tagebuch",
+    "focus": ["perfekt", "komposita"],
+    "variants": {
+      "kurz": "Montag, 12. Mai\n\nHeute sind wir mit dem Bus an die Nordsee gefahren. Die Fahrt hat fast fünf Stunden gedauert. Unterwegs haben wir Lieder gesungen und Kartenspiele gespielt. In der Jugendherberge haben wir unsere Zimmer bezogen. Ich schlafe mit Aylin, Greta und Sofia in einem Vierbettzimmer. Ich habe mir das obere Etagenbett ausgesucht, weil man von dort aus dem Fenster schauen kann. Am Abend sind wir noch am Deich spazieren gegangen und haben den Sonnenuntergang angeschaut.",
+      "mittel": "Montag, 12. Mai\n\nHeute sind wir mit dem Bus an die Nordsee gefahren. Die Fahrt hat fast fünf Stunden gedauert. Unterwegs haben wir Lieder gesungen und Kartenspiele gespielt. In der Jugendherberge haben wir unsere Zimmer bezogen. Ich schlafe mit Aylin, Greta und Sofia in einem Vierbettzimmer. Ich habe mir das obere Etagenbett ausgesucht, weil man von dort aus dem Fenster schauen kann. Am Abend sind wir noch am Deich spazieren gegangen und haben den Sonnenuntergang angeschaut.\n\nDienstag, 13. Mai\n\nHeute haben wir eine Wattwanderung gemacht. Ein Wattführer hat uns alles erklärt. Wir sind barfuß durch den kalten Schlick gelaufen. Ich habe einen Wattwurm und viele kleine Krebse entdeckt. Greta ist im Matsch stecken geblieben und hat ihren Schuh verloren. Der Wattführer hat den Schuh mit einem Ruck aus dem Schlick gezogen. Wir haben alle gelacht, auch Greta. Am Abend haben wir in der Herberge Pfannkuchen gegessen.",
+      "lang": "Montag, 12. Mai\n\nHeute sind wir mit dem Bus an die Nordsee gefahren. Die Fahrt hat fast fünf Stunden gedauert. Unterwegs haben wir Lieder gesungen und Kartenspiele gespielt. In der Jugendherberge haben wir unsere Zimmer bezogen. Ich schlafe mit Aylin, Greta und Sofia in einem Vierbettzimmer. Ich habe mir das obere Etagenbett ausgesucht, weil man von dort aus dem Fenster schauen kann. Am Abend sind wir noch am Deich spazieren gegangen und haben den Sonnenuntergang angeschaut.\n\nDienstag, 13. Mai\n\nHeute haben wir eine Wattwanderung gemacht. Ein Wattführer hat uns alles erklärt. Wir sind barfuß durch den kalten Schlick gelaufen. Ich habe einen Wattwurm und viele kleine Krebse entdeckt. Greta ist im Matsch stecken geblieben und hat ihren Schuh verloren. Der Wattführer hat den Schuh mit einem Ruck aus dem Schlick gezogen. Wir haben alle gelacht, auch Greta. Am Abend haben wir in der Herberge Pfannkuchen gegessen.\n\nMittwoch, 14. Mai\n\nAm Vormittag haben wir die Seehundstation besucht. Dort werden junge Seehunde gepflegt, die ihre Mutter verloren haben. Wir haben bei der Fütterung zugeschaut. Am Nachmittag haben wir am Strand eine riesige Sandburg gebaut. Am Abend hat es eine Disco im Gemeinschaftsraum gegeben. Herr Kaya hat als DJ die Musik ausgesucht und sogar selbst getanzt. Wir sind erst um zehn Uhr ins Bett gegangen. Morgen fahren wir leider schon wieder nach Hause. Ich habe noch nie eine so schöne Woche erlebt."
+    }
+  }
+]

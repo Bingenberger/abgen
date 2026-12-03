@@ -1,0 +1,154 @@
+[
+  {
+    "id": "die-baeckerin",
+    "title": "Die Bäckerin",
+    "topic": "berufe",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Frau Kaya ist Bäckerin. Sie steht sehr früh auf. Dann ist es noch dunkel. Sie backt Brot und Brötchen.",
+      "mittel": "Frau Kaya ist Bäckerin. Sie steht sehr früh auf. Dann ist es noch dunkel. Sie backt Brot und Brötchen.\n\nIn der Backstube ist es warm. Frau Kaya knetet den Teig. Sie formt Brezeln und Hörnchen. Dann schiebt sie die Bleche in den Ofen.",
+      "lang": "Frau Kaya ist Bäckerin. Sie steht sehr früh auf. Dann ist es noch dunkel. Sie backt Brot und Brötchen.\n\nIn der Backstube ist es warm. Frau Kaya knetet den Teig. Sie formt Brezeln und Hörnchen. Dann schiebt sie die Bleche in den Ofen.\n\nUm sechs Uhr öffnet der Laden. Die ersten Kunden kommen. Ein Mann kauft vier Brötchen. Ein Kind kauft eine Brezel. Es duftet herrlich. Am Mittag ist Frau Kaya müde. Dann geht sie nach Hause."
+    }
+  },
+  {
+    "id": "raetsel-zahnarzt",
+    "title": "Wer bin ich?",
+    "topic": "berufe",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich trage einen weißen Kittel. Du sitzt auf meinem Stuhl. Du machst den Mund weit auf. Ich schaue deine Zähne an. Wer bin ich?"
+    },
+    "solution": "die Zahnärztin oder der Zahnarzt"
+  },
+  {
+    "id": "beim-tierarzt",
+    "title": "Beim Tierarzt",
+    "topic": "berufe",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Unser Kater Felix ist krank. Er frisst nicht. Wir bringen ihn zum Tierarzt. Felix sitzt in einem Korb.",
+      "mittel": "Unser Kater Felix ist krank. Er frisst nicht. Wir bringen ihn zum Tierarzt. Felix sitzt in einem Korb.\n\nHerr Doktor Wolf ist sehr nett. Er hat warme Hände. Er hört das kleine Herz von Felix ab. Dann tastet er den dicken Bauch ab.",
+      "lang": "Unser Kater Felix ist krank. Er frisst nicht. Wir bringen ihn zum Tierarzt. Felix sitzt in einem Korb.\n\nHerr Doktor Wolf ist sehr nett. Er hat warme Hände. Er hört das kleine Herz von Felix ab. Dann tastet er den dicken Bauch ab.\n\nFelix hat Bauchweh. Er bekommt eine kleine Spritze. Felix maunzt laut. Ich streichle sein weiches Fell. Zu Hause bekommt er leichtes Futter. Nach zwei Tagen ist Felix wieder munter. Er spielt mit seiner Maus."
+    }
+  },
+  {
+    "id": "tag-bei-der-feuerwehr",
+    "title": "Ein Tag bei der Feuerwehr",
+    "topic": "berufe",
+    "grade": 2,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Donnerstag, 15. Mai\n\nHeute hat unsere Klasse die Feuerwache besucht. Wir sind mit dem Bus hingefahren. Eine Feuerwehrfrau hat uns am Tor begrüßt. Sie heißt Frau Brandt und hat schon viele Brände gelöscht. Sie hat uns gezeigt, wo die Feuerwehrleute schlafen und essen.",
+      "mittel": "Donnerstag, 15. Mai\n\nHeute hat unsere Klasse die Feuerwache besucht. Wir sind mit dem Bus hingefahren. Eine Feuerwehrfrau hat uns am Tor begrüßt. Sie heißt Frau Brandt und hat schon viele Brände gelöscht. Sie hat uns gezeigt, wo die Feuerwehrleute schlafen und essen.\n\nDann haben wir die großen roten Fahrzeuge angeschaut. Ich habe in einem Löschfahrzeug gesessen. Frau Brandt hat die Leiter hochgefahren. Sie war so hoch wie ein Haus.",
+      "lang": "Donnerstag, 15. Mai\n\nHeute hat unsere Klasse die Feuerwache besucht. Wir sind mit dem Bus hingefahren. Eine Feuerwehrfrau hat uns am Tor begrüßt. Sie heißt Frau Brandt und hat schon viele Brände gelöscht. Sie hat uns gezeigt, wo die Feuerwehrleute schlafen und essen.\n\nDann haben wir die großen roten Fahrzeuge angeschaut. Ich habe in einem Löschfahrzeug gesessen. Frau Brandt hat die Leiter hochgefahren. Sie war so hoch wie ein Haus.\n\nZum Schluss haben wir selbst mit einem Schlauch gespritzt. Das Wasser hat sehr stark gedrückt. Wir haben zu zweit den Schlauch gehalten. Plötzlich hat die Sirene geheult. Die Feuerwehrleute sind zu einem Einsatz gefahren. Wir haben vom Hof aus gewinkt. Ich möchte später auch zur Feuerwehr gehen."
+    }
+  },
+  {
+    "id": "die-muellabfuhr",
+    "title": "Die Müllabfuhr",
+    "topic": "berufe",
+    "grade": 2,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Jede Woche kommt die Müllabfuhr. Das Müllauto ist groß und laut. Die Müllwerkerinnen und Müllwerker tragen orange Kleidung. So sieht man sie gut auf der Straße, auch wenn es noch dunkel ist.",
+      "mittel": "Jede Woche kommt die Müllabfuhr. Das Müllauto ist groß und laut. Die Müllwerkerinnen und Müllwerker tragen orange Kleidung. So sieht man sie gut auf der Straße, auch wenn es noch dunkel ist.\n\nSie schieben die Mülltonnen zum Müllauto. Ein Greifarm hebt die Tonne hoch und kippt sie aus. Hinten im Wagen presst eine Maschine den Müll zusammen. So passt viel mehr hinein.",
+      "lang": "Jede Woche kommt die Müllabfuhr. Das Müllauto ist groß und laut. Die Müllwerkerinnen und Müllwerker tragen orange Kleidung. So sieht man sie gut auf der Straße, auch wenn es noch dunkel ist.\n\nSie schieben die Mülltonnen zum Müllauto. Ein Greifarm hebt die Tonne hoch und kippt sie aus. Hinten im Wagen presst eine Maschine den Müll zusammen. So passt viel mehr hinein.\n\nEs gibt verschiedene Tonnen. In die Biotonne kommen Essensreste und Gartenabfälle. In die Papiertonne kommen Zeitungen und Kartons. Verpackungen aus Plastik kommen in die gelbe Tonne oder den gelben Sack. Glas bringt man zum Container. Der Müll wird getrennt, damit man viele Dinge wiederverwerten kann. Ohne die Müllabfuhr würden unsere Straßen schnell schmutzig werden."
+    }
+  },
+  {
+    "id": "berufe-gedicht",
+    "title": "Was ich werden will",
+    "topic": "berufe",
+    "grade": 2,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "kurz": "Ich werd vielleicht ein Gärtner sein,\nich pflanze Blumen, groß und klein.\nVielleicht werd ich auch Ärztin dann\nund helfe, wo ich helfen kann.\nVielleicht bau ich ein hohes Haus,\nvielleicht flieg ich zum Mond hinaus."
+    }
+  },
+  {
+    "id": "papas-nachtschicht",
+    "title": "Papas Nachtschicht",
+    "topic": "berufe",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Emmas Vater arbeitete als Krankenpfleger im Krankenhaus. Manchmal musste er nachts arbeiten. Dann ging er am Abend aus dem Haus, wenn Emma ins Bett ging. „Warum musst du immer nachts arbeiten?“, fragte Emma eines Abends. „Kranke Menschen brauchen auch in der Nacht Hilfe“, antwortete Papa. „Jemand muss doch da sein, wenn sie klingeln.“",
+      "mittel": "Emmas Vater arbeitete als Krankenpfleger im Krankenhaus. Manchmal musste er nachts arbeiten. Dann ging er am Abend aus dem Haus, wenn Emma ins Bett ging. „Warum musst du immer nachts arbeiten?“, fragte Emma eines Abends. „Kranke Menschen brauchen auch in der Nacht Hilfe“, antwortete Papa. „Jemand muss doch da sein, wenn sie klingeln.“\n\nIn den Ferien durfte Emma ihren Vater einmal am frühen Abend auf seiner Station besuchen. Sie sah viele Betten, Geräte mit blinkenden Lichtern und lange Flure. Papa stellte ihr seine Kolleginnen und Kollegen vor. Eine Ärztin zeigte ihr, wie man Fieber misst und den Puls fühlt. Emma durfte sogar ein Stethoskop ausprobieren.",
+      "lang": "Emmas Vater arbeitete als Krankenpfleger im Krankenhaus. Manchmal musste er nachts arbeiten. Dann ging er am Abend aus dem Haus, wenn Emma ins Bett ging. „Warum musst du immer nachts arbeiten?“, fragte Emma eines Abends. „Kranke Menschen brauchen auch in der Nacht Hilfe“, antwortete Papa. „Jemand muss doch da sein, wenn sie klingeln.“\n\nIn den Ferien durfte Emma ihren Vater einmal am frühen Abend auf seiner Station besuchen. Sie sah viele Betten, Geräte mit blinkenden Lichtern und lange Flure. Papa stellte ihr seine Kolleginnen und Kollegen vor. Eine Ärztin zeigte ihr, wie man Fieber misst und den Puls fühlt. Emma durfte sogar ein Stethoskop ausprobieren.\n\nEin alter Mann in einem der Zimmer winkte Emma zu. „Dein Papa bringt mich jede Nacht zum Lachen“, sagte er. Emma war stolz. Am nächsten Morgen kam ihr Vater müde nach Hause, als sie gerade frühstückte. Er gab ihr einen Kuss und legte sich schlafen. Emma war den ganzen Vormittag besonders leise. Sie malte ein Bild von Papa im Krankenhaus und legte es neben sein Bett. Als er aufwachte, freute er sich sehr."
+    }
+  },
+  {
+    "id": "ein-interview-fuehren",
+    "title": "Ein Interview führen",
+    "topic": "berufe",
+    "grade": 3,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Möchtest du herausfinden, wie ein Beruf wirklich ist? Dann führe ein Interview! Frage zuerst einen Erwachsenen, ob er oder sie Zeit für dich hat. Das kann deine Nachbarin, dein Onkel oder die Hausmeisterin der Schule sein. Verabredet einen Termin, an dem ihr in Ruhe sprechen könnt. Ihr könnt euch zum Beispiel am Arbeitsplatz treffen. Dann siehst du gleich, wo und wie die Person arbeitet.",
+      "mittel": "Möchtest du herausfinden, wie ein Beruf wirklich ist? Dann führe ein Interview! Frage zuerst einen Erwachsenen, ob er oder sie Zeit für dich hat. Das kann deine Nachbarin, dein Onkel oder die Hausmeisterin der Schule sein. Verabredet einen Termin, an dem ihr in Ruhe sprechen könnt. Ihr könnt euch zum Beispiel am Arbeitsplatz treffen. Dann siehst du gleich, wo und wie die Person arbeitet.\n\nÜberlege dir vorher gute Fragen und schreibe sie auf. Stelle offene Fragen, auf die man nicht nur mit Ja oder Nein antworten kann. Gute Fragen sind zum Beispiel: Was machen Sie an einem normalen Arbeitstag? Was gefällt Ihnen an Ihrem Beruf? Was ist manchmal schwierig? Welche Ausbildung braucht man dafür?",
+      "lang": "Möchtest du herausfinden, wie ein Beruf wirklich ist? Dann führe ein Interview! Frage zuerst einen Erwachsenen, ob er oder sie Zeit für dich hat. Das kann deine Nachbarin, dein Onkel oder die Hausmeisterin der Schule sein. Verabredet einen Termin, an dem ihr in Ruhe sprechen könnt. Ihr könnt euch zum Beispiel am Arbeitsplatz treffen. Dann siehst du gleich, wo und wie die Person arbeitet.\n\nÜberlege dir vorher gute Fragen und schreibe sie auf. Stelle offene Fragen, auf die man nicht nur mit Ja oder Nein antworten kann. Gute Fragen sind zum Beispiel: Was machen Sie an einem normalen Arbeitstag? Was gefällt Ihnen an Ihrem Beruf? Was ist manchmal schwierig? Welche Ausbildung braucht man dafür?\n\nNimm zum Interview einen Block und einen Stift mit. Begrüße deine Gesprächspartnerin freundlich und bedanke dich, dass sie Zeit hat. Stelle deine Fragen nacheinander und höre gut zu. Schreibe die wichtigsten Antworten in Stichpunkten auf. Wenn du etwas nicht verstehst, frage nach! Bedanke dich am Ende noch einmal. Zu Hause schreibst du aus deinen Notizen einen kleinen Bericht. Vielleicht kannst du ihn in der Klasse vorstellen. Frage aber vorher, ob die Person damit einverstanden ist."
+    }
+  },
+  {
+    "id": "raetsel-berufe",
+    "title": "Welcher Beruf ist das?",
+    "topic": "berufe",
+    "grade": 3,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Sie arbeitet in einem großen Haus voller Bücher. Wenn du ein Buch suchst, hilft sie dir. Sie weiß genau, in welchem Regal es steht. Sie gibt dir die Bücher mit nach Hause. Nach einigen Wochen bringst du sie ihr zurück. Manchmal liest sie Kindern Geschichten vor. Welchen Beruf hat sie?"
+    },
+    "solution": "Bibliothekarin"
+  },
+  {
+    "id": "der-zukunftstag",
+    "title": "Der Zukunftstag",
+    "topic": "berufe",
+    "grade": 4,
+    "type": "tagebuch",
+    "focus": ["perfekt", "komposita"],
+    "variants": {
+      "kurz": "Donnerstag, 24. April\n\nHeute war Zukunftstag, und ich durfte meine Tante Nadja in ihrer Autowerkstatt besuchen. Sie ist Kfz-Mechatronikerin und repariert Autos, Transporter und manchmal sogar Wohnmobile. Um sieben Uhr hat ihr Arbeitstag begonnen. Mama hat mich mit dem Auto hingebracht. Ich habe vor Aufregung kaum geschlafen. Zuerst hat sie mir einen blauen Arbeitsanzug und Sicherheitsschuhe gegeben. Die Schuhe haben vorn eine Stahlkappe, damit man sich nicht verletzt, wenn etwas Schweres herunterfällt.",
+      "mittel": "Donnerstag, 24. April\n\nHeute war Zukunftstag, und ich durfte meine Tante Nadja in ihrer Autowerkstatt besuchen. Sie ist Kfz-Mechatronikerin und repariert Autos, Transporter und manchmal sogar Wohnmobile. Um sieben Uhr hat ihr Arbeitstag begonnen. Mama hat mich mit dem Auto hingebracht. Ich habe vor Aufregung kaum geschlafen. Zuerst hat sie mir einen blauen Arbeitsanzug und Sicherheitsschuhe gegeben. Die Schuhe haben vorn eine Stahlkappe, damit man sich nicht verletzt, wenn etwas Schweres herunterfällt.\n\nDas erste Auto hatte ein Problem mit den Bremsen. Tante Nadja hat es mit der Hebebühne hochgefahren. Ich habe unter das Auto geschaut und die Bremsscheiben gesehen. Dann hat sie einen Computer an das Auto angeschlossen. Der Computer hat angezeigt, welches Teil kaputt war. Ich durfte die neuen Bremsbeläge reichen und ein paar Schrauben festdrehen. Danach hat Tante Nadja eine Probefahrt auf dem Hof gemacht, und ich habe auf dem Beifahrersitz gesessen.",
+      "lang": "Donnerstag, 24. April\n\nHeute war Zukunftstag, und ich durfte meine Tante Nadja in ihrer Autowerkstatt besuchen. Sie ist Kfz-Mechatronikerin und repariert Autos, Transporter und manchmal sogar Wohnmobile. Um sieben Uhr hat ihr Arbeitstag begonnen. Mama hat mich mit dem Auto hingebracht. Ich habe vor Aufregung kaum geschlafen. Zuerst hat sie mir einen blauen Arbeitsanzug und Sicherheitsschuhe gegeben. Die Schuhe haben vorn eine Stahlkappe, damit man sich nicht verletzt, wenn etwas Schweres herunterfällt.\n\nDas erste Auto hatte ein Problem mit den Bremsen. Tante Nadja hat es mit der Hebebühne hochgefahren. Ich habe unter das Auto geschaut und die Bremsscheiben gesehen. Dann hat sie einen Computer an das Auto angeschlossen. Der Computer hat angezeigt, welches Teil kaputt war. Ich durfte die neuen Bremsbeläge reichen und ein paar Schrauben festdrehen. Danach hat Tante Nadja eine Probefahrt auf dem Hof gemacht, und ich habe auf dem Beifahrersitz gesessen.\n\nIn der Mittagspause haben wir mit den Kollegen Brötchen gegessen. Ein Kollege hat erzählt, dass er früher Bäcker war. Am Nachmittag haben wir einen Reifenwechsel gemacht. Die Reifen waren viel schwerer, als ich gedacht habe. Mit einer Maschine hat Tante Nadja die Räder ausgewuchtet. Am Ende des Tages waren meine Hände schwarz von Öl. Ich habe sie mit einer besonderen Seife gewaschen. Der Tag hat mir sehr gut gefallen. Ich habe gelernt, dass man in diesem Beruf viel über Technik wissen muss. Vielleicht werde ich später auch Mechatronikerin. Morgen erzähle ich meiner Klasse davon."
+    }
+  },
+  {
+    "id": "wenn-ich-erwachsen-bin",
+    "title": "Wenn ich erwachsen bin",
+    "topic": "berufe",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Unsere Lehrerin hat uns gefragt, was wir später einmal werden möchten. Ich habe lange überlegt. Ich glaube, ich werde Meeresbiologe. Ich werde auf einem Forschungsschiff über die Ozeane fahren. Dort werde ich Wale, Delfine und Schildkröten beobachten. Ich werde herausfinden, wie sie leben und wohin sie schwimmen. Meine Schwester sagt, dass ich bestimmt seekrank werde. Aber das glaube ich nicht. Ich werde einfach an Deck bleiben und auf den Horizont schauen. Das soll gegen Seekrankheit helfen.",
+      "mittel": "Unsere Lehrerin hat uns gefragt, was wir später einmal werden möchten. Ich habe lange überlegt. Ich glaube, ich werde Meeresbiologe. Ich werde auf einem Forschungsschiff über die Ozeane fahren. Dort werde ich Wale, Delfine und Schildkröten beobachten. Ich werde herausfinden, wie sie leben und wohin sie schwimmen. Meine Schwester sagt, dass ich bestimmt seekrank werde. Aber das glaube ich nicht. Ich werde einfach an Deck bleiben und auf den Horizont schauen. Das soll gegen Seekrankheit helfen.\n\nZuerst werde ich nach der Schule studieren müssen. Das wird viele Jahre dauern. Ich werde Biologie lernen und vielleicht auch Englisch, denn auf den Schiffen arbeiten Menschen aus vielen Ländern. Meine Freundin Lina wird Architektin. Sie wird Häuser planen, in denen Menschen gut wohnen können. Sie zeichnet jetzt schon Pläne von Baumhäusern. Mein Freund Jonas möchte Erzieher werden, weil er gut mit kleinen Kindern spielen kann.",
+      "lang": "Unsere Lehrerin hat uns gefragt, was wir später einmal werden möchten. Ich habe lange überlegt. Ich glaube, ich werde Meeresbiologe. Ich werde auf einem Forschungsschiff über die Ozeane fahren. Dort werde ich Wale, Delfine und Schildkröten beobachten. Ich werde herausfinden, wie sie leben und wohin sie schwimmen. Meine Schwester sagt, dass ich bestimmt seekrank werde. Aber das glaube ich nicht. Ich werde einfach an Deck bleiben und auf den Horizont schauen. Das soll gegen Seekrankheit helfen.\n\nZuerst werde ich nach der Schule studieren müssen. Das wird viele Jahre dauern. Ich werde Biologie lernen und vielleicht auch Englisch, denn auf den Schiffen arbeiten Menschen aus vielen Ländern. Meine Freundin Lina wird Architektin. Sie wird Häuser planen, in denen Menschen gut wohnen können. Sie zeichnet jetzt schon Pläne von Baumhäusern. Mein Freund Jonas möchte Erzieher werden, weil er gut mit kleinen Kindern spielen kann.\n\nNatürlich weiß ich nicht genau, ob es so kommen wird. Mein Opa wollte früher Lokführer werden und ist dann Lehrer geworden. Er sagt, dass man seine Pläne ändern darf. Vielleicht werde ich auch etwas ganz anderes machen. Vielleicht wird es Berufe geben, die heute noch niemand kennt. Mein Vater hat erzählt, dass es manche Berufe, die es heute gibt, früher gar nicht gab. Eines weiß ich aber sicher: Ich werde etwas tun, das mir Freude macht. Und ich werde nie aufhören, neugierig zu sein. Am Ende hat unsere Lehrerin alle Wünsche auf ein großes Plakat geschrieben. Sie wird es aufheben, bis wir die Grundschule verlassen."
+    }
+  },
+  {
+    "id": "berufe-frueher-und-heute",
+    "title": "Berufe früher und heute",
+    "topic": "berufe",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praeteritum", "komposita"],
+    "variants": {
+      "kurz": "Vor hundert Jahren arbeiteten viele Menschen in Berufen, die man heute kaum noch kennt. In den Städten gab es noch kaum elektrisches Licht. Dort zogen Laternenanzünder jeden Abend durch die Straßen und entzündeten die Gaslaternen. Am Morgen löschten sie die Lampen wieder. Milchmänner fuhren mit Pferdewagen von Haus zu Haus und füllten frische Milch in die Kannen der Familien. In vielen Häusern lieferte ein Kohlenträger schwere Säcke mit Kohle für die Öfen.",
+      "mittel": "Vor hundert Jahren arbeiteten viele Menschen in Berufen, die man heute kaum noch kennt. In den Städten gab es noch kaum elektrisches Licht. Dort zogen Laternenanzünder jeden Abend durch die Straßen und entzündeten die Gaslaternen. Am Morgen löschten sie die Lampen wieder. Milchmänner fuhren mit Pferdewagen von Haus zu Haus und füllten frische Milch in die Kannen der Familien. In vielen Häusern lieferte ein Kohlenträger schwere Säcke mit Kohle für die Öfen.\n\nAuch auf dem Land sah die Arbeit anders aus. Die meisten Bauern pflügten ihre Felder mit Pferden oder Ochsen. Bei der Ernte halfen viele Menschen mit, denn es gab noch keine großen Maschinen. In den Dörfern arbeiteten Schmiede, die Hufeisen für die Pferde herstellten. Wagner bauten Räder und Kutschen aus Holz. Telefonistinnen verbanden in den Ämtern die Telefongespräche von Hand, indem sie Kabel umsteckten.",
+      "lang": "Vor hundert Jahren arbeiteten viele Menschen in Berufen, die man heute kaum noch kennt. In den Städten gab es noch kaum elektrisches Licht. Dort zogen Laternenanzünder jeden Abend durch die Straßen und entzündeten die Gaslaternen. Am Morgen löschten sie die Lampen wieder. Milchmänner fuhren mit Pferdewagen von Haus zu Haus und füllten frische Milch in die Kannen der Familien. In vielen Häusern lieferte ein Kohlenträger schwere Säcke mit Kohle für die Öfen.\n\nAuch auf dem Land sah die Arbeit anders aus. Die meisten Bauern pflügten ihre Felder mit Pferden oder Ochsen. Bei der Ernte halfen viele Menschen mit, denn es gab noch keine großen Maschinen. In den Dörfern arbeiteten Schmiede, die Hufeisen für die Pferde herstellten. Wagner bauten Räder und Kutschen aus Holz. Telefonistinnen verbanden in den Ämtern die Telefongespräche von Hand, indem sie Kabel umsteckten.\n\nViele dieser Berufe verschwanden, als Strom, Autos und Maschinen erfunden wurden. Dafür entstanden neue Berufe. Heute arbeiten viele Menschen am Computer, zum Beispiel als Programmiererinnen oder Webdesigner. Andere reparieren Windräder oder Solaranlagen. Manche Berufe gibt es aber schon sehr lange und sie haben sich nur verändert. Bäcker backten schon vor Hunderten von Jahren Brot. Auch Lehrkräfte, Ärzte und Tischlerinnen gab es früher schon. Wer wissen möchte, welche Berufe die eigenen Urgroßeltern hatten, fragt am besten in der Familie nach."
+    }
+  }
+]

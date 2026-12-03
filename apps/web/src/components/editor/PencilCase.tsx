@@ -20,7 +20,7 @@ import type { ImageSource } from '../../api/assets.js';
 import { ExercisePreview } from './ExercisePreview.js';
 import { FieldCatalog, type CatalogType } from '../choices/FieldCatalog.js';
 import { ImageUploadDialog } from '../ImageUploadDialog.js';
-import { LibraryDialog } from '../LibraryDialog.js';
+import { TextLibraryDialog } from '../texts/TextLibraryDialog.js';
 import { WordListWorkshop } from '../wordlists/WordListWorkshop.js';
 import { TemplatePicker } from './TemplatePicker.js';
 
@@ -304,7 +304,7 @@ export function PencilCase({ pages }: PencilCaseProps) {
         onClose={() => setImageTab(null)}
         onUploaded={(assets) => insertUploadedImages(assets)}
       />
-      <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <TextLibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
       <WordListWorkshop open={wordListsOpen} onClose={() => setWordListsOpen(false)} />
       <TemplatePicker open={templateOpen} onClose={() => setTemplateOpen(false)} />
     </div>

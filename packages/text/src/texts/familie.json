@@ -1,0 +1,157 @@
+[
+  {
+    "id": "oma-besuch",
+    "title": "Bei Oma",
+    "topic": "familie",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens"],
+    "variants": {
+      "kurz": "Mia geht zu Oma. Oma backt Kuchen. Mia hilft beim Rühren. Der Kuchen duftet gut.",
+      "mittel": "Mia geht zu Oma. Oma backt einen Kuchen. Mia hilft beim Rühren. Sie gibt Eier und Mehl dazu. Dann kommt der Kuchen in den Ofen. Bald duftet es gut. Mia und Oma decken den Tisch.",
+      "lang": "Mia geht zu Oma. Oma backt einen Kuchen. Mia hilft beim Rühren. Sie gibt Eier und Mehl dazu. Dann kommt der Kuchen in den Ofen. Bald duftet es gut. Mia und Oma decken den Tisch. Opa kommt aus dem Garten. Er bringt bunte Blumen mit. Alle drei essen ein großes Stück. Der Kuchen ist noch warm. Mia lacht und sagt: „Morgen backen wir wieder!“"
+    }
+  },
+  {
+    "id": "mein-kleiner-bruder",
+    "title": "Mein kleiner Bruder",
+    "topic": "familie",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Ich habe einen kleinen Bruder. Er heißt Ben. Ben ist zwei Jahre alt. Er lacht sehr viel. Er spielt gern mit seinem roten Ball.",
+      "mittel": "Ich habe einen kleinen Bruder. Er heißt Ben. Ben ist zwei Jahre alt. Er lacht sehr viel. Er spielt gern mit seinem roten Ball.\n\nAm Morgen weckt Ben mich auf. Er klettert in mein Bett. Dann zieht er an meiner Decke. Ich muss lachen. Wir kuscheln noch ein bisschen.",
+      "lang": "Ich habe einen kleinen Bruder. Er heißt Ben. Ben ist zwei Jahre alt. Er lacht sehr viel. Er spielt gern mit seinem roten Ball.\n\nAm Morgen weckt Ben mich auf. Er klettert in mein Bett. Dann zieht er an meiner Decke. Ich muss lachen. Wir kuscheln noch ein bisschen.\n\nMama ruft uns zum Frühstück. Ben isst ein Brot mit Honig. Der Honig klebt an seiner Nase. Ich habe meinen Bruder sehr lieb."
+    }
+  },
+  {
+    "id": "wer-bin-ich-oma",
+    "title": "Wer bin ich?",
+    "topic": "familie",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich wohne nicht bei dir. Ich bin die Mama von deiner Mama. Oder ich bin die Mama von deinem Papa. Ich lese dir gern vor. Wer bin ich?"
+    },
+    "solution": "die Oma"
+  },
+  {
+    "id": "ein-brief-an-opa",
+    "title": "Ein Brief an Opa",
+    "topic": "familie",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Lieber Opa,\n\nich habe dich lange nicht gesehen. Gestern habe ich ein Bild für dich gemalt. Es zeigt deinen Garten mit dem Apfelbaum. Mama hat mir beim Malen geholfen. Ich habe das Bild in diesen Umschlag gesteckt.\n\nViele liebe Grüße\n\ndeine Leyla",
+      "mittel": "Lieber Opa,\n\nich habe dich lange nicht gesehen. Gestern habe ich ein Bild für dich gemalt. Es zeigt deinen Garten mit dem Apfelbaum. Mama hat mir beim Malen geholfen. Ich habe das Bild in diesen Umschlag gesteckt.\n\nAm Wochenende sind wir in den Zoo gefahren. Dort haben wir Elefanten und Giraffen gesehen. Ein Affe hat eine Banane geschält. Das hat sehr lustig ausgesehen.\n\nViele liebe Grüße\n\ndeine Leyla",
+      "lang": "Lieber Opa,\n\nich habe dich lange nicht gesehen. Gestern habe ich ein Bild für dich gemalt. Es zeigt deinen Garten mit dem Apfelbaum. Mama hat mir beim Malen geholfen. Ich habe das Bild in diesen Umschlag gesteckt.\n\nAm Wochenende sind wir in den Zoo gefahren. Dort haben wir Elefanten und Giraffen gesehen. Ein Affe hat eine Banane geschält. Das hat sehr lustig ausgesehen.\n\nBald besuchen wir dich wieder. Dann möchte ich mit dir Äpfel pflücken. Hast du schon einen Korb? Ich freue mich sehr auf dich und auf deinen Pflaumenkuchen.\n\nViele liebe Grüße\n\ndeine Leyla"
+    }
+  },
+  {
+    "id": "der-verlorene-schluessel",
+    "title": "Der verlorene Schlüssel",
+    "topic": "familie",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Als Papa nach Hause kam, fand er seinen Schlüssel nicht. Er suchte in allen Taschen. „Wo ist nur mein Schlüssel?“, fragte er. „Wir helfen dir“, sagte Lina. Sie und Mo schauten unter die Fußmatte und in den Briefkasten.",
+      "mittel": "Als Papa nach Hause kam, fand er seinen Schlüssel nicht. Er suchte in allen Taschen. „Wo ist nur mein Schlüssel?“, fragte er. „Wir helfen dir“, sagte Lina. Sie und Mo schauten unter die Fußmatte und in den Briefkasten.\n\nDann hatte Lina eine Idee. „Vielleicht liegt er noch im Auto!“, rief sie. Papa lief schnell zum Auto zurück. Doch dort war der Schlüssel auch nicht.",
+      "lang": "Als Papa nach Hause kam, fand er seinen Schlüssel nicht. Er suchte in allen Taschen. „Wo ist nur mein Schlüssel?“, fragte er. „Wir helfen dir“, sagte Lina. Sie und Mo schauten unter die Fußmatte und in den Briefkasten.\n\nDann hatte Lina eine Idee. „Vielleicht liegt er noch im Auto!“, rief sie. Papa lief schnell zum Auto zurück. Doch dort war der Schlüssel auch nicht.\n\nPlötzlich lachte Mo laut. Er zeigte auf Papas Hand. Dort hing der Schlüssel an seinem Finger! Papa wurde ganz rot. „Den hatte ich ja die ganze Zeit in der Hand“, sagte er. Alle lachten, bis ihnen der Bauch wehtat."
+    }
+  },
+  {
+    "id": "so-deckst-du-den-tisch",
+    "title": "So deckst du den Tisch",
+    "topic": "familie",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben", "satzarten"],
+    "variants": {
+      "kurz": "Lege zuerst eine Unterlage an jeden Platz. Stelle einen Teller darauf. Lege die Gabel links und das Messer rechts neben den Teller. Die Schneide vom Messer zeigt zum Teller. Und wohin kommt der Löffel? Er liegt oben über dem Teller!",
+      "mittel": "Lege zuerst eine Unterlage an jeden Platz. Stelle einen Teller darauf. Lege die Gabel links und das Messer rechts neben den Teller. Die Schneide vom Messer zeigt zum Teller. Und wohin kommt der Löffel? Er liegt oben über dem Teller!\n\nStelle das Glas rechts oben hin. Falte eine Serviette und lege sie auf den Teller. Zum Schluss holst du noch Salz und Pfeffer aus dem Schrank.",
+      "lang": "Lege zuerst eine Unterlage an jeden Platz. Stelle einen Teller darauf. Lege die Gabel links und das Messer rechts neben den Teller. Die Schneide vom Messer zeigt zum Teller. Und wohin kommt der Löffel? Er liegt oben über dem Teller!\n\nStelle das Glas rechts oben hin. Falte eine Serviette und lege sie auf den Teller. Zum Schluss holst du noch Salz und Pfeffer aus dem Schrank.\n\nJetzt fehlt nur noch das Essen. Rufe alle an den Tisch. Wer möchte, zündet eine Kerze an. Aber sei vorsichtig mit dem Feuer! Nun können alle zusammen essen. Guten Appetit!"
+    }
+  },
+  {
+    "id": "der-umzug",
+    "title": "Der Umzug",
+    "topic": "familie",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "pronomen"],
+    "variants": {
+      "kurz": "Als Elif acht Jahre alt war, zog ihre Familie in eine andere Stadt. Ihr Vater hatte dort eine neue Arbeit bekommen. Elif war traurig, denn sie musste ihre Freundinnen zurücklassen. Am Umzugstag trugen zwei Männer die Kisten in einen großen Lastwagen. Elif packte ihren Teddy in ihren Rucksack. Ihn wollte sie selbst tragen.",
+      "mittel": "Als Elif acht Jahre alt war, zog ihre Familie in eine andere Stadt. Ihr Vater hatte dort eine neue Arbeit bekommen. Elif war traurig, denn sie musste ihre Freundinnen zurücklassen. Am Umzugstag trugen zwei Männer die Kisten in einen großen Lastwagen. Elif packte ihren Teddy in ihren Rucksack. Ihn wollte sie selbst tragen.\n\nDie neue Wohnung lag im dritten Stock. Elifs Zimmer war klein, aber es hatte ein Fenster zum Park. Dort sah sie Kinder, die Fußball spielten. Am Abend aßen alle zwischen den Kisten auf dem Boden Pizza. Das fand Elif sehr lustig.",
+      "lang": "Als Elif acht Jahre alt war, zog ihre Familie in eine andere Stadt. Ihr Vater hatte dort eine neue Arbeit bekommen. Elif war traurig, denn sie musste ihre Freundinnen zurücklassen. Am Umzugstag trugen zwei Männer die Kisten in einen großen Lastwagen. Elif packte ihren Teddy in ihren Rucksack. Ihn wollte sie selbst tragen.\n\nDie neue Wohnung lag im dritten Stock. Elifs Zimmer war klein, aber es hatte ein Fenster zum Park. Dort sah sie Kinder, die Fußball spielten. Am Abend aßen alle zwischen den Kisten auf dem Boden Pizza. Das fand Elif sehr lustig.\n\nAm ersten Schultag war sie sehr aufgeregt. Die Lehrerin stellte sie der Klasse vor. Ein Mädchen mit roten Zöpfen winkte ihr zu. In der Pause fragte es: „Willst du mit uns spielen?“ Elif nickte. Das Mädchen hieß Greta. Nach der Schule gingen die beiden gemeinsam nach Hause, denn Greta wohnte im selben Haus. Von da an fühlte sich Elif in der neuen Stadt wohl."
+    }
+  },
+  {
+    "id": "ferien-bei-opa",
+    "title": "Ferien bei Opa",
+    "topic": "familie",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Montag, 3. August\n\nHeute bin ich mit dem Zug zu Opa gefahren. Ich bin zum ersten Mal allein gereist. Die Schaffnerin hat gut auf mich aufgepasst. Opa hat mich am Bahnhof abgeholt. Zuerst haben wir zusammen Spaghetti gekocht. Danach haben wir im Garten Federball gespielt. Jetzt bin ich sehr müde, aber glücklich.",
+      "mittel": "Montag, 3. August\n\nHeute bin ich mit dem Zug zu Opa gefahren. Ich bin zum ersten Mal allein gereist. Die Schaffnerin hat gut auf mich aufgepasst. Opa hat mich am Bahnhof abgeholt. Zuerst haben wir zusammen Spaghetti gekocht. Danach haben wir im Garten Federball gespielt. Jetzt bin ich sehr müde, aber glücklich.\n\nDienstag, 4. August\n\nHeute hat es den ganzen Tag geregnet. Opa hat mir gezeigt, wie man Schach spielt. Ich habe dreimal verloren. Beim vierten Mal habe ich fast gewonnen! Am Abend haben wir alte Fotos angeschaut. Auf einem Foto war Mama noch ein Baby.",
+      "lang": "Montag, 3. August\n\nHeute bin ich mit dem Zug zu Opa gefahren. Ich bin zum ersten Mal allein gereist. Die Schaffnerin hat gut auf mich aufgepasst. Opa hat mich am Bahnhof abgeholt. Zuerst haben wir zusammen Spaghetti gekocht. Danach haben wir im Garten Federball gespielt. Jetzt bin ich sehr müde, aber glücklich.\n\nDienstag, 4. August\n\nHeute hat es den ganzen Tag geregnet. Opa hat mir gezeigt, wie man Schach spielt. Ich habe dreimal verloren. Beim vierten Mal habe ich fast gewonnen! Am Abend haben wir alte Fotos angeschaut. Auf einem Foto war Mama noch ein Baby.\n\nMittwoch, 5. August\n\nHeute haben wir einen Ausflug an den See gemacht. Opa hat ein kleines Ruderboot geliehen. Ich habe sogar selbst gerudert. Am Ufer haben wir lange den Enten zugeschaut. Ein Entenküken ist immer hinter seiner Mutter hergeschwommen. Morgen fahre ich leider wieder nach Hause. Ich habe Opa versprochen, dass ich in den Herbstferien wiederkomme. Dann wollen wir zusammen Drachen steigen lassen."
+    }
+  },
+  {
+    "id": "familien-sind-verschieden",
+    "title": "Familien sind verschieden",
+    "topic": "familie",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Jede Familie ist anders. In manchen Familien leben Mutter, Vater und Kinder zusammen. Andere Kinder wohnen nur bei ihrer Mutter oder nur bei ihrem Vater. Manche Kinder haben zwei Mütter oder zwei Väter. In Patchworkfamilien bringen beide Eltern Kinder mit. Dann gibt es Stiefgeschwister und Halbgeschwister. Auch Großeltern, Tanten und Onkel gehören zur Familie.",
+      "mittel": "Jede Familie ist anders. In manchen Familien leben Mutter, Vater und Kinder zusammen. Andere Kinder wohnen nur bei ihrer Mutter oder nur bei ihrem Vater. Manche Kinder haben zwei Mütter oder zwei Väter. In Patchworkfamilien bringen beide Eltern Kinder mit. Dann gibt es Stiefgeschwister und Halbgeschwister. Auch Großeltern, Tanten und Onkel gehören zur Familie.\n\nIn einigen Familien wohnen die Großeltern mit im Haus. Andere Familien leben weit verteilt und sehen sich nur an Geburtstagen oder in den Ferien. Dann telefonieren sie oft oder schicken sich Sprachnachrichten. Manche Kinder wachsen bei Pflegeeltern auf.",
+      "lang": "Jede Familie ist anders. In manchen Familien leben Mutter, Vater und Kinder zusammen. Andere Kinder wohnen nur bei ihrer Mutter oder nur bei ihrem Vater. Manche Kinder haben zwei Mütter oder zwei Väter. In Patchworkfamilien bringen beide Eltern Kinder mit. Dann gibt es Stiefgeschwister und Halbgeschwister. Auch Großeltern, Tanten und Onkel gehören zur Familie.\n\nIn einigen Familien wohnen die Großeltern mit im Haus. Andere Familien leben weit verteilt und sehen sich nur an Geburtstagen oder in den Ferien. Dann telefonieren sie oft oder schicken sich Sprachnachrichten. Manche Kinder wachsen bei Pflegeeltern auf.\n\nWichtig ist nicht, wie eine Familie aussieht. Wichtig ist, dass man sich gegenseitig hilft und füreinander da ist. In einer Familie teilt man Freude und Sorgen. Man feiert zusammen Feste, man streitet sich manchmal und verträgt sich wieder. Jedes Familienmitglied hat seine Aufgaben: Einer kocht, einer kauft ein, einer bringt den Müll hinaus. Kinder können zum Beispiel den Tisch decken oder die Blumen gießen."
+    }
+  },
+  {
+    "id": "das-geburtstagsgeschenk",
+    "title": "Das Geburtstagsgeschenk",
+    "topic": "familie",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Mamas Geburtstag stand vor der Tür, und Jonas hatte noch kein Geschenk. Sein Taschengeld reichte nur für eine Tafel Schokolade. „Das ist viel zu wenig“, dachte er und seufzte. Seine Schwester Mila saß am Schreibtisch und malte. „Warum kaufst du nichts, sondern machst selbst etwas?“, fragte sie. Jonas überlegte lange. Dann hatte er eine Idee: Er wollte Mama ein kleines Buch mit Gutscheinen basteln. Mila fand die Idee großartig und versprach, ihm zu helfen. Gemeinsam holten sie Papier, Scheren und Stifte aus dem Regal.",
+      "mittel": "Mamas Geburtstag stand vor der Tür, und Jonas hatte noch kein Geschenk. Sein Taschengeld reichte nur für eine Tafel Schokolade. „Das ist viel zu wenig“, dachte er und seufzte. Seine Schwester Mila saß am Schreibtisch und malte. „Warum kaufst du nichts, sondern machst selbst etwas?“, fragte sie. Jonas überlegte lange. Dann hatte er eine Idee: Er wollte Mama ein kleines Buch mit Gutscheinen basteln. Mila fand die Idee großartig und versprach, ihm zu helfen. Gemeinsam holten sie Papier, Scheren und Stifte aus dem Regal.\n\nAm Nachmittag schnitt er bunte Papierstreifen zu und schrieb auf jeden Streifen etwas Schönes. „Gutschein für einmal Frühstück ans Bett“, stand auf dem ersten. Auf dem zweiten versprach er, eine Woche lang ohne Murren den Müll hinauszubringen. Mila half ihm, die Streifen zusammenzuheften. Zum Schluss malte Jonas ein großes rotes Herz auf den Umschlag und versteckte das Buch unter seinem Kopfkissen.",
+      "lang": "Mamas Geburtstag stand vor der Tür, und Jonas hatte noch kein Geschenk. Sein Taschengeld reichte nur für eine Tafel Schokolade. „Das ist viel zu wenig“, dachte er und seufzte. Seine Schwester Mila saß am Schreibtisch und malte. „Warum kaufst du nichts, sondern machst selbst etwas?“, fragte sie. Jonas überlegte lange. Dann hatte er eine Idee: Er wollte Mama ein kleines Buch mit Gutscheinen basteln. Mila fand die Idee großartig und versprach, ihm zu helfen. Gemeinsam holten sie Papier, Scheren und Stifte aus dem Regal.\n\nAm Nachmittag schnitt er bunte Papierstreifen zu und schrieb auf jeden Streifen etwas Schönes. „Gutschein für einmal Frühstück ans Bett“, stand auf dem ersten. Auf dem zweiten versprach er, eine Woche lang ohne Murren den Müll hinauszubringen. Mila half ihm, die Streifen zusammenzuheften. Zum Schluss malte Jonas ein großes rotes Herz auf den Umschlag und versteckte das Buch unter seinem Kopfkissen.\n\nAm Morgen des Geburtstags schlichen die beiden in die Küche. Leise kochten sie Tee und legten Brötchen auf ein Tablett. Dann trugen sie alles ins Schlafzimmer. Mama rieb sich die Augen und lachte. Als sie das Gutscheinbuch aufschlug, wurde sie ganz still. „Das ist das schönste Geschenk, das ich seit Langem bekommen habe“, sagte sie und umarmte beide. Jonas strahlte. Den ersten Gutschein löste Mama sofort ein, denn das Frühstück stand ja schon da. Den Rest des Tages verbrachte die ganze Familie im Park, und am Abend gab es Mamas Lieblingskuchen."
+    }
+  },
+  {
+    "id": "wie-oma-frueher-lebte",
+    "title": "Wie Oma früher lebte",
+    "topic": "familie",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praeteritum", "komposita"],
+    "variants": {
+      "kurz": "Als die Großeltern von heutigen Grundschulkindern klein waren, sah der Alltag anders aus als heute. Viele Familien hatten kein Auto, sondern fuhren mit dem Fahrrad oder mit dem Bus. In den Wohnzimmern stand oft nur ein einziges Fernsehgerät, und es gab nur wenige Programme. Handys und Computer kannte noch niemand. Wer jemanden erreichen wollte, rief vom Festnetztelefon an oder schrieb einen Brief. Fotos wurden auf einem Film gespeichert, und man musste sie erst entwickeln lassen, bevor man sie anschauen konnte.",
+      "mittel": "Als die Großeltern von heutigen Grundschulkindern klein waren, sah der Alltag anders aus als heute. Viele Familien hatten kein Auto, sondern fuhren mit dem Fahrrad oder mit dem Bus. In den Wohnzimmern stand oft nur ein einziges Fernsehgerät, und es gab nur wenige Programme. Handys und Computer kannte noch niemand. Wer jemanden erreichen wollte, rief vom Festnetztelefon an oder schrieb einen Brief. Fotos wurden auf einem Film gespeichert, und man musste sie erst entwickeln lassen, bevor man sie anschauen konnte.\n\nAuch in der Schule war vieles anders. Die Kinder schrieben mit Füllern in Hefte, und an der Tafel arbeitete die Lehrkraft mit Kreide. In manchen Klassen saßen über dreißig Kinder. Nach der Schule spielten viele draußen auf der Straße oder auf Wiesen. Sie bauten Buden, spielten Gummitwist oder Murmeln und kamen erst zum Abendessen wieder nach Hause. Eine Uhr hatten viele Kinder nicht dabei.",
+      "lang": "Als die Großeltern von heutigen Grundschulkindern klein waren, sah der Alltag anders aus als heute. Viele Familien hatten kein Auto, sondern fuhren mit dem Fahrrad oder mit dem Bus. In den Wohnzimmern stand oft nur ein einziges Fernsehgerät, und es gab nur wenige Programme. Handys und Computer kannte noch niemand. Wer jemanden erreichen wollte, rief vom Festnetztelefon an oder schrieb einen Brief. Fotos wurden auf einem Film gespeichert, und man musste sie erst entwickeln lassen, bevor man sie anschauen konnte.\n\nAuch in der Schule war vieles anders. Die Kinder schrieben mit Füllern in Hefte, und an der Tafel arbeitete die Lehrkraft mit Kreide. In manchen Klassen saßen über dreißig Kinder. Nach der Schule spielten viele draußen auf der Straße oder auf Wiesen. Sie bauten Buden, spielten Gummitwist oder Murmeln und kamen erst zum Abendessen wieder nach Hause. Eine Uhr hatten viele Kinder nicht dabei.\n\nViele Dinge kaufte man damals im kleinen Laden um die Ecke. Supermärkte gab es zwar schon, aber sie waren meist kleiner als heute. Kleidung wurde öfter geflickt oder von älteren Geschwistern weitergegeben. Wer mehr darüber wissen möchte, fragt am besten selbst nach. Großeltern erzählen oft gern, wie ihre Kindheit war. Vielleicht haben sie noch alte Fotos, Spielsachen oder Schulhefte im Schrank. So erfährt man spannende Geschichten aus erster Hand. Manche Dinge von früher findet man heute übrigens wieder modern, zum Beispiel Gummitwist oder das Reparieren statt Wegwerfen."
+    }
+  },
+  {
+    "id": "streit-um-die-fernbedienung",
+    "title": "Streit um die Fernbedienung",
+    "topic": "familie",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["satzarten", "satzglieder"],
+    "variants": {
+      "kurz": "Es ist Sonntagabend. Lea und ihr Bruder Karim sitzen auf dem Sofa. Beide wollen etwas anderes sehen. Lea möchte eine Tiersendung anschauen. Karim will unbedingt das Fußballspiel sehen. „Gib mir sofort die Fernbedienung!“, ruft Karim. „Warum immer du?“, fragt Lea wütend. Sie hält die Fernbedienung ganz fest in ihrer Hand. Karim versucht, sie ihr wegzunehmen. Lea dreht sich zur Seite. Keiner gibt nach. Der Streit wird immer lauter. Da kommt Papa ins Zimmer.",
+      "mittel": "Es ist Sonntagabend. Lea und ihr Bruder Karim sitzen auf dem Sofa. Beide wollen etwas anderes sehen. Lea möchte eine Tiersendung anschauen. Karim will unbedingt das Fußballspiel sehen. „Gib mir sofort die Fernbedienung!“, ruft Karim. „Warum immer du?“, fragt Lea wütend. Sie hält die Fernbedienung ganz fest in ihrer Hand. Karim versucht, sie ihr wegzunehmen. Lea dreht sich zur Seite. Keiner gibt nach. Der Streit wird immer lauter. Da kommt Papa ins Zimmer.\n\nPapa schaltet den Fernseher einfach aus. „Wie wollt ihr das lösen?“, fragt er ruhig. Lea und Karim schauen sich an. Zuerst sagt niemand etwas. Dann schlägt Lea vor, eine Münze zu werfen. Karim schüttelt den Kopf. Er möchte lieber eine feste Regel für jeden Sonntag. Papa nickt zufrieden. Eine feste Regel findet er gerecht.",
+      "lang": "Es ist Sonntagabend. Lea und ihr Bruder Karim sitzen auf dem Sofa. Beide wollen etwas anderes sehen. Lea möchte eine Tiersendung anschauen. Karim will unbedingt das Fußballspiel sehen. „Gib mir sofort die Fernbedienung!“, ruft Karim. „Warum immer du?“, fragt Lea wütend. Sie hält die Fernbedienung ganz fest in ihrer Hand. Karim versucht, sie ihr wegzunehmen. Lea dreht sich zur Seite. Keiner gibt nach. Der Streit wird immer lauter. Da kommt Papa ins Zimmer.\n\nPapa schaltet den Fernseher einfach aus. „Wie wollt ihr das lösen?“, fragt er ruhig. Lea und Karim schauen sich an. Zuerst sagt niemand etwas. Dann schlägt Lea vor, eine Münze zu werfen. Karim schüttelt den Kopf. Er möchte lieber eine feste Regel für jeden Sonntag. Papa nickt zufrieden. Eine feste Regel findet er gerecht.\n\nGemeinsam schreiben die drei einen Plan. An geraden Sonntagen darf Lea bestimmen, an ungeraden Sonntagen Karim. Der Plan hängt jetzt am Kühlschrank. Heute ist der zwölfte Mai, also ein gerader Sonntag. Lea schaut ihre Tiersendung. Karim sitzt trotzdem neben ihr. Nach einer Weile lacht er über einen frechen Waschbären. Vielleicht sind Tiersendungen doch nicht so langweilig! Am Ende sehen beide zusammen den Rest der Sendung, und das Ergebnis vom Fußballspiel hört Karim später im Radio. Seine Mannschaft hat gewonnen. Am nächsten Sonntag darf er dann selbst bestimmen."
+    }
+  }
+]

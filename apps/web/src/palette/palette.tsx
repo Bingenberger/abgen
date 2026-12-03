@@ -271,8 +271,8 @@ const FERTIGES: PaletteEntry[] = [
   {
     key: 'library',
     theme: 'ueben',
-    label: 'Bibliothek',
-    hint: 'Fertige Bausteine aus deiner Bibliothek',
+    label: 'Texte',
+    hint: 'Lese-, Abschreib- und Grammatiktexte für Klasse 1–4',
     icon: <BooksIcon />,
     action: { kind: 'library' },
     section: 'Fertige Bausteine',

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "mein-freund-tom",
+    "title": "Mein Freund Tom",
+    "topic": "freundschaft",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Tom ist mein Freund. Wir gehen in eine Klasse. Wir sitzen nebeneinander. In der Pause spielen wir Fangen. Tom rennt sehr schnell.",
+      "mittel": "Tom ist mein Freund. Wir gehen in eine Klasse. Wir sitzen nebeneinander. In der Pause spielen wir Fangen. Tom rennt sehr schnell.\n\nNach der Schule gehen wir zusammen nach Hause. Wir hüpfen über Pfützen. Wir lachen und singen. An der Ecke winken wir uns zu.",
+      "lang": "Tom ist mein Freund. Wir gehen in eine Klasse. Wir sitzen nebeneinander. In der Pause spielen wir Fangen. Tom rennt sehr schnell.\n\nNach der Schule gehen wir zusammen nach Hause. Wir hüpfen über Pfützen. Wir lachen und singen. An der Ecke winken wir uns zu.\n\nAm Samstag kommt Tom zu mir. Wir bauen eine Höhle aus Decken. Wir lesen darin mit einer Taschenlampe. Mama bringt uns Kekse. Tom ist der beste Freund der Welt."
+    }
+  },
+  {
+    "id": "freunde-gedicht",
+    "title": "Freunde",
+    "topic": "freundschaft",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Ein Freund ist da, wenn ich mal wein,\nein Freund lässt mich nicht lang allein.\nEr teilt mit mir sein Butterbrot\nund hilft mir gern in jeder Not.\nWir spielen Ball und bauen Sand,\nwir laufen Hand in Hand durchs Land."
+    }
+  },
+  {
+    "id": "teilen-macht-froh",
+    "title": "Teilen macht froh",
+    "topic": "freundschaft",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Ali hat einen großen, roten Apfel. Sara hat nichts zu essen. Sie ist hungrig. Ali sieht das. Er teilt seinen Apfel.",
+      "mittel": "Ali hat einen großen, roten Apfel. Sara hat nichts zu essen. Sie ist hungrig. Ali sieht das. Er teilt seinen Apfel.\n\nSara bedankt sich. Der Apfel ist süß und saftig. Morgen bringt Sara ihre leckeren Kekse mit. Dann teilt sie mit Ali.",
+      "lang": "Ali hat einen großen, roten Apfel. Sara hat nichts zu essen. Sie ist hungrig. Ali sieht das. Er teilt seinen Apfel.\n\nSara bedankt sich. Der Apfel ist süß und saftig. Morgen bringt Sara ihre leckeren Kekse mit. Dann teilt sie mit Ali.\n\nAm nächsten Tag sitzen beide auf der warmen Bank. Sara öffnet ihre bunte Dose. Darin liegen runde Kekse mit Schokolade. Ali nimmt einen. Beide sind froh."
+    }
+  },
+  {
+    "id": "der-neue-junge",
+    "title": "Der neue Junge",
+    "topic": "freundschaft",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Am Montag kam ein neuer Junge in die Klasse. Er hieß Mateo und sprach noch nicht viel Deutsch. In der Pause stand er allein am Zaun. „Komm, spiel mit uns!“, rief Finn. Mateo lächelte, aber er verstand nicht alles. Da zeigte Finn auf den Ball. „Fußball?“, fragte er.",
+      "mittel": "Am Montag kam ein neuer Junge in die Klasse. Er hieß Mateo und sprach noch nicht viel Deutsch. In der Pause stand er allein am Zaun. „Komm, spiel mit uns!“, rief Finn. Mateo lächelte, aber er verstand nicht alles. Da zeigte Finn auf den Ball. „Fußball?“, fragte er.\n\nMateo nickte und lief sofort los. Er dribbelte geschickt um alle Kinder herum und schoss ein Tor. Die anderen staunten. „Du bist ja richtig gut!“, rief Ayla.",
+      "lang": "Am Montag kam ein neuer Junge in die Klasse. Er hieß Mateo und sprach noch nicht viel Deutsch. In der Pause stand er allein am Zaun. „Komm, spiel mit uns!“, rief Finn. Mateo lächelte, aber er verstand nicht alles. Da zeigte Finn auf den Ball. „Fußball?“, fragte er.\n\nMateo nickte und lief sofort los. Er dribbelte geschickt um alle Kinder herum und schoss ein Tor. Die anderen staunten. „Du bist ja richtig gut!“, rief Ayla.\n\nVon da an spielte Mateo jeden Tag mit. Finn brachte ihm neue Wörter bei, und Mateo zeigte Finn ein paar Tricks mit dem Ball. Nach einigen Wochen konnte Mateo schon viel besser Deutsch sprechen. Am liebsten sagte er: „Pass zu mir!“"
+    }
+  },
+  {
+    "id": "ein-zettel-fuer-ida",
+    "title": "Ein Zettel für Ida",
+    "topic": "freundschaft",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["satzarten"],
+    "variants": {
+      "kurz": "Liebe Ida,\n\nes tut mir leid, dass ich heute so gemein zu dir war! Ich war wütend, weil du meinen Stift genommen hast. Aber ich hätte nicht schreien dürfen. Bist du noch sauer auf mich?\n\nDeine Nele",
+      "mittel": "Liebe Ida,\n\nes tut mir leid, dass ich heute so gemein zu dir war! Ich war wütend, weil du meinen Stift genommen hast. Aber ich hätte nicht schreien dürfen. Bist du noch sauer auf mich?\n\nDu bist meine beste Freundin. Ohne dich ist die Pause langweilig. Möchtest du morgen wieder mit mir Seil springen?\n\nDeine Nele",
+      "lang": "Liebe Ida,\n\nes tut mir leid, dass ich heute so gemein zu dir war! Ich war wütend, weil du meinen Stift genommen hast. Aber ich hätte nicht schreien dürfen. Bist du noch sauer auf mich?\n\nDu bist meine beste Freundin. Ohne dich ist die Pause langweilig. Möchtest du morgen wieder mit mir Seil springen?\n\nIch habe dir ein Bild von uns beiden gemalt. Es liegt in deinem Fach. Schau es dir an! Wenn du nicht mehr böse bist, dann male ein Herz auf diesen Zettel und leg ihn auf meinen Platz.\n\nDeine Nele"
+    }
+  },
+  {
+    "id": "freundschaftsband",
+    "title": "Ein Freundschaftsband knüpfen",
+    "topic": "freundschaft",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Du brauchst drei bunte Wollfäden, zum Beispiel in Rot, Gelb und Blau. Jeder Faden ist so lang wie dein Arm. Knote die Fäden oben zusammen. Klebe den Knoten mit Klebeband am Tisch fest.",
+      "mittel": "Du brauchst drei bunte Wollfäden, zum Beispiel in Rot, Gelb und Blau. Jeder Faden ist so lang wie dein Arm. Knote die Fäden oben zusammen. Klebe den Knoten mit Klebeband am Tisch fest.\n\nNun flechtest du einen Zopf. Lege den rechten Faden über den mittleren. Dann legst du den linken Faden über den neuen mittleren. Wiederhole das immer wieder.",
+      "lang": "Du brauchst drei bunte Wollfäden, zum Beispiel in Rot, Gelb und Blau. Jeder Faden ist so lang wie dein Arm. Knote die Fäden oben zusammen. Klebe den Knoten mit Klebeband am Tisch fest.\n\nNun flechtest du einen Zopf. Lege den rechten Faden über den mittleren. Dann legst du den linken Faden über den neuen mittleren. Wiederhole das immer wieder.\n\nFlechte so lange, bis das Band um das Handgelenk passt. Mache am Ende einen festen Knoten. Schneide die Fäden ab, aber lass ein kurzes Stück übrig. Binde das Band deiner Freundin oder deinem Freund um. Jetzt habt ihr ein Zeichen eurer Freundschaft."
+    }
+  },
+  {
+    "id": "streit-im-baumhaus",
+    "title": "Streit im Baumhaus",
+    "topic": "freundschaft",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Leon und Amir hatten zusammen ein Baumhaus gebaut. Es stand im Garten von Leons Oma und war ihr ganzer Stolz. Eines Tages wollte Leon das Baumhaus blau streichen, Amir aber lieber grün. „Blau sieht aus wie der Himmel“, sagte Leon. „Grün passt besser zu den Blättern!“, rief Amir. Bald stritten sie so laut, dass Oma aus dem Fenster schaute.",
+      "mittel": "Leon und Amir hatten zusammen ein Baumhaus gebaut. Es stand im Garten von Leons Oma und war ihr ganzer Stolz. Eines Tages wollte Leon das Baumhaus blau streichen, Amir aber lieber grün. „Blau sieht aus wie der Himmel“, sagte Leon. „Grün passt besser zu den Blättern!“, rief Amir. Bald stritten sie so laut, dass Oma aus dem Fenster schaute.\n\nWütend lief Amir nach Hause. Leon blieb allein im Baumhaus sitzen. Ohne Amir machte es keinen Spaß. Auch Amir saß zu Hause in seinem Zimmer und dachte an das Baumhaus. Am Abend konnte keiner der beiden gut einschlafen.",
+      "lang": "Leon und Amir hatten zusammen ein Baumhaus gebaut. Es stand im Garten von Leons Oma und war ihr ganzer Stolz. Eines Tages wollte Leon das Baumhaus blau streichen, Amir aber lieber grün. „Blau sieht aus wie der Himmel“, sagte Leon. „Grün passt besser zu den Blättern!“, rief Amir. Bald stritten sie so laut, dass Oma aus dem Fenster schaute.\n\nWütend lief Amir nach Hause. Leon blieb allein im Baumhaus sitzen. Ohne Amir machte es keinen Spaß. Auch Amir saß zu Hause in seinem Zimmer und dachte an das Baumhaus. Am Abend konnte keiner der beiden gut einschlafen.\n\nAm nächsten Morgen klingelte es bei Leon. Vor der Tür stand Amir mit zwei Farbdosen. „Ich habe eine Idee“, sagte er verlegen. „Wir streichen die Wände blau und das Dach grün.“ Leon grinste breit. „Das ist die beste Idee überhaupt!“ Den ganzen Tag pinselten die beiden, bis ihre Hände voller Farbe waren. Oma brachte ihnen Limonade. Seitdem nennen sie ihr Baumhaus „Himmel und Wald“."
+    }
+  },
+  {
+    "id": "was-ist-ein-guter-freund",
+    "title": "Was ist ein guter Freund?",
+    "topic": "freundschaft",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Fast jeder Mensch wünscht sich gute Freunde. Doch was macht einen guten Freund eigentlich aus? Ein guter Freund ist ehrlich und lügt dich nicht an. Er sagt dir freundlich seine Meinung, auch wenn sie dir nicht immer gefällt. Ein guter Freund ist zuverlässig. Wenn er etwas verspricht, dann hält er es auch.",
+      "mittel": "Fast jeder Mensch wünscht sich gute Freunde. Doch was macht einen guten Freund eigentlich aus? Ein guter Freund ist ehrlich und lügt dich nicht an. Er sagt dir freundlich seine Meinung, auch wenn sie dir nicht immer gefällt. Ein guter Freund ist zuverlässig. Wenn er etwas verspricht, dann hält er es auch.\n\nGute Freunde hören einander geduldig zu. Sie freuen sich mit dir, wenn du etwas Schönes erlebst. Sie trösten dich, wenn du traurig bist. Freunde müssen nicht immer dasselbe mögen. Oft ist es sogar spannend, wenn jemand andere Ideen hat. So lernt man voneinander und entdeckt neue Spiele, Bücher oder Hobbys.",
+      "lang": "Fast jeder Mensch wünscht sich gute Freunde. Doch was macht einen guten Freund eigentlich aus? Ein guter Freund ist ehrlich und lügt dich nicht an. Er sagt dir freundlich seine Meinung, auch wenn sie dir nicht immer gefällt. Ein guter Freund ist zuverlässig. Wenn er etwas verspricht, dann hält er es auch.\n\nGute Freunde hören einander geduldig zu. Sie freuen sich mit dir, wenn du etwas Schönes erlebst. Sie trösten dich, wenn du traurig bist. Freunde müssen nicht immer dasselbe mögen. Oft ist es sogar spannend, wenn jemand andere Ideen hat. So lernt man voneinander und entdeckt neue Spiele, Bücher oder Hobbys.\n\nAuch in einer guten Freundschaft gibt es manchmal Streit. Das ist ganz normal. Wichtig ist, dass man danach miteinander redet und sich wieder verträgt. Wer sich entschuldigt, zeigt Mut. Freundschaften brauchen Zeit, um zu wachsen. Man kann sie pflegen, indem man sich verabredet, kleine Geschenke macht oder einfach nachfragt, wie es dem anderen geht. So bleibt eine Freundschaft oft viele Jahre lang lebendig, manchmal sogar ein ganzes Leben."
+    }
+  },
+  {
+    "id": "wer-ist-es-freund",
+    "title": "Wer ist es?",
+    "topic": "freundschaft",
+    "grade": 3,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Sie sitzt in der Klasse neben mir. Ihre Haare sind lockig und schwarz. Wenn ich etwas vergessen habe, leiht sie mir ihre Stifte. Sie lacht gern und erzählt lustige Witze. In der Pause spielt sie mit mir Fangen. Wenn ich traurig bin, tröstet sie mich. Ich mag sie sehr. Wer ist sie für mich?"
+    },
+    "solution": "meine Freundin"
+  },
+  {
+    "id": "die-brieffreundin",
+    "title": "Die Brieffreundin",
+    "topic": "freundschaft",
+    "grade": 4,
+    "type": "brief",
+    "focus": ["futur", "pronomen"],
+    "variants": {
+      "kurz": "Liebe Sofia,\n\nvielen Dank für deinen langen Brief und die Fotos von deinem Dorf in Portugal! Ich habe mich riesig darüber gefreut. In den Sommerferien werde ich dich endlich besuchen. Meine Eltern haben die Flüge schon gebucht. Wir werden am 15. Juli in Lissabon landen. Wirst du uns am Flughafen abholen? Ich kann es kaum erwarten, dich endlich richtig kennenzulernen. Wir schreiben uns ja schon seit zwei Jahren!\n\nBis bald und liebe Grüße\n\ndeine Hanna",
+      "mittel": "Liebe Sofia,\n\nvielen Dank für deinen langen Brief und die Fotos von deinem Dorf in Portugal! Ich habe mich riesig darüber gefreut. In den Sommerferien werde ich dich endlich besuchen. Meine Eltern haben die Flüge schon gebucht. Wir werden am 15. Juli in Lissabon landen. Wirst du uns am Flughafen abholen? Ich kann es kaum erwarten, dich endlich richtig kennenzulernen. Wir schreiben uns ja schon seit zwei Jahren!\n\nIch habe schon ein paar Wörter Portugiesisch gelernt. Ich kann „Olá“ sagen und bis zehn zählen. Meine Lehrerin hat mir ein kleines Wörterbuch geschenkt. Darin übe ich jeden Abend. Du wirst staunen, wie viel ich schon weiß! Und du wirst mir sicher noch mehr beibringen. Dafür werde ich dir ein paar deutsche Zungenbrecher zeigen, über die du bestimmt lachen wirst.\n\nBis bald und liebe Grüße\n\ndeine Hanna",
+      "lang": "Liebe Sofia,\n\nvielen Dank für deinen langen Brief und die Fotos von deinem Dorf in Portugal! Ich habe mich riesig darüber gefreut. In den Sommerferien werde ich dich endlich besuchen. Meine Eltern haben die Flüge schon gebucht. Wir werden am 15. Juli in Lissabon landen. Wirst du uns am Flughafen abholen? Ich kann es kaum erwarten, dich endlich richtig kennenzulernen. Wir schreiben uns ja schon seit zwei Jahren!\n\nIch habe schon ein paar Wörter Portugiesisch gelernt. Ich kann „Olá“ sagen und bis zehn zählen. Meine Lehrerin hat mir ein kleines Wörterbuch geschenkt. Darin übe ich jeden Abend. Du wirst staunen, wie viel ich schon weiß! Und du wirst mir sicher noch mehr beibringen. Dafür werde ich dir ein paar deutsche Zungenbrecher zeigen, über die du bestimmt lachen wirst.\n\nWas werden wir zusammen unternehmen? Ich wünsche mir, dass wir ans Meer fahren und Muscheln sammeln. Außerdem möchte ich unbedingt die Pastéis de Nata probieren, von denen du so geschwärmt hast. Ich bringe dir ein Geschenk aus Deutschland mit. Es wird eine Überraschung, deshalb verrate ich noch nichts. Ich habe außerdem gehört, dass es in deinem Dorf im Sommer ein großes Fest mit Musik und Tanz gibt. Werden wir dort hingehen? Meine Mutter sagt, dass wir zwei Wochen bleiben werden. Das ist zwar nicht sehr lang, aber wir werden jeden Tag nutzen. Bitte grüße deine Eltern und deinen kleinen Bruder von mir. Schreib mir bald zurück, damit ich weiß, was ich einpacken soll.\n\nBis bald und liebe Grüße\n\ndeine Hanna"
+    }
+  },
+  {
+    "id": "das-geheimnis",
+    "title": "Das Geheimnis",
+    "topic": "freundschaft",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "satzglieder"],
+    "variants": {
+      "kurz": "Zoe hatte ein Geheimnis. Ihre beste Freundin Jana hatte es ihr in der Pause ins Ohr geflüstert. Jana wollte im Sommer mit ihrer Familie nach Kanada ziehen. Niemand in der Klasse sollte es vorher erfahren. Zoe versprach, nichts zu verraten. Doch das Geheimnis drückte schwer auf ihr Herz. Jeden Tag dachte sie daran. Beim Mittagessen schaute ihre Mutter sie besorgt an und fragte, was los sei. Zoe schüttelte nur den Kopf.",
+      "mittel": "Zoe hatte ein Geheimnis. Ihre beste Freundin Jana hatte es ihr in der Pause ins Ohr geflüstert. Jana wollte im Sommer mit ihrer Familie nach Kanada ziehen. Niemand in der Klasse sollte es vorher erfahren. Zoe versprach, nichts zu verraten. Doch das Geheimnis drückte schwer auf ihr Herz. Jeden Tag dachte sie daran. Beim Mittagessen schaute ihre Mutter sie besorgt an und fragte, was los sei. Zoe schüttelte nur den Kopf.\n\nIn der nächsten Woche fragte Paul aus ihrer Klasse neugierig: „Warum ist Jana in letzter Zeit so still?“ Zoe zuckte mit den Schultern. Sie biss sich auf die Lippe. Am liebsten hätte sie alles erzählt. Aber sie hielt ihr Versprechen. Am Nachmittag ging sie zu Jana und sagte ihr ehrlich, wie schwer ihr das Schweigen fiel. Jana umarmte sie.",
+      "lang": "Zoe hatte ein Geheimnis. Ihre beste Freundin Jana hatte es ihr in der Pause ins Ohr geflüstert. Jana wollte im Sommer mit ihrer Familie nach Kanada ziehen. Niemand in der Klasse sollte es vorher erfahren. Zoe versprach, nichts zu verraten. Doch das Geheimnis drückte schwer auf ihr Herz. Jeden Tag dachte sie daran. Beim Mittagessen schaute ihre Mutter sie besorgt an und fragte, was los sei. Zoe schüttelte nur den Kopf.\n\nIn der nächsten Woche fragte Paul aus ihrer Klasse neugierig: „Warum ist Jana in letzter Zeit so still?“ Zoe zuckte mit den Schultern. Sie biss sich auf die Lippe. Am liebsten hätte sie alles erzählt. Aber sie hielt ihr Versprechen. Am Nachmittag ging sie zu Jana und sagte ihr ehrlich, wie schwer ihr das Schweigen fiel. Jana umarmte sie.\n\nEin paar Tage später erzählte Jana es der ganzen Klasse selbst. Alle waren traurig, aber sie hatten noch zwei Monate Zeit. Gemeinsam planten die Kinder ein Abschiedsfest. Zoe bastelte ein großes Fotobuch mit Bildern aus vier Schuljahren. Am letzten Schultag überreichte sie es ihrer Freundin. Jana weinte und lachte zugleich. Heute schreiben sich die beiden jede Woche lange Nachrichten. In den Herbstferien wird Zoe ihre Freundin in Kanada besuchen. Ein Geheimnis zu bewahren, war schwer, aber Zoe hatte gelernt, wie wertvoll Vertrauen ist."
+    }
+  },
+  {
+    "id": "freundschaft-gedicht-4",
+    "title": "Zusammen",
+    "topic": "freundschaft",
+    "grade": 4,
+    "type": "gedicht",
+    "focus": ["adjektive"],
+    "variants": {
+      "kurz": "Wenn der Himmel grau und trübe ist\nund du die Sonne sehr vermisst,\ndann komm zu mir, ich bin nicht weit,\nich habe immer für dich Zeit.\n\nWir lachen laut und flüstern leise,\nwir gehen auf die große Reise,\nwir teilen Kummer, Glück und Brot,\nwir helfen uns aus jeder Not.\n\nUnd wird es dunkel, kalt und spät,\nweil draußen wild der Sturmwind weht,\ndann halten wir uns fest an der Hand:\nUnsre Freundschaft ist ein starkes Band."
+    }
+  }
+]

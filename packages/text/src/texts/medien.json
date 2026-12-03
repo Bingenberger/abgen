@@ -1,0 +1,155 @@
+[
+  {
+    "id": "oma-am-telefon",
+    "title": "Oma am Telefon",
+    "topic": "medien",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "verben"],
+    "variants": {
+      "kurz": "Oma wohnt weit weg. Heute rufe ich sie an. Das Telefon klingelt. Dann höre ich Omas Stimme.",
+      "mittel": "Oma wohnt weit weg. Heute rufe ich sie an. Das Telefon klingelt. Dann höre ich Omas Stimme.\n\nIch erzähle von der Schule. Ich lese ihr ein Wort vor. Oma lobt mich. Dann singen wir zusammen ein Lied.",
+      "lang": "Oma wohnt weit weg. Heute rufe ich sie an. Das Telefon klingelt. Dann höre ich Omas Stimme.\n\nIch erzähle von der Schule. Ich lese ihr ein Wort vor. Oma lobt mich. Dann singen wir zusammen ein Lied.\n\nOma fragt nach meinem Hasen. Ich hole ihn ans Telefon. Er schnuppert am Hörer. Oma lacht laut. Zum Schluss schicke ich ihr einen Kuss. Am Sonntag rufe ich wieder an."
+    }
+  },
+  {
+    "id": "raetsel-fernseher",
+    "title": "Was bin ich?",
+    "topic": "medien",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich stehe im Wohnzimmer. Ich habe einen großen Bildschirm. Ich zeige Filme und Nachrichten. Du schaltest mich mit einer Fernbedienung an. Was bin ich?"
+    },
+    "solution": "der Fernseher"
+  },
+  {
+    "id": "mein-buch-gedicht",
+    "title": "Mein Buch",
+    "topic": "medien",
+    "grade": 1,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "mittel": "Mein Buch, das hat so viele Seiten,\nda kann ich mit den Rittern reiten.\nIch fliege mit dem Vogel weit\nund tauche ab ins Meer zu zweit.\nUnd mach ich dann das Buch mal zu,\nschlaf ich gleich ein in aller Ruh."
+    }
+  },
+  {
+    "id": "die-bildschirmzeit",
+    "title": "Die Bildschirmzeit",
+    "topic": "medien",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Am Samstag spielte Nils lange auf dem Tablet. Er baute eine Stadt in einem Spiel. Mama kam ins Zimmer. „Deine Zeit ist um“, sagte sie. „Nur noch fünf Minuten!“, bettelte Nils.",
+      "mittel": "Am Samstag spielte Nils lange auf dem Tablet. Er baute eine Stadt in einem Spiel. Mama kam ins Zimmer. „Deine Zeit ist um“, sagte sie. „Nur noch fünf Minuten!“, bettelte Nils.\n\nNach fünf Minuten nahm Mama das Tablet. Nils war wütend. Er setzte sich auf das Sofa und schmollte. Draußen schien die Sonne.",
+      "lang": "Am Samstag spielte Nils lange auf dem Tablet. Er baute eine Stadt in einem Spiel. Mama kam ins Zimmer. „Deine Zeit ist um“, sagte sie. „Nur noch fünf Minuten!“, bettelte Nils.\n\nNach fünf Minuten nahm Mama das Tablet. Nils war wütend. Er setzte sich auf das Sofa und schmollte. Draußen schien die Sonne.\n\nDa klingelte es an der Tür. Sein Freund Aaron stand draußen mit einem Ball. „Kommst du mit auf den Bolzplatz?“, fragte er. Nils zögerte kurz. Dann zog er seine Schuhe an. Die beiden spielten zwei Stunden lang Fußball. Am Abend war Nils müde und zufrieden. „Morgen spielen wir wieder“, sagte er beim Abendessen. Er meinte den Fußball."
+    }
+  },
+  {
+    "id": "ein-hoerspiel-aufnehmen",
+    "title": "Ein Hörspiel aufnehmen",
+    "topic": "medien",
+    "grade": 2,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Für ein eigenes Hörspiel brauchst du eine kurze Geschichte, ein paar Mitspieler und ein Gerät, mit dem man Töne aufnehmen kann. Überlegt euch zuerst, wer welche Rolle spricht. Schreibt die Sätze auf Zettel.",
+      "mittel": "Für ein eigenes Hörspiel brauchst du eine kurze Geschichte, ein paar Mitspieler und ein Gerät, mit dem man Töne aufnehmen kann. Überlegt euch zuerst, wer welche Rolle spricht. Schreibt die Sätze auf Zettel.\n\nÜbt den Text ein paar Mal laut. Sprecht langsam und deutlich. Überlegt euch Geräusche. Mit Papier könnt ihr Feuer knistern lassen. Zwei Becher klingen wie Pferdehufe.",
+      "lang": "Für ein eigenes Hörspiel brauchst du eine kurze Geschichte, ein paar Mitspieler und ein Gerät, mit dem man Töne aufnehmen kann. Überlegt euch zuerst, wer welche Rolle spricht. Schreibt die Sätze auf Zettel.\n\nÜbt den Text ein paar Mal laut. Sprecht langsam und deutlich. Überlegt euch Geräusche. Mit Papier könnt ihr Feuer knistern lassen. Zwei Becher klingen wie Pferdehufe.\n\nSucht euch einen ruhigen Raum. Schließt die Fenster und die Tür. Startet die Aufnahme und sprecht nacheinander eure Sätze. Wenn jemand lacht oder sich verspricht, nehmt die Stelle einfach noch einmal auf. Hört euch das Hörspiel am Ende gemeinsam an. Vielleicht dürft ihr es sogar in der Klasse vorspielen."
+    }
+  },
+  {
+    "id": "nachricht-an-papa",
+    "title": "Eine Nachricht an Papa",
+    "topic": "medien",
+    "grade": 2,
+    "type": "brief",
+    "focus": ["satzarten"],
+    "variants": {
+      "kurz": "Hallo Papa,\n\nich bin gut bei Oskar angekommen! Wir spielen gerade mit seiner großen Eisenbahn im Keller. Kannst du mich um fünf Uhr abholen? Das wäre toll! Seine Adresse kennst du ja.\n\nDein Matti",
+      "mittel": "Hallo Papa,\n\nich bin gut bei Oskar angekommen! Wir spielen gerade mit seiner großen Eisenbahn im Keller. Kannst du mich um fünf Uhr abholen? Das wäre toll! Seine Adresse kennst du ja.\n\nOskars Mama hat gefragt, ob ich zum Abendessen bleiben darf. Es gibt Pfannkuchen! Darf ich bitte bleiben? Dann kannst du mich auch um sieben Uhr abholen.\n\nDein Matti",
+      "lang": "Hallo Papa,\n\nich bin gut bei Oskar angekommen! Wir spielen gerade mit seiner großen Eisenbahn im Keller. Kannst du mich um fünf Uhr abholen? Das wäre toll! Seine Adresse kennst du ja.\n\nOskars Mama hat gefragt, ob ich zum Abendessen bleiben darf. Es gibt Pfannkuchen! Darf ich bitte bleiben? Dann kannst du mich auch um sieben Uhr abholen.\n\nAch ja, ich habe meine Jacke bei uns im Flur vergessen. Bringst du sie bitte mit? Draußen ist es nämlich ganz schön kalt geworden. Schreib mir bitte schnell zurück, damit ich Oskars Mama Bescheid sagen kann. Danke! Bis später!\n\nDein Matti"
+    }
+  },
+  {
+    "id": "wie-eine-zeitung-entsteht",
+    "title": "Wie eine Zeitung entsteht",
+    "topic": "medien",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["komposita", "praesens"],
+    "variants": {
+      "kurz": "Jeden Morgen liegt in vielen Briefkästen eine frische Zeitung. Bis sie dort ankommt, haben viele Menschen daran gearbeitet. Reporterinnen und Reporter sind den ganzen Tag unterwegs. Sie besuchen Veranstaltungen, sprechen mit Menschen und stellen Fragen. Fotografinnen und Fotografen machen dazu passende Bilder. Manche Nachrichten kommen auch von Nachrichtenagenturen, die Meldungen aus der ganzen Welt sammeln.",
+      "mittel": "Jeden Morgen liegt in vielen Briefkästen eine frische Zeitung. Bis sie dort ankommt, haben viele Menschen daran gearbeitet. Reporterinnen und Reporter sind den ganzen Tag unterwegs. Sie besuchen Veranstaltungen, sprechen mit Menschen und stellen Fragen. Fotografinnen und Fotografen machen dazu passende Bilder. Manche Nachrichten kommen auch von Nachrichtenagenturen, die Meldungen aus der ganzen Welt sammeln.\n\nIn der Redaktion schreiben die Journalistinnen und Journalisten ihre Artikel. Sie überprüfen, ob alle Informationen stimmen. Am Nachmittag treffen sie sich zur Konferenz. Dort entscheiden sie, welche Nachrichten auf die erste Seite kommen. Dann gestalten sie die Seiten am Computer. Sie legen fest, wo die Texte, die Fotos und die Überschriften stehen. Jede Seite muss bis zum Abend fertig sein.",
+      "lang": "Jeden Morgen liegt in vielen Briefkästen eine frische Zeitung. Bis sie dort ankommt, haben viele Menschen daran gearbeitet. Reporterinnen und Reporter sind den ganzen Tag unterwegs. Sie besuchen Veranstaltungen, sprechen mit Menschen und stellen Fragen. Fotografinnen und Fotografen machen dazu passende Bilder. Manche Nachrichten kommen auch von Nachrichtenagenturen, die Meldungen aus der ganzen Welt sammeln.\n\nIn der Redaktion schreiben die Journalistinnen und Journalisten ihre Artikel. Sie überprüfen, ob alle Informationen stimmen. Am Nachmittag treffen sie sich zur Konferenz. Dort entscheiden sie, welche Nachrichten auf die erste Seite kommen. Dann gestalten sie die Seiten am Computer. Sie legen fest, wo die Texte, die Fotos und die Überschriften stehen. Jede Seite muss bis zum Abend fertig sein.\n\nAm späten Abend werden die fertigen Seiten an die Druckerei geschickt. Riesige Druckmaschinen bedrucken dort in der Nacht lange Papierbahnen. Die Bahnen werden geschnitten und gefaltet. Dann bündeln Maschinen die Zeitungen zu Paketen. Lieferwagen bringen die Pakete in die Orte. Ganz früh am Morgen tragen die Zustellerinnen und Zusteller die Zeitungen aus. Heute lesen viele Menschen die Zeitung auch auf dem Handy oder dem Tablet. Dort werden die Nachrichten sogar mehrmals am Tag erneuert."
+    }
+  },
+  {
+    "id": "der-computer-streikt",
+    "title": "Der Computer streikt",
+    "topic": "medien",
+    "grade": 3,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Lotte wollte ihren Vortrag über Pinguine fertig machen. Am nächsten Tag sollte sie ihn in der Klasse halten. Doch als sie den Computer einschaltete, blieb der Bildschirm schwarz. „Oh nein!“, rief sie. „Mein ganzer Vortrag ist da drin!“ Ihr großer Bruder Anton kam ins Zimmer. „Hast du schon geprüft, ob der Stecker richtig steckt?“, fragte er.",
+      "mittel": "Lotte wollte ihren Vortrag über Pinguine fertig machen. Am nächsten Tag sollte sie ihn in der Klasse halten. Doch als sie den Computer einschaltete, blieb der Bildschirm schwarz. „Oh nein!“, rief sie. „Mein ganzer Vortrag ist da drin!“ Ihr großer Bruder Anton kam ins Zimmer. „Hast du schon geprüft, ob der Stecker richtig steckt?“, fragte er.\n\nLotte kroch unter den Schreibtisch. Der Stecker steckte. Anton drückte verschiedene Tasten, doch nichts passierte. Lotte wurde immer nervöser. Sie hatte drei Nachmittage an dem Vortrag gearbeitet. Sie hatte Bilder gesucht und Texte geschrieben. Jetzt war vielleicht alles verloren.",
+      "lang": "Lotte wollte ihren Vortrag über Pinguine fertig machen. Am nächsten Tag sollte sie ihn in der Klasse halten. Doch als sie den Computer einschaltete, blieb der Bildschirm schwarz. „Oh nein!“, rief sie. „Mein ganzer Vortrag ist da drin!“ Ihr großer Bruder Anton kam ins Zimmer. „Hast du schon geprüft, ob der Stecker richtig steckt?“, fragte er.\n\nLotte kroch unter den Schreibtisch. Der Stecker steckte. Anton drückte verschiedene Tasten, doch nichts passierte. Lotte wurde immer nervöser. Sie hatte drei Nachmittage an dem Vortrag gearbeitet. Sie hatte Bilder gesucht und Texte geschrieben. Jetzt war vielleicht alles verloren.\n\nDa hatte Anton eine Idee. „Hast du den Vortrag nicht auch in der Schule gespeichert?“ Lotte überlegte. Tatsächlich! Ihre Lehrerin hatte allen Kindern gezeigt, wie man eine Sicherungskopie macht. Am nächsten Morgen ging Lotte früher in die Schule. Im Computerraum fand sie ihre Datei. Ihr fiel ein Stein vom Herzen. Der Vortrag wurde ein großer Erfolg. Am Abend stellte sich heraus, dass am Computer zu Hause nur der Bildschirm kaputt war. „Ab jetzt mache ich immer eine Sicherungskopie“, sagte Lotte."
+    }
+  },
+  {
+    "id": "trickfilm-tagebuch",
+    "title": "Wir drehen einen Trickfilm",
+    "topic": "medien",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt", "verben"],
+    "variants": {
+      "kurz": "Mittwoch, 12. März\n\nIn der Projektwoche haben wir einen Trickfilm gedreht. Zuerst haben wir uns eine Geschichte ausgedacht. Sie handelt von einer Schnecke, die ein Wettrennen gewinnt. Dann haben wir aus Knete die Figuren geformt. Ich habe die Schnecke gemacht. Sie hat ein Haus aus blauer Knete bekommen. Malik hat die anderen Tiere geknetet.",
+      "mittel": "Mittwoch, 12. März\n\nIn der Projektwoche haben wir einen Trickfilm gedreht. Zuerst haben wir uns eine Geschichte ausgedacht. Sie handelt von einer Schnecke, die ein Wettrennen gewinnt. Dann haben wir aus Knete die Figuren geformt. Ich habe die Schnecke gemacht. Sie hat ein Haus aus blauer Knete bekommen. Malik hat die anderen Tiere geknetet.\n\nDanach haben wir aus einem Karton eine Landschaft gebaut. Mit einem Tablet auf einem Stativ haben wir Fotos gemacht. Nach jedem Foto haben wir die Figuren ein kleines Stück bewegt. Das hat sehr lange gedauert. Einmal habe ich aus Versehen die Kamera angestoßen.",
+      "lang": "Mittwoch, 12. März\n\nIn der Projektwoche haben wir einen Trickfilm gedreht. Zuerst haben wir uns eine Geschichte ausgedacht. Sie handelt von einer Schnecke, die ein Wettrennen gewinnt. Dann haben wir aus Knete die Figuren geformt. Ich habe die Schnecke gemacht. Sie hat ein Haus aus blauer Knete bekommen. Malik hat die anderen Tiere geknetet.\n\nDanach haben wir aus einem Karton eine Landschaft gebaut. Mit einem Tablet auf einem Stativ haben wir Fotos gemacht. Nach jedem Foto haben wir die Figuren ein kleines Stück bewegt. Das hat sehr lange gedauert. Einmal habe ich aus Versehen die Kamera angestoßen.\n\nFür zehn Sekunden Film haben wir über hundert Fotos gebraucht! Am Ende hat ein Programm die Fotos ganz schnell hintereinander abgespielt. Da hat es so ausgesehen, als ob sich die Schnecke von allein bewegt. Zum Schluss haben wir Musik und Geräusche aufgenommen. Lea hat ein lustiges Schlürfgeräusch für die Schnecke gemacht. Am Freitag haben wir den Film unseren Eltern gezeigt. Alle haben geklatscht, und meine Mama hat sogar gelacht, bis sie Tränen in den Augen hatte."
+    }
+  },
+  {
+    "id": "sicher-im-internet",
+    "title": "Sicher im Internet",
+    "topic": "medien",
+    "grade": 4,
+    "type": "anleitung",
+    "focus": ["verben", "satzglieder"],
+    "variants": {
+      "kurz": "Das Internet ist spannend und nützlich. Man findet dort Wissen, Spiele und Videos. Trotzdem gibt es einige Regeln, die dich schützen. Verrate im Internet niemals deinen vollen Namen. Gib auch deine Adresse und deine Telefonnummer nicht weiter. Diese Angaben gehen Fremde nichts an. Wähle für Spiele und Apps einen Spitznamen, der nichts über dich verrät. Auch dein Wohnort und deine Schule bleiben geheim. Frage deine Eltern, bevor du dich irgendwo anmeldest.",
+      "mittel": "Das Internet ist spannend und nützlich. Man findet dort Wissen, Spiele und Videos. Trotzdem gibt es einige Regeln, die dich schützen. Verrate im Internet niemals deinen vollen Namen. Gib auch deine Adresse und deine Telefonnummer nicht weiter. Diese Angaben gehen Fremde nichts an. Wähle für Spiele und Apps einen Spitznamen, der nichts über dich verrät. Auch dein Wohnort und deine Schule bleiben geheim. Frage deine Eltern, bevor du dich irgendwo anmeldest.\n\nDenke dir für deine Konten sichere Passwörter aus. Ein gutes Passwort ist lang und enthält Buchstaben, Zahlen und Zeichen. Verrate dein Passwort niemandem außer deinen Eltern, auch nicht deinen besten Freunden. Schicke keine Fotos von dir an Menschen, die du nicht kennst. Nicht jeder im Internet ist die Person, die er vorgibt zu sein. Ein angebliches Kind kann in Wirklichkeit ein Erwachsener sein. Triff dich nie allein mit Menschen, die du nur aus dem Internet kennst.",
+      "lang": "Das Internet ist spannend und nützlich. Man findet dort Wissen, Spiele und Videos. Trotzdem gibt es einige Regeln, die dich schützen. Verrate im Internet niemals deinen vollen Namen. Gib auch deine Adresse und deine Telefonnummer nicht weiter. Diese Angaben gehen Fremde nichts an. Wähle für Spiele und Apps einen Spitznamen, der nichts über dich verrät. Auch dein Wohnort und deine Schule bleiben geheim. Frage deine Eltern, bevor du dich irgendwo anmeldest.\n\nDenke dir für deine Konten sichere Passwörter aus. Ein gutes Passwort ist lang und enthält Buchstaben, Zahlen und Zeichen. Verrate dein Passwort niemandem außer deinen Eltern, auch nicht deinen besten Freunden. Schicke keine Fotos von dir an Menschen, die du nicht kennst. Nicht jeder im Internet ist die Person, die er vorgibt zu sein. Ein angebliches Kind kann in Wirklichkeit ein Erwachsener sein. Triff dich nie allein mit Menschen, die du nur aus dem Internet kennst.\n\nManchmal siehst du im Internet Dinge, die dir Angst machen oder dich traurig machen. Manchmal schreibt dir jemand gemeine Nachrichten. Behalte das nicht für dich. Erzähle es sofort deinen Eltern oder einer Lehrkraft. Das ist kein Petzen, sondern klug. Glaube nicht alles, was du im Internet liest. Überprüfe wichtige Informationen in einem Buch oder auf einer zweiten Seite. Klicke nicht auf unbekannte Links oder Werbung. Lege außerdem mit deinen Eltern fest, wie lange du jeden Tag online sein darfst. Mach zwischendurch Pausen und triff dich mit Freunden auch draußen. Und wenn du unsicher bist, frage lieber einmal zu viel als zu wenig."
+    }
+  },
+  {
+    "id": "die-erfindung-des-telefons",
+    "title": "Die Erfindung des Telefons",
+    "topic": "medien",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["praeteritum", "komposita"],
+    "variants": {
+      "kurz": "Heute ist es ganz selbstverständlich, mit Menschen auf der anderen Seite der Welt zu telefonieren. Vor etwa zweihundert Jahren war das noch unvorstellbar. Nachrichten reisten damals mit Boten, Postkutschen oder Schiffen. Ein Brief brauchte oft Tage oder sogar Wochen. Später konnte man mit dem Telegrafen Nachrichten über Drähte schicken. Dafür übersetzte man die Buchstaben in kurze und lange Signale. Sprechen konnte man damit aber nicht. Viele Erfinder träumten deshalb davon, die menschliche Stimme zu übertragen.",
+      "mittel": "Heute ist es ganz selbstverständlich, mit Menschen auf der anderen Seite der Welt zu telefonieren. Vor etwa zweihundert Jahren war das noch unvorstellbar. Nachrichten reisten damals mit Boten, Postkutschen oder Schiffen. Ein Brief brauchte oft Tage oder sogar Wochen. Später konnte man mit dem Telegrafen Nachrichten über Drähte schicken. Dafür übersetzte man die Buchstaben in kurze und lange Signale. Sprechen konnte man damit aber nicht. Viele Erfinder träumten deshalb davon, die menschliche Stimme zu übertragen.\n\nIm Jahr 1861 stellte der deutsche Lehrer Philipp Reis in Frankfurt ein Gerät vor, das Töne über einen Draht übertragen konnte. Er nannte es Telephon. Der erste Satz, den er übertrug, war ziemlich seltsam: „Das Pferd frisst keinen Gurkensalat.“ Er wählte ihn, damit der Zuhörer den Satz nicht erraten konnte. Allerdings war die Sprache noch schwer zu verstehen.",
+      "lang": "Heute ist es ganz selbstverständlich, mit Menschen auf der anderen Seite der Welt zu telefonieren. Vor etwa zweihundert Jahren war das noch unvorstellbar. Nachrichten reisten damals mit Boten, Postkutschen oder Schiffen. Ein Brief brauchte oft Tage oder sogar Wochen. Später konnte man mit dem Telegrafen Nachrichten über Drähte schicken. Dafür übersetzte man die Buchstaben in kurze und lange Signale. Sprechen konnte man damit aber nicht. Viele Erfinder träumten deshalb davon, die menschliche Stimme zu übertragen.\n\nIm Jahr 1861 stellte der deutsche Lehrer Philipp Reis in Frankfurt ein Gerät vor, das Töne über einen Draht übertragen konnte. Er nannte es Telephon. Der erste Satz, den er übertrug, war ziemlich seltsam: „Das Pferd frisst keinen Gurkensalat.“ Er wählte ihn, damit der Zuhörer den Satz nicht erraten konnte. Allerdings war die Sprache noch schwer zu verstehen.\n\nEinige Jahre später entwickelte Alexander Graham Bell in Amerika ein Telefon, das viel besser funktionierte. Er ließ es im Jahr 1876 schützen. Bald wurden in den Städten Telefonleitungen gebaut. In Vermittlungsämtern verbanden Telefonistinnen die Gespräche von Hand. Zuerst hatten nur wenige reiche Familien und Firmen ein Telefon. Erst viel später bekam fast jeder Haushalt einen Anschluss. Heute tragen die meisten Erwachsenen ein Handy in der Tasche. Damit kann man nicht nur telefonieren, sondern auch fotografieren, Nachrichten schreiben und im Internet surfen. Die Erfinder von damals hätten darüber sicher gestaunt."
+    }
+  },
+  {
+    "id": "die-schuelerzeitung",
+    "title": "Die Schülerzeitung",
+    "topic": "medien",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["futur", "satzarten"],
+    "variants": {
+      "kurz": "In der großen Pause steht eine Gruppe Kinder vor dem Schwarzen Brett. Dort hängt ein neues Plakat: Wer möchte bei der Schülerzeitung mitmachen? Mina liest es zweimal. Sie schreibt schon lange gern Geschichten. „Ich werde mich sofort anmelden!“, sagt sie zu ihrem Freund Tarik. „Machst du mit?“ Tarik nickt. „Ich werde die Fotos machen!“, ruft er begeistert. „Wir werden die beste Zeitung der Stadt herausbringen!“ Mina lacht. Gemeinsam gehen sie zum Sekretariat und tragen sich in die Liste ein.",
+      "mittel": "In der großen Pause steht eine Gruppe Kinder vor dem Schwarzen Brett. Dort hängt ein neues Plakat: Wer möchte bei der Schülerzeitung mitmachen? Mina liest es zweimal. Sie schreibt schon lange gern Geschichten. „Ich werde mich sofort anmelden!“, sagt sie zu ihrem Freund Tarik. „Machst du mit?“ Tarik nickt. „Ich werde die Fotos machen!“, ruft er begeistert. „Wir werden die beste Zeitung der Stadt herausbringen!“ Mina lacht. Gemeinsam gehen sie zum Sekretariat und tragen sich in die Liste ein.\n\nBeim ersten Treffen planen die Kinder die erste Ausgabe. Die Zeitung wird zweimal im Jahr erscheinen. Jede Ausgabe wird zwölf Seiten haben. Mina wird ein Interview mit dem Hausmeister führen. Tarik wird Fotos vom Schulgarten machen. Zwei Kinder aus der dritten Klasse werden Witze und Rätsel sammeln. Und wie wird die Zeitung heißen? Darüber stimmen alle ab. Am Ende gewinnt der Name „Pausenpost“.",
+      "lang": "In der großen Pause steht eine Gruppe Kinder vor dem Schwarzen Brett. Dort hängt ein neues Plakat: Wer möchte bei der Schülerzeitung mitmachen? Mina liest es zweimal. Sie schreibt schon lange gern Geschichten. „Ich werde mich sofort anmelden!“, sagt sie zu ihrem Freund Tarik. „Machst du mit?“ Tarik nickt. „Ich werde die Fotos machen!“, ruft er begeistert. „Wir werden die beste Zeitung der Stadt herausbringen!“ Mina lacht. Gemeinsam gehen sie zum Sekretariat und tragen sich in die Liste ein.\n\nBeim ersten Treffen planen die Kinder die erste Ausgabe. Die Zeitung wird zweimal im Jahr erscheinen. Jede Ausgabe wird zwölf Seiten haben. Mina wird ein Interview mit dem Hausmeister führen. Tarik wird Fotos vom Schulgarten machen. Zwei Kinder aus der dritten Klasse werden Witze und Rätsel sammeln. Und wie wird die Zeitung heißen? Darüber stimmen alle ab. Am Ende gewinnt der Name „Pausenpost“.\n\nIn den nächsten Wochen wird es viel zu tun geben. Die Kinder werden ihre Texte am Computer schreiben. Eine Lehrerin wird sie dabei unterstützen und die Rechtschreibung prüfen. Danach werden sie die Seiten gestalten. Wer wird das Titelbild malen? Natürlich Jonte, der beste Zeichner der Schule! Die Zeitung wird im Schulbüro gedruckt werden. Am Tag der offenen Tür werden die Kinder sie für fünfzig Cent verkaufen. Vom Geld wollen sie neue Bälle für die Pausenkiste kaufen. Mina ist jetzt schon aufgeregt. Wird ihr Interview allen gefallen? Sie wird es bald erfahren."
+    }
+  }
+]

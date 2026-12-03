@@ -115,7 +115,7 @@ describe('Federmäppchen: Themen und Einträge', () => {
       'Selbstkontrolle',
       'Nummer',
     ]);
-    expect(labels('Fertiges')).toEqual(['Wortlisten', 'Bibliothek', 'Vorlage einfügen']);
+    expect(labels('Fertiges')).toEqual(['Wortlisten', 'Texte', 'Vorlage einfügen']);
   });
 
   it('jede Aufgabenart steht genau einmal unter Üben, keine Sammelkachel „Aufgabe“', () => {

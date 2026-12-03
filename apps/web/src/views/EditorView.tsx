@@ -10,7 +10,7 @@ import { PrintDialog } from '../components/PrintDialog.js';
 import { ShareDialog } from '../components/ShareDialog.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
-import { LibraryDialog } from '../components/LibraryDialog.js';
+import { TextLibraryDialog } from '../components/texts/TextLibraryDialog.js';
 import { WordListWorkshop } from '../components/wordlists/WordListWorkshop.js';
 import { ImageUploadDialog } from '../components/ImageUploadDialog.js';
 import { ImageEditorDialog } from '../components/ImageEditor.js';
@@ -195,7 +195,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       />
       <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
       <SyllableDialog open={syllablesOpen} onClose={() => setSyllablesOpen(false)} />
-      <LibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <TextLibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
       <WordListWorkshop open={wordListsOpen} onClose={() => setWordListsOpen(false)} />
       {/* Hineingezogene oder eingefügte Bilder: Lizenz bestätigen, dann einfügen. */}
       <ImageUploadDialog

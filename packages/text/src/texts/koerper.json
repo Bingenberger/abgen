@@ -1,0 +1,154 @@
+[
+  {
+    "id": "zaehne-putzen",
+    "title": "Zähne putzen",
+    "topic": "koerper",
+    "grade": 1,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Nimm deine Zahnbürste. Mache sie nass. Gib ein bisschen Zahnpasta darauf. Putze zuerst die Kauflächen.",
+      "mittel": "Nimm deine Zahnbürste. Mache sie nass. Gib ein bisschen Zahnpasta darauf. Putze zuerst die Kauflächen.\n\nPutze dann die Außenseiten. Mache kleine Kreise. Putze danach die Innenseiten. Vergiss die hinteren Zähne nicht.",
+      "lang": "Nimm deine Zahnbürste. Mache sie nass. Gib ein bisschen Zahnpasta darauf. Putze zuerst die Kauflächen.\n\nPutze dann die Außenseiten. Mache kleine Kreise. Putze danach die Innenseiten. Vergiss die hinteren Zähne nicht.\n\nPutze mindestens zwei Minuten lang. Eine Sanduhr hilft dir dabei. Spucke die Zahnpasta aus. Spüle den Mund mit Wasser. Wasche die Zahnbürste ab. Putze deine Zähne jeden Morgen und jeden Abend."
+    }
+  },
+  {
+    "id": "raetsel-nase",
+    "title": "Was bin ich?",
+    "topic": "koerper",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich sitze mitten in deinem Gesicht. Ich habe zwei Löcher. Mit mir riechst du Blumen und Kuchen. Wenn du Schnupfen hast, laufe ich. Was bin ich?"
+    },
+    "solution": "die Nase"
+  },
+  {
+    "id": "ich-bin-erkaeltet",
+    "title": "Ich bin erkältet",
+    "topic": "koerper",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "adjektive"],
+    "variants": {
+      "kurz": "Heute bleibe ich zu Hause. Ich bin erkältet. Meine Nase ist rot. Mein Hals tut weh.",
+      "mittel": "Heute bleibe ich zu Hause. Ich bin erkältet. Meine Nase ist rot. Mein Hals tut weh.\n\nIch liege im warmen Bett. Mama bringt mir heißen Tee mit Honig. Ich trinke langsam. Dann schlafe ich ein bisschen.",
+      "lang": "Heute bleibe ich zu Hause. Ich bin erkältet. Meine Nase ist rot. Mein Hals tut weh.\n\nIch liege im warmen Bett. Mama bringt mir heißen Tee mit Honig. Ich trinke langsam. Dann schlafe ich ein bisschen.\n\nAm Nachmittag geht es mir besser. Ich lese ein dickes Buch. Mein Bruder malt mir ein buntes Bild. Darauf steht: Gute Besserung! Ich freue mich sehr. Morgen bin ich bestimmt wieder gesund."
+    }
+  },
+  {
+    "id": "die-fuenf-sinne",
+    "title": "Die fünf Sinne",
+    "topic": "koerper",
+    "grade": 2,
+    "type": "sachtext",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Der Mensch hat fünf Sinne. Mit den Augen sehen wir Farben und Formen. Mit den Ohren hören wir Musik und Stimmen. Mit der Nase riechen wir Blumen, frisches Brot und vieles mehr.",
+      "mittel": "Der Mensch hat fünf Sinne. Mit den Augen sehen wir Farben und Formen. Mit den Ohren hören wir Musik und Stimmen. Mit der Nase riechen wir Blumen, frisches Brot und vieles mehr.\n\nMit der Zunge schmecken wir. Sie merkt, ob etwas süß, sauer, salzig oder bitter ist. Mit der Haut fühlen wir, ob etwas warm oder kalt, weich oder hart ist.",
+      "lang": "Der Mensch hat fünf Sinne. Mit den Augen sehen wir Farben und Formen. Mit den Ohren hören wir Musik und Stimmen. Mit der Nase riechen wir Blumen, frisches Brot und vieles mehr.\n\nMit der Zunge schmecken wir. Sie merkt, ob etwas süß, sauer, salzig oder bitter ist. Mit der Haut fühlen wir, ob etwas warm oder kalt, weich oder hart ist.\n\nDie Sinne helfen uns jeden Tag. Sie warnen uns auch vor Gefahren. Wir riechen Rauch, wenn es brennt. Wir hören ein Auto, das kommt. Wir fühlen, wenn der Herd heiß ist. Oft arbeiten die Sinne zusammen. Wenn du Schnupfen hast, schmeckt das Essen nach wenig, denn die Nase hilft beim Schmecken mit."
+    }
+  },
+  {
+    "id": "der-wackelzahn",
+    "title": "Der Wackelzahn",
+    "topic": "koerper",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Seit Tagen wackelte Finns Zahn. Er wackelte beim Essen und beim Sprechen. „Wann fällt er endlich raus?“, fragte Finn ungeduldig. „Bald“, sagte Mama und lächelte. Finn drückte jeden Tag mit der Zunge dagegen.",
+      "mittel": "Seit Tagen wackelte Finns Zahn. Er wackelte beim Essen und beim Sprechen. „Wann fällt er endlich raus?“, fragte Finn ungeduldig. „Bald“, sagte Mama und lächelte. Finn drückte jeden Tag mit der Zunge dagegen.\n\nBeim Abendessen biss Finn in einen knackigen Apfel. Plötzlich spürte er etwas Hartes im Mund. „Mein Zahn!“, rief er. Da lag er auf seiner Hand, klein und weiß.",
+      "lang": "Seit Tagen wackelte Finns Zahn. Er wackelte beim Essen und beim Sprechen. „Wann fällt er endlich raus?“, fragte Finn ungeduldig. „Bald“, sagte Mama und lächelte. Finn drückte jeden Tag mit der Zunge dagegen.\n\nBeim Abendessen biss Finn in einen knackigen Apfel. Plötzlich spürte er etwas Hartes im Mund. „Mein Zahn!“, rief er. Da lag er auf seiner Hand, klein und weiß.\n\nFinn rannte zum Spiegel. Vorn hatte er jetzt eine Lücke. Er konnte durch die Lücke pfeifen. Seine Schwester lachte. Finn legte den Zahn in eine kleine Dose. „Da wächst bald ein neuer Zahn“, erklärte Papa. Finn schaute jeden Morgen nach. Nach ein paar Wochen sah er schon eine kleine weiße Spitze."
+    }
+  },
+  {
+    "id": "koerper-gedicht",
+    "title": "Mein Körper",
+    "topic": "koerper",
+    "grade": 2,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "kurz": "Ich hab zwei Augen, die sehen fein,\nzwei Ohren hören groß und klein.\nIch hab zwei Hände, flink und warm,\nsie sitzen fest an jedem Arm.\nZwei Beine laufen, springen weit,\nsie tragen mich zu jeder Zeit."
+    }
+  },
+  {
+    "id": "das-herz",
+    "title": "Das Herz",
+    "topic": "koerper",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Das Herz ist ein starker Muskel. Es liegt in der Brust, etwas links von der Mitte. Dein Herz ist ungefähr so groß wie deine Faust. Es arbeitet Tag und Nacht, ohne Pause. Selbst wenn du schläfst, schlägt es weiter. Du kannst deinen Herzschlag fühlen, wenn du zwei Finger an dein Handgelenk oder an deinen Hals legst.",
+      "mittel": "Das Herz ist ein starker Muskel. Es liegt in der Brust, etwas links von der Mitte. Dein Herz ist ungefähr so groß wie deine Faust. Es arbeitet Tag und Nacht, ohne Pause. Selbst wenn du schläfst, schlägt es weiter. Du kannst deinen Herzschlag fühlen, wenn du zwei Finger an dein Handgelenk oder an deinen Hals legst.\n\nDas Herz ist wie eine Pumpe. Es pumpt das Blut durch den ganzen Körper. Das Blut fließt durch lange Röhren, die Blutgefäße heißen. Es bringt Sauerstoff und Nährstoffe zu allen Teilen des Körpers. Danach fließt es wieder zum Herzen zurück.",
+      "lang": "Das Herz ist ein starker Muskel. Es liegt in der Brust, etwas links von der Mitte. Dein Herz ist ungefähr so groß wie deine Faust. Es arbeitet Tag und Nacht, ohne Pause. Selbst wenn du schläfst, schlägt es weiter. Du kannst deinen Herzschlag fühlen, wenn du zwei Finger an dein Handgelenk oder an deinen Hals legst.\n\nDas Herz ist wie eine Pumpe. Es pumpt das Blut durch den ganzen Körper. Das Blut fließt durch lange Röhren, die Blutgefäße heißen. Es bringt Sauerstoff und Nährstoffe zu allen Teilen des Körpers. Danach fließt es wieder zum Herzen zurück.\n\nWenn du rennst oder Fahrrad fährst, brauchen deine Muskeln mehr Sauerstoff. Dann schlägt dein Herz schneller. Probiere es aus: Fühle deinen Puls und zähle die Schläge. Hüpfe dann eine Minute auf der Stelle und zähle noch einmal. Du wirst einen großen Unterschied merken. Damit das Herz gesund bleibt, braucht es Bewegung. Auch gesundes Essen und genug Schlaf tun ihm gut. Ärztinnen und Ärzte hören das Herz mit einem Stethoskop ab."
+    }
+  },
+  {
+    "id": "gipsarm-tagebuch",
+    "title": "Mein Gipsarm",
+    "topic": "koerper",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt"],
+    "variants": {
+      "kurz": "Freitag, 10. Oktober\n\nHeute bin ich auf dem Spielplatz vom Klettergerüst gefallen. Ich habe sofort gemerkt, dass mit meinem Arm etwas nicht stimmt. Er hat schrecklich wehgetan. Mama hat mich gleich ins Krankenhaus gebracht. Dort hat eine Ärztin meinen Arm geröntgt. Auf dem Röntgenbild habe ich meine Knochen gesehen. Der Knochen im Unterarm war gebrochen.",
+      "mittel": "Freitag, 10. Oktober\n\nHeute bin ich auf dem Spielplatz vom Klettergerüst gefallen. Ich habe sofort gemerkt, dass mit meinem Arm etwas nicht stimmt. Er hat schrecklich wehgetan. Mama hat mich gleich ins Krankenhaus gebracht. Dort hat eine Ärztin meinen Arm geröntgt. Auf dem Röntgenbild habe ich meine Knochen gesehen. Der Knochen im Unterarm war gebrochen.\n\nEin Pfleger hat mir einen Gips angelegt. Zuerst hat er Watte um den Arm gewickelt. Dann hat er nasse Gipsbinden darübergelegt. Der Gips ist warm geworden und schnell hart geworden. Jetzt darf ich den Arm sechs Wochen nicht bewegen.",
+      "lang": "Freitag, 10. Oktober\n\nHeute bin ich auf dem Spielplatz vom Klettergerüst gefallen. Ich habe sofort gemerkt, dass mit meinem Arm etwas nicht stimmt. Er hat schrecklich wehgetan. Mama hat mich gleich ins Krankenhaus gebracht. Dort hat eine Ärztin meinen Arm geröntgt. Auf dem Röntgenbild habe ich meine Knochen gesehen. Der Knochen im Unterarm war gebrochen.\n\nEin Pfleger hat mir einen Gips angelegt. Zuerst hat er Watte um den Arm gewickelt. Dann hat er nasse Gipsbinden darübergelegt. Der Gips ist warm geworden und schnell hart geworden. Jetzt darf ich den Arm sechs Wochen nicht bewegen.\n\nMontag, 13. Oktober\n\nHeute bin ich mit meinem Gipsarm in die Schule gegangen. Alle haben mich gefragt, was passiert ist. In der Pause haben viele Kinder auf meinen Gips unterschrieben. Mein Freund Ole hat sogar einen Drachen darauf gemalt. Schreiben kann ich gerade nicht, deshalb hat meine Lehrerin mir eine Partnerin zugeteilt. Selma hat für mich die Tafelbilder abgeschrieben. Duschen ist schwierig, weil der Gips nicht nass werden darf. Mama hat eine Plastiktüte darübergezogen."
+    }
+  },
+  {
+    "id": "gute-besserung-brief",
+    "title": "Gute Besserung, Ben!",
+    "topic": "koerper",
+    "grade": 3,
+    "type": "brief",
+    "focus": ["pronomen", "satzarten"],
+    "variants": {
+      "kurz": "Lieber Ben,\n\nwir haben gehört, dass du im Krankenhaus liegst, weil sie dir den Blinddarm herausgenommen haben. Tut es noch sehr weh? Wir vermissen dich alle sehr in der Klasse! Dein Platz ist ganz leer, und in der Pause fehlt uns unser bester Torwart.\n\nViele Grüße von deiner Klasse 3b",
+      "mittel": "Lieber Ben,\n\nwir haben gehört, dass du im Krankenhaus liegst, weil sie dir den Blinddarm herausgenommen haben. Tut es noch sehr weh? Wir vermissen dich alle sehr in der Klasse! Dein Platz ist ganz leer, und in der Pause fehlt uns unser bester Torwart.\n\nDamit dir nicht langweilig wird, schicken wir dir ein paar Sachen. Lena hat dir ein Rätselheft gekauft. Von Murat bekommst du seinen Comic, den du so gern lesen wolltest. Er sagt, du darfst ihn behalten. Und wir haben alle zusammen ein großes Bild gemalt. Hängst du es über dein Bett?\n\nViele Grüße von deiner Klasse 3b",
+      "lang": "Lieber Ben,\n\nwir haben gehört, dass du im Krankenhaus liegst, weil sie dir den Blinddarm herausgenommen haben. Tut es noch sehr weh? Wir vermissen dich alle sehr in der Klasse! Dein Platz ist ganz leer, und in der Pause fehlt uns unser bester Torwart.\n\nDamit dir nicht langweilig wird, schicken wir dir ein paar Sachen. Lena hat dir ein Rätselheft gekauft. Von Murat bekommst du seinen Comic, den du so gern lesen wolltest. Er sagt, du darfst ihn behalten. Und wir haben alle zusammen ein großes Bild gemalt. Hängst du es über dein Bett?\n\nIn der Schule machen wir gerade das Einmaleins mit sieben. Keine Sorge, wir helfen dir, wenn du wieder da bist! Frau Yilmaz lässt dich grüßen. Sie hat gesagt, dass du die Hausaufgaben erst nachholen musst, wenn du wieder ganz gesund bist. Werde schnell wieder fit! Wir freuen uns schon auf dich und auf das nächste Fußballspiel mit dir.\n\nViele Grüße von deiner Klasse 3b"
+    }
+  },
+  {
+    "id": "warum-wir-schlafen",
+    "title": "Warum wir schlafen müssen",
+    "topic": "koerper",
+    "grade": 4,
+    "type": "sachtext",
+    "focus": ["komposita", "satzglieder"],
+    "variants": {
+      "kurz": "Jeder Mensch muss schlafen, genau wie die meisten Tiere. Wir verbringen ungefähr ein Drittel unseres Lebens im Schlaf. Grundschulkinder brauchen etwa neun bis elf Stunden Schlaf pro Nacht. Erwachsene kommen meistens mit weniger Schlaf aus, ältere Menschen oft mit noch weniger. Babys schlafen dagegen den größten Teil des Tages. Während wir schlafen, ruht sich der Körper aus. Die Muskeln entspannen sich ganz. Der Herzschlag wird langsamer. Auch die Atmung wird ruhiger und gleichmäßiger.",
+      "mittel": "Jeder Mensch muss schlafen, genau wie die meisten Tiere. Wir verbringen ungefähr ein Drittel unseres Lebens im Schlaf. Grundschulkinder brauchen etwa neun bis elf Stunden Schlaf pro Nacht. Erwachsene kommen meistens mit weniger Schlaf aus, ältere Menschen oft mit noch weniger. Babys schlafen dagegen den größten Teil des Tages. Während wir schlafen, ruht sich der Körper aus. Die Muskeln entspannen sich ganz. Der Herzschlag wird langsamer. Auch die Atmung wird ruhiger und gleichmäßiger.\n\nDas Gehirn ist in der Nacht aber nicht untätig. Es sortiert die Erlebnisse des Tages. Wichtiges speichert es im Gedächtnis ab. Unwichtiges vergisst es. Deshalb hilft Schlaf beim Lernen. Forscher haben das in vielen Versuchen herausgefunden. Wer vor einer Klassenarbeit gut schläft, kann sich am nächsten Tag oft besser erinnern. Im Schlaf wächst der Körper auch. Bei Kindern werden in der Nacht besonders viele Wachstumshormone gebildet.",
+      "lang": "Jeder Mensch muss schlafen, genau wie die meisten Tiere. Wir verbringen ungefähr ein Drittel unseres Lebens im Schlaf. Grundschulkinder brauchen etwa neun bis elf Stunden Schlaf pro Nacht. Erwachsene kommen meistens mit weniger Schlaf aus, ältere Menschen oft mit noch weniger. Babys schlafen dagegen den größten Teil des Tages. Während wir schlafen, ruht sich der Körper aus. Die Muskeln entspannen sich ganz. Der Herzschlag wird langsamer. Auch die Atmung wird ruhiger und gleichmäßiger.\n\nDas Gehirn ist in der Nacht aber nicht untätig. Es sortiert die Erlebnisse des Tages. Wichtiges speichert es im Gedächtnis ab. Unwichtiges vergisst es. Deshalb hilft Schlaf beim Lernen. Forscher haben das in vielen Versuchen herausgefunden. Wer vor einer Klassenarbeit gut schläft, kann sich am nächsten Tag oft besser erinnern. Im Schlaf wächst der Körper auch. Bei Kindern werden in der Nacht besonders viele Wachstumshormone gebildet.\n\nIn manchen Phasen des Schlafs träumen wir. Unsere Augen bewegen sich dann unter den geschlossenen Lidern schnell hin und her. An viele Träume erinnern wir uns morgens nicht mehr. Wer zu wenig schläft, ist am nächsten Tag müde und gereizt. Man kann sich schlechter konzentrieren und wird schneller krank. Einige Tipps helfen beim Einschlafen. Gehe jeden Abend ungefähr zur gleichen Zeit ins Bett. Schalte eine Stunde vorher Fernseher, Tablet und Handy aus. Das helle Licht der Bildschirme hält wach. Ein ruhiges Buch oder ein Hörspiel ist besser. Dein Schlafzimmer sollte dunkel, ruhig und nicht zu warm sein."
+    }
+  },
+  {
+    "id": "der-erste-hilfe-kurs",
+    "title": "Der Erste-Hilfe-Kurs",
+    "topic": "koerper",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "In der letzten Woche vor den Ferien kam ein Sanitäter in die Klasse 4b. Er hieß Herr Morales und hatte einen großen roten Rucksack dabei. „Heute lernt ihr, wie man anderen Menschen hilft, wenn sie sich verletzt haben“, sagte er. „Erste Hilfe kann jeder leisten, auch Kinder.“ Zuerst fragte er, welche Telefonnummer man im Notfall wählen muss. Sofort rief Leonie: „Die 112!“ Herr Morales nickte zufrieden und schrieb die Nummer groß an die Tafel.",
+      "mittel": "In der letzten Woche vor den Ferien kam ein Sanitäter in die Klasse 4b. Er hieß Herr Morales und hatte einen großen roten Rucksack dabei. „Heute lernt ihr, wie man anderen Menschen hilft, wenn sie sich verletzt haben“, sagte er. „Erste Hilfe kann jeder leisten, auch Kinder.“ Zuerst fragte er, welche Telefonnummer man im Notfall wählen muss. Sofort rief Leonie: „Die 112!“ Herr Morales nickte zufrieden und schrieb die Nummer groß an die Tafel.\n\nDanach übten die Kinder, wie man einen Notruf absetzt. Man muss sagen, wo etwas passiert ist, was passiert ist und wie viele Verletzte es gibt. Dann wartet man auf Rückfragen. Anschließend zeigte Herr Morales, wie man ein Pflaster richtig aufklebt und einen Verband anlegt. Jeder bekam einen Partner. Malte wickelte Ole einen Verband um den Arm, der so dick war, dass Ole den Ellbogen nicht mehr biegen konnte. Alle lachten, und Herr Morales half beim Neuwickeln.",
+      "lang": "In der letzten Woche vor den Ferien kam ein Sanitäter in die Klasse 4b. Er hieß Herr Morales und hatte einen großen roten Rucksack dabei. „Heute lernt ihr, wie man anderen Menschen hilft, wenn sie sich verletzt haben“, sagte er. „Erste Hilfe kann jeder leisten, auch Kinder.“ Zuerst fragte er, welche Telefonnummer man im Notfall wählen muss. Sofort rief Leonie: „Die 112!“ Herr Morales nickte zufrieden und schrieb die Nummer groß an die Tafel.\n\nDanach übten die Kinder, wie man einen Notruf absetzt. Man muss sagen, wo etwas passiert ist, was passiert ist und wie viele Verletzte es gibt. Dann wartet man auf Rückfragen. Anschließend zeigte Herr Morales, wie man ein Pflaster richtig aufklebt und einen Verband anlegt. Jeder bekam einen Partner. Malte wickelte Ole einen Verband um den Arm, der so dick war, dass Ole den Ellbogen nicht mehr biegen konnte. Alle lachten, und Herr Morales half beim Neuwickeln.\n\nZum Schluss lernten sie die stabile Seitenlage. Herr Morales erklärte: „Wenn jemand bewusstlos ist, aber atmet, legt ihr ihn so auf die Seite. Dann kann er nicht ersticken.“ Die Kinder probierten es aneinander aus. Es war gar nicht so einfach, ein Bein und einen Arm richtig anzuwinkeln. Doch nach ein paar Versuchen klappte es bei allen. Am Ende bekam jedes Kind eine Urkunde. Zwei Wochen später fiel Leonies kleiner Bruder mit dem Roller hin und schürfte sich das Knie auf. Leonie blieb ganz ruhig. Sie reinigte die Wunde mit Wasser und klebte ein großes Pflaster darauf. „Wo hast du das gelernt?“, fragte ihre Mutter erstaunt. Leonie grinste stolz."
+    }
+  },
+  {
+    "id": "raetsel-lunge",
+    "title": "Was bin ich?",
+    "topic": "koerper",
+    "grade": 4,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Ich wohne in deiner Brust, gut geschützt hinter deinen Rippen. Eigentlich bin ich zu zweit, denn ich habe einen rechten und einen linken Flügel. Bei jedem Atemzug fülle ich mich mit Luft wie ein Ballon. Ich hole den Sauerstoff aus der Luft und gebe ihn an dein Blut weiter. Wenn du rennst, arbeite ich schneller. Rauch und schmutzige Luft schaden mir sehr. Wenn du hustest, versuche ich, Staub und Schleim loszuwerden. Was bin ich?"
+    },
+    "solution": "die Lunge"
+  }
+]

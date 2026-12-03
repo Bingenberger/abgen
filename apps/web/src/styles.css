@@ -1539,98 +1539,6 @@ button.link {
 
 /* --- Phase 8.3: Bibliothek --- */
 
-.library-tabs {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.library-tabs button[aria-selected='true'] {
-  background: var(--accent, #2563eb);
-  color: #fff;
-  border-color: transparent;
-}
-
-.library-list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-height: 22rem;
-  overflow: auto;
-}
-
-.library-list button {
-  display: grid;
-  gap: 0.15rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.5rem 0.6rem;
-  font: inherit;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.library-words {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  max-height: 16rem;
-  overflow: auto;
-  padding: 0.3rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.library-words button {
-  font: inherit;
-  padding: 0.2rem 0.55rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.library-words button.is-picked {
-  background: var(--accent, #2563eb);
-  color: #fff;
-  border-color: transparent;
-}
-
-.library-images {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.library-styles {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.library-styles button {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  font: inherit;
-  font-size: 0.75rem;
-  padding: 0.3rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.library-styles img {
-  width: 3rem;
-  height: 3rem;
-}
-
 .school-library {
   margin: 0 0 1.5rem;
 }
@@ -2142,4 +2050,109 @@ button.link {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+/* Textbibliothek (Dezember 2026) */
+.textlib-dialog {
+  max-width: 72rem;
+}
+
+.textlib-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.textlib-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.textlib-filters input {
+  min-height: var(--touch-target);
+  padding: 0 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.textlib-body {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) 1fr;
+  gap: 1rem;
+  min-height: 0;
+  padding: 0.75rem 1rem;
+  overflow: hidden;
+}
+
+.textlib-list,
+.textlib-preview {
+  min-height: 0;
+  overflow: auto;
+}
+
+.textlib-list ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.textlib-list button {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: start;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.textlib-list button[aria-pressed='true'] {
+  border-color: var(--accent, #2563eb);
+  box-shadow: inset 3px 0 0 var(--accent, #2563eb);
+}
+
+.textlib-meta {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--muted, #6b7280);
+}
+
+.textlib-preview h3 {
+  margin: 0 0 0.5rem;
+}
+
+.textlib-lengths,
+.textlib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.textlib-lengths button[aria-pressed='true'] {
+  font-weight: 600;
+  border-color: var(--accent, #2563eb);
+}
+
+.textlib-text {
+  max-width: 40rem;
+  line-height: 1.6;
+}
+
+.textlib-poem p {
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .textlib-body {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
 }

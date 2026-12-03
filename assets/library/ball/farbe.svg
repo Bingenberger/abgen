@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ball">
-  <path d="M32 10a22 22 0 100 44 22 22 0 000-44z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 16l8 6-3 10h-10l-3-10zM32 54v-8M14 26l8 4M50 26l-8 4" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>

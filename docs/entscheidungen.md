@@ -697,3 +697,26 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
 - Bildübungen: Wörter ohne Bild fallen weg; ein fehlendes Bild macht das Dokument nicht
   ungültig (Platzhalter nur im Editor). Kästchen je Buchstabe nur ab 4,5 mm, sonst Linie.
   Selbstkontrolle nimmt aus beiden nichts.
+
+### E-Textbibliothek – Texte statt Bibliothek (Dezember 2026)
+
+- Die Bilder der Bibliothek entfallen; die Bildsuche (BildWort, ARASAAC, Schulgalerie) deckt
+  das ab. `/api/library/images` und `/api/library/files/*` sind entfernt; eingefügte Bilder
+  liegen als Assets im Dokument und bleiben.
+- 180 eigens geschriebene Texte (15 Themen × 4 Klassen × 3), eine JSON-Datei je Thema in
+  `packages/text/src/texts/`. Themen, Textsorten und Schwerpunkte stehen einmal in
+  `texts/index.ts`; Schwerpunkte höchstens zwei je Text, Futur/Pronomen/Satzglieder ab Klasse
+  3, Perfekt ab Klasse 2.
+- Längen in Wörtern (kurz/mittel/lang): Kl. 1 15–30/31–50/51–80, Kl. 2 30–50/51–90/91–140,
+  Kl. 3 50–90/91–150/151–220, Kl. 4 70–120/121–200/201–300. Fassungen bauen aufeinander auf
+  (die längere ergänzt). Gedichte und Rätsel haben eine Fassung.
+- Ein Prüftest (`checkText`, `checkCoverage`) sichert Schema, Längen, Satzlänge in Klasse 1,
+  Anführungszeichen „…“ und grobe Heuristiken je Schwerpunkt (z. B. werden-Formen bei Futur).
+  Die Zeitformen-Heuristik ist eine Wortliste; sie fängt Verwechslungen, ersetzt aber kein
+  Korrekturlesen.
+- Gefiltert wird auf dem Server (`GET /api/library/texts`), der Dialog fragt bei jeder
+  Filteränderung neu.
+- Abschreibtext: Das Textfeld wird zuerst eingefügt, die Schreiblinien folgen, sobald die Höhe
+  des Textes gemessen ist; beide beginnen unter der Kopfzeile „Name / Datum“. Zeilen nach
+  Zeichen je Zeile der Lineatur geschätzt, plus eine Reserve; reicht die Seite nicht, endet das
+  Linienfeld am unteren Rand.

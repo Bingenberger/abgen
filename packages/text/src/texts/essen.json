@@ -1,0 +1,154 @@
+[
+  {
+    "id": "der-markt",
+    "title": "Auf dem Markt",
+    "topic": "essen",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Samstags ist auf dem Marktplatz viel los. Schon früh am Morgen bauen die Händler ihre bunten Stände auf und legen ihre Waren ordentlich aus. An den Ständen gibt es Obst, Gemüse, Käse, Eier und frisches Brot. Frau Berger und ihr Sohn Emil haben einen Einkaufszettel dabei. Sie kaufen drei Äpfel, ein Pfund Karotten und vier Brötchen. Emil darf bezahlen. Er gibt der Verkäuferin einen Zehn-Euro-Schein und zählt das Wechselgeld genau nach. Es stimmt. Die Verkäuferin lobt ihn und schenkt ihm eine kleine Birne.",
+      "mittel": "Samstags ist auf dem Marktplatz viel los. Schon früh am Morgen bauen die Händler ihre bunten Stände auf und legen ihre Waren ordentlich aus. An den Ständen gibt es Obst, Gemüse, Käse, Eier und frisches Brot. Frau Berger und ihr Sohn Emil haben einen Einkaufszettel dabei. Sie kaufen drei Äpfel, ein Pfund Karotten und vier Brötchen. Emil darf bezahlen. Er gibt der Verkäuferin einen Zehn-Euro-Schein und zählt das Wechselgeld genau nach. Es stimmt. Die Verkäuferin lobt ihn und schenkt ihm eine kleine Birne.\n\nAm Käsestand dürfen die Kunden probieren. Emil kostet ein Stück Bergkäse und verzieht das Gesicht, weil er so würzig schmeckt. Der milde Gouda schmeckt ihm viel besser. Seine Mutter kauft ein großes Stück davon. Am Gemüsestand wiegt ein Händler gerade Kartoffeln auf einer alten Waage ab. Zum Schluss holen sie noch einen Strauß Sonnenblumen für die Oma, denn sie hat morgen Geburtstag.",
+      "lang": "Samstags ist auf dem Marktplatz viel los. Schon früh am Morgen bauen die Händler ihre bunten Stände auf und legen ihre Waren ordentlich aus. An den Ständen gibt es Obst, Gemüse, Käse, Eier und frisches Brot. Frau Berger und ihr Sohn Emil haben einen Einkaufszettel dabei. Sie kaufen drei Äpfel, ein Pfund Karotten und vier Brötchen. Emil darf bezahlen. Er gibt der Verkäuferin einen Zehn-Euro-Schein und zählt das Wechselgeld genau nach. Es stimmt. Die Verkäuferin lobt ihn und schenkt ihm eine kleine Birne.\n\nAm Käsestand dürfen die Kunden probieren. Emil kostet ein Stück Bergkäse und verzieht das Gesicht, weil er so würzig schmeckt. Der milde Gouda schmeckt ihm viel besser. Seine Mutter kauft ein großes Stück davon. Am Gemüsestand wiegt ein Händler gerade Kartoffeln auf einer alten Waage ab. Zum Schluss holen sie noch einen Strauß Sonnenblumen für die Oma, denn sie hat morgen Geburtstag.\n\nAuf dem Heimweg tragen sie zwei volle Körbe. Emil fragt, warum seine Mutter lieber auf dem Markt einkauft als im Supermarkt. Sie erklärt, dass viele Bauern aus der Umgebung ihre Waren selbst verkaufen. Das Obst und Gemüse hat keinen weiten Weg hinter sich und ist deshalb besonders frisch. Außerdem kennt sie die Verkäufer schon seit Jahren und unterhält sich gern mit ihnen. Emil findet, dass der Markt viel lebendiger ist als ein Supermarkt. Überall wird gerufen, gelacht und gehandelt. Nächsten Samstag möchte er den Einkaufszettel selbst schreiben und allein mit dem Korb von Stand zu Stand gehen. Seine Mutter ist einverstanden, wenn er vorher eine genaue Liste macht und das Geld gut einteilt."
+    }
+  },
+  {
+    "id": "das-fruehstueck",
+    "title": "Das Frühstück",
+    "topic": "essen",
+    "grade": 1,
+    "type": "erzaehlung",
+    "focus": ["praesens", "nomen"],
+    "variants": {
+      "kurz": "Am Morgen sitzt Familie Weber am Tisch. Es gibt Brot, Butter und Käse. Papa trinkt Kaffee. Jan trinkt Milch.",
+      "mittel": "Am Morgen sitzt Familie Weber am Tisch. Es gibt Brot, Butter und Käse. Papa trinkt Kaffee. Jan trinkt Milch.\n\nLotta isst ein Müsli mit Apfel. Jan mag lieber ein Ei. Mama schneidet eine Gurke. Auf dem Tisch steht auch Marmelade.",
+      "lang": "Am Morgen sitzt Familie Weber am Tisch. Es gibt Brot, Butter und Käse. Papa trinkt Kaffee. Jan trinkt Milch.\n\nLotta isst ein Müsli mit Apfel. Jan mag lieber ein Ei. Mama schneidet eine Gurke. Auf dem Tisch steht auch Marmelade.\n\nNach dem Essen räumen alle ab. Jan stellt die Teller in die Spüle. Lotta wischt den Tisch ab. Dann packen die Kinder ihre Brotdosen. Jetzt geht es in die Schule."
+    }
+  },
+  {
+    "id": "raetsel-banane",
+    "title": "Was bin ich?",
+    "topic": "essen",
+    "grade": 1,
+    "type": "raetsel",
+    "focus": [],
+    "variants": {
+      "kurz": "Ich bin lang und krumm. Meine Schale ist gelb. Innen bin ich weich und süß. Affen mögen mich sehr. Was bin ich?"
+    },
+    "solution": "die Banane"
+  },
+  {
+    "id": "obstsalat",
+    "title": "Ein Obstsalat",
+    "topic": "essen",
+    "grade": 1,
+    "type": "anleitung",
+    "focus": ["verben"],
+    "variants": {
+      "kurz": "Wasche einen Apfel und eine Birne gut ab. Schäle eine Banane. Schneide alles in kleine Stücke.",
+      "mittel": "Wasche einen Apfel und eine Birne gut ab. Schäle eine Banane. Schneide alles in kleine Stücke.\n\nGib die Stücke in eine Schüssel. Lege noch Trauben dazu. Presse eine halbe Orange aus. Gieße den Saft darüber.",
+      "lang": "Wasche einen Apfel und eine Birne gut ab. Schäle eine Banane. Schneide alles in kleine Stücke.\n\nGib die Stücke in eine Schüssel. Lege noch Trauben dazu. Presse eine halbe Orange aus. Gieße den Saft darüber.\n\nRühre alles vorsichtig um. Stelle die Schüssel kurz in den Kühlschrank. Fülle dann den Salat in kleine Schalen. Lege auf jede Schale ein Blatt Minze. Lass es dir schmecken!"
+    }
+  },
+  {
+    "id": "wo-ist-der-kuchen",
+    "title": "Wo ist der Kuchen?",
+    "topic": "essen",
+    "grade": 2,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Oma backte am Sonntag einen Kirschkuchen. Sie stellte ihn zum Abkühlen auf die Fensterbank. „Der ist für heute Nachmittag“, sagte sie. Dann ging sie in den Garten. Als sie zurückkam, fehlte ein großes Stück. „Wer hat vom Kuchen genascht?“, fragte Oma.",
+      "mittel": "Oma backte am Sonntag einen Kirschkuchen. Sie stellte ihn zum Abkühlen auf die Fensterbank. „Der ist für heute Nachmittag“, sagte sie. Dann ging sie in den Garten. Als sie zurückkam, fehlte ein großes Stück. „Wer hat vom Kuchen genascht?“, fragte Oma.\n\n„Ich war es nicht!“, rief Lukas sofort. „Ich auch nicht!“, rief seine Cousine Aylin. Oma schaute die beiden genau an. Lukas hatte rote Flecken am Kinn. Aylin hatte rote Finger.",
+      "lang": "Oma backte am Sonntag einen Kirschkuchen. Sie stellte ihn zum Abkühlen auf die Fensterbank. „Der ist für heute Nachmittag“, sagte sie. Dann ging sie in den Garten. Als sie zurückkam, fehlte ein großes Stück. „Wer hat vom Kuchen genascht?“, fragte Oma.\n\n„Ich war es nicht!“, rief Lukas sofort. „Ich auch nicht!“, rief seine Cousine Aylin. Oma schaute die beiden genau an. Lukas hatte rote Flecken am Kinn. Aylin hatte rote Finger.\n\nDa mussten alle lachen. „Wir waren es beide“, gab Aylin zu. „Der Kuchen roch so lecker!“ Lukas entschuldigte sich bei Oma. Oma war gar nicht böse. „Beim nächsten Mal fragt ihr einfach“, sagte sie. Dann schnitt sie für jeden noch ein Stück ab. Mit Sahne schmeckte es noch besser."
+    }
+  },
+  {
+    "id": "woher-kommt-die-milch",
+    "title": "Woher kommt die Milch?",
+    "topic": "essen",
+    "grade": 2,
+    "type": "sachtext",
+    "focus": ["praesens", "komposita"],
+    "variants": {
+      "kurz": "Die Milch, die wir trinken, kommt meistens von Kühen. Eine Kuh gibt erst Milch, wenn sie ein Kalb bekommen hat. Auf dem Bauernhof wird die Kuh zweimal am Tag gemolken. Das macht heute oft eine Melkmaschine.",
+      "mittel": "Die Milch, die wir trinken, kommt meistens von Kühen. Eine Kuh gibt erst Milch, wenn sie ein Kalb bekommen hat. Auf dem Bauernhof wird die Kuh zweimal am Tag gemolken. Das macht heute oft eine Melkmaschine.\n\nEin Milchwagen holt die Milch vom Bauernhof ab. Er bringt sie in eine Molkerei. Dort wird die Milch erhitzt. So werden Keime abgetötet, und die Milch bleibt länger frisch.",
+      "lang": "Die Milch, die wir trinken, kommt meistens von Kühen. Eine Kuh gibt erst Milch, wenn sie ein Kalb bekommen hat. Auf dem Bauernhof wird die Kuh zweimal am Tag gemolken. Das macht heute oft eine Melkmaschine.\n\nEin Milchwagen holt die Milch vom Bauernhof ab. Er bringt sie in eine Molkerei. Dort wird die Milch erhitzt. So werden Keime abgetötet, und die Milch bleibt länger frisch.\n\nIn der Molkerei wird die Milch auch in Flaschen und Kartons abgefüllt. Aus Milch machen die Menschen viele andere Lebensmittel: Butter, Käse, Joghurt, Quark und Sahne. Lastwagen bringen alles in die Supermärkte. Nicht nur Kühe geben Milch. Auch von Ziegen und Schafen gibt es Milch und Käse zu kaufen."
+    }
+  },
+  {
+    "id": "suppen-gedicht",
+    "title": "Die Suppe",
+    "topic": "essen",
+    "grade": 2,
+    "type": "gedicht",
+    "focus": ["nomen"],
+    "variants": {
+      "kurz": "Im Topf, da blubbert unsre Suppe,\nmit Möhren, Lauch und Nudelpuppe.\nDer Löffel taucht hinein ganz tief,\nder Hund schaut zu, so treu und schief.\nSie dampft und duftet durch das Haus,\nwir löffeln alle Teller aus."
+    }
+  },
+  {
+    "id": "kochen-mit-papa",
+    "title": "Kochen mit Papa",
+    "topic": "essen",
+    "grade": 3,
+    "type": "tagebuch",
+    "focus": ["perfekt", "verben"],
+    "variants": {
+      "kurz": "Sonntag, 2. Februar\n\nHeute habe ich zum ersten Mal ganz allein mit Papa gekocht. Wir haben Gemüsesuppe gemacht. Zuerst haben wir alles Gemüse gewaschen: Kartoffeln, Möhren, Lauch und Sellerie. Papa hat mir gezeigt, wie man ein Messer richtig hält. Ich habe die Möhren in Scheiben geschnitten. Dabei habe ich ganz langsam gearbeitet, damit ich mich nicht schneide.",
+      "mittel": "Sonntag, 2. Februar\n\nHeute habe ich zum ersten Mal ganz allein mit Papa gekocht. Wir haben Gemüsesuppe gemacht. Zuerst haben wir alles Gemüse gewaschen: Kartoffeln, Möhren, Lauch und Sellerie. Papa hat mir gezeigt, wie man ein Messer richtig hält. Ich habe die Möhren in Scheiben geschnitten. Dabei habe ich ganz langsam gearbeitet, damit ich mich nicht schneide.\n\nDann hat Papa Öl in den großen Topf gegossen und die Zwiebeln angebraten. Die Zwiebeln haben so gerochen, dass mir die Augen getränt haben. Danach haben wir das restliche Gemüse dazugegeben und Wasser aufgefüllt. Ich habe umgerührt.",
+      "lang": "Sonntag, 2. Februar\n\nHeute habe ich zum ersten Mal ganz allein mit Papa gekocht. Wir haben Gemüsesuppe gemacht. Zuerst haben wir alles Gemüse gewaschen: Kartoffeln, Möhren, Lauch und Sellerie. Papa hat mir gezeigt, wie man ein Messer richtig hält. Ich habe die Möhren in Scheiben geschnitten. Dabei habe ich ganz langsam gearbeitet, damit ich mich nicht schneide.\n\nDann hat Papa Öl in den großen Topf gegossen und die Zwiebeln angebraten. Die Zwiebeln haben so gerochen, dass mir die Augen getränt haben. Danach haben wir das restliche Gemüse dazugegeben und Wasser aufgefüllt. Ich habe umgerührt.\n\nDie Suppe hat eine halbe Stunde gekocht. In der Zeit haben wir den Tisch gedeckt und die Küche aufgeräumt. Zum Schluss habe ich die Suppe mit Salz, Pfeffer und frischer Petersilie abgeschmeckt. Mama und meine Schwester haben zwei Teller gegessen. Mama hat gesagt, dass es die beste Suppe seit Langem war. Darauf bin ich richtig stolz. Nächsten Sonntag möchte ich Pfannkuchen ausprobieren."
+    }
+  },
+  {
+    "id": "die-kartoffel",
+    "title": "Die Kartoffel",
+    "topic": "essen",
+    "grade": 3,
+    "type": "sachtext",
+    "focus": ["nomen", "komposita"],
+    "variants": {
+      "kurz": "Die Kartoffel ist in Deutschland ein sehr beliebtes Lebensmittel. Man kann sie kochen, braten, backen oder zu Püree stampfen. Auch Pommes frites und Kartoffelchips werden aus Kartoffeln gemacht. Ursprünglich stammt die Kartoffel aus Südamerika. Dort bauen die Menschen in den Bergen schon seit sehr langer Zeit Kartoffeln an. Erst vor einigen Hundert Jahren kam sie nach Europa.",
+      "mittel": "Die Kartoffel ist in Deutschland ein sehr beliebtes Lebensmittel. Man kann sie kochen, braten, backen oder zu Püree stampfen. Auch Pommes frites und Kartoffelchips werden aus Kartoffeln gemacht. Ursprünglich stammt die Kartoffel aus Südamerika. Dort bauen die Menschen in den Bergen schon seit sehr langer Zeit Kartoffeln an. Erst vor einigen Hundert Jahren kam sie nach Europa.\n\nDie Kartoffel ist eine Knolle, die unter der Erde wächst. Über der Erde wachsen grüne Blätter und weiße oder lila Blüten. Im Frühjahr legen die Bauern Saatkartoffeln in die Erde. Aus jeder Knolle wächst eine neue Pflanze mit vielen neuen Knollen. Manche Kartoffeln haben eine gelbe Schale, andere eine rote oder sogar eine blaue.",
+      "lang": "Die Kartoffel ist in Deutschland ein sehr beliebtes Lebensmittel. Man kann sie kochen, braten, backen oder zu Püree stampfen. Auch Pommes frites und Kartoffelchips werden aus Kartoffeln gemacht. Ursprünglich stammt die Kartoffel aus Südamerika. Dort bauen die Menschen in den Bergen schon seit sehr langer Zeit Kartoffeln an. Erst vor einigen Hundert Jahren kam sie nach Europa.\n\nDie Kartoffel ist eine Knolle, die unter der Erde wächst. Über der Erde wachsen grüne Blätter und weiße oder lila Blüten. Im Frühjahr legen die Bauern Saatkartoffeln in die Erde. Aus jeder Knolle wächst eine neue Pflanze mit vielen neuen Knollen. Manche Kartoffeln haben eine gelbe Schale, andere eine rote oder sogar eine blaue.\n\nIm Spätsommer und Herbst werden die Kartoffeln geerntet. Früher haben ganze Familien mitgeholfen und die Kartoffeln mit der Hand aufgesammelt. Heute macht das meistens eine große Erntemaschine. Kartoffeln sollte man kühl und dunkel lagern, denn im Licht werden sie grün. Grüne Stellen und Keime muss man großzügig wegschneiden, weil sie einen giftigen Stoff enthalten. Auch die grünen Beeren der Pflanze sind giftig. Rohe Kartoffeln isst man nicht, sie werden immer gekocht oder gebraten."
+    }
+  },
+  {
+    "id": "raetsel-gemuese",
+    "title": "Welches Gemüse ist das?",
+    "topic": "essen",
+    "grade": 3,
+    "type": "raetsel",
+    "focus": ["pronomen"],
+    "variants": {
+      "kurz": "Sie wächst unter der Erde, aber ihr grünes Kraut schaut oben heraus. Sie ist lang und meistens orange. Man kann sie roh essen oder kochen. Kaninchen knabbern sie besonders gern. Viele Kinder bekommen sie geraspelt als Salat. Manchmal steckt sie auch als Nase in einem Schneemann. Welches Gemüse ist sie?"
+    },
+    "solution": "die Möhre (Karotte)"
+  },
+  {
+    "id": "das-missglueckte-menue",
+    "title": "Das missglückte Menü",
+    "topic": "essen",
+    "grade": 4,
+    "type": "erzaehlung",
+    "focus": ["praeteritum", "woertliche-rede"],
+    "variants": {
+      "kurz": "Zum Hochzeitstag ihrer Eltern wollten Rosa und ihr Bruder Tim ein Drei-Gänge-Menü kochen. Die Eltern waren am Nachmittag im Kino, also hatten sie genug Zeit. Rosa blätterte lange im dicken Kochbuch ihrer Oma. „Als Vorspeise machen wir Tomatensuppe, dann Spaghetti mit Soße und als Nachtisch Schokopudding“, bestimmte sie. Tim nickte. „Das klingt einfach“, meinte er. Gemeinsam schrieben sie einen Einkaufszettel und liefen zum Laden an der Ecke. Doch Tim sollte sich irren.",
+      "mittel": "Zum Hochzeitstag ihrer Eltern wollten Rosa und ihr Bruder Tim ein Drei-Gänge-Menü kochen. Die Eltern waren am Nachmittag im Kino, also hatten sie genug Zeit. Rosa blätterte lange im dicken Kochbuch ihrer Oma. „Als Vorspeise machen wir Tomatensuppe, dann Spaghetti mit Soße und als Nachtisch Schokopudding“, bestimmte sie. Tim nickte. „Das klingt einfach“, meinte er. Gemeinsam schrieben sie einen Einkaufszettel und liefen zum Laden an der Ecke. Doch Tim sollte sich irren.\n\nZuerst kochte die Tomatensuppe über, und die rote Brühe lief über den ganzen Herd. Während Rosa sauber machte, vergaß Tim die Nudeln. Als er daran dachte, waren sie weich wie Brei. „Macht nichts“, sagte Rosa tapfer. „Wir kochen einfach neue.“ Doch das Nudelpaket war leer, und der Laden hatte inzwischen geschlossen. In der Küche roch es inzwischen ein wenig angebrannt, und auf dem Boden klebten Tomatenspritzer.",
+      "lang": "Zum Hochzeitstag ihrer Eltern wollten Rosa und ihr Bruder Tim ein Drei-Gänge-Menü kochen. Die Eltern waren am Nachmittag im Kino, also hatten sie genug Zeit. Rosa blätterte lange im dicken Kochbuch ihrer Oma. „Als Vorspeise machen wir Tomatensuppe, dann Spaghetti mit Soße und als Nachtisch Schokopudding“, bestimmte sie. Tim nickte. „Das klingt einfach“, meinte er. Gemeinsam schrieben sie einen Einkaufszettel und liefen zum Laden an der Ecke. Doch Tim sollte sich irren.\n\nZuerst kochte die Tomatensuppe über, und die rote Brühe lief über den ganzen Herd. Während Rosa sauber machte, vergaß Tim die Nudeln. Als er daran dachte, waren sie weich wie Brei. „Macht nichts“, sagte Rosa tapfer. „Wir kochen einfach neue.“ Doch das Nudelpaket war leer, und der Laden hatte inzwischen geschlossen. In der Küche roch es inzwischen ein wenig angebrannt, und auf dem Boden klebten Tomatenspritzer.\n\nNur der Pudding gelang. Er stand fest und glänzend im Kühlschrank. Da hatte Tim eine Idee. Er holte Brot, Käse und Tomaten und machte kleine Häppchen. Rosa zündete Kerzen an und legte Servietten zu Fächern gefaltet auf die Teller. Als die Eltern nach Hause kamen, staunten sie über den festlich gedeckten Tisch. „Es gibt ein Überraschungsmenü“, erklärte Tim feierlich. Die Eltern lachten über die Geschichte der übergekochten Suppe. „Das ist das schönste Essen, das wir je bekommen haben“, sagte die Mutter. Später schrubbten alle vier gemeinsam den Herd."
+    }
+  },
+  {
+    "id": "pizza-selbst-machen",
+    "title": "Pizza selbst machen",
+    "topic": "essen",
+    "grade": 4,
+    "type": "anleitung",
+    "focus": ["verben", "satzglieder"],
+    "variants": {
+      "kurz": "Selbst gemachte Pizza schmeckt besonders gut, und das Backen macht mit Freunden viel Spaß. Für zwei Bleche brauchst du 500 Gramm Mehl, ein Päckchen Trockenhefe, einen Teelöffel Salz, zwei Esslöffel Olivenöl und 300 Milliliter lauwarmes Wasser. Für den Belag brauchst du passierte Tomaten, geriebenen Käse und Zutaten nach deinem Geschmack, zum Beispiel Paprika, Pilze, Mais oder Oliven. Außerdem brauchst du ein Nudelholz, zwei Backbleche und Backpapier. Wasche dir vor dem Kochen gründlich die Hände und binde lange Haare zusammen.",
+      "mittel": "Selbst gemachte Pizza schmeckt besonders gut, und das Backen macht mit Freunden viel Spaß. Für zwei Bleche brauchst du 500 Gramm Mehl, ein Päckchen Trockenhefe, einen Teelöffel Salz, zwei Esslöffel Olivenöl und 300 Milliliter lauwarmes Wasser. Für den Belag brauchst du passierte Tomaten, geriebenen Käse und Zutaten nach deinem Geschmack, zum Beispiel Paprika, Pilze, Mais oder Oliven. Außerdem brauchst du ein Nudelholz, zwei Backbleche und Backpapier. Wasche dir vor dem Kochen gründlich die Hände und binde lange Haare zusammen.\n\nGib das Mehl, die Hefe und das Salz in eine große Schüssel. Gieße das Wasser und das Öl dazu. Knete alles mit den Händen zu einem glatten Teig. Das dauert etwa zehn Minuten. Der Teig darf nicht mehr an den Fingern kleben. Decke die Schüssel mit einem Küchentuch ab. Stelle sie an einen warmen Ort, zum Beispiel in die Nähe der Heizung. Nach einer Stunde ist der Teig ungefähr doppelt so groß.",
+      "lang": "Selbst gemachte Pizza schmeckt besonders gut, und das Backen macht mit Freunden viel Spaß. Für zwei Bleche brauchst du 500 Gramm Mehl, ein Päckchen Trockenhefe, einen Teelöffel Salz, zwei Esslöffel Olivenöl und 300 Milliliter lauwarmes Wasser. Für den Belag brauchst du passierte Tomaten, geriebenen Käse und Zutaten nach deinem Geschmack, zum Beispiel Paprika, Pilze, Mais oder Oliven. Außerdem brauchst du ein Nudelholz, zwei Backbleche und Backpapier. Wasche dir vor dem Kochen gründlich die Hände und binde lange Haare zusammen.\n\nGib das Mehl, die Hefe und das Salz in eine große Schüssel. Gieße das Wasser und das Öl dazu. Knete alles mit den Händen zu einem glatten Teig. Das dauert etwa zehn Minuten. Der Teig darf nicht mehr an den Fingern kleben. Decke die Schüssel mit einem Küchentuch ab. Stelle sie an einen warmen Ort, zum Beispiel in die Nähe der Heizung. Nach einer Stunde ist der Teig ungefähr doppelt so groß.\n\nLass einen Erwachsenen den Backofen auf 220 Grad vorheizen. Teile den Teig in zwei Hälften. Rolle jede Hälfte mit einem Nudelholz dünn aus. Lege den Teig auf ein Backblech mit Backpapier. Streiche die Tomaten mit einem Löffel darauf. Verteile nun dein Gemüse auf dem Teig. Streue zum Schluss den Käse darüber. Ein Erwachsener schiebt das Blech in den Ofen. Die Pizza backt etwa fünfzehn Minuten. Der Käse ist dann goldbraun. Lass die Pizza kurz abkühlen. Schneide sie mit einem Pizzaschneider in Stücke. Guten Appetit! Übrigens kannst du die Hälfte des Teigs auch einfrieren und später backen."
+    }
+  }
+]

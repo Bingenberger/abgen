@@ -5,6 +5,7 @@ import {
   attempt,
   checkBaseConfig,
   fitCount,
+  ImpossibleConfiguration,
   hasCrossing,
   matchesCrossings,
 } from '../blocks.js';
@@ -68,7 +69,9 @@ function stopAtBoundary(position: number, delta: number, unit: number): number[]
   const size = unit * 10;
   if (delta > 0) {
     const boundary = Math.floor(position / size) * size + size;
-    return position + delta > boundary ? [boundary - position, position + delta - boundary] : [delta];
+    return position + delta > boundary
+      ? [boundary - position, position + delta - boundary]
+      : [delta];
   }
   const boundary = Math.floor((position - 1) / size) * size;
   return position + delta < boundary ? [boundary - position, position + delta - boundary] : [delta];
@@ -116,8 +119,11 @@ export function calcLinePath(
   const deltas: number[] = [];
   let position = a;
   for (const { part, unit } of placeParts(b)) {
+    // Zehnerstopp: Einersprung am Zehner teilen; Zehnersprung am Hunderter nur vom
+    // glatten Zehner aus – sonst entstünden holprige Teile wie −12 und −58.
+    const split = unit === 1 || (unit === 10 && position % 10 === 0);
     const pieces =
-      strategy === 'tensStop' && unit < 100
+      strategy === 'tensStop' && split
         ? stopAtBoundary(position, direction * part, unit)
         : [direction * part];
     for (const piece of pieces) {
@@ -155,8 +161,7 @@ export function normalizeCalcLineConfig(config: CalcLineConfig): CalcLineConfig 
     ? [...config.operations]
     : ['add'];
   const seconds = allowedSeconds(config.range.max);
-  const second =
-    config.second && seconds.includes(config.second) ? config.second : seconds[0]!;
+  const second = config.second && seconds.includes(config.second) ? config.second : seconds[0]!;
   const strategies = allowedStrategies(second, operations);
   const strategy =
     config.strategy && strategies.includes(config.strategy) ? config.strategy : strategies[0]!;
@@ -192,7 +197,17 @@ function secondRange(second: CalcLineSecond): [number, number] {
   return [101, 999];
 }
 
-function drawRow(config: CalcLineConfig, rng: Rng): CalcLineRow | null {
+/** Abstand der Stationen mindestens (mm) – muss zur Darstellung passen. */
+const MIN_STATION_GAP = 9;
+/** Breite ohne Strich: Gleichung (42 mm), Rand rechts (2 mm) und 7 mm je Seite für Beschriftungen. */
+const NON_LINE_WIDTH = 58;
+
+/** Wie viele Stationen auf den Strich eines Feldes dieser Breite passen. */
+export function calcLineMaxStations(width: number): number {
+  return Math.floor((width - NON_LINE_WIDTH) / MIN_STATION_GAP) + 1;
+}
+
+function drawRow(config: CalcLineConfig, rng: Rng, maxStations: number): CalcLineRow | null {
   const max = config.range.max;
   const operations = config.operations ?? ['add'];
   const second = config.second ?? 'tensUnits';
@@ -200,12 +215,13 @@ function drawRow(config: CalcLineConfig, rng: Rng): CalcLineRow | null {
   const operation = rng.pick(operations);
   const [aMin, aMax] = firstRange(max, operation);
   const [bMin, bMax] = secondRange(second);
-  if (aMin > aMax) return null;
-  const a = rng.int(aMin, aMax);
+  const min = Math.max(0, config.range.min);
+  if (Math.max(aMin, min) > aMax) return null;
+  const a = rng.int(Math.max(aMin, min), aMax);
   const b = rng.int(bMin, bMax);
   if (b % 10 === 0) return null;
   const result = operation === 'add' ? a + b : a - b;
-  if (result < 0 || result > max) return null;
+  if (result < min || result > max) return null;
 
   if (second === 'units') {
     // Einerform: immer über den Zehner, sonst gäbe es nur einen Sprung.
@@ -225,7 +241,7 @@ function drawRow(config: CalcLineConfig, rng: Rng): CalcLineRow | null {
   if (rowStrategy === 'complement' && result > max / 4) return null;
 
   const path = calcLinePath(a, b, operation, rowStrategy);
-  if (path.jumps.length < 2) return null;
+  if (path.jumps.length < 2 || path.jumps.length + 1 > maxStations) return null;
   const outside = path.jumps.some((jump) => jump.to < 0 || jump.to > max);
   if (outside) return null;
   return { a, b, operation, path };
@@ -240,20 +256,16 @@ function rowCells(index: number, row: CalcLineRow, arcs: 'given' | 'empty'): Cel
     { slot: `${prefix}.op`, value: row.operation === 'add' ? '+' : MINUS, role: 'given' },
     { slot: `${prefix}.b`, value: row.b, role: 'given' },
     { slot: `${prefix}.result`, value: row.path.result, role: 'solution' },
-    ...stations.map(
-      (station, k): Cell => ({
-        slot: `${prefix}.s${k}`,
-        value: station,
-        role: given && k === 0 ? 'given' : 'solution',
-      }),
-    ),
-    ...row.path.jumps.map(
-      (jump, k): Cell => ({
-        slot: `${prefix}.j${k}`,
-        value: jump.label,
-        role: given ? 'given' : 'solution',
-      }),
-    ),
+    ...stations.map((station, k): Cell => ({
+      slot: `${prefix}.s${k}`,
+      value: station,
+      role: given && k === 0 ? 'given' : 'solution',
+    })),
+    ...row.path.jumps.map((jump, k): Cell => ({
+      slot: `${prefix}.j${k}`,
+      value: jump.label,
+      role: given ? 'given' : 'solution',
+    })),
   ];
 }
 
@@ -268,19 +280,25 @@ export const calcLineGenerator: TaskGenerator<CalcLineConfig> = {
   generate(raw, rng, capacity: Capacity): Cell[] {
     const config = normalizeCalcLineConfig(raw);
     const count = fitCount(capacity, CALC_LINE_ROW_MM);
+    const maxStations = calcLineMaxStations(capacity.width);
+    if (maxStations < 3) {
+      throw new ImpossibleConfiguration(
+        `Das Feld ist zu schmal für einen Rechenstrich (mindestens ${NON_LINE_WIDTH + 2 * MIN_STATION_GAP} mm breit).`,
+      );
+    }
     const seen = new Set<string>();
     const cells: Cell[] = [];
     for (let index = 0; index < count; index += 1) {
       let tries = 0;
       const row = attempt(() => {
-        const candidate = drawRow(config, rng);
+        const candidate = drawRow(config, rng, maxStations);
         if (!candidate) return null;
         tries += 1;
         const key = `${candidate.a}${candidate.operation}${candidate.b}`;
         if (seen.has(key) && tries < UNIQUE_TRIES) return null;
         seen.add(key);
         return candidate;
-      }, 'Mit diesen Einstellungen lässt sich kein Rechenstrich bilden');
+      }, `Im Zahlenraum von ${config.range.min} bis ${config.range.max} lässt sich mit diesen Einstellungen kein Rechenstrich bilden.`);
       cells.push(...rowCells(index, row, config.arcs ?? 'given'));
     }
     return cells;

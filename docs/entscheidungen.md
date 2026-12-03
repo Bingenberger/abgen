@@ -636,7 +636,8 @@ Entwurf: `docs/superpowers/specs/2026-12-02-rechenstrich-design.md`.
   der Stationen 9 mm; nicht maßstäblich, damit nicht abgezählt wird.
 - Selbstkontrolle nur mit Ergebnissen – Zwischenschritte gäben einen Weg als den richtigen vor.
 - Bis 1000: Hilfsaufgabe rundet auf den nächsten Zehner (238 → +240, −2); Zehnerstopp teilt
-  jeden Sprung am nächsten Zehner bzw. Hunderter; Ergänzen: bis zum Zehner, bis zum
+  den Einersprung am Zehner, einen Zehnersprung am Hunderter nur vom glatten Zehner aus
+  (sonst holprig: 212 − 70 → −12, −58); Ergänzen: bis zum Zehner, bis zum
   Hunderter, Hunderter, Zehner, Rest.
 - Ausgleichsbogen der Hilfsaufgabe unter dem Strich.
 - Ergänzen nur bei Unterschied ≤ ¼ des Zahlenraums; Plusaufgaben in einem Feld mit
@@ -662,3 +663,6 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
 - Lesemalblatt mit den vorhandenen Lautbildern (kein externer Bilderdienst). Bis sechs Sätze
   verschiedene Farben. Zählen in Mengen („Male zwei …“) bleibt für später.
 - Neue Aufgabenarten ohne Zahlen blenden Zahlenraum und „Null erlaubt“ aus.
+- Nachbesserung (3. Dezember 2026): Der Rechenstrich beachtet „Zahlenraum von“ (erste Zahl und
+  Ergebnis), zieht in schmalen Feldern nur Wege mit so vielen Stationen, wie mit 9 mm Abstand
+  passen (unter 76 mm Breite: Meldung), und markiert jede Zahl mit ihrem Slot.

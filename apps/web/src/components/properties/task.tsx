@@ -1060,7 +1060,7 @@ function Phase6Fields({ item }: { item: TaskItem }) {
               <Select
                 label="Zehnerübergang"
                 value={current.crossing?.tens ?? 'any'}
-                options={CROSSING_OPTIONS}
+                options={CROSSINGS}
                 onChange={(value) =>
                   update({ crossing: { ...current.crossing, tens: (value ?? 'any') as Crossing } })
                 }
@@ -1069,7 +1069,7 @@ function Phase6Fields({ item }: { item: TaskItem }) {
                 <Select
                   label="Hunderterübergang"
                   value={current.crossing?.hundreds ?? 'any'}
-                  options={CROSSING_OPTIONS}
+                  options={CROSSINGS}
                   onChange={(value) =>
                     update({
                       crossing: { ...current.crossing, hundreds: (value ?? 'any') as Crossing },
@@ -1606,8 +1606,3 @@ const CALC_LINE_STRATEGY_LABEL: Record<CalcLineStrategy, string> = {
   complement: 'Ergänzen',
 };
 
-const CROSSING_OPTIONS = [
-  { value: 'with', label: 'mit' },
-  { value: 'without', label: 'ohne' },
-  { value: 'any', label: 'egal' },
-];

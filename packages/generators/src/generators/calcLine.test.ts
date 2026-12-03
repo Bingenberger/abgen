@@ -30,7 +30,11 @@ describe('Rechenwege am Rechenstrich', () => {
   it('Zehnerstopp, auch am Hunderter', () => {
     expect(stops(47, 38, 'add', 'tensStop')).toEqual([47, 77, 80, 85]);
     expect(stops(83, 47, 'sub', 'tensStop')).toEqual([83, 43, 40, 36]);
-    expect(stops(477, 38, 'add', 'tensStop')).toEqual([477, 500, 507, 510, 515]);
+    // Zehnersprung nur vom glatten Zehner aus am Hunderter teilen – sonst holprig (−12, −58).
+    expect(stops(477, 38, 'add', 'tensStop')).toEqual([477, 507, 510, 515]);
+    expect(stops(612, 478, 'sub', 'tensStop')).toEqual([612, 212, 142, 140, 134]);
+    expect(labels(612, 478, 'sub', 'tensStop')).toEqual(['−400', '−70', '−2', '−6']);
+    expect(stops(480, 54, 'add', 'tensStop')).toEqual([480, 500, 530, 534]);
     expect(stops(8, 7, 'add', 'tensStop')).toEqual([8, 10, 15]);
     expect(stops(15, 8, 'sub', 'tensStop')).toEqual([15, 10, 7]);
   });
@@ -98,7 +102,11 @@ describe('Erlaubte Formen und Wege', () => {
 });
 
 const capacity = { width: 170, height: 66 };
-const generate = (config: CalcLineConfig, seed = 1, cap: typeof capacity & { maxTasks?: number } = capacity) =>
+const generate = (
+  config: CalcLineConfig,
+  seed = 1,
+  cap: typeof capacity & { maxTasks?: number } = capacity,
+) =>
   calcLineGenerator.generate(normalizeCalcLineConfig(config), createRng('rechenstrich', seed), cap);
 const value = (cells: Cell[], slot: string) => cells.find((cell) => cell.slot === slot);
 const rows = (cells: Cell[]) =>
@@ -134,7 +142,13 @@ describe('Generator Rechenstrich', () => {
       it(`bis ${max}, ${second}, ${strategy}: Wege gehen auf`, () => {
         for (let seed = 1; seed <= 40; seed += 1) {
           const cells = generate(
-            { range: { min: 0, max }, taskType: 'fill', operations: ['add', 'sub'], strategy, second },
+            {
+              range: { min: 0, max },
+              taskType: 'fill',
+              operations: ['add', 'sub'],
+              strategy,
+              second,
+            },
             seed,
           );
           for (const row of rows(cells)) {
@@ -153,7 +167,8 @@ describe('Generator Rechenstrich', () => {
             const digits = { units: 1, tensUnits: 2, hundredsTensUnits: 3 }[second];
             expect(String(row.b)).toHaveLength(digits);
             expect(row.b % 10).not.toBe(0);
-            if (second === 'units') expect(Math.floor(row.a / 10)).not.toBe(Math.floor(row.result / 10));
+            if (second === 'units')
+              expect(Math.floor(row.a / 10)).not.toBe(Math.floor(row.result / 10));
             if (strategy === 'compensate') expect([7, 8, 9]).toContain(row.b % 10);
             if (strategy === 'complement' && row.op === '−') {
               expect(row.a - row.b).toBeLessThanOrEqual(max / 4);
@@ -230,5 +245,46 @@ describe('Generator Rechenstrich', () => {
         strategy: 'complement',
       }),
     ).toEqual([]);
+  });
+
+  it('schmales Feld: nur Wege mit so vielen Stationen, wie nebeneinander passen', () => {
+    const config = {
+      range: { min: 0, max: 1000 },
+      taskType: 'fill',
+      operations: ['sub' as const],
+      strategy: 'complement' as const,
+    };
+    for (const seed of [1, 2, 3, 4]) {
+      // 100 mm: Strich 42 mm → höchstens 5 Stationen zu je 9 mm Abstand.
+      for (const row of rows(generate(config, seed, { width: 100, height: 66 }))) {
+        expect(row.stations.length).toBeLessThanOrEqual(5);
+      }
+    }
+  });
+
+  it('zu schmales Feld: verständliche Meldung', () => {
+    expect(() =>
+      generate({ range: { min: 0, max: 100 }, taskType: 'fill' }, 1, { width: 70, height: 66 }),
+    ).toThrow(/schmal/u);
+  });
+
+  it('„Zahlenraum von“ gilt für erste Zahl und Ergebnis', () => {
+    for (const seed of [1, 2, 3]) {
+      for (const row of rows(
+        generate(
+          { range: { min: 40, max: 100 }, taskType: 'fill', operations: ['add', 'sub'] },
+          seed,
+        ),
+      )) {
+        expect(row.a).toBeGreaterThanOrEqual(40);
+        expect(row.result).toBeGreaterThanOrEqual(40);
+      }
+    }
+  });
+
+  it('zu enger Zahlenraum: Meldung nennt den Zahlenraum', () => {
+    expect(() =>
+      generate({ range: { min: 21, max: 29 }, taskType: 'fill', second: 'units' }),
+    ).toThrow(/Zahlenraum von 21 bis 29/u);
   });
 });

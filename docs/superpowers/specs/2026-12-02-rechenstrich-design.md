@@ -19,12 +19,12 @@ Gedruckt wird auf Papier; die Kinder schreiben und zeichnen mit dem Stift.
   oder ohne Zehnerübergang.
 - Vier **Rechenwege** (Beispiele 47 + 38 und 83 − 47):
 
-  | Rechenweg | Plus | Minus |
-  |---|---|---|
-  | Schrittweise (erst Hunderter, dann Zehner, dann Einer) | 47 →+30→ 77 →+8→ 85 | 83 →−40→ 43 →−7→ 36 |
-  | Zehnerstopp (Einer in zwei Schritten über den Zehner) | 47 →+30→ 77 →+3→ 80 →+5→ 85 | 83 →−40→ 43 →−3→ 40 →−4→ 36 |
-  | Hilfsaufgabe (runden und ausgleichen) | 47 →+40→ 87 →−2→ 85 | 83 →−50→ 33 →+3→ 36 |
-  | Ergänzen (nur Minus) | – | 47 →+3→ 50 →+30→ 80 →+3→ 83, Ergebnis 36 |
+  | Rechenweg                                              | Plus                        | Minus                                    |
+  | ------------------------------------------------------ | --------------------------- | ---------------------------------------- |
+  | Schrittweise (erst Hunderter, dann Zehner, dann Einer) | 47 →+30→ 77 →+8→ 85         | 83 →−40→ 43 →−7→ 36                      |
+  | Zehnerstopp (Einer in zwei Schritten über den Zehner)  | 47 →+30→ 77 →+3→ 80 →+5→ 85 | 83 →−40→ 43 →−3→ 40 →−4→ 36              |
+  | Hilfsaufgabe (runden und ausgleichen)                  | 47 →+40→ 87 →−2→ 85         | 83 →−50→ 33 →+3→ 36                      |
+  | Ergänzen (nur Minus)                                   | –                           | 47 →+3→ 50 →+30→ 80 →+3→ 83, Ergebnis 36 |
 
 - **Zwei Darstellungen, je Feld wählbar** (vom Nutzer gewählt, Variante „C“):
   - **Bögen vorgegeben:** Startzahl, Bögen mit Pfeilspitze und Sprungbeschriftung
@@ -117,24 +117,28 @@ Gedruckt wird auf Papier; die Kinder schreiben und zeichnen mit dem Stift.
 - **Aufgabenformen** (mit der Lehrkraft abgestimmt; jeder Weg hat mindestens zwei
   Sprünge, Aufgaben mit nur einem Bogen werden nicht gezogen):
 
-  | Zahlenraum | Form (Einstellung „Zweite Zahl“) | Wege |
-  |---|---|---|
-  | bis 20 | E ± E mit Zehnerübergang (8 + 7, 15 − 8) | Zehnerstopp, Hilfsaufgabe, Ergänzen |
-  | bis 100 | ZE ± ZE (47 + 38) – Vorgabe | alle vier |
-  | bis 100 | ZE ± E (47 + 8), immer mit Zehnerübergang | Zehnerstopp, Hilfsaufgabe, Ergänzen |
-  | bis 1000 | HZE ± ZE (347 + 38) | alle vier |
-  | bis 1000 | HZE ± HZE (347 + 238) | alle vier |
+  | Zahlenraum | Form (Einstellung „Zweite Zahl“)          | Wege                                |
+  | ---------- | ----------------------------------------- | ----------------------------------- |
+  | bis 20     | E ± E mit Zehnerübergang (8 + 7, 15 − 8)  | Zehnerstopp, Hilfsaufgabe, Ergänzen |
+  | bis 100    | ZE ± ZE (47 + 38) – Vorgabe               | alle vier                           |
+  | bis 100    | ZE ± E (47 + 8), immer mit Zehnerübergang | Zehnerstopp, Hilfsaufgabe, Ergänzen |
+  | bis 1000   | HZE ± ZE (347 + 38)                       | alle vier                           |
+  | bis 1000   | HZE ± HZE (347 + 238)                     | alle vier                           |
 
   Wege, die zu einer Form nicht passen, bietet das Eigenschaftenfeld nicht an;
   `validate` warnt, falls eine Konfiguration sie doch enthält. Bis 1000 gibt es
   eigene Einstellungen für Zehner- und Hunderterübergang (`crossing.tens`,
   `crossing.hundreds`).
+
 - **Bis 1000** (Entscheidung des Entwurfs):
   - Hilfsaufgabe rundet den zweiten Operanden auf den nächsten Zehner
     (238 → +240, −2); steht dann eine volle Hunderterzahl da, ist das der Sprung
     (198 → +200, −2). Gezogen werden nur zweite Operanden mit Einer 7–9.
-  - Zehnerstopp teilt jeden Sprung, der über den nächsten Zehner bzw. Hunderter
-    geht, an dieser Stelle (477 + 30 → +23, +7; 77 + 8 → +3, +5).
+  - Zehnerstopp teilt einen Einersprung über den Zehner an dieser Stelle
+    (77 + 8 → +3, +5). Ein Zehnersprung über den Hunderter wird nur geteilt, wenn
+    er auf einem glatten Zehner beginnt (480 + 50 → +20, +30); sonst bleibt er ganz
+    (477 + 30 → +30), damit keine holprigen Teile wie −12, −58 entstehen
+    (Änderung vom 3. Dezember 2026).
   - Ergänzen: bis zum nächsten Zehner, bis zum nächsten Hunderter, Hunderter,
     Zehner, Rest (Sprünge mit 0 entfallen).
 - Zehnerübergang „mit“/„ohne“ bezieht sich auf die Einer der ursprünglichen
@@ -179,6 +183,7 @@ Je Zeile:
                  ╰─╯
                  −2
   ```
+
 - Leerer Strich: nur die Linie; der Raum über ihr bleibt frei zum Zeichnen.
   Im Lösungsblatt erscheint der ganze Weg in Lösungsfarbe.
 - Zeichnet in Rahmen ÷ Größe (`contentScaleOf`), wie `NumberLineField`.

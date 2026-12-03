@@ -112,13 +112,24 @@ describe('Rechenstrich: Zeichnung', () => {
     expect(solution.textContent).toContain('Auch andere Wege sind richtig.');
   });
 
+  it('jede Zahl trägt ihren Slot: Gleichung und Sprungbeschriftungen', () => {
+    const host = render(calcLine('given'), 'print');
+    expect(host.querySelector('[data-slot="r0.a"]')!.textContent).toBe('47');
+    expect(host.querySelector('[data-slot="r0.op"]')!.textContent).toBe('+');
+    expect(host.querySelector('[data-slot="r0.b"]')!.textContent).toBe('38');
+    expect(host.querySelector('[data-slot="r0.j0"]')!.textContent).toBe('+30');
+    expect(host.querySelector('[data-slot="r0.j1"]')!.textContent).toBe('+8');
+  });
+
   it('Bögen vorgegeben: kein Hinweis im Lösungsblatt', () => {
     expect(render(calcLine('given'), 'solution').querySelector('.ab-calcline-hint')).toBeNull();
   });
 
   it('zeichnet in Rahmen ÷ Größe', () => {
-    const svg = render(calcLine('given', { contentScale: 2 } as Partial<Item>), 'print')
-      .querySelector<SVGSVGElement>('svg.ab-calcline')!;
+    const svg = render(
+      calcLine('given', { contentScale: 2 } as Partial<Item>),
+      'print',
+    ).querySelector<SVGSVGElement>('svg.ab-calcline')!;
     expect(svg.getAttribute('viewBox')).toBe('0 0 85 22');
   });
 });

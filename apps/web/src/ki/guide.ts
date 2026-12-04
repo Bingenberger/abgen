@@ -7,6 +7,10 @@ import {
   documentJsonSchema,
   FONTS,
   LINEATURE_STYLE,
+  lineatureFontSizePt,
+  lineatureGeometry,
+  lineHeightForRow,
+  type Grade,
   textEffectJsonSchemas,
   type FontId,
   type FontPurpose,
@@ -74,12 +78,28 @@ function pictograms(): string {
 }
 
 function lineatures(): string {
-  return Object.entries(LINEATURE_STYLE)
-    .map(
-      ([grade, style]) =>
-        `- Klasse ${grade}: ${LINES[style.lines] ?? style.lines}, Zeilenhöhe ${style.rowHeight} mm, Abstand ${style.gap} mm`,
-    )
-    .join('\n');
+  const rows = (
+    Object.entries(LINEATURE_STYLE) as [`${Grade}`, (typeof LINEATURE_STYLE)[Grade]][]
+  ).map(([key, style]) => {
+    const grade = Number(key) as Grade;
+    // Lineatur wie aus dem Editor: 100 %, Verhältnis 1:1:1, Abstand der Klasse.
+    const geometry = lineatureGeometry({
+      grade,
+      lineHeightPercent: 100,
+      ratio: '1:1:1',
+      rowGap: style.gap,
+      height: 100,
+      width: 100,
+    });
+    const fontSize = lineatureFontSizePt(geometry);
+    const lineHeight = lineHeightForRow(geometry.pitch, fontSize);
+    return `| ${grade} | ${LINES[style.lines] ?? style.lines} | ${style.rowHeight} | ${style.gap} | ${geometry.pitch} | ${fontSize} | ${lineHeight} |`;
+  });
+  return [
+    '| `grade` | Linien | Zeilenhöhe mm | Abstand mm (`rowGap`) | Zeilenvorschub mm | Text darauf: `fontSize` pt | Text darauf: `lineHeightPercent` |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...rows,
+  ].join('\n');
 }
 
 /** Ganze Anleitung: Teil 1 unverändert, dann der erzeugte Teil 2. */
@@ -98,9 +118,14 @@ ${fonts()}
 
 ### Lineaturen (\`linedText\`, Feld \`grade\`)
 
+Werte für eine Lineatur mit \`lineHeightPercent: 100\`, \`ratio: "1:1:1"\` und dem
+\`rowGap\` der Klasse. Ein Textfeld, das auf der Lineatur stehen soll, bekommt genau die
+\`fontSize\` und \`lineHeightPercent\` aus der Tabelle und \`pendingLineatureFit: true\`;
+abgen setzt es beim Öffnen genau auf die Schreiblinie.
+
 ${lineatures()}
 
-### Text-Effekte (\`effects\` an Text, Sprechblase und Lineatur)
+### Text-Effekte (\`effects\` an Text und Sprechblase)
 
 ${effects()}
 

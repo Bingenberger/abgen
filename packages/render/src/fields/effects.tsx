@@ -105,6 +105,8 @@ export function SegmentSpan({
   );
 }
 
+type Group = { arcGroup?: number; segments: Segment[] };
+
 /**
  * Abschnitte eines Textknotens zeichnen. Abschnitte derselben Silbe liegen in
  * einem gemeinsamen Span, damit der Silbenbogen unter der ganzen Silbe steht –
@@ -119,7 +121,7 @@ export function Segments({
   context: RenderContext;
   base?: CSSProperties;
 }) {
-  const groups: { arcGroup?: number; segments: Segment[] }[] = [];
+  const groups: Group[] = [];
   for (const segment of result.segments) {
     const last = groups[groups.length - 1];
     if (last && segment.arcGroup !== undefined && last.arcGroup === segment.arcGroup) {
@@ -132,27 +134,55 @@ export function Segments({
     });
   }
 
-  return (
-    <>
-      {groups.map((group, index) => {
-        const spans = group.segments.map((segment, position) => (
-          <SegmentSpan
-            key={position}
-            segment={segment}
-            context={context}
-            {...(base ? { base } : {})}
-          />
-        ));
-        return group.arcGroup === undefined ? (
-          <span key={index}>{spans}</span>
-        ) : (
-          <span key={index} className="ab-syllable">
-            {spans}
-          </span>
-        );
-      })}
-    </>
-  );
+  const render = (group: Group, key: number) => {
+    const spans = group.segments.map((segment, position) => (
+      <SegmentSpan key={position} segment={segment} context={context} {...(base ? { base } : {})} />
+    ));
+    return group.arcGroup === undefined ? (
+      <span key={key}>{spans}</span>
+    ) : (
+      <span key={key} className="ab-syllable">
+        {spans}
+      </span>
+    );
+  };
+
+  // Silbenbögen sind Inline-Blöcke, zwischen denen der Browser umbrechen darf.
+  // Deshalb kommen die Silben eines Wortes samt anhängender Satzzeichen in einen
+  // Span, der nicht umbricht; umbrochen wird nur an Leerzeichen.
+  if (!groups.some((group) => group.arcGroup !== undefined)) {
+    return <>{groups.map(render)}</>;
+  }
+  const out: ReactNode[] = [];
+  let word: ReactNode[] = [];
+  let key = 0;
+  const closeWord = () => {
+    if (word.length === 0) return;
+    out.push(
+      <span key={key++} className="ab-word">
+        {word}
+      </span>,
+    );
+    word = [];
+  };
+  for (const group of groups) {
+    const segment = group.segments[0]!;
+    if (group.arcGroup !== undefined || !/\s/.test(segment.text)) {
+      word.push(render(group, key++));
+      continue;
+    }
+    for (const part of segment.text.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        closeWord();
+        out.push(render({ segments: [{ ...segment, text: part }] }, key++));
+      } else {
+        word.push(render({ segments: [{ ...segment, text: part }] }, key++));
+      }
+    }
+  }
+  closeWord();
+  return <>{out}</>;
 }
 
 /** Lösungswörter und Schreiblinie unter dem Text. */

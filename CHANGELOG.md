@@ -5,6 +5,11 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Silbenbögen:** Wörter werden am Zeilenende nicht mehr zwischen zwei Silben ohne Trennstrich
+  umbrochen, und ein Satzzeichen rutscht nicht mehr allein in die nächste Zeile.
+
 ### Selbsteinschätzung und Aufgabennummern
 
 - **Selbsteinschätzung im Seitenrahmen:** gezeichnete Gesichter statt Schriftzeichen; Gesichter,

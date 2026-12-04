@@ -1,10 +1,5 @@
-import {
-  newId,
-  STARTER_TEMPLATES,
-  documentFromStarter,
-  type WorksheetDocument,
-} from '@abgen/model';
-import { fillTasks } from '@abgen/generators';
+import { STARTER_TEMPLATES, documentFromStarter } from '@abgen/model';
+import { documentFromTemplate, fillTasks } from '@abgen/generators';
 import { pagePreviewSvg } from '@abgen/render';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
@@ -39,35 +34,6 @@ const patchSchema = z.object({
   category: z.string().trim().min(1).optional(),
   scope: z.enum(['private', 'school']).optional(),
 });
-
-/**
- * Neues Arbeitsblatt aus einer Vorlage: frische Kennungen, neuer Seed und
- * gewürfelte Aufgaben (Phase 4.3).
- */
-export function documentFromTemplate(
-  body: WorksheetDocument,
-  options: { title?: string; authorId: string; now?: Date; seed?: number },
-): WorksheetDocument {
-  const now = (options.now ?? new Date()).toISOString();
-  const seeded: WorksheetDocument = {
-    ...body,
-    id: newId(),
-    seed: options.seed ?? Math.floor(Math.random() * 1_000_000),
-    meta: {
-      ...body.meta,
-      title: options.title ?? body.meta.title,
-      authorId: options.authorId,
-      createdAt: now,
-      updatedAt: now,
-    },
-    // Aufgaben neu würfeln, damit zwei Blätter aus einer Vorlage sich unterscheiden.
-    pages: body.pages.map((page) => ({
-      ...page,
-      items: page.items.map((item) => (item.type === 'task' ? { ...item, resolved: [] } : item)),
-    })),
-  };
-  return fillTasks(seeded);
-}
 
 export interface TemplateRoutesOptions {
   storage: Storage;

@@ -1,6 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createDocument, emptyRichText, richTextToPlain, type Item } from '@abgen/model';
-import { DEFAULT_SNAP_SETTINGS } from '@abgen/render';
+import {
+  createDocument,
+  emptyRichText,
+  estimatedBaselineOffset,
+  richTextToPlain,
+  type Item,
+} from '@abgen/model';
+import {
+  DEFAULT_SNAP_SETTINGS,
+  lineHeightForRow,
+  lineatureTargets,
+  snapTextToLineature,
+} from '@abgen/render';
 import { useEditorStore, itemsOnPage } from './editorStore.js';
 import { useSelectionStore } from './selectionStore.js';
 import { useViewStore } from './viewStore.js';
@@ -212,6 +223,71 @@ describe('Text fährt mit der Lineatur mit', () => {
     selection().select([lined]);
     moveSelectionBy({ x: 0, y: 5 });
     expect(yOf(text)).toBe(52);
+  });
+
+  /** Text so einrasten, wie „An Lineatur einrasten“ es beim Ziehen tut (Lage, Schrift, Zeilenabstand). */
+  function fit(text: string, rect: { x: number; y: number; width: number; height: number }) {
+    const fitted = snapTextToLineature({
+      rect,
+      targets: lineatureTargets(items()),
+      baselineOffset: (size, lineHeight) => estimatedBaselineOffset(size, lineHeight, 1),
+    });
+    const y = fitted ? fitted.y : rect.y;
+    applyRects([{ id: text, rect: { ...rect, y } }], 'Lage');
+    if (!fitted) {
+      // Neben der Lineatur: nur Schrift und Zeilenabstand übernehmen.
+      const target = lineatureTargets(items())[0]!;
+      useEditorStore.getState().apply('Schrift', (draft) => {
+        const item = draft.pages[0]!.items.find((entry) => entry.id === text)!;
+        if (item.type !== 'text') return;
+        item.fontSize = target.fontSizePt;
+        item.lineHeightPercent = lineHeightForRow(target.rowHeight, target.fontSizePt);
+      });
+      return;
+    }
+    useEditorStore.getState().apply('Einrasten', (draft) => {
+      const item = draft.pages[0]!.items.find((entry) => entry.id === text)!;
+      if (item.type !== 'text') return;
+      item.fontSize = fitted.fontSizePt;
+      item.lineHeightPercent = fitted.lineHeightPercent;
+    });
+  }
+  const moved = (id: string, before: number) => Math.round((yOf(id) - before) * 10) / 10;
+
+  it('nimmt angepassten Text mit, der unten über die Lineatur hinausragt', () => {
+    const { lined, text } = setup();
+    fit(text, { x: 20, y: 52, width: 60, height: 80 });
+    const before = yOf(text);
+    selection().select([lined]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(moved(text, before)).toBe(5);
+  });
+
+  it('nimmt angepassten Text mit, der breiter ist als die Lineatur', () => {
+    const { lined, text } = setup();
+    fit(text, { x: 5, y: 52, width: 190, height: 12 });
+    expect(ridersOf(items(), [lined])).toEqual([text]);
+  });
+
+  it('nimmt angepassten Text auch mit, wenn er in der Ebenenfolge darunter liegt', () => {
+    const { lined, text } = setup({ below: true });
+    fit(text, { x: 20, y: 52, width: 60, height: 12 });
+    const before = yOf(text);
+    selection().select([lined]);
+    moveSelectionBy({ x: 0, y: 5 });
+    expect(moved(text, before)).toBe(5);
+  });
+
+  it('lässt angepassten Text liegen, der neben oder unter der Lineatur steht', () => {
+    const { lined, text } = setup();
+    fit(text, { x: 20, y: 120, width: 60, height: 12 });
+    expect(ridersOf(items(), [lined])).toEqual([]);
+  });
+
+  it('lässt angepassten, gesperrten Text liegen', () => {
+    const { lined, text } = setup({ locked: true });
+    fit(text, { x: 20, y: 52, width: 60, height: 80 });
+    expect(ridersOf(items(), [lined])).toEqual([]);
   });
 
   it('ridersOf nennt nur Textfelder, die in der Lineatur liegen', () => {

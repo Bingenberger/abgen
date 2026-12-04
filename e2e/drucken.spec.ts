@@ -362,6 +362,40 @@ test.describe('4.4 Austausch und Freigabe', () => {
     await expect(page.locator('.document-card')).toHaveCount(2);
   });
 
+  test('exportiert alle Seiten samt noch nicht gespeicherter Änderungen', async ({ page }) => {
+    await signIn(page);
+    await createDocumentViaApi(page, wallDocument('Zwei Seiten'));
+    await page.goto('/');
+    await page.locator('.document-card').first().click();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+
+    // Zweite Seite mit einem Text – und sofort exportieren, ohne aufs Speichern zu warten.
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Seiten' })
+      .click();
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => {
+      const data = new DataTransfer();
+      data.setData('text/plain', 'Rückseite');
+      window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data }));
+    });
+    await expect(page.locator('.sheet.is-active .item-text')).toHaveCount(1);
+
+    const download = page.waitForEvent('download');
+    await runCommand(page, 'Als Datei herunterladen (.ablatt)');
+    const path = await (await download).path();
+
+    await page.getByRole('button', { name: 'Zur Übersicht' }).click();
+    await page.getByLabel('Arbeitsblatt einlesen').setInputFiles(path);
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await expect(page.getByTestId('page-indicator')).toHaveText(/\/ 2$/);
+    await expect(page.locator('.item-task')).toHaveCount(1);
+    await expect(page.locator('.item-text')).toContainText(['Rückseite']);
+  });
+
   test('teilt ein Blatt per Link: lesen und als PDF laden', async ({ page, browser }) => {
     test.slow();
     await signIn(page);

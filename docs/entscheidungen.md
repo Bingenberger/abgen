@@ -720,3 +720,14 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
   des Textes gemessen ist; beide beginnen unter der Kopfzeile „Name / Datum“. Zeilen nach
   Zeichen je Zeile der Lineatur geschätzt, plus eine Reserve; reicht die Seite nicht, endet das
   Linienfeld am unteren Rand.
+
+### E-Lineatur-Silben-Export (Dezember 2026)
+
+- Mitfahrer einer Lineatur: wie bisher Text, der darüber liegt und ganz hineinpasst, und neu
+  jeder nicht gesperrte Text mit Schriftgröße und Zeilenabstand dieser Lineatur, der sie
+  überlappt. Gleiche Schrift ist das Kennzeichen für „eingerastet“; ein eigenes Feld im
+  Dokument ist dafür nicht nötig.
+- Silbenfarben: 2–4 Farben, Grundpalette Rot, Blau, Grün, Violett; beim Umschalten bleiben
+  gewählte Farben, fehlende kommen aus der Grundpalette.
+- `.ablatt` bleibt das Speicherformat (ZIP mit `document.json`, `manifest.json`, Bildern) und
+  enthält das ganze Dokument. Export speichert vorher; im ☰ Menü als eigener Befehl.

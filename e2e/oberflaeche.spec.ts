@@ -151,6 +151,7 @@ test.describe('Kopfzeile und Ecken', () => {
       .evaluateAll((nodes) => nodes.map((node) => node.querySelector('span')?.textContent));
     expect(names).toEqual([
       'Speichern',
+      'Als Datei herunterladen (.ablatt)',
       'Fassungen …',
       'Als Vorlage speichern …',
       'Druckansicht öffnen',

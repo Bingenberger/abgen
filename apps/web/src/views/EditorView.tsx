@@ -8,6 +8,7 @@ import { FrameDialog } from '../components/FrameDialog.js';
 import { PageSetupDialog } from '../components/PageSetupDialog.js';
 import { PrintDialog } from '../components/PrintDialog.js';
 import { ShareDialog } from '../components/ShareDialog.js';
+import { downloadDocument } from '../api/exportDocument.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
 import { TextLibraryDialog } from '../components/texts/TextLibraryDialog.js';
@@ -93,6 +94,12 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             },
             openPrint: () => setPrintOpen(true),
             openShare: () => setShareOpen(true),
+            exportFile: () => {
+              setPreviewError(null);
+              void downloadDocument(remoteId, onSave).catch((cause: unknown) => {
+                setPreviewError(cause instanceof Error ? cause.message : 'Export fehlgeschlagen.');
+              });
+            },
             openBoard: () => {
               // Das Fenster gleich im Klick öffnen (sonst greift der Popup-Blocker) und
               // erst nach dem Speichern auf das Tafelbild lenken: Es zeigt den aktuellen Stand.
@@ -193,7 +200,12 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
         document={useEditorStore.getState().document}
         onClose={() => setTemplateOpen(false)}
       />
-      <ShareDialog open={shareOpen} documentId={remoteId} onClose={() => setShareOpen(false)} />
+      <ShareDialog
+        open={shareOpen}
+        documentId={remoteId}
+        onClose={() => setShareOpen(false)}
+        {...(onSave ? { onBeforeExport: onSave } : {})}
+      />
       <SyllableDialog open={syllablesOpen} onClose={() => setSyllablesOpen(false)} />
       <TextLibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} />
       <WordListWorkshop open={wordListsOpen} onClose={() => setWordListsOpen(false)} />

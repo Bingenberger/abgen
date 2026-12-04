@@ -5,6 +5,16 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Lineatur, Silbenfarben, Export
+
+- **Text wandert mit der Lineatur:** Eingerasteter Text (Schrift und Zeilenabstand der
+  Lineatur) fährt beim Verschieben der Lineatur mit – auch wenn er unten übersteht, breiter ist
+  oder in der Ebenenfolge darunter liegt.
+- **Silbenfarben** wahlweise mit 2, 3 oder 4 Farben; bei zweien wechseln Rot und Blau ab.
+- **Als Datei herunterladen (.ablatt)** steht jetzt auch im ☰ Menü. Vor dem Export wird
+  gespeichert: Vorher fehlten in der Datei Änderungen der letzten Sekunden (etwa eine gerade
+  angelegte Seite).
+
 ### Textbibliothek
 
 - **Texte** (Üben → Fertiges, ersetzt die Bibliothek): 180 neu geschriebene Texte für Klasse 1–4

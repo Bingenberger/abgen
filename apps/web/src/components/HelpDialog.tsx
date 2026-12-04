@@ -87,6 +87,14 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                 </dd>
               </div>
               <div>
+                <dt>Als Datei sichern</dt>
+                <dd>
+                  ☰ Menü → „Als Datei herunterladen (.ablatt)“ oder Teilen → Datei: Die Datei
+                  enthält das ganze Blatt mit allen Seiten und Bildern. In der Übersicht öffnet
+                  „Arbeitsblatt einlesen“ sie wieder – auch an einer anderen Schule.
+                </dd>
+              </div>
+              <div>
                 <dt>Karte am Feld</dt>
                 <dd>
                   Erscheint neben dem gewählten Feld: das Wichtigste und „Alle Einstellungen …“ mit

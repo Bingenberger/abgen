@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { api, ApiError, saveBlob, type ShareSummary } from '../api/client.js';
+import { api, ApiError, type ShareSummary } from '../api/client.js';
+import { downloadDocument } from '../api/exportDocument.js';
 
 export interface ShareDialogProps {
   open: boolean;
   documentId: string | null;
   onClose(): void;
+  /** Vor dem Export speichern, damit die Datei den aktuellen Stand enthält. */
+  onBeforeExport?: () => Promise<void>;
 }
 
 const formatDate = (value: string) =>
@@ -14,7 +17,7 @@ const formatDate = (value: string) =>
  * Teilen und Austauschen (Phase 4.4): privater Link zum Lesen und Drucken,
  * das Tafelbild und der Export als `.ablatt`.
  */
-export function ShareDialog({ open, documentId, onClose }: ShareDialogProps) {
+export function ShareDialog({ open, documentId, onClose, onBeforeExport }: ShareDialogProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const [shares, setShares] = useState<ShareSummary[]>([]);
   const [link, setLink] = useState<string | null>(null);
@@ -60,7 +63,7 @@ export function ShareDialog({ open, documentId, onClose }: ShareDialogProps) {
   const exportFile = async () => {
     if (!documentId) return;
     try {
-      saveBlob(await api.exportDocument(documentId));
+      await downloadDocument(documentId, onBeforeExport);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Export fehlgeschlagen.');
     }
@@ -128,8 +131,8 @@ export function ShareDialog({ open, documentId, onClose }: ShareDialogProps) {
 
         <h3>Datei</h3>
         <p className="hint">
-          Die Datei <code>.ablatt</code> enthält das Blatt und seine Bilder – zum Weitergeben an
-          andere Schulen.
+          Die Datei <code>.ablatt</code> enthält das ganze Blatt mit allen Seiten und Bildern – zum
+          Sichern oder Weitergeben. In der Übersicht über „Arbeitsblatt einlesen“ wieder öffnen.
         </p>
         <button type="button" onClick={() => void exportFile()}>
           Als .ablatt herunterladen

@@ -1,0 +1,171 @@
+import type { Page } from '@playwright/test';
+import {
+  expect,
+  fakeImageServices,
+  HTML_URL,
+  insertExercise,
+  openApp,
+  openNewDocument,
+  openPages,
+  pasteText,
+  runCommand,
+  test,
+} from './helpers.js';
+
+const save = async (page: Page) => {
+  await page.keyboard.press('Control+s');
+  await expect(page.getByTestId('save-state')).toHaveText('Gespeichert');
+};
+
+test.describe('HTML-Fassung über file://', () => {
+  test('(a) startet ohne Anmeldung mit dem Hinweis auf die Sicherung', async ({ page }) => {
+    await openApp(page);
+    await expect(page.getByRole('region', { name: 'Sicherung' })).toContainText(
+      'Deine Blätter liegen nur in diesem Browser.',
+    );
+    await expect(page.getByRole('button', { name: 'Abmelden' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Konten' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Schulbibliothek' })).toHaveCount(0);
+  });
+
+  test('(b) Text und Übung bleiben nach dem Neuladen erhalten', async ({ page }) => {
+    await openNewDocument(page);
+    await insertExercise(page, 'operations');
+    await page.keyboard.press('Escape');
+    await pasteText(page, 'Hallo Klasse');
+    await expect(page.locator('.item-text')).toContainText(['Hallo Klasse']);
+    await save(page);
+
+    await page.reload();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await expect(page.locator('.item-task')).toHaveCount(1);
+    await expect(page.locator('.item-text')).toContainText(['Hallo Klasse']);
+  });
+
+  test('(c) .ablatt mit zwei Seiten herunterladen und wieder einlesen', async ({ page }) => {
+    await openNewDocument(page);
+    await openPages(page);
+    await page.getByRole('button', { name: 'Neue Seite' }).click();
+    await expect(page.getByTestId('page-indicator')).toHaveText('Seite 2 / 2');
+    await page.keyboard.press('Escape');
+    await pasteText(page, 'Rückseite');
+    await expect(page.locator('.sheet.is-active .item-text')).toHaveCount(1);
+
+    const download = page.waitForEvent('download');
+    await runCommand(page, 'Als Datei herunterladen (.ablatt)');
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/\.ablatt$/);
+    const path = await file.path();
+
+    await page.getByRole('button', { name: 'Zur Übersicht' }).click();
+    await page.getByLabel('Arbeitsblatt einlesen').setInputFiles(path);
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await expect(page.getByTestId('page-indicator')).toHaveText(/\/ 2$/);
+    await expect(page.locator('.item-text')).toContainText(['Rückseite']);
+  });
+
+  test('(d) Sicherung aller Blätter in einem anderen Browser einlesen', async ({
+    page,
+    browser,
+  }) => {
+    await openNewDocument(page);
+    await page.getByLabel('Titel').fill('Gesichertes Blatt');
+    await save(page);
+    await page.getByRole('button', { name: 'Zur Übersicht' }).click();
+
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Alle Blätter sichern' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/^abgen-sicherung-\d{4}-\d{2}-\d{2}\.zip$/);
+    const path = await file.path();
+
+    const other = await browser.newContext();
+    const fresh = await other.newPage();
+    await fakeImageServices(fresh);
+    await openApp(fresh);
+    await expect(fresh.getByText('Gesichertes Blatt')).toHaveCount(0);
+    await fresh.getByLabel('Sicherung einlesen').setInputFiles(path);
+    await expect(fresh.getByRole('status')).toContainText('1 Blatt und 0 Vorlagen eingelesen.');
+    await expect(fresh.getByText('Gesichertes Blatt')).toBeVisible();
+    await other.close();
+  });
+
+  test('(e) Bildersuche mit Datenschutzhinweis; das Bild bleibt nach dem Neuladen', async ({
+    page,
+  }) => {
+    await openNewDocument(page);
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Bilder' })
+      .click();
+    await page.locator('.palette-tile', { hasText: 'Bild suchen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
+    await expect(dialog.getByRole('tab', { name: 'Schulgalerie' })).toHaveCount(0);
+    await expect(dialog).toContainText('verbindet sich dein Browser direkt');
+    await dialog.getByRole('button', { name: 'Verstanden' }).click();
+    await dialog.getByLabel('In ARASAAC suchen').fill('Hund');
+    await dialog.getByRole('button', { name: 'Suchen' }).click();
+    const tile = dialog.getByRole('button', { name: 'Hund' });
+    await expect(tile.locator('img')).toHaveAttribute('src', /^https:\/\/static\.arasaac\.org\//);
+    await tile.click();
+    await expect(page.locator('.item-image')).toHaveCount(1);
+    await save(page);
+
+    await page.reload();
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    const image = page.locator('.item-image img, .item-image image').first();
+    await expect(image).toBeVisible();
+    expect(
+      await image.evaluate((node) => node.getAttribute('src') ?? node.getAttribute('href')),
+    ).toMatch(/^blob:/);
+  });
+
+  test('(f) Drucken über den Druckdialog des Browsers', async ({ page }) => {
+    await page.addInitScript(() => {
+      const record = window as unknown as { printed: number[] };
+      record.printed = [];
+      window.print = () => {
+        record.printed.push(document.querySelectorAll('#print-root .ab-sheet').length);
+        setTimeout(() => window.dispatchEvent(new Event('afterprint')), 0);
+      };
+    });
+    await openNewDocument(page);
+    await page.getByRole('button', { name: 'Drucken', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Drucken' });
+    await dialog.getByLabel('Arbeitsblatt und Lösungsblatt').check();
+    await dialog.getByRole('button', { name: 'Drucken …' }).click();
+    await expect(dialog).toContainText('Skalierung „100 %“');
+    await dialog.getByRole('button', { name: 'Verstanden' }).click();
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { printed: number[] }).printed))
+      .toEqual([2]);
+    await expect(page.locator('#print-root')).toHaveCount(0);
+  });
+
+  test('(g) Tafelbild in neuem Tab; keine Funktionen, die einen Server brauchen', async ({
+    page,
+  }) => {
+    await openNewDocument(page);
+    await page.getByLabel('Titel').fill('Tafeltest');
+    await save(page);
+
+    await page.getByRole('button', { name: 'Menü', exact: true }).click();
+    const menu = page.getByRole('menu');
+    await expect(menu.getByRole('menuitem', { name: /Fassungen/ })).toHaveCount(0);
+    const [board] = await Promise.all([
+      page.context().waitForEvent('page'),
+      menu.getByRole('menuitem', { name: 'Tafelbild öffnen' }).click(),
+    ]);
+    await expect(board).toHaveURL(
+      new RegExp(`^${HTML_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?tafel=`),
+    );
+    await expect(board.getByTestId('tafelbild')).toBeVisible();
+    await board.close();
+
+    await page.locator('.editor-header').getByRole('button', { name: 'Teilen' }).click();
+    const share = page.getByRole('dialog', { name: 'Teilen' });
+    await expect(share.getByRole('link', { name: 'Tafelbild öffnen' })).toBeVisible();
+    await expect(share.getByRole('button', { name: 'Neuen Link anlegen' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /gemeinsam/i })).toHaveCount(0);
+  });
+});

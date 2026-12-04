@@ -54,7 +54,7 @@ export default tseslint.config(
     rules: { 'no-console': 'off' },
   },
   {
-    files: ['**/*.test.ts', 'e2e/**/*.ts', 'scripts/**/*.mjs'],
+    files: ['**/*.test.ts', 'e2e/**/*.ts', 'e2e-html/**/*.ts', 'scripts/**/*.mjs'],
     rules: { 'no-console': 'off' },
   },
 );

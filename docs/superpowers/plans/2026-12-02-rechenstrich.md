@@ -36,11 +36,13 @@
 ### Task 1: Modell und Rechenweg
 
 **Files:**
+
 - Modify: `packages/model/src/task.ts` (TASK_KINDS, Schema, `TASK_CONFIG_SCHEMAS`, `taskConfigSchema`-Union)
 - Create: `packages/generators/src/generators/calcLine.ts`
 - Test: `packages/generators/src/generators/calcLine.test.ts`
 
 **Interfaces:**
+
 - Produces (model): `'calcLine'` am Ende von `TASK_KINDS`; `calcLineConfigSchema` mit `operations: ('add'|'sub')[]` (min 1), `strategy: 'stepwise'|'tensStop'|'compensate'|'complement'`, `arcs: 'given'|'empty'`, `second: 'units'|'tensUnits'|'hundredsTensUnits'`, `crossing?: { tens?, hundreds? }` (`crossingSchema`); Typ `CalcLineConfig`. Alle drei neuen Felder `.optional()` (Vorgaben im Generator).
 - Produces (generators, `calcLine.ts`):
   - `type CalcLineStrategy`, `type CalcLineSecond`
@@ -93,10 +95,12 @@ Hinweis zu 477 + 38 im Zehnerstopp: der Zehnersprung +30 geht über den Hunderte
 ### Task 2: Generator
 
 **Files:**
+
 - Modify: `packages/generators/src/generators/calcLine.ts`, `packages/generators/src/tasks.ts` (Registrierung, `AVAILABLE_KINDS` nach `'numberLine'`), `packages/generators/src/tasks.test.ts` (32 → 33)
 - Test: `packages/generators/src/generators/calcLine.test.ts`
 
 **Interfaces:**
+
 - Consumes: Task 1.
 - Produces: `calcLineGenerator: TaskGenerator<CalcLineConfig>` (`kind 'calcLine'`, `version '1.0.0'`, `CALC_LINE_ROW_MM = 22`). Zellen je Zeile `r{i}`: `a`, `op` (`+`/`−`), `b`, `result`, `s{k}` (k = 0 … Sprünge), `j{k}` (Wert = Label). Rollen: `a/op/b` given; `result` solution; `arcs 'given'` → `s0` und alle `j{k}` given, übrige `s{k}` solution; `arcs 'empty'` → alle `s{k}`, `j{k}` solution. Bei Ergänzen ist `s0` = b.
 
@@ -106,20 +110,44 @@ Hinweis zu 477 + 38 im Zehnerstopp: der Zehnersprung +30 geht über den Hunderte
 const base = { range: { min: 0, max: 100 }, taskType: 'fill', operations: ['add', 'sub'] };
 it('jede Zeile: Sprünge ergeben das Ergebnis, alles im Zahlenraum, ≥ 2 Sprünge', () => {
   for (const strategy of ['stepwise', 'tensStop', 'compensate', 'complement'])
-    for (const [max, second] of [[100, 'tensUnits'], [100, 'units'], [1000, 'hundredsTensUnits'], [1000, 'tensUnits'], [20, 'units']])
-      for (let seed = 1; seed <= 40; seed += 1) { /* generate mit normalizeCalcLineConfig, prüfen:
+    for (const [max, second] of [
+      [100, 'tensUnits'],
+      [100, 'units'],
+      [1000, 'hundredsTensUnits'],
+      [1000, 'tensUnits'],
+      [20, 'units'],
+    ])
+      for (let seed = 1; seed <= 40; seed += 1) {
+        /* generate mit normalizeCalcLineConfig, prüfen:
         Anzahl j ≥ 2; s{k+1} = s{k} ± Sprung; alle s im [0, max]; result = a ± b;
         compensate → b % 10 ∈ {7,8,9}; complement → a − b ≤ max / 4 und s0 = b;
-        second units → b < 10 und Zehnerübergang; tensUnits → 10 ≤ b ≤ 99 */ }
+        second units → b < 10 und Zehnerübergang; tensUnits → 10 ≤ b ≤ 99 */
+      }
 });
-it('Rollen je Darstellung', () => { /* arcs given: s0, j* given, s1.. solution; arcs empty: alle s*, j* solution; result immer solution */ });
-it('Anzahl Zeilen aus der Höhe', () => { /* capacity height 66 → 3 Zeilen; maxTasks 5 → 5 */ });
+it('Rollen je Darstellung', () => {
+  /* arcs given: s0, j* given, s1.. solution; arcs empty: alle s*, j* solution; result immer solution */
+});
+it('Anzahl Zeilen aus der Höhe', () => {
+  /* capacity height 66 → 3 Zeilen; maxTasks 5 → 5 */
+});
 it('unerfüllbar wirft ImpossibleConfiguration', () => {
-  expect(() => generate({ range: {min:0,max:20}, taskType:'fill', operations:['sub'], strategy:'complement', second:'units', crossing:{ tens:'without' } }))
-    .toThrow(ImpossibleConfiguration);
+  expect(() =>
+    generate({
+      range: { min: 0, max: 20 },
+      taskType: 'fill',
+      operations: ['sub'],
+      strategy: 'complement',
+      second: 'units',
+      crossing: { tens: 'without' },
+    }),
+  ).toThrow(ImpossibleConfiguration);
 });
-it('sparsame Konfiguration nutzt die Vorgaben', () => { /* nur range, taskType, operations → stepwise, given, tensUnits */ });
-it('validate warnt bei Ergänzen ohne Minus', () => { /* operations ['add'], strategy complement → Warnung auf 'strategy' */ });
+it('sparsame Konfiguration nutzt die Vorgaben', () => {
+  /* nur range, taskType, operations → stepwise, given, tensUnits */
+});
+it('validate warnt bei Ergänzen ohne Minus', () => {
+  /* operations ['add'], strategy complement → Warnung auf 'strategy' */
+});
 ```
 
 - [ ] **Step 2: FAIL bestätigen** (`calcLineGenerator` fehlt).
@@ -130,11 +158,13 @@ it('validate warnt bei Ergänzen ohne Minus', () => { /* operations ['add'], str
 ### Task 3: Darstellung und Selbstkontrolle
 
 **Files:**
+
 - Create: `packages/render/src/fields/calcLine.tsx`
 - Modify: `packages/render/src/fields/math.tsx` (`MATH_FIELDS.calcLine`), `packages/render/src/fields/solutions.tsx` (`linkedAnswers`), `packages/render/src/styles.ts` falls Klassen nötig
 - Test: `packages/render/src/fields/calcLine.test.tsx`, `packages/render/src/fields/fields.test.tsx` (Selbstkontrolle)
 
 **Interfaces:**
+
 - Consumes: Zellen aus Task 2.
 - Produces: `CalcLineField({ item, context })`; exportierte reine Funktion `calcLineLayout(stations: number[], length: number, minGap: number): { x: number[]; below: boolean[] }` (x je Station in mm ab Strichanfang; `below[k]` für Sprung k). DOM: je Zeile `<g class="ab-calcline-row">`, Bögen `path.ab-calcline-arc` mit Pfeilspitze (`polygon.ab-calcline-head`), Stationen mit `data-slot`, Hinweis `.ab-calcline-hint`.
 
@@ -143,23 +173,38 @@ it('validate warnt bei Ergänzen ohne Minus', () => { /* operations ['add'], str
 ```ts
 it('Plus: Stationen nach rechts, Breite wächst mit dem Sprung, nicht maßstäblich', () => {
   const { x } = calcLineLayout([47, 77, 85], 130, 8);
-  expect(x[1]).toBeGreaterThan(x[0]); expect(x[2]).toBeGreaterThan(x[1]);
+  expect(x[1]).toBeGreaterThan(x[0]);
+  expect(x[2]).toBeGreaterThan(x[1]);
   expect(x[1] - x[0]).toBeGreaterThan(x[2] - x[1]);
   expect((x[1] - x[0]) / (x[2] - x[1])).toBeLessThan(30 / 8);
 });
-it('Minus: Start rechts', () => { const { x } = calcLineLayout([83, 43, 36], 130, 8); expect(x[0]).toBeGreaterThan(x[2]); });
-it('Ausgleich liegt unter dem Strich', () => { expect(calcLineLayout([47, 87, 85], 130, 8).below).toEqual([false, true]); });
+it('Minus: Start rechts', () => {
+  const { x } = calcLineLayout([83, 43, 36], 130, 8);
+  expect(x[0]).toBeGreaterThan(x[2]);
+});
+it('Ausgleich liegt unter dem Strich', () => {
+  expect(calcLineLayout([47, 87, 85], 130, 8).below).toEqual([false, true]);
+});
 it('fünf Sprünge: Stationen mindestens minGap auseinander, alles im Strich', () => {
   const { x } = calcLineLayout([478, 480, 500, 600, 610, 612], 130, 8);
   const sorted = [...x].sort((p, q) => p - q);
   sorted.slice(1).forEach((v, i) => expect(v - sorted[i]).toBeGreaterThanOrEqual(8 - 1e-6));
-  expect(Math.min(...x)).toBeGreaterThanOrEqual(0); expect(Math.max(...x)).toBeLessThanOrEqual(130);
+  expect(Math.min(...x)).toBeGreaterThanOrEqual(0);
+  expect(Math.max(...x)).toBeLessThanOrEqual(130);
 });
-it('leerer Strich: Arbeitsblatt ohne Bögen, Lösungsblatt mit Bögen und Hinweis', () => { /* render mode 'print' → 0 .ab-calcline-arc; mode 'solution' → Bögen > 0 und Text „Auch andere Wege sind richtig.“ genau einmal */ });
-it('Bögen vorgegeben: Bögen mit Pfeilspitze im Arbeitsblatt, Stationen leer', () => { /* print: arcs = heads = Sprünge; s1 ohne Text */ });
-it('zeichnet in Rahmen ÷ Größe', () => { /* contentScale 2 → viewBox-Breite = width/2 */ });
+it('leerer Strich: Arbeitsblatt ohne Bögen, Lösungsblatt mit Bögen und Hinweis', () => {
+  /* render mode 'print' → 0 .ab-calcline-arc; mode 'solution' → Bögen > 0 und Text „Auch andere Wege sind richtig.“ genau einmal */
+});
+it('Bögen vorgegeben: Bögen mit Pfeilspitze im Arbeitsblatt, Stationen leer', () => {
+  /* print: arcs = heads = Sprünge; s1 ohne Text */
+});
+it('zeichnet in Rahmen ÷ Größe', () => {
+  /* contentScale 2 → viewBox-Breite = width/2 */
+});
 // fields.test.tsx
-it('Selbstkontrolle nimmt beim Rechenstrich nur die Ergebnisse', () => { /* linkedAnswers → nur r*.result-Werte */ });
+it('Selbstkontrolle nimmt beim Rechenstrich nur die Ergebnisse', () => {
+  /* linkedAnswers → nur r*.result-Werte */
+});
 ```
 
 Den genauen `mode`-Namen für Druck/Arbeitsblatt aus `RenderContext` übernehmen (wie die vorhandenen Tests in `fields.test.tsx`).
@@ -172,10 +217,12 @@ Den genauen `mode`-Namen für Druck/Arbeitsblatt aus `RenderContext` übernehmen
 ### Task 4: Web-App, Browsertest, Doku
 
 **Files:**
+
 - Modify: `apps/web/src/state/factories.ts` (`TASK_KINDS` nach Zahlenstrahl: `{ kind: 'calcLine', label: 'Rechenstrich' }`; `defaultTaskConfig`: `{ range: {min:0,max:100}, taskType:'fill', operations:['add'], strategy:'stepwise', arcs:'given', second:'tensUnits', crossing:{ tens:'with' } }`; `defaultTaskSize`: 170 × 66), `apps/web/src/components/choices/catalog.tsx` und `apps/web/src/palette/palette.tsx` (nach `'numberLine'`), `apps/web/src/components/properties/task.tsx` (`case 'calcLine'`), `CHANGELOG.md`, `docs/entscheidungen.md`
 - Test: `apps/web/src/state/factories.test.ts` (falls vorhanden, sonst palette.test deckt Katalog ab), `e2e/rechenstrich.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `allowedSeconds`, `allowedStrategies`, `normalizeCalcLineConfig` (Task 1, über `@abgen/generators` exportiert).
 
 - [ ] **Step 1: Failing E2E** `e2e/rechenstrich.spec.ts`:

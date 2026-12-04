@@ -44,10 +44,12 @@ Renderer- und Web-Teile.
 ### Task 1: Modell – Vorlagenform und Bild-als-Lösung-Mischung
 
 **Files:**
+
 - Create: `packages/model/src/wordProblem.ts`, `packages/model/src/wordProblem.test.ts`
 - Modify: `packages/model/src/index.ts` (export), `packages/model/src/items.ts` (`solutionImageItemSchema`)
 
 **Interfaces:**
+
 - Produces:
   - `WORD_PROBLEM_THEMES = ['sach', 'raetsel', 'zeit', 'geld'] as const`, `type WordProblemTheme`
   - `VALUE_FORMATS = ['number', 'euro', 'time', 'duration'] as const`, `type ValueFormat`
@@ -70,9 +72,11 @@ Renderer- und Web-Teile.
 ### Task 2: Ausdrücke und Formate
 
 **Files:**
+
 - Create: `packages/generators/src/wordProblems/expression.ts`, `packages/generators/src/wordProblems/format.ts`, `packages/generators/src/wordProblems/expression.test.ts`
 
 **Interfaces:**
+
 - Consumes: `ValueFormat` (Task 1).
 - Produces:
   - `class ExpressionError extends Error { position: number }`
@@ -103,10 +107,12 @@ Formatregeln (`formatOf`): number∘number → number; euro±euro → euro; euro
 ### Task 3: Erzeuger und Vorlagen
 
 **Files:**
+
 - Create: `packages/generators/src/wordProblems/templates.ts`, `packages/generators/src/wordProblems/generator.ts`, `packages/generators/src/wordProblems/generator.test.ts`
 - Modify: `packages/generators/src/tasks.ts` (registrieren, `AVAILABLE_KINDS` + `'wordProblem'`, export), `packages/generators/src/tasks.test.ts` (32 Arten, `hasGenerator('wordProblem')` true)
 
 **Interfaces:**
+
 - Consumes: Task 1, Task 2.
 - Produces:
   - `WORD_PROBLEM_TEMPLATES: readonly WordProblemTemplate[]` (≥ 40; ids stabil, z. B. `geld-buch`)
@@ -144,10 +150,12 @@ Vorlagen (Inhalt): je Thema ≥ 10, davon ≥ 10 zweischrittig gesamt; mindesten
 ### Task 4: Darstellung der Textaufgabe und Selbstkontrolle
 
 **Files:**
+
 - Create: `packages/render/src/fields/wordProblem.tsx`
 - Modify: `packages/render/src/fields/math.tsx` (`MATH_FIELDS.wordProblem`), `packages/render/src/styles.ts`, `packages/render/src/fields/solutions.tsx` (`linkedAnswers`, `distractorFor`), `packages/render/src/fields/fields.test.tsx`
 
 **Interfaces:**
+
 - Consumes: Zellen aus Task 3, `WORD_PROBLEM_DISPLAY_DEFAULTS` (Task 1).
 - Produces: `WordProblemField({ item, context }: FieldProps)`; CSS-Klassen `.ab-wordproblem`, `-text`, `-row` (mit `-label` „F:“/„R:“/„A:“), `-line` (Schreiblinie), `-drawing`, `-grid` (5-mm-Karo).
 
@@ -172,10 +180,12 @@ Selbstkontrolle: `linkedAnswers` nimmt bei `kind === 'wordProblem'` nur die Zell
 ### Task 5: Textaufgabe im Editor
 
 **Files:**
+
 - Create: `apps/web/src/components/properties/wordProblem.tsx`
 - Modify: `apps/web/src/state/factories.ts` (`TASK_KINDS` + `{ kind:'wordProblem', label:'Textaufgabe' }`, `defaultTaskConfig` → `{ range:{min:0,max:100}, taskType:'text', template:'random', themes:[...alle], steps:'any', decimals:0 }`, `defaultTaskSize` → `{ width:170, height:80 }`), `apps/web/src/palette/palette.tsx` (Thema „Rechnen“ + `'wordProblem'` am Ende), `apps/web/src/components/properties/task.tsx` (Abzweig auf `WordProblemFields`; „Lücken“/Zellmaße bei `wordProblem` ausblenden), Tests `palette.test.ts`, `e2e/bausteine.spec.ts` (neu)
 
 **Interfaces:**
+
 - Consumes: `WORD_PROBLEM_TEMPLATES`, `templateById`, `checkTemplate` (Task 3); Display-Typen (Task 1); `setTaskConfig`, `setTaskDisplay`, `regenerateTask`.
 - Produces: `WordProblemFields({ item }: { item: TaskItem })`.
 
@@ -196,9 +206,11 @@ Editor-Hinweis auf dem Blatt, wenn `resolved` leer und Warnungen vorhanden: best
 ### Task 6: Pfeilbild beidseitig
 
 **Files:**
+
 - Modify: `packages/render/src/fields/math.tsx` (`ChainField`), `packages/render/src/styles.ts`, `packages/render/src/fields/fields.test.tsx`, `e2e/bausteine.spec.ts`
 
 **Interfaces:**
+
 - Consumes: Zelle `direction` = `'both'` (vorhanden), `op<i>`.
 - Produces: `inverseOperator(op: string): string` (exportiert aus `math.tsx`): tauscht `+`↔`−`, `·`↔`:` am Anfang, Zahl bleibt.
 
@@ -211,10 +223,12 @@ Bei `direction = both` zeigt jeder Pfeil zwei Zeilen: oben „op →“, unten �
 ### Task 7: Bild als Lösung
 
 **Files:**
+
 - Modify: `packages/render/src/fields/solutions.tsx` (`SolutionImageContent`), `packages/render/src/styles.ts`, `apps/web/src/palette/palette.tsx` (`TOOLS` + `solutionImage`, Thema „Lösen & Prüfen“, `themeOf` → `'ueben'`), `apps/web/src/state/factories.ts` (Größe 80×40), `apps/web/src/state/actions.ts` (`addAssets`), `apps/web/src/components/properties/solutions.tsx` (`SolutionImageProperties`), `apps/web/src/components/PropertiesPanel.tsx`, Tests `fields.test.tsx`, `palette.test.ts`, `e2e/bausteine.spec.ts`
 - Command: `insert.solutionImage` nur falls `COMMAND_OF` es für Kacheln verlangt; dann in `VISIBLE_ELSEWHERE` als „Federmäppchen (Üben)“.
 
 **Interfaces:**
+
 - Consumes: `solutionImageItemSchema.reseed` (Task 1), `ImageUploadDialog` (`onUploaded(assets)`), `seedFor`.
 - Produces: `addAssets(assets: readonly Asset[]): void` (ein Rückgängig-Schritt, legt in `document.assets` ab); `SolutionImageProperties({ item }: { item: SolutionImageItem })`.
 
@@ -227,6 +241,7 @@ Darstellung: ohne falsche Bilder wie heute (Rahmen leer / Lösungsblatt Bild); `
 ### Task 8: Doku, Hilfe, Gesamtlauf
 
 **Files:**
+
 - Modify: `CHANGELOG.md` („### Bausteine“), `docs/entscheidungen.md` („E-Bausteine“ mit den Planer-Entscheidungen der Spec), Hilfe-Text (`HelpDialog`) für Textaufgabe-Platzhalter.
 
 - [ ] **Step 1:** Doku schreiben.

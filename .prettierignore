@@ -9,3 +9,6 @@ test-results/
 
 # Von der Schulplattform verwaltet (templates/release/app-release-workflow.yml)
 .github/workflows/release-image.yml
+
+# Erzeugt von scripts/wordlists/ (eine Zeile je Wort bliebe sonst nicht stabil)
+packages/text/src/wordlists/*.json

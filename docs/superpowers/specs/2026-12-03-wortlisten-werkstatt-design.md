@@ -62,17 +62,17 @@ keine Bilder, keine Übungen.
 
 Reine Funktion `filterWords(words, filter)` in `@abgen/text`, Groß/klein egal:
 
-| Filter | Bedeutung |
-|---|---|
-| enthält alle von | jede Angabe kommt vor („e, i“ oder „sch, ie“) |
-| enthält eines von | mindestens eine Angabe kommt vor |
-| enthält nicht | keine Angabe kommt vor |
+| Filter                    | Bedeutung                                                                                                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enthält alle von          | jede Angabe kommt vor („e, i“ oder „sch, ie“)                                                                                                             |
+| enthält eines von         | mindestens eine Angabe kommt vor                                                                                                                          |
+| enthält nicht             | keine Angabe kommt vor                                                                                                                                    |
 | nur aus diesen Buchstaben | jedes Zeichen des Wortes ist durch die Angaben abgedeckt; Angaben mit mehreren Buchstaben („sch“, „ei“) zählen als Einheit; Umlaute/ß nur, wenn angegeben |
-| beginnt mit / endet auf | Buchstabenfolge |
-| Silben | von–bis (Silben aus der Liste, sonst aus dem Silbenmodul) |
-| Länge | Buchstaben von–bis |
-| Nomen | nur Nomen / keine Nomen (Großschreibung) |
-| Kennzeichen | z. B. nur Merkwörter (NRW), Klassenstufe 1/2 |
+| beginnt mit / endet auf   | Buchstabenfolge                                                                                                                                           |
+| Silben                    | von–bis (Silben aus der Liste, sonst aus dem Silbenmodul)                                                                                                 |
+| Länge                     | Buchstaben von–bis                                                                                                                                        |
+| Nomen                     | nur Nomen / keine Nomen (Großschreibung)                                                                                                                  |
+| Kennzeichen               | z. B. nur Merkwörter (NRW), Klassenstufe 1/2                                                                                                              |
 
 Eingaben in einem Feld durch Komma oder Leerzeichen getrennt. Treffer alphabetisch, Anzahl
 sichtbar.

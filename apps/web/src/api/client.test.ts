@@ -41,3 +41,20 @@ describe('PDF abrufen, wenn der PDF-Dienst belegt ist', () => {
     expect(fetch.mock.calls.length).toBeGreaterThan(2);
   });
 });
+
+describe('Arbeitsblatt einlesen', () => {
+  it('gibt die genauen Probleme einer abgelehnten Datei weiter', async () => {
+    const problems = [{ path: 'pages[0].items[2].kind', message: 'Unbekannte Aufgabenart' }];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: 'Arbeitsblatt ist ungültig', problems }), {
+          status: 422,
+        }),
+      ),
+    );
+    const error = await api.importDocument(new File(['x'], 'blatt.ablatt')).catch((e) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error).toMatchObject({ status: 422, message: 'Arbeitsblatt ist ungültig', problems });
+  });
+});

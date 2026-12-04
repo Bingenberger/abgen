@@ -196,10 +196,12 @@ export const serverApi = {
       const problem = (await response.json().catch(() => ({}))) as {
         error?: string;
         message?: string;
+        problems?: { path: string; message: string }[];
       };
       throw new ApiError(
         response.status,
         problem.message ?? problem.error ?? 'Die Datei ließ sich nicht einlesen.',
+        problem.problems,
       );
     }
     return (await response.json()) as { id: string; title: string };

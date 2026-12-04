@@ -1,5 +1,6 @@
 import { backend } from '../backend/index.js';
 import { BackupBanner } from '../components/BackupBanner.js';
+import { ImportProblems } from '../components/ImportProblems.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   PlusIcon,
@@ -30,6 +31,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
   const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [problems, setProblems] = useState<{ path: string; message: string }[]>([]);
   const [showTemplates, setShowTemplates] = useState(false);
   const [school, setSchool] = useState<DocumentSummary[] | null>(null);
   const [showSchool, setShowSchool] = useState(false);
@@ -100,11 +102,13 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   /** Austauschdatei einlesen (Phase 4.4). */
   const importFile = async (file: File | undefined) => {
     if (!file) return;
+    setProblems([]);
     try {
       const imported = await api.importDocument(file);
       onCreated(imported.id);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Die Datei ließ sich nicht einlesen.');
+      setProblems(cause instanceof ApiError ? (cause.problems ?? []) : []);
     }
   };
 
@@ -203,9 +207,10 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
       ) : null}
 
       {error ? (
-        <p className="error" role="alert">
-          {error}
-        </p>
+        <div className="error" role="alert">
+          <p>{error}</p>
+          <ImportProblems problems={problems} />
+        </div>
       ) : null}
 
       {documents === null ? <p className="hint">Wird geladen …</p> : null}

@@ -28,7 +28,7 @@ const EXTRA_SHORTCUTS: { keys: string; description: string }[] = [
   { keys: 'Strg beim Skalieren', description: 'Symmetrisch um die Mitte skalieren' },
 ];
 
-/** Tastenkürzel-Übersicht (Phase 1.4, Akzeptanz: Hilfe-Dialog). */
+/** Hilfe: Erklärungen (Begriff über Text) und darunter die Tastenkürzel in Spalten. */
 export function HelpDialog({ open, onClose }: HelpDialogProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
 
@@ -43,9 +43,9 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
   const groups = [...new Set(commandsHere.map((command) => command.group))] as CommandGroup[];
 
   return (
-    <dialog className="help-dialog" ref={dialog} onClose={onClose} aria-label="Tastenkürzel">
+    <dialog className="help-dialog" ref={dialog} onClose={onClose} aria-label="Hilfe">
       <header>
-        <h2>Tastenkürzel</h2>
+        <h2>Hilfe</h2>
         <button type="button" onClick={onClose} aria-label="Schließen">
           ×
         </button>
@@ -54,9 +54,9 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
       {open ? (
         <div className="help-body">
           {backend.capabilities.localBackup ? <AboutHtmlEdition /> : null}
-          <section>
+          <section className="help-info">
             <h3>Wo finde ich was?</h3>
-            <dl>
+            <dl className="help-terms">
               <div>
                 <dt>Federmäppchen unten</dt>
                 <dd>
@@ -104,7 +104,10 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                   Gib sie einer KI zusammen mit deinem Auftrag (z. B. „Leseblatt zum Igel, Klasse 2,
                   mit Silben“). Die KI baut dann eine .ablatt, die du über „Arbeitsblatt einlesen“
                   öffnest. Die Anleitung erklärt alle Funktionen, damit die KI Silben, Lücken und
-                  Übungen von abgen nutzt statt sie nachzubauen. <GuideDownload />
+                  Übungen von abgen nutzt statt sie nachzubauen.
+                  <span className="help-action">
+                    <GuideDownload />
+                  </span>
                 </dd>
               </div>
               <div>
@@ -131,40 +134,43 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
               </div>
             </dl>
           </section>
-          {groups.map((group) => {
-            const commands = commandsHere.filter(
-              (command) => command.group === group && command.shortcut,
-            );
-            if (commands.length === 0) return null;
-            return (
-              <section key={group}>
-                <h3>{COMMAND_GROUP_LABEL[group]}</h3>
-                <dl>
-                  {commands.map((command) => (
-                    <div key={command.id}>
-                      <dt>{command.label}</dt>
-                      <dd>
-                        <kbd>{formatShortcut(command.shortcut!)}</kbd>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            );
-          })}
-          <section>
-            <h3>Maus, Stift und Touch</h3>
-            <dl>
-              {EXTRA_SHORTCUTS.map((entry) => (
-                <div key={entry.keys}>
-                  <dt>{entry.description}</dt>
-                  <dd>
-                    <kbd>{entry.keys}</kbd>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <h3 className="help-keys-title">Tastenkürzel</h3>
+          <div className="help-keys-grid">
+            {groups.map((group) => {
+              const commands = commandsHere.filter(
+                (command) => command.group === group && command.shortcut,
+              );
+              if (commands.length === 0) return null;
+              return (
+                <section key={group} className="help-keys">
+                  <h3>{COMMAND_GROUP_LABEL[group]}</h3>
+                  <dl>
+                    {commands.map((command) => (
+                      <div key={command.id}>
+                        <dt>{command.label}</dt>
+                        <dd>
+                          <kbd>{formatShortcut(command.shortcut!)}</kbd>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              );
+            })}
+            <section className="help-keys">
+              <h3>Maus, Stift und Touch</h3>
+              <dl>
+                {EXTRA_SHORTCUTS.map((entry) => (
+                  <div key={entry.keys}>
+                    <dt>{entry.description}</dt>
+                    <dd>
+                      <kbd>{entry.keys}</kbd>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
         </div>
       ) : null}
     </dialog>
@@ -174,9 +180,9 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
 /** HTML-Fassung: wo die Daten liegen, wie gedruckt wird, Lizenzen und Quellen. */
 function AboutHtmlEdition() {
   return (
-    <section aria-label="Über diese Fassung">
+    <section className="help-info" aria-label="Über diese Fassung">
       <h3>Über diese Fassung</h3>
-      <dl>
+      <dl className="help-terms">
         <div>
           <dt>Ohne Server</dt>
           <dd>

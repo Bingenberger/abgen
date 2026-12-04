@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exampleDocument } from '@abgen/model';
-import { printSheets, twoUpPairs } from './PrintView.js';
+import { attributions, printSheets, twoUpPairs } from './PrintView.js';
 import { printRequest, shareRequest } from '../App.js';
 
 const location = (search: string, pathname = '/') => ({ search, pathname }) as unknown as Location;
@@ -150,5 +150,32 @@ describe('Lerngruppen beim Drucken', () => {
     });
     expect(printRequest(location('?druck=d&niveau=standard'))).toMatchObject({ level: 'standard' });
     expect(printRequest(location('?druck=d'))).not.toHaveProperty('stars');
+  });
+});
+
+describe('Namensnennungen unter der letzten Seite', () => {
+  const image = (id: string, attributionText: string) => ({
+    id,
+    kind: 'image' as const,
+    mime: 'image/png',
+    hash: id.padEnd(64, '0'),
+    meta: { name: id, tags: [] },
+    license: { spdx: 'CC-BY-4.0', author: 'BildWort', attributionRequired: true, attributionText },
+  });
+
+  it('nennt gleiche Hinweise nur einmal, auch bei vielen Bildern derselben Quelle', () => {
+    const document_ = exampleDocument();
+    document_.styles.defaultFont = { family: 'grundschrift' };
+    document_.frames = {};
+    for (const page of document_.pages) delete page.frameId;
+    document_.assets = Object.fromEntries(
+      ['a1', 'b2', 'c3'].map((id) => [id, image(id, 'symbole.urff.app · CC BY 4.0')]),
+    );
+    document_.assets.d4 = image('d4', 'Foto von Anna, CC BY 4.0');
+    expect(attributions(document_)).toEqual([
+      'Grundschrift von Christian Urff, CC BY 3.0',
+      'symbole.urff.app · CC BY 4.0',
+      'Foto von Anna, CC BY 4.0',
+    ]);
   });
 });

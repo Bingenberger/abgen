@@ -77,7 +77,8 @@ export function attributions(document_: WorksheetDocument): string[] {
         `${asset.meta.name} von ${asset.license.author ?? 'unbekannt'} (${asset.license.spdx})`,
     );
 
-  return [...attributionTexts(fonts), ...assets];
+  // Viele Bilder derselben Quelle (z. B. BildWort) tragen denselben Hinweis: nur einmal nennen.
+  return [...new Set([...attributionTexts(fonts), ...assets])];
 }
 
 interface Sheet {
@@ -312,7 +313,7 @@ export function PrintSheets({
           {/* Bildnachweise einmal, unter der letzten Seite. */}
           {entry.last && copy === 0 && notes.length > 0 ? (
             <p className="ab-attribution" data-testid="impressum">
-              {notes.join(' · ')}
+              {notes.join('; ')}
             </p>
           ) : null}
         </>

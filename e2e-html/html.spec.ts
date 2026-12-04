@@ -175,7 +175,7 @@ test.describe('HTML-Fassung über file://', () => {
     page,
   }, testInfo) => {
     await openNewDocument(page);
-    const help = page.getByRole('dialog', { name: 'Tastenkürzel' });
+    const help = page.getByRole('dialog', { name: 'Hilfe' });
     await expect(async () => {
       await page.keyboard.press('F1');
       await expect(help).toBeVisible({ timeout: 1000 });

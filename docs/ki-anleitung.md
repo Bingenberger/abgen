@@ -146,12 +146,39 @@ trage es in `language.syllableOverrides` ein: `{ "Igelin": "I=ge=lin" }`.
 ```
 
 - `resolved` bleibt **leer**: abgen erzeugt die Aufgaben beim Einlesen aus `config` und `seed`.
-  Schreibe nie selbst Zahlen hinein.
+  Erfinde keine Zahlen. Ausnahme: Die Zahlen sind vorgegeben (siehe „Feste Aufgaben“).
 - Nimm die Standard-`config` aus Teil 2 und ändere nur, was der Auftrag sagt (meist `range`).
   Fehlt ein Schlüssel, lehnt abgen die Datei ab und nennt das betroffene Feld.
 - `width` und `height`: übliche Größe aus Teil 2; abgen füllt das Feld mit so vielen Aufgaben,
   wie hineinpassen.
 - Das Lösungsblatt zu allen Übungen druckt abgen von selbst.
+
+#### Feste Aufgaben (Vorlage nachbauen)
+
+Baust du ein vorhandenes Blatt nach (etwa ein PDF), sind die Zahlen vorgegeben. Dann – und nur
+dann – `"mode": "manual"` und die Zellen selbst in `resolved`. Für `operations` hat jede Zeile
+`rN.first`, `rN.operator`, `rN.second` und `rN.result` (N ab 0):
+
+```json
+"mode": "manual",
+"resolved": [
+  { "slot": "r0.first", "value": 3, "role": "given" },
+  { "slot": "r0.operator", "value": "+", "role": "given" },
+  { "slot": "r0.second", "value": 2, "role": "solution" },
+  { "slot": "r0.result", "value": 5, "role": "given" }
+],
+"display": { "placeholder": "line", "cellWidth": 11, "cellHeight": 13 }
+```
+
+- `role: "solution"` ist ein Feld zum Ausfüllen (auf dem Arbeitsblatt leer, auf dem
+  Lösungsblatt rot), `given` steht da. So entstehen „Was fehlt?“ (3 + □ = 5), Tauschaufgaben
+  (alle drei Zahlen `solution`) oder ein vorgerechnetes Beispiel (alles `given`).
+- `placeholder`: `line` (Schreiblinie), `box` (Kästchen) oder `none`. `cellHeight` ist
+  zugleich der Zeilenabstand: Kästchen 9 mm, Schreiblinien 12–14 mm. Vorgegebene Zahlen im
+  Kästchen bekommen an der Zelle `"style": { "border": "box" }`.
+- Das Feld zentriert die Zeilen. Für eine linksbündige Spalte `width` ≈ 4 × `cellWidth` + 2.
+- Andere Aufgabenarten nur mit `"mode": "generated"`. Formen, die keine Aufgabenart abdeckt
+  (etwa „5 = 4 + □“), baust du als Text plus `solutionText` mit `"frame": "box"`.
 
 ### Lineaturen und Text darauf
 
@@ -166,6 +193,22 @@ Leere Lineaturen zum Schreiben brauchen kein Textfeld.
   `frame`), auf dem Lösungsblatt mit Antwort.
 - Marke `solution` im Text: dieser Text erscheint nur auf dem Lösungsblatt.
 
+### Eigenheiten von Formen, Sprechblasen, Nummern und Tabellen
+
+- **Linien:** Die Form `line` läuft von links unten nach rechts oben durchs Feld; mit Höhe 0
+  ist sie unsichtbar. Eine waagerechte Linie (Namenszeile, Schreiblinie) ist ein flaches
+  `rect`: Höhe = Strichstärke (0,3–0,5 mm), `fill` in der Linienfarbe, `stroke` in derselben
+  Farbe mit `weight: 0.01`.
+- **Sprechblase** (`bubble`): Die Spitze sitzt immer unten. `tail` ist ihr Endpunkt relativ zur
+  linken oberen Feldecke, z. B. `{ "x": 7, "y": <height> }`; die Blase selbst ist 6 mm
+  niedriger als das Feld. `padding` 2–3 mm hält den Text vom Rand fern.
+- **Nummern** (`numbering`, `auto: true`) zählen durchs ganze Dokument. Soll jede Seite bei 1
+  beginnen, bekommt die erste Nummer der Seite `"start": 1`. Für Legenden („1 = Grundaufgabe“)
+  Text statt `numbering` nehmen – sonst zählen sie mit.
+- **Tabellen** zentrieren den Zellinhalt. Andere Ausrichtung am Absatz:
+  `{ "type": "paragraph", "attrs": { "align": "left" }, "content": [...] }`.
+- **Fett** wirkt nur bei Schriften mit Fettschnitt (Spalte „Fett“ in Teil 2).
+
 ### Differenzierung
 
 `"levels": ["basic"]` (★), `["standard"]` (★★), `["advanced"]` (★★★) an einem Feld: Es
@@ -177,7 +220,13 @@ Drucken entsteht je Lerngruppe ein Blatt. Varianten derselben Aufgabe für versc
 - Mehrere Seiten = mehrere Einträge in `pages`. Für ein Heft lieber mehrere übersichtliche
   Seiten als eine volle.
 - Seitenrahmen mit Kopfzeile „Name / Datum“: einmal unter `frames` anlegen (siehe Beispiel 1)
-  und auf jeder Seite mit `frameId` darauf verweisen.
+  und auf jeder Seite mit `frameId` darauf verweisen. Seiten ohne `frameId` (etwa ein
+  Deckblatt) haben keinen Rahmen.
+- Kopf- und Fußzeile bestehen aus Zeilen zu je 10 mm. Blöcke außer Name und Datum:
+  `{ "kind": "pageNumber", "format": "n" }` (Seitenzahl), `{ "kind": "text", "content": … }`
+  und `{ "kind": "selfAssessment", "style": "smileys" }` (auch `stars`, `traffic`). Ein
+  „So gut kann ich das“-Kasten am Heftende ist ein eigener Rahmen mit je einer Fußzeile aus
+  Text und Selbsteinschätzung.
 
 ## 5. Gestaltung für die Grundschule
 
@@ -368,7 +417,7 @@ Alle drei Beispiele sind vollständige `document.json` und werden von abgen ange
 }
 ```
 
-### Beispiel 2: Rechenblatt mit Übungen, Lerngruppen und Lösungsfeld
+### Beispiel 2: Rechenblatt mit Übungen, Lerngruppen, Lösungsfeld und festen Aufgaben
 
 ```json ablatt-beispiel
 {
@@ -525,6 +574,35 @@ Alle drei Beispiele sind vollständige `document.json` und werden von abgen ange
           "answer": "4",
           "frame": "underline",
           "equalWidthOnPage": false
+        },
+        {
+          "id": "was-fehlt",
+          "type": "task",
+          "x": 0,
+          "y": 160,
+          "width": 46,
+          "height": 26.5,
+          "rotation": 0,
+          "locked": false,
+          "kind": "operations",
+          "mode": "manual",
+          "config": {
+            "range": { "min": 0, "max": 10 },
+            "taskType": "result",
+            "operations": ["add"]
+          },
+          "generator": { "version": "operations@1.0.0", "reseed": 0 },
+          "resolved": [
+            { "slot": "r0.first", "value": 3, "role": "given" },
+            { "slot": "r0.operator", "value": "+", "role": "given" },
+            { "slot": "r0.second", "value": 2, "role": "solution" },
+            { "slot": "r0.result", "value": 5, "role": "given" },
+            { "slot": "r1.first", "value": 4, "role": "given" },
+            { "slot": "r1.operator", "value": "+", "role": "given" },
+            { "slot": "r1.second", "value": 1, "role": "solution" },
+            { "slot": "r1.result", "value": 5, "role": "given" }
+          ],
+          "display": { "placeholder": "line", "cellWidth": 11, "cellHeight": 13 }
         }
       ]
     }
@@ -689,7 +767,8 @@ suchen lassen (ARASAAC, BildWort).
 - Jede `frameId` und jede `assetId` gibt es wirklich.
 - Alle Felder liegen innerhalb des Inhaltsbereichs (A4 hoch: 180 × 267 mm).
 - Silben, Lücken, Rätsel und Übungen nutzen die eingebauten Funktionen (Abschnitt 3).
-- Übungen: `mode: "generated"`, `resolved: []`, `config` aus Teil 2.
+- Übungen: `mode: "generated"`, `resolved: []`, `config` aus Teil 2 – außer bei vorgegebenen
+  Zahlen aus einer Vorlage (`mode: "manual"` mit allen Zellen).
 - Nur Schrift-IDs aus Teil 2.
 
 Lehnt abgen die Datei ab, zeigt es die Probleme mit Feldpfad, z. B.
@@ -702,22 +781,24 @@ Dieser Teil entsteht aus dem Programmcode von abgen und passt immer zur aktuelle
 
 ### Schriften
 
-Nur diese IDs sind erlaubt (`font: { "family": "<ID>" }`).
+Nur diese IDs sind erlaubt (`font: { "family": "<ID>" }`). „Fett: nein“ heißt: Die Marke
+`bold` bleibt ohne Wirkung – für Hervorhebungen dann eine Schrift mit Fettschnitt (Marke
+`font`), Farbe oder Größe nehmen.
 
-| ID | Name | Art |
-| --- | --- | --- |
-| `playwrite-de-va` | Playwrite DE VA | Schreibschrift |
-| `playwrite-de-la` | Playwrite DE LA | Schreibschrift |
-| `playwrite-de-sas` | Playwrite DE SAS | Schreibschrift |
-| `playwrite-de-grund` | Playwrite DE Grund | Schreibschrift |
-| `playwrite-at` | Playwrite AT | Schreibschrift |
-| `grundschrift` | Grundschrift | Druckschrift |
-| `gruschudru-basic` | Gruschudru Basic | Druckschrift |
-| `fibel-nord` | Fibel Nord | Druckschrift |
-| `andika` | Andika | Leselernschrift |
-| `atkinson` | Atkinson Hyperlegible | barrierefrei |
-| `abeezee` | ABeeZee | Druckschrift |
-| `opendyslexic` | OpenDyslexic | barrierefrei |
+| ID | Name | Art | Fett |
+| --- | --- | --- | --- |
+| `playwrite-de-va` | Playwrite DE VA | Schreibschrift | ja |
+| `playwrite-de-la` | Playwrite DE LA | Schreibschrift | ja |
+| `playwrite-de-sas` | Playwrite DE SAS | Schreibschrift | ja |
+| `playwrite-de-grund` | Playwrite DE Grund | Schreibschrift | ja |
+| `playwrite-at` | Playwrite AT | Schreibschrift | ja |
+| `grundschrift` | Grundschrift | Druckschrift | nein |
+| `gruschudru-basic` | Gruschudru Basic | Druckschrift | nein |
+| `fibel-nord` | Fibel Nord | Druckschrift | nein |
+| `andika` | Andika | Leselernschrift | ja |
+| `atkinson` | Atkinson Hyperlegible | barrierefrei | ja |
+| `abeezee` | ABeeZee | Druckschrift | nein |
+| `opendyslexic` | OpenDyslexic | barrierefrei | ja |
 
 ### Lineaturen (`linedText`, Feld `grade`)
 

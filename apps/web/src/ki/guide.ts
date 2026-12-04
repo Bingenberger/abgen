@@ -36,11 +36,23 @@ const LINES: Record<string, string> = {
 
 const code = (value: string) => `\`${value}\``;
 
+/** Echter Fettschnitt (eigene Datei oder variable Schrift); sonst bleibt „bold“ ohne Wirkung. */
+function hasBold(entry: (typeof FONTS)[FontId]): boolean {
+  return entry.files.some(
+    (file) =>
+      file.weight === 700 ||
+      file.style === 'bold' ||
+      file.style === 'boldItalic' ||
+      file.style === 'variable',
+  );
+}
+
 function fonts(): string {
   const rows = (Object.entries(FONTS) as [FontId, (typeof FONTS)[FontId]][]).map(
-    ([id, entry]) => `| ${code(id)} | ${entry.name} | ${PURPOSE[entry.purpose]} |`,
+    ([id, entry]) =>
+      `| ${code(id)} | ${entry.name} | ${PURPOSE[entry.purpose]} | ${hasBold(entry) ? 'ja' : 'nein'} |`,
   );
-  return ['| ID | Name | Art |', '| --- | --- | --- |', ...rows].join('\n');
+  return ['| ID | Name | Art | Fett |', '| --- | --- | --- | --- |', ...rows].join('\n');
 }
 
 function tasks(): string {
@@ -112,7 +124,9 @@ Dieser Teil entsteht aus dem Programmcode von abgen und passt immer zur aktuelle
 
 ### Schriften
 
-Nur diese IDs sind erlaubt (\`font: { "family": "<ID>" }\`).
+Nur diese IDs sind erlaubt (\`font: { "family": "<ID>" }\`). „Fett: nein“ heißt: Die Marke
+\`bold\` bleibt ohne Wirkung – für Hervorhebungen dann eine Schrift mit Fettschnitt (Marke
+\`font\`), Farbe oder Größe nehmen.
 
 ${fonts()}
 

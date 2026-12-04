@@ -37,6 +37,11 @@ describe('Anleitung für KI-Assistenten', () => {
     for (const font of FONT_IDS) expect(reference).toContain(`\`${font}\``);
   });
 
+  it('sagt je Schrift, ob es sie fett gibt', () => {
+    expect(guide).toContain('| `grundschrift` | Grundschrift | Druckschrift | nein |');
+    expect(guide).toContain('| `andika` | Andika | Leselernschrift | ja |');
+  });
+
   it('enthält das vollständige JSON-Schema von document.json', () => {
     const block = /```json\n(\{"\$schema".*\})\n```/.exec(guide);
     expect(block).not.toBeNull();

@@ -1,23 +1,24 @@
 import { availableFonts, FONTS, type FontId } from '@abgen/model';
+import { backend } from '../backend/index.js';
 
-/** Basis-URL, unter der die Schriftdateien liegen (siehe vite.config.ts). */
-export const FONT_BASE_URL = '/fonts';
+/** Adresse einer Schriftdatei (Server: `/fonts/…`, HTML-Fassung: eingebettet). */
+export type FontUrl = (fontId: FontId, file: string) => string;
 
 /**
  * Erzeugt die `@font-face`-Regeln für alle Schriften, deren Dateien vorliegen.
  * Variable Schriften erhalten die Gewichtsspanne 100–900.
  */
-export function fontFaceCss(base: string = FONT_BASE_URL): string {
+export function fontFaceCss(url: FontUrl = backend.fontUrl): string {
   const rules: string[] = [];
   for (const { id, entry } of availableFonts()) {
     for (const file of entry.files) {
       if (file.style === 'guides') continue; // eigene Familie, s. guidesFamily()
-      const url = `${base}/${id}/${encodeURIComponent(file.woff2)}`;
+      const src = url(id, file.woff2);
       rules.push(
         [
           '@font-face {',
           `  font-family: '${entry.cssFamily}';`,
-          `  src: url('${url}') format('woff2');`,
+          `  src: url('${src}') format('woff2');`,
           `  font-weight: ${file.style === 'variable' ? '100 900' : (file.weight ?? 400)};`,
           `  font-style: ${file.italic ? 'italic' : 'normal'};`,
           '  font-display: block;',
@@ -31,7 +32,7 @@ export function fontFaceCss(base: string = FONT_BASE_URL): string {
         [
           '@font-face {',
           `  font-family: '${guidesFamily(id)}';`,
-          `  src: url('${base}/${id}/${encodeURIComponent(guides.woff2)}') format('woff2');`,
+          `  src: url('${url(id, guides.woff2)}') format('woff2');`,
           '  font-weight: 400;',
           '  font-style: normal;',
           '  font-display: block;',

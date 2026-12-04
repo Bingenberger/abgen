@@ -67,8 +67,18 @@ function staticAssets(): Plugin {
   };
 }
 
-export default defineConfig({
+/**
+ * `#backend`: Server-Fassung (`src/backend/server.ts`) oder – mit `--mode html` – die
+ * HTML-Fassung ohne Server (`src/backend/browser/index.ts`).
+ */
+export function backendAlias(mode: string): Record<string, string> {
+  const file = mode === 'html' ? './src/backend/browser/index.ts' : './src/backend/server.ts';
+  return { '#backend': fileURLToPath(new URL(file, import.meta.url)) };
+}
+
+export default defineConfig(({ mode }) => ({
   plugins: [react(), staticAssets()],
+  resolve: { alias: backendAlias(mode) },
   server: {
     port: 5173,
     proxy: {
@@ -88,4 +98,4 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true,
   },
-});
+}));

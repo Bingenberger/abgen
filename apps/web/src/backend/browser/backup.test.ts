@@ -86,12 +86,13 @@ describe('Sicherung aller Blätter', () => {
     const setup = freshApi();
     expect(await setup.backup.due(new Date())).toBe(false);
     await setup.api.createDocument(createDocument({ title: 'Neu' }));
-    expect(await setup.backup.due(new Date())).toBe(true);
+    // Noch nie gesichert: gleich erinnern, aber nicht von „alter Sicherung“ sprechen.
+    expect(await setup.backup.due(new Date())).toBe('never');
     const now = new Date('2026-12-04T10:00:00Z');
     await setup.backup.write(now);
     expect(await setup.backup.due(new Date(now.getTime() + 15 * DAY))).toBe(false);
     await setup.api.createDocument(createDocument({ title: 'Noch eins' }));
     expect(await setup.backup.due(new Date(now.getTime() + 13 * DAY))).toBe(false);
-    expect(await setup.backup.due(new Date(now.getTime() + 15 * DAY))).toBe(true);
+    expect(await setup.backup.due(new Date(now.getTime() + 15 * DAY))).toBe('stale');
   });
 });

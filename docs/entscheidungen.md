@@ -731,3 +731,32 @@ Lehrkraft abgewählt („der Reihe nach abarbeiten“); die Festlegungen sind Vo
   gewählte Farben, fehlende kommen aus der Grundpalette.
 - `.ablatt` bleibt das Speicherformat (ZIP mit `document.json`, `manifest.json`, Bildern) und
   enthält das ganze Dokument. Export speichert vorher; im ☰ Menü als eigener Befehl.
+
+### HTML-Fassung (Dezember 2026)
+
+- **Weg A:** ein zweiter Build aus demselben Code statt einer abgespeckten Kopie. Die
+  Oberfläche spricht nur noch über ein `backend`-Objekt mit dem Speicher; der Import-Alias
+  `#backend` zeigt im normalen Build auf `src/backend/server.ts` (fetch an `/api`) und mit
+  `vite --mode html` auf `src/backend/browser/` (IndexedDB). `capabilities` sagen der
+  Oberfläche, was es gibt; Befehle können eine Fähigkeit verlangen (`Command.requires`).
+- Gemeinsame Logik ist aus dem Server in Pakete gewandert, damit beide Fassungen dieselbe
+  nutzen: `@abgen/images` (Bildsuche, Lizenzen, Bildprüfung), `exchange.ts` in `@abgen/model`
+  (`.ablatt`), `documentFromTemplate` in `@abgen/generators`, Wortlisten- und Text-Aufbereitung
+  in `@abgen/text`.
+- Daten im Browser: IndexedDB mit `documents`, `assets` (Bilder als Bytes, nach SHA-256),
+  `templates`, `settings`. Volle Platte → 507 „Speicher voll“. `navigator.storage.persist()`
+  wird beim ersten Speichern erbeten.
+- Sicherungsformat: ZIP mit `abgen-sicherung.json` (Kennung, Version), `blaetter/<id>.ablatt`,
+  `vorlagen/<id>.ablatt` und `einstellungen.json` (Wörterbuch, Favoriten, Standardvorlage).
+  Jede Datei darin ist eine normale `.ablatt` und lässt sich auch einzeln einlesen. Einlesen
+  fügt hinzu; Vorhandenes gewinnt.
+- Druck im Browser statt PDF-Dienst: `printInPage` rendert dieselbe `PrintSheets`-Ansicht wie
+  der Server in `#print-root`, blendet für `@media print` alles andere aus und setzt `@page`
+  aufs Blattformat. Maßstab und Ränder hängen an den Druckeinstellungen; deshalb der Hinweis
+  vor dem ersten Druck.
+- Bildersuche direkt aus dem Browser (alle vier Adressen senden CORS-Kopfzeilen); Vorschau nur
+  von vertrauenswürdigen Adressen. Hinweise (Bildersuche, Druck) merkt sich `localStorage`.
+- Adressen ohne Pfade (`?tafel=`, `?druck=`), damit sie unter `file://` und im Unterordner von
+  GitHub Pages stimmen.
+- Prüfung: `pnpm test:e2e:html` öffnet die gebaute Datei über `file://` (Chromium, WebKit);
+  jede Anfrage außer an die Datei und die Bildsammlungen lässt den Test scheitern.

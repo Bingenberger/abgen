@@ -47,6 +47,37 @@ docker pull ghcr.io/bingenberger/abgen-pdf:0.1.0 && docker tag ghcr.io/bingenber
 
 <!-- /schulplattform:installation -->
 
+## Ohne Server nutzen (HTML-Fassung)
+
+abgen gibt es auch als **eine einzige HTML-Datei**, für Kolleg:innen und Schulen ohne eigenen
+Server. Sie läuft ganz im Browser, ohne Anmeldung:
+
+- **Im Netz:** <https://bingenberger.github.io/abgen/> öffnen – fertig.
+- **Als Datei:** dort `abgen.html` herunterladen (rund 10 MB) und per Doppelklick öffnen, auch
+  vom USB-Stick. Für die Bildersuche braucht es Internet, sonst nicht.
+
+Was anders ist als mit Server:
+
+- Blätter, Vorlagen und Bilder liegen **nur in diesem Browser auf diesem Gerät**. Die Übersicht
+  bietet **„Alle Blätter sichern“** (eine ZIP-Datei mit je einer `.ablatt` pro Blatt) und
+  **„Sicherung einlesen“** – damit kommen die Blätter auch auf ein anderes Gerät. Einlesen fügt
+  hinzu und überschreibt nichts. Nach 14 Tagen mit Änderungen ohne Sicherung erinnert die
+  Übersicht daran.
+- **Drucken** geht über den Druckdialog des Browsers: Ränder „Keine“, Skalierung „100 %“,
+  Hintergrundgrafiken an. Ein PDF entsteht über „Als PDF speichern“.
+- Die **Bildersuche** (ARASAAC, BildWort) fragt die Sammlungen direkt aus dem Browser; vor der
+  ersten Suche erscheint ein Datenschutzhinweis.
+- Teilen per Link, gemeinsames Bearbeiten, Schulbibliothek, Schulgalerie, Handy-Upload,
+  gespeicherte Fassungen und Konten gibt es nur mit Server.
+
+**Veröffentlichen (einmalig, für die Betreuung des Repositorys):** In GitHub unter
+_Settings → Pages → Source_ „GitHub Actions“ wählen. Danach baut der Workflow
+`.github/workflows/pages.yml` bei jedem Push auf `main` die Datei, prüft sie mit
+`pnpm test:e2e:html` und veröffentlicht sie.
+
+Selbst bauen: `pnpm build:html` legt `apps/web/dist-html/index.html` und dieselbe Datei als
+`abgen.html` ab.
+
 ## Voraussetzungen
 
 - Node.js ≥ 22 (entwickelt mit 26)

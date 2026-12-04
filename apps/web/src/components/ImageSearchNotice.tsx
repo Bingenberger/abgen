@@ -31,7 +31,7 @@ export function ImageSearchNotice({ onAccept }: { onAccept(): void }) {
           </a>
         </li>
         <li>
-          <strong>BildWort</strong> (symbole.urff.app, Christian Urff) –{' '}
+          <strong>BildWort</strong> (symbole.urff.app) –{' '}
           <a href="https://symbole.urff.app/hilfe#datenschutz" target="_blank" rel="noreferrer">
             Datenschutz
           </a>

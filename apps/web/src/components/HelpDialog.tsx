@@ -197,7 +197,7 @@ function AboutHtmlEdition() {
           <dd>
             Schriften unter der SIL Open Font License, die Grundschrift von Christian Urff unter CC
             BY 3.0 – Lizenzdateien unter „Schriften“. Wortlisten: amtliche Grundwortschätze der
-            Länder, Quelle je Liste in der Werkstatt. Texte: eigens für abgen geschrieben (CC0).
+            Länder, Quelle je Liste in der Werkstatt. Texte: eigens für abgen geschrieben.
             Quelltext:{' '}
             <a href="https://github.com/Bingenberger/abgen" target="_blank" rel="noreferrer">
               github.com/Bingenberger/abgen

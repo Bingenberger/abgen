@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
-import type { BackupAccess } from '../backend/types.js';
+import type { BackupAccess, BackupDue } from '../backend/types.js';
 import { BackupBanner } from './BackupBanner.js';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -24,7 +24,7 @@ async function show(backup: BackupAccess, onRestored = vi.fn()) {
   return container;
 }
 
-const access = (due: boolean): BackupAccess => ({
+const access = (due: BackupDue): BackupAccess => ({
   write: vi.fn(async () => ({ blob: new Blob(['x']), fileName: 'abgen-sicherung-2026-12-04.zip' })),
   read: vi.fn(async () => ({ documents: 2, templates: 1, skipped: 0 })),
   due: vi.fn(async () => due),
@@ -44,12 +44,18 @@ it('sagt, wo die Blätter liegen, und bietet Sichern und Einlesen an', async () 
 });
 
 it('erinnert, wenn die letzte Sicherung zu alt ist', async () => {
-  const view = await show(access(true));
+  const view = await show(access('stale'));
   expect(view.textContent).toContain('Letzte Sicherung vor über 14 Tagen.');
 });
 
+it('sagt ohne bisherige Sicherung nichts von einer alten Sicherung', async () => {
+  const view = await show(access('never'));
+  expect(view.textContent).toContain('Noch nicht gesichert.');
+  expect(view.textContent).not.toContain('Letzte Sicherung');
+});
+
 it('sichert auf Knopfdruck', async () => {
-  const backup = access(true);
+  const backup = access('stale');
   URL.createObjectURL = vi.fn(() => 'blob:x');
   URL.revokeObjectURL = vi.fn();
   const view = await show(backup);

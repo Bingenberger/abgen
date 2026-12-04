@@ -5,7 +5,7 @@
 import { importedDocument, newId } from '@abgen/model';
 import { strToU8, unzipSync, zipSync } from 'fflate';
 import type { UserDictionary } from '../../api/types.js';
-import type { BackupAccess } from '../types.js';
+import type { BackupAccess, BackupDue } from '../types.js';
 import type { AssetStore } from './assets.js';
 import { readSetting, result, transact, writeSetting, type OpenDatabase } from './db.js';
 import { EMPTY_DICTIONARY, type dictionaryStore } from './dictionary.js';
@@ -167,14 +167,14 @@ export function backupAccess(deps: {
     },
 
     due: (now = new Date()) =>
-      transact(open, ['settings'], 'readonly', async (transaction) => {
+      transact(open, ['settings'], 'readonly', async (transaction): Promise<BackupDue> => {
         const changed = await readSetting<boolean>(transaction, 'changedSinceBackup', false);
         if (!changed) return false;
         const last = await readSetting<string | null>(transaction, 'lastBackupAt', null);
-        if (!last) return true;
-        return (
-          now.getTime() - new Date(last).getTime() > BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000
-        );
+        if (!last) return 'never';
+        return now.getTime() - new Date(last).getTime() > BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000
+          ? 'stale'
+          : false;
       }),
   };
 }

@@ -1,7 +1,7 @@
 import { DownloadSimpleIcon, HardDrivesIcon, UploadSimpleIcon } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { saveBlob } from '../api/client.js';
-import type { BackupAccess } from '../backend/types.js';
+import type { BackupAccess, BackupDue } from '../backend/types.js';
 
 export interface BackupBannerProps {
   backup: BackupAccess;
@@ -16,7 +16,7 @@ const plural = (count: number, one: string, many: string) => `${count} ${count =
  * Sichern und Einlesen an und erinnert, wenn die letzte Sicherung zu alt ist.
  */
 export function BackupBanner({ backup, onRestored }: BackupBannerProps) {
-  const [due, setDue] = useState(false);
+  const [due, setDue] = useState<BackupDue>(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -75,7 +75,8 @@ export function BackupBanner({ backup, onRestored }: BackupBannerProps) {
       <HardDrivesIcon size={22} aria-hidden="true" />
       <p>
         Deine Blätter liegen nur in diesem Browser. Sichere sie regelmäßig.
-        {due ? <strong> Letzte Sicherung vor über 14 Tagen.</strong> : null}
+        {due === 'stale' ? <strong> Letzte Sicherung vor über 14 Tagen.</strong> : null}
+        {due === 'never' ? <strong> Noch nicht gesichert.</strong> : null}
       </p>
       <button type="button" disabled={busy} onClick={() => void write()}>
         <DownloadSimpleIcon size={18} aria-hidden="true" />

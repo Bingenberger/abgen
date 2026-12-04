@@ -62,10 +62,13 @@ export interface TextFacets {
 }
 
 /** Sicherung aller Blätter (nur HTML-Fassung). */
+/** Erinnerung ans Sichern: noch nie gesichert, Sicherung zu alt oder nicht nötig. */
+export type BackupDue = 'never' | 'stale' | false;
+
 export interface BackupAccess {
   write(now?: Date): Promise<{ blob: Blob; fileName: string }>;
   read(file: File): Promise<{ documents: number; templates: number; skipped: number }>;
-  due(now?: Date): Promise<boolean>;
+  due(now?: Date): Promise<BackupDue>;
 }
 
 /** Alle Zugriffe der Web-App nach außen – Server oder Browser. */

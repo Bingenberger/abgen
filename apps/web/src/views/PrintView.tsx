@@ -198,41 +198,9 @@ export function PrintView({
     };
   }, []);
 
-  // „Zwei auf A4“ nur für A5-Blätter; Beschnittzugabe gilt dann nicht.
-  const pairing = twoUp && document_ && isA5(document_.setup) ? twoUp : null;
-
-  // Seitengröße und Beschnittzugabe hängen am Dokument.
-  useEffect(() => {
-    if (!document_) return;
-    const style = window.document.createElement('style');
-    style.dataset.abgen = 'page';
-    style.textContent = pairing ? twoUpPageCss(document_.setup) : pageCss(document_.setup, bleed);
-    window.document.head.append(style);
-    return () => style.remove();
-  }, [document_, bleed, pairing]);
-
   useEffect(() => {
     if (document_) window.document.title = document_.meta.title;
   }, [document_]);
-
-  const notes = useMemo(() => (document_ ? attributions(document_) : []), [document_]);
-  const sheets = useMemo(
-    () =>
-      document_
-        ? printSheets(document_, {
-            mode,
-            variants,
-            ...(variantIndex === undefined ? {} : { variantIndex }),
-            jobSeed,
-            ...(level === 'all'
-              ? { levels: levelsUsed(document_) }
-              : level
-                ? { levels: [level] }
-                : {}),
-          })
-        : [],
-    [document_, mode, variants, variantIndex, jobSeed, level],
-  );
 
   if (error) {
     return (
@@ -242,6 +210,65 @@ export function PrintView({
     );
   }
   if (!document_) return <p className="hint">Wird geladen …</p>;
+
+  return (
+    <PrintSheets
+      document={document_}
+      mode={mode}
+      variants={variants}
+      {...(variantIndex === undefined ? {} : { variantIndex })}
+      jobSeed={jobSeed}
+      bleed={bleed}
+      {...(level ? { level } : {})}
+      stars={stars}
+      {...(twoUp ? { twoUp } : {})}
+    />
+  );
+}
+
+export type PrintSheetsProps = Omit<PrintViewProps, 'documentId' | 'token'> & {
+  document: WorksheetDocument;
+};
+
+/**
+ * Die Blätter eines Druckauftrags mit Seitenformat: Druckansicht des Servers und Drucken
+ * im Browser (HTML-Fassung) zeigen dasselbe.
+ */
+export function PrintSheets({
+  document: document_,
+  mode = 'worksheet',
+  variants = 1,
+  variantIndex,
+  jobSeed = 0,
+  bleed = false,
+  level,
+  stars = true,
+  twoUp,
+}: PrintSheetsProps) {
+  // „Zwei auf A4“ nur für A5-Blätter; Beschnittzugabe gilt dann nicht.
+  const pairing = twoUp && isA5(document_.setup) ? twoUp : null;
+
+  // Seitengröße und Beschnittzugabe hängen am Dokument.
+  useEffect(() => {
+    const style = window.document.createElement('style');
+    style.dataset.abgen = 'page';
+    style.textContent = pairing ? twoUpPageCss(document_.setup) : pageCss(document_.setup, bleed);
+    window.document.head.append(style);
+    return () => style.remove();
+  }, [document_, bleed, pairing]);
+
+  const notes = useMemo(() => attributions(document_), [document_]);
+  const sheets = useMemo(
+    () =>
+      printSheets(document_, {
+        mode,
+        variants,
+        ...(variantIndex === undefined ? {} : { variantIndex }),
+        jobSeed,
+        ...(level === 'all' ? { levels: levelsUsed(document_) } : level ? { levels: [level] } : {}),
+      }),
+    [document_, mode, variants, variantIndex, jobSeed, level],
+  );
 
   const lastSheet = sheets.length - 1;
   const withBleed = bleed && !pairing;

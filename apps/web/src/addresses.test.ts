@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardUrl } from './addresses.js';
+import { boardUrl, pageUrl } from './addresses.js';
 
 describe('Adresse des Tafelbilds', () => {
   it('bleibt bei der lokal geöffneten Datei', () => {
@@ -14,6 +14,14 @@ describe('Adresse des Tafelbilds', () => {
     );
     expect(boardUrl('a b', 'https://abgen.schule.example/')).toBe(
       'https://abgen.schule.example/?tafel=a%20b',
+    );
+  });
+});
+
+describe('Adresse einer Ansicht', () => {
+  it('ersetzt nur die Parameter der lokal geöffneten Datei', () => {
+    expect(pageUrl('druck=abc&mode=both', 'file:///home/l/abgen.html?tafel=x#oben')).toBe(
+      'file:///home/l/abgen.html?druck=abc&mode=both',
     );
   });
 });

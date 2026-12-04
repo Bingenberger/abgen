@@ -54,6 +54,8 @@ export interface CommandContext {
   openPrint?: () => void;
   openTemplate?: () => void;
   openShare?: () => void;
+  /** Blatt als .ablatt herunterladen (vorher speichern). */
+  exportFile?: () => void;
   /** Tafelbild des gespeicherten Blatts in einem neuen Fenster. */
   openBoard?: () => void;
   /** Phase 5.1: Dialog „Silbentrennung korrigieren“. */
@@ -171,6 +173,13 @@ export const COMMANDS: Command[] = [
     group: 'datei',
     enabled: (context) => !!context.openShare,
     run: (context) => context.openShare?.(),
+  },
+  {
+    id: 'file.export',
+    label: 'Als Datei herunterladen (.ablatt)',
+    group: 'datei',
+    enabled: (context) => !!context.exportFile,
+    run: (context) => context.exportFile?.(),
   },
   {
     id: 'file.board',

@@ -3,9 +3,10 @@ import { COMMANDS, commandById } from './commands.js';
 import { MAIN_MENU, VISIBLE_ELSEWHERE } from './menu.js';
 
 describe('☰-Menü', () => {
-  it('das ☰-Menü enthält nur seine zehn Befehle', () => {
+  it('das ☰-Menü enthält nur seine elf Befehle', () => {
     expect(MAIN_MENU.flat()).toEqual([
       'file.save',
+      'file.export',
       'file.revisions',
       'file.template',
       'file.print',

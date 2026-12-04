@@ -3,7 +3,7 @@
  * haben. Alle Befehle bleiben außerdem über Tastenkürzel erreichbar.
  */
 export const MAIN_MENU: readonly (readonly string[])[] = [
-  ['file.save', 'file.revisions', 'file.template'],
+  ['file.save', 'file.export', 'file.revisions', 'file.template'],
   ['file.print', 'file.board'],
   ['edit.cut', 'edit.copy', 'edit.paste', 'edit.selectAll'],
   ['help.shortcuts'],

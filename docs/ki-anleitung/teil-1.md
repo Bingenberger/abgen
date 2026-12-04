@@ -148,7 +148,7 @@ trage es in `language.syllableOverrides` ein: `{ "Igelin": "I=ge=lin" }`.
 - `resolved` bleibt **leer**: abgen erzeugt die Aufgaben beim Einlesen aus `config` und `seed`.
   Schreibe nie selbst Zahlen hinein.
 - Nimm die Standard-`config` aus Teil 2 und ändere nur, was der Auftrag sagt (meist `range`).
-  Fehlt ein Schlüssel, lehnt abgen die Datei mit einer genauen Meldung ab.
+  Fehlt ein Schlüssel, lehnt abgen die Datei ab und nennt das betroffene Feld.
 - `width` und `height`: übliche Größe aus Teil 2; abgen füllt das Feld mit so vielen Aufgaben,
   wie hineinpassen.
 - Das Lösungsblatt zu allen Übungen druckt abgen von selbst.

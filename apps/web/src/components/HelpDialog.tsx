@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { backend } from '../backend/index.js';
 import { availableCommands, COMMAND_GROUP_LABEL, type CommandGroup } from '../commands/commands.js';
 import { formatShortcut } from '../commands/shortcuts.js';
+import { GuideDownload } from '../ki/GuideDownload.js';
 
 export interface HelpDialogProps {
   open: boolean;
@@ -95,6 +96,15 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                   ☰ Menü → „Als Datei herunterladen (.ablatt)“ oder Teilen → Datei: Die Datei
                   enthält das ganze Blatt mit allen Seiten und Bildern. In der Übersicht öffnet
                   „Arbeitsblatt einlesen“ sie wieder – auch an einer anderen Schule.
+                </dd>
+              </div>
+              <div>
+                <dt>Anleitung für KI-Assistenten</dt>
+                <dd>
+                  Gib sie einer KI zusammen mit deinem Auftrag (z. B. „Leseblatt zum Igel, Klasse 2,
+                  mit Silben“). Die KI baut dann eine .ablatt, die du über „Arbeitsblatt einlesen“
+                  öffnest. Die Anleitung erklärt alle Funktionen, damit die KI Silben, Lücken und
+                  Übungen von abgen nutzt statt sie nachzubauen. <GuideDownload />
                 </dd>
               </div>
               <div>

@@ -78,6 +78,23 @@ _Settings → Pages → Source_ „GitHub Actions“ wählen. Danach baut der Wo
 Selbst bauen: `pnpm build:html` legt `apps/web/dist-html/index.html` und dieselbe Datei als
 `abgen.html` ab.
 
+## Mit einer KI Arbeitsblätter bauen lassen
+
+[`docs/ki-anleitung.md`](docs/ki-anleitung.md) ist eine Anleitung für generative KI-Assistenten:
+Gib sie der KI zusammen mit deinem Auftrag (z. B. „Leseblatt zum Igel, Klasse 2, mit Silben
+und Rechenaufgaben“). Die KI baut daraus eine `.ablatt`, die du in der Übersicht über
+„Arbeitsblatt einlesen“ öffnest. Die Anleitung erklärt alle Funktionen, damit die KI Silben,
+Lückentexte, Lineaturen und Übungen von abgen nutzt, statt sie nachzubauen; Übungen liefert sie
+nur mit Vorgaben, die Zahlen erzeugt abgen beim Einlesen. Lehnt abgen eine Datei ab, zeigt die
+Übersicht die Probleme mit Feldpfad – zum Zurückgeben an die KI.
+
+In abgen selbst: Hilfe (F1) → „Anleitung für KI-Assistenten“ → „Anleitung herunterladen“.
+
+Der zweite Teil der Anleitung (Schriften, Aufgabenarten mit Standard-Vorgaben, JSON-Schema)
+entsteht aus dem Code. Nach Änderungen am Modell: `pnpm ki-anleitung`; ein Test meldet, wenn
+die Datei nicht mehr passt. Den von Hand geschriebenen Teil und die Beispiele pflegt man in
+`docs/ki-anleitung/teil-1.md`.
+
 ## Voraussetzungen
 
 - Node.js ≥ 22 (entwickelt mit 26)

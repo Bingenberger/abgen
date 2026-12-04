@@ -13,6 +13,8 @@ export interface Capabilities {
   schoolGallery: boolean;
   pdfService: boolean;
   localBackup: boolean;
+  /** Der Browser fragt die Bildsammlungen selbst (HTML-Fassung, mit Datenschutzhinweis). */
+  directImageSearch: boolean;
 }
 
 /** Die Aufrufe der abgen-API, wie die Server-Fassung sie anbietet. */

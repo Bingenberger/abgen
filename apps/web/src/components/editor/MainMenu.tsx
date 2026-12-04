@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ListIcon } from '@phosphor-icons/react';
 import { commandById, readCommandContext, type CommandContext } from '../../commands/commands.js';
-import { MAIN_MENU, MENU_LABEL } from '../../commands/menu.js';
+import { backend } from '../../backend/index.js';
+import { availableMenu, MENU_LABEL } from '../../commands/menu.js';
 import { formatShortcut } from '../../commands/shortcuts.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { useSelectionStore } from '../../state/selectionStore.js';
@@ -55,7 +56,7 @@ export function MainMenu({ context: extra }: { context: Partial<CommandContext> 
       </button>
       {open ? (
         <div className="main-menu-panel" role="menu" aria-label="Menü">
-          {MAIN_MENU.map((ids, index) => (
+          {availableMenu(backend.capabilities).map((ids, index) => (
             <div key={ids[0]} className="main-menu-group" role="group">
               {index > 0 ? <hr aria-hidden="true" /> : null}
               {ids.map((id) => {

@@ -130,7 +130,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await expect(dialog.getByRole('button', { name: 'Neuen Link anlegen' })).toBeVisible();
     await expect(dialog.getByRole('link', { name: 'Tafelbild öffnen' })).toHaveAttribute(
       'href',
-      /^\/board\//,
+      /\?tafel=/,
     );
     await expect(dialog).not.toContainText('Kurzcode');
     await expect(dialog).not.toContainText('Rückmeldung');
@@ -157,7 +157,7 @@ test.describe('Ohne digitales Arbeitsblatt', () => {
     await page.getByRole('menuitem', { name: 'Tafelbild öffnen' }).click();
     const board = await opened;
     release();
-    await expect(board).toHaveURL(/\/board\//);
+    await expect(board).toHaveURL(/\?tafel=/);
     await expect(board.getByTestId('tafelbild')).toBeVisible();
   });
 

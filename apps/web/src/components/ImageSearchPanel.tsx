@@ -7,6 +7,8 @@ import {
   type FoundImage,
   type ImageSource,
 } from '../api/assets.js';
+import { backend } from '../backend/index.js';
+import { ImageSearchNotice, needsSearchNotice } from './ImageSearchNotice.js';
 
 /** Bezeichnung und Bildnachweis-Hinweis je Sammlung. */
 export const IMAGE_SOURCE_INFO: Record<ImageSource, { label: string; note: string }> = {
@@ -45,6 +47,9 @@ export function ImageSearchPanel({ source, onPicked, initialQuery }: ImageSearch
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState(() =>
+    needsSearchNotice(backend.capabilities.directImageSearch),
+  );
 
   const search = async (next = 1) => {
     setBusy(true);
@@ -63,7 +68,7 @@ export function ImageSearchPanel({ source, onPicked, initialQuery }: ImageSearch
   };
 
   useEffect(() => {
-    if (initialQuery?.trim()) void search(1);
+    if (initialQuery?.trim() && !notice) void search(1);
     // Nur beim Öffnen mit einem Suchwort; danach sucht die Lehrkraft selbst.
   }, [source]);
 
@@ -78,6 +83,19 @@ export function ImageSearchPanel({ source, onPicked, initialQuery }: ImageSearch
       setPicking(null);
     }
   };
+
+  if (notice) {
+    return (
+      <div className="image-search" data-source={source}>
+        <ImageSearchNotice
+          onAccept={() => {
+            setNotice(false);
+            if (initialQuery?.trim()) void search(1);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="image-search" data-source={source}>

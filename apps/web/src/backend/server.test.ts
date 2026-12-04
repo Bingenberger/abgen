@@ -14,6 +14,7 @@ describe('Server-Backend', () => {
       schoolGallery: true,
       pdfService: true,
       localBackup: false,
+      directImageSearch: false,
     });
     expect(backend.backup).toBeUndefined();
   });

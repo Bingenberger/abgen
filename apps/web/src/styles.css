@@ -2156,3 +2156,45 @@ button.link {
     overflow: auto;
   }
 }
+
+/* HTML-Fassung: Hinweis, dass die Blätter nur im Browser liegen (Übersicht). */
+.backup-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.backup-banner > p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.backup-banner.is-due {
+  border-left-color: #b45309;
+  background: #fff7ed;
+}
+
+.backup-banner .backup-message,
+.backup-banner .error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* HTML-Fassung: Datenschutzhinweis vor der ersten Bildersuche. */
+.image-search-notice {
+  padding: 0.75rem 1rem;
+  background: var(--surface-muted);
+  border-radius: 8px;
+}
+
+.image-search-notice p,
+.image-search-notice ul {
+  margin: 0 0 0.6rem;
+}

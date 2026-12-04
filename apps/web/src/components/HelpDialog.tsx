@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { COMMAND_GROUP_LABEL, COMMANDS, type CommandGroup } from '../commands/commands.js';
+import { backend } from '../backend/index.js';
+import { availableCommands, COMMAND_GROUP_LABEL, type CommandGroup } from '../commands/commands.js';
 import { formatShortcut } from '../commands/shortcuts.js';
 
 export interface HelpDialogProps {
@@ -37,7 +38,8 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
     if (!open && element.open) element.close();
   }, [open]);
 
-  const groups = [...new Set(COMMANDS.map((command) => command.group))] as CommandGroup[];
+  const commandsHere = availableCommands(backend.capabilities);
+  const groups = [...new Set(commandsHere.map((command) => command.group))] as CommandGroup[];
 
   return (
     <dialog className="help-dialog" ref={dialog} onClose={onClose} aria-label="Tastenkürzel">
@@ -50,6 +52,7 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
       {/* Inhalt erst beim Öffnen aufbauen: Der Dialog liegt dauerhaft im Editor. */}
       {open ? (
         <div className="help-body">
+          {backend.capabilities.localBackup ? <AboutHtmlEdition /> : null}
           <section>
             <h3>Wo finde ich was?</h3>
             <dl>
@@ -119,7 +122,7 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
             </dl>
           </section>
           {groups.map((group) => {
-            const commands = COMMANDS.filter(
+            const commands = commandsHere.filter(
               (command) => command.group === group && command.shortcut,
             );
             if (commands.length === 0) return null;
@@ -155,5 +158,53 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
         </div>
       ) : null}
     </dialog>
+  );
+}
+
+/** HTML-Fassung: wo die Daten liegen, wie gedruckt wird, Lizenzen und Quellen. */
+function AboutHtmlEdition() {
+  return (
+    <section aria-label="Über diese Fassung">
+      <h3>Über diese Fassung</h3>
+      <dl>
+        <div>
+          <dt>Ohne Server</dt>
+          <dd>
+            abgen läuft hier ganz im Browser, ohne Anmeldung. Deine Blätter, Vorlagen und Bilder
+            liegen nur in diesem Browser auf diesem Gerät. Sichere sie regelmäßig in der Übersicht
+            über „Alle Blätter sichern“ – und lies die Datei auf einem anderen Gerät mit „Sicherung
+            einlesen“ ein. Teilen per Link, gemeinsames Bearbeiten, die Schulbibliothek und
+            gespeicherte Fassungen gibt es nur mit einem abgen-Server.
+          </dd>
+        </div>
+        <div>
+          <dt>Drucken</dt>
+          <dd>
+            Gedruckt wird über den Druckdialog des Browsers. Damit das Blatt maßstabsgetreu wird:
+            Ränder „Keine“, Skalierung „100 %“, Hintergrundgrafiken an. Ein PDF bekommst du über
+            „Als PDF speichern“.
+          </dd>
+        </div>
+        <div>
+          <dt>Bildersuche</dt>
+          <dd>
+            Die Suche fragt ARASAAC (Piktogramme von Sergio Palao, CC BY-NC-SA 4.0) und BildWort
+            (symbole.urff.app, CC BY 4.0) direkt aus deinem Browser.
+          </dd>
+        </div>
+        <div>
+          <dt>Lizenzen</dt>
+          <dd>
+            Schriften unter der SIL Open Font License, die Grundschrift von Christian Urff unter CC
+            BY 3.0 – Lizenzdateien unter „Schriften“. Wortlisten: amtliche Grundwortschätze der
+            Länder, Quelle je Liste in der Werkstatt. Texte: eigens für abgen geschrieben (CC0).
+            Quelltext:{' '}
+            <a href="https://github.com/Bingenberger/abgen" target="_blank" rel="noreferrer">
+              github.com/Bingenberger/abgen
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </section>
   );
 }

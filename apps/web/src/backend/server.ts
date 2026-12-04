@@ -35,6 +35,7 @@ export const backend = {
     schoolGallery: true,
     pdfService: true,
     localBackup: false,
+    directImageSearch: false,
   },
 
   api: serverApi,

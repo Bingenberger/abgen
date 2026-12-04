@@ -31,6 +31,7 @@ export const backend = {
     schoolGallery: false,
     pdfService: false,
     localBackup: true,
+    directImageSearch: true,
   },
   api,
   images: assets.images(),

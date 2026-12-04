@@ -3,6 +3,7 @@ import { FilesIcon, TextAaIcon, UsersIcon, KeyIcon, SignOutIcon } from '@phospho
 import { LEVELS, type Level } from '@abgen/model';
 import type { TwoUp } from '@abgen/render';
 import { api, ApiError, type ApiUser } from './api/client.js';
+import { backend } from './backend/index.js';
 import { lastDocumentId, rememberDocument, useAutosave } from './hooks/useAutosave.js';
 import { useEditorStore } from './state/editorStore.js';
 import { settlePendingTexts } from './state/settle.js';
@@ -300,7 +301,7 @@ function AppContent() {
               >
                 <TextAaIcon size={19} aria-hidden="true" /> Schriften
               </button>
-              {user.role === 'admin' ? (
+              {user.role === 'admin' && backend.capabilities.accounts ? (
                 <button
                   type="button"
                   aria-current={screen === 'konten'}
@@ -311,7 +312,7 @@ function AppContent() {
               ) : null}
             </nav>
           ) : null}
-          {user ? (
+          {user && backend.capabilities.accounts ? (
             <p className="account">
               <span className="account-avatar" aria-hidden="true">
                 {user.displayName.trim().charAt(0).toUpperCase()}

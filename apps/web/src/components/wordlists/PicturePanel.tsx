@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { ImageSource } from '../../api/assets.js';
 import { insertUploadedImages } from '../../state/imageImport.js';
+import { backend } from '../../backend/index.js';
+import { ImageSearchNotice, needsSearchNotice } from '../ImageSearchNotice.js';
 import { ImageSearchPanel } from '../ImageSearchPanel.js';
 import {
   fetchMissingPictures,
@@ -23,14 +25,18 @@ export function PicturePanel({ words, onBack }: { words: string[]; onBack(): voi
   const [replacing, setReplacing] = useState<string | null>(null);
   const [source, setSource] = useState<ImageSource>('bildwort');
   const [inserted, setInserted] = useState('');
+  const [notice, setNotice] = useState(() =>
+    needsSearchNotice(backend.capabilities.directImageSearch),
+  );
 
   useEffect(() => {
+    if (notice) return;
     setBusy(true);
     setProblem('');
     void fetchMissingPictures(words)
       .catch((error: Error) => setProblem(error.message))
       .finally(() => setBusy(false));
-  }, [words]);
+  }, [words, notice]);
 
   const run = async (task: () => Promise<number>) => {
     setBusy(true);
@@ -64,6 +70,19 @@ export function PicturePanel({ words, onBack }: { words: string[]; onBack(): voi
     });
 
   const withPicture = words.filter((word) => pictures[word]).length;
+
+  if (notice) {
+    return (
+      <div className="wordlist-pictures" aria-label="Bilder zur Auswahl" role="region">
+        <div className="wordlist-count">
+          <button type="button" onClick={onBack}>
+            ← Zurück zu den Wörtern
+          </button>
+        </div>
+        <ImageSearchNotice onAccept={() => setNotice(false)} />
+      </div>
+    );
+  }
 
   return (
     <div className="wordlist-pictures" aria-label="Bilder zur Auswahl" role="region">

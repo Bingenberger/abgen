@@ -15,6 +15,7 @@ import type { CommandContext } from '../../commands/commands.js';
 import { useEditorStore } from '../../state/editorStore.js';
 import { rerollAllTasks } from '../../state/taskActions.js';
 import { setPageSetup } from '../../state/documentActions.js';
+import { backend } from '../../backend/index.js';
 import { CollabMenu } from './CollabMenu.js';
 import { MainMenu } from './MainMenu.js';
 import { Logo } from '../Logo.js';
@@ -144,7 +145,9 @@ export function EditorHeader({
         <ScribbleLoopIcon size={20} aria-hidden="true" />
       </button>
       {check}
-      {documentId ? <CollabMenu documentId={documentId} /> : null}
+      {documentId && backend.capabilities.collaboration ? (
+        <CollabMenu documentId={documentId} />
+      ) : null}
       {onShare ? (
         <button type="button" className="pill" onClick={onShare}>
           <ShareNetworkIcon size={18} aria-hidden="true" /> Teilen

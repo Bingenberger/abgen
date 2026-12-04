@@ -6,6 +6,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/server/package.json ./apps/server/
 COPY apps/web/package.json ./apps/web/
 COPY packages/generators/package.json ./packages/generators/
+COPY packages/images/package.json ./packages/images/
 COPY packages/model/package.json ./packages/model/
 COPY packages/render/package.json ./packages/render/
 COPY packages/text/package.json ./packages/text/

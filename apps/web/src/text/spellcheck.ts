@@ -1,5 +1,6 @@
 import nspell from 'nspell';
 import type { Locale } from '@abgen/model';
+import { backend } from '../backend/index.js';
 
 /**
  * Rechtschreibprüfung mit Hunspell-Wörterbüchern (igerman98). Die Wörterbücher
@@ -20,13 +21,9 @@ export interface Speller {
 const loaded = new Map<string, Promise<Speller | null>>();
 
 async function loadDictionary(locale: Locale): Promise<Speller | null> {
-  const base = `/dictionaries/${locale}`;
-  const [aff, dic] = await Promise.all([
-    fetch(`${base}/index.aff`).then((response) => (response.ok ? response.text() : null)),
-    fetch(`${base}/index.dic`).then((response) => (response.ok ? response.text() : null)),
-  ]);
-  if (!aff || !dic) return null;
-  const checker = nspell(aff, dic);
+  const files = await backend.dictionaryFiles(locale);
+  if (!files) return null;
+  const checker = nspell(files.aff, files.dic);
   // Vorschläge zu suchen ist teuer (oft über 100 ms je Wort): einmal je Wort.
   const suggestions = new Map<string, string[]>();
   return {

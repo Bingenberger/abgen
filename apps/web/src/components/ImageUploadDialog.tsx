@@ -1,8 +1,17 @@
+import { backend } from '../backend/index.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Asset, License } from '@abgen/model';
 import { uploadImage, type ImageSource } from '../api/assets.js';
 import { IMAGE_SOURCE_INFO, ImageSearchPanel } from './ImageSearchPanel.js';
 import { PhoneUpload } from './PhoneUpload.js';
+
+/** Reiter des Dialogs; die Schulgalerie nur mit Server. */
+const IMAGE_TABS = [
+  'upload',
+  'arasaac',
+  'bildwort',
+  ...(backend.capabilities.schoolGallery ? (['galerie'] as const) : []),
+] as const;
 
 /** Lizenzen, die für mitgelieferte und eigene Bilder in Frage kommen. */
 export const LICENSE_OPTIONS: { spdx: string; label: string; attributionRequired: boolean }[] = [
@@ -174,7 +183,7 @@ export function ImageUploadDialog({
       </header>
       {initialFiles?.length ? null : (
         <div className="image-tabs" role="tablist" aria-label="Bildquelle">
-          {(['upload', 'arasaac', 'bildwort', 'galerie'] as const).map((entry) => (
+          {IMAGE_TABS.map((entry) => (
             <button
               key={entry}
               type="button"
@@ -189,7 +198,7 @@ export function ImageUploadDialog({
       )}
       {/* Nur im offenen Dialog, aber über Reiterwechsel hinweg: Der Link gilt 15 Minuten,
           ein Smartphone kann ihn schon geöffnet haben. */}
-      {open && !initialFiles?.length ? (
+      {open && !initialFiles?.length && backend.capabilities.phoneUpload ? (
         <div className="upload-phone" hidden={tab !== 'upload'}>
           <PhoneUpload
             onFiles={(received) =>

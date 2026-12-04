@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Locale } from '@abgen/model';
+import { backend } from '../backend/index.js';
 import { speller, type Speller } from '../text/spellcheck.js';
 
 export interface SpellState {
@@ -38,12 +39,7 @@ export const useSpellStore = create<SpellState>((set, get) => ({
     set({ personal: next });
     get().checker?.add(trimmed);
     try {
-      await fetch('/api/dictionary', {
-        method: 'PUT',
-        headers: { 'X-Abgen-Request': '1', 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ spelling: [...next] }),
-      });
+      await backend.personalDictionary.save([...next]);
     } catch {
       // Ohne Server bleibt das Wort für diese Sitzung bestehen.
     }
@@ -53,10 +49,7 @@ export const useSpellStore = create<SpellState>((set, get) => ({
 /** Persönliches Wörterbuch vom Server holen. */
 export async function loadPersonalDictionary(): Promise<void> {
   try {
-    const response = await fetch('/api/dictionary', { credentials: 'same-origin' });
-    if (!response.ok) return;
-    const body = (await response.json()) as { dictionary: { spelling?: string[] } };
-    useSpellStore.getState().setPersonal(body.dictionary.spelling ?? []);
+    useSpellStore.getState().setPersonal(await backend.personalDictionary.load());
   } catch {
     // Ohne Verbindung arbeitet die Prüfung nur mit dem Wörterbuch.
   }

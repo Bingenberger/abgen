@@ -9,10 +9,12 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:html": "tsc -p tsconfig.json --noEmit && vite build --mode html && node scripts/check-html-size.mjs"
   },
   "dependencies": {
     "@abgen/generators": "workspace:*",
+    "@abgen/images": "workspace:*",
     "@abgen/model": "workspace:*",
     "@abgen/render": "workspace:*",
     "@abgen/text": "workspace:*",
@@ -30,6 +32,7 @@
     "@tiptap/extensions": "^3.32.0",
     "@tiptap/pm": "^3.32.0",
     "@tiptap/react": "^3.32.0",
+    "fflate": "0.8.2",
     "immer": "^11.2.9",
     "nspell": "^2.1.5",
     "react": "^19.3.1",
@@ -42,9 +45,11 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "fake-indexeddb": "^6.2.8",
     "jsdom": "^30.1.3",
     "typescript": "~6.0.3",
     "vite": "^8.3.5",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.0.5"
   }
 }

@@ -1,3 +1,4 @@
+import { backend } from '../backend/index.js';
 import type { ReactElement } from 'react';
 import {
   TextTIcon,
@@ -234,7 +235,9 @@ const EXTRA: Record<InsertThemeId, PaletteEntry[]> = {
       key: 'image-search',
       theme: 'bilder',
       label: 'Bild suchen',
-      hint: 'ARASAAC, BildWort und Schulgalerie',
+      hint: backend.capabilities.schoolGallery
+        ? 'ARASAAC, BildWort und Schulgalerie'
+        : 'ARASAAC und BildWort',
       icon: <MagnifyingGlassIcon />,
       action: { kind: 'image', tab: 'arasaac' },
     },

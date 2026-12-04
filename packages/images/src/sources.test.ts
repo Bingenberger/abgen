@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchImage, searchImages, trustedImageUrl, type SourceConfig } from './sources.js';
+import {
+  fetchImage,
+  importLicense,
+  searchImages,
+  trustedImageUrl,
+  type SourceConfig,
+} from './sources.js';
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -202,5 +208,42 @@ describe('Bilder laden', () => {
     await expect(
       fetchImage('https://static.arasaac.org/pictograms/1/1_500.png', html),
     ).rejects.toThrow();
+  });
+});
+
+describe('Kopfzeilen der Anfrage', () => {
+  const seen = (setup: SourceConfig) =>
+    new Headers(
+      (vi.mocked(setup.fetch!).mock.calls[0]?.[1] as RequestInit | undefined)?.headers,
+    ).get('User-Agent');
+
+  it('sendet ohne userAgent keinen User-Agent (Browser: keine CORS-Vorabanfrage)', async () => {
+    const setup = config({ 'https://api.arasaac.org/': () => json([]) });
+    await searchImages('arasaac', 'Hund', 1, setup);
+    expect(seen(setup)).toBeNull();
+  });
+
+  it('sendet den angegebenen userAgent (Server)', async () => {
+    const setup = {
+      ...config({ 'https://api.arasaac.org/': () => json([]) }),
+      userAgent: 'abgen/1.0',
+    };
+    await searchImages('arasaac', 'Hund', 1, setup);
+    expect(seen(setup)).toBe('abgen/1.0');
+  });
+});
+
+describe('Lizenz beim Übernehmen', () => {
+  it('bestimmt die Lizenz aus der Quelle', () => {
+    expect(importLicense('arasaac', '7202', '')).toMatchObject({
+      spdx: 'CC-BY-NC-SA-4.0',
+      sourceUrl: 'https://arasaac.org/pictograms/de/7202',
+    });
+    expect(importLicense('bildwort', 'hund', '').spdx).toBe('CC-BY-4.0');
+    expect(importLicense('galerie', '1', 'https://bilder.example')).toEqual({
+      spdx: 'CC0-1.0',
+      attributionRequired: false,
+      sourceUrl: 'https://bilder.example/',
+    });
   });
 });

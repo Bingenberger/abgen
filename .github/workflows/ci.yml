@@ -41,6 +41,9 @@ jobs:
       - run: pnpm test:e2e --project=desktop-chromium
       # Bedienung mit Touch: iPad (WebKit) und Android-Tablet (Chromium).
       - run: pnpm test:e2e --project=ipad --project=android-tablet
+      # HTML-Fassung ohne Server über file:// (Chromium und WebKit).
+      - run: pnpm build:html
+      - run: pnpm test:e2e:html
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

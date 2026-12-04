@@ -21,6 +21,7 @@ import { setPageSetup } from '../state/documentActions.js';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import { useViewStore } from '../state/viewStore.js';
+import type { Capabilities } from '../backend/types.js';
 
 export type CommandGroup =
   'datei' | 'bearbeiten' | 'einfuegen' | 'anordnen' | 'ausrichten' | 'ansicht' | 'hilfe';
@@ -79,6 +80,8 @@ export interface Command {
   aliases?: string[];
   /** Im Kontextmenü der Zeichenfläche anzeigen. */
   context?: boolean;
+  /** Nur in Fassungen mit dieser Fähigkeit (z. B. Fassungen nur mit Server). */
+  requires?: keyof Capabilities;
   enabled(context: CommandContext): boolean;
   run(context: CommandContext): void;
 }
@@ -201,6 +204,7 @@ export const COMMANDS: Command[] = [
     id: 'file.revisions',
     label: 'Fassungen …',
     group: 'datei',
+    requires: 'revisions',
     enabled: (context) => !!context.openRevisions,
     run: (context) => context.openRevisions?.(),
   },
@@ -691,4 +695,9 @@ export function readCommandContext(extra: Partial<CommandContext> = {}): Command
     pageCount: editor.document.pages.length,
     ...extra,
   };
+}
+
+/** Befehle, die es in dieser Fassung gibt. */
+export function availableCommands(capabilities: Capabilities): Command[] {
+  return COMMANDS.filter((command) => !command.requires || capabilities[command.requires]);
 }

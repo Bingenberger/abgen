@@ -1,3 +1,6 @@
+import type { Capabilities } from '../backend/types.js';
+import { commandById } from './commands.js';
+
 /**
  * ☰-Menü der Kopfzeile: nur Befehle, die keinen anderen sichtbaren Platz
  * haben. Alle Befehle bleiben außerdem über Tastenkürzel erreichbar.
@@ -73,3 +76,13 @@ export const VISIBLE_ELSEWHERE: Readonly<Record<string, string>> = {
   'view.toggleGrid': 'Ecke unten links',
   'view.toggleGuides': 'Ecke unten links',
 };
+
+/** Das ☰-Menü ohne Befehle, die es in dieser Fassung nicht gibt. */
+export function availableMenu(capabilities: Capabilities): string[][] {
+  return MAIN_MENU.map((ids) =>
+    ids.filter((id) => {
+      const needed = commandById(id)?.requires;
+      return !needed || capabilities[needed];
+    }),
+  ).filter((ids) => ids.length > 0);
+}

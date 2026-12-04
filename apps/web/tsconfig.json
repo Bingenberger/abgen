@@ -6,7 +6,8 @@
     "types": ["node", "vite/client"],
     "noEmit": true,
     "declaration": false,
-    "declarationMap": false
+    "declarationMap": false,
+    "paths": { "#backend": ["./src/backend/server.ts"] }
   },
   "include": ["src", "vite.config.ts", "vitest.config.ts"]
 }

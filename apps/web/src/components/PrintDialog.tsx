@@ -4,6 +4,13 @@ import { layoutWarnings } from '../api/layoutCheck.js';
 import { api, saveBlob, type PrintOptions } from '../api/client.js';
 import { isA5, levelsUsed } from '@abgen/render';
 import { useEditorStore } from '../state/editorStore.js';
+import { pageUrl } from '../addresses.js';
+import { backend } from '../backend/index.js';
+import { printInPage } from '../print/printInPage.js';
+import { BrowserPrintHint, needsPrintHint } from './BrowserPrintHint.js';
+
+/** Ohne PDF-Dienst (HTML-Fassung) druckt der Browser selbst. */
+const inBrowser = !backend.capabilities.pdfService;
 
 export interface PrintDialogProps {
   open: boolean;
@@ -23,6 +30,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
   const [error, setError] = useState<string | null>(null);
   const jobSeed = useRef(1);
   const [warnings, setWarnings] = useState<string[]>([]);
+  const [hint, setHint] = useState(false);
   // „Zwei auf A4“ gibt es nur für A5-Blätter.
   const a5 = useEditorStore((state) => isA5(state.document.setup));
   const twoUp = a5 ? options.twoUp : undefined;
@@ -36,6 +44,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
     if (!open && element.open) element.close();
     if (open) {
       setError(null);
+      setHint(false);
       setWarnings([]);
       void document.fonts.ready.then(() =>
         requestAnimationFrame(() => {
@@ -57,19 +66,28 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
 
   const print = async () => {
     if (!documentId) return;
+    if (inBrowser && needsPrintHint(false)) {
+      setHint(true);
+      return;
+    }
     setBusy(true);
     setError(null);
+    const job: PrintOptions = {
+      ...options,
+      twoUp,
+      bleed: options.bleed && !twoUp,
+      ...(usesLevels ? {} : { level: undefined }),
+      ...(options.reroll ? { jobSeed: jobSeed.current } : {}),
+    };
     try {
       await onBeforePrint?.();
-      saveBlob(
-        await api.printPdf(documentId, {
-          ...options,
-          twoUp,
-          bleed: options.bleed && !twoUp,
-          ...(usesLevels ? {} : { level: undefined }),
-          ...(options.reroll ? { jobSeed: jobSeed.current } : {}),
-        }),
-      );
+      if (inBrowser) {
+        // Erst schließen: Der Druck zeigt nur die Blätter, nicht den Dialog.
+        onClose();
+        await printInPage(useEditorStore.getState().document, job);
+        return;
+      }
+      saveBlob(await api.printPdf(documentId, job));
       onClose();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Das PDF ließ sich nicht erzeugen.');
@@ -94,7 +112,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
     setBusy(true);
     setError(null);
     try {
-      await openPrintPreview(`/?${params.toString()}`, onBeforePrint);
+      await openPrintPreview(pageUrl(params.toString()), onBeforePrint);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Die Vorschau ließ sich nicht öffnen.');
     } finally {
@@ -126,6 +144,14 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
           <p className="error" role="alert">
             {error}
           </p>
+        ) : null}
+        {hint ? (
+          <BrowserPrintHint
+            onAccept={() => {
+              setHint(false);
+              void print();
+            }}
+          />
         ) : null}
 
         <fieldset>
@@ -257,7 +283,7 @@ export function PrintDialog({ open, documentId, onBeforePrint, onClose }: PrintD
           Vorschau
         </button>
         <button type="button" className="primary" disabled={busy} onClick={() => void print()}>
-          {busy ? 'PDF wird erzeugt …' : 'PDF erzeugen'}
+          {inBrowser ? 'Drucken …' : busy ? 'PDF wird erzeugt …' : 'PDF erzeugen'}
         </button>
       </footer>
     </dialog>

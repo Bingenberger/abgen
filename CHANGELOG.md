@@ -5,6 +5,23 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### HTML-Fassung
+
+- **abgen als eine HTML-Datei** (`pnpm build:html`, rund 10 MB): läuft ohne Server und ohne
+  Anmeldung im Browser, auch per Doppelklick als Datei. Veröffentlicht über GitHub Pages
+  unter <https://bingenberger.github.io/abgen/>.
+- Blätter, Vorlagen, Bilder und das eigene Wörterbuch liegen im Browser (IndexedDB).
+  **Alle Blätter sichern / Sicherung einlesen** in der Übersicht, mit Erinnerung nach 14 Tagen.
+- **Drucken über den Druckdialog des Browsers** mit Lösungsblatt, Varianten, Lerngruppen und
+  zwei A5-Seiten auf A4; Hinweis auf die richtigen Druckeinstellungen beim ersten Mal.
+- **Bildersuche direkt** bei ARASAAC und BildWort, mit Datenschutzhinweis vor der ersten Suche.
+- Wortlisten, Texte, Schriften und Wörterbücher sind in die Datei eingebettet.
+- Funktionen, die einen Server brauchen (Link, gemeinsames Bearbeiten, Schulbibliothek,
+  Schulgalerie, Handy, Fassungen, Konten), sind dort ausgeblendet; die Hilfe erklärt unter
+  „Über diese Fassung“ den Unterschied.
+- Tafelbild-Adressen heißen jetzt `?tafel=<id>` (funktioniert auch unter `file://`);
+  `/board/<id>` bleibt gültig.
+
 ### Lineatur, Silbenfarben, Export
 
 - **Text wandert mit der Lineatur:** Eingerasteter Text (Schrift und Zeilenabstand der

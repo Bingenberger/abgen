@@ -4,7 +4,9 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 
 const fontsDir = fileURLToPath(new URL('../../assets/fonts', import.meta.url));
 const dictionariesDir = fileURLToPath(new URL('../../assets/dictionaries', import.meta.url));
@@ -67,8 +69,44 @@ function staticAssets(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), staticAssets()],
+/**
+ * `#backend`: Server-Fassung (`src/backend/server.ts`) oder – mit `--mode html` – die
+ * HTML-Fassung ohne Server (`src/backend/browser/index.ts`).
+ */
+export function backendAlias(mode: string): Record<string, string> {
+  const file = mode === 'html' ? './src/backend/browser/index.ts' : './src/backend/server.ts';
+  return { '#backend': fileURLToPath(new URL(file, import.meta.url)) };
+}
+
+/**
+ * HTML-Fassung: keine Web-App-Hülle (Manifest, Service Worker), das Symbol eingebettet –
+ * alles muss in der einen Datei stecken.
+ */
+function htmlEdition(): Plugin {
+  const icon = readFileSync(fileURLToPath(new URL('./public/icon.svg', import.meta.url)), 'utf8');
+  return {
+    name: 'abgen-html-edition',
+    transformIndexHtml: (html) =>
+      html
+        .replace(/\s*<link rel="manifest"[^>]*>/, '')
+        .replace(
+          /href="\/icon\.svg"/,
+          `href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(icon)}"`,
+        )
+        .replace(
+          '<title>Arbeitsblatt-Editor</title>',
+          '<title>abgen – Arbeitsblätter gestalten</title>',
+        ),
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins:
+    mode === 'html'
+      ? [react(), htmlEdition(), viteSingleFile({ removeViteModuleLoader: true })]
+      : [react(), staticAssets()],
+  resolve: { alias: backendAlias(mode) },
+  ...(mode === 'html' ? { publicDir: false as const } : {}),
   server: {
     port: 5173,
     proxy: {
@@ -84,8 +122,8 @@ export default defineConfig({
       '/api': { target: 'http://127.0.0.1:3000', changeOrigin: true, ws: true },
     },
   },
-  build: {
-    outDir: 'dist',
-    sourcemap: true,
-  },
-});
+  build:
+    mode === 'html'
+      ? { outDir: 'dist-html', sourcemap: false, emptyOutDir: true }
+      : { outDir: 'dist', sourcemap: true },
+}));

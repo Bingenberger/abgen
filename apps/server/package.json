@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@abgen/generators": "workspace:*",
+    "@abgen/images": "workspace:*",
     "@abgen/model": "workspace:*",
     "@abgen/render": "workspace:*",
     "@abgen/text": "workspace:*",

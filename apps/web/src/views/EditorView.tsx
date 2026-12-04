@@ -8,6 +8,8 @@ import { FrameDialog } from '../components/FrameDialog.js';
 import { PageSetupDialog } from '../components/PageSetupDialog.js';
 import { PrintDialog } from '../components/PrintDialog.js';
 import { ShareDialog } from '../components/ShareDialog.js';
+import { boardUrl } from '../addresses.js';
+import { backend } from '../backend/index.js';
 import { downloadDocument } from '../api/exportDocument.js';
 import { TemplateDialog } from '../components/TemplateDialog.js';
 import { SyllableDialog } from '../components/SyllableDialog.js';
@@ -75,7 +77,9 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
       openInsertCatalog: setInsertCatalog,
       ...(onSave ? { save: () => void onSave().catch(() => undefined) } : {}),
       ...(onClose ? { closeDocument: onClose } : {}),
-      ...(remoteId ? { openRevisions: () => setRevisionsOpen(true) } : {}),
+      ...(remoteId && backend.capabilities.revisions
+        ? { openRevisions: () => setRevisionsOpen(true) }
+        : {}),
       openPageSetup: () => setSetupOpen(true),
       openFrame: () => setFrameOpen(true),
       openTemplate: () => setTemplateOpen(true),
@@ -103,7 +107,7 @@ export function EditorView({ onSave, onClose, saveState, saveError }: EditorView
             openBoard: () => {
               // Das Fenster gleich im Klick öffnen (sonst greift der Popup-Blocker) und
               // erst nach dem Speichern auf das Tafelbild lenken: Es zeigt den aktuellen Stand.
-              const url = `/board/${remoteId}`;
+              const url = boardUrl(remoteId);
               const target = window.open('', '_blank');
               if (target) target.opener = null;
               void (onSave?.() ?? Promise.resolve())

@@ -13,6 +13,7 @@ export * from './migrate.js';
 export * from './example.js';
 export * from './factory.js';
 export * from './starters.js';
+export * from './exchange.js';
 
 export {
   readDocument as readCollaborativeDocument,

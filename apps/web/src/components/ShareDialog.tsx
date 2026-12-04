@@ -1,3 +1,5 @@
+import { boardUrl } from '../addresses.js';
+import { backend } from '../backend/index.js';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type ShareSummary } from '../api/client.js';
 import { downloadDocument } from '../api/exportDocument.js';
@@ -31,7 +33,7 @@ export function ShareDialog({ open, documentId, onClose, onBeforeExport }: Share
   }, [open]);
 
   useEffect(() => {
-    if (!open || !documentId) return;
+    if (!open || !documentId || !backend.capabilities.share) return;
     setLink(null);
     setError(null);
     void api
@@ -85,46 +87,51 @@ export function ShareDialog({ open, documentId, onClose, onBeforeExport }: Share
           </p>
         ) : null}
 
-        <h3>Privater Link</h3>
-        <p className="hint">
-          Wer den Link kennt, darf das Blatt ansehen und als PDF herunterladen – aber nicht ändern.
-        </p>
-        {link ? (
-          <p className="share-link">
-            <input readOnly value={link} aria-label="Freigabe-Link" />
-            <button type="button" onClick={() => void navigator.clipboard?.writeText(link)}>
-              Kopieren
-            </button>
-          </p>
-        ) : null}
-        <button type="button" onClick={() => void create()}>
-          Neuen Link anlegen
-        </button>
-
-        {shares.length > 0 ? (
-          <ul className="share-list">
-            {shares.map((share) => (
-              <li key={share.tokenHash}>
-                <span>
-                  Angelegt am {formatDate(share.createdAt)}
-                  {share.expiresAt ? ` · gültig bis ${formatDate(share.expiresAt)}` : ''}
-                </span>
-                <button type="button" onClick={() => void revoke(share.tokenHash)}>
-                  Zurückziehen
+        {backend.capabilities.share ? (
+          <>
+            <h3>Privater Link</h3>
+            <p className="hint">
+              Wer den Link kennt, darf das Blatt ansehen und als PDF herunterladen – aber nicht
+              ändern.
+            </p>
+            {link ? (
+              <p className="share-link">
+                <input readOnly value={link} aria-label="Freigabe-Link" />
+                <button type="button" onClick={() => void navigator.clipboard?.writeText(link)}>
+                  Kopieren
                 </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="hint">Es gibt noch keinen Link.</p>
-        )}
+              </p>
+            ) : null}
+            <button type="button" onClick={() => void create()}>
+              Neuen Link anlegen
+            </button>
+
+            {shares.length > 0 ? (
+              <ul className="share-list">
+                {shares.map((share) => (
+                  <li key={share.tokenHash}>
+                    <span>
+                      Angelegt am {formatDate(share.createdAt)}
+                      {share.expiresAt ? ` · gültig bis ${formatDate(share.expiresAt)}` : ''}
+                    </span>
+                    <button type="button" onClick={() => void revoke(share.tokenHash)}>
+                      Zurückziehen
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="hint">Es gibt noch keinen Link.</p>
+            )}
+          </>
+        ) : null}
 
         <h3>Tafelbild</h3>
         <p className="hint">
           Das Blatt groß an der Tafel zeigen und gemeinsam besprechen. Gedruckt wird dabei nichts.
         </p>
         {documentId ? (
-          <a className="button" href={`/board/${documentId}`} target="_blank" rel="noreferrer">
+          <a className="button" href={boardUrl(documentId)} target="_blank" rel="noreferrer">
             Tafelbild öffnen
           </a>
         ) : null}

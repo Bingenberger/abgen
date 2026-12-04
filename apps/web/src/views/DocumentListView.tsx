@@ -1,3 +1,5 @@
+import { backend } from '../backend/index.js';
+import { BackupBanner } from '../components/BackupBanner.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   PlusIcon,
@@ -142,13 +144,15 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
         <button type="button" onClick={() => fileInput.current?.click()}>
           <UploadSimpleIcon size={19} aria-hidden="true" /> Datei einlesen
         </button>
-        <button
-          type="button"
-          aria-expanded={showSchool}
-          onClick={() => setShowSchool((open) => !open)}
-        >
-          <BooksIcon size={19} aria-hidden="true" /> Schulbibliothek
-        </button>
+        {backend.capabilities.schoolLibrary ? (
+          <button
+            type="button"
+            aria-expanded={showSchool}
+            onClick={() => setShowSchool((open) => !open)}
+          >
+            <BooksIcon size={19} aria-hidden="true" /> Schulbibliothek
+          </button>
+        ) : null}
         <input
           ref={fileInput}
           type="file"
@@ -161,6 +165,10 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
           }}
         />
       </div>
+
+      {backend.backup ? (
+        <BackupBanner backup={backend.backup} onRestored={() => void load(query)} />
+      ) : null}
 
       {showTemplates ? <TemplateGallery onCreated={onCreated} /> : null}
 
@@ -240,18 +248,20 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
               ) : null}
             </button>
             <span className="document-actions">
-              <button
-                type="button"
-                onClick={() => void toggleSchoolShare(entry)}
-                aria-label={`${entry.title} ${
-                  entry.sharedWithSchool
-                    ? 'aus der Schulbibliothek nehmen'
-                    : 'für die Schule freigeben'
-                }`}
-              >
-                <ShareNetworkIcon size={16} aria-hidden="true" />
-                {entry.sharedWithSchool ? 'Freigabe zurück' : 'Für die Schule'}
-              </button>
+              {backend.capabilities.schoolLibrary ? (
+                <button
+                  type="button"
+                  onClick={() => void toggleSchoolShare(entry)}
+                  aria-label={`${entry.title} ${
+                    entry.sharedWithSchool
+                      ? 'aus der Schulbibliothek nehmen'
+                      : 'für die Schule freigeben'
+                  }`}
+                >
+                  <ShareNetworkIcon size={16} aria-hidden="true" />
+                  {entry.sharedWithSchool ? 'Freigabe zurück' : 'Für die Schule'}
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="document-delete"

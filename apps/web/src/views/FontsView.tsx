@@ -1,5 +1,6 @@
 import { availableFonts, FONTS, FONT_IDS, type FontId } from '@abgen/model';
-import { cssFontStack, FONT_BASE_URL } from '../fonts/fontFaces.js';
+import { backend } from '../backend/index.js';
+import { cssFontStack } from '../fonts/fontFaces.js';
 
 const PURPOSE_LABEL: Record<string, string> = {
   ausgangsschrift: 'Ausgangsschriften',
@@ -21,7 +22,7 @@ function FontRow({ id }: { id: FontId }) {
           {entry.license.spdx}
           {entry.license.author ? ` · ${entry.license.author}` : ''}
         </span>
-        <a href={`${FONT_BASE_URL}/${id}/${entry.license.file}`}>Lizenzdatei</a>
+        <a href={backend.fontUrl(id, entry.license.file)}>Lizenzdatei</a>
       </div>
       <p className="font-sample" style={{ fontFamily: cssFontStack(id) }} lang="de">
         {SAMPLE}

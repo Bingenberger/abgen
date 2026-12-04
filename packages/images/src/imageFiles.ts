@@ -1,6 +1,6 @@
 /**
- * Bildmaße aus den Dateiköpfen lesen – ohne zusätzliche Abhängigkeit, damit
- * der Server klein bleibt. Unterstützt PNG, JPEG, WebP und SVG (Phase 2.4).
+ * Bildmaße aus den Dateiköpfen lesen – ohne zusätzliche Abhängigkeit, im Server wie im
+ * Browser (`Uint8Array`; ein Node-`Buffer` ist auch einer). Unterstützt PNG, JPEG, WebP und SVG (Phase 2.4).
  */
 export interface ImageSize {
   width: number;
@@ -20,7 +20,13 @@ export function isSupportedImage(mime: string): mime is SupportedImageMime {
   return (SUPPORTED_IMAGE_MIME as readonly string[]).includes(mime);
 }
 
-export function imageSize(data: Buffer, mime: string): ImageSize | null {
+const ascii = (data: Uint8Array, start: number, end: number) =>
+  String.fromCharCode(...data.subarray(start, end));
+const view = (data: Uint8Array) => new DataView(data.buffer, data.byteOffset, data.byteLength);
+const uint24le = (data: Uint8Array, at: number) =>
+  data[at]! | (data[at + 1]! << 8) | (data[at + 2]! << 16);
+
+export function imageSize(data: Uint8Array, mime: string): ImageSize | null {
   switch (mime) {
     case 'image/png':
       return pngSize(data);
@@ -29,19 +35,19 @@ export function imageSize(data: Buffer, mime: string): ImageSize | null {
     case 'image/webp':
       return webpSize(data);
     case 'image/svg+xml':
-      return svgSize(data.toString('utf8'));
+      return svgSize(new TextDecoder().decode(data));
     default:
       return null;
   }
 }
 
-function pngSize(data: Buffer): ImageSize | null {
+function pngSize(data: Uint8Array): ImageSize | null {
   // 8 Byte Signatur, dann IHDR mit Breite und Höhe als 32-Bit-Werte.
-  if (data.length < 24 || data.toString('ascii', 12, 16) !== 'IHDR') return null;
-  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+  if (data.length < 24 || ascii(data, 12, 16) !== 'IHDR') return null;
+  return { width: view(data).getUint32(16), height: view(data).getUint32(20) };
 }
 
-function jpegSize(data: Buffer): ImageSize | null {
+function jpegSize(data: Uint8Array): ImageSize | null {
   let offset = 2;
   while (offset + 9 < data.length) {
     if (data[offset] !== 0xff) {
@@ -49,30 +55,33 @@ function jpegSize(data: Buffer): ImageSize | null {
       continue;
     }
     const marker = data[offset + 1]!;
-    const length = data.readUInt16BE(offset + 2);
+    const length = view(data).getUint16(offset + 2);
     // SOF0 bis SOF15 (ohne DHT/DAC/RST) tragen die Bildmaße.
     if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
-      return { height: data.readUInt16BE(offset + 5), width: data.readUInt16BE(offset + 7) };
+      return { height: view(data).getUint16(offset + 5), width: view(data).getUint16(offset + 7) };
     }
     offset += 2 + length;
   }
   return null;
 }
 
-function webpSize(data: Buffer): ImageSize | null {
-  if (data.length < 30 || data.toString('ascii', 0, 4) !== 'RIFF') return null;
-  const format = data.toString('ascii', 12, 16);
+function webpSize(data: Uint8Array): ImageSize | null {
+  if (data.length < 30 || ascii(data, 0, 4) !== 'RIFF') return null;
+  const format = ascii(data, 12, 16);
   if (format === 'VP8X') {
     return {
-      width: 1 + (data.readUIntLE(24, 3) & 0xffffff),
-      height: 1 + (data.readUIntLE(27, 3) & 0xffffff),
+      width: 1 + (uint24le(data, 24) & 0xffffff),
+      height: 1 + (uint24le(data, 27) & 0xffffff),
     };
   }
   if (format === 'VP8 ') {
-    return { width: data.readUInt16LE(26) & 0x3fff, height: data.readUInt16LE(28) & 0x3fff };
+    return {
+      width: view(data).getUint16(26, true) & 0x3fff,
+      height: view(data).getUint16(28, true) & 0x3fff,
+    };
   }
   if (format === 'VP8L') {
-    const bits = data.readUInt32LE(21);
+    const bits = view(data).getUint32(21, true);
     return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
   }
   return null;

@@ -10,8 +10,10 @@
   },
   "scripts": {
     "build": "pnpm fonts:check && pnpm -r --if-present build",
+    "build:html": "pnpm --filter \"@abgen/web^...\" build && pnpm --filter @abgen/web build:html",
     "test": "pnpm -r --if-present test",
     "test:e2e": "playwright test",
+    "test:e2e:html": "playwright test --config playwright.html.config.ts",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

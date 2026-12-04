@@ -4,6 +4,7 @@
  */
 import type { Backend } from '../types.js';
 import { assetStore } from './assets.js';
+import { builtins } from './builtins.js';
 import { openDatabase } from './db.js';
 import { createLocal } from './localApi.js';
 
@@ -14,11 +15,6 @@ const open = () => {
     throw error;
   });
   return database;
-};
-
-/** Noch nicht umgesetzt (folgt in den nächsten Arbeitsschritten). */
-const later = (): never => {
-  throw new Error('In der HTML-Fassung noch nicht verfügbar.');
 };
 
 const assets = assetStore(open);
@@ -38,8 +34,8 @@ export const backend = {
   },
   api,
   images: assets.images(),
-  wordLists: { list: later, get: later },
-  texts: later,
+  wordLists: builtins.wordLists,
+  texts: builtins.texts,
   personalDictionary: {
     load: async () => (await api.dictionary()).spelling,
     save: async (words) => {
@@ -47,6 +43,6 @@ export const backend = {
     },
   },
   backup,
-  dictionaryFiles: async () => null,
-  fontUrl: later,
+  dictionaryFiles: builtins.dictionaryFiles,
+  fontUrl: builtins.fontUrl,
 } satisfies Backend;

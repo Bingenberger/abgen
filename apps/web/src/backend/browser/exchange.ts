@@ -2,6 +2,7 @@
  * `.ablatt` im Browser: dasselbe Format wie die Server-Fassung (ZIP mit `manifest.json`,
  * `document.json` und `assets/<sha256>`), dieselben Meldungen.
  */
+import { fillTasks } from '@abgen/generators';
 import {
   EXCHANGE_EXTENSION,
   EXCHANGE_VERSION,
@@ -72,7 +73,8 @@ export async function unpackDocument(
   } catch {
     throw new ApiError(422, 'Arbeitsblatt nicht lesbar');
   }
-  const parsed = parseIncomingDocument(raw);
+  // Übungen, die nur Vorgaben haben (etwa von einer KI gebaut), hier erzeugen.
+  const parsed = parseIncomingDocument(raw, fillTasks);
   if (!parsed.ok) throw new ApiError(422, 'Arbeitsblatt ist ungültig', parsed.problems);
 
   const document = parsed.document;

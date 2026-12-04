@@ -2198,3 +2198,27 @@ button.link {
 .image-search-notice ul {
   margin: 0 0 0.6rem;
 }
+
+/* Probleme einer abgelehnten Datei (Übersicht): markierbar, zum Weitergeben an eine KI. */
+.error > p {
+  margin: 0;
+}
+
+.import-problems {
+  margin-top: 0.4rem;
+  user-select: text;
+}
+
+.import-problems ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.import-problems code {
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.import-problems p {
+  margin: 0.3rem 0 0;
+}

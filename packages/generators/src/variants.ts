@@ -36,6 +36,15 @@ function variantItem(document: WorksheetDocument, item: TaskItem, variantIndex: 
   return cells.length === 0 ? item : { ...item, resolved: cells };
 }
 
+/** Unbrauchbare Vorgaben (etwa von außen eingelesen) lassen die Aufgabe leer statt abzubrechen. */
+function tryVariantItem(document: WorksheetDocument, item: TaskItem): TaskItem {
+  try {
+    return variantItem(document, item, 0);
+  } catch {
+    return item;
+  }
+}
+
 /**
  * Noch leere Aufgabenfelder füllen. Vorlagen (Phase 4.3) speichern nur die
  * Vorgaben; die Zahlen entstehen beim Anlegen des Arbeitsblatts.
@@ -46,7 +55,7 @@ export function fillTasks(document: WorksheetDocument): WorksheetDocument {
     pages: document.pages.map((page) => ({
       ...page,
       items: page.items.map((item) =>
-        item.type === 'task' && item.resolved.length === 0 ? variantItem(document, item, 0) : item,
+        item.type === 'task' && item.resolved.length === 0 ? tryVariantItem(document, item) : item,
       ),
     })),
   };

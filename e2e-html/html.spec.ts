@@ -1,3 +1,4 @@
+import { readFile, writeFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import {
   expect,
@@ -9,6 +10,7 @@ import {
   openPages,
   pasteText,
   runCommand,
+  storedZip,
   test,
 } from './helpers.js';
 
@@ -167,5 +169,47 @@ test.describe('HTML-Fassung über file://', () => {
     await expect(share.getByRole('link', { name: 'Tafelbild öffnen' })).toBeVisible();
     await expect(share.getByRole('button', { name: 'Neuen Link anlegen' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /gemeinsam/i })).toHaveCount(0);
+  });
+
+  test('(i) Anleitung für KI-Assistenten: herunterladen und ihr Beispiel einlesen', async ({
+    page,
+  }, testInfo) => {
+    await openNewDocument(page);
+    const help = page.getByRole('dialog', { name: 'Tastenkürzel' });
+    await expect(async () => {
+      await page.keyboard.press('F1');
+      await expect(help).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    const download = page.waitForEvent('download');
+    await help.getByRole('button', { name: 'Anleitung herunterladen' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('abgen-ki-anleitung.md');
+    const guide = await readFile(await file.path(), 'utf8');
+    expect(guide.startsWith('# abgen: Arbeitsblätter als `.ablatt` bauen')).toBe(true);
+    await help.getByRole('button', { name: 'Schließen' }).click();
+
+    // Das erste Beispiel so einlesen, wie eine KI es abliefern würde.
+    const fence = '```json ablatt-beispiel';
+    const start = guide.indexOf(fence) + fence.length;
+    const document = guide.slice(start, guide.indexOf('\n```', start));
+    const path = testInfo.outputPath('beispiel.ablatt');
+    await writeFile(
+      path,
+      storedZip({
+        'manifest.json': JSON.stringify({
+          format: 'ablatt',
+          version: 1,
+          title: 'Beispiel',
+          createdAt: '2026-12-04T08:00:00.000Z',
+          generator: 'KI-Assistent',
+        }),
+        'document.json': document,
+      }),
+    );
+    await page.getByRole('button', { name: 'Zur Übersicht' }).click();
+    await page.getByLabel('Arbeitsblatt einlesen').setInputFiles(path);
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await expect(page.locator('.ab-syllable').first()).toBeVisible();
+    await expect(page.locator('.ab-gap').first()).toBeVisible();
   });
 });

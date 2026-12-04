@@ -5,6 +5,17 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Anleitung für KI-Assistenten
+
+- **`docs/ki-anleitung.md`**: Anleitung, mit der eine generative KI fertige `.ablatt`-Dateien
+  baut – mit Regeln „eingebaute Funktion statt Nachbau“ (Silbenfarben, Lückentext, Übungen,
+  Lineatur mit Text darauf, Lösungen, Lerngruppen, Rätsel, Piktogramme), drei geprüften
+  Beispielen und einem aus dem Code erzeugten Nachschlageteil samt JSON-Schema. In der Hilfe
+  beider Fassungen zum Herunterladen.
+- **Übungen nur mit Vorgaben** werden beim Einlesen erzeugt (Server, HTML-Fassung, Sicherung).
+  Unbrauchbare Vorgaben führen zu einer klaren Meldung statt zu einem Abbruch.
+- **Abgelehnte Dateien:** Die Übersicht zeigt die ersten zehn Probleme mit Feldpfad.
+
 ### HTML-Fassung
 
 - **abgen als eine HTML-Datei** (`pnpm build:html`, rund 10 MB): läuft ohne Server und ohne

@@ -36,3 +36,49 @@ describe('Austauschformat .ablatt', () => {
     expect(copy.meta.title).toBe('Herbst');
   });
 });
+
+describe('Vorbereitung beim Einlesen', () => {
+  const task = {
+    id: 't1',
+    x: 20,
+    y: 40,
+    width: 170,
+    height: 60,
+    rotation: 0,
+    locked: false,
+    type: 'task',
+    kind: 'operations',
+    mode: 'generated',
+    config: { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] },
+    generator: { version: 'operations@1.0.0', reseed: 0 },
+    resolved: [],
+  };
+  const body = () => {
+    const document = createDocument({ title: 'KI' });
+    return { ...document, pages: [{ ...document.pages[0]!, items: [task] }] };
+  };
+
+  it('läuft nach der Strukturprüfung und vor der Verweisprüfung', () => {
+    const result = parseIncomingDocument(body(), (document) => ({
+      ...document,
+      pages: document.pages.map((page) => ({
+        ...page,
+        items: page.items.map((item) =>
+          item.type === 'task'
+            ? { ...item, resolved: [{ slot: 'r0c0', value: 1, role: 'given' as const }] }
+            : item,
+        ),
+      })),
+    }));
+    expect(result.ok).toBe(true);
+  });
+
+  it('meldet ohne Vorbereitung die leere Aufgabe mit verständlicher Meldung', () => {
+    const result = parseIncomingDocument(body());
+    expect(result.ok).toBe(false);
+    expect(!result.ok && result.problems[0]).toEqual({
+      path: 'pages[0].items[0].resolved',
+      message: 'Aus den Vorgaben (config) ließ sich keine Aufgabe erzeugen',
+    });
+  });
+});

@@ -30,15 +30,24 @@ describe('Blätter im Browser', () => {
   });
 
   it('sucht nach Titel und Schlagwort, neueste zuerst', async () => {
-    const { api } = freshApi();
-    await api.createDocument(sheet('Winter'));
-    await api.createDocument({
-      ...sheet('Laub'),
-      meta: { ...sheet('Laub').meta, tags: ['Herbst'] },
-    });
-    await api.createDocument(sheet('Herbst'));
-    const titles = (await api.listDocuments('herbst')).documents.map((entry) => entry.title);
-    expect(titles).toEqual(['Herbst', 'Laub']);
+    // Je Blatt eine andere Uhrzeit: In derselben Millisekunde wäre „neueste“ nicht eindeutig.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      const { api } = freshApi();
+      vi.setSystemTime(new Date('2026-12-04T08:00:00Z'));
+      await api.createDocument(sheet('Winter'));
+      vi.setSystemTime(new Date('2026-12-04T08:01:00Z'));
+      await api.createDocument({
+        ...sheet('Laub'),
+        meta: { ...sheet('Laub').meta, tags: ['Herbst'] },
+      });
+      vi.setSystemTime(new Date('2026-12-04T08:02:00Z'));
+      await api.createDocument(sheet('Herbst'));
+      const titles = (await api.listDocuments('herbst')).documents.map((entry) => entry.title);
+      expect(titles).toEqual(['Herbst', 'Laub']);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('kopiert und löscht', async () => {

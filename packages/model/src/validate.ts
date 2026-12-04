@@ -95,7 +95,7 @@ export function checkReferences(doc: WorksheetDocument): ValidationProblem[] {
       if (item.type === 'task' && item.mode === 'generated' && item.resolved.length === 0) {
         problems.push({
           path: `${base}.resolved`,
-          message: 'Erzeugte Aufgabe ohne gespeichertes Ergebnis (resolved)',
+          message: 'Aus den Vorgaben (config) ließ sich keine Aufgabe erzeugen',
         });
       }
     });
@@ -186,17 +186,24 @@ export const documentSchema = worksheetDocumentSchema;
 export type ParseResult =
   { ok: true; document: WorksheetDocument } | { ok: false; problems: ValidationProblem[] };
 
-/** Prüft Struktur und Referenzen, ohne zu werfen. */
-export function safeParseDocument(input: unknown): ParseResult {
+/**
+ * Prüft Struktur und Referenzen, ohne zu werfen. `prepare` läuft dazwischen: Beim Einlesen
+ * erzeugt es noch leere Übungen (das Modell kennt die Generatoren nicht).
+ */
+export function safeParseDocument(
+  input: unknown,
+  prepare?: (document: WorksheetDocument) => WorksheetDocument,
+): ParseResult {
   const result = documentSchema.safeParse(input);
   if (!result.success) {
     return { ok: false, problems: formatIssues(result.error) };
   }
-  const problems = checkReferences(result.data);
+  const document = prepare ? prepare(result.data) : result.data;
+  const problems = checkReferences(document);
   if (problems.length > 0) {
     return { ok: false, problems };
   }
-  return { ok: true, document: result.data };
+  return { ok: true, document };
 }
 
 /** Wie {@link safeParseDocument}, wirft aber eine {@link DocumentValidationError}. */

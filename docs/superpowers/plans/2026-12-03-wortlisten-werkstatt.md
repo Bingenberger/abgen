@@ -32,27 +32,38 @@
 ### Task 1: Filter `filterWords`
 
 **Files:**
+
 - Create: `packages/text/src/wordFilter.ts`, `packages/text/src/wordFilter.test.ts`
 - Modify: `packages/text/src/index.ts` (Export), `packages/text/src/browser.ts` (Export – Filter läuft auch im Browser)
 
 **Interfaces:**
+
 - Produces:
+
   ```ts
-  export interface WordEntry { word: string; syllables?: string; tags?: string[] }
+  export interface WordEntry {
+    word: string;
+    syllables?: string;
+    tags?: string[];
+  }
   export interface WordListFilter {
-    containsAll?: string;   // „e, i“ / „sch ie“ – Trennung durch Komma oder Leerzeichen
+    containsAll?: string; // „e, i“ / „sch ie“ – Trennung durch Komma oder Leerzeichen
     containsAny?: string;
     containsNone?: string;
-    onlyLetters?: string;   // „m a l i sch“ – Einheiten, längste zuerst
-    startsWith?: string; endsWith?: string;
-    syllablesMin?: number; syllablesMax?: number;
-    lengthMin?: number; lengthMax?: number;
+    onlyLetters?: string; // „m a l i sch“ – Einheiten, längste zuerst
+    startsWith?: string;
+    endsWith?: string;
+    syllablesMin?: number;
+    syllablesMax?: number;
+    lengthMin?: number;
+    lengthMax?: number;
     nouns?: 'only' | 'none';
-    tags?: string[];        // alle müssen vorkommen
+    tags?: string[]; // alle müssen vorkommen
   }
-  export function parseUnits(input: string | undefined): string[];  // klein, ohne Leere
+  export function parseUnits(input: string | undefined): string[]; // klein, ohne Leere
   export function filterWords(entries: readonly WordEntry[], filter: WordListFilter): WordEntry[]; // alphabetisch (localeCompare 'de')
   ```
+
   Silbenzahl: `entry.syllables` (Anzahl `=` + 1), sonst `syllables(word).length` aus `./syllables.js`. Länge = Anzahl Buchstaben (`\p{L}`).
 
 - [ ] **Step 1: Failing tests** – `wordFilter.test.ts` mit Liste `['Biene','Brief','die','Mama','Lama','Schule','Mühle','Fußball','E-Mail','malen','Tisch']`:
@@ -74,16 +85,32 @@
 ### Task 2: Listenformat, Ladefunktion, NRW und allgemeine Liste
 
 **Files:**
+
 - Create: `packages/text/src/wordlists/nrw.json`, `packages/text/src/wordlists/index.ts`, `packages/text/src/wordlists/wordlists.test.ts`, `scripts/wordlists/README.md`, `scripts/wordlists/nrw.mjs`
 - Modify: `packages/text/src/index.ts`, `scripts/copy-corpus.mjs` (wordlists mit ins dist kopieren, wie `corpus/`), `packages/text/package.json` falls `files` nötig
 
 **Interfaces:**
+
 - Produces:
   ```ts
-  export interface WordListSource { publisher: string; title: string; url: string; retrieved: string /* YYYY-MM-DD */ }
-  export interface WordListInfo { id: string; title: string; state?: string; count: number; source?: WordListSource; tags: { id: string; label: string }[] }
-  export interface WordList extends WordListInfo { words: WordEntry[] }
-  export function builtInWordLists(): WordListInfo[];      // Reihenfolge: Länder alphabetisch, zuletzt 'abgen'
+  export interface WordListSource {
+    publisher: string;
+    title: string;
+    url: string;
+    retrieved: string; /* YYYY-MM-DD */
+  }
+  export interface WordListInfo {
+    id: string;
+    title: string;
+    state?: string;
+    count: number;
+    source?: WordListSource;
+    tags: { id: string; label: string }[];
+  }
+  export interface WordList extends WordListInfo {
+    words: WordEntry[];
+  }
+  export function builtInWordLists(): WordListInfo[]; // Reihenfolge: Länder alphabetisch, zuletzt 'abgen'
   export function builtInWordList(id: string): WordList | undefined;
   ```
   JSON-Datei = `WordList` ohne `count`. Liste `abgen` („abgen-Wortschatz (allgemein)“) wird aus `grundwortschatz()` gebaut, Silben aus dem Korpus (`=`-Schreibweise behalten).
@@ -113,11 +140,13 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 4: Server – Listen und erstes Bild je Wort
 
 **Files:**
+
 - Create: `apps/server/src/routes/wordlists.ts`, `apps/server/src/wordlists.test.ts`
 - Modify: `apps/server/src/app.ts` (registrieren), `apps/server/src/routes/imageSearch.ts` (neuer Endpunkt), `apps/server/src/imageSearch.test.ts`
 - Remove: `/api/library/words` aus `routes/library.ts` samt Test (abgelöst)
 
 **Interfaces:**
+
 - `GET /api/wordlists` → `{ lists: WordListInfo[] }` (angemeldet)
 - `GET /api/wordlists/:id` → `{ list: WordList }` | 404
 - Eigene Listen: **die vorhandenen `wordsearchTopics` des persönlichen Wörterbuchs** (Name → Wörter) – keine neue Tabelle; damit erscheinen in der Werkstatt gespeicherte Listen auch bei der Wortsuche.
@@ -132,10 +161,12 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 5: Werkstatt-Dialog – Liste, Filter, Auswahl, eigene Listen
 
 **Files:**
+
 - Create: `apps/web/src/components/wordlists/WordListDialog.tsx`, `apps/web/src/components/wordlists/wordListState.ts`, `apps/web/src/components/wordlists/wordListState.test.ts`, `apps/web/src/api/wordlists.ts`
 - Modify: `LibraryDialog.tsx` (Wörterbuch-Reiter entfernen, Hinweis/Knopf „Zu den Wortlisten“), `PencilCase.tsx` (Eintrag „Wortlisten“ unter Sprache & Rätsel), `EditorView.tsx` + Hauptmenü (Eintrag „Wortlisten …“), Styles in der vorhandenen CSS-Datei des Editors.
 
 **Interfaces:**
+
 - `api/wordlists.ts`: `fetchWordLists(): Promise<WordListInfo[]>`, `fetchWordList(id): Promise<WordList>`, `fetchFirstImages(words: string[]): Promise<FirstImage[]>` (stückelt in 40er-Pakete).
 - `wordListState.ts` (zustand-Store, lebt solange die Sitzung): `{ listId: string; filter: WordListFilter; selected: string[]; pictures: Record<string, FoundImageChoice | null> }` mit Aktionen `setList`, `setFilter`, `toggle(word)`, `selectAll(words)`, `clear()`; Vorgabe-Liste `nrw`.
 - Eigene Liste: Auswahlfeld zeigt Länder, `abgen`, dann „Eigene: <Name>“ aus `wordsearchTopics`; „+ Eigene Liste“ öffnet Textfeld (Wörter je Zeile oder durch Komma) mit Name; „Als eigene Liste speichern“ speichert die Auswahl; Löschen über Knopf neben dem Auswahlfeld.
@@ -150,10 +181,12 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 6: Bilder holen, tauschen, aufs Blatt
 
 **Files:**
+
 - Create: `apps/web/src/components/wordlists/PicturePanel.tsx`
 - Modify: `WordListDialog.tsx`, `apps/web/src/state/imageImport.ts` falls nötig
 
 **Interfaces:**
+
 - Consumes: `fetchFirstImages`, `ImageSearchPanel({ source, onPicked })`, `importImage(source, found): Promise<UploadedAsset>`, `insertUploadedImages(assets, at?)`.
 - „Bilder holen“ (Knopf, aktiv bei ≥ 1 Auswahl) füllt `pictures` für Wörter ohne Eintrag; Raster je Wort: Vorschau (`previewUrl`) oder „kein Bild“, Knopf „Anderes Bild“ (öffnet `ImageSearchPanel` mit Wort als Suchtext und Quellenwahl BildWort/ARASAAC; Wahl ersetzt `pictures[word]` durch das übernommene Asset), Knopf „Aufs Blatt“; Ziehen: `draggable` mit demselben Datentyp, den die Bildsuche schon beim Ablegen auf der Seite nutzt (falls keiner existiert: Klick genügt, Ziehen entfällt – in der Übergabe nennen).
 - `FoundImageChoice = { source: ImageSource; image: FoundImage; asset?: Asset }` – `asset` wird bei erster Übernahme gemerkt, damit ein Bild nicht doppelt importiert wird.
@@ -166,10 +199,12 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 7: Übung erstellen – vorhandene Formate
 
 **Files:**
+
 - Create: `apps/web/src/components/wordlists/exercises.ts`, `apps/web/src/components/wordlists/exercises.test.ts`
 - Modify: `WordListDialog.tsx`, `apps/web/src/state/actions.ts` (`InsertOptions` um `taskConfig?: Record<string, unknown>` und `patch?: Partial<Item>` erweitern; `insertItem` mischt sie nach `createItemOfType` ein)
 
 **Interfaces:**
+
 - `export type ExerciseId = 'wordSearch' | 'scramble' | 'crossword' | 'syllablePuzzle' | 'gapWords' | 'abcOrder' | 'pictureWrite' | 'wordPictureMatch'`
 - `export function exerciseOptions(): { id: ExerciseId; label: string; needsPictures: boolean }[]` – Labels: Wortsuche, Schüttelwörter, Kreuzworträtsel, Silbenrätsel, Lückenwörter, ABC-Ordnen, Schreib das Wort zum Bild, Bild-Wort-Zuordnung.
 - `export function exerciseInsert(id, words: WordEntry[], context: { pictures: Record<string, string /*assetId*/>; containsAll?: string }): InsertOptions[]` (rein, testbar):
@@ -188,10 +223,12 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 8: Neue Aufgabenarten Lückenwörter und ABC-Ordnen
 
 **Files:**
+
 - Create: `packages/generators/src/generators/wordExercises.ts` (+ `.test.ts`), `packages/render/src/fields/wordExercises.tsx` (+ `.test.tsx`)
 - Modify: alle Stellen der Verdrahtungs-Checkliste; Eigenschaften: Textfeld „Wörter (eines je Zeile)“ für beide; gapWords zusätzlich Select „Lücken“ (Vokale / bestimmte Buchstaben / zufällig) und Feld „Buchstaben“.
 
 **Interfaces:**
+
 - `GapWordsConfig = BaseTaskConfig & { words?: string[]; gaps?: 'vowels' | 'letters' | 'random'; letters?: string }`. Zeile 14 mm, zwei Spalten wenn Breite ≥ 120 mm. Slots je Wort `w{i}.p{k}` – Teile in Reihenfolge; Lücke = role `solution` (Wert = fehlende Buchstaben), Rest `given`. „vowels“: a e i o u ä ö ü und au ei eu ie als Einheit; „letters“: Einheiten aus `parseUnits(letters)`; „random“: ein Buchstabe je Wort (nicht der erste). Wort ohne Lücke → wird weggelassen, Warnung.
 - `AbcOrderConfig = BaseTaskConfig & { words?: string[] }`. Slots `w{k}` (gemischt, given) und `o{k}` (solution, k-tes Wort alphabetisch, `localeCompare('de')`). Darstellung: Wörter oben als Reihe, darunter nummerierte Schreiblinien (12 mm).
 - Zu viele Wörter: so viele wie passen, `warn('words', 'Es passen nur N Wörter ins Feld.')` aus `validate`? – nein, `validate` kennt keine Kapazität: Generator nimmt die ersten N; Eigenschaftsfeld zeigt „N von M Wörtern passen“.
@@ -205,10 +242,12 @@ Je Land: amtliche Datei laden (Quellen im Entwurf), Wörter extrahieren, Wortzah
 ### Task 9: Neue Aufgabenarten mit Bildern
 
 **Files:**
+
 - Create: `packages/generators/src/generators/pictureExercises.ts` (+ test), `packages/render/src/fields/pictureExercises.tsx` (+ test)
 - Modify: Verdrahtungs-Checkliste; `packages/model/src/validate.ts` (Bildbezüge in `task.config.pictures` prüfen wie `distractorAssetIds`, aber nur Warnung, kein Fehler – siehe Review Focus 4)
 
 **Interfaces:**
+
 - `PictureWordsConfig = BaseTaskConfig & { words?: string[]; pictures?: Record<string, string>; lines?: boolean }` für beide Arten.
 - `pictureWrite`: Zellen je Wort `w{i}.img` (given, Wert = assetId) und `w{i}.word` (solution). Kacheln 40 mm breit, Bild 26 mm hoch, darunter Schreiblinie; so viele Spalten wie passen.
 - `wordPictureMatch`: `l{i}` (given, assetId) links, `r{j}` (given, Wort, gemischt), `m{i}` (solution, Wert = j). Zeilenhöhe 24 mm. Lösung: Linien von Punkt links nach Punkt rechts in Lösungsfarbe.

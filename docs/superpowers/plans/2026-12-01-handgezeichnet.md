@@ -35,11 +35,13 @@
 ### Task 1: Kern – Kanten, Startwert, krumme Pfade
 
 **Files:**
+
 - Create: `packages/render/src/handDrawn/geometry.ts`, `packages/render/src/handDrawn/rough.ts`
 - Test: `packages/render/src/handDrawn/handDrawn.test.ts`
 - Modify: `packages/render/package.json` (Abhängigkeit `roughjs@^4.6.6`)
 
 **Interfaces:**
+
 - Produces:
   - `interface Edge { x1: number; y1: number; x2: number; y2: number; width: number; color: string; dash?: string }` (mm)
   - `type Outline = { kind: 'edge'; edge: Edge } | { kind: 'ellipse'; cx: number; cy: number; rx: number; ry: number; width: number; color: string; dash?: string } | { kind: 'poly'; points: [number, number][]; closed: boolean; width: number; color: string; dash?: string } | { kind: 'path'; d: string; width: number; color: string; dash?: string }`
@@ -63,11 +65,13 @@
 ### Task 2: Sammeln aus dem DOM und `RoughOverlay`
 
 **Files:**
+
 - Create: `packages/render/src/handDrawn/collect.ts`, `packages/render/src/handDrawn/RoughOverlay.tsx`, `packages/render/src/handDrawn/settle.ts`
 - Modify: `packages/render/src/fields/index.tsx` (`FieldContent` → Fragment aus bisherigem Inhalt + `<RoughOverlay>`), `packages/render/src/components/PageFrameView.tsx` (Overlay im Rahmen), `packages/render/src/styles.ts`, `packages/render/src/index.ts` (Export `roughSettled`)
 - Test: `packages/render/src/handDrawn/collect.test.ts`
 
 **Interfaces:**
+
 - Consumes: Task 1.
 - Produces:
   - `type Measure = (el: HTMLElement, root: HTMLElement) => { x: number; y: number; width: number; height: number }` (mm, relativ zu `root`); Standard `offsetMeasure` über `offsetLeft/Top`-Kette bis `root`, px → mm mit `25.4/96`.
@@ -88,6 +92,7 @@
 ### Task 3: Ausnahmen markieren
 
 **Files:**
+
 - Modify: `packages/render/src/fields/lineature.tsx` (Wurzel `.ab-lined`), `wordProblem.tsx` (Schreiblinien `.ab-wordproblem-line`), `media.tsx` (QR), `chart.tsx` (Formel-Wurzel `data-ab-straight`; Datenbalken/-linien/Tortenstücke `data-ab-exact`, Achsen nicht), `math.tsx` (Uhr: Zeiger + Striche `data-ab-exact`, Zifferblatt-Kreis nicht; Zahlenstrahl: Striche, Markierungen, Bögen/Sprünge `data-ab-exact`, Grundlinie + Pfeilspitze der Achse nicht; Pfeilbild/Kette: Pfeile `data-ab-exact`), `advanced.tsx` (Geobrett-Gummis `data-ab-exact`, Speichen des Operatorfelds/Rechenrads nicht), `image.tsx`/`phonicsPictures.tsx` (Bildwurzel `data-ab-straight`), Lineatur in anderen Feldern (Suche nach `LinedText`/Lineatur-Hilfen).
 - Test: `packages/render/src/fields/fields.test.tsx`
 
@@ -102,6 +107,7 @@
 ### Task 4: Druckansicht wartet auf krumme Linien
 
 **Files:**
+
 - Modify: `apps/web/src/views/PrintView.tsx`
 - Test: `apps/web/src/views/PrintView.test.tsx` (falls vorhanden, sonst neue Datei)
 
@@ -116,6 +122,7 @@
 ### Task 5: E2E, PDF, Vorschau, Doku
 
 **Files:**
+
 - Create: `e2e/handgezeichnet.spec.ts`
 - Modify: `apps/web/src/components/editor/ExercisePreview.tsx` (Stil des aktuellen Blatts übernehmen), `CHANGELOG.md` („### Handgezeichnet“), `docs/entscheidungen.md` („E-Handgezeichnet“), `docs/phase-2-abschluss.md` Punkt 4 (erledigt-Vermerk), Hilfe-Text falls die Einstellung dort beschrieben ist.
 

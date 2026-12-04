@@ -535,6 +535,72 @@ describe('4.4 Austausch und Freigabe', () => {
     expect(documents).toHaveLength(2);
   });
 
+  it('erzeugt beim Einlesen Übungen, die nur Vorgaben haben (KI-Dateien)', async () => {
+    const base = exampleDocument();
+    const task = (config: Record<string, unknown>) => ({
+      id: 'ki-aufgabe',
+      x: 20,
+      y: 40,
+      width: 170,
+      height: 60,
+      rotation: 0,
+      locked: false,
+      type: 'task',
+      kind: 'operations',
+      mode: 'generated',
+      config,
+      generator: { version: 'operations@1.0.0', reseed: 0 },
+      resolved: [],
+    });
+    const send = (config: Record<string, unknown>) =>
+      app.inject({
+        headers: { 'X-Abgen-Request': '1' },
+        method: 'POST',
+        url: '/api/documents/import',
+        ...upload(
+          zipSync({
+            'document.json': new TextEncoder().encode(
+              JSON.stringify({
+                ...base,
+                assets: {},
+                pages: [{ ...base.pages[0]!, items: [task(config)] }],
+              }),
+            ),
+          }),
+        ),
+        ...auth(),
+      });
+
+    const imported = await send({
+      range: { min: 0, max: 20 },
+      taskType: 'result',
+      operations: ['add'],
+    });
+    expect(imported.statusCode).toBe(201);
+    const { id } = imported.json() as { id: string };
+    const stored = await app.inject({
+      headers: { 'X-Abgen-Request': '1' },
+      method: 'GET',
+      url: `/api/documents/${id}`,
+      ...auth(),
+    });
+    const { document } = stored.json() as { document: WorksheetDocument };
+    const item = document.pages[0]!.items[0] as { resolved: unknown[] };
+    expect(item.resolved.length).toBeGreaterThan(0);
+
+    const rejected = await send({ range: { min: 0, max: 20 }, taskType: 'result' });
+    expect(rejected.statusCode).toBe(422);
+    expect(rejected.json()).toMatchObject({
+      error: 'Arbeitsblatt ist ungültig',
+      problems: [
+        {
+          path: 'pages[0].items[0].resolved',
+          message: 'Aus den Vorgaben (config) ließ sich keine Aufgabe erzeugen',
+        },
+      ],
+    });
+  });
+
   it('weist eine beschädigte Datei verständlich ab', async () => {
     const response = await app.inject({
       headers: { 'X-Abgen-Request': '1' },

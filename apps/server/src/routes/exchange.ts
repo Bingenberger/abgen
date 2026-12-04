@@ -5,14 +5,15 @@ import {
   MAX_EXCHANGE_BYTES,
   exchangeFileName,
   newId,
+  parseIncomingDocument,
   type ExchangeManifest,
   type WorksheetDocument,
 } from '@abgen/model';
+import { fillTasks } from '@abgen/generators';
 import type { FastifyPluginAsync } from 'fastify';
 import { unzipSync, zipSync } from 'fflate';
 import { z } from 'zod';
 import { currentUser } from './auth.js';
-import { parseBody } from './documents.js';
 import { sha256 } from '../assets/store.js';
 import type { AssetRecord, Storage } from '../repositories/index.js';
 
@@ -103,7 +104,8 @@ export const exchangeRoutes =
         return reply.status(422).send({ error: 'Arbeitsblatt nicht lesbar' });
       }
 
-      const parsed = parseBody(raw);
+      // Übungen, die nur Vorgaben haben (etwa von einer KI gebaut), hier erzeugen.
+      const parsed = parseIncomingDocument(raw, fillTasks);
       if (!parsed.ok) {
         return reply
           .status(422)

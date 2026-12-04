@@ -35,9 +35,15 @@ export function exchangeFileName(title: string): string {
   return `${safe}${EXCHANGE_EXTENSION}`;
 }
 
-/** Ein von außen kommendes Dokument (API, Datei) auf den aktuellen Stand bringen und prüfen. */
-export function parseIncomingDocument(body: unknown): ParseResult {
-  return safeParseDocument(migrate(body).document);
+/**
+ * Ein von außen kommendes Dokument (API, Datei) auf den aktuellen Stand bringen und prüfen.
+ * `prepare` läuft nach der Strukturprüfung (beim Einlesen: leere Übungen erzeugen).
+ */
+export function parseIncomingDocument(
+  body: unknown,
+  prepare?: (document: WorksheetDocument) => WorksheetDocument,
+): ParseResult {
+  return safeParseDocument(migrate(body).document, prepare);
 }
 
 /** Eingelesenes Blatt: neue ID, eigene Autorschaft, jetzt geändert. */

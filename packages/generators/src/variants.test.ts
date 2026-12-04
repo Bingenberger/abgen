@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createDocument,
   documentFromStarter,
   exampleDocument,
   newId,
@@ -76,5 +77,29 @@ describe('fillTasks', () => {
     for (const task of tasks) expect(task.resolved.length).toBeGreaterThan(0);
     // Erst damit ist das Dokument speicherbar.
     expect(() => parseDocument(document)).not.toThrow();
+  });
+});
+
+describe('fillTasks mit Vorgaben von außen', () => {
+  it('bricht bei unbrauchbaren Vorgaben nicht ab; die Aufgabe bleibt leer', () => {
+    const document = createDocument({ title: 'KI' });
+    const broken = {
+      id: 't1',
+      x: 0,
+      y: 0,
+      width: 100,
+      height: 40,
+      rotation: 0,
+      locked: false,
+      type: 'task' as const,
+      kind: 'operations' as const,
+      mode: 'generated' as const,
+      config: { range: { min: 0, max: 20 } },
+      generator: { version: 'operations@1.0.0', reseed: 0 },
+      resolved: [],
+      display: {},
+    };
+    const filled = fillTasks({ ...document, pages: [{ ...document.pages[0]!, items: [broken] }] });
+    expect((filled.pages[0]!.items[0] as { resolved: unknown[] }).resolved).toEqual([]);
   });
 });

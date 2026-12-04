@@ -106,3 +106,84 @@ describe('.ablatt im Browser', () => {
     await expect(freshApi().api.importDocument(file(zip))).rejects.toMatchObject({ status: 422 });
   });
 });
+
+describe('.ablatt von einer KI: Übungen nur mit Vorgaben', () => {
+  const task = (id: string, config: Record<string, unknown>) => ({
+    id,
+    x: 20,
+    y: 40,
+    width: 170,
+    height: 60,
+    rotation: 0,
+    locked: false,
+    type: 'task',
+    kind: 'operations',
+    mode: 'generated',
+    config,
+    generator: { version: 'operations@1.0.0', reseed: 0 },
+    resolved: [],
+  });
+  const withItems = (items: unknown[]) => {
+    const document = createDocument({ title: 'Von der KI' });
+    return { ...document, pages: [{ ...document.pages[0]!, items }] };
+  };
+  const ablatt = (document: unknown) =>
+    file(zipSync({ 'document.json': strToU8(JSON.stringify(document)) }));
+  const operations = { range: { min: 0, max: 20 }, taskType: 'result', operations: ['add'] };
+
+  it('erzeugt die Aufgaben beim Einlesen', async () => {
+    const { api } = freshApi();
+    const { id } = await api.importDocument(ablatt(withItems([task('t1', operations)])));
+    const { document } = await api.getDocument(id);
+    const item = document.pages[0]!.items[0] as { resolved: unknown[] };
+    expect(item.resolved.length).toBeGreaterThan(0);
+  });
+
+  it('meldet Vorgaben, aus denen keine Aufgabe entsteht, mit dem Feld', async () => {
+    const { api } = freshApi();
+    await expect(
+      api.importDocument(
+        ablatt(withItems([task('t1', { range: { min: 0, max: 20 }, taskType: 'result' })])),
+      ),
+    ).rejects.toMatchObject({
+      status: 422,
+      message: 'Arbeitsblatt ist ungültig',
+      problems: [
+        {
+          path: 'pages[0].items[0].resolved',
+          message: 'Aus den Vorgaben (config) ließ sich keine Aufgabe erzeugen',
+        },
+      ],
+    });
+    expect((await api.listDocuments()).documents).toEqual([]);
+  });
+
+  it('nimmt ein Dokument ohne frames, groups und assets an', async () => {
+    const { api } = freshApi();
+    const bare: Record<string, unknown> = { ...withItems([]) };
+    for (const key of ['frames', 'groups', 'assets']) delete bare[key];
+    bare.pages = withItems([]).pages.map((page) => ({ ...page, frameId: undefined }));
+    await expect(api.importDocument(ablatt(bare))).resolves.toMatchObject({ title: 'Von der KI' });
+  });
+
+  it('nimmt ein Bild ohne Datei im Archiv an', async () => {
+    const source = freshApi();
+    const asset = await source.images.upload(
+      new File([png()], 'h.png', { type: 'image/png' }),
+      fields,
+    );
+    const document = { ...withItems([]), assets: { [asset.id]: asset } };
+    await expect(freshApi().api.importDocument(ablatt(document))).resolves.toMatchObject({
+      title: 'Von der KI',
+    });
+  });
+
+  it('lehnt doppelte Feld-IDs mit Problem ab', async () => {
+    const { api } = freshApi();
+    await expect(
+      api.importDocument(
+        ablatt(withItems([task('gleich', operations), task('gleich', operations)])),
+      ),
+    ).rejects.toMatchObject({ status: 422, problems: expect.arrayContaining([expect.anything()]) });
+  });
+});

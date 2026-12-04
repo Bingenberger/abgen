@@ -3,8 +3,10 @@
  * der Datenbank des Browsers. Was es ohne Server nicht gibt, meldet 501; die Oberfläche
  * blendet es über `capabilities` aus.
  */
+import type { WorksheetDocument } from '@abgen/model';
 import { ApiError, type ApiUser } from '../../api/types.js';
 import type { Api } from '../types.js';
+import { assetStore, type AssetStore } from './assets.js';
 import { type OpenDatabase } from './db.js';
 import { dictionaryStore } from './dictionary.js';
 import { documentStore, validDocument } from './documents.js';
@@ -24,7 +26,13 @@ export const NOT_AVAILABLE = 'In der HTML-Fassung nicht verfügbar.';
 
 const unavailable = (): Promise<never> => Promise.reject(new ApiError(501, NOT_AVAILABLE));
 
-export function createLocalApi(open: OpenDatabase): Api {
+/** Bildadressen eines Blattes bereitlegen, bevor die Oberfläche es zeichnet. */
+async function withImages(assets: AssetStore, document: WorksheetDocument) {
+  await assets.ensureUrls(Object.values(document.assets).map((asset) => asset.hash));
+  return document;
+}
+
+export function createLocalApi(open: OpenDatabase, assets: AssetStore = assetStore(open)): Api {
   const documents = documentStore(open);
   const templates = templateStore(open, LOCAL_USER.id);
   const dictionary = dictionaryStore(open);
@@ -50,7 +58,7 @@ export function createLocalApi(open: OpenDatabase): Api {
     createDocument: async (document) => saved(await documents.create(validDocument(document))),
     getDocument: async (id) => {
       const entry = await documents.get(id);
-      return { ...saved(entry), document: entry.body };
+      return { ...saved(entry), document: await withImages(assets, entry.body) };
     },
     saveDocument: async (id, document) => saved(await documents.save(id, validDocument(document))),
     schoolDocuments: unavailable,
@@ -73,7 +81,9 @@ export function createLocalApi(open: OpenDatabase): Api {
     deleteTemplate: (id) => templates.remove(id),
     setTemplateFavorite: (id, favorite) => templates.setFavorite(id, favorite),
     setDefaultTemplate: (templateId) => templates.setDefault(templateId),
-    templateDocument: async (templateId) => ({ document: await templates.build(templateId) }),
+    templateDocument: async (templateId) => ({
+      document: await withImages(assets, await templates.build(templateId)),
+    }),
     createFromTemplate: async (templateId, title) =>
       saved(await documents.create(await templates.build(templateId, title))),
 

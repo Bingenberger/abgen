@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchImage, searchImages, trustedImageUrl, type SourceConfig } from './sources.js';
+import {
+  fetchImage,
+  importLicense,
+  searchImages,
+  trustedImageUrl,
+  type SourceConfig,
+} from './sources.js';
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -224,5 +230,20 @@ describe('Kopfzeilen der Anfrage', () => {
     };
     await searchImages('arasaac', 'Hund', 1, setup);
     expect(seen(setup)).toBe('abgen/1.0');
+  });
+});
+
+describe('Lizenz beim Übernehmen', () => {
+  it('bestimmt die Lizenz aus der Quelle', () => {
+    expect(importLicense('arasaac', '7202', '')).toMatchObject({
+      spdx: 'CC-BY-NC-SA-4.0',
+      sourceUrl: 'https://arasaac.org/pictograms/de/7202',
+    });
+    expect(importLicense('bildwort', 'hund', '').spdx).toBe('CC-BY-4.0');
+    expect(importLicense('galerie', '1', 'https://bilder.example')).toEqual({
+      spdx: 'CC0-1.0',
+      attributionRequired: false,
+      sourceUrl: 'https://bilder.example/',
+    });
   });
 });

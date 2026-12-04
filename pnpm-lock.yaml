@@ -293,6 +293,9 @@ importers:
       '@abgen/generators':
         specifier: workspace:*
         version: link:../../packages/generators
+      '@abgen/images':
+        specifier: workspace:*
+        version: link:../../packages/images
       '@abgen/model':
         specifier: workspace:*
         version: link:../../packages/model

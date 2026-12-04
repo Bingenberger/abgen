@@ -8,6 +8,7 @@ import type { Config } from '../config.js';
 import type { Storage } from '../repositories/index.js';
 import {
   fetchImage as fetchSourceImage,
+  importLicense,
   imageSize,
   SERVER_USER_AGENT,
   svgIsSafe,
@@ -15,7 +16,6 @@ import {
   searchImages,
   SourceError,
   trustedImageUrl,
-  type ImageSource,
   type SourceConfig,
 } from '@abgen/images';
 
@@ -70,41 +70,6 @@ function galleryOrigin(value: string): string {
   } catch {
     return '';
   }
-}
-
-/** Lizenzangaben, wie das Bildlager sie speichert. */
-interface StoredLicense {
-  spdx: string;
-  author?: string;
-  sourceUrl?: string;
-  attributionRequired: boolean;
-  attributionText?: string;
-}
-
-/**
- * Lizenz eines übernommenen Bildes – vom Server aus der Quelle bestimmt, nie aus
- * Angaben des Browsers.
- */
-function licenseFor(source: ImageSource, id: string, origin: string): StoredLicense {
-  if (source === 'arasaac') {
-    return {
-      spdx: 'CC-BY-NC-SA-4.0',
-      author: 'Sergio Palao (ARASAAC)',
-      sourceUrl: `https://arasaac.org/pictograms/de/${encodeURIComponent(id)}`,
-      attributionRequired: true,
-      attributionText: 'Piktogramm: Sergio Palao · ARASAAC (arasaac.org) · CC BY-NC-SA 4.0',
-    };
-  }
-  if (source === 'bildwort') {
-    return {
-      spdx: 'CC-BY-4.0',
-      author: 'symbole.urff.app',
-      sourceUrl: `https://symbole.urff.app/api/v1/symbols/${encodeURIComponent(id)}`,
-      attributionRequired: true,
-      attributionText: 'symbole.urff.app · CC BY 4.0',
-    };
-  }
-  return { spdx: 'CC0-1.0', attributionRequired: false, sourceUrl: `${origin}/` };
 }
 
 /** Bildsuche in ARASAAC, BildWort und der Schulgalerie; Übernahme ins Bildlager. */
@@ -254,7 +219,7 @@ export const imageSearchRoutes =
           ],
           ...(size ? { widthPx: size.width, heightPx: size.height } : {}),
         },
-        license: licenseFor(source, id, setup.galleryOrigin),
+        license: importLicense(source, id, setup.galleryOrigin),
       });
       return reply.status(201).send({ asset });
     });

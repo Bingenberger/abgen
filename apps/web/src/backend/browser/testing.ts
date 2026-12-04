@@ -1,12 +1,25 @@
 import 'fake-indexeddb/auto';
+import { assetStore } from './assets.js';
 import { createLocalApi } from './localApi.js';
 import { openDatabase } from './db.js';
 
 let counter = 0;
 
-/** Frische, leere Datenbank je Test. */
-export function freshApi() {
-  const name = `abgen-test-${++counter}-${Math.random().toString(36).slice(2)}`;
+/**
+ * Frische, leere Datenbank je Test – oder mit `name` dieselbe Datenbank in einer neuen
+ * „Sitzung“ (wie nach dem Neuladen der Seite).
+ */
+export function freshApi(
+  name = `abgen-test-${++counter}-${Math.random().toString(36).slice(2)}`,
+  fetchImpl?: typeof fetch,
+) {
   const open = () => openDatabase(name);
-  return { api: createLocalApi(open), open };
+  const assets = assetStore(open);
+  return {
+    name,
+    open,
+    assets,
+    images: assets.images(fetchImpl),
+    api: createLocalApi(open, assets),
+  };
 }

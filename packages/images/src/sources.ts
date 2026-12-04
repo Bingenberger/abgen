@@ -238,3 +238,38 @@ export async function fetchImage(
   if (data.length > MAX_SOURCE_IMAGE) throw new SourceError('Das Bild ist zu groß.');
   return { data, mime };
 }
+
+/** Lizenzangaben, wie das Bildlager sie speichert. */
+export interface StoredLicense {
+  spdx: string;
+  author?: string;
+  sourceUrl?: string;
+  attributionRequired: boolean;
+  attributionText?: string;
+}
+
+/**
+ * Lizenz eines übernommenen Bildes – aus der Quelle bestimmt, nie aus Angaben, die der
+ * Browser mitschickt.
+ */
+export function importLicense(source: ImageSource, id: string, origin: string): StoredLicense {
+  if (source === 'arasaac') {
+    return {
+      spdx: 'CC-BY-NC-SA-4.0',
+      author: 'Sergio Palao (ARASAAC)',
+      sourceUrl: `https://arasaac.org/pictograms/de/${encodeURIComponent(id)}`,
+      attributionRequired: true,
+      attributionText: 'Piktogramm: Sergio Palao · ARASAAC (arasaac.org) · CC BY-NC-SA 4.0',
+    };
+  }
+  if (source === 'bildwort') {
+    return {
+      spdx: 'CC-BY-4.0',
+      author: 'symbole.urff.app',
+      sourceUrl: `https://symbole.urff.app/api/v1/symbols/${encodeURIComponent(id)}`,
+      attributionRequired: true,
+      attributionText: BILDWORT_ATTRIBUTION,
+    };
+  }
+  return { spdx: 'CC0-1.0', attributionRequired: false, sourceUrl: `${origin}/` };
+}

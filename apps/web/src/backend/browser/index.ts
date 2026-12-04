@@ -3,6 +3,7 @@
  * Browsers. Gewählt über `vite build --mode html` (siehe `backendAlias`).
  */
 import type { Backend } from '../types.js';
+import { assetStore } from './assets.js';
 import { openDatabase } from './db.js';
 import { createLocalApi } from './localApi.js';
 
@@ -20,7 +21,8 @@ const later = (): never => {
   throw new Error('In der HTML-Fassung noch nicht verfügbar.');
 };
 
-const api = createLocalApi(open);
+const assets = assetStore(open);
+const api = createLocalApi(open, assets);
 
 export const backend = {
   capabilities: {
@@ -35,14 +37,7 @@ export const backend = {
     localBackup: true,
   },
   api,
-  images: {
-    assetUrl: () => undefined,
-    upload: later,
-    search: later,
-    previewUrl: later,
-    importFound: later,
-    firstImages: later,
-  },
+  images: assets.images(),
   wordLists: { list: later, get: later },
   texts: later,
   personalDictionary: {

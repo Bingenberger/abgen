@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { availableFonts, type FontId, type FrameBlock } from '@abgen/model';
+import { assessmentLevels } from '@abgen/render';
 import { useEditorStore } from '../state/editorStore.js';
 import { useSelectionStore } from '../state/selectionStore.js';
 import {
@@ -10,6 +11,7 @@ import {
   frameBlockLabel,
   FRAME_BLOCK_LABEL,
   removeFrameBlock,
+  setFrameBlock,
   setFrameBlockLabel,
   updateFrame,
 } from '../state/documentActions.js';
@@ -170,6 +172,38 @@ export function FrameDialog({ open, onClose }: FrameDialogProps) {
                               }
                             />
                           ) : null}
+                          {block.kind === 'selfAssessment' ? (
+                            <>
+                              <select
+                                aria-label="Art der Selbsteinschätzung"
+                                value={block.style}
+                                onChange={(event) =>
+                                  setFrameBlock(frame.id, area, rowIndex, blockIndex, {
+                                    style: event.target.value as 'smileys' | 'stars' | 'traffic',
+                                  })
+                                }
+                              >
+                                <option value="smileys">Gesichter</option>
+                                <option value="stars">Sterne</option>
+                                <option value="traffic">Ampel</option>
+                              </select>
+                              <select
+                                aria-label="Stufen der Selbsteinschätzung"
+                                value={assessmentLevels(block.style, block.levels)}
+                                onChange={(event) =>
+                                  setFrameBlock(frame.id, area, rowIndex, blockIndex, {
+                                    levels: Number(event.target.value),
+                                  })
+                                }
+                              >
+                                {[2, 3, 4, 5].map((count) => (
+                                  <option key={count} value={count}>
+                                    {count} Stufen
+                                  </option>
+                                ))}
+                              </select>
+                            </>
+                          ) : null}
                           <button
                             type="button"
                             aria-label={`${FRAME_BLOCK_LABEL[block.kind]} entfernen`}
@@ -206,6 +240,19 @@ export function FrameDialog({ open, onClose }: FrameDialogProps) {
                     ))}
                   </select>
                 </label>
+                <Checkbox
+                  label="Zeilen abwechselnd hinterlegen"
+                  checked={Boolean(frame.stripes?.[area])}
+                  onChange={(checked) =>
+                    updateFrame(frame.id, {
+                      stripes: {
+                        header: frame.stripes?.header ?? false,
+                        footer: frame.stripes?.footer ?? false,
+                        [area]: checked,
+                      },
+                    })
+                  }
+                />
                 <div className="button-row">
                   <button
                     type="button"

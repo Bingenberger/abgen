@@ -151,3 +151,35 @@ describe('Bildübungen der Wortlisten-Werkstatt', () => {
     expect(result.ok ? [] : result.problems).toEqual([]);
   });
 });
+
+describe('Selbsteinschätzung und hinterlegte Zeilen im Rahmen', () => {
+  const withFrame = (block: unknown, extra: Record<string, unknown> = {}) => {
+    const document = createDocument({ seed: 1, now: new Date(0) });
+    const id = document.pages[0]!.frameId!;
+    const frame = { ...document.frames[id]!, footer: [{ blocks: [block] }], ...extra };
+    return { ...document, frames: { [id]: frame } };
+  };
+
+  it('nimmt 2 bis 5 Stufen an, sonst nicht', () => {
+    for (const levels of [2, 3, 4, 5]) {
+      expect(
+        safeParseDocument(withFrame({ kind: 'selfAssessment', style: 'smileys', levels })).ok,
+      ).toBe(true);
+    }
+    for (const levels of [1, 6, 2.5]) {
+      expect(
+        safeParseDocument(withFrame({ kind: 'selfAssessment', style: 'smileys', levels })).ok,
+      ).toBe(false);
+    }
+  });
+
+  it('kennt das Hinterlegen der Zeilen je Kopf- und Fußzeile', () => {
+    const parsed = safeParseDocument(
+      withFrame({ kind: 'pageNumber', format: 'n' }, { stripes: { header: false, footer: true } }),
+    );
+    expect(parsed.ok && Object.values(parsed.document.frames)[0]!.stripes).toEqual({
+      header: false,
+      footer: true,
+    });
+  });
+});

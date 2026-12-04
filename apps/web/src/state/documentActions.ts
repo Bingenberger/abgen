@@ -57,7 +57,7 @@ export function defaultBlock(kind: FrameBlock['kind']): FrameBlock {
     case 'image':
       return { kind: 'image', assetId: '' };
     case 'selfAssessment':
-      return { kind: 'selfAssessment', style: 'smileys' };
+      return { kind: 'selfAssessment', style: 'smileys', levels: 3 };
   }
 }
 
@@ -180,6 +180,23 @@ export function setFrameBlockLabel(
     },
     { coalesceKey: `frame-label-${id}-${area}-${rowIndex}-${blockIndex}` },
   );
+}
+
+/** Art und Stufenzahl einer Selbsteinschätzung ändern. */
+export function setFrameBlock(
+  id: string,
+  area: 'header' | 'footer',
+  rowIndex: number,
+  blockIndex: number,
+  patch: { style?: 'smileys' | 'stars' | 'traffic'; levels?: number },
+): void {
+  editor().apply('Selbsteinschätzung ändern', (draft) => {
+    const block = draft.frames[id]?.[area][rowIndex]?.blocks[blockIndex];
+    if (block?.kind !== 'selfAssessment') return;
+    if (patch.style) block.style = patch.style;
+    if (patch.levels !== undefined)
+      block.levels = Math.min(5, Math.max(2, Math.round(patch.levels)));
+  });
 }
 
 export function frameBlockLabel(block: FrameBlock): string {

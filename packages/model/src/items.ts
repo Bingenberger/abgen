@@ -200,6 +200,8 @@ export const numberingItemSchema = z.object({
   start: z.number().int().optional(),
   font: fontRefSchema.optional(),
   fontSize: z.number().positive().optional(),
+  /** Schriftfarbe, z. B. Weiß auf einer dunklen Marke; fehlt sie, gilt die Textfarbe. */
+  color: colorSchema.optional(),
 });
 export type NumberingItem = z.infer<typeof numberingItemSchema>;
 

@@ -26,6 +26,7 @@ export {
   frameFooterHeight,
   FRAME_ROW_HEIGHT,
   POINTS_COLUMN_WIDTH,
+  assessmentLevels,
 } from './PageFrameView.js';
 
 /** Lage, Größe und Drehung eines Feldes als CSS. */

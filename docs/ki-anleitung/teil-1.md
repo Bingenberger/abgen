@@ -204,7 +204,8 @@ Leere Lineaturen zum Schreiben brauchen kein Textfeld.
   niedriger als das Feld. `padding` 2–3 mm hält den Text vom Rand fern.
 - **Nummern** (`numbering`, `auto: true`) zählen durchs ganze Dokument. Soll jede Seite bei 1
   beginnen, bekommt die erste Nummer der Seite `"start": 1`. Für Legenden („1 = Grundaufgabe“)
-  Text statt `numbering` nehmen – sonst zählen sie mit.
+  Text statt `numbering` nehmen – sonst zählen sie mit. Auf einer dunklen Marke (Kreis,
+  Quadrat) die Ziffer hell setzen: `"color": "#ffffff"`.
 - **Tabellen** zentrieren den Zellinhalt. Andere Ausrichtung am Absatz:
   `{ "type": "paragraph", "attrs": { "align": "left" }, "content": [...] }`.
 - **Fett** wirkt nur bei Schriften mit Fettschnitt (Spalte „Fett“ in Teil 2).
@@ -224,9 +225,10 @@ Drucken entsteht je Lerngruppe ein Blatt. Varianten derselben Aufgabe für versc
   Deckblatt) haben keinen Rahmen.
 - Kopf- und Fußzeile bestehen aus Zeilen zu je 10 mm. Blöcke außer Name und Datum:
   `{ "kind": "pageNumber", "format": "n" }` (Seitenzahl), `{ "kind": "text", "content": … }`
-  und `{ "kind": "selfAssessment", "style": "smileys" }` (auch `stars`, `traffic`). Ein
-  „So gut kann ich das“-Kasten am Heftende ist ein eigener Rahmen mit je einer Fußzeile aus
-  Text und Selbsteinschätzung.
+  und `{ "kind": "selfAssessment", "style": "smileys", "levels": 3 }` (auch `stars`,
+  `traffic`; `levels` 2–5 Stufen). Ein „So gut kann ich das“-Kasten am Heftende ist ein eigener
+  Rahmen mit je einer Fußzeile aus Text und Selbsteinschätzung; `"stripes": { "header": false,
+"footer": true }` am Rahmen hinterlegt jede zweite Zeile.
 
 ## 5. Gestaltung für die Grundschule
 

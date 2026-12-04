@@ -2,7 +2,7 @@ import { newId } from '@abgen/model';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { currentUser } from './auth.js';
-import { imageSize, isSupportedImage, svgIsSafe } from '../assets/images.js';
+import { imageSize, isSupportedImage, svgIsSafe } from '@abgen/images';
 import { sha256 } from '../assets/store.js';
 import type { Storage } from '../repositories/index.js';
 

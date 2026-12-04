@@ -3,19 +3,33 @@ import { newId } from '@abgen/model';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { currentUser } from './auth.js';
-import { imageSize, svgIsSafe } from '../assets/images.js';
 import { sha256 } from '../assets/store.js';
 import type { Config } from '../config.js';
 import type { Storage } from '../repositories/index.js';
 import {
-  fetchImage,
+  fetchImage as fetchSourceImage,
+  imageSize,
+  SERVER_USER_AGENT,
+  svgIsSafe,
   IMAGE_SOURCES,
   searchImages,
   SourceError,
   trustedImageUrl,
   type ImageSource,
   type SourceConfig,
-} from '../images/sources.js';
+} from '@abgen/images';
+
+/** Bild einer Sammlung als Node-Buffer (für Antworten und das Bildlager). */
+async function fetchImage(
+  url: string,
+  config: SourceConfig,
+): Promise<{ data: Buffer; mime: string }> {
+  const image = await fetchSourceImage(url, config);
+  return {
+    data: Buffer.from(image.data.buffer, image.data.byteOffset, image.data.byteLength),
+    mime: image.mime,
+  };
+}
 
 export interface ImageSearchRoutesOptions {
   storage: Storage;
@@ -104,6 +118,7 @@ export const imageSearchRoutes =
       }
       return {
         galleryOrigin: galleryOrigin(config.GALLERY_ORIGIN),
+        userAgent: SERVER_USER_AGENT,
         ...(galleryToken ? { galleryToken } : {}),
       };
     };

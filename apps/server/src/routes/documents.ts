@@ -1,7 +1,7 @@
 import { closeCollaboration } from '../platform/collab-state.js';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { documentSchema, formatIssues, checkReferences, migrate } from '@abgen/model';
+import { parseIncomingDocument } from '@abgen/model';
 import { currentUser } from './auth.js';
 import { readableDocument } from '../auth/share.js';
 import type { Storage, UserRecord } from '../repositories/index.js';
@@ -20,14 +20,7 @@ export interface DocumentRoutesOptions {
 
 /** Dokument prüfen: erst migrieren, dann Schema und Referenzen. */
 export function parseBody(body: unknown) {
-  const migrated = migrate(body);
-  const result = documentSchema.safeParse(migrated.document);
-  if (!result.success) {
-    return { ok: false as const, problems: formatIssues(result.error) };
-  }
-  const problems = checkReferences(result.data);
-  if (problems.length > 0) return { ok: false as const, problems };
-  return { ok: true as const, document: result.data };
+  return parseIncomingDocument(body);
 }
 
 export const documentRoutes =

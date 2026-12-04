@@ -1,4 +1,13 @@
-import { newId, type WorksheetDocument } from '@abgen/model';
+import {
+  EXCHANGE_EXTENSION,
+  EXCHANGE_VERSION,
+  importedDocument,
+  MAX_EXCHANGE_BYTES,
+  exchangeFileName,
+  newId,
+  type ExchangeManifest,
+  type WorksheetDocument,
+} from '@abgen/model';
 import type { FastifyPluginAsync } from 'fastify';
 import { unzipSync, zipSync } from 'fflate';
 import { z } from 'zod';
@@ -7,39 +16,14 @@ import { parseBody } from './documents.js';
 import { sha256 } from '../assets/store.js';
 import type { AssetRecord, Storage } from '../repositories/index.js';
 
-/** Dateiendung des Austauschformats (Arbeitsauftrag 4.4). */
-export const EXCHANGE_EXTENSION = '.ablatt';
-export const EXCHANGE_VERSION = 1;
-/** Höchstgröße einer Importdatei. */
-export const MAX_EXCHANGE_BYTES = 64 * 1024 * 1024;
-
-export interface ExchangeManifest {
-  format: 'ablatt';
-  version: number;
-  title: string;
-  createdAt: string;
-  /** Welche Anwendung die Datei geschrieben hat. */
-  generator: string;
-}
-
 const paramsSchema = z.object({ id: z.string().min(1) });
-
-/** Dateiname des Downloads. */
-export function exchangeFileName(title: string): string {
-  const safe =
-    title
-      .normalize('NFC')
-      .replaceAll(/[^\p{L}\p{N} _-]/gu, '')
-      .trim()
-      .replaceAll(/\s+/gu, '-')
-      .slice(0, 60) || 'Arbeitsblatt';
-  return `${safe}${EXCHANGE_EXTENSION}`;
-}
 
 export interface ExchangeRoutesOptions {
   storage: Storage;
   version: string;
 }
+
+export { exchangeFileName, MAX_EXCHANGE_BYTES };
 
 /**
  * Austausch zwischen Instanzen (Phase 4.4): ein ZIP mit `document.json`,
@@ -185,11 +169,3 @@ function assetRecord(asset: WorksheetDocument['assets'][string]): Omit<AssetReco
 }
 
 /** Importierte Blätter bekommen eine neue Kennung und die eigene Urheberschaft. */
-function importedDocument(document: WorksheetDocument, authorId: string): WorksheetDocument {
-  const now = new Date().toISOString();
-  return {
-    ...document,
-    id: newId(),
-    meta: { ...document.meta, authorId, updatedAt: now },
-  };
-}

@@ -1,10 +1,10 @@
 import type { License } from '@abgen/model';
 
 /**
- * Bildsuche in freien Sammlungen (ARASAAC, BildWort, Schulgalerie). Alles läuft
- * über den Server: Der Browser spricht keine fremden Dienste an, und gewählte
- * Bilder werden ins eigene Bildlager kopiert – gespeicherte und gedruckte
- * Blätter hängen nicht davon ab, ob eine Sammlung erreichbar ist.
+ * Bildsuche in freien Sammlungen (ARASAAC, BildWort, Schulgalerie). In der Server-Fassung
+ * ruft nur der Server diese Funktionen auf – der Browser spricht dort keine fremden Dienste
+ * an. Die HTML-Fassung ohne Server ruft ARASAAC und BildWort direkt aus dem Browser auf.
+ * Gewählte Bilder werden in beiden Fällen ins eigene Bildlager kopiert.
  */
 
 export const IMAGE_SOURCES = ['arasaac', 'bildwort', 'galerie'] as const;
@@ -15,6 +15,8 @@ export interface SourceConfig {
   galleryOrigin: string;
   /** Optionaler Zugangsschlüssel einer nicht öffentlichen Galerie. */
   galleryToken?: string;
+  /** Kennung in der Anfrage (Server); ohne Angabe kein `User-Agent` (Browser). */
+  userAgent?: string;
   /** Für Tests austauschbar. */
   fetch?: typeof fetch;
 }
@@ -50,7 +52,8 @@ const PER_PAGE = 30;
 const TIMEOUT_MS = 8_000;
 const MAX_JSON = 2 * 1024 * 1024;
 export const MAX_SOURCE_IMAGE = 8 * 1024 * 1024;
-const AGENT = 'abgen/1.0 (Arbeitsblatt-Editor; Bildsuche)';
+/** Kennung, mit der der Server bei den Sammlungen anfragt. */
+export const SERVER_USER_AGENT = 'abgen/1.0 (Arbeitsblatt-Editor; Bildsuche)';
 
 const ARASAAC_LICENSE: License = {
   spdx: 'CC-BY-NC-SA-4.0',
@@ -67,7 +70,10 @@ async function get(url: string, config: SourceConfig, init: RequestInit = {}): P
   try {
     return await (config.fetch ?? fetch)(url, {
       ...init,
-      headers: { 'User-Agent': AGENT, ...(init.headers ?? {}) },
+      headers: {
+        ...(config.userAgent ? { 'User-Agent': config.userAgent } : {}),
+        ...(init.headers ?? {}),
+      },
       redirect: 'error',
       signal: controller.signal,
     });
@@ -221,14 +227,14 @@ export function trustedImageUrl(source: ImageSource, url: string, config: Source
 export async function fetchImage(
   url: string,
   config: SourceConfig,
-): Promise<{ data: Buffer; mime: string }> {
+): Promise<{ data: Uint8Array; mime: string }> {
   const response = await get(url, config);
   if (!response.ok) throw new SourceError('Das Bild ließ sich nicht laden.');
   const mime = (response.headers.get('Content-Type') ?? '').split(';')[0]!.trim().toLowerCase();
   if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(mime)) {
     throw new SourceError('Die Sammlung lieferte kein Bild.');
   }
-  const data = Buffer.from(await response.arrayBuffer());
+  const data = new Uint8Array(await response.arrayBuffer());
   if (data.length > MAX_SOURCE_IMAGE) throw new SourceError('Das Bild ist zu groß.');
   return { data, mime };
 }

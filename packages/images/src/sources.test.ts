@@ -204,3 +204,25 @@ describe('Bilder laden', () => {
     ).rejects.toThrow();
   });
 });
+
+describe('Kopfzeilen der Anfrage', () => {
+  const seen = (setup: SourceConfig) =>
+    new Headers(
+      (vi.mocked(setup.fetch!).mock.calls[0]?.[1] as RequestInit | undefined)?.headers,
+    ).get('User-Agent');
+
+  it('sendet ohne userAgent keinen User-Agent (Browser: keine CORS-Vorabanfrage)', async () => {
+    const setup = config({ 'https://api.arasaac.org/': () => json([]) });
+    await searchImages('arasaac', 'Hund', 1, setup);
+    expect(seen(setup)).toBeNull();
+  });
+
+  it('sendet den angegebenen userAgent (Server)', async () => {
+    const setup = {
+      ...config({ 'https://api.arasaac.org/': () => json([]) }),
+      userAgent: 'abgen/1.0',
+    };
+    await searchImages('arasaac', 'Hund', 1, setup);
+    expect(seen(setup)).toBe('abgen/1.0');
+  });
+});

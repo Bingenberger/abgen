@@ -344,7 +344,7 @@ test.describe('1.4 Anordnen', () => {
   });
 
   test('zeigt die Tastenkürzel im Hilfe-Dialog', async ({ page }) => {
-    const dialog = page.getByRole('dialog', { name: 'Tastenkürzel' });
+    const dialog = page.getByRole('dialog', { name: 'Hilfe' });
     // Direkt nach dem Öffnen des Editors geht im mobilen WebKit (iPad) gelegentlich
     // der erste Tastendruck verloren; F1 öffnet nur, daher ist Wiederholen sicher.
     await expect(async () => {

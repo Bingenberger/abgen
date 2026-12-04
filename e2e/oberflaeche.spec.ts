@@ -164,7 +164,7 @@ test.describe('Kopfzeile und Ecken', () => {
     ]);
     await menu.getByRole('menuitem', { name: /Tastenkürzel und Hilfe/ }).click();
     await expect(menu).toBeHidden();
-    await expect(page.getByRole('dialog', { name: 'Tastenkürzel' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Hilfe' })).toBeVisible();
   });
 
   test('Zoomwert antippen stellt 100 % ein', async ({ page }) => {

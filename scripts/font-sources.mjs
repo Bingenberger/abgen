@@ -7,6 +7,9 @@
  *          sonst wird WOFF2 lokal aus der print-Datei erzeugt.
  */
 const GF = 'https://raw.githubusercontent.com/google/fonts/main/ofl';
+const AVELA =
+  'https://raw.githubusercontent.com/christianurff/avela/d06ef93288526fec89d18440ecc7f77906001e13';
+const AVELA_BUCH = ['Regular', 'Bold', 'Italic', 'BoldItalic'];
 const OD = 'https://raw.githubusercontent.com/antijingoist/opendyslexic/master';
 
 const googleFont = (dir, files, license = 'OFL.txt') => ({
@@ -50,6 +53,22 @@ export const FONT_SOURCES = {
     'AtkinsonHyperlegible-Italic.ttf',
     'AtkinsonHyperlegible-BoldItalic.ttf',
   ]),
+  // Release v1.0.0; nur Avela Buch (OFL). Text, Rechnen und Übungsschriften stehen unter CC BY.
+  'avela-buch': {
+    license: { name: 'OFL.txt', url: `${AVELA}/licenses/OFL-1.1-Avela-Buch.txt` },
+    files: Object.fromEntries(
+      AVELA_BUCH.map((style) => [
+        `AvelaBuch-${style}.ttf`,
+        `${AVELA}/fonts/ttf/AvelaBuch-${style}.ttf`,
+      ]),
+    ),
+    woff2: Object.fromEntries(
+      AVELA_BUCH.map((style) => [
+        `AvelaBuch-${style}.woff2`,
+        `${AVELA}/web/AvelaBuch-${style}.woff2`,
+      ]),
+    ),
+  },
   abeezee: googleFont('abeezee', ['ABeeZee-Regular.ttf', 'ABeeZee-Italic.ttf']),
   opendyslexic: {
     license: { name: 'OFL.txt', url: `${OD}/OFL.txt` },

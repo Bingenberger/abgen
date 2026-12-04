@@ -3,13 +3,15 @@
  * der Datenbank des Browsers. Was es ohne Server nicht gibt, meldet 501; die Oberfläche
  * blendet es über `capabilities` aus.
  */
-import type { WorksheetDocument } from '@abgen/model';
+import { exchangeFileName, importedDocument, type WorksheetDocument } from '@abgen/model';
 import { ApiError, type ApiUser } from '../../api/types.js';
-import type { Api } from '../types.js';
+import type { Api, BackupAccess } from '../types.js';
+import { backupAccess } from './backup.js';
 import { assetStore, type AssetStore } from './assets.js';
 import { type OpenDatabase } from './db.js';
 import { dictionaryStore } from './dictionary.js';
 import { documentStore, validDocument } from './documents.js';
+import { packDocument, unpackDocument } from './exchange.js';
 import { templateStore } from './templates.js';
 
 /** Das einzige Konto der HTML-Fassung. */
@@ -33,6 +35,14 @@ async function withImages(assets: AssetStore, document: WorksheetDocument) {
 }
 
 export function createLocalApi(open: OpenDatabase, assets: AssetStore = assetStore(open)): Api {
+  return createLocal(open, assets).api;
+}
+
+/** API und Sicherung der HTML-Fassung über derselben Datenbank. */
+export function createLocal(
+  open: OpenDatabase,
+  assets: AssetStore = assetStore(open),
+): { api: Api; backup: BackupAccess } {
   const documents = documentStore(open);
   const templates = templateStore(open, LOCAL_USER.id);
   const dictionary = dictionaryStore(open);
@@ -42,7 +52,7 @@ export function createLocalApi(open: OpenDatabase, assets: AssetStore = assetSto
     updatedAt: entry.updatedAt,
   });
 
-  return {
+  const api: Api = {
     authState: async () => ({ needsFirstAccount: false, registrationOpen: false }),
     me: async () => ({ user: LOCAL_USER }),
     login: unavailable,
@@ -73,8 +83,19 @@ export function createLocalApi(open: OpenDatabase, assets: AssetStore = assetSto
     },
 
     printPdf: unavailable,
-    exportDocument: unavailable,
-    importDocument: unavailable,
+    exportDocument: async (id) => {
+      const entry = await documents.get(id);
+      const bytes = await packDocument(assets, entry.title, entry.body);
+      return {
+        blob: new Blob([bytes], { type: 'application/zip' }),
+        fileName: exchangeFileName(entry.title),
+      };
+    },
+    importDocument: async (file) => {
+      const document = await unpackDocument(assets, new Uint8Array(await file.arrayBuffer()));
+      const entry = await documents.create(importedDocument(document, LOCAL_USER.id));
+      return { id: entry.id, title: entry.title };
+    },
 
     templates: () => templates.list(),
     saveTemplate: async (input) => templates.save(input),
@@ -95,5 +116,17 @@ export function createLocalApi(open: OpenDatabase, assets: AssetStore = assetSto
     deleteShare: unavailable,
     revisions: unavailable,
     restoreRevision: unavailable,
+  };
+
+  return {
+    api,
+    backup: backupAccess({
+      open,
+      assets,
+      documents,
+      templates,
+      dictionary,
+      authorId: LOCAL_USER.id,
+    }),
   };
 }

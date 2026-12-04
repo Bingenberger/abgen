@@ -5,7 +5,7 @@
 import type { Backend } from '../types.js';
 import { assetStore } from './assets.js';
 import { openDatabase } from './db.js';
-import { createLocalApi } from './localApi.js';
+import { createLocal } from './localApi.js';
 
 let database: Promise<IDBDatabase> | null = null;
 const open = () => {
@@ -22,7 +22,7 @@ const later = (): never => {
 };
 
 const assets = assetStore(open);
-const api = createLocalApi(open, assets);
+const { api, backup } = createLocal(open, assets);
 
 export const backend = {
   capabilities: {
@@ -46,6 +46,7 @@ export const backend = {
       await api.saveDictionary({ spelling: words });
     },
   },
+  backup,
   dictionaryFiles: async () => null,
   fontUrl: later,
 } satisfies Backend;

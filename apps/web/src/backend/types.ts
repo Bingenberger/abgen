@@ -61,7 +61,7 @@ export interface TextFacets {
 
 /** Sicherung aller Blätter (nur HTML-Fassung). */
 export interface BackupAccess {
-  write(): Promise<{ blob: Blob; fileName: string }>;
+  write(now?: Date): Promise<{ blob: Blob; fileName: string }>;
   read(file: File): Promise<{ documents: number; templates: number; skipped: number }>;
   due(now?: Date): Promise<boolean>;
 }

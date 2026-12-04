@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { createDocument, type Asset } from '@abgen/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { freshApi } from './testing.js';

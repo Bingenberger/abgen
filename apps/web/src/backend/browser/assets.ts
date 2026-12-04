@@ -28,7 +28,7 @@ export interface StoreImageInput {
 /** Fehler beim Ablegen eines Bildes, mit der Meldung des Servers. */
 export class ImageRejected extends Error {}
 
-async function sha256(data: Uint8Array<ArrayBuffer>): Promise<string> {
+export async function sha256(data: Uint8Array<ArrayBuffer>): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -130,8 +130,19 @@ export function assetStore(open: OpenDatabase) {
 
   const assetUrl = (asset: Asset | undefined) => (asset ? urls.get(asset.hash) : undefined);
 
+  /** Bilddatei aus einer `.ablatt`-Datei übernehmen; vorhandene Dateien bleiben. */
+  const keep = (asset: Asset, data: ArrayBuffer) =>
+    transact(open, ['assets', 'settings'], 'readwrite', async (transaction) => {
+      const assets = transaction.objectStore('assets');
+      if (!(await result(assets.get(asset.hash)))) {
+        assets.put({ hash: asset.hash, mime: asset.mime, data, asset } satisfies AssetRecord);
+        markChanged(transaction);
+      }
+    });
+
   return {
     read,
+    keep,
     store,
     ensureUrls,
     assetUrl,

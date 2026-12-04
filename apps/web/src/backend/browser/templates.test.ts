@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { createDocument, STARTER_TEMPLATES } from '@abgen/model';
 import { describe, expect, it } from 'vitest';
 import { freshApi } from './testing.js';

@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { assetStore } from './assets.js';
-import { createLocalApi } from './localApi.js';
+import { createLocal } from './localApi.js';
 import { openDatabase } from './db.js';
 
 let counter = 0;
@@ -15,11 +15,6 @@ export function freshApi(
 ) {
   const open = () => openDatabase(name);
   const assets = assetStore(open);
-  return {
-    name,
-    open,
-    assets,
-    images: assets.images(fetchImpl),
-    api: createLocalApi(open, assets),
-  };
+  const { api, backup } = createLocal(open, assets);
+  return { name, open, assets, images: assets.images(fetchImpl), api, backup };
 }

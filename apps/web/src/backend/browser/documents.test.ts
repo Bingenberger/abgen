@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { createDocument } from '@abgen/model';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/types.js';

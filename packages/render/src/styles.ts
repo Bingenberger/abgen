@@ -878,6 +878,10 @@ export const FIELD_CSS = `
 
 /* --- Text-Effekte (Phase 5.2) --- */
 
+.ab-word {
+  white-space: nowrap;
+}
+
 .ab-syllable {
   display: inline-block;
   border-bottom: 0.3mm solid currentColor;

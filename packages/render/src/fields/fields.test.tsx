@@ -617,6 +617,32 @@ describe('Bild (2.4)', () => {
   });
 });
 
+describe('Silbenbögen und Zeilenumbruch', () => {
+  const words = (text: string, effects: TextItem['effects']) => {
+    const host = document.createElement('div');
+    host.innerHTML = markup(textItem({ content: emptyRichText(text), effects }));
+    return [...host.querySelectorAll('.ab-word')].map((word) => word.textContent);
+  };
+
+  it('hält die Silben eines Wortes samt Satzzeichen zusammen', () => {
+    expect(words('Haufen Blätter. Im Winter', [{ type: 'syllableArcs' }])).toEqual([
+      'Haufen',
+      'Blätter.',
+      'Im',
+      'Winter',
+    ]);
+  });
+
+  it('auch bei Silbenfarben mit Bögen', () => {
+    expect(
+      words('Er schläft.', [
+        { type: 'syllableColors', palette: ['#c0392b', '#2f6fd0'] },
+        { type: 'syllableArcs' },
+      ]),
+    ).toEqual(['Er', 'schläft.']);
+  });
+});
+
 describe('Nummerierung (2.6)', () => {
   const numbering = (overrides: Partial<NumberingItem> = {}): NumberingItem => ({
     ...base,

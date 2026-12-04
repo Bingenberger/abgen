@@ -296,6 +296,43 @@ test.describe('Lineatur ohne Text', () => {
     expect(after.x).toBeCloseTo(before.x, 0);
   });
 
+  test('eingerasteter Text fährt mit, auch wenn er unten über die Lineatur hinausragt', async ({
+    page,
+  }) => {
+    await insertTool(page, 'Lineatur');
+    await setShape(page, 'X', 10);
+    await setShape(page, 'Y', 60);
+    await setShape(page, 'Breite', 170);
+    await setShape(page, 'Höhe', 24);
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+    await insertTool(page, 'Text');
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    for (const [index, word] of ['Haus', 'Maus', 'Baum', 'Raum', 'Zaun'].entries()) {
+      if (index > 0) await page.keyboard.press('Enter');
+      await page.keyboard.type(word);
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('.item-text').first().click();
+    await setShape(page, 'X', 30);
+    await setShape(page, 'Y', 10);
+    // Auf die Lineatur ziehen: Schrift und Zeilenabstand passen sich an.
+    await dragBy(page, 1, 0, 52);
+    const before = await readShape(page);
+    expect(before.y + before.height).toBeGreaterThan(60 + 24 + 3);
+    await page.locator('.sheet.is-active .sheet-content').click({ position: { x: 5, y: 5 } });
+
+    const lined = (await page.locator('.item-linedText').boundingBox())!;
+    const grab = { x: lined.x + 6, y: lined.y + lined.height / 2 };
+    await page.mouse.move(grab.x, grab.y);
+    await page.mouse.down();
+    await page.mouse.move(grab.x, grab.y + 20 * PX_PER_MM, { steps: 8 });
+    await page.mouse.up();
+
+    await page.locator('.item-text').click({ position: { x: 20, y: 5 } });
+    const after = await readShape(page);
+    expect(after.y - before.y).toBeCloseTo(20, 0);
+  });
+
   test('rastet beim Ziehen mit der Lineatur ein, nicht mit dem Text darauf', async ({ page }) => {
     // Altes Blatt: Der umgewandelte Text ragt etwas über die Oberkante der Lineatur.
     const id = await createDocumentViaApi(

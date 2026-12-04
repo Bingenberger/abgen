@@ -14,6 +14,7 @@
     "test": "pnpm -r --if-present test",
     "test:e2e": "playwright test",
     "test:e2e:html": "playwright test --config playwright.html.config.ts",
+    "ki-anleitung": "UPDATE_KI_ANLEITUNG=1 pnpm --filter @abgen/web exec vitest run src/ki/guide.test.ts",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

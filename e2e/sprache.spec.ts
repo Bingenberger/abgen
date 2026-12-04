@@ -70,6 +70,34 @@ test.describe('5.1 Silben', () => {
     await expect(page.locator('.item-text span[style*="color"]')).toHaveCount(2);
   });
 
+  test('Silbenfarben wahlweise zweifarbig', async ({ page }) => {
+    await signInWithDocument(page);
+    await insertText(page, 'Schokolade');
+    await addEffect(page, 'Silbenfarben');
+    const colors = () =>
+      page
+        .locator('.item-text span[style*="color"]')
+        .evaluateAll((spans) => spans.map((span) => (span as HTMLElement).style.color));
+    // Scho-ko-la-de: vier Silben, mit der Grundpalette vier Farben.
+    await expect.poll(async () => new Set(await colors()).size).toBe(4);
+
+    const count = page
+      .locator('.properties')
+      .getByRole('radiogroup', { name: 'Anzahl der Silbenfarben' });
+    await count.getByRole('radio', { name: '2 Farben' }).click();
+    await expect(count.getByRole('radio', { name: '2 Farben' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await expect(page.locator('.properties').getByLabel(/^Silbenfarbe \d$/)).toHaveCount(2);
+    // Abwechselnd zwei Farben: Scho und la gleich, ko und de gleich.
+    await expect.poll(async () => new Set(await colors()).size).toBe(2);
+    const [first, second, third, fourth] = await colors();
+    expect(first).toBe(third);
+    expect(second).toBe(fourth);
+    expect(first).not.toBe(second);
+  });
+
   test('merkt sich eine Korrektur im persönlichen Wörterbuch', async ({ page }) => {
     await signInWithDocument(page);
     await openMenu(page, 'Bearbeiten', 'Silbentrennung korrigieren …');

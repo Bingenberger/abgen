@@ -2,7 +2,14 @@ import type { ClozeMode, Item, TextEffect } from '@abgen/model';
 import { setItemProperty } from '../../state/actions.js';
 import { NumberField } from '../NumberField.js';
 import { Checkbox } from './shared.js';
-import { EFFECT_GROUPS, EFFECT_PREVIEW, READING_AIDS } from './effectGroups.js';
+import {
+  EFFECT_GROUPS,
+  EFFECT_PREVIEW,
+  paletteWithCount,
+  READING_AIDS,
+  SYLLABLE_COLOR_COUNTS,
+  SYLLABLE_PALETTE,
+} from './effectGroups.js';
 
 /**
  * Text-Effekte einstellen (Phase 5.2). Die Effekte liegen als Liste am Feld;
@@ -27,8 +34,6 @@ export const EFFECT_LABEL: Record<EffectType, string> = {
   eraser: 'Radierer',
   strokesOnly: 'Nur Striche',
 };
-
-const SYLLABLE_PALETTE = ['#c0392b', '#1f5fbf', '#2b9e63', '#8e44ad'];
 
 const CLOZE_LABEL: Record<ClozeMode, string> = {
   word: 'ganzes Wort',
@@ -279,25 +284,42 @@ export function EffectFields({
 
     case 'syllableColors':
       return (
-        <div className="palette">
-          {effect.palette.map((color, index) => (
-            <label key={index} className="field">
-              <span className="visually-hidden">{`Silbenfarbe ${index + 1}`}</span>
-              <input
-                type="color"
-                aria-label={`Silbenfarbe ${index + 1}`}
-                value={color.startsWith('#') ? color : '#c0392b'}
-                onChange={(event) =>
-                  onChange({
-                    palette: effect.palette.map((entry, i) =>
-                      i === index ? event.target.value : entry,
-                    ),
-                  } as never)
+        <>
+          <div className="chips" role="radiogroup" aria-label="Anzahl der Silbenfarben">
+            {SYLLABLE_COLOR_COUNTS.map((count) => (
+              <button
+                key={count}
+                type="button"
+                role="radio"
+                aria-checked={effect.palette.length === count}
+                onClick={() =>
+                  onChange({ palette: paletteWithCount(effect.palette, count) } as never)
                 }
-              />
-            </label>
-          ))}
-        </div>
+              >
+                {`${count} Farben`}
+              </button>
+            ))}
+          </div>
+          <div className="palette">
+            {effect.palette.map((color, index) => (
+              <label key={index} className="field">
+                <span className="visually-hidden">{`Silbenfarbe ${index + 1}`}</span>
+                <input
+                  type="color"
+                  aria-label={`Silbenfarbe ${index + 1}`}
+                  value={color.startsWith('#') ? color : '#c0392b'}
+                  onChange={(event) =>
+                    onChange({
+                      palette: effect.palette.map((entry, i) =>
+                        i === index ? event.target.value : entry,
+                      ),
+                    } as never)
+                  }
+                />
+              </label>
+            ))}
+          </div>
+        </>
       );
 
     case 'highlightChars':

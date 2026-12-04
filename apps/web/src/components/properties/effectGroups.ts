@@ -36,3 +36,23 @@ export function toggleReadingAid(effects: readonly TextEffect[], type: EffectTyp
     ? effects.filter((effect) => effect.type !== type)
     : [...effects, defaultEffect(type)];
 }
+
+/** Grundfarben der Silbenfarben: Rot und Blau zuerst (zweifarbige Silbenmethode). */
+export const SYLLABLE_PALETTE: readonly string[] = ['#c0392b', '#1f5fbf', '#2b9e63', '#8e44ad'];
+
+/** Wählbare Anzahl der Silbenfarben. */
+export const SYLLABLE_COLOR_COUNTS = [2, 3, 4] as const;
+
+/**
+ * Palette mit `count` Farben (2–4): kürzt hinten oder ergänzt aus der Grundpalette,
+ * die schon gewählten Farben bleiben.
+ */
+export function paletteWithCount(palette: readonly string[], count: number): string[] {
+  const wanted = Math.min(4, Math.max(2, Math.round(count)));
+  const next = palette.slice(0, wanted);
+  for (const color of SYLLABLE_PALETTE) {
+    if (next.length >= wanted) break;
+    if (!next.some((entry) => entry.toLowerCase() === color)) next.push(color);
+  }
+  return next;
+}

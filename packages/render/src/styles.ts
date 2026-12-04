@@ -1442,11 +1442,14 @@ body {
   page-break-after: auto;
 }
 
+/* Im unteren Seitenrand, oben verankert: Lange Nachweise wachsen nach unten aus dem Blatt,
+   nie nach oben über den Inhalt. */
 .ab-attribution {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6mm;
+  top: calc(100% + 1.5mm);
+  line-height: 1.25;
   margin: 0;
   font-family: system-ui, sans-serif;
   font-size: 6pt;

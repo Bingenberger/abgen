@@ -970,6 +970,11 @@ export function NumberingProperties({ items }: { items: NumberingItem[] }) {
         </label>
       )}
       <FontFields items={items} />
+      <ColorField
+        label="Schriftfarbe"
+        value={common(items.map((item) => item.color ?? null))}
+        onChange={(value) => set('color', value ?? undefined)}
+      />
     </>
   );
 }

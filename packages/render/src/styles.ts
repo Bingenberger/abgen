@@ -1231,9 +1231,25 @@ export const FIELD_CSS = `
 
 .ab-frame-assessment {
   display: flex;
-  gap: 2mm;
-  font-size: 1.4em;
+  align-items: center;
+  gap: 2.2mm;
   margin-inline-start: auto;
+}
+
+.ab-frame-assessment svg {
+  width: 7mm;
+  height: 7mm;
+  flex: none;
+}
+
+/* Hinterlegte Zeilen (Rahmen-Option): jede zweite Zeile hellgrau, Text mit etwas Abstand. */
+.has-stripes > .ab-frame-row {
+  padding-inline: 2mm;
+}
+
+.ab-frame-row.is-striped {
+  background: #eef0f3;
+  border-radius: 1mm;
 }
 
 .ab-frame-image {

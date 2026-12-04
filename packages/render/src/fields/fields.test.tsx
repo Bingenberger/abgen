@@ -625,6 +625,11 @@ describe('Nummerierung (2.6)', () => {
     ...overrides,
   });
 
+  it('nimmt eine eigene Schriftfarbe, sonst die Textfarbe', () => {
+    expect(markup(numbering({ color: '#ffffff' }))).toContain('color:#ffffff');
+    expect(markup(numbering())).toContain(`color:${doc.styles.textColor}`);
+  });
+
   it('zählt über Seiten hinweg', () => {
     const document: WorksheetDocument = {
       ...doc,

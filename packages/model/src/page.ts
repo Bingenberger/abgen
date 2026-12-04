@@ -19,6 +19,8 @@ export const frameBlockSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('selfAssessment'),
     style: z.enum(['smileys', 'stars', 'traffic']),
+    /** Anzahl der Stufen; fehlt sie, gilt die frühere feste Anzahl (Smileys 2, sonst 3). */
+    levels: z.number().int().min(2).max(5).optional(),
   }),
 ]);
 export type FrameBlock = z.infer<typeof frameBlockSchema>;
@@ -46,6 +48,8 @@ export const pageFrameSchema = z.object({
     .default([]),
   font: fontRefSchema,
   fontSize: z.number().positive(),
+  /** Jede zweite Zeile leicht hinterlegen (je Kopf- und Fußzeile). */
+  stripes: z.object({ header: z.boolean(), footer: z.boolean() }).optional(),
 });
 export type PageFrame = z.infer<typeof pageFrameSchema>;
 

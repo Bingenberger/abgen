@@ -453,7 +453,7 @@ export function NumberingContent({
       style={{
         ...fontStyle(item.font, styles.defaultFont),
         fontSize: `${item.fontSize ?? styles.defaultFontSize}pt`,
-        color: resolveColor(styles.textColor, setup),
+        color: resolveColor(item.color ?? styles.textColor, setup),
       }}
     >
       {text}

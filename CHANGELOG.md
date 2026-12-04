@@ -5,6 +5,15 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Selbsteinschätzung und Aufgabennummern
+
+- **Selbsteinschätzung im Seitenrahmen:** gezeichnete Gesichter statt Schriftzeichen; Gesichter,
+  Sterne und Ampel mit 2 bis 5 Stufen, im Rahmen-Dialog wählbar. Ältere Blätter behalten ihre
+  Anzahl.
+- **Zeilen abwechselnd hinterlegen:** je Kopf- und Fußzeile schaltbar – jede zweite Zeile
+  hellgrau, etwa für „So gut kann ich das“.
+- **Aufgabennummern** haben eine eigene Schriftfarbe, z. B. Weiß auf einer dunklen Marke.
+
 ### Schrift Avela Buch
 
 - **Avela Buch** von Christian Urff (auf Basis von Andika, SIL Open Font License 1.1) als

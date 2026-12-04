@@ -8,6 +8,7 @@ import {
   headerEnabled,
   insertTemplatePages,
   movePage,
+  setFrameBlock,
   setHeaderEnabled,
 } from './documentActions.js';
 
@@ -154,5 +155,27 @@ describe('Kopfzeile Name/Datum', () => {
     const doc = useEditorStore.getState().document;
     expect(Object.keys(doc.frames)).toHaveLength(1);
     expect(doc.pages.every((page) => page.frameId)).toBe(true);
+  });
+});
+
+describe('Selbsteinschätzung im Rahmen', () => {
+  it('ändert Art und Stufenzahl eines Bausteins (rückgängig machbar)', () => {
+    const doc = () => useEditorStore.getState().document;
+    useEditorStore.getState().apply('Rahmen mit Selbsteinschätzung', (draft) => {
+      const id = draft.pages[0]!.frameId!;
+      draft.frames[id]!.footer = [{ blocks: [{ kind: 'selfAssessment', style: 'smileys' }] }];
+    });
+    const id = doc().pages[0]!.frameId!;
+    setFrameBlock(id, 'footer', 0, 0, { style: 'stars', levels: 4 });
+    expect(doc().frames[id]!.footer[0]!.blocks[0]).toEqual({
+      kind: 'selfAssessment',
+      style: 'stars',
+      levels: 4,
+    });
+    useEditorStore.getState().undo();
+    expect(doc().frames[id]!.footer[0]!.blocks[0]).toEqual({
+      kind: 'selfAssessment',
+      style: 'smileys',
+    });
   });
 });

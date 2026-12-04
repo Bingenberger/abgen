@@ -5,6 +5,12 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Schrift Avela Buch
+
+- **Avela Buch** von Christian Urff (auf Basis von Andika, SIL Open Font License 1.1) als
+  Leselernschrift mit Normal, Fett, Kursiv und Fett kursiv – im Editor, im Druck und in der
+  HTML-Fassung. Keine Namensnennung nötig.
+
 ### Anleitung für KI-Assistenten
 
 - **`docs/ki-anleitung.md`**: Anleitung, mit der eine generative KI fertige `.ablatt`-Dateien

@@ -14,6 +14,7 @@ Anhang B) eingebunden. Jede Schrift liegt mit ihrer Lizenzdatei in
 | `playwrite-de-grund` | Playwrite DE Grund            | OFL 1.1              | eingebunden |
 | `playwrite-at`       | Playwrite AT (+ Kursiv)       | OFL 1.1              | eingebunden |
 | `andika`             | Andika                        | OFL 1.1              | eingebunden |
+| `avela-buch`         | Avela Buch (Christian Urff)   | OFL 1.1              | eingebunden |
 | `atkinson`           | Atkinson Hyperlegible         | OFL 1.1              | eingebunden |
 | `abeezee`            | ABeeZee                       | OFL 1.1              | eingebunden |
 | `opendyslexic`       | OpenDyslexic                  | OFL 1.1              | eingebunden |
@@ -34,6 +35,17 @@ Anhang B) eingebunden. Jede Schrift liegt mit ihrer Lizenzdatei in
   mitgelieferte OFL 1.1 sind unverändert eingebunden; WOFF2 wird lokal erzeugt.
   Die genaue Dateizuordnung und die SHA-256-Prüfsumme des Originalarchivs stehen
   in `assets/fonts/fibel-nord/SOURCE.txt`.
+
+## Avela Buch (04.12.2026)
+
+- **Quelle:** [Urheberseite](https://urff.app/avela/), Dateien aus dem Release v1.0.0 von
+  [christianurff/avela](https://github.com/christianurff/avela) (in `font-sources.mjs` auf
+  den Commit des Releases festgelegt). Regular, Bold, Italic und Bold Italic liegen
+  unverändert als TTF und WOFF2 vor; die Prüfsummen stimmen mit dem `MANIFEST.json` des
+  Releases überein. `OFL.txt` ist `licenses/OFL-1.1-Avela-Buch.txt` aus dem Release.
+- **Lizenz:** Avela Buch ist eine bearbeitete Fassung von Andika und steht deshalb unter der
+  OFL 1.1 – keine Namensnennung auf den Blättern. Die übrigen Avela-Familien (Text, Rechnen,
+  Spur, Start) stehen unter CC BY 3.0 und sind nicht eingebunden.
 
 ## Offene Punkte (Anhang D)
 

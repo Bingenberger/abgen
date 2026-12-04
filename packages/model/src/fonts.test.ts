@@ -33,6 +33,26 @@ describe('Schrift-Registry (Anhang B)', () => {
     expect(ids).toContain('andika');
   });
 
+  it('bietet Avela Buch (OFL, auf Basis von Andika) mit vier Schnitten an', () => {
+    const entry = FONTS['avela-buch'];
+    expect(entry.name).toBe('Avela Buch');
+    expect(entry.cssFamily).toBe('Avela Buch');
+    expect(entry.purpose).toBe('leselernschrift');
+    expect(entry.license).toMatchObject({
+      spdx: 'OFL-1.1',
+      file: 'OFL.txt',
+      attributionRequired: false,
+    });
+    expect(entry.files.map((file) => file.print)).toEqual([
+      'AvelaBuch-Regular.ttf',
+      'AvelaBuch-Bold.ttf',
+      'AvelaBuch-Italic.ttf',
+      'AvelaBuch-BoldItalic.ttf',
+    ]);
+    expect(availableFonts().map((font) => font.id)).toContain('avela-buch');
+    expect(attributionTexts(['avela-buch'])).toEqual([]);
+  });
+
   it('sammelt Pflichtangaben zur Namensnennung', () => {
     expect(attributionTexts(['grundschrift', 'andika'])).toEqual([
       'Grundschrift von Christian Urff, CC BY 3.0',

@@ -11,6 +11,12 @@ import { useSelectionStore } from './state/selectionStore.js';
 import { ChangePasswordDialog } from './components/ChangePasswordDialog.js';
 
 import { Logo } from './components/Logo.js';
+import {
+  clearLinkOpenRequest,
+  fetchLinkedFile,
+  LinkOpenError,
+  linkOpenRequest,
+} from './linkOpen.js';
 import type { PrintMode } from './views/PrintView.js';
 
 const DocumentListView = lazy(() =>
@@ -209,6 +215,27 @@ function AppContent() {
         if (cancelled) return;
         setUser(result.user);
         if (result.user.mustChangePassword) setPasswordOpen(true);
+        const link = linkOpenRequest();
+        if (link) {
+          clearLinkOpenRequest();
+          if (window.confirm(`Arbeitsblatt von ${link.host} öffnen?\n\n${link.href}`)) {
+            try {
+              const file = await fetchLinkedFile(link);
+              const imported = await api.importDocument(file);
+              if (!cancelled) await openDocument(imported.id);
+              return;
+            } catch (cause) {
+              if (cancelled) return;
+              setError(
+                cause instanceof LinkOpenError || cause instanceof ApiError
+                  ? cause.message
+                  : 'Die Datei ließ sich nicht einlesen.',
+              );
+              setScreen('liste');
+              return;
+            }
+          }
+        }
         const id = lastDocumentId();
         if (id) await openDocument(id);
         else setScreen('liste');

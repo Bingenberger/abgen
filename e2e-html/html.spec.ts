@@ -212,4 +212,37 @@ test.describe('HTML-Fassung über file://', () => {
     await expect(page.locator('.ab-syllable').first()).toBeVisible();
     await expect(page.locator('.ab-gap').first()).toBeVisible();
   });
+
+  test('(j) Arbeitsblatt über einen Link öffnen (?oeffnen=)', async ({ page }) => {
+    // Datei bauen: über den Export eines Blatts
+    await openNewDocument(page);
+    await pasteText(page, 'Aus dem Netz');
+    await expect(page.locator('.item-text')).toHaveCount(1);
+    const download = page.waitForEvent('download');
+    await runCommand(page, 'Als Datei herunterladen (.ablatt)');
+    const bytes = await readFile(await (await download).path());
+
+    await page.route('https://material.example/**', (route) =>
+      route.fulfill({ body: bytes, headers: { 'Access-Control-Allow-Origin': '*' } }),
+    );
+    page.once('dialog', (dialog) => {
+      expect(dialog.message()).toContain('material.example');
+      void dialog.accept();
+    });
+    await page.goto(
+      `${HTML_URL}?oeffnen=${encodeURIComponent('https://material.example/hefte/Heft01.ablatt')}`,
+    );
+    await expect(page.getByTestId('zoom')).toBeVisible();
+    await expect(page.locator('.item-text')).toContainText(['Aus dem Netz']);
+    expect(page.url()).not.toContain('oeffnen');
+
+    // Ohne Erlaubnis des Servers: verständliche Meldung, Übersicht bleibt
+    await page.route('https://material.example/**', (route) => route.abort());
+    page.once('dialog', (dialog) => void dialog.accept());
+    await page.goto(
+      `${HTML_URL}?oeffnen=${encodeURIComponent('https://material.example/fehlt.ablatt')}`,
+    );
+    await expect(page.getByRole('alert')).toContainText('ließ sich nicht laden');
+    await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
+  });
 });

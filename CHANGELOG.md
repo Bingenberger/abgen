@@ -5,6 +5,13 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- **Arbeitsblatt per Link öffnen:** `?oeffnen=<Adresse einer .ablatt-Datei>` lädt die Datei nach
+  einer Rückfrage und öffnet sie im Editor – auch in der HTML-Fassung. Geprüft wird wie beim
+  Einlesen von Hand. Der Server der Datei muss den Abruf von anderen Seiten erlauben
+  (`Access-Control-Allow-Origin`); GitHub Pages tut das.
+
 ### Behoben
 
 - **Silbenbögen:** Wörter werden am Zeilenende nicht mehr zwischen zwei Silben ohne Trennstrich

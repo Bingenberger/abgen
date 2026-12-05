@@ -18,6 +18,7 @@ const ALLOWED = [
   /^https:\/\/static\.arasaac\.org\//,
   /^https:\/\/symbole\.urff\.app\//,
   /^https:\/\/bilder\.bildwort\.app\//,
+  /^https:\/\/material\.example\//, // Attrappe für „Öffnen per Link“
 ];
 
 /** Attrappen der Bilddienste: „Hund“ gibt es in beiden Sammlungen. */

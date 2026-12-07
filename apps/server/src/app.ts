@@ -11,6 +11,7 @@ import { healthRoutes } from './routes/health.js';
 import { fontRoutes } from './routes/fonts.js';
 import { authRoutes } from './routes/auth.js';
 import { documentRoutes } from './routes/documents.js';
+import { folderRoutes } from './routes/folders.js';
 import { assetRoutes } from './routes/assets.js';
 import { imageSearchRoutes } from './routes/imageSearch.js';
 import { phoneUploadRoutes } from './routes/phoneUploads.js';
@@ -148,6 +149,7 @@ export async function buildApp({
   await app.register(fontRoutes);
   await app.register(authRoutes({ storage, config }));
   await app.register(documentRoutes({ storage }));
+  await app.register(folderRoutes({ storage }));
   await app.register(assetRoutes({ storage }));
   await app.register(imageSearchRoutes({ storage, config }));
   await app.register(phoneUploadRoutes({ storage }));

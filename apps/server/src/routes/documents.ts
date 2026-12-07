@@ -1,7 +1,7 @@
 import { closeCollaboration } from '../platform/collab-state.js';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { parseIncomingDocument } from '@abgen/model';
+import { FOLDER_MESSAGES, parseIncomingDocument } from '@abgen/model';
 import { currentUser } from './auth.js';
 import { readableDocument } from '../auth/share.js';
 import type { Storage, UserRecord } from '../repositories/index.js';
@@ -9,6 +9,20 @@ import type { Storage, UserRecord } from '../repositories/index.js';
 const listQuerySchema = z.object({
   q: z.string().optional(),
   limit: z.coerce.number().int().min(1).max(200).optional(),
+  /** Eigene Liste: `root` oder Ordner-Id; Schulbibliothek: `unsorted` oder Ordner-Id. */
+  folder: z.union([z.enum(['root', 'unsorted']), z.string().uuid()]).optional(),
+});
+
+/** `folder`-Angabe → `folderId` der Repositories (`null` = oberste Ebene/nicht einsortiert). */
+const folderOption = (folder: string | undefined) =>
+  folder === undefined
+    ? {}
+    : { folderId: folder === 'root' || folder === 'unsorted' ? null : folder };
+
+const folderBodySchema = z.object({ folderId: z.string().uuid().nullable() });
+const schoolBodySchema = z.object({
+  shared: z.boolean(),
+  folderId: z.string().uuid().nullable().optional(),
 });
 
 const paramsSchema = z.object({ id: z.string().min(1) });
@@ -46,6 +60,7 @@ export const documentRoutes =
       const documents = await storage.documents.list(user.id, {
         ...(query.data.q ? { query: query.data.q } : {}),
         ...(query.data.limit ? { limit: query.data.limit } : {}),
+        ...folderOption(query.data.folder),
       });
       return { documents };
     });
@@ -109,11 +124,32 @@ export const documentRoutes =
       const user = await requireUser(request, reply);
       if (!user) return reply;
       const query = listQuerySchema.safeParse(request.query);
+      if (!query.success) return reply.status(400).send({ error: 'Ungültige Suche' });
       const documents = await storage.documents.schoolLibrary({
-        ...(query.success && query.data.q ? { query: query.data.q } : {}),
-        ...(query.success && query.data.limit ? { limit: query.data.limit } : {}),
+        ...(query.data.q ? { query: query.data.q } : {}),
+        ...(query.data.limit ? { limit: query.data.limit } : {}),
+        ...folderOption(query.data.folder),
       });
       return { documents };
+    });
+
+    /** Eigenes Blatt in einen eigenen Ordner legen (`null` = oberste Ebene). */
+    app.put('/api/documents/:id/folder', async (request, reply) => {
+      const user = await requireUser(request, reply);
+      if (!user) return reply;
+      const params = paramsSchema.parse(request.params);
+      const body = folderBodySchema.safeParse(request.body ?? {});
+      if (!body.success) return reply.status(400).send({ error: 'Ungültige Angabe' });
+      const { folderId } = body.data;
+      if (folderId !== null) {
+        const folder = await storage.folders.get(folderId);
+        if (!folder || folder.ownerId !== user.id) {
+          return reply.status(404).send({ error: FOLDER_MESSAGES.notFound });
+        }
+      }
+      const ok = await storage.documents.moveToFolder(user.id, params.id, folderId);
+      if (!ok) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
+      return { folderId };
     });
 
     /** Eigenes Blatt für die Schule freigeben oder zurückziehen. */
@@ -121,11 +157,36 @@ export const documentRoutes =
       const user = await requireUser(request, reply);
       if (!user) return reply;
       const params = paramsSchema.parse(request.params);
-      const body = z.object({ shared: z.boolean() }).safeParse(request.body ?? {});
+      const body = schoolBodySchema.safeParse(request.body ?? {});
       if (!body.success) return reply.status(400).send({ error: 'Ungültige Angabe' });
-      const ok = await storage.documents.setSchoolShare(user.id, params.id, body.data.shared);
-      if (!ok) return reply.status(404).send({ error: 'Dokument nicht gefunden' });
-      return { shared: body.data.shared };
+      const { shared } = body.data;
+      const folderId = shared ? (body.data.folderId ?? null) : null;
+      const notFound = () => reply.status(404).send({ error: 'Dokument nicht gefunden' });
+
+      // Die Besitzerin gibt frei; die Betreuung darf nur Freigegebenes umsortieren oder herausnehmen.
+      const document = await storage.documents.getAny(params.id);
+      if (!document) return notFound();
+      const isOwner = document.ownerId === user.id;
+      if (!isOwner && !(user.role === 'admin' && document.sharedWithSchool)) return notFound();
+
+      if (shared) {
+        if (folderId !== null) {
+          const folder = await storage.folders.get(folderId);
+          if (!folder || folder.ownerId !== null) {
+            return reply.status(404).send({ error: FOLDER_MESSAGES.notFound });
+          }
+        } else if ((await storage.folders.list(null)).length > 0) {
+          return reply.status(400).send({ error: FOLDER_MESSAGES.chooseSchoolFolder });
+        }
+      }
+      const ok = await storage.documents.setSchoolShare(
+        isOwner ? user.id : null,
+        params.id,
+        shared,
+        folderId,
+      );
+      if (!ok) return notFound();
+      return { shared, folderId };
     });
 
     /** Ein Blatt der Schulbibliothek in die eigene Liste kopieren. */

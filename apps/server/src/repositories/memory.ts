@@ -12,6 +12,9 @@ import type {
   DocumentRecord,
   DocumentRepository,
   DocumentSummary,
+  FolderRecord,
+  FolderRepository,
+  ListOptions,
   RevisionSummary,
   SessionRecord,
   ShareRecord,
@@ -33,6 +36,7 @@ export function createMemoryStorage(): Storage {
   const users = new Map<string, UserRecord>();
   const sessions = new Map<string, SessionRecord>();
   const documents = new Map<string, DocumentRecord>();
+  const folders = new Map<string, FolderRecord>();
   const assets = new Map<string, AssetRecord>();
   const dictionaries = new Map<string, UserDictionary>();
   const shares = new Map<string, ShareRecord>();
@@ -124,23 +128,35 @@ export function createMemoryStorage(): Storage {
     revision: record.revision,
     preview: record.preview,
     ...(record.sharedWithSchool ? { sharedWithSchool: true } : {}),
+    folderId: record.folderId ?? null,
+    schoolFolderId: record.schoolFolderId ?? null,
   });
 
+  const matches = (record: DocumentRecord, options: ListOptions) => {
+    const query = options.query?.trim().toLowerCase();
+    return !query
+      ? true
+      : record.title.toLowerCase().includes(query) ||
+          record.tags.some((tag) => tag.toLowerCase().includes(query));
+  };
+
+  /** Ordneransicht (ohne Suche) zeigt alles, sonst gilt die Grenze. */
+  const limited = (options: ListOptions) =>
+    options.folderId !== undefined && !options.query?.trim() ? Infinity : (options.limit ?? 100);
+
+  const inFolder = (folderId: string | null | undefined, options: ListOptions) =>
+    options.folderId === undefined || options.query?.trim()
+      ? true
+      : (folderId ?? null) === options.folderId;
+
   const documentRepository: DocumentRepository = {
-    list: async (ownerId, options = {}) => {
-      const query = options.query?.trim().toLowerCase();
-      return [...documents.values()]
+    list: async (ownerId, options = {}) =>
+      [...documents.values()]
         .filter((record) => record.ownerId === ownerId)
-        .filter((record) =>
-          !query
-            ? true
-            : record.title.toLowerCase().includes(query) ||
-              record.tags.some((tag) => tag.toLowerCase().includes(query)),
-        )
+        .filter((record) => inFolder(record.folderId, options) && matches(record, options))
         .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
-        .slice(0, options.limit ?? 100)
-        .map(summarize);
-    },
+        .slice(0, limited(options))
+        .map(summarize),
 
     get: async (ownerId, id) => {
       const record = documents.get(id);
@@ -193,31 +209,38 @@ export function createMemoryStorage(): Storage {
       return record;
     },
 
-    setSchoolShare: async (ownerId, id, shared) => {
+    moveToFolder: async (ownerId, id, folderId) => {
       const existing = documents.get(id);
       if (!existing || existing.ownerId !== ownerId) return false;
-      documents.set(id, { ...existing, sharedWithSchool: shared });
+      documents.set(id, { ...existing, folderId });
       return true;
     },
 
-    schoolLibrary: async (options = {}) => {
-      const query = options.query?.trim().toLowerCase();
-      return [...documents.values()]
+    setSchoolShare: async (ownerId, id, shared, schoolFolderId = null) => {
+      const existing = documents.get(id);
+      if (!existing || (ownerId !== null && existing.ownerId !== ownerId)) return false;
+      // Die Betreuung sortiert nur um, was noch freigegeben ist.
+      if (ownerId === null && shared && !existing.sharedWithSchool) return false;
+      documents.set(id, {
+        ...existing,
+        sharedWithSchool: shared,
+        schoolFolderId: shared ? schoolFolderId : null,
+      });
+      return true;
+    },
+
+    schoolLibrary: async (options = {}) =>
+      [...documents.values()]
         .filter((record) => record.sharedWithSchool === true)
-        .filter((record) =>
-          !query
-            ? true
-            : record.title.toLowerCase().includes(query) ||
-              record.tags.some((tag) => tag.toLowerCase().includes(query)),
-        )
+        .filter((record) => inFolder(record.schoolFolderId, options) && matches(record, options))
         .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
-        .slice(0, options.limit ?? 100)
+        .slice(0, limited(options))
         .map((record) => ({
           ...summarize(record),
           sharedWithSchool: true,
+          ownerId: record.ownerId,
           ownerName: users.get(record.ownerId)?.displayName ?? 'unbekannt',
-        }));
-    },
+        })),
 
     remove: async (ownerId, id) => {
       const existing = documents.get(id);
@@ -246,6 +269,49 @@ export function createMemoryStorage(): Storage {
       const body = (revisions.get(id) ?? []).find((entry) => entry.revision === revision)?.body;
       return body ? storedDocument(body) : null;
     },
+  };
+
+  const folderRepository: FolderRepository = {
+    list: async (ownerId) =>
+      [...folders.values()]
+        .filter((folder) => folder.ownerId === ownerId)
+        .map((folder) => ({
+          id: folder.id,
+          parentId: folder.parentId,
+          name: folder.name,
+          documentCount: [...documents.values()].filter((record) =>
+            ownerId === null
+              ? record.sharedWithSchool === true && record.schoolFolderId === folder.id
+              : record.folderId === folder.id,
+          ).length,
+        })),
+    get: async (id) => folders.get(id) ?? null,
+    create: async (ownerId, parentId, name) => {
+      const folder: FolderRecord = { id: newId(), ownerId, parentId, name, createdAt: new Date() };
+      folders.set(folder.id, folder);
+      return folder;
+    },
+    update: async (id, patch) => {
+      const existing = folders.get(id);
+      if (!existing) return null;
+      const folder: FolderRecord = {
+        ...existing,
+        ...(patch.name !== undefined ? { name: patch.name } : {}),
+        ...(patch.parentId !== undefined ? { parentId: patch.parentId } : {}),
+      };
+      folders.set(id, folder);
+      return folder;
+    },
+    isEmpty: async (id) =>
+      ![...folders.values()].some((folder) => folder.parentId === id) &&
+      ![...documents.values()].some(
+        (record) => record.folderId === id || record.schoolFolderId === id,
+      ),
+    remove: async (id) => folders.delete(id),
+    unsortedCount: async () =>
+      [...documents.values()].filter(
+        (record) => record.sharedWithSchool === true && !record.schoolFolderId,
+      ).length,
   };
 
   const assetRepository: AssetRepository = {
@@ -403,6 +469,7 @@ export function createMemoryStorage(): Storage {
     },
     users: userRepository,
     documents: documentRepository,
+    folders: folderRepository,
     shares: shareRepository,
     templates: templateRepository,
     assets: assetRepository,

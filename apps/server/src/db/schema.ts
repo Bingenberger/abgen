@@ -1,4 +1,5 @@
 import {
+  type AnyPgColumn,
   boolean,
   index,
   integer,
@@ -45,6 +46,23 @@ export const sessions = pgTable(
   (table) => [index('sessions_user_idx').on(table.userId)],
 );
 
+/**
+ * Ordner für Arbeitsblätter: eigene (`ownerId`) oder der Schulbibliothek (`ownerId` null).
+ * `parentId` ohne ON DELETE: „nur leere Ordner löschen“ prüft der Server, und die Kaskade
+ * beim Löschen eines Kontos bricht so nicht ab.
+ */
+export const folders = pgTable(
+  'folders',
+  {
+    id: uuid().primaryKey(),
+    ownerId: uuid().references(() => users.id, { onDelete: 'cascade' }),
+    parentId: uuid().references((): AnyPgColumn => folders.id),
+    name: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('folders_owner_parent_idx').on(table.ownerId, table.parentId)],
+);
+
 /** Arbeitsblätter; `body` enthält das Dokument nach Anhang A. */
 export const documents = pgTable(
   'documents',
@@ -60,6 +78,10 @@ export const documents = pgTable(
     revision: integer().notNull().default(1),
     /** In der Schulbibliothek sichtbar (Phase 8.4). */
     sharedWithSchool: boolean().notNull().default(false),
+    /** Eigener Ordner; `null` = oberste Ebene. */
+    folderId: uuid().references(() => folders.id, { onDelete: 'set null' }),
+    /** Ordner in der Schulbibliothek; `null` = noch nicht einsortiert. */
+    schoolFolderId: uuid().references(() => folders.id, { onDelete: 'set null' }),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     body: jsonb().notNull(),

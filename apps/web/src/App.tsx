@@ -389,6 +389,7 @@ function AppContent() {
       {screen === 'liste' && user ? (
         <DocumentListView
           authorId={user.id}
+          isAdmin={user.role === 'admin'}
           onOpen={(id) => void openDocument(id)}
           onCreated={(id) => void openDocument(id)}
         />

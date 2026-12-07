@@ -260,4 +260,28 @@ test.describe('HTML-Fassung über file://', () => {
     await expect(page.getByRole('alert')).toContainText('ließ sich nicht laden');
     await expect(page.getByRole('heading', { name: 'Meine Arbeitsblätter' })).toBeVisible();
   });
+
+  test('(k) Ordner: anlegen, Blatt hineinlegen, bleibt nach dem Neuladen', async ({ page }) => {
+    await openNewDocument(page);
+    await page.getByLabel('Titel').fill('Im Ordner');
+    await save(page);
+    await runCommand(page, 'Zur Übersicht');
+
+    const path = page.getByRole('navigation', { name: 'Ordnerpfad' });
+    page.once('dialog', (dialog) => void dialog.accept('Deutsch'));
+    await path.getByRole('button', { name: 'Neuer Ordner' }).click();
+    await page.getByRole('button', { name: 'Im Ordner verschieben' }).click();
+    const picker = page.getByRole('dialog', { name: '„Im Ordner“ verschieben' });
+    await picker.getByLabel('Deutsch').check();
+    await picker.getByRole('button', { name: 'Hierhin' }).click();
+    await expect(page.getByRole('button', { name: 'Ordner Deutsch öffnen' })).toContainText('1');
+    // Oben liegt kein Blatt mehr – trotzdem nicht der Leerzustand für Neulinge.
+    await expect(page.getByText('Hier beginnt dein nächstes Arbeitsblatt')).toHaveCount(0);
+
+    await page.reload();
+    await page.getByRole('button', { name: 'Ordner Deutsch öffnen' }).click();
+    await expect(
+      page.locator('.document-grid').getByText('Im Ordner', { exact: true }),
+    ).toBeVisible();
+  });
 });

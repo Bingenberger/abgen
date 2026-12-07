@@ -1,5 +1,10 @@
 /** Blätter in der Browser-Datenbank – Verhalten wie die Server-Routen `/api/documents`. */
-import { newId, parseIncomingDocument, type WorksheetDocument } from '@abgen/model';
+import {
+  FOLDER_MESSAGES,
+  newId,
+  parseIncomingDocument,
+  type WorksheetDocument,
+} from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
 import { ApiError, type DocumentSummary } from '../../api/types.js';
 import { markChanged, result, transact, type OpenDatabase } from './db.js';
@@ -13,6 +18,8 @@ export interface DocumentRecord {
   revision: number;
   preview: string;
   body: WorksheetDocument;
+  /** Eigener Ordner; fehlt bei Blättern von vor den Ordnern (= oberste Ebene). */
+  folderId?: string | null;
 }
 
 const NOT_FOUND = 'Dokument nicht gefunden';
@@ -46,6 +53,7 @@ function summary(entry: DocumentRecord): DocumentSummary {
     updatedAt: entry.updatedAt,
     revision: entry.revision,
     preview: entry.preview,
+    folderId: entry.folderId ?? null,
   };
 }
 
@@ -82,12 +90,18 @@ export function documentStore(open: OpenDatabase) {
     create,
     get,
 
-    async list(query?: string): Promise<DocumentSummary[]> {
+    /**
+     * `folder`: weglassen = alle, `null` = oberste Ebene, sonst Ordner-Id. Mit Suche wird
+     * ordnerübergreifend gesucht; die Ordneransicht hat keine Grenze.
+     */
+    async list(query?: string, folder?: string | null): Promise<DocumentSummary[]> {
       const all = await transact(open, ['documents'], 'readonly', (transaction) =>
         result(transaction.objectStore('documents').getAll() as IDBRequest<DocumentRecord[]>),
       );
       const needle = query?.trim().toLowerCase();
+      const byFolder = folder !== undefined && !needle;
       return all
+        .filter((entry) => !byFolder || (entry.folderId ?? null) === folder)
         .filter(
           (entry) =>
             !needle ||
@@ -95,16 +109,36 @@ export function documentStore(open: OpenDatabase) {
             entry.tags.some((tag) => tag.toLowerCase().includes(needle)),
         )
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id))
-        .slice(0, 100)
+        .slice(0, byFolder ? undefined : 100)
         .map(summary);
     },
+
+    /** In einen Ordner legen; ändert weder Datum noch Fassung. */
+    move: (id: string, folderId: string | null) =>
+      transact(open, ['documents', 'folders', 'settings'], 'readwrite', async (transaction) => {
+        if (
+          folderId !== null &&
+          !(await result(transaction.objectStore('folders').get(folderId)))
+        ) {
+          throw new ApiError(404, FOLDER_MESSAGES.notFound);
+        }
+        const store = transaction.objectStore('documents');
+        const existing = (await result(store.get(id))) as DocumentRecord | undefined;
+        if (!existing) throw new ApiError(404, NOT_FOUND);
+        store.put({ ...existing, folderId });
+        markChanged(transaction);
+        return { folderId };
+      }),
 
     save: (id: string, body: WorksheetDocument) =>
       transact(open, ['documents', 'settings'], 'readwrite', async (transaction) => {
         const store = transaction.objectStore('documents');
         const existing = (await result(store.get(id))) as DocumentRecord | undefined;
         if (!existing) throw new ApiError(404, NOT_FOUND);
-        const entry = record(id, body, existing.revision + 1);
+        const entry = {
+          ...record(id, body, existing.revision + 1),
+          folderId: existing.folderId ?? null,
+        };
         store.put(entry);
         markChanged(transaction);
         askPersistence();

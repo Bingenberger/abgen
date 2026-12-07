@@ -318,6 +318,7 @@ textarea {
   font-size: 10px;
 }
 .document-actions {
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   gap: 2px;
@@ -2493,4 +2494,102 @@ textarea {
 
 .field-error {
   color: #b3261e;
+}
+
+/* Ordner in der Übersicht und der Schulbibliothek. */
+.folder-bar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.folder-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.folder-path ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.folder-path li + li::before {
+  content: '›';
+  margin: 0 4px;
+  color: var(--text-muted);
+}
+.folder-path ol button {
+  min-height: 32px;
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+.folder-path ol button[aria-current='location'] {
+  color: var(--accent);
+}
+.folder-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.folder-tools button {
+  min-height: 32px;
+  font-size: 11px;
+}
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.folder-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  justify-content: flex-start;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+}
+.folder-tile > svg {
+  color: #659272;
+  flex: none;
+}
+.folder-tile .folder-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.document-folder {
+  padding-inline: 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.folder-tree {
+  display: grid;
+  gap: 4px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.folder-tree label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
 }

@@ -19,3 +19,4 @@ export {
   readDocument as readCollaborativeDocument,
   writeDocument as writeCollaborativeDocument,
 } from './collaboration.js';
+export * from './folders.js';

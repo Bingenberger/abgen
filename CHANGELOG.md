@@ -7,6 +7,14 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ### Neu
 
+- **Ordner:** In „Meine Arbeitsblätter“ legt jede Lehrkraft eigene Ordner an (bis zu drei Ebenen,
+  auch in der HTML-Fassung, die Sicherung nimmt sie mit). Blätter wandern über „Verschieben …“
+  oder durch Ziehen in einen Ordner; neue Blätter landen im offenen Ordner, die Suche findet
+  Blätter in allen Ordnern. Ordner lassen sich nur leer löschen.
+- **Schulbibliothek mit Ordnern:** Die Betreuung pflegt die Ordner der Schulbibliothek, beim
+  Freigeben wählt die Lehrkraft den Ordner. Bisher Freigegebenes liegt unter „Noch nicht
+  einsortiert“. Die Betreuung kann Blätter umsortieren und aus der Bibliothek nehmen, ohne sie
+  zu verändern. Die Listen zeigen in Ordnern alle Blätter statt höchstens 100.
 - **Arbeitsblatt per Link öffnen:** `?oeffnen=<Adresse einer .ablatt-Datei>` lädt die Datei nach
   einer Rückfrage und öffnet sie im Editor – auch in der HTML-Fassung. Geprüft wird wie beim
   Einlesen von Hand. Der Server der Datei muss den Abruf von anderen Seiten erlauben

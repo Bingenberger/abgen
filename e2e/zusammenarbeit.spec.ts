@@ -30,9 +30,12 @@ test.describe('8.4 Schulbibliothek', () => {
 
     await openMenu(page, 'Datei', 'Zur Übersicht');
     await page.getByRole('button', { name: /für die Schule freigeben/ }).click();
-    await expect(
-      page.getByRole('button', { name: /aus der Schulbibliothek nehmen/ }),
-    ).toBeVisible();
+    // Gibt es (aus anderen Tests) schon Schulordner, fragt abgen nach dem Ordner.
+    const picker = page.getByRole('dialog', { name: 'Ordner der Schulbibliothek wählen' });
+    const shared = page.getByRole('button', { name: /aus der Schulbibliothek nehmen/ });
+    await expect(shared.or(picker)).toBeVisible();
+    if (await picker.isVisible()) await picker.getByRole('button', { name: 'Hierhin' }).click();
+    await expect(shared).toBeVisible();
 
     // Zweite Lehrkraft: eigener Browserkontext, eigenes Konto.
     const second = await browser.newContext();
@@ -40,6 +43,8 @@ test.describe('8.4 Schulbibliothek', () => {
     await signIn(other);
     await other.getByRole('button', { name: 'Schulbibliothek' }).click();
     const library = other.getByRole('region', { name: 'Schulbibliothek' });
+    // Die Suche findet das Blatt in jedem Schulordner.
+    await other.getByLabel('Suche nach Titel oder Tag').fill(title);
     await expect(library.getByText(title, { exact: true })).toBeVisible();
 
     await library.getByRole('button', { name: `${title} kopieren` }).click();

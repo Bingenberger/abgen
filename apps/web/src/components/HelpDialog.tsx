@@ -99,6 +99,15 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
                 </dd>
               </div>
               <div>
+                <dt>Ordner</dt>
+                <dd>
+                  In der Übersicht legt „Neuer Ordner“ einen Ordner an (bis zu drei Ebenen). Blätter
+                  kommen über „Verschieben …“ oder durch Ziehen auf einen Ordner hinein; neue
+                  Blätter landen im offenen Ordner. Die Ordner der Schulbibliothek pflegt die
+                  Betreuung – beim Freigeben wählst du, wohin dein Blatt kommt.
+                </dd>
+              </div>
+              <div>
                 <dt>Anleitung für KI-Assistenten</dt>
                 <dd>
                   Gib sie einer KI zusammen mit deinem Auftrag (z. B. „Leseblatt zum Igel, Klasse 2,

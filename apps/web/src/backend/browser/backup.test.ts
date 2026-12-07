@@ -177,7 +177,9 @@ describe('Sicherung aller Blätter', () => {
       files['einstellungen.json'] = strToU8(JSON.stringify(settings));
       const target = freshApi();
       await target.api.createFolder('Schon da', null);
-      const result = await target.backup.read(new File([zipSync(files) as Uint8Array<ArrayBuffer>], 'b.zip'));
+      const result = await target.backup.read(
+        new File([zipSync(files) as Uint8Array<ArrayBuffer>], 'b.zip'),
+      );
       expect(result.documents).toBe(3);
       expect((await placement(target.api)).Herbst).toBe('Deutsch › Lesen');
     });

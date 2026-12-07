@@ -2,7 +2,7 @@ import { activeCollaboration, snapshotBody } from '../platform/collab-state.js';
 import { storedDocument } from './upgrade.js';
 import { credentialVersion } from '../platform/private.js';
 import { databaseReady } from '../db/migrate.js';
-import { and, desc, eq, ilike, lte, or, sql } from 'drizzle-orm';
+import { and, desc, eq, ilike, isNull, lte, or, sql, type SQL } from 'drizzle-orm';
 import { newId } from '@abgen/model';
 import { pagePreviewSvg } from '@abgen/render';
 import { createDatabase, type Database } from '../db/client.js';
@@ -10,6 +10,7 @@ import {
   assets as assetsTable,
   documentRevisions,
   documents,
+  folders,
   sessions,
   shares,
   templateFavorites,
@@ -27,6 +28,8 @@ import type {
   DocumentRepository,
   DocumentRecord,
   DocumentSummary,
+  FolderRecord,
+  FolderRepository,
   ListOptions,
   RevisionSummary,
   ShareRecord,
@@ -177,6 +180,101 @@ async function hydratedDocument(
     body,
     preview: pagePreviewSvg(body),
     sharedWithSchool: row.sharedWithSchool,
+    folderId: row.folderId,
+    schoolFolderId: row.schoolFolderId,
+  };
+}
+
+/** Suche in Titel und Tags. */
+function searchCondition(query: string): SQL {
+  return or(
+    ilike(documents.title, `%${query}%`),
+    sql`exists (select 1 from unnest(${documents.tags}) tag where tag ilike ${`%${query}%`})`,
+  )!;
+}
+
+/** Ordnerbedingung: nur ohne Suche; `null` = oberste Ebene bzw. nicht einsortiert. */
+function folderCondition(
+  column: typeof documents.folderId | typeof documents.schoolFolderId,
+  options: ListOptions,
+): SQL | undefined {
+  if (options.folderId === undefined || options.query?.trim()) return undefined;
+  return options.folderId === null ? isNull(column) : eq(column, options.folderId);
+}
+
+/** Ordneransicht (ohne Suche) zeigt alles, sonst gilt die Grenze. */
+function listLimit(options: ListOptions): number {
+  return options.folderId !== undefined && !options.query?.trim()
+    ? 100_000
+    : (options.limit ?? 100);
+}
+
+function folderRepository(db: Database): FolderRepository {
+  const toFolder = (row: typeof folders.$inferSelect): FolderRecord => ({
+    id: row.id,
+    ownerId: row.ownerId,
+    parentId: row.parentId,
+    name: row.name,
+    createdAt: row.createdAt,
+  });
+  return {
+    list: async (ownerId) => {
+      const count =
+        ownerId === null
+          ? sql<number>`(select count(*)::int from documents d where d.school_folder_id = "folders"."id" and d.shared_with_school)`
+          : sql<number>`(select count(*)::int from documents d where d.folder_id = "folders"."id")`;
+      const rows = await db
+        .select({
+          id: folders.id,
+          parentId: folders.parentId,
+          name: folders.name,
+          documentCount: count,
+        })
+        .from(folders)
+        .where(ownerId === null ? isNull(folders.ownerId) : eq(folders.ownerId, ownerId));
+      return rows.map((row) => ({ ...row, documentCount: Number(row.documentCount) }));
+    },
+    get: async (id) => {
+      const [row] = await db.select().from(folders).where(eq(folders.id, id));
+      return row ? toFolder(row) : null;
+    },
+    create: async (ownerId, parentId, name) => {
+      const [row] = await db
+        .insert(folders)
+        .values({ id: newId(), ownerId, parentId, name })
+        .returning();
+      return toFolder(row!);
+    },
+    update: async (id, patch) => {
+      const values = {
+        ...(patch.name !== undefined ? { name: patch.name } : {}),
+        ...(patch.parentId !== undefined ? { parentId: patch.parentId } : {}),
+      };
+      if (Object.keys(values).length === 0) {
+        const [row] = await db.select().from(folders).where(eq(folders.id, id));
+        return row ? toFolder(row) : null;
+      }
+      const [row] = await db.update(folders).set(values).where(eq(folders.id, id)).returning();
+      return row ? toFolder(row) : null;
+    },
+    isEmpty: async (id) => {
+      const result = await db.$client.query<{ used: boolean }>(
+        `SELECT exists(SELECT 1 FROM folders WHERE parent_id = $1)
+             OR exists(SELECT 1 FROM documents WHERE folder_id = $1 OR school_folder_id = $1) AS used`,
+        [id],
+      );
+      return !result.rows[0]?.used;
+    },
+    remove: async (id) => {
+      const rows = await db.delete(folders).where(eq(folders.id, id)).returning({ id: folders.id });
+      return rows.length > 0;
+    },
+    unsortedCount: async () => {
+      const result = await db.$client.query<{ count: number }>(
+        'SELECT count(*)::int AS count FROM documents WHERE shared_with_school AND school_folder_id IS NULL',
+      );
+      return Number(result.rows[0]?.count ?? 0);
+    },
   };
 }
 
@@ -190,6 +288,8 @@ function documentRepository(db: Database): DocumentRepository {
     revision: row.revision,
     preview: pagePreviewSvg(storedDocument(row.body)),
     ...(row.sharedWithSchool ? { sharedWithSchool: true } : {}),
+    folderId: row.folderId,
+    schoolFolderId: row.schoolFolderId,
   });
 
   return {
@@ -199,18 +299,14 @@ function documentRepository(db: Database): DocumentRepository {
         .select()
         .from(documents)
         .where(
-          query
-            ? and(
-                eq(documents.ownerId, ownerId),
-                or(
-                  ilike(documents.title, `%${query}%`),
-                  sql`exists (select 1 from unnest(${documents.tags}) tag where tag ilike ${`%${query}%`})`,
-                ),
-              )
-            : eq(documents.ownerId, ownerId),
+          and(
+            eq(documents.ownerId, ownerId),
+            query ? searchCondition(query) : undefined,
+            folderCondition(documents.folderId, options),
+          ),
         )
         .orderBy(desc(documents.updatedAt))
-        .limit(options.limit ?? 100);
+        .limit(listLimit(options));
       return rows.map(summarize);
     },
 
@@ -273,11 +369,22 @@ function documentRepository(db: Database): DocumentRepository {
       });
     },
 
-    setSchoolShare: async (ownerId, id, shared) => {
+    moveToFolder: async (ownerId, id, folderId) => {
       const rows = await db
         .update(documents)
-        .set({ sharedWithSchool: shared })
+        .set({ folderId })
         .where(and(eq(documents.id, id), eq(documents.ownerId, ownerId)))
+        .returning({ id: documents.id });
+      return rows.length > 0;
+    },
+
+    setSchoolShare: async (ownerId, id, shared, schoolFolderId = null) => {
+      const rows = await db
+        .update(documents)
+        .set({ sharedWithSchool: shared, schoolFolderId: shared ? schoolFolderId : null })
+        .where(
+          and(eq(documents.id, id), ownerId === null ? undefined : eq(documents.ownerId, ownerId)),
+        )
         .returning({ id: documents.id });
       return rows.length > 0;
     },
@@ -289,21 +396,18 @@ function documentRepository(db: Database): DocumentRepository {
         .from(documents)
         .innerJoin(users, eq(users.id, documents.ownerId))
         .where(
-          query
-            ? and(
-                eq(documents.sharedWithSchool, true),
-                or(
-                  ilike(documents.title, `%${query}%`),
-                  sql`exists (select 1 from unnest(${documents.tags}) tag where tag ilike ${`%${query}%`})`,
-                ),
-              )
-            : eq(documents.sharedWithSchool, true),
+          and(
+            eq(documents.sharedWithSchool, true),
+            query ? searchCondition(query) : undefined,
+            folderCondition(documents.schoolFolderId, options),
+          ),
         )
         .orderBy(desc(documents.updatedAt))
-        .limit(options.limit ?? 100);
+        .limit(listLimit(options));
       return rows.map((row) => ({
         ...summarize(row.document),
         sharedWithSchool: true,
+        ownerId: row.document.ownerId,
         ownerName: row.ownerName,
       }));
     },
@@ -636,6 +740,7 @@ export function createPostgresStorage(databaseUrl: string, assetDir: string): St
     },
     users: userRepository(db),
     documents: documentRepository(db),
+    folders: folderRepository(db),
     shares: shareRepository(db),
     templates: templateRepository(db),
     assets: assetRepository(db),

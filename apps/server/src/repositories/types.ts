@@ -60,9 +60,15 @@ export interface DocumentSummary {
   sharedWithSchool?: boolean;
   /** Name der Lehrkraft, die das Blatt freigegeben hat. */
   ownerName?: string;
+  /** Eigener Ordner (`null` = oberste Ebene). */
+  folderId?: string | null;
+  /** Ordner in der Schulbibliothek (`null` = noch nicht einsortiert). */
+  schoolFolderId?: string | null;
+  /** Besitzerin – nur in der Schulbibliothek. */
+  ownerId?: string;
 }
 
-export interface DocumentRecord extends DocumentSummary {
+export interface DocumentRecord extends Omit<DocumentSummary, 'ownerId'> {
   ownerId: string;
   body: WorksheetDocument;
 }
@@ -77,6 +83,44 @@ export interface ListOptions {
   /** Suche in Titel und Tags. */
   query?: string;
   limit?: number;
+  /**
+   * Nur dieser Ordner (`null` = oberste Ebene bzw. „noch nicht einsortiert“), dann ohne
+   * Grenze. Mit `query` wird ordnerübergreifend gesucht.
+   */
+  folderId?: string | null;
+}
+
+export interface FolderRecord {
+  id: string;
+  /** `null` = Ordner der Schulbibliothek. */
+  ownerId: string | null;
+  parentId: string | null;
+  name: string;
+  createdAt: Date;
+}
+
+export interface FolderSummary {
+  id: string;
+  parentId: string | null;
+  name: string;
+  /** Blätter direkt in diesem Ordner (bei Schulordnern nur freigegebene). */
+  documentCount: number;
+}
+
+export interface FolderRepository {
+  /** Eigene Ordner (`ownerId`) oder Schulordner (`null`). */
+  list(ownerId: string | null): Promise<FolderSummary[]>;
+  get(id: string): Promise<FolderRecord | null>;
+  create(ownerId: string | null, parentId: string | null, name: string): Promise<FolderRecord>;
+  update(
+    id: string,
+    patch: { name?: string; parentId?: string | null },
+  ): Promise<FolderRecord | null>;
+  /** Leer = keine Unterordner und kein Blatt darin. */
+  isEmpty(id: string): Promise<boolean>;
+  remove(id: string): Promise<boolean>;
+  /** Freigegebene Blätter ohne Schulordner. */
+  unsortedCount(): Promise<number>;
 }
 
 /** Zugriff auf Konten und Sitzungen. */
@@ -108,8 +152,18 @@ export interface DocumentRepository {
   /** Speichert einen neuen Stand und legt eine Revision ab. */
   update(ownerId: string, id: string, body: WorksheetDocument): Promise<DocumentRecord | null>;
   remove(ownerId: string, id: string): Promise<boolean>;
-  /** Blatt für die Schulbibliothek freigeben (Phase 8.4). */
-  setSchoolShare(ownerId: string, id: string, shared: boolean): Promise<boolean>;
+  /** Eigenes Blatt in einen Ordner legen; ändert weder Datum noch Fassung. */
+  moveToFolder(ownerId: string, id: string, folderId: string | null): Promise<boolean>;
+  /**
+   * Blatt für die Schulbibliothek freigeben (Phase 8.4) und einsortieren. `ownerId` `null`
+   * = ohne Besitzprüfung (nur für die Betreuung). `shared: false` vergisst den Schulordner.
+   */
+  setSchoolShare(
+    ownerId: string | null,
+    id: string,
+    shared: boolean,
+    schoolFolderId?: string | null,
+  ): Promise<boolean>;
   /** Alle Blätter der Schulbibliothek. */
   schoolLibrary(options?: ListOptions): Promise<DocumentSummary[]>;
   revisions(ownerId: string, id: string): Promise<RevisionSummary[]>;
@@ -201,6 +255,7 @@ export interface Storage {
   ready(): Promise<boolean>;
   users: UserRepository;
   documents: DocumentRepository;
+  folders: FolderRepository;
   shares: ShareRepository;
   templates: TemplateRepository;
   assets: AssetRepository;

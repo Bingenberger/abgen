@@ -5,6 +5,12 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+## [0.3.1] – 2026-12-07
+
+### Behoben
+
+- Versionsnummern in Images und `/api/health` korrigiert (inhaltlich wie 0.3.0).
+
 ## [0.3.0] – 2026-12-07
 
 ### Neu

@@ -14,6 +14,8 @@
 !assets/**
 !scripts/
 !scripts/**
+# KI-Anleitung: die Oberfläche bietet sie zum Herunterladen an (apps/web/src/ki/GuideDownload.tsx)
+!docs/ki-anleitung.md
 !e2e/
 !e2e/**
 !contract_tests/

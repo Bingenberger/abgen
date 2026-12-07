@@ -11,6 +11,9 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
   einer Rückfrage und öffnet sie im Editor – auch in der HTML-Fassung. Geprüft wird wie beim
   Einlesen von Hand. Der Server der Datei muss den Abruf von anderen Seiten erlauben
   (`Access-Control-Allow-Origin`); GitHub Pages tut das.
+- **Schulgalerie in der HTML-Fassung:** „Bild einfügen“ hat auch dort den Reiter Schulgalerie
+  (bilder.gsndk.de, CC0). Der Browser fragt die Galerie direkt; sie erlaubt das seit ihrer
+  CORS-Freigabe. Der Datenschutzhinweis nennt die Galerie und erscheint deshalb einmal neu.
 
 ### Behoben
 

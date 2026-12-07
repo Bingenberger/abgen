@@ -204,8 +204,9 @@ function AboutHtmlEdition() {
         <div>
           <dt>Bildersuche</dt>
           <dd>
-            Die Suche fragt ARASAAC (Piktogramme von Sergio Palao, CC BY-NC-SA 4.0) und BildWort
-            (symbole.urff.app, CC BY 4.0) direkt aus deinem Browser.
+            Die Suche fragt ARASAAC (Piktogramme von Sergio Palao, CC BY-NC-SA 4.0), BildWort
+            (symbole.urff.app, CC BY 4.0) und die Schulgalerie (bilder.gsndk.de, CC0) direkt aus
+            deinem Browser.
           </dd>
         </div>
         <div>

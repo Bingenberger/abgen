@@ -3,6 +3,8 @@
  * direkt anfragt (in der Server-Fassung übernimmt das der Server).
  */
 export const SEARCH_NOTICE_KEY = 'abgen-bildersuche-hinweis';
+/** Neuer Wert, sobald eine Sammlung dazukommt: dann erscheint der Hinweis noch einmal. */
+export const SEARCH_NOTICE_VALUE = 'ja-galerie';
 
 export function needsSearchNotice(
   direct: boolean,
@@ -10,7 +12,7 @@ export function needsSearchNotice(
 ): boolean {
   if (!direct) return false;
   try {
-    return storage?.getItem(SEARCH_NOTICE_KEY) !== 'ja';
+    return storage?.getItem(SEARCH_NOTICE_KEY) !== SEARCH_NOTICE_VALUE;
   } catch {
     return true;
   }
@@ -36,6 +38,12 @@ export function ImageSearchNotice({ onAccept }: { onAccept(): void }) {
             Datenschutz
           </a>
         </li>
+        <li>
+          <strong>Schulgalerie</strong> (bilder.gsndk.de) –{' '}
+          <a href="https://emrich.in/datenschutz/" target="_blank" rel="noreferrer">
+            Datenschutz
+          </a>
+        </li>
       </ul>
       <p>Gib keine Namen von Kindern als Suchwort ein.</p>
       <button
@@ -43,7 +51,7 @@ export function ImageSearchNotice({ onAccept }: { onAccept(): void }) {
         className="primary"
         onClick={() => {
           try {
-            localStorage.setItem(SEARCH_NOTICE_KEY, 'ja');
+            localStorage.setItem(SEARCH_NOTICE_KEY, SEARCH_NOTICE_VALUE);
           } catch {
             // Ohne Speicher erscheint der Hinweis beim nächsten Mal wieder.
           }

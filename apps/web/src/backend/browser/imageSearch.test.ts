@@ -59,11 +59,52 @@ describe('Bildersuche direkt aus dem Browser', () => {
     );
   });
 
-  it('kennt keine Schulgalerie', async () => {
+  it('sucht in der Schulgalerie und übernimmt ein Bild als CC0', async () => {
+    const { calls, fetchImpl } = services({
+      'https://bilder.gsndk.de/api/v1/images?page=1&per_page=': () =>
+        json({
+          items: [
+            {
+              id: 21417,
+              description: 'Zylinderhut',
+              thumbnail_url: '/media/thumbnails/Zylinder_194db65e.webp',
+              display_url: '/media/display/Zylinder_194db65e.webp',
+            },
+          ],
+          total_pages: 1,
+        }),
+      'https://bilder.gsndk.de/media/display/Zylinder_194db65e.webp': () =>
+        new Response(png(), { headers: { 'Content-Type': 'image/png' } }),
+    });
+    const { images } = freshApi(undefined, fetchImpl);
+    const result = await images.search('galerie', 'Hut');
+    expect(calls[0]!.url).toContain('q=Hut');
+    expect(calls[0]!.init).toMatchObject({ mode: 'cors', credentials: 'omit' });
+    const item = result.items[0]!;
+    expect(item).toMatchObject({
+      id: '21417',
+      title: 'Zylinderhut',
+      thumb: 'https://bilder.gsndk.de/media/thumbnails/Zylinder_194db65e.webp',
+    });
+    expect(images.previewUrl('galerie', item.thumb)).toBe(item.thumb);
+    const asset = await images.importFound('galerie', item);
+    expect(asset.license).toMatchObject({
+      spdx: 'CC0-1.0',
+      attributionRequired: false,
+      sourceUrl: 'https://bilder.gsndk.de/',
+    });
+  });
+
+  it('übernimmt aus der Schulgalerie nur deren Bildadressen', async () => {
     const { images } = freshApi(undefined, services({}).fetchImpl);
-    await expect(images.search('galerie', '')).rejects.toThrow(
-      'Die Schulgalerie gibt es in der HTML-Fassung nicht.',
-    );
+    await expect(
+      images.importFound('galerie', {
+        id: '1',
+        title: 'x',
+        thumb: '',
+        full: 'https://bilder.gsndk.de.evil.example/media/display/a.webp',
+      }),
+    ).rejects.toThrow('Diese Bildadresse gehört nicht zur Sammlung.');
   });
 
   it('übernimmt ein ARASAAC-Bild mit Lizenz ins Bildlager', async () => {

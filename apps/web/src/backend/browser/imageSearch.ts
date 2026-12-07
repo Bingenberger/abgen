@@ -1,7 +1,7 @@
 /**
- * Bildersuche der HTML-Fassung: Der Browser fragt ARASAAC und BildWort direkt (beide
- * erlauben das ausdrücklich per CORS). Ohne `User-Agent`, ohne Cookies, ohne Referrer.
- * Die Schulgalerie gibt es hier nicht.
+ * Bildersuche der HTML-Fassung: Der Browser fragt ARASAAC, BildWort und die Schulgalerie
+ * direkt (alle erlauben das ausdrücklich per CORS). Ohne `User-Agent`, ohne Cookies, ohne
+ * Referrer.
  */
 import {
   fetchImage,
@@ -18,11 +18,12 @@ import type { FirstImage, FoundImage, ImageSearchResult, ImageSource } from '../
 const FIRST_PARALLEL = 4;
 const FIRST_SOURCES = ['bildwort', 'arasaac'] as const;
 
-const NO_GALLERY = 'Die Schulgalerie gibt es in der HTML-Fassung nicht.';
+/** Schulgalerie der HTML-Fassung (wie die Vorgabe `GALLERY_ORIGIN` des Servers). */
+export const GALLERY_ORIGIN = 'https://bilder.gsndk.de';
 
 export function browserImageSearch(fetchImpl?: typeof fetch) {
   const config: SourceConfig = {
-    galleryOrigin: '',
+    galleryOrigin: GALLERY_ORIGIN,
     fetch: (input, init) =>
       (fetchImpl ?? fetch)(input, {
         ...init,
@@ -37,7 +38,6 @@ export function browserImageSearch(fetchImpl?: typeof fetch) {
     query: string,
     page = 1,
   ): Promise<ImageSearchResult> => {
-    if (source === 'galerie') throw new SourceError(NO_GALLERY, 404);
     const found = await searchImages(source, query, page, config);
     return {
       page: found.page,
@@ -57,12 +57,11 @@ export function browserImageSearch(fetchImpl?: typeof fetch) {
       source: ImageSource,
       item: FoundImage,
     ): Promise<{ data: Uint8Array; mime: string; license: License }> {
-      if (source === 'galerie') throw new SourceError(NO_GALLERY, 404);
       if (!trustedImageUrl(source, item.full, config)) {
         throw new SourceError('Diese Bildadresse gehört nicht zur Sammlung.', 400);
       }
       const image = await fetchImage(item.full, config);
-      return { ...image, license: importLicense(source, item.id, '') };
+      return { ...image, license: importLicense(source, item.id, GALLERY_ORIGIN) };
     },
 
     async firstImages(words: readonly string[]): Promise<FirstImage[]> {

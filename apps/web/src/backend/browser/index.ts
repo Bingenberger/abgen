@@ -28,7 +28,7 @@ export const backend = {
     collaboration: false,
     phoneUpload: false,
     revisions: false,
-    schoolGallery: false,
+    schoolGallery: true,
     pdfService: false,
     localBackup: true,
     directImageSearch: true,

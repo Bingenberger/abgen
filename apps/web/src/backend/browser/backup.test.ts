@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createDocument } from '@abgen/model';
-import { strToU8, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { freshApi } from './testing.js';
 
@@ -94,5 +94,92 @@ describe('Sicherung aller Blätter', () => {
     await setup.api.createDocument(createDocument({ title: 'Noch eins' }));
     expect(await setup.backup.due(new Date(now.getTime() + 13 * DAY))).toBe(false);
     expect(await setup.backup.due(new Date(now.getTime() + 15 * DAY))).toBe('stale');
+  });
+
+  describe('mit Ordnern', () => {
+    /** Ordnernamen je Blatttitel nach dem Einlesen, z. B. `{ Herbst: 'Deutsch › Lesen' }`. */
+    async function placement(api: ReturnType<typeof freshApi>['api']) {
+      const { folders } = await api.listFolders();
+      const path = (id: string | null | undefined): string => {
+        const folder = folders.find((entry) => entry.id === id);
+        return folder ? [path(folder.parentId), folder.name].filter(Boolean).join(' › ') : '';
+      };
+      const { documents } = await api.listDocuments();
+      return Object.fromEntries(documents.map((entry) => [entry.title, path(entry.folderId)]));
+    }
+
+    async function withFolders() {
+      const setup = freshApi();
+      const deutsch = (await setup.api.createFolder('Deutsch', null)).folder;
+      const lesen = (await setup.api.createFolder('Lesen', deutsch.id)).folder;
+      await setup.api.createFolder('Leer', null);
+      const herbst = await setup.api.createDocument(createDocument({ title: 'Herbst' }));
+      const winter = await setup.api.createDocument(createDocument({ title: 'Winter' }));
+      await setup.api.createDocument(createDocument({ title: 'Oben' }));
+      await setup.api.moveDocument(herbst.id, lesen.id);
+      await setup.api.moveDocument(winter.id, deutsch.id);
+      return setup;
+    }
+
+    it('nimmt Ordner mit und sortiert die Blätter beim Einlesen wieder ein', async () => {
+      const source = await withFolders();
+      const backup = await source.backup.write();
+      const target = freshApi();
+      await target.backup.read(new File([await backup.blob.arrayBuffer()], 'b.zip'));
+      expect(await placement(target.api)).toEqual({
+        Herbst: 'Deutsch › Lesen',
+        Winter: 'Deutsch',
+        Oben: '',
+      });
+      const names = (await target.api.listFolders()).folders.map((entry) => entry.name).sort();
+      expect(names).toEqual(['Deutsch', 'Leer', 'Lesen']);
+    });
+
+    it('führt gleichnamige Ordner zusammen statt sie doppelt anzulegen', async () => {
+      const source = await withFolders();
+      const backup = await source.backup.write();
+      const target = freshApi();
+      const deutsch = (await target.api.createFolder('deutsch', null)).folder;
+      await target.api.createFolder('LESEN', deutsch.id);
+      await target.backup.read(new File([await backup.blob.arrayBuffer()], 'b.zip'));
+      const names = (await target.api.listFolders()).folders.map((entry) => entry.name).sort();
+      expect(names).toEqual(['LESEN', 'Leer', 'deutsch']);
+      expect(await placement(target.api)).toEqual({
+        Herbst: 'deutsch › LESEN',
+        Winter: 'deutsch',
+        Oben: '',
+      });
+    });
+
+    it('legt Blätter aus einer Sicherung ohne Ordner oben ab', async () => {
+      const source = await filled();
+      const backup = await source.backup.write();
+      const target = freshApi();
+      await target.api.createFolder('Deutsch', null);
+      await target.backup.read(new File([await backup.blob.arrayBuffer()], 'b.zip'));
+      const root = (await target.api.listDocuments(undefined, null)).documents;
+      expect(root.map((entry) => entry.title).sort()).toEqual(['Herbst', 'Winter']);
+    });
+
+    it('übergeht kaputte Ordnerangaben und liest die Blätter trotzdem', async () => {
+      const source = await withFolders();
+      const backup = await source.backup.write();
+      const files = unzipSync(new Uint8Array(await backup.blob.arrayBuffer()));
+      const settings = JSON.parse(new TextDecoder().decode(files['einstellungen.json'])) as {
+        folders: unknown[];
+      };
+      settings.folders = [
+        42,
+        { id: 'x' },
+        { id: 'y', parentId: null, name: 5 },
+        ...settings.folders,
+      ];
+      files['einstellungen.json'] = strToU8(JSON.stringify(settings));
+      const target = freshApi();
+      await target.api.createFolder('Schon da', null);
+      const result = await target.backup.read(new File([zipSync(files)], 'b.zip'));
+      expect(result.documents).toBe(3);
+      expect((await placement(target.api)).Herbst).toBe('Deutsch › Lesen');
+    });
   });
 });

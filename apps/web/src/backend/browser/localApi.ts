@@ -138,6 +138,7 @@ export function createLocal(
       open,
       assets,
       documents,
+      folders,
       templates,
       dictionary,
       authorId: LOCAL_USER.id,

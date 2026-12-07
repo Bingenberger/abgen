@@ -1,8 +1,9 @@
 /**
  * Sicherung aller Blätter der HTML-Fassung: eine ZIP-Datei mit je einer `.ablatt` pro Blatt
- * und Vorlage, dazu Wörterbuch und Einstellungen. Einlesen fügt hinzu und überschreibt nie.
+ * und Vorlage, dazu Wörterbuch, Ordner und Einstellungen. Einlesen fügt hinzu und überschreibt
+ * nie; gleichnamige Ordner werden zusammengeführt.
  */
-import { importedDocument, newId } from '@abgen/model';
+import { childFolders, importedDocument, newId, type FolderNode } from '@abgen/model';
 import { strToU8, unzipSync, zipSync } from 'fflate';
 import type { UserDictionary } from '../../api/types.js';
 import type { BackupAccess, BackupDue } from '../types.js';
@@ -10,6 +11,7 @@ import type { AssetStore } from './assets.js';
 import { readSetting, result, transact, writeSetting, type OpenDatabase } from './db.js';
 import { EMPTY_DICTIONARY, type dictionaryStore } from './dictionary.js';
 import type { DocumentRecord, documentStore } from './documents.js';
+import type { FolderStore } from './folders.js';
 import { packDocument, unpackDocument } from './exchange.js';
 import type { TemplateRecord, templateStore } from './templates.js';
 
@@ -30,6 +32,24 @@ interface BackupSettings {
     category: string;
     scope: 'private' | 'school';
   }[];
+  /** Eigene Ordner (seit den Ordnern; ältere Sicherungen haben keine). */
+  folders?: FolderNode[];
+  /** Blatt-Id der Sicherung → Ordner-Id der Sicherung. */
+  documentFolders?: Record<string, string>;
+}
+
+/** Nur wohlgeformte Ordnerangaben übernehmen (Sicherungen sind Dateien von außen). */
+function validFolders(value: unknown): FolderNode[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(
+    (entry): entry is FolderNode =>
+      typeof entry === 'object' &&
+      entry !== null &&
+      typeof (entry as FolderNode).id === 'string' &&
+      typeof (entry as FolderNode).name === 'string' &&
+      ((entry as FolderNode).parentId === null ||
+        typeof (entry as FolderNode).parentId === 'string'),
+  );
 }
 
 const json = (value: unknown) => strToU8(JSON.stringify(value, null, 2));
@@ -38,11 +58,40 @@ export function backupAccess(deps: {
   open: OpenDatabase;
   assets: AssetStore;
   documents: ReturnType<typeof documentStore>;
+  folders: FolderStore;
   templates: ReturnType<typeof templateStore>;
   dictionary: ReturnType<typeof dictionaryStore>;
   authorId: string;
 }): BackupAccess {
-  const { open, assets, documents, templates, dictionary, authorId } = deps;
+  const { open, assets, documents, folders, templates, dictionary, authorId } = deps;
+
+  /**
+   * Ordner der Sicherung anlegen oder vorhandene gleichen Namens (ohne Groß-/Kleinschreibung)
+   * am selben Platz wiederverwenden. Liefert Id der Sicherung → Id hier.
+   */
+  async function restoreFolders(incoming: FolderNode[]): Promise<Map<string, string>> {
+    const mapped = new Map<string, string>();
+    const place = async (parentId: string | null, here: string | null) => {
+      for (const folder of childFolders(incoming, parentId)) {
+        const existing = childFolders(await folders.all(), here).find(
+          (entry) =>
+            entry.name.toLocaleLowerCase('de') === folder.name.trim().toLocaleLowerCase('de'),
+        );
+        let id = existing?.id;
+        if (!id) {
+          try {
+            id = (await folders.create(folder.name, here)).id;
+          } catch {
+            continue; // ungültiger Ordner: seine Blätter landen oben
+          }
+        }
+        mapped.set(folder.id, id);
+        await place(folder.id, id);
+      }
+    };
+    await place(null, null);
+    return mapped;
+  }
 
   return {
     async write(now = new Date()) {
@@ -72,6 +121,10 @@ export function backupAccess(deps: {
         favorites,
         defaultTemplateId,
         templates: [],
+        folders: (await folders.all()).map(({ id, parentId, name }) => ({ id, parentId, name })),
+        documentFolders: Object.fromEntries(
+          sheets.filter((sheet) => sheet.folderId).map((sheet) => [sheet.id, sheet.folderId!]),
+        ),
       };
       for (const template of own) {
         const file = `vorlagen/${template.id}.ablatt`;
@@ -110,14 +163,20 @@ export function backupAccess(deps: {
         settings = null;
       }
 
+      const folderIds = await restoreFolders(validFolders(settings?.folders));
       let documentCount = 0;
       let templateCount = 0;
       let skipped = 0;
       for (const [name, data] of Object.entries(entries)) {
         if (!name.startsWith('blaetter/') || !name.endsWith('.ablatt')) continue;
         try {
-          await documents.create(importedDocument(await unpackDocument(assets, data), authorId));
+          const created = await documents.create(
+            importedDocument(await unpackDocument(assets, data), authorId),
+          );
           documentCount++;
+          const sheetId = name.slice('blaetter/'.length, -'.ablatt'.length);
+          const folderId = folderIds.get(settings?.documentFolders?.[sheetId] ?? '');
+          if (folderId) await documents.move(created.id, folderId);
         } catch {
           skipped++;
         }

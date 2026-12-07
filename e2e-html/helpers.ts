@@ -11,13 +11,14 @@ export const HTML_FILE = fileURLToPath(
 );
 export const HTML_URL = `file://${HTML_FILE}`;
 
-/** Erlaubt sind nur die Datei selbst und die zwei Bildsammlungen. */
+/** Erlaubt sind nur die Datei selbst und die drei Bildsammlungen. */
 const ALLOWED = [
   /^(file|data|blob):/,
   /^https:\/\/api\.arasaac\.org\//,
   /^https:\/\/static\.arasaac\.org\//,
   /^https:\/\/symbole\.urff\.app\//,
   /^https:\/\/bilder\.bildwort\.app\//,
+  /^https:\/\/bilder\.gsndk\.de\/(api\/v1|media)\//,
   /^https:\/\/material\.example\//, // Attrappe für „Öffnen per Link“
 ];
 
@@ -40,6 +41,29 @@ export async function fakeImageServices(page: Page): Promise<void> {
   await context.route('https://symbole.urff.app/**', (route) =>
     route.fulfill({
       json: { items: [] },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await context.route('https://bilder.gsndk.de/api/v1/**', (route) =>
+    route.fulfill({
+      json: {
+        items: [
+          {
+            id: 1,
+            description: 'Zylinderhut',
+            thumbnail_url: '/media/thumbnails/Zylinder_1.webp',
+            display_url: '/media/display/Zylinder_1.webp',
+          },
+        ],
+        total_pages: 1,
+      },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await context.route('https://bilder.gsndk.de/media/**', (route) =>
+    route.fulfill({
+      body: TEST_PNG,
+      contentType: 'image/png',
       headers: { 'Access-Control-Allow-Origin': '*' },
     }),
   );

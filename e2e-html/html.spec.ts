@@ -102,7 +102,6 @@ test.describe('HTML-Fassung über file://', () => {
       .click();
     await page.locator('.palette-tile', { hasText: 'Bild suchen' }).click();
     const dialog = page.getByRole('dialog', { name: 'Bild einfügen' });
-    await expect(dialog.getByRole('tab', { name: 'Schulgalerie' })).toHaveCount(0);
     await expect(dialog).toContainText('verbindet sich dein Browser direkt');
     await dialog.getByRole('button', { name: 'Verstanden' }).click();
     await dialog.getByLabel('In ARASAAC suchen').fill('Hund');
@@ -111,6 +110,22 @@ test.describe('HTML-Fassung über file://', () => {
     await expect(tile.locator('img')).toHaveAttribute('src', /^https:\/\/static\.arasaac\.org\//);
     await tile.click();
     await expect(page.locator('.item-image')).toHaveCount(1);
+
+    // Schulgalerie: Suche und Übernahme direkt aus dem Browser
+    await page
+      .getByRole('navigation', { name: 'Federmäppchen' })
+      .getByRole('button', { name: 'Bilder' })
+      .click();
+    await page.locator('.palette-tile', { hasText: 'Bild suchen' }).click();
+    await dialog.getByRole('tab', { name: 'Schulgalerie' }).click();
+    await dialog.getByRole('button', { name: 'Suchen' }).click();
+    const hat = dialog.getByRole('button', { name: 'Zylinderhut' });
+    await expect(hat.locator('img')).toHaveAttribute(
+      'src',
+      /^https:\/\/bilder\.gsndk\.de\/media\//,
+    );
+    await hat.click();
+    await expect(page.locator('.item-image')).toHaveCount(2);
     await save(page);
 
     await page.reload();

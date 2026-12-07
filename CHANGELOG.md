@@ -5,6 +5,8 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+## [0.3.0] – 2026-12-07
+
 ### Neu
 
 - **Ordner:** In „Meine Arbeitsblätter“ legt jede Lehrkraft eigene Ordner an (bis zu drei Ebenen,
@@ -15,6 +17,11 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
   Freigeben wählt die Lehrkraft den Ordner. Bisher Freigegebenes liegt unter „Noch nicht
   einsortiert“. Die Betreuung kann Blätter umsortieren und aus der Bibliothek nehmen, ohne sie
   zu verändern. Die Listen zeigen in Ordnern alle Blätter statt höchstens 100.
+
+## [0.2.0] – 2026-12-07
+
+### Neu
+
 - **Arbeitsblatt per Link öffnen:** `?oeffnen=<Adresse einer .ablatt-Datei>` lädt die Datei nach
   einer Rückfrage und öffnet sie im Editor – auch in der HTML-Fassung. Geprüft wird wie beim
   Einlesen von Hand. Der Server der Datei muss den Abruf von anderen Seiten erlauben
@@ -419,6 +426,8 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 - „Haus-Farbe“: bunt (Vorgabe) oder schwarz-weiß – dieselbe Form als Umrisszeichnung in
   der Linienfarbe, Keller gestrichelt, Bänder nicht getönt (`writingHouseStyle`).
 - Neue Lineaturen (auch in den Startvorlagen) haben das Linienverhältnis 1 : 1 : 1.
+
+## [0.1.0] – 2026-11-04
 
 ### Verlässliche Unterrichtsabläufe nach dem Grundschul-Audit
 

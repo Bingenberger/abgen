@@ -34,7 +34,7 @@ describe('API', () => {
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
       status: 'degraded',
-      version: '0.1.0',
+      version: '0.3.0',
       database: 'nicht erreichbar',
     });
   });

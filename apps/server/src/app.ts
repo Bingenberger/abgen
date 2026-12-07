@@ -26,7 +26,7 @@ import { collabRoutes } from './routes/collab.js';
 import { createStorage, type Storage } from './repositories/index.js';
 import type { Config } from './config.js';
 
-export const SERVER_VERSION = '0.1.0';
+export const SERVER_VERSION = '0.3.0';
 
 export interface BuildAppOptions {
   config: Config;

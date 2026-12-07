@@ -318,6 +318,7 @@ textarea {
   font-size: 10px;
 }
 .document-actions {
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   gap: 2px;

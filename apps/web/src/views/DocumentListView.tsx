@@ -39,7 +39,19 @@ const formatDate = (value: string) =>
   new Date(value).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
 
 /** Dokumentliste mit Vorschaubild und Suche nach Titel und Tags (Phase 1.7). */
-export function DocumentListView({ authorId, onOpen, onCreated: opened }: DocumentListViewProps) {
+/** Ort „Noch nicht einsortiert“ der Schulbibliothek. */
+const UNSORTED = 'unsorted';
+const UNSORTED_NAME = 'Noch nicht einsortiert';
+
+/** Wofür die Auswahl der Schulordner gerade offen ist. */
+type SchoolChoice = { entry: DocumentSummary; purpose: 'share' | 'resort' };
+
+export function DocumentListView({
+  authorId,
+  isAdmin = false,
+  onOpen,
+  onCreated: opened,
+}: DocumentListViewProps) {
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
   const [folders, setFolders] = useState<FolderSummary[]>([]);
   const [current, setCurrentState] = useState<string | null>(() => readCurrentFolder());
@@ -50,6 +62,11 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
   const [showTemplates, setShowTemplates] = useState(false);
   const [school, setSchool] = useState<DocumentSummary[] | null>(null);
   const [showSchool, setShowSchool] = useState(false);
+  const [schoolFolders, setSchoolFolders] = useState<FolderSummary[]>([]);
+  const [unsortedCount, setUnsortedCount] = useState(0);
+  /** Offener Ort der Bibliothek: Schulordner-Id, `UNSORTED` oder `null` (oben). */
+  const [schoolCurrent, setSchoolCurrent] = useState<string | null>(null);
+  const [schoolChoice, setSchoolChoice] = useState<SchoolChoice | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
 
   const setCurrent = useCallback((id: string | null) => {
@@ -117,19 +134,66 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
     }
   };
 
-  // Schulbibliothek (Phase 8.4)
+  // Schulbibliothek (Phase 8.4) mit Ordnern der Betreuung
+  const loadSchoolFolders = useCallback(async () => {
+    if (!backend.capabilities.schoolLibrary) return;
+    try {
+      const result = await api.schoolFolders();
+      setSchoolFolders(result.folders);
+      setUnsortedCount(result.unsortedCount);
+      setSchoolCurrent((open) =>
+        open && open !== UNSORTED && !result.folders.some((folder) => folder.id === open)
+          ? null
+          : open,
+      );
+    } catch {
+      setSchoolFolders([]);
+    }
+  }, []);
+
   const loadSchool = useCallback(async () => {
     try {
-      const result = await api.schoolDocuments(query.trim() || undefined);
-      setSchool(result.documents);
+      const term = query.trim();
+      if (term) {
+        setSchool((await api.schoolDocuments(term)).documents);
+      } else if (schoolCurrent === null && schoolFolders.length > 0) {
+        // Oben liegen nur Ordner; Blätter stecken in Ordnern oder „Noch nicht einsortiert“.
+        setSchool([]);
+      } else {
+        const folder = schoolCurrent === UNSORTED ? null : schoolCurrent;
+        setSchool((await api.schoolDocuments(undefined, folder)).documents);
+      }
     } catch {
       setSchool([]);
     }
-  }, [query]);
+  }, [query, schoolCurrent, schoolFolders.length]);
+
+  useEffect(() => {
+    void loadSchoolFolders();
+  }, [loadSchoolFolders]);
 
   useEffect(() => {
     if (showSchool) void loadSchool();
   }, [showSchool, loadSchool]);
+
+  const refreshSchool = async () => {
+    await loadSchoolFolders();
+    if (showSchool) await loadSchool();
+  };
+
+  /** Freigeben, umsortieren oder herausnehmen; danach beide Listen neu laden. */
+  const setSchoolShare = async (
+    entry: DocumentSummary,
+    shared: boolean,
+    folderId?: string | null,
+  ) => {
+    try {
+      await api.setSchoolShare(entry.id, shared, folderId);
+      await Promise.all([load(query), refreshSchool()]);
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Freigeben fehlgeschlagen.');
+    }
+  };
 
   const copyFromSchool = async (id: string) => {
     try {
@@ -140,9 +204,11 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
     }
   };
 
+  /** „Für die Schule“: mit Schulordnern erst einsortieren, sonst direkt freigeben. */
   const toggleSchoolShare = async (entry: DocumentSummary) => {
-    await api.setSchoolShare(entry.id, !entry.sharedWithSchool).catch(() => undefined);
-    await load(query);
+    if (entry.sharedWithSchool) await setSchoolShare(entry, false);
+    else if (schoolFolders.length > 0) setSchoolChoice({ entry, purpose: 'share' });
+    else await setSchoolShare(entry, true, null);
   };
 
   /** „Neu“ nimmt die Standardvorlage, sonst ein leeres Blatt (Phase 4.3). */
@@ -244,9 +310,56 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
       {showSchool ? (
         <section className="school-library" aria-label="Schulbibliothek">
           <h3>Schulbibliothek</h3>
+          {query.trim() ? null : (
+            <FolderBar
+              label="Ordnerpfad Schulbibliothek"
+              rootName="Schulbibliothek"
+              folders={schoolFolders}
+              current={schoolCurrent === UNSORTED ? null : schoolCurrent}
+              onOpen={setSchoolCurrent}
+              canEdit={isAdmin}
+              {...(schoolCurrent === UNSORTED ? { virtualPlace: UNSORTED_NAME } : {})}
+              extraTiles={
+                schoolCurrent === null && schoolFolders.length > 0 && unsortedCount > 0 ? (
+                  <li>
+                    <button
+                      type="button"
+                      className="folder-tile"
+                      aria-label={`Ordner ${UNSORTED_NAME} öffnen`}
+                      onClick={() => setSchoolCurrent(UNSORTED)}
+                    >
+                      <FolderSimpleIcon size={22} weight="duotone" aria-hidden="true" />
+                      <span className="folder-name">{UNSORTED_NAME}</span>
+                      <span className="count-badge">{unsortedCount}</span>
+                    </button>
+                  </li>
+                ) : undefined
+              }
+              onCreate={async (name, parentId) => {
+                await api.createSchoolFolder(name, parentId);
+                await loadSchoolFolders();
+              }}
+              onRename={async (id, name) => {
+                await api.updateSchoolFolder(id, { name });
+                await loadSchoolFolders();
+              }}
+              onMove={async (id, parentId) => {
+                await api.updateSchoolFolder(id, { parentId });
+                await loadSchoolFolders();
+              }}
+              onDelete={async (id) => {
+                await api.deleteSchoolFolder(id);
+                await loadSchoolFolders();
+              }}
+              onError={setError}
+            />
+          )}
           {school === null ? <p className="hint">Wird geladen …</p> : null}
-          {school?.length === 0 ? (
+          {school?.length === 0 && schoolFolders.length === 0 && !query.trim() ? (
             <p className="hint">Noch hat niemand ein Blatt für die Schule freigegeben.</p>
+          ) : null}
+          {school?.length === 0 && schoolCurrent !== null && !query.trim() ? (
+            <p className="hint">Dieser Ordner ist leer.</p>
           ) : null}
           <ul className="document-grid">
             {(school ?? []).map((entry) => (
@@ -264,7 +377,37 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
                   />
                   <strong>{entry.title}</strong>
                   <span className="document-meta">von {entry.ownerName ?? 'unbekannt'}</span>
+                  {query.trim() ? (
+                    <span className="document-folder">
+                      <FolderSimpleIcon size={12} aria-hidden="true" />{' '}
+                      {pathText(schoolFolders, entry.schoolFolderId) || UNSORTED_NAME}
+                    </span>
+                  ) : null}
                 </button>
+                {isAdmin ? (
+                  <span className="document-actions">
+                    <button
+                      type="button"
+                      onClick={() => setSchoolChoice({ entry, purpose: 'resort' })}
+                      aria-label={`${entry.title} einsortieren`}
+                    >
+                      Einsortieren …
+                    </button>
+                    <button
+                      type="button"
+                      className="document-delete"
+                      onClick={() => {
+                        if (!window.confirm(`„${entry.title}“ aus der Schulbibliothek nehmen?`)) {
+                          return;
+                        }
+                        void setSchoolShare(entry, false);
+                      }}
+                      aria-label={`${entry.title} aus der Bibliothek nehmen`}
+                    >
+                      Aus der Bibliothek nehmen
+                    </button>
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -377,6 +520,15 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
                   {entry.sharedWithSchool ? 'Freigabe zurück' : 'Für die Schule'}
                 </button>
               ) : null}
+              {entry.sharedWithSchool && schoolFolders.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setSchoolChoice({ entry, purpose: 'resort' })}
+                  aria-label={`${entry.title} in der Schulbibliothek einsortieren`}
+                >
+                  Schulordner …
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="document-delete"
@@ -389,6 +541,22 @@ export function DocumentListView({ authorId, onOpen, onCreated: opened }: Docume
           </li>
         ))}
       </ul>
+
+      {schoolChoice ? (
+        <FolderPicker
+          title="Ordner der Schulbibliothek wählen"
+          folders={schoolFolders}
+          allowRoot={false}
+          rootLabel="Schulbibliothek"
+          initial={schoolChoice.entry.schoolFolderId ?? null}
+          onCancel={() => setSchoolChoice(null)}
+          onChoose={(folderId) => {
+            const { entry } = schoolChoice;
+            setSchoolChoice(null);
+            void setSchoolShare(entry, true, folderId);
+          }}
+        />
+      ) : null}
 
       {moving ? (
         <FolderPicker

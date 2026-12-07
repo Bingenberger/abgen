@@ -19,6 +19,11 @@ export interface FolderBarProps {
   canEdit: boolean;
   /** Zusätzliche Kacheln vor den Ordnern (z. B. „Noch nicht einsortiert“). */
   extraTiles?: ReactNode;
+  /**
+   * Ein Ort ohne echten Ordner (z. B. „Noch nicht einsortiert“): erscheint als letztes Glied
+   * der Pfadleiste, ohne Werkzeuge und Ordnerkacheln.
+   */
+  virtualPlace?: string;
   onCreate(name: string, parentId: string | null): Promise<unknown>;
   onRename(id: string, name: string): Promise<unknown>;
   onMove(id: string, parentId: string | null): Promise<unknown>;
@@ -40,6 +45,7 @@ export function FolderBar({
   onOpen,
   canEdit,
   extraTiles,
+  virtualPlace,
   onCreate,
   onRename,
   onMove,
@@ -50,7 +56,8 @@ export function FolderBar({
   const [moving, setMoving] = useState(false);
   const path = folderPath(folders, current);
   const here = path.at(-1) ?? null;
-  const children = childFolders(folders, current);
+  const children = virtualPlace ? [] : childFolders(folders, current);
+  const tiles = virtualPlace ? null : extraTiles;
 
   const run = async (work: () => Promise<unknown>) => {
     try {
@@ -89,7 +96,7 @@ export function FolderBar({
           <li>
             <button
               type="button"
-              aria-current={current === null ? 'location' : undefined}
+              aria-current={current === null && !virtualPlace ? 'location' : undefined}
               onClick={() => onOpen(null)}
               {...dropTarget(null)}
             >
@@ -108,8 +115,15 @@ export function FolderBar({
               </button>
             </li>
           ))}
+          {virtualPlace ? (
+            <li>
+              <button type="button" aria-current="location">
+                {virtualPlace}
+              </button>
+            </li>
+          ) : null}
         </ol>
-        {canEdit ? (
+        {canEdit && !virtualPlace ? (
           <span className="folder-tools">
             <button
               type="button"
@@ -159,9 +173,9 @@ export function FolderBar({
         ) : null}
       </nav>
 
-      {extraTiles || children.length > 0 ? (
+      {tiles || children.length > 0 ? (
         <ul className="folder-grid">
-          {extraTiles}
+          {tiles}
           {children.map((folder) => (
             <li key={folder.id}>
               <button

@@ -12,23 +12,38 @@ import {
   ShareNetworkIcon,
   FileTextIcon,
   ArrowRightIcon,
+  FolderSimpleIcon,
 } from '@phosphor-icons/react';
-import { createDocument } from '@abgen/model';
-import { api, ApiError, type DocumentSummary } from '../api/client.js';
+import { createDocument, folderPath } from '@abgen/model';
+import { api, ApiError, type DocumentSummary, type FolderSummary } from '../api/client.js';
+import { FolderBar, draggableDocument } from '../components/folders/FolderBar.js';
+import { FolderPicker } from '../components/folders/FolderPicker.js';
+import { readCurrentFolder, writeCurrentFolder } from '../components/folders/currentFolder.js';
 import { TemplateGallery } from './TemplateGallery.js';
 
 export interface DocumentListViewProps {
   authorId: string;
+  /** Betreuung: pflegt die Ordner der Schulbibliothek. */
+  isAdmin?: boolean;
   onOpen(id: string): void;
   onCreated(id: string): void;
 }
+
+/** Ordnerpfad als Text, z. B. „Deutsch › Lesen“. */
+const pathText = (folders: FolderSummary[], id: string | null | undefined) =>
+  folderPath(folders, id ?? null)
+    .map((folder) => folder.name)
+    .join(' › ');
 
 const formatDate = (value: string) =>
   new Date(value).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
 
 /** Dokumentliste mit Vorschaubild und Suche nach Titel und Tags (Phase 1.7). */
-export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListViewProps) {
+export function DocumentListView({ authorId, onOpen, onCreated: opened }: DocumentListViewProps) {
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
+  const [folders, setFolders] = useState<FolderSummary[]>([]);
+  const [current, setCurrentState] = useState<string | null>(() => readCurrentFolder());
+  const [moving, setMoving] = useState<DocumentSummary | null>(null);
   const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [problems, setProblems] = useState<{ path: string; message: string }[]>([]);
@@ -37,20 +52,70 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const [showSchool, setShowSchool] = useState(false);
   const fileInput = useRef<HTMLInputElement | null>(null);
 
-  const load = useCallback(async (search: string) => {
+  const setCurrent = useCallback((id: string | null) => {
+    setCurrentState(id);
+    writeCurrentFolder(id);
+  }, []);
+
+  const loadFolders = useCallback(async () => {
     try {
-      const result = await api.listDocuments(search.trim() || undefined);
-      setDocuments(result.documents);
-      setError(null);
-    } catch (cause) {
-      setError(cause instanceof ApiError ? cause.message : 'Liste konnte nicht geladen werden.');
+      const result = await api.listFolders();
+      setFolders(result.folders);
+      // Gemerkter Ordner gelöscht (etwa in einem anderen Tab): oben weitermachen.
+      setCurrentState((open) => {
+        if (open && !result.folders.some((folder) => folder.id === open)) {
+          writeCurrentFolder(null);
+          return null;
+        }
+        return open;
+      });
+    } catch {
+      setFolders([]);
     }
   }, []);
+
+  const load = useCallback(
+    async (search: string) => {
+      try {
+        const term = search.trim();
+        // Suche läuft über alle Ordner; sonst nur der offene Ordner.
+        const result = await api.listDocuments(term || undefined, term ? undefined : current);
+        setDocuments(result.documents);
+        setError(null);
+      } catch (cause) {
+        setError(cause instanceof ApiError ? cause.message : 'Liste konnte nicht geladen werden.');
+      }
+    },
+    [current],
+  );
+
+  useEffect(() => {
+    void loadFolders();
+  }, [loadFolders]);
 
   useEffect(() => {
     const timer = setTimeout(() => void load(query), query ? 250 : 0);
     return () => clearTimeout(timer);
   }, [load, query]);
+
+  const refresh = async () => {
+    await Promise.all([load(query), loadFolders()]);
+  };
+
+  /** Neue Blätter landen im offenen Ordner. */
+  const onCreated = async (id: string) => {
+    if (current) await api.moveDocument(id, current).catch(() => undefined);
+    opened(id);
+  };
+
+  const moveDocument = async (id: string, folderId: string | null) => {
+    try {
+      await api.moveDocument(id, folderId);
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Verschieben fehlgeschlagen.');
+    }
+  };
 
   // Schulbibliothek (Phase 8.4)
   const loadSchool = useCallback(async () => {
@@ -69,7 +134,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const copyFromSchool = async (id: string) => {
     try {
       const copy = await api.copyDocument(id);
-      onCreated(copy.id);
+      await onCreated(copy.id);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Kopieren fehlgeschlagen.');
     }
@@ -88,12 +153,12 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
       }));
       if (defaultTemplateId) {
         const fromTemplate = await api.createFromTemplate(defaultTemplateId);
-        onCreated(fromTemplate.id);
+        await onCreated(fromTemplate.id);
         return;
       }
       const document = createDocument({ authorId });
       const created = await api.createDocument(document);
-      onCreated(created.id);
+      await onCreated(created.id);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Anlegen fehlgeschlagen.');
     }
@@ -105,7 +170,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
     setProblems([]);
     try {
       const imported = await api.importDocument(file);
-      onCreated(imported.id);
+      await onCreated(imported.id);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'Die Datei ließ sich nicht einlesen.');
       setProblems(cause instanceof ApiError ? (cause.problems ?? []) : []);
@@ -115,7 +180,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
   const remove = async (id: string, title: string) => {
     if (!window.confirm(`„${title}“ wirklich löschen?`)) return;
     await api.deleteDocument(id);
-    await load(query);
+    await refresh();
   };
 
   return (
@@ -171,10 +236,10 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
       </div>
 
       {backend.backup ? (
-        <BackupBanner backup={backend.backup} onRestored={() => void load(query)} />
+        <BackupBanner backup={backend.backup} onRestored={() => void refresh()} />
       ) : null}
 
-      {showTemplates ? <TemplateGallery onCreated={onCreated} /> : null}
+      {showTemplates ? <TemplateGallery onCreated={(id) => void onCreated(id)} /> : null}
 
       {showSchool ? (
         <section className="school-library" aria-label="Schulbibliothek">
@@ -213,8 +278,40 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
         </div>
       ) : null}
 
+      {query.trim() ? null : (
+        <FolderBar
+          label="Ordnerpfad"
+          rootName="Meine Arbeitsblätter"
+          folders={folders}
+          current={current}
+          onOpen={setCurrent}
+          canEdit
+          onCreate={async (name, parentId) => {
+            await api.createFolder(name, parentId);
+            await loadFolders();
+          }}
+          onRename={async (id, name) => {
+            await api.updateFolder(id, { name });
+            await loadFolders();
+          }}
+          onMove={async (id, parentId) => {
+            await api.updateFolder(id, { parentId });
+            await loadFolders();
+          }}
+          onDelete={async (id) => {
+            await api.deleteFolder(id);
+            await loadFolders();
+          }}
+          onError={setError}
+          onDropDocument={(id, folderId) => void moveDocument(id, folderId)}
+        />
+      )}
+
       {documents === null ? <p className="hint">Wird geladen …</p> : null}
-      {documents?.length === 0 ? (
+      {documents?.length === 0 && current && !query.trim() ? (
+        <p className="hint">Dieser Ordner ist leer.</p>
+      ) : null}
+      {documents?.length === 0 && !(current && !query.trim()) ? (
         <div className="empty-state">
           <span className="empty-icon">
             <FileTextIcon size={34} weight="duotone" aria-hidden="true" />
@@ -237,7 +334,7 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
 
       <ul className="document-grid">
         {(documents ?? []).map((entry) => (
-          <li key={entry.id}>
+          <li key={entry.id} {...draggableDocument(entry.id)}>
             <button type="button" className="document-card" onClick={() => onOpen(entry.id)}>
               <span
                 className="document-preview"
@@ -251,8 +348,21 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
               {entry.tags.length > 0 ? (
                 <span className="document-tags">{entry.tags.join(' · ')}</span>
               ) : null}
+              {query.trim() && entry.folderId ? (
+                <span className="document-folder">
+                  <FolderSimpleIcon size={12} aria-hidden="true" />{' '}
+                  {pathText(folders, entry.folderId)}
+                </span>
+              ) : null}
             </button>
             <span className="document-actions">
+              <button
+                type="button"
+                onClick={() => setMoving(entry)}
+                aria-label={`${entry.title} verschieben`}
+              >
+                Verschieben …
+              </button>
               {backend.capabilities.schoolLibrary ? (
                 <button
                   type="button"
@@ -279,6 +389,22 @@ export function DocumentListView({ authorId, onOpen, onCreated }: DocumentListVi
           </li>
         ))}
       </ul>
+
+      {moving ? (
+        <FolderPicker
+          title={`„${moving.title}“ verschieben`}
+          folders={folders}
+          allowRoot
+          rootLabel="Oben (ohne Ordner)"
+          initial={moving.folderId ?? null}
+          onCancel={() => setMoving(null)}
+          onChoose={(folderId) => {
+            const id = moving.id;
+            setMoving(null);
+            void moveDocument(id, folderId);
+          }}
+        />
+      ) : null}
     </main>
   );
 }

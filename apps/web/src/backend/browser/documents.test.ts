@@ -3,6 +3,7 @@ import { createDocument } from '@abgen/model';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/types.js';
 import { freshApi } from './testing.js';
+import { openDatabase, STORAGE_BLOCKED } from './db.js';
 
 const sheet = (title: string) => createDocument({ title });
 
@@ -113,5 +114,95 @@ describe('Blätter im Browser', () => {
       status: 501,
       message: 'In der HTML-Fassung nicht verfügbar.',
     });
+  });
+
+  it('verschiebt ohne Datum und Fassung zu ändern und behält den Ordner beim Speichern', async () => {
+    const { api } = freshApi();
+    const folder = (await api.createFolder('Deutsch', null)).folder;
+    const { id, updatedAt } = await api.createDocument(sheet('Herbst'));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await api.moveDocument(id, folder.id);
+    const moved = (await api.listDocuments(undefined, folder.id)).documents[0]!;
+    expect(moved).toMatchObject({ id, folderId: folder.id, revision: 1, updatedAt });
+
+    const loaded = await api.getDocument(id);
+    await api.saveDocument(id, {
+      ...loaded.document,
+      meta: { ...loaded.document.meta, title: 'X' },
+    });
+    const saved = (await api.listDocuments(undefined, folder.id)).documents[0]!;
+    expect(saved).toMatchObject({ id, folderId: folder.id, revision: 2 });
+  });
+
+  it('listet die oberste Ebene getrennt, sucht aber in allen Ordnern', async () => {
+    const { api } = freshApi();
+    const folder = (await api.createFolder('Deutsch', null)).folder;
+    const inside = await api.createDocument(sheet('Silben'));
+    const outside = await api.createDocument(sheet('Silbenrätsel'));
+    await api.moveDocument(inside.id, folder.id);
+    const ids = async (query?: string, folderId?: string | null) =>
+      (await api.listDocuments(query, folderId)).documents.map((entry) => entry.id).sort();
+    expect(await ids(undefined, null)).toEqual([outside.id]);
+    expect(await ids(undefined, folder.id)).toEqual([inside.id]);
+    expect(await ids('silben', folder.id)).toEqual([inside.id, outside.id].sort());
+  });
+
+  it('übernimmt Blätter aus einer Datenbank ohne Ordner (Version 1) und legt sie oben ab', async () => {
+    const { api: before, open } = freshApi();
+    const { id } = await before.createDocument(sheet('Alt'));
+    const db = await open();
+    const stored = await new Promise<Record<string, unknown>[]>((resolve) => {
+      const request = db.transaction('documents').objectStore('documents').getAll();
+      request.onsuccess = () => resolve(request.result as Record<string, unknown>[]);
+    });
+    // Neue Datenbank im Stand vor den Ordnern: Version 1, Blätter ohne `folderId`.
+    const name = `abgen-upgrade-${Math.random().toString(36).slice(2)}`;
+    await new Promise<void>((resolve) => {
+      const request = indexedDB.open(name, 1);
+      request.onupgradeneeded = () => {
+        const upgrade = request.result;
+        const documents = upgrade.createObjectStore('documents', { keyPath: 'id' });
+        for (const entry of stored) {
+          const old = { ...entry };
+          delete old.folderId;
+          documents.put(old);
+        }
+        upgrade.createObjectStore('assets', { keyPath: 'hash' });
+        upgrade.createObjectStore('templates', { keyPath: 'id' });
+        upgrade.createObjectStore('settings');
+      };
+      request.onsuccess = () => {
+        request.result.close();
+        resolve();
+      };
+    });
+
+    const { api: after } = freshApi(name);
+    const root = (await after.listDocuments(undefined, null)).documents;
+    expect(root.map((entry) => entry.id)).toEqual([id]);
+    expect((await after.listFolders()).folders).toEqual([]);
+  });
+
+  it('meldet verständlich, wenn ein anderer Tab das Upgrade blockiert', async () => {
+    const name = `abgen-blockiert-${Math.random().toString(36).slice(2)}`;
+    const old = await new Promise<IDBDatabase>((resolve) => {
+      const request = indexedDB.open(name, 1);
+      request.onsuccess = () => resolve(request.result);
+    });
+    // Der alte Tab reagiert nicht auf `versionchange` und hält die Verbindung offen.
+    await expect(openDatabase(name)).rejects.toMatchObject({ message: STORAGE_BLOCKED });
+    old.close();
+  });
+
+  it('gibt die eigene Verbindung für ein späteres Upgrade frei', async () => {
+    const name = `abgen-frei-${Math.random().toString(36).slice(2)}`;
+    await openDatabase(name);
+    const newer = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open(name, 99);
+      request.onsuccess = () => resolve(request.result);
+      request.onblocked = () => reject(new Error('blockiert'));
+    });
+    expect(newer.version).toBe(99);
+    newer.close();
   });
 });

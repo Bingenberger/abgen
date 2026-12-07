@@ -11,6 +11,7 @@ import { assetStore, type AssetStore } from './assets.js';
 import { type OpenDatabase } from './db.js';
 import { dictionaryStore } from './dictionary.js';
 import { documentStore, validDocument } from './documents.js';
+import { folderStore } from './folders.js';
 import { packDocument, unpackDocument } from './exchange.js';
 import { templateStore } from './templates.js';
 
@@ -44,6 +45,7 @@ export function createLocal(
   assets: AssetStore = assetStore(open),
 ): { api: Api; backup: BackupAccess } {
   const documents = documentStore(open);
+  const folders = folderStore(open);
   const templates = templateStore(open, LOCAL_USER.id);
   const dictionary = dictionaryStore(open);
   const saved = (entry: { id: string; revision: number; updatedAt: string }) => ({
@@ -64,7 +66,7 @@ export function createLocal(
     updateUser: unavailable,
     resetPassword: unavailable,
 
-    listDocuments: async (query) => ({ documents: await documents.list(query) }),
+    listDocuments: async (query, folder) => ({ documents: await documents.list(query, folder) }),
     createDocument: async (document) => saved(await documents.create(validDocument(document))),
     getDocument: async (id) => {
       const entry = await documents.get(id);
@@ -73,6 +75,18 @@ export function createLocal(
     saveDocument: async (id, document) => saved(await documents.save(id, validDocument(document))),
     schoolDocuments: unavailable,
     setSchoolShare: unavailable,
+    listFolders: async () => ({ folders: await folders.list() }),
+    createFolder: async (name, parentId) => ({ folder: await folders.create(name, parentId) }),
+    updateFolder: async (id, patch) => ({ folder: await folders.update(id, patch) }),
+    deleteFolder: async (id) => {
+      await folders.remove(id);
+      return { ok: true as const };
+    },
+    moveDocument: (id, folderId) => documents.move(id, folderId),
+    schoolFolders: unavailable,
+    createSchoolFolder: unavailable,
+    updateSchoolFolder: unavailable,
+    deleteSchoolFolder: unavailable,
     copyDocument: async (id) => {
       const entry = await documents.copy(id);
       return { id: entry.id, title: entry.title };

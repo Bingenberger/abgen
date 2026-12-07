@@ -27,6 +27,25 @@ export interface DocumentSummary {
   sharedWithSchool?: boolean;
   /** Wer das Blatt freigegeben hat. */
   ownerName?: string;
+  /** Eigener Ordner (`null` = oberste Ebene). */
+  folderId?: string | null;
+  /** Ordner in der Schulbibliothek (`null` = noch nicht einsortiert). */
+  schoolFolderId?: string | null;
+  /** Besitzerin – nur in der Schulbibliothek. */
+  ownerId?: string;
+}
+
+export interface FolderSummary {
+  id: string;
+  parentId: string | null;
+  name: string;
+  /** Blätter direkt in diesem Ordner. */
+  documentCount: number;
+}
+
+export interface FolderPatch {
+  name?: string;
+  parentId?: string | null;
 }
 
 export interface RevisionSummary {

@@ -4,14 +4,15 @@
  * - `documents`: Blätter (Schlüssel `id`)
  * - `assets`: Bilddateien (Schlüssel `hash`, SHA-256)
  * - `templates`: eigene Vorlagen (Schlüssel `id`)
+ * - `folders`: eigene Ordner (Schlüssel `id`; seit Version 2)
  * - `settings`: einzelne Werte unter festen Namen (Wörterbuch, Favoriten, Sicherung …)
  */
 import { ApiError } from '../../api/types.js';
 
 export const DATABASE_NAME = 'abgen';
-const VERSION = 1;
+const VERSION = 2;
 
-export type StoreName = 'documents' | 'assets' | 'templates' | 'settings';
+export type StoreName = 'documents' | 'assets' | 'templates' | 'settings' | 'folders';
 
 /** Öffnet die Datenbank des Browsers. */
 export type OpenDatabase = () => Promise<IDBDatabase>;
@@ -34,13 +35,23 @@ export function openDatabase(name: string = DATABASE_NAME): Promise<IDBDatabase>
         db.createObjectStore('templates', { keyPath: 'id' });
       }
       if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings');
+      if (!db.objectStoreNames.contains('folders')) {
+        db.createObjectStore('folders', { keyPath: 'id' });
+      }
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      // Eine neuere Fassung in einem anderen Tab will die Datenbank umbauen: Platz machen.
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
     request.onerror = () => reject(storageError(request.error));
-    request.onblocked = () => reject(new ApiError(503, STORAGE_UNAVAILABLE));
+    request.onblocked = () => reject(new ApiError(503, STORAGE_BLOCKED));
   });
 }
 
+export const STORAGE_BLOCKED =
+  'abgen ist noch in einem anderen Tab geöffnet. Schließe die anderen Tabs und lade diese Seite neu.';
 export const STORAGE_FULL =
   'Der Speicher des Browsers ist voll. Sichere deine Blätter und lösche alte.';
 export const STORAGE_UNAVAILABLE =

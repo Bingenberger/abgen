@@ -4,6 +4,8 @@ import {
   type ApiUser,
   type AuthState,
   type DocumentSummary,
+  type FolderPatch,
+  type FolderSummary,
   type PrintOptions,
   type RevisionSummary,
   type ShareSummary,
@@ -33,6 +35,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     );
   }
   return (await response.json()) as T;
+}
+
+/** Suchanfrage für Listen: `q` und Ordner (`root`/`unsorted`/Id). */
+function listQuery(query: string | undefined, folder: string | undefined): string {
+  const params = new URLSearchParams();
+  if (query) params.set('q', query);
+  if (folder) params.set('folder', folder);
+  const text = params.toString();
+  return text ? `?${text}` : '';
 }
 
 /** Dateien herunterladen: Antwort als Blob samt Dateiname aus dem Header. */
@@ -129,9 +140,10 @@ export const serverApi = {
   resetPassword: (id: string) =>
     request<{ password: string; user: ApiUser }>(`/users/${id}/password`, { method: 'POST' }),
 
-  listDocuments: (query?: string) =>
+  /** `folder`: weglassen = alle, `null` = oberste Ebene, sonst Ordner-Id. */
+  listDocuments: (query?: string, folder?: string | null) =>
     request<{ documents: DocumentSummary[] }>(
-      `/documents${query ? `?q=${encodeURIComponent(query)}` : ''}`,
+      `/documents${listQuery(query, folder === undefined ? undefined : (folder ?? 'root'))}`,
     ),
 
   createDocument: (document: WorksheetDocument) =>
@@ -154,16 +166,60 @@ export const serverApi = {
 
   // --- Phase 8.4: Schulbibliothek ---
 
-  schoolDocuments: (query?: string) =>
+  /** `folder`: weglassen = alle, `null` = noch nicht einsortiert, sonst Schulordner-Id. */
+  schoolDocuments: (query?: string, folder?: string | null) =>
     request<{ documents: DocumentSummary[] }>(
-      `/documents/school${query ? `?q=${encodeURIComponent(query)}` : ''}`,
+      `/documents/school${listQuery(query, folder === undefined ? undefined : (folder ?? 'unsorted'))}`,
     ),
 
-  setSchoolShare: (id: string, shared: boolean) =>
-    request<{ shared: boolean }>(`/documents/${id}/school`, {
+  /** Freigeben und einsortieren; die Betreuung darf Freigegebenes umsortieren/herausnehmen. */
+  setSchoolShare: (id: string, shared: boolean, folderId?: string | null) =>
+    request<{ shared: boolean; folderId: string | null }>(`/documents/${id}/school`, {
       method: 'PUT',
-      body: JSON.stringify({ shared }),
+      body: JSON.stringify(folderId === undefined ? { shared } : { shared, folderId }),
     }),
+
+  // --- Ordner ---
+
+  listFolders: () => request<{ folders: FolderSummary[] }>('/folders'),
+
+  createFolder: (name: string, parentId: string | null) =>
+    request<{ folder: FolderSummary }>('/folders', {
+      method: 'POST',
+      body: JSON.stringify({ name, parentId }),
+    }),
+
+  updateFolder: (id: string, patch: FolderPatch) =>
+    request<{ folder: FolderSummary }>(`/folders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    }),
+
+  deleteFolder: (id: string) => request<{ ok: true }>(`/folders/${id}`, { method: 'DELETE' }),
+
+  moveDocument: (id: string, folderId: string | null) =>
+    request<{ folderId: string | null }>(`/documents/${id}/folder`, {
+      method: 'PUT',
+      body: JSON.stringify({ folderId }),
+    }),
+
+  schoolFolders: () =>
+    request<{ folders: FolderSummary[]; unsortedCount: number }>('/school/folders'),
+
+  createSchoolFolder: (name: string, parentId: string | null) =>
+    request<{ folder: FolderSummary }>('/school/folders', {
+      method: 'POST',
+      body: JSON.stringify({ name, parentId }),
+    }),
+
+  updateSchoolFolder: (id: string, patch: FolderPatch) =>
+    request<{ folder: FolderSummary }>(`/school/folders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    }),
+
+  deleteSchoolFolder: (id: string) =>
+    request<{ ok: true }>(`/school/folders/${id}`, { method: 'DELETE' }),
 
   copyDocument: (id: string) =>
     request<{ id: string; title: string }>(`/documents/${id}/copy`, { method: 'POST' }),

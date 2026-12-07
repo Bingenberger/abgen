@@ -19,6 +19,7 @@ COPY apps ./apps
 COPY packages ./packages
 COPY assets ./assets
 COPY scripts ./scripts
+COPY docs/ki-anleitung.md ./docs/ki-anleitung.md
 RUN pnpm fonts:check && pnpm -r --if-present build && pnpm -r --if-present typecheck
 
 FROM builder AS tests

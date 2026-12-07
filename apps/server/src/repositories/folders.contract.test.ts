@@ -175,5 +175,15 @@ for (const [name, factory, enabled] of factories) {
       await storage.documents.setSchoolShare(owner, created.id, true, school.id);
       expect(await storage.folders.isEmpty(school.id)).toBe(false);
     });
+
+    it('stellt eine zurückgezogene Freigabe beim Umsortieren durch die Betreuung nicht wieder her', async () => {
+      const school = await storage.folders.create(null, null, 'Lesen');
+      const created = await sheet(owner);
+      // Die Besitzerin hat zurückgezogen, bevor das Umsortieren der Betreuung ankommt.
+      expect(await storage.documents.setSchoolShare(null, created.id, true, school.id)).toBe(false);
+      expect((await storage.documents.get(owner, created.id))?.sharedWithSchool ?? false).toBe(
+        false,
+      );
+    });
   });
 }

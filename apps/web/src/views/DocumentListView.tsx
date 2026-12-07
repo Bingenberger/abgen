@@ -57,6 +57,8 @@ export function DocumentListView({
   const [current, setCurrentState] = useState<string | null>(() => readCurrentFolder());
   const [moving, setMoving] = useState<DocumentSummary | null>(null);
   const [query, setQuery] = useState('');
+  /** Während der Suche gelten keine Ordner: Treffer kommen aus allen. */
+  const searching = query.trim() !== '';
   const [error, setError] = useState<string | null>(null);
   const [problems, setProblems] = useState<{ path: string; message: string }[]>([]);
   const [showTemplates, setShowTemplates] = useState(false);
@@ -451,23 +453,26 @@ export function DocumentListView({
       )}
 
       {documents === null ? <p className="hint">Wird geladen …</p> : null}
-      {documents?.length === 0 && current && !query.trim() ? (
+      {documents?.length === 0 && !searching && current ? (
         <p className="hint">Dieser Ordner ist leer.</p>
       ) : null}
-      {documents?.length === 0 && !(current && !query.trim()) ? (
+      {/* Großer Leerzustand nur bei erfolgloser Suche oder wenn es noch gar nichts gibt. */}
+      {documents?.length === 0 && (searching || (!current && folders.length === 0)) ? (
         <div className="empty-state">
           <span className="empty-icon">
             <FileTextIcon size={34} weight="duotone" aria-hidden="true" />
           </span>
           <h3>
-            {query ? 'Dazu gibt es kein Arbeitsblatt.' : 'Hier beginnt dein nächstes Arbeitsblatt'}
+            {searching
+              ? 'Dazu gibt es kein Arbeitsblatt.'
+              : 'Hier beginnt dein nächstes Arbeitsblatt'}
           </h3>
           <p>
-            {query
+            {searching
               ? 'Versuche einen anderen Titel oder Tag.'
               : 'Starte mit einem leeren Blatt oder nutze eine Vorlage für deine nächste Unterrichtsidee.'}
           </p>
-          {!query ? (
+          {!searching ? (
             <button className="primary" type="button" onClick={() => void create()}>
               Erstes Blatt gestalten <ArrowRightIcon size={18} aria-hidden="true" />
             </button>

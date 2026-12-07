@@ -31,13 +31,13 @@ export function FolderPicker({
 }: FolderPickerProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const blocked = new Set(disabledIds);
-  const firstFree = folders.find((folder) => !blocked.has(folder.id))?.id ?? null;
-  const [selected, setSelected] = useState<string>(
+  // Ohne Vorgabe nichts vorauswählen, wenn „oben“ nicht erlaubt ist: erst wählen, dann „Hierhin“.
+  const [selected, setSelected] = useState<string | null>(
     initial !== undefined && (initial === null ? allowRoot : !blocked.has(initial))
       ? (initial ?? ROOT)
       : allowRoot
         ? ROOT
-        : (firstFree ?? ROOT),
+        : null,
   );
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function FolderPicker({
   };
   walk(null, 0);
 
-  const valid = selected === ROOT ? allowRoot : !blocked.has(selected);
+  const valid = selected !== null && (selected === ROOT ? allowRoot : !blocked.has(selected));
 
   return (
     <dialog
@@ -111,7 +111,9 @@ export function FolderPicker({
             type="button"
             className="primary"
             disabled={!valid}
-            onClick={() => onChoose(selected === ROOT ? null : selected)}
+            onClick={() => {
+              if (selected !== null) onChoose(selected === ROOT ? null : selected);
+            }}
           >
             Hierhin
           </button>

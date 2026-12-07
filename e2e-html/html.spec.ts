@@ -275,6 +275,8 @@ test.describe('HTML-Fassung über file://', () => {
     await picker.getByLabel('Deutsch').check();
     await picker.getByRole('button', { name: 'Hierhin' }).click();
     await expect(page.getByRole('button', { name: 'Ordner Deutsch öffnen' })).toContainText('1');
+    // Oben liegt kein Blatt mehr – trotzdem nicht der Leerzustand für Neulinge.
+    await expect(page.getByText('Hier beginnt dein nächstes Arbeitsblatt')).toHaveCount(0);
 
     await page.reload();
     await page.getByRole('button', { name: 'Ordner Deutsch öffnen' }).click();

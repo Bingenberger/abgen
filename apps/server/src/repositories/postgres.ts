@@ -383,7 +383,12 @@ function documentRepository(db: Database): DocumentRepository {
         .update(documents)
         .set({ sharedWithSchool: shared, schoolFolderId: shared ? schoolFolderId : null })
         .where(
-          and(eq(documents.id, id), ownerId === null ? undefined : eq(documents.ownerId, ownerId)),
+          and(
+            eq(documents.id, id),
+            ownerId === null ? undefined : eq(documents.ownerId, ownerId),
+            // Die Betreuung sortiert nur um, was noch freigegeben ist (kein Wiederfreigeben).
+            ownerId === null && shared ? eq(documents.sharedWithSchool, true) : undefined,
+          ),
         )
         .returning({ id: documents.id });
       return rows.length > 0;

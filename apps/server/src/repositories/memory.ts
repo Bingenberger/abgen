@@ -219,6 +219,8 @@ export function createMemoryStorage(): Storage {
     setSchoolShare: async (ownerId, id, shared, schoolFolderId = null) => {
       const existing = documents.get(id);
       if (!existing || (ownerId !== null && existing.ownerId !== ownerId)) return false;
+      // Die Betreuung sortiert nur um, was noch freigegeben ist.
+      if (ownerId === null && shared && !existing.sharedWithSchool) return false;
       documents.set(id, {
         ...existing,
         sharedWithSchool: shared,

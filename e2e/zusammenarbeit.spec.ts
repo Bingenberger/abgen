@@ -34,7 +34,10 @@ test.describe('8.4 Schulbibliothek', () => {
     const picker = page.getByRole('dialog', { name: 'Ordner der Schulbibliothek wählen' });
     const shared = page.getByRole('button', { name: /aus der Schulbibliothek nehmen/ });
     await expect(shared.or(picker)).toBeVisible();
-    if (await picker.isVisible()) await picker.getByRole('button', { name: 'Hierhin' }).click();
+    if (await picker.isVisible()) {
+      await picker.getByRole('radio').first().check();
+      await picker.getByRole('button', { name: 'Hierhin' }).click();
+    }
     await expect(shared).toBeVisible();
 
     // Zweite Lehrkraft: eigener Browserkontext, eigenes Konto.

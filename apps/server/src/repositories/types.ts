@@ -156,7 +156,8 @@ export interface DocumentRepository {
   moveToFolder(ownerId: string, id: string, folderId: string | null): Promise<boolean>;
   /**
    * Blatt für die Schulbibliothek freigeben (Phase 8.4) und einsortieren. `ownerId` `null`
-   * = ohne Besitzprüfung (nur für die Betreuung). `shared: false` vergisst den Schulordner.
+   * = ohne Besitzprüfung (nur für die Betreuung; dann nur Umsortieren von noch Freigegebenem
+   * oder Herausnehmen). `shared: false` vergisst den Schulordner.
    */
   setSchoolShare(
     ownerId: string | null,

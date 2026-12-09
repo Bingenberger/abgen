@@ -5,6 +5,13 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Kein Einfrieren beim Öffnen eines Blatts:** Die Rechtschreibprüfung baut ihr Wörterbuch jetzt
+  im Hintergrund (Web Worker) auf. Bisher stand die Seite dabei mehrere Sekunden still – auf
+  Tablets am längsten. Der Editor erscheint sofort; die Markierungen und Vorschläge folgen, sobald
+  das Wörterbuch bereit ist. Das gilt auch für die HTML-Fassung.
+
 ## [0.3.2] – 2026-12-09
 
 ### Behoben

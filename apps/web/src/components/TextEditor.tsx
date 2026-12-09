@@ -6,6 +6,7 @@ import type { BubbleItem, PMDoc, TextItem } from '@abgen/model';
 import { borderStyle, textBoxStyle, type RenderContext } from '@abgen/render';
 import { textExtensions } from '../text/extensions.js';
 import { useSpellStore } from '../state/spellStore.js';
+import { useSpellcheckRefresh } from './useSpellcheckRefresh.js';
 import { setItemContent } from '../state/actions.js';
 import { useAutoHeight } from '../hooks/useAutoHeight.js';
 import { canTakeFocus } from './textFocus.js';
@@ -61,6 +62,7 @@ export function TextEditor({ item, context, onReady, onFinish }: TextEditorProps
       setItemContent(item.id, instance.getJSON() as PMDoc);
     },
   });
+  useSpellcheckRefresh(editor);
 
   useEffect(() => {
     onReady(editor ?? null);

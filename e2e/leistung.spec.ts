@@ -33,3 +33,31 @@ test('zoomt mit 50 Feldern flüssig', async ({ page }) => {
   expect(worst).toBeLessThan(250);
   await expect(page.getByTestId('zoom')).toHaveText('100 %');
 });
+
+/**
+ * Beim Öffnen eines Blatts wird die Rechtschreibprüfung aufgebaut. Das darf die
+ * Seite nicht einfrieren (Tablets: früher mehrere Sekunden ohne Reaktion).
+ */
+test('öffnet ein Blatt, ohne die Seite einzufrieren', async ({ page }) => {
+  await page.addInitScript(() => {
+    const probe = window as unknown as { longestPause: number };
+    probe.longestPause = 0;
+    let last = performance.now();
+    setInterval(() => {
+      const now = performance.now();
+      probe.longestPause = Math.max(probe.longestPause, now - last);
+      last = now;
+    }, 20);
+  });
+  await signIn(page);
+  await expect(page.getByRole('button', { name: 'Neues Arbeitsblatt' })).toBeVisible();
+  await page.evaluate(() => ((window as unknown as { longestPause: number }).longestPause = 0));
+  await page.getByRole('button', { name: 'Neues Arbeitsblatt' }).click();
+  await expect(page.getByTestId('zoom')).toBeVisible();
+  // Bis das Wörterbuch fertig wäre, warten: Markierungen sind dann möglich.
+  await page.waitForTimeout(5000);
+  const longest = await page.evaluate(
+    () => (window as unknown as { longestPause: number }).longestPause,
+  );
+  expect(longest, `längste Pause des Hauptthreads: ${Math.round(longest)} ms`).toBeLessThan(1000);
+});

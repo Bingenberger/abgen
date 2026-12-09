@@ -6,6 +6,7 @@ import { useSelectionStore } from '../state/selectionStore.js';
 import { tableSetCell } from '../state/tableActions.js';
 import { textExtensions } from '../text/extensions.js';
 import { useSpellStore } from '../state/spellStore.js';
+import { useSpellcheckRefresh } from './useSpellcheckRefresh.js';
 
 export interface TableOverlayProps {
   item: TableItem;
@@ -144,6 +145,7 @@ function CellEditor({
       tableSetCell(item.id, row, col, { content: instance.getJSON() as unknown as PMDoc });
     },
   });
+  useSpellcheckRefresh(editor);
 
   return (
     <div

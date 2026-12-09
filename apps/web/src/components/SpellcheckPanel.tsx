@@ -34,6 +34,8 @@ export function SpellcheckPanel({ item }: { item: Item }) {
   const locale = useEditorStore((state) => state.document.setup.locale);
   const checker = useSpellStore((state) => state.checker);
   const loading = useSpellStore((state) => state.loading);
+  // Ergebnisse aus dem Hintergrund: neu prüfen und Vorschläge zeigen.
+  const revision = useSpellStore((state) => state.revision);
   const personal = useSpellStore((state) => state.personal);
   const load = useSpellStore((state) => state.load);
   const addWord = useSpellStore((state) => state.addWord);
@@ -54,7 +56,8 @@ export function SpellcheckPanel({ item }: { item: Item }) {
       seen.add(span.word);
       return true;
     });
-  }, [checker, personal, text]);
+    // `revision` zählt mit, wenn das Wörterbuch Ergebnisse nachliefert.
+  }, [checker, personal, text, revision]);
 
   if (!hasText(item)) return null;
 

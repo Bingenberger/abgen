@@ -23,6 +23,8 @@ export function useDocumentFindings(): { findings: Finding[]; ready: boolean } {
   const checker = useSpellStore((state) => state.checker);
   const personal = useSpellStore((state) => state.personal);
   const load = useSpellStore((state) => state.load);
+  // Ergebnisse aus dem Hintergrund: neu prüfen.
+  const revision = useSpellStore((state) => state.revision);
   const [settled, setSettled] = useState<WorksheetDocument>(document_);
 
   useEffect(() => {
@@ -37,7 +39,8 @@ export function useDocumentFindings(): { findings: Finding[]; ready: boolean } {
 
   const findings = useMemo(
     () => (checker ? documentFindings(settled, checker, personal) : []),
-    [checker, personal, settled],
+    // `revision` zählt mit, wenn das Wörterbuch Ergebnisse nachliefert.
+    [checker, personal, settled, revision],
   );
   return { findings, ready: !!checker };
 }

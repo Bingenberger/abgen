@@ -7,6 +7,8 @@ export interface SpellState {
   checker: Speller | null;
   locale: Locale | null;
   loading: boolean;
+  /** Zählt hoch, wenn das Wörterbuch Ergebnisse nachliefert: dann neu markieren. */
+  revision: number;
   /** Eigene Wörter der Lehrkraft. */
   personal: Set<string>;
   /** Wörterbuch für den Sprachraum des Dokuments laden. */
@@ -20,12 +22,15 @@ export const useSpellStore = create<SpellState>((set, get) => ({
   checker: null,
   locale: null,
   loading: false,
+  revision: 0,
   personal: new Set<string>(),
 
   load: async (locale) => {
     if (get().locale === locale || get().loading) return;
     set({ loading: true });
     const checker = await speller(locale);
+    // Die Prüfung läuft im Hintergrund; Ergebnisse kommen nach und nach.
+    checker?.onUpdate?.(() => set((state) => ({ revision: state.revision + 1 })));
     set({ checker, locale, loading: false });
   },
 

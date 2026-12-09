@@ -41,8 +41,8 @@ Siehe Abschnitt **„Betrieb“** unten (`prepare_secrets.py`, Build von `app` u
 Statt selbst zu bauen, kann das veröffentlichte Image verwendet werden (dann `docker compose build` weglassen):
 
 ```sh
-docker pull ghcr.io/bingenberger/abgen:0.3.2 && docker tag ghcr.io/bingenberger/abgen:0.3.2 abgen:0.3.2-dev
-docker pull ghcr.io/bingenberger/abgen-pdf:0.3.2 && docker tag ghcr.io/bingenberger/abgen-pdf:0.3.2 abgen-pdf:0.3.2-dev
+docker pull ghcr.io/bingenberger/abgen:0.3.3 && docker tag ghcr.io/bingenberger/abgen:0.3.3 abgen:0.3.3-dev
+docker pull ghcr.io/bingenberger/abgen-pdf:0.3.3 && docker tag ghcr.io/bingenberger/abgen-pdf:0.3.3 abgen-pdf:0.3.3-dev
 ```
 
 <!-- /schulplattform:installation -->

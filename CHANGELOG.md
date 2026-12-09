@@ -5,6 +5,8 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+## [0.3.3] – 2026-12-09
+
 ### Behoben
 
 - **Kein Einfrieren beim Öffnen eines Blatts:** Die Rechtschreibprüfung baut ihr Wörterbuch jetzt

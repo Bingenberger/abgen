@@ -1,6 +1,6 @@
 {
   "name": "@abgen/render",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "type": "module",
   "description": "Gemeinsamer Renderer und Geometrie für Editor, PDF und Player",

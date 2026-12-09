@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import {
   dragBy,
   expectValue,
@@ -431,5 +431,170 @@ test.describe('1.6 Eigenschaften-Panel', () => {
       .locator('.item')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).style.width));
     expect(widths).toEqual(['40mm', '40mm']);
+  });
+});
+
+test.describe('1.1 Scrollen und Auswählen mit dem Finger (Tablet)', () => {
+  test.use({ hasTouch: true });
+
+  type Spot = { x: number; y: number };
+  const fingers = async (page: Page) => {
+    const client = await page.context().newCDPSession(page);
+    const send = (type: string, points: Spot[]) =>
+      client.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: points.map((point, index) => ({ ...point, id: index + 1 })),
+      });
+    return {
+      /** Finger aufsetzen, in Schritten um (dx, dy) ziehen, loslassen. */
+      async swipe(from: Spot[], dx: number, dy: number, { holdMs = 0 } = {}) {
+        await send('touchStart', from);
+        if (holdMs) await page.waitForTimeout(holdMs);
+        for (let step = 1; step <= 8; step += 1) {
+          await send(
+            'touchMove',
+            from.map((point) => ({ x: point.x + (dx * step) / 8, y: point.y + (dy * step) / 8 })),
+          );
+        }
+        await send('touchEnd', []);
+      },
+      async tap(at: Spot) {
+        await send('touchStart', [at]);
+        await send('touchEnd', []);
+      },
+      send,
+    };
+  };
+  const scrollTop = (page: Page) =>
+    page.locator('.canvas').evaluate((element) => element.scrollTop);
+  /** Freie Stelle auf dem Blatt, unten im sichtbaren Bereich (über dem Federmäppchen). */
+  const paperSpot = async (page: Page) => {
+    const canvas = (await page.locator('.canvas').boundingBox())!;
+    const sheet = (await page.getByTestId('seite-1').boundingBox())!;
+    return { x: sheet.x + sheet.width / 2, y: canvas.y + canvas.height - 150 };
+  };
+
+  test('ein Finger auf freiem Papier scrollt, statt ein Rechteck zu ziehen', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    expect(await scrollTop(page)).toBe(0);
+    await touch.swipe([await paperSpot(page)], 0, -200);
+    await expect.poll(() => scrollTop(page)).toBeGreaterThan(150);
+    await expect(page.locator('.marquee')).toHaveCount(0);
+  });
+
+  test('ein Finger auf einem nicht ausgewählten Feld scrollt; Tippen wählt es aus', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    await insertField(page);
+    await setShape(page, 'Y', 80);
+    const before = await readShape(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.selection-outline')).toHaveCount(0);
+
+    const box = (await page.locator('.item').first().boundingBox())!;
+    const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    await touch.swipe([center], 0, -150);
+    await expect.poll(() => scrollTop(page)).toBeGreaterThan(100);
+    await expect(page.locator('.selection-outline')).toHaveCount(0);
+
+    const moved = (await page.locator('.item').first().boundingBox())!;
+    await touch.tap({ x: moved.x + moved.width / 2, y: moved.y + moved.height / 2 });
+    await expect(page.locator('.selection-outline')).toHaveCount(1);
+    const after = await readShape(page);
+    expect(after.x).toBeCloseTo(before.x, 1);
+    expect(after.y).toBeCloseTo(before.y, 1);
+  });
+
+  test('Finger halten und ziehen zieht ein Auswahlrechteck', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    await insertField(page);
+    await setShape(page, 'X', 20);
+    await setShape(page, 'Y', 20);
+    await page.keyboard.press('Escape');
+    const box = (await page.locator('.item').first().boundingBox())!;
+    const from = { x: box.x + box.width + 30, y: box.y + box.height + 30 };
+    await touch.swipe([from], -(box.width + 45), -(box.height + 45), { holdMs: 700 });
+    await expect(page.locator('.selection-outline')).toHaveCount(1);
+    expect(await scrollTop(page)).toBe(0);
+  });
+
+  test('zwei Finger verschieben die Ansicht', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    const spot = await paperSpot(page);
+    await touch.swipe(
+      [
+        { x: spot.x - 40, y: spot.y },
+        { x: spot.x + 40, y: spot.y },
+      ],
+      0,
+      -200,
+    );
+    await expect.poll(() => scrollTop(page)).toBeGreaterThan(150);
+    await expect(page.getByTestId('zoom')).toHaveText('100 %');
+  });
+
+  /** Wie Chrome auf Android nach langem Drücken: Kontextmenü-Ereignis an dieser Stelle. */
+  const longPressMenu = (page: Page, at: Spot) =>
+    page.evaluate(({ x, y }) => {
+      document.elementFromPoint(x, y)?.dispatchEvent(
+        new MouseEvent('contextmenu', {
+          bubbles: true,
+          cancelable: true,
+          clientX: x,
+          clientY: y,
+        }),
+      );
+    }, at);
+
+  test('langes Drücken auf ein Feld öffnet das Kontextmenü für dieses Feld (Android)', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    await insertField(page);
+    await page.keyboard.press('Escape');
+    const box = (await page.locator('.item').first().boundingBox())!;
+    const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    await touch.send('touchStart', [center]);
+    await longPressMenu(page, center);
+    // Schon beim Öffnen gilt das Menü dem Feld, auch wenn der Browser den Finger danach abbricht.
+    const menu = page.getByRole('menu', { name: 'Kontextmenü' });
+    await expect(menu).toBeVisible();
+    await expect(page.locator('.selection-outline')).toHaveCount(1);
+    await touch.send('touchCancel', []);
+    await expect(page.locator('.selection-outline')).toHaveCount(1);
+    await menu.getByRole('menuitem', { name: 'Duplizieren' }).click();
+    await expect(page.locator('.item')).toHaveCount(2);
+  });
+
+  test('beim Auswahlrechteck nach langem Halten erscheint kein Kontextmenü (Android)', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Touch-Ereignisse über CDP nur in Chromium');
+    const touch = await fingers(page);
+    await insertField(page);
+    await setShape(page, 'X', 20);
+    await setShape(page, 'Y', 20);
+    await page.keyboard.press('Escape');
+    const box = (await page.locator('.item').first().boundingBox())!;
+    const from = { x: box.x + box.width + 30, y: box.y + box.height + 30 };
+    await touch.send('touchStart', [from]);
+    await page.waitForTimeout(700);
+    await longPressMenu(page, from);
+    await touch.send('touchMove', [{ x: box.x - 15, y: box.y - 15 }]);
+    await touch.send('touchEnd', []);
+    await expect(page.getByRole('menu', { name: 'Kontextmenü' })).toHaveCount(0);
+    await expect(page.locator('.selection-outline')).toHaveCount(1);
   });
 });

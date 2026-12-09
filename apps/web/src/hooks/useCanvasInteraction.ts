@@ -39,12 +39,17 @@ import { baselineOffsetFor } from '../text/baseline.js';
 import { keepAspectWhileResizing } from './resizeAspect.js';
 import { scaleContentPatch } from '../state/contentScale.js';
 import { baselineOf, itemRect, ridersOf } from '../state/items.js';
+import { glideStep, velocityOf, type PanSample } from './touchPan.js';
 
 /** Zusätzliche Trefferfläche für Touch (mm). */
 const TOUCH_TOLERANCE_MM = 1.5;
 
 /** Bewegung in Bildschirmpixeln, bis aus Antippen ein Verschieben wird. */
 const DRAG_START_PX = 4;
+/** Ab so viel Bewegung (px) scrollt ein Finger, statt zu tippen. */
+const TOUCH_SLOP_PX = 10;
+/** So lange still halten, dann zieht der Finger ein Auswahlrechteck (ms). */
+const LONG_PRESS_MS = 450;
 
 const WRITABLE: readonly Item['type'][] = ['text', 'bubble'];
 
@@ -98,7 +103,14 @@ type Drag =
       startRotation: number;
       key: string;
     }
-  | { kind: 'marquee'; pointerId: number; start: Point; additive: boolean }
+  | {
+      kind: 'marquee';
+      pointerId: number;
+      start: Point;
+      additive: boolean;
+      /** Mit dem Finger nach langem Halten begonnen. */
+      touch?: true;
+    }
   | {
       kind: 'guide';
       pointerId: number;
@@ -106,7 +118,23 @@ type Drag =
       axis: 'horizontal' | 'vertical';
       key: string;
     }
-  | { kind: 'tail'; pointerId: number; itemId: string; key: string };
+  | { kind: 'tail'; pointerId: number; itemId: string; key: string }
+  | {
+      /** Ein Finger scrollt die Ansicht (Tablet). Tippen ohne Bewegung wählt aus. */
+      kind: 'pan';
+      pointerId: number;
+      client: Point;
+      scroll: Point;
+      /** Startpunkt in mm – für das Auswahlrechteck nach langem Halten. */
+      start: Point | null;
+      /** Feld unter dem Finger: Tippen wählt es aus. Auf freiem Papier hebt Tippen die Auswahl auf. */
+      tap: { itemId: string } | 'clear' | null;
+      moved: boolean;
+      timer: ReturnType<typeof setTimeout> | null;
+      samples: PanSample[];
+    };
+
+export type DragKind = Drag['kind'];
 
 export interface CanvasInteraction {
   /** Zeigerereignis auf einem Feld. */
@@ -122,8 +150,18 @@ export interface CanvasInteraction {
     event: ReactPointerEvent,
     guide: { id: string; axis: 'horizontal' | 'vertical' },
   ): void;
-  /** Zeigerereignis auf dem leeren Blatt (Auswahlrechteck). */
+  /** Zeigerereignis auf dem leeren Blatt (Auswahlrechteck; Finger: scrollen). */
   onSheetPointerDown(event: ReactPointerEvent): void;
+  /** Zeigerereignis neben den Seiten (Finger: scrollen). */
+  onViewportPointerDown(event: ReactPointerEvent): void;
+  /** Nachgleiten nach einem Wisch anhalten. */
+  stopGlide(): void;
+  /**
+   * Der Browser will ein Kontextmenü zeigen (Maus rechts, auf Android langes Drücken).
+   * Wählt ein gehaltenes Feld aus; false, wenn der Finger gerade scrollt oder ein
+   * Auswahlrechteck zieht.
+   */
+  onContextMenu(): boolean;
   onPointerMove(event: ReactPointerEvent): void;
   onPointerUp(event: ReactPointerEvent): void;
   /** Letzte Zeigerposition in mm – für Tab zwischen überlappenden Feldern. */
@@ -133,7 +171,7 @@ export interface CanvasInteraction {
   /** Läuft gerade ein Zeigervorgang (Verschieben, Skalieren, Drehen, Auswahl)? */
   isDragging(): boolean;
   /** Art des laufenden Vorgangs, für den Zoom mit zwei Fingern. */
-  dragKind(): 'move' | 'resize' | 'rotate' | 'marquee' | 'guide' | 'tail' | null;
+  dragKind(): DragKind | null;
   /** Bildschirmkoordinaten in Feldkoordinaten (mm) umrechnen. */
   toContentMm(clientX: number, clientY: number): Point | null;
   /** Laufenden Vorgang abbrechen (z. B. wenn eine Pinch-Geste übernimmt). */
@@ -143,14 +181,18 @@ export interface CanvasInteraction {
 export interface CanvasInteractionOptions {
   /** Liefert das Blatt-Element der angezeigten Seite. */
   sheetElement(): HTMLElement | null;
+  /** Der scrollbare Bereich mit allen Seiten. */
+  viewport(): HTMLElement | null;
   pageIndex: number;
 }
 
 export function useCanvasInteraction({
   sheetElement,
+  viewport,
   pageIndex,
 }: CanvasInteractionOptions): CanvasInteraction {
   const drag = useRef<Drag | null>(null);
+  const glide = useRef<number | null>(null);
   const pointers = useRef(new Set<number>());
   const pointer = useRef<Point | null>(null);
 
@@ -219,16 +261,110 @@ export function useCanvasInteraction({
   const suspended = (event: { altKey: boolean }) =>
     event.altKey || pointers.current.size > 1 || !useViewStore.getState().snap.enabled;
 
+  const stopGlide = () => {
+    if (glide.current !== null) cancelAnimationFrame(glide.current);
+    glide.current = null;
+  };
+
+  /**
+   * Weitere Finger starten keinen eigenen Vorgang: Sie zoomen mit dem ersten oder
+   * setzen beim Ziehen das Einrasten aus. Liefert true, wenn der Finger damit erledigt ist.
+   */
+  const extraFinger = (event: ReactPointerEvent): boolean => {
+    if (event.pointerType !== 'touch') return false;
+    if (event.isPrimary) {
+      pointers.current.clear();
+      return false;
+    }
+    beginPointer(event);
+    return true;
+  };
+
+  /** Ein Finger scrollt; Tippen und langes Halten entscheiden sich erst später. */
+  const beginPan = (
+    event: ReactPointerEvent,
+    tap: { itemId: string } | 'clear' | null,
+    start: Point | null,
+  ) => {
+    const element = viewport();
+    if (!element) return;
+    stopGlide();
+    beginPointer(event);
+    const pan: Extract<Drag, { kind: 'pan' }> = {
+      kind: 'pan',
+      pointerId: event.pointerId,
+      client: { x: event.clientX, y: event.clientY },
+      scroll: { x: element.scrollLeft, y: element.scrollTop },
+      start,
+      tap,
+      moved: false,
+      timer: null,
+      samples: [{ t: performance.now(), x: event.clientX, y: event.clientY }],
+    };
+    if (start) {
+      // Lange still halten: Auswahlrechteck wie mit der Maus.
+      pan.timer = setTimeout(() => {
+        if (drag.current !== pan || pan.moved) return;
+        useSelectionStore.getState().clear();
+        drag.current = {
+          kind: 'marquee',
+          pointerId: pan.pointerId,
+          start,
+          additive: false,
+          touch: true,
+        };
+        useOverlayStore.getState().begin('marquee');
+        navigator.vibrate?.(10);
+      }, LONG_PRESS_MS);
+    }
+    drag.current = pan;
+  };
+
+  const endPan = (pan: Extract<Drag, { kind: 'pan' }>) => {
+    if (pan.timer) clearTimeout(pan.timer);
+    if (!pan.moved) {
+      if (pan.tap === 'clear') useSelectionStore.getState().clear();
+      else if (pan.tap) {
+        const document_ = useEditorStore.getState().document;
+        useSelectionStore.getState().select(expandGroups(document_, pageIndex, [pan.tap.itemId]));
+      }
+      return;
+    }
+    const element = viewport();
+    let velocity = velocityOf(pan.samples, performance.now());
+    if (!element || Math.hypot(velocity.x, velocity.y) < 0.1) return;
+    let last = performance.now();
+    const frame = (now: number) => {
+      const step = glideStep(velocity, Math.min(now - last, 50));
+      last = now;
+      element.scrollLeft -= step.move.x;
+      element.scrollTop -= step.move.y;
+      velocity = step.velocity;
+      glide.current = step.done ? null : requestAnimationFrame(frame);
+    };
+    glide.current = requestAnimationFrame(frame);
+  };
+
   const onItemPointerDown: CanvasInteraction['onItemPointerDown'] = (event, item) => {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
     const point = toContentMm(event.clientX, event.clientY);
     if (!point) return;
     event.stopPropagation();
-    beginPointer(event);
+    if (extraFinger(event)) return;
 
     const store = useSelectionStore.getState();
-    const document_ = useEditorStore.getState().document;
     const additive = event.shiftKey || event.ctrlKey || event.metaKey;
+    // Finger auf einem nicht ausgewählten (oder gesperrten) Feld: scrollen, Tippen wählt aus.
+    if (
+      event.pointerType === 'touch' &&
+      !additive &&
+      (item.locked || !store.ids.includes(item.id))
+    ) {
+      beginPan(event, { itemId: item.id }, null);
+      return;
+    }
+    beginPointer(event);
+    const document_ = useEditorStore.getState().document;
     const tapToEdit =
       !additive &&
       !item.locked &&
@@ -361,17 +497,63 @@ export function useCanvasInteraction({
     if (event.button !== 0 && event.pointerType === 'mouse') return;
     const point = toContentMm(event.clientX, event.clientY);
     if (!point) return;
-    beginPointer(event);
+    if (extraFinger(event)) return;
     const additive = event.shiftKey || event.ctrlKey || event.metaKey;
+    // Finger auf freiem Papier: scrollen; lange halten zieht ein Auswahlrechteck.
+    if (event.pointerType === 'touch' && !additive) {
+      beginPan(event, 'clear', point);
+      return;
+    }
+    beginPointer(event);
     if (!additive) useSelectionStore.getState().clear();
     drag.current = { kind: 'marquee', pointerId: event.pointerId, start: point, additive };
     useOverlayStore.getState().begin('marquee');
+  };
+
+  const onContextMenu: CanvasInteraction['onContextMenu'] = () => {
+    const current = drag.current;
+    if (current?.kind === 'marquee' && current.touch) return false;
+    if (current?.kind !== 'pan') return true;
+    if (current.moved) return false;
+    // Finger lange still auf einem Feld oder dem Papier: Menü statt Scrollen.
+    if (current.timer) clearTimeout(current.timer);
+    drag.current = null;
+    if (current.tap === 'clear') useSelectionStore.getState().clear();
+    else if (current.tap) {
+      const document_ = useEditorStore.getState().document;
+      useSelectionStore.getState().select(expandGroups(document_, pageIndex, [current.tap.itemId]));
+    }
+    return true;
+  };
+
+  const onViewportPointerDown: CanvasInteraction['onViewportPointerDown'] = (event) => {
+    if (event.pointerType !== 'touch' || drag.current) return;
+    if (extraFinger(event)) return;
+    beginPan(event, null, null);
   };
 
   const onPointerMove: CanvasInteraction['onPointerMove'] = (event) => {
     const point = toContentMm(event.clientX, event.clientY);
     if (point) pointer.current = point;
     const current = drag.current;
+    if (current?.kind === 'pan' && current.pointerId === event.pointerId) {
+      const dx = event.clientX - current.client.x;
+      const dy = event.clientY - current.client.y;
+      if (!current.moved && Math.hypot(dx, dy) < TOUCH_SLOP_PX) return;
+      if (!current.moved && current.timer) clearTimeout(current.timer);
+      current.moved = true;
+      const element = viewport();
+      if (element) {
+        element.scrollLeft = current.scroll.x - dx;
+        element.scrollTop = current.scroll.y - dy;
+      }
+      const now = performance.now();
+      current.samples = [
+        ...current.samples.filter((sample) => sample.t >= now - 100),
+        { t: now, x: event.clientX, y: event.clientY },
+      ];
+      return;
+    }
     if (!current || !point || current.pointerId !== event.pointerId) return;
     // Nachlaufende Bewegungen nach dem Loslassen ignorieren (Maus, Stift, Finger).
     if (event.buttons === 0) {
@@ -567,6 +749,12 @@ export function useCanvasInteraction({
     const current = drag.current;
     if (current?.pointerId === event.pointerId) {
       drag.current = null;
+      if (current.kind === 'pan') {
+        // Abgebrochen (z. B. vom Browser): weder tippen noch nachgleiten.
+        if (event.type === 'pointercancel' && current.timer) clearTimeout(current.timer);
+        else endPan(current);
+        return;
+      }
       useOverlayStore.getState().end();
       if (current.kind === 'move' && !current.moved && current.tapToEdit) {
         useSelectionStore.getState().startEditing(current.tapToEdit);
@@ -591,6 +779,9 @@ export function useCanvasInteraction({
     onTailPointerDown,
     onGuidePointerDown,
     onSheetPointerDown,
+    onViewportPointerDown,
+    stopGlide,
+    onContextMenu,
     onPointerMove,
     onPointerUp,
     lastPointer: () => pointer.current,
@@ -599,6 +790,8 @@ export function useCanvasInteraction({
     dragKind: () => drag.current?.kind ?? null,
     toContentMm,
     cancelDrag: () => {
+      const current = drag.current;
+      if (current?.kind === 'pan' && current.timer) clearTimeout(current.timer);
       drag.current = null;
       useOverlayStore.getState().end();
     },

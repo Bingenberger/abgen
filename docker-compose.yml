@@ -1,6 +1,6 @@
 services:
   app:
-    image: abgen:0.3.1-dev
+    image: abgen:0.3.2-dev
     build: { context: ., target: runtime }
     user: '10001:10001'
     read_only: true
@@ -47,7 +47,7 @@ services:
       driver: json-file
       options: { max-size: '10m', max-file: '3' }
   pdf:
-    image: abgen-pdf:0.3.1-dev
+    image: abgen-pdf:0.3.2-dev
     build: { context: ., target: pdf }
     user: '10001:10001'
     read_only: true

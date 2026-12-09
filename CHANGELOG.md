@@ -5,6 +5,8 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+## [0.3.2] – 2026-12-09
+
 ### Behoben
 
 - **Tablet: Scrollen mit dem Finger.** Ein Finger scrollt jetzt durch die Seiten, auf freiem

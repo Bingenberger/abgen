@@ -5,6 +5,15 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Tablet: Scrollen mit dem Finger.** Ein Finger scrollt jetzt durch die Seiten, auf freiem
+  Papier und über Feldern, die nicht ausgewählt sind; nach einem schnellen Wisch gleitet die
+  Ansicht nach. Bisher zog ein Finger immer ein Auswahlrechteck. Antippen wählt ein Feld aus,
+  ein ausgewähltes Feld verschiebt der Finger wie bisher. Das Auswahlrechteck gibt es mit dem
+  Finger nach kurzem Halten. Zwei Finger zoomen und verschieben die Ansicht; die Stelle zwischen
+  den Fingern bleibt dabei unter den Fingern. Maus und Stift bedienen sich unverändert.
+
 ## [0.3.1] – 2026-12-07
 
 ### Behoben

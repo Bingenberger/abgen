@@ -74,10 +74,12 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
   const interaction = useCanvasInteraction({
     pageIndex,
     sheetElement: () => sheets.current.get(pageIndex) ?? null,
+    viewport: () => viewport.current,
   });
   const pinch = usePinchZoom({
     dragKind: interaction.dragKind,
     cancelDrag: interaction.cancelDrag,
+    viewport: () => viewport.current,
   });
 
   useEffect(() => {
@@ -206,7 +208,12 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
       className="canvas"
       ref={viewport}
       onWheel={onWheel}
-      onPointerDownCapture={pinch.onPointerDown}
+      onPointerDownCapture={(event) => {
+        interaction.stopGlide();
+        pinch.onPointerDown(event);
+      }}
+      // Finger neben den Seiten scrollen ebenfalls.
+      onPointerDown={interaction.onViewportPointerDown}
       // Felder werden mit dem Zeiger verschoben. Das eingebaute Ziehen des Browsers
       // (etwa eines Bildes samt Bilddatei) darf nicht starten: Beim Loslassen sähe es
       // aus wie ein von außen hineingezogenes Bild.
@@ -229,6 +236,7 @@ export function Canvas({ onInteractionReady, onTextEditor, onOpenCatalog }: Canv
       }}
       onContextMenu={(event) => {
         event.preventDefault();
+        if (!interaction.onContextMenu()) return;
         setMenu({ x: event.clientX, y: event.clientY });
       }}
       aria-label="Zeichenfläche"

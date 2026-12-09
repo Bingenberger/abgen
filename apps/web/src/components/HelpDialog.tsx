@@ -13,7 +13,16 @@ const EXTRA_SHORTCUTS: { keys: string; description: string }[] = [
   { keys: '↑ ↓ ← →', description: 'Auswahl um 1 mm verschieben' },
   { keys: 'Umschalt + ↑ ↓ ← →', description: 'Auswahl um 5 mm verschieben' },
   { keys: 'Tab', description: 'Zwischen überlappenden Feldern unter dem Zeiger wechseln' },
-  { keys: 'Strg + Mausrad', description: 'Zoomen (Tablet: zwei Finger)' },
+  { keys: 'Strg + Mausrad', description: 'Zoomen (Tablet: zwei Finger, die auch verschieben)' },
+  {
+    keys: 'Tablet: mit einem Finger wischen',
+    description: 'Blatt scrollen – auch über Feldern, die nicht ausgewählt sind',
+  },
+  {
+    keys: 'Tablet: Feld antippen',
+    description: 'Auswählen; ein ausgewähltes Feld lässt sich dann mit dem Finger verschieben',
+  },
+  { keys: 'Tablet: Finger halten, dann ziehen', description: 'Auswahlrechteck aufziehen' },
   { keys: 'Umschalt beim Ziehen', description: 'Bewegung auf eine Achse beschränken' },
   { keys: 'Alt beim Ziehen', description: 'Einrasten vorübergehend aus (Tablet: zweiter Finger)' },
   {

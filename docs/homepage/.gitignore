@@ -1,0 +1,7 @@
+# Gebaute Seite, Material-Dateien, lokale Konfiguration und Fotos nie ins Repository
+dist/
+materialien/
+konfig.json
+fotos/ausgabe/
+node_modules/
+__pycache__/

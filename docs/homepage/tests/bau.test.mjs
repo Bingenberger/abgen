@@ -15,7 +15,7 @@ const RELEASE = 'https://github.com/Bingenberger/abgen/releases/latest/download/
 let ziel;
 test('baut startseite, impressum, datenschutz', async () => {
   ziel = tempOrdner();
-  await bau({ ziel, konfig: KONFIG, ohneVideos: true });
+  await bau({ ziel, konfig: KONFIG, ohneMedien: true });
   for (const datei of [
     'index.html',
     'impressum.html',

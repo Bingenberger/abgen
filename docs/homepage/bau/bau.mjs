@@ -1,5 +1,6 @@
 // Baut die Homepage nach docs/homepage/dist/ (oder ein anderes Ziel) und prüft das Ergebnis.
-// Aufruf: node docs/homepage/bau/bau.mjs [--ohne-videos]
+// Aufruf: node docs/homepage/bau/bau.mjs [--ohne-medien]
+// --ohne-medien: schneller Probebau ohne Videos, Bildschirmfotos und PDF (für Tests).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,8 @@ import { seite } from './seite.mjs';
 import { startInhalt } from './start.mjs';
 import { impressum, datenschutz, ladeKonfig, offenePlatzhalter } from './rechtliches.mjs';
 import { pruefen } from './pruefen.mjs';
+import { ladeHandbuch, kapitelSeite, inhaltSeite, druckSeite, fotoNamen } from './handbuch.mjs';
+import { erzeugePdf } from './pdf.mjs';
 import { ladeMaterialien, kopiereMaterialien, materialSeite } from './materialien.mjs';
 import {
   videoListe,
@@ -44,13 +47,10 @@ function kopiere(von, nach) {
   fs.copyFileSync(von, nach);
 }
 
-const vorlaeufig = (titel, text) =>
-  `<article class="text"><h1>${titel}</h1><p>${text}</p></article>`;
-
 export async function bau({
   ziel = path.join(HOMEPAGE, 'dist'),
   konfig,
-  ohneVideos = false,
+  ohneMedien = false,
   materialOrdner = path.join(HOMEPAGE, 'materialien'),
 } = {}) {
   konfig ??= ladeKonfig(
@@ -76,14 +76,57 @@ export async function bau({
   const videoQuelle = path.join(REPO, 'docs/videos/fertig');
   const videos = videoListe(path.join(REPO, 'docs/videos/sprecher'));
   const reels = reelListe(path.join(REPO, 'docs/videos/reels/plaene'));
-  if (!ohneVideos) {
+  if (!ohneMedien) {
     await kopiereVideos({ videos, reels, quelle: videoQuelle, ziel });
     for (const v of videos) v.dauer = dauer(path.join(videoQuelle, `${v.name}.mp4`));
   }
-  const medien = { ohneMedien: ohneVideos };
+  const medien = { ohneMedien };
 
-  const kapitelDa = new Set();
-  const kapitelZuVideo = new Map();
+  // Handbuch: Kapitel, Bildschirmfotos
+  const fotos = fotoNamen(path.join(HOMEPAGE, 'fotos/fotos.py'));
+  const handbuch = ladeHandbuch(path.join(HOMEPAGE, 'handbuch'), { videos, fotos });
+  if (handbuch.fehler.length) throw new Error(`Handbuch:\n  ${handbuch.fehler.join('\n  ')}`);
+  const { kapitel } = handbuch;
+  const benutzt = new Set(
+    kapitel.flatMap((k) => [...k.html.matchAll(/src="bilder\/([^"]+)\.png"/g)].map((m) => m[1])),
+  );
+  if (ohneMedien) {
+    // Probebau ohne Fotos: Bilder weglassen, Bildunterschrift bleibt.
+    for (const k of kapitel) {
+      k.html = k.html.replace(/<img src="bilder\/[^>]*>/g, '');
+      k.druckHtml = k.druckHtml.replace(/<img src="bilder\/[^>]*>/g, '');
+    }
+  } else {
+    for (const name of benutzt) {
+      const png = path.join(HOMEPAGE, 'fotos/ausgabe', `${name}.png`);
+      if (!fs.existsSync(png))
+        throw new Error(
+          `Bildschirmfoto fehlt: ${name} – erst „uv run --project docs/videos python docs/homepage/fotos/fotos.py“ ausführen`,
+        );
+      kopiere(png, path.join(ziel, 'handbuch/bilder', `${name}.png`));
+    }
+  }
+  const kapitelDa = new Set(kapitel.map((k) => k.slug));
+  const kapitelZuVideo = new Map(kapitel.filter((k) => k.video).map((k) => [k.video.name, k.slug]));
+  kopiere(path.join(HOMEPAGE, 'stil/druck.css'), path.join(ziel, 'stil/druck.css'));
+  kapitel.forEach((k, i) =>
+    schreibe(
+      ziel,
+      `handbuch/${k.slug}.html`,
+      seite({
+        titel: k.titel,
+        pfad: `handbuch/${k.slug}.html`,
+        inhalt: kapitelSeite(kapitel, i, medien),
+      }),
+    ),
+  );
+  schreibe(ziel, 'handbuch/druck.html', druckSeite(kapitel));
+  if (!ohneMedien)
+    await erzeugePdf(
+      path.join(ziel, 'handbuch/druck.html'),
+      path.join(ziel, 'handbuch/abgen-handbuch.pdf'),
+      kapitel,
+    );
   schreibe(
     ziel,
     'index.html',
@@ -115,7 +158,7 @@ export async function bau({
     seite({
       titel: 'Handbuch',
       pfad: 'handbuch/index.html',
-      inhalt: vorlaeufig('Handbuch', 'Das Handbuch folgt.'),
+      inhalt: inhaltSeite(kapitel, { mitPdf: !ohneMedien }),
     }),
   );
   schreibe(
@@ -140,10 +183,10 @@ export async function bau({
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ohneVideos = process.argv.includes('--ohne-videos');
+  const ohneMedien = process.argv.some((a) => a === '--ohne-medien' || a === '--ohne-videos');
   const ziel = path.join(HOMEPAGE, 'dist');
   try {
-    await bau({ ziel, ohneVideos });
+    await bau({ ziel, ohneMedien });
   } catch (fehler) {
     console.error(`Bau abgebrochen: ${fehler.message}`);
     process.exit(1);

@@ -1,0 +1,109 @@
+/* Druckfassung des Handbuchs (handbuch/druck.html → PDF). Ergänzt seite.css. */
+@page {
+  size: A4;
+  margin: 16mm 0 18mm;
+}
+
+body.druck {
+  background: #fff;
+  font-size: 11pt;
+  line-height: 1.5;
+  max-width: 174mm;
+  margin: 0 auto;
+}
+
+.druck h1 {
+  font-size: 22pt;
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  border-bottom: 3px solid var(--accent);
+}
+
+.druck h2 {
+  font-size: 15pt;
+  margin: 8mm 0 3mm;
+  break-after: avoid;
+}
+
+.druck h3 {
+  font-size: 12pt;
+  break-after: avoid;
+}
+
+.titelblatt {
+  height: 250mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  break-after: page;
+}
+
+.titelblatt .titel {
+  font-size: 54pt;
+  border: 0;
+  margin: 8mm 0 0;
+  padding: 0;
+}
+
+.titelblatt .untertitel {
+  font-family: 'Playwrite DE Grund', cursive;
+  font-size: 26pt;
+  margin: 0 0 8mm;
+  color: var(--accent-text);
+}
+
+.verzeichnis {
+  break-after: page;
+}
+
+.verzeichnis ol {
+  padding-left: 1.4em;
+}
+
+.verzeichnis li {
+  display: flex;
+  gap: 0.5em;
+  margin: 1.6mm 0;
+}
+
+.verzeichnis li::after {
+  content: '';
+}
+
+.verzeichnis a {
+  color: var(--text);
+  text-decoration: none;
+  flex: 1;
+  border-bottom: 1px dotted var(--border-strong);
+}
+
+.kapitel-druck {
+  break-before: page;
+}
+
+.video-hinweis {
+  background: var(--surface-muted);
+  border-radius: 6px;
+  padding: 2mm 4mm;
+  font-size: 9.5pt;
+}
+
+.druck .foto {
+  break-inside: avoid;
+}
+
+.druck .foto img {
+  max-height: 110mm;
+  width: auto;
+}
+
+.druck a {
+  color: var(--accent-text);
+}
+
+.nachweis {
+  margin-top: 10mm;
+  font-size: 9pt;
+  color: var(--text-muted);
+}

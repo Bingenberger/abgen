@@ -61,7 +61,7 @@ export function md(text, optionen = {}) {
     if ((m = /^(#{1,3}) (.+)$/.exec(z))) {
       const ebene = m[1].length;
       const textU = m[2].trim();
-      const id = anker(textU);
+      const id = (optionen.idPraefix ?? '') + anker(textU);
       ueberschriften.push({ ebene, text: textU, id });
       bloecke.push(`<h${ebene} id="${id}">${inline(textU, optionen)}</h${ebene}>`);
       i++;
@@ -103,7 +103,10 @@ export function md(text, optionen = {}) {
         !(absatz.length && istBlockStart(zeilen[i]))
       )
         absatz.push(zeilen[i++].trim());
-      bloecke.push(`<p>${inline(absatz.join(' '), optionen)}</p>`);
+      const text = absatz.join(' ');
+      // Ein Bild allein bildet einen eigenen Block (<figure> darf nicht in <p> stehen).
+      if (/^!\[[^\]]*\]\([^)\s]+\)$/.test(text)) bloecke.push(inline(text, optionen));
+      else bloecke.push(`<p>${inline(text, optionen)}</p>`);
     }
   }
   return { html: bloecke.join('\n'), ueberschriften };

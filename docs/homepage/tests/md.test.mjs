@@ -17,11 +17,10 @@ test('nummerierte liste', () =>
   assert.equal(md('1. eins\n2. zwei').html, '<ol><li>eins</li><li>zwei</li></ol>'));
 test('kursiv und code', () =>
   assert.equal(md('*a* und `b<c`').html, '<p><em>a</em> und <code>b&lt;c</code></p>'));
-test('bild ruft rückruf', () =>
-  assert.equal(
-    md('![Alt](bild:start)', { bild: (n, a) => `[${n}|${a}]` }).html,
-    '<p>[start|Alt]</p>',
-  ));
+test('bild allein im absatz steht ohne <p>', () =>
+  assert.equal(md('![Alt](bild:start)', { bild: (n, a) => `[${n}|${a}]` }).html, '[start|Alt]'));
+test('bild im fließtext bleibt im absatz', () =>
+  assert.equal(md('a ![Alt](bild:s)', { bild: (n) => `[${n}]` }).html, '<p>a [s]</p>'));
 test('link ruft rückruf', () =>
   assert.equal(
     md('[x](kapitel:a)', { link: (z) => z.replace('kapitel:', '') + '.html' }).html,
@@ -45,3 +44,5 @@ test('ueberschriften-liste', () =>
   ]));
 test('escape', () =>
   assert.equal(escape(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;'));
+test('id-präfix für sammelseiten', () =>
+  assert.equal(md('## A', { idPraefix: 'k--' }).html, '<h2 id="k--a">A</h2>'));

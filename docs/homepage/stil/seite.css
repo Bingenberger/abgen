@@ -575,6 +575,151 @@ main {
   font-size: 1.1rem;
 }
 
+/* Handbuch */
+.handbuch {
+  max-width: var(--text-breite);
+}
+
+.brotkrumen {
+  margin: 1.5rem 0 0.3rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.handbuch h1 {
+  margin-top: 0;
+}
+
+.handbuch h2 {
+  scroll-margin-top: 1rem;
+}
+
+.foto {
+  margin: 1.4rem 0;
+}
+
+.foto img {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-small);
+}
+
+.foto figcaption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+.video-dazu {
+  margin: 1rem 0 1.5rem;
+}
+
+.video-dazu h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+}
+
+aside.tipp,
+aside.achtung {
+  border-radius: var(--radius-tile);
+  padding: 0.2rem 1.1rem;
+  margin: 1.2rem 0;
+  background: var(--theme-ueben-soft);
+  border-left: 5px solid var(--theme-ueben);
+}
+
+aside.achtung {
+  background: var(--theme-gestalten-soft);
+  border-left-color: var(--theme-gestalten);
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 0.88em;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 0 0.4em;
+  white-space: nowrap;
+}
+
+code {
+  background: var(--surface-muted);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-size: 0.92em;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface-muted);
+}
+
+.blaettern {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.blaettern .weiter {
+  text-align: right;
+}
+
+.inhalt {
+  max-width: var(--text-breite);
+  padding-left: 1.6rem;
+}
+
+.inhalt > li {
+  margin: 0.9rem 0;
+}
+
+.inhalt > li::marker {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.inhalt .kapitel {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.inhalt ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  font-size: 0.95rem;
+}
+
+.nachweis {
+  margin-top: 2rem;
+}
+
 /* Fließtext-Seiten */
 .text {
   padding-top: 1.5rem;

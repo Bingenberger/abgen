@@ -1,0 +1,95 @@
+[
+  {
+    "datei": "00-einleitung.md",
+    "titel": "Willkommen bei abgen"
+  },
+  {
+    "datei": "01-erstes-blatt.md",
+    "titel": "Dein erstes Arbeitsblatt",
+    "video": "01-erstes-blatt"
+  },
+  {
+    "datei": "02-texte-gestalten.md",
+    "titel": "Texte gestalten",
+    "video": "02-texte-gestalten"
+  },
+  {
+    "datei": "03-lineaturen.md",
+    "titel": "Lineaturen",
+    "video": "03-lineaturen"
+  },
+  {
+    "datei": "04-rechenuebungen.md",
+    "titel": "Rechenübungen",
+    "video": "04-rechenuebungen"
+  },
+  {
+    "datei": "05-textaufgaben.md",
+    "titel": "Textaufgaben",
+    "video": "05-textaufgaben"
+  },
+  {
+    "datei": "06-wortlisten.md",
+    "titel": "Wortlisten",
+    "video": "06-wortlisten"
+  },
+  {
+    "datei": "07-textsammlung.md",
+    "titel": "Textsammlung",
+    "video": "07-textsammlung"
+  },
+  {
+    "datei": "08-bilder.md",
+    "titel": "Bilder",
+    "video": "08-bilder"
+  },
+  {
+    "datei": "09-gestalten.md",
+    "titel": "Gestalten",
+    "video": "09-gestalten"
+  },
+  {
+    "datei": "10-seiten-und-blatt.md",
+    "titel": "Seiten und Blatt",
+    "video": "10-seiten-und-blatt"
+  },
+  {
+    "datei": "11-lerngruppen.md",
+    "titel": "Lerngruppen",
+    "video": "11-lerngruppen"
+  },
+  {
+    "datei": "12-loesungen.md",
+    "titel": "Lösungen",
+    "video": "12-loesungen"
+  },
+  {
+    "datei": "13-drucken.md",
+    "titel": "Drucken",
+    "video": "13-drucken"
+  },
+  {
+    "datei": "14-tafelbild.md",
+    "titel": "Tafelbild",
+    "video": "14-tafelbild"
+  },
+  {
+    "datei": "15-ordnen-und-sichern.md",
+    "titel": "Ordnen und sichern",
+    "video": "15-ordnen-und-sichern"
+  },
+  {
+    "datei": "16-ki-anleitung.md",
+    "titel": "Blätter mit einer KI bauen",
+    "video": "16-ki-anleitung"
+  },
+  {
+    "datei": "17-serverfassung.md",
+    "titel": "Nur in der Serverfassung",
+    "video": "17-nur-mit-server"
+  },
+  {
+    "datei": "18-anhang.md",
+    "titel": "Anhang: Tastenkürzel, Dateiformat, Fragen"
+  }
+]

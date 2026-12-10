@@ -1,0 +1,38 @@
+{
+  "schlagzeile": "Nie wieder Aufgaben ausdenken",
+  "musik": "kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 0,
+  "clips": [
+    {
+      "video": "04-rechenuebungen",
+      "szene": "einfuegen",
+      "tempo": 1.4,
+      "zeile": "Rechenpäckchen aufs Blatt ziehen",
+      "ausschnitt": "blatt"
+    },
+    {
+      "video": "04-rechenuebungen",
+      "szene": "karte",
+      "tempo": 1.7,
+      "zeile": "Ein Klick: neue Aufgaben"
+    },
+    {
+      "video": "04-rechenuebungen",
+      "szene": "zahlenraum",
+      "tempo": 2.0,
+      "zeile": "Zahlenraum bis 100"
+    },
+    {
+      "video": "04-rechenuebungen",
+      "szene": "rechenarten",
+      "tempo": 2.0,
+      "zeile": "Plus, Minus, gemischt"
+    },
+    {
+      "video": "04-rechenuebungen",
+      "szene": "wuerfeln",
+      "tempo": 1.8,
+      "zeile": "Würfeln, bis es passt"
+    }
+  ]
+}

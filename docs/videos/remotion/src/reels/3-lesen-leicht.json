@@ -1,0 +1,123 @@
+{
+  "name": "3-lesen-leicht",
+  "schlagzeile": "Lesen leicht gemacht",
+  "musik": "reels/musik/kulakovka-ambient-inspiration-624652.mp3",
+  "musikAb": 120,
+  "dauer": 720,
+  "takt": {
+    "bpm": 120,
+    "erster": 0
+  },
+  "schlaege": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345,
+    360,
+    375,
+    390,
+    405,
+    420,
+    435,
+    450,
+    465,
+    480,
+    495,
+    510,
+    525,
+    540,
+    555,
+    570,
+    585,
+    600,
+    615,
+    630,
+    645,
+    660,
+    675,
+    690,
+    705
+  ],
+  "clips": [
+    {
+      "video": "02-texte-gestalten/aufnahme.mp4",
+      "von": 2703,
+      "ab": 0,
+      "laenge": 90,
+      "tempo": 0.946,
+      "ausschnitt": {
+        "x": 495,
+        "y": 100,
+        "b": 700,
+        "h": 875
+      },
+      "zeile": "Silbenbögen und Silbenfarben"
+    },
+    {
+      "video": "02-texte-gestalten/aufnahme.mp4",
+      "von": 1438,
+      "ab": 90,
+      "laenge": 165,
+      "tempo": 1.835,
+      "ausschnitt": {
+        "x": 495,
+        "y": 100,
+        "b": 700,
+        "h": 875
+      },
+      "zeile": "Lückentext auf Knopfdruck"
+    },
+    {
+      "video": "03-lineaturen/aufnahme.mp4",
+      "von": 241,
+      "ab": 255,
+      "laenge": 150,
+      "tempo": 1.438,
+      "ausschnitt": {
+        "x": 500,
+        "y": 120,
+        "b": 900,
+        "h": 1125
+      },
+      "zeile": "Lineatur für Klasse 1 …"
+    },
+    {
+      "video": "03-lineaturen/aufnahme.mp4",
+      "von": 457,
+      "ab": 405,
+      "laenge": 225,
+      "tempo": 1.816,
+      "ausschnitt": {
+        "x": 500,
+        "y": 120,
+        "b": 900,
+        "h": 1125
+      },
+      "zeile": "… bis Klasse 4"
+    }
+  ],
+  "abspann": {
+    "ab": 630,
+    "laenge": 90
+  }
+}

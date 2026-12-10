@@ -1,0 +1,132 @@
+{
+  "name": "1-blatt-in-60-sekunden",
+  "schlagzeile": "Arbeitsblatt in 60 Sekunden",
+  "musik": "reels/musik/kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 600,
+  "dauer": 712,
+  "takt": {
+    "bpm": 92.08,
+    "erster": 0.091
+  },
+  "schlaege": [
+    9,
+    28,
+    48,
+    67,
+    87,
+    106,
+    126,
+    146,
+    165,
+    185,
+    204,
+    224,
+    243,
+    263,
+    282,
+    302,
+    322,
+    341,
+    361,
+    380,
+    400,
+    419,
+    439,
+    458,
+    478,
+    497,
+    517,
+    537,
+    556,
+    576,
+    595,
+    615,
+    634,
+    654,
+    673,
+    693,
+    712
+  ],
+  "clips": [
+    {
+      "video": "01-erstes-blatt/aufnahme.mp4",
+      "von": 187,
+      "ab": 0,
+      "laenge": 67,
+      "tempo": 1.482,
+      "ausschnitt": {
+        "x": 490,
+        "y": 30,
+        "b": 940,
+        "h": 1175
+      },
+      "zeile": "Titel eingeben"
+    },
+    {
+      "video": "01-erstes-blatt/aufnahme.mp4",
+      "von": 286,
+      "ab": 67,
+      "laenge": 118,
+      "tempo": 2.316,
+      "ausschnitt": {
+        "x": 490,
+        "y": 30,
+        "b": 940,
+        "h": 1175
+      },
+      "zeile": "Text aufs Blatt ziehen"
+    },
+    {
+      "video": "01-erstes-blatt/aufnahme.mp4",
+      "von": 558,
+      "ab": 185,
+      "laenge": 97,
+      "tempo": 2.266,
+      "ausschnitt": {
+        "x": 490,
+        "y": 30,
+        "b": 940,
+        "h": 1175
+      },
+      "zeile": "Lineatur dazu"
+    },
+    {
+      "video": "01-erstes-blatt/aufnahme.mp4",
+      "von": 779,
+      "ab": 282,
+      "laenge": 118,
+      "tempo": 2.162,
+      "ausschnitt": {
+        "x": 490,
+        "y": 30,
+        "b": 940,
+        "h": 1175
+      },
+      "zeile": "Rechenpäckchen rein"
+    },
+    {
+      "video": "01-erstes-blatt/aufnahme.mp4",
+      "von": 1033,
+      "ab": 400,
+      "laenge": 117,
+      "tempo": 1.558,
+      "ausschnitt": {
+        "x": 337,
+        "y": 280,
+        "b": 640,
+        "h": 800
+      },
+      "zeile": "Neue Aufgaben würfeln"
+    },
+    {
+      "bild": "01-erstes-blatt/arbeitsblatt.png",
+      "ab": 517,
+      "laenge": 98,
+      "zeile": "Drucken – fertig!"
+    }
+  ],
+  "abspann": {
+    "ab": 615,
+    "laenge": 97
+  }
+}

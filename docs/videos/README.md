@@ -111,3 +111,30 @@ uv run --project docs/videos playwright install chromium
 PDF-Dienst auf den Ports 3100/3101; die API liefert den gebauten Editor selbst aus. Konten sind
 Beispielkonten (`…@grundschule-am-park.example`). Ist `apps/web/dist` oder `apps/server/dist`
 älter als die Quellen, wird vorher `pnpm build` ausgeführt.
+
+## Reels (Instagram)
+
+Kurze Hochformat-Clips (1080×1920, 20–30 s) ohne Sprecher, geschnitten aus den Aufnahmen der
+Erklärvideos (`ausgabe/<video>/`). Oben steht die Schlagzeile, in der Mitte ein 4:5-Ausschnitt der App
+oder ein gedrucktes Blatt, am Ende Logo und abgen.foerster.rocks. Schnitte und Zeilen fallen auf
+Schläge der Musik (`reels/takt.py`; ohne deutlichen Takt gilt ein Raster von 120 BPM).
+
+| Plan | Schlagzeile | Quelle |
+|---|---|---|
+| `1-blatt-in-60-sekunden` | Arbeitsblatt in 60 Sekunden | Video 01 |
+| `2-aufgaben-wuerfeln` | Nie wieder Aufgaben ausdenken | Video 04 |
+| `3-lesen-leicht` | Lesen leicht gemacht | Videos 02, 03 |
+| `4-drei-niveaus` | Ein Blatt, drei Niveaus | Videos 11, 12 |
+| `5-tafelbild` | Vom Blatt an die Tafel | Video 14 |
+
+**Musik:** lizenzfreie Stücke (Pixabay-Lizenz, Werbung ohne Namensnennung erlaubt) in `reels/musik/`;
+der Ordner wird nie eingecheckt. Wer das Repository neu klont, legt die Stücke erneut dort ab
+(im Plan steht der Dateiname).
+
+**Rendern:** `reels/rendern.sh` (alle) oder `reels/rendern.sh 2-aufgaben-wuerfeln`. Ergebnis:
+`fertig/reels/<plan>.mp4` (mit Musik) und `<plan>-ohne-musik.mp4` (ganz ohne Tonspur, etwa um Musik
+aus der Instagram-Bibliothek darunterzulegen). Die Aufnahmen der Erklärvideos müssen vorliegen.
+
+**Plan-Felder je Clip:** `video`, `szene`, `von`/`bis` (Sekunden ab Szenenbeginn), `tempo`, `zeile`,
+`ausschnitt` (`"blatt"` = ganzes Arbeitsblatt im Editor, `"ganz"`, `{x, y, b}` in Videopixeln, ohne
+Angabe der Zoom der Szene) oder `"blatt": true` mit `dauer` für das gedruckte Blatt der Szene.

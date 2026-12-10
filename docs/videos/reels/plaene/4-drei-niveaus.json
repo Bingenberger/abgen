@@ -1,0 +1,46 @@
+{
+  "schlagzeile": "Ein Blatt, drei Niveaus",
+  "musik": "kulakovka-ambient-inspiration-624652.mp3",
+  "musikAb": 30,
+  "clips": [
+    {
+      "video": "11-lerngruppen",
+      "szene": "ansicht",
+      "tempo": 1.6,
+      "zeile": "Lerngruppen ★ ★★ ★★★"
+    },
+    {
+      "video": "11-lerngruppen",
+      "szene": "erscheint_fuer",
+      "tempo": 1.2,
+      "zeile": "Jedes Feld für seine Gruppe",
+      "ausschnitt": {
+        "x": 1060,
+        "y": 0,
+        "b": 860
+      },
+      "von": 5.5
+    },
+    {
+      "video": "11-lerngruppen",
+      "szene": "blatt_leicht",
+      "blatt": true,
+      "dauer": 3,
+      "zeile": "Blatt für ★"
+    },
+    {
+      "video": "11-lerngruppen",
+      "szene": "blatt_schwer",
+      "blatt": true,
+      "dauer": 3,
+      "zeile": "Blatt für ★★★"
+    },
+    {
+      "video": "12-loesungen",
+      "szene": "loesungsblatt",
+      "blatt": true,
+      "dauer": 3,
+      "zeile": "Lösungsblatt gleich dazu"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schlagzeile": "Arbeitsblatt in 60 Sekunden",
+  "musik": "kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 20,
+  "clips": [
+    {
+      "video": "01-erstes-blatt",
+      "szene": "titel",
+      "tempo": 1.5,
+      "zeile": "Titel eingeben",
+      "ausschnitt": "blatt"
+    },
+    {
+      "video": "01-erstes-blatt",
+      "szene": "text",
+      "tempo": 2.2,
+      "zeile": "Text aufs Blatt ziehen",
+      "ausschnitt": "blatt"
+    },
+    {
+      "video": "01-erstes-blatt",
+      "szene": "lineatur",
+      "tempo": 2.2,
+      "zeile": "Lineatur dazu",
+      "ausschnitt": "blatt"
+    },
+    {
+      "video": "01-erstes-blatt",
+      "szene": "rechnen",
+      "tempo": 2.2,
+      "zeile": "Rechenpäckchen rein",
+      "ausschnitt": "blatt"
+    },
+    {
+      "video": "01-erstes-blatt",
+      "szene": "wuerfeln",
+      "tempo": 1.5,
+      "zeile": "Neue Aufgaben würfeln"
+    },
+    {
+      "video": "01-erstes-blatt",
+      "szene": "blatt",
+      "blatt": true,
+      "dauer": 3.5,
+      "zeile": "Drucken – fertig!"
+    }
+  ]
+}

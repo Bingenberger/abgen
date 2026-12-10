@@ -6,6 +6,7 @@ import {
   AbsoluteFill,
   Audio,
   Freeze,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -29,7 +30,9 @@ export const ADRESSE = "abgen.foerster.rocks";
 const KARTE = { x: 100, y: 560, b: 880, h: 1100 }; // 4:5
 
 type Ausschnitt = { x: number; y: number; b: number; h: number };
-type Clip = { video: string; von: number; ab: number; laenge: number; tempo: number; ausschnitt: Ausschnitt; zeile: string | null };
+type Clip =
+  | { video: string; von: number; ab: number; laenge: number; tempo: number; ausschnitt: Ausschnitt; zeile: string | null }
+  | { bild: string; ab: number; laenge: number; zeile: string | null };
 export type ReelPlan = {
   name: string;
   schlagzeile: string;
@@ -62,12 +65,27 @@ function puls(frame: number, schlaege: number[]): number {
   return Math.max(0, 1 - (frame - letzter) / 8);
 }
 
-const ClipBild: React.FC<{ clip: Clip }> = ({ clip }) => {
+// Gedrucktes Blatt (aus den Erklärvideos) mit langsamer Fahrt
+const BlattBild: React.FC<{ datei: string; laenge: number }> = ({ datei, laenge }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const ein = spring({ frame, fps, config: { damping: 15 } });
+  const fahrt = interpolate(frame, [0, laenge], [1, 1.07]);
+  return (
+    <div style={{ width: KARTE.b, height: KARTE.h, background: "#e9ecf1", display: "flex", justifyContent: "center",
+      alignItems: "center", overflow: "hidden" }}>
+      <Img src={staticFile(datei)} style={{ height: KARTE.h - 70, boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+        transform: `translateY(${(1 - ein) * 120}px) scale(${fahrt})` }} />
+    </div>
+  );
+};
+
+const ClipBild: React.FC<{ clip: Extract<Clip, { video: string }> }> = ({ clip }) => {
   const frame = useCurrentFrame();
   const a = clip.ausschnitt;
   const k = KARTE.b / a.b;
   return (
-    <div style={{ width: KARTE.b, height: KARTE.h, overflow: "hidden", position: "relative", background: FARBE.hintergrund }}>
+    <div style={{ width: KARTE.b, height: KARTE.h, overflow: "hidden", position: "relative", background: "#fdf7f0" }}>
       <div style={{ position: "absolute", left: -a.x * k, top: -a.y * k, width: 1920 * k, height: 1080 * k }}>
         <Freeze frame={Math.round(frame * clip.tempo)}>
           <OffthreadVideo src={staticFile(clip.video)} trimBefore={clip.von} muted style={{ width: "100%", height: "100%" }} />
@@ -138,7 +156,7 @@ export const Reel: React.FC<{ plan: ReelPlan; mitMusik: boolean }> = ({ plan, mi
         transform: `scale(${1 + 0.012 * p})` }}>
         {plan.clips.map((c, i) => (
           <Sequence key={i} from={c.ab} durationInFrames={c.laenge} layout="none">
-            <ClipBild clip={c} />
+            {"bild" in c ? <BlattBild datei={c.bild} laenge={c.laenge} /> : <ClipBild clip={c} />}
           </Sequence>
         ))}
       </div>

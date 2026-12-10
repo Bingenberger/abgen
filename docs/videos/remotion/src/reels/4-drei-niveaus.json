@@ -1,0 +1,115 @@
+{
+  "name": "4-drei-niveaus",
+  "schlagzeile": "Ein Blatt, drei Niveaus",
+  "musik": "reels/musik/kulakovka-ambient-inspiration-624652.mp3",
+  "musikAb": 900,
+  "dauer": 750,
+  "takt": {
+    "bpm": 120,
+    "erster": 0
+  },
+  "schlaege": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345,
+    360,
+    375,
+    390,
+    405,
+    420,
+    435,
+    450,
+    465,
+    480,
+    495,
+    510,
+    525,
+    540,
+    555,
+    570,
+    585,
+    600,
+    615,
+    630,
+    645,
+    660,
+    675,
+    690,
+    705,
+    720,
+    735
+  ],
+  "clips": [
+    {
+      "video": "11-lerngruppen/aufnahme.mp4",
+      "von": 18,
+      "ab": 0,
+      "laenge": 225,
+      "tempo": 1.596,
+      "ausschnitt": {
+        "x": 761,
+        "y": 0,
+        "b": 864,
+        "h": 1080
+      },
+      "zeile": "Lerngruppen ★ ★★ ★★★"
+    },
+    {
+      "video": "11-lerngruppen/aufnahme.mp4",
+      "von": 542,
+      "ab": 225,
+      "laenge": 165,
+      "tempo": 1.191,
+      "ausschnitt": {
+        "x": 1060,
+        "y": 0,
+        "b": 860,
+        "h": 1075
+      },
+      "zeile": "Jedes Feld für seine Gruppe"
+    },
+    {
+      "bild": "11-lerngruppen/blatt-stern1.png",
+      "ab": 390,
+      "laenge": 90,
+      "zeile": "Blatt für ★"
+    },
+    {
+      "bild": "11-lerngruppen/blatt-stern3.png",
+      "ab": 480,
+      "laenge": 90,
+      "zeile": "Blatt für ★★★"
+    },
+    {
+      "bild": "12-loesungen/loesungsblatt.png",
+      "ab": 570,
+      "laenge": 90,
+      "zeile": "Lösungsblatt gleich dazu"
+    }
+  ],
+  "abspann": {
+    "ab": 660,
+    "laenge": 90
+  }
+}

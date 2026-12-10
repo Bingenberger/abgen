@@ -1,0 +1,131 @@
+{
+  "name": "2-aufgaben-wuerfeln",
+  "schlagzeile": "Nie wieder Aufgaben ausdenken",
+  "musik": "reels/musik/kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 0,
+  "dauer": 804,
+  "takt": {
+    "bpm": 92.08,
+    "erster": 0.091
+  },
+  "schlaege": [
+    3,
+    22,
+    42,
+    61,
+    81,
+    100,
+    120,
+    140,
+    159,
+    179,
+    198,
+    218,
+    237,
+    257,
+    276,
+    296,
+    316,
+    335,
+    355,
+    374,
+    394,
+    413,
+    433,
+    452,
+    472,
+    491,
+    511,
+    531,
+    550,
+    570,
+    589,
+    609,
+    628,
+    648,
+    667,
+    687,
+    706,
+    726,
+    746,
+    765,
+    785,
+    804
+  ],
+  "clips": [
+    {
+      "video": "04-rechenuebungen/aufnahme.mp4",
+      "von": 289,
+      "ab": 0,
+      "laenge": 120,
+      "tempo": 1.321,
+      "ausschnitt": {
+        "x": 490,
+        "y": 30,
+        "b": 940,
+        "h": 1175
+      },
+      "zeile": "Rechenpäckchen aufs Blatt ziehen"
+    },
+    {
+      "video": "04-rechenuebungen/aufnahme.mp4",
+      "von": 448,
+      "ab": 120,
+      "laenge": 137,
+      "tempo": 1.787,
+      "ausschnitt": {
+        "x": 556,
+        "y": 76,
+        "b": 750,
+        "h": 938
+      },
+      "zeile": "Ein Klick: neue Aufgaben"
+    },
+    {
+      "video": "04-rechenuebungen/aufnahme.mp4",
+      "von": 692,
+      "ab": 257,
+      "laenge": 117,
+      "tempo": 2.064,
+      "ausschnitt": {
+        "x": 799,
+        "y": 0,
+        "b": 864,
+        "h": 1080
+      },
+      "zeile": "Zahlenraum bis 100"
+    },
+    {
+      "video": "04-rechenuebungen/aufnahme.mp4",
+      "von": 934,
+      "ab": 374,
+      "laenge": 117,
+      "tempo": 1.91,
+      "ausschnitt": {
+        "x": 528,
+        "y": 0,
+        "b": 864,
+        "h": 1080
+      },
+      "zeile": "Plus, Minus, gemischt"
+    },
+    {
+      "video": "04-rechenuebungen/aufnahme.mp4",
+      "von": 1659,
+      "ab": 491,
+      "laenge": 215,
+      "tempo": 1.826,
+      "ausschnitt": {
+        "x": 427,
+        "y": 204,
+        "b": 640,
+        "h": 800
+      },
+      "zeile": "Würfeln, bis es passt"
+    }
+  ],
+  "abspann": {
+    "ab": 706,
+    "laenge": 98
+  }
+}

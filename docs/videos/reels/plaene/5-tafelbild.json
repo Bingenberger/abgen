@@ -1,0 +1,39 @@
+{
+  "schlagzeile": "Vom Blatt an die Tafel",
+  "musik": "kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 45,
+  "clips": [
+    {
+      "video": "14-tafelbild",
+      "szene": "oeffnen",
+      "tempo": 1.9,
+      "zeile": "Ein Klick: Tafelbild"
+    },
+    {
+      "video": "14-tafelbild",
+      "szene": "bewegen",
+      "tempo": 1.6,
+      "zeile": "Karten verschieben",
+      "ausschnitt": "ganz"
+    },
+    {
+      "video": "14-tafelbild",
+      "szene": "antippen",
+      "tempo": 1.3,
+      "zeile": "Antippen: weg damit"
+    },
+    {
+      "video": "14-tafelbild",
+      "szene": "aufdecken",
+      "tempo": 1.4,
+      "zeile": "Lösungen aufdecken"
+    },
+    {
+      "video": "14-tafelbild",
+      "szene": "variante",
+      "tempo": 1.6,
+      "zeile": "Neue Variante",
+      "ausschnitt": "ganz"
+    }
+  ]
+}

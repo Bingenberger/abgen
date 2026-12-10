@@ -7,7 +7,9 @@
 // Plan:
 // { "schlagzeile": "…", "musik": "datei.mp3", "musikAb": 0,
 //   "clips": [{ "video": "01-erstes-blatt", "szene": "text", "von": 0, "bis": null,
-//               "tempo": 2, "zeile": "…", "ausschnitt": null | "ganz" | {x,y,b,h} }] }
+//               "tempo": 2, "zeile": "…", "ausschnitt": null | "blatt" | "ganz" | {x,y,b} },
+//             { "video": "11-lerngruppen", "szene": "blatt_leicht", "blatt": true, "dauer": 2.5, "zeile": "…" }] }
+// Ein Clip mit "blatt": true zeigt das gedruckte Blatt, das die Szene in den Erklärvideos einblendet.
 
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -57,10 +59,31 @@ function aufnahme(video) {
   return szenenVon[video];
 }
 
+// "blatt": das ganze Arbeitsblatt im Editor (gleiche Lage in allen Aufnahmen der HTML-Fassung);
+// das Fenster reicht etwas unter das Video, der Rest bekommt die Hintergrundfarbe der App.
+const BLATT = { x: 490, y: 30, b: 940 };
+function bildausschnitt(angabe, szene) {
+  if (angabe === "blatt") return { ...BLATT, h: Math.round(BLATT.b * 1.25) };
+  if (angabe === "ganz") return ausschnitt(null);
+  // Eigener Ausschnitt: nur x, y, b nötig – die Höhe ergibt sich aus 4:5
+  if (angabe) return { x: angabe.x, y: angabe.y, b: angabe.b, h: Math.round(angabe.b * 1.25) };
+  return ausschnitt(szene.zoom ?? null);
+}
+
 let t = 0;
 const clips = plan.clips.map((c) => {
   const szene = aufnahme(c.video).find((s) => s.id === c.szene);
   if (!szene) throw new Error(`Szene „${c.szene}“ gibt es in ${c.video} nicht`);
+  if (c.blatt) {
+    if (!szene.bild) throw new Error(`${c.video}/${c.szene}: die Szene blendet kein Blatt ein`);
+    const ziel = join(REMOTION, "public", c.video, szene.bild.datei);
+    copyFileSync(join(VIDEOS, "ausgabe", c.video, szene.bild.datei), ziel);
+    let ende = auf_schlag(t + (c.dauer ?? 2.5), takt, musikAb);
+    if (ende <= t + periode / 2) ende = auf_schlag(t + periode, takt, musikAb);
+    const clip = { bild: `${c.video}/${szene.bild.datei}`, ab: f(t), laenge: f(ende) - f(t), zeile: c.zeile ?? null };
+    t = ende;
+    return clip;
+  }
   const von = szene.start + (c.von ?? 0);
   const bis = c.bis != null ? szene.start + c.bis : szene.ende;
   if (bis <= von) throw new Error(`${c.video}/${c.szene}: „bis“ liegt vor „von“`);
@@ -73,9 +96,7 @@ const clips = plan.clips.map((c) => {
     ab: f(t),
     laenge: f(ende) - f(t),
     tempo: Math.round(((bis - von) / (ende - t)) * 1000) / 1000,
-    ausschnitt: c.ausschnitt && c.ausschnitt !== "ganz"
-      ? c.ausschnitt
-      : ausschnitt(c.ausschnitt === "ganz" ? null : (szene.zoom ?? null)),
+    ausschnitt: bildausschnitt(c.ausschnitt, szene),
     zeile: c.zeile ?? null,
   };
   t = ende;

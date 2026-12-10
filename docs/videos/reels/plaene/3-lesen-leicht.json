@@ -1,0 +1,52 @@
+{
+  "schlagzeile": "Lesen leicht gemacht",
+  "musik": "kulakovka-ambient-inspiration-624652.mp3",
+  "musikAb": 4,
+  "clips": [
+    {
+      "video": "02-texte-gestalten",
+      "szene": "vorschlag",
+      "tempo": 0.9,
+      "zeile": "Silbenbögen und Silbenfarben",
+      "ausschnitt": {
+        "x": 495,
+        "y": 100,
+        "b": 700
+      },
+      "von": 5.8
+    },
+    {
+      "video": "02-texte-gestalten",
+      "szene": "effekte",
+      "tempo": 1.8,
+      "zeile": "Lückentext auf Knopfdruck",
+      "ausschnitt": {
+        "x": 495,
+        "y": 100,
+        "b": 700
+      }
+    },
+    {
+      "video": "03-lineaturen",
+      "szene": "klasse1",
+      "tempo": 1.5,
+      "zeile": "Lineatur für Klasse 1 …",
+      "ausschnitt": {
+        "x": 500,
+        "y": 120,
+        "b": 900
+      }
+    },
+    {
+      "video": "03-lineaturen",
+      "szene": "klassen",
+      "tempo": 1.8,
+      "zeile": "… bis Klasse 4",
+      "ausschnitt": {
+        "x": 500,
+        "y": 120,
+        "b": 900
+      }
+    }
+  ]
+}

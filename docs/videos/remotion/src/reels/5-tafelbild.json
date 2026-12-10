@@ -1,0 +1,132 @@
+{
+  "name": "5-tafelbild",
+  "schlagzeile": "Vom Blatt an die Tafel",
+  "musik": "reels/musik/kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 1350,
+  "dauer": 842,
+  "takt": {
+    "bpm": 92.08,
+    "erster": 0.091
+  },
+  "schlaege": [
+    2,
+    21,
+    41,
+    60,
+    80,
+    99,
+    119,
+    138,
+    158,
+    177,
+    197,
+    217,
+    236,
+    256,
+    275,
+    295,
+    314,
+    334,
+    353,
+    373,
+    393,
+    412,
+    432,
+    451,
+    471,
+    490,
+    510,
+    529,
+    549,
+    568,
+    588,
+    608,
+    627,
+    647,
+    666,
+    686,
+    705,
+    725,
+    744,
+    764,
+    783,
+    803,
+    823
+  ],
+  "clips": [
+    {
+      "video": "14-tafelbild/aufnahme.mp4",
+      "von": 609,
+      "ab": 0,
+      "laenge": 158,
+      "tempo": 1.891,
+      "ausschnitt": {
+        "x": 1280,
+        "y": 0,
+        "b": 640,
+        "h": 800
+      },
+      "zeile": "Ein Klick: Tafelbild"
+    },
+    {
+      "video": "14-tafelbild/aufnahme.mp4",
+      "von": 1090,
+      "ab": 158,
+      "laenge": 176,
+      "tempo": 1.578,
+      "ausschnitt": {
+        "x": 528,
+        "y": 0,
+        "b": 864,
+        "h": 1080
+      },
+      "zeile": "Karten verschieben"
+    },
+    {
+      "video": "14-tafelbild/aufnahme.mp4",
+      "von": 1367,
+      "ab": 334,
+      "laenge": 137,
+      "tempo": 1.224,
+      "ausschnitt": {
+        "x": 500,
+        "y": 54,
+        "b": 821,
+        "h": 1026
+      },
+      "zeile": "Antippen: weg damit"
+    },
+    {
+      "video": "14-tafelbild/aufnahme.mp4",
+      "von": 1535,
+      "ab": 471,
+      "laenge": 137,
+      "tempo": 1.44,
+      "ausschnitt": {
+        "x": 633,
+        "y": 0,
+        "b": 654,
+        "h": 818
+      },
+      "zeile": "Lösungen aufdecken"
+    },
+    {
+      "video": "14-tafelbild/aufnahme.mp4",
+      "von": 1732,
+      "ab": 608,
+      "laenge": 136,
+      "tempo": 1.559,
+      "ausschnitt": {
+        "x": 528,
+        "y": 0,
+        "b": 864,
+        "h": 1080
+      },
+      "zeile": "Neue Variante"
+    }
+  ],
+  "abspann": {
+    "ab": 744,
+    "laenge": 98
+  }
+}

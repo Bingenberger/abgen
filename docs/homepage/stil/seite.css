@@ -506,6 +506,75 @@ main {
   color: var(--accent);
 }
 
+/* Materialien */
+.materialien {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.material {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 0.3rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.material img {
+  margin: 0.8rem 0 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.material h3 {
+  margin: 0.8rem 0 0.2rem;
+}
+
+.material p {
+  margin: 0.3rem 0;
+}
+
+.merkmale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.merkmale span {
+  background: var(--surface-muted);
+  border-radius: var(--radius-pill);
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.aktionen {
+  margin-top: auto !important;
+  padding-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.knopf.klein {
+  min-height: 2.6rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.leer {
+  background: var(--surface-muted);
+  border-radius: var(--radius-card);
+  padding: 1.2rem 1.4rem;
+  max-width: var(--text-breite);
+  font-size: 1.1rem;
+}
+
 /* Fließtext-Seiten */
 .text {
   padding-top: 1.5rem;

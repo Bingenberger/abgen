@@ -7,6 +7,7 @@ import { seite } from './seite.mjs';
 import { startInhalt } from './start.mjs';
 import { impressum, datenschutz, ladeKonfig, offenePlatzhalter } from './rechtliches.mjs';
 import { pruefen } from './pruefen.mjs';
+import { ladeMaterialien, kopiereMaterialien, materialSeite } from './materialien.mjs';
 import {
   videoListe,
   reelListe,
@@ -46,7 +47,12 @@ function kopiere(von, nach) {
 const vorlaeufig = (titel, text) =>
   `<article class="text"><h1>${titel}</h1><p>${text}</p></article>`;
 
-export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVideos = false } = {}) {
+export async function bau({
+  ziel = path.join(HOMEPAGE, 'dist'),
+  konfig,
+  ohneVideos = false,
+  materialOrdner = path.join(HOMEPAGE, 'materialien'),
+} = {}) {
   konfig ??= ladeKonfig(
     fs.existsSync(path.join(HOMEPAGE, 'konfig.json'))
       ? path.join(HOMEPAGE, 'konfig.json')
@@ -60,6 +66,11 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
   for (const [von, nach] of SCHRIFTEN)
     kopiere(path.join(REPO, von), path.join(ziel, 'schriften', nach));
   kopiere(path.join(REPO, 'apps/web/public/icon.svg'), path.join(ziel, 'logo.svg'));
+
+  // Materialien zuerst prüfen: Fehler brechen ab, bevor etwas kopiert wird.
+  const material = await ladeMaterialien(materialOrdner);
+  if (material.fehler.length) throw new Error(`Materialien:\n  ${material.fehler.join('\n  ')}`);
+  kopiereMaterialien(material.eintraege, materialOrdner, ziel);
 
   // Videos und Reels
   const videoQuelle = path.join(REPO, 'docs/videos/fertig');
@@ -113,7 +124,7 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
     seite({
       titel: 'Materialien',
       pfad: 'materialien/index.html',
-      inhalt: vorlaeufig('Materialien', 'Die Materialien folgen.'),
+      inhalt: materialSeite(material.eintraege),
     }),
   );
   schreibe(

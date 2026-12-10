@@ -24,5 +24,12 @@ def test_namen_eindeutig_und_kebab():
 
 def test_liste_wie_im_quelltext():
     # Das Bau-Skript liest die Namen per Muster aus fotos.py – beides muss übereinstimmen.
-    im_text = re.findall(r'^@foto\("([^"]+)"', FOTOS.read_text(), re.M)
+    im_text = re.findall(r'^foto\("([^"]+)"', FOTOS.read_text(), re.M)
     assert im_text == namen()
+
+
+def test_ausschnitt_wird_in_die_aufnahme_geklemmt():
+    sys.path.insert(0, str(FOTOS.parent))
+    import fotos
+    f = fotos.Foto("x", "v", "s", ausschnitt=(1800, 1000, 400, 400))
+    assert fotos.ausschnitt(f) == (1800, 1000, 120, 80)

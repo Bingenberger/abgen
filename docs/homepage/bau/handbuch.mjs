@@ -9,13 +9,13 @@ import { LINKS } from './seite.mjs';
 export const ARASAAC =
   'Piktogramme in den Bildschirmfotos: Sergio Palao, ARASAAC (arasaac.org), Lizenz CC BY-NC-SA.';
 
-/** Namen der Bildschirmfotos aus fotos.py (Zeilen @foto("name", …)). */
+/** Namen der Bildschirmfotos aus fotos.py (Zeilen foto("name", …)). */
 export function fotoNamen(datei) {
-  return [...fs.readFileSync(datei, 'utf8').matchAll(/^@foto\("([^"]+)"/gm)].map((m) => m[1]);
+  return [...fs.readFileSync(datei, 'utf8').matchAll(/^foto\("([^"]+)"/gm)].map((m) => m[1]);
 }
 
 const fotoHtml = (name, alt) =>
-  `<figure class="foto"><img src="bilder/${name}.png" alt="${escape(alt)}" loading="lazy"><figcaption>${escape(alt)}</figcaption></figure>`;
+  `<figure class="foto"><a href="bilder/${name}.png"><img src="bilder/${name}.png" alt="${escape(alt)}" loading="lazy"></a><figcaption>${escape(alt)}</figcaption></figure>`;
 
 export function ladeHandbuch(ordner, { videos, fotos }) {
   const fehler = [];

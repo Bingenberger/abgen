@@ -39,7 +39,7 @@ test('gültiges handbuch', () => {
   assert.match(kapitel[0].html, /<a href="b\.html#los">B<\/a>/);
   assert.match(
     kapitel[0].html,
-    /<figure class="foto"><img src="bilder\/uebersicht\.png" alt="Die Übersicht"/,
+    /<figure class="foto"><a href="bilder\/uebersicht\.png"><img src="bilder\/uebersicht\.png" alt="Die Übersicht"/,
   );
   assert.equal(kapitel[1].video.name, '01-erstes-blatt');
 });
@@ -117,10 +117,31 @@ test('echtes handbuch: alle dateien und videos vorhanden', () => {
 test('fotonamen aus fotos.py', () => {
   const datei = path.join(
     tempOrdner({
-      'f.py': '@foto("a-b", stand="igel")\ndef _(s): pass\n@foto("c")\ndef _(s): pass\n',
+      'f.py': 'foto("a-b", "01-x", "s")\nfoto("c", "01-x", "t", ausschnitt="zoom")\n',
     }),
     'f.py',
   );
   assert.deepEqual(fotoNamen(datei), ['a-b', 'c']);
   assert.ok(fs.existsSync(path.join(HOMEPAGE, 'fotos/fotos.py')));
 });
+
+// Inhalt: jedes fertige Kapitel ist ausführlich, bebildert und frei von Platzhaltern.
+const FERTIG = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
+const OHNE_FOTO_ERLAUBT = new Set(['18']);
+const kapitelListe = JSON.parse(
+  fs.readFileSync(path.join(HOMEPAGE, 'handbuch/kapitel.json'), 'utf8'),
+);
+for (const k of kapitelListe.filter((k) => FERTIG.includes(k.datei.slice(0, 2)))) {
+  test(`kapitel ${k.datei} ist fertig`, () => {
+    const text = fs.readFileSync(path.join(HOMEPAGE, 'handbuch', k.datei), 'utf8');
+    const woerter = text
+      .replace(/[#*>`|()[\]!-]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+    assert.ok(woerter >= 250, `${k.datei}: nur ${woerter} Wörter`);
+    assert.ok((text.match(/^## /gm) ?? []).length >= 2, `${k.datei}: weniger als zwei Abschnitte`);
+    if (!OHNE_FOTO_ERLAUBT.has(k.datei.slice(0, 2)))
+      assert.match(text, /\(bild:/, `${k.datei}: kein Bildschirmfoto`);
+    assert.doesNotMatch(text, /kostenlos|ohne Anmeldung|TODO|wird gerade geschrieben/i, k.datei);
+  });
+}

@@ -15,11 +15,17 @@ IGNORIERT = [
     "docs/videos/sprecher/referenz/probe-1.wav",
     "docs/videos/.venv/x",
     "docs/videos/irgendwo/clip.webm",
+    "docs/videos/reels/musik/lied.mp3",
+    "docs/videos/reels/musik/lied.m4a",
+    "docs/videos/fertig/reels/1-x.mp4",
+    "docs/videos/remotion/public/reels/musik/lied.mp3",
 ]
 NICHT_IGNORIERT = [
     "docs/videos/aufnahme/werkzeug.py",
     "docs/videos/remotion/src/plaene/01-erstes-blatt.json",
     "docs/videos/sprecher/01-erstes-blatt.json",
+    "docs/videos/reels/plaene/1-x.json",
+    "docs/videos/remotion/src/reels/1-x.json",
 ]
 
 

@@ -8,6 +8,7 @@ fertig/
 *.mp3
 *.vtt
 sprecher/referenz/
+reels/musik/
 remotion/public/
 remotion/node_modules/
 remotion/out/

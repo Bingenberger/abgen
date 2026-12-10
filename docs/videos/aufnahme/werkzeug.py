@@ -43,6 +43,10 @@ ZEIGER_JS = r"""
     Object.assign(z.style, {position: "fixed", left: pos[0] + "px", top: pos[1] + "px", width: "28px", height: "28px",
       margin: "-3px 0 0 -5px", pointerEvents: "none", zIndex: 2147483647, filter: "drop-shadow(0 2px 3px rgba(0,0,0,.35))"});
     document.documentElement.appendChild(z);
+    // Der Zeiger gehört nur ins Video, nie aufs gedruckte Blatt
+    const druck = document.createElement("style");
+    druck.textContent = "@media print { #__zeiger { display: none !important; } }";
+    document.documentElement.appendChild(druck);
     addEventListener("mousemove", e => {
       z.style.left = e.clientX + "px"; z.style.top = e.clientY + "px";
       sessionStorage.setItem("__zeiger", JSON.stringify([e.clientX, e.clientY]));

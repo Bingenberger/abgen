@@ -1,0 +1,18 @@
+{
+  "nummer": 13,
+  "titel": "Drucken",
+  "intro": "In diesem Video lernst du den Druckdialog kennen: Lösungsblatt, Varianten, neue Zahlen und die Vorschau.",
+  "szenen": {
+    "dialog": "Klicke oben auf Drucken. Zuerst wählst du, welche Blätter du brauchst.",
+    "loesungsblatt": "Mit Arbeitsblatt und Lösungsblatt kommt zu jedem Blatt die Lösung dazu.",
+    "wuerfeln": "Aufgaben für diesen Druck neu würfeln gibt dem Ausdruck neue Zahlen. Dein Blatt im Editor bleibt, wie es ist.",
+    "varianten": "Bei Varianten trägst du zum Beispiel drei ein. Dann entstehen die Blätter A, B und C mit denselben Aufgaben, aber anderen Zahlen. So schreibt niemand ab.",
+    "druckeinstellungen": "Gedruckt wird über deinen Browser. Stelle dort die Ränder auf Keine, die Skalierung auf hundert Prozent und schalte die Hintergrundgrafiken ein. Als PDF speichern geht auch.",
+    "blatt_a": "Das ist Variante A. Der Buchstabe steht klein oben rechts.",
+    "loesung_a": "Direkt dahinter kommt das Lösungsblatt zu A.",
+    "blatt_b": "Variante B hat andere Zahlen, aber dieselben Aufgaben.",
+    "vorschau": "Mit Vorschau öffnet abgen die Druckansicht in einem neuen Tab. Dort siehst du alle Blätter vorher, hier die Varianten A, B und C."
+  },
+  "outro": "So druckst du genau die Blätter, die du für deine Klasse brauchst.",
+  "weiter": "Als Nächstes: Tafelbild"
+}

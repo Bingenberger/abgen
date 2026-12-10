@@ -1,0 +1,19 @@
+{
+  "nummer": 6,
+  "titel": "Wortlisten",
+  "intro": "In diesem Video holst du Wörter aus dem Grundwortschatz und machst daraus Bilder und Übungen.",
+  "szenen": {
+    "oeffnen": "Öffne im Federmäppchen Üben und dann Fertiges. Dort findest du die Wortlisten.",
+    "liste": "Oben wählst du die Liste: den Grundwortschatz deines Bundeslandes oder eine eigene Liste. Darunter steht, woher die Wörter kommen.",
+    "filtern": "Links filterst du die Wörter. Hier sollen alle Wörter ie enthalten. Rechts siehst du sofort die Treffer.",
+    "ankreuzen": "Kreuze die Wörter an, die du brauchst, hier Brief, Spiegel, Ziege und vier. Unten siehst du deine Auswahl.",
+    "bilder-holen": "Mit Bilder holen sucht abgen zu jedem Wort ein Bild. Vorher siehst du einmal, welche Dienste dein Browser dafür fragt.",
+    "bilder": "Zu jedem Wort gibt es ein Bild. Passt eins nicht, nimmst du ein anderes. Mit Alle aufs Blatt kommen alle Bilder auf dein Arbeitsblatt.",
+    "aufs-blatt": "Die Bilder liegen nun nebeneinander auf dem Blatt. Du kannst sie zusammen verschieben.",
+    "uebung": "Deine Auswahl bleibt erhalten. Unter Übung erstellen wählst du zum Beispiel eine Wortsuche. Schon ist sie auf dem Blatt.",
+    "wuerfeln": "In der Wortsuche verstecken sich deine Wörter. Mit Neu würfeln mischst du die Buchstaben neu."
+  },
+  "outro": "Aus einer Wortliste werden so mit wenigen Klicks Bilder und Übungen.",
+  "weiter": "Als Nächstes: Textsammlung",
+  "hinweis": "Bilder: ARASAAC (CC BY-NC-SA), BildWort"
+}

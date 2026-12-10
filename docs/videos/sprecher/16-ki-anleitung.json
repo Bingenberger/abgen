@@ -1,0 +1,16 @@
+{
+  "nummer": 16,
+  "titel": "Blätter mit einer KI bauen",
+  "intro": "In diesem Video lässt du dir ein Arbeitsblatt von einer KI bauen und öffnest es in abgen.",
+  "szenen": {
+    "hilfe": "Die Anleitung für KI-Assistenten steckt in der Hilfe. Du öffnest sie mit F1 oder im Menü unter Tastenkürzel und Hilfe.",
+    "anleitung": "Klicke dort auf Anleitung herunterladen. Du bekommst eine Textdatei.",
+    "ki": "Gib die Anleitung zusammen mit deinem Auftrag einer KI, zum Beispiel: Leseblatt zum Igel, Klasse 2, mit Silben. Die KI baut daraus eine .ablatt-Datei.",
+    "einlesen": "Die fertige Datei öffnest du in der Übersicht mit Datei einlesen. Hier ist es ein Igel-Heft mit zwei Seiten.",
+    "pruefen": "Sieh dir das Blatt genau an. Es ist ein ganz normales Blatt, du kannst alles ändern.",
+    "fehler": "Manchmal macht die KI Fehler. Dann liest abgen die Datei nicht ein und zeigt eine Liste der Probleme.",
+    "feldpfad": "Vor jedem Problem steht, wo es in der Datei steckt. Kopiere die Liste und gib sie der KI zurück. Sie korrigiert die Datei dann selbst."
+  },
+  "outro": "Schreibe keine Namen von Kindern in deinen Auftrag. Und prüfe jedes Blatt der KI, bevor du es druckst.",
+  "weiter": "Als Nächstes: Was nur die Serverfassung kann"
+}

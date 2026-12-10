@@ -136,3 +136,14 @@ def test_keine_bilder_meldung(ausgabe):
         dialog.get_by_role("button", name="Suchen").click()
         with pytest.raises(RuntimeError, match="ARASAAC.*Igel"):
             a.warten_auf_bilder(".image-search-results button", "Igel", "ARASAAC", timeout=4)
+
+
+def test_zeiger_nicht_im_druck(ausgabe):
+    with werkzeug.Aufnahme("test-zeiger") as a:
+        a.start()
+        a.szene("x")
+        a.bewegen(300, 300)
+        a.seite.emulate_media(media="print")
+        sichtbar = a.seite.evaluate("getComputedStyle(document.getElementById('__zeiger')).display")
+        a.seite.emulate_media(media="screen")
+    assert sichtbar == "none"

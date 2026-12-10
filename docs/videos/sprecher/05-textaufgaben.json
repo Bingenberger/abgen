@@ -1,0 +1,17 @@
+{
+  "nummer": 5,
+  "titel": "Textaufgaben",
+  "intro": "In diesem Video setzt du Textaufgaben aufs Blatt, aus einer Vorlage oder mit deinem eigenen Text.",
+  "szenen": {
+    "einfuegen": "Unter Üben und Rechnen findest du die Textaufgabe. Ziehe sie auf das Blatt.",
+    "aufbau": "abgen wählt eine passende Vorlage und setzt Zahlen ein. Darunter stehen Frage, Rechenkaro, Rechnung und Antwort. Rot ist die Lösung, sie steht nur auf dem Lösungsblatt.",
+    "vorlage": "In Alle Einstellungen wählst du unter Vorlage eine bestimmte Aufgabe aus, zum Beispiel Murmeln geschenkt.",
+    "bearbeiten": "Mit Text bearbeiten siehst du, wie die Vorlage gebaut ist. Die Zahlen sind Platzhalter: a, b und so weiter in geschweiften Klammern.",
+    "eigener_text": "Schreibe nun deinen eigenen Text. Wo eine Zahl hin soll, setzt du a oder b in geschweiften Klammern.",
+    "frage_antwort": "Dazu kommen Frage und Antwortsatz. Gleich in geschweiften Klammern steht für das Ergebnis. Die Rechnung a plus b bleibt.",
+    "zahlen": "Unter Platzhalter legst du fest, wie groß jede Zahl sein darf. Neu würfeln bringt neue Zahlen in deinen Text.",
+    "anzeige": "Unter Auf dem Arbeitsblatt bestimmst du, was die Kinder sehen, zum Beispiel Platz für eine Zeichnung."
+  },
+  "outro": "So wird aus jeder Idee eine Textaufgabe mit immer neuen Zahlen.",
+  "weiter": "Als Nächstes: Wortlisten"
+}

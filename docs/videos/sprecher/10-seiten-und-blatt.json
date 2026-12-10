@@ -1,0 +1,17 @@
+{
+  "nummer": 10,
+  "titel": "Seiten und Blatt",
+  "intro": "In diesem Video richtest du dein Blatt ein: Seiten, Format, Ränder, Kopfzeile und Rahmen.",
+  "szenen": {
+    "seiten": "Im Federmäppchen findest du unter Seiten alle Seiten deines Blatts. Mit der Nadel heftest du den Bereich an den Rand.",
+    "neue_seite": "Mit Neue Seite bekommt dein Blatt eine zweite Seite. Sie liegt unter der ersten.",
+    "format": "Im Reiter Blatt wählst du das Format: A4, A5 oder A3, hoch oder quer. Es gilt für alle Seiten.",
+    "raender": "Darunter stellst du die Ränder ein: schmal, normal oder breit. Die gestrichelte Linie zeigt, wo der Platz endet.",
+    "kopfzeile": "Mit einem Klick bekommt jede Seite eine Kopfzeile für Name und Datum.",
+    "rahmen": "Unter Seitenrahmen bearbeiten baust du die Kopfzeile aus, zum Beispiel mit der Klasse. In die Fußzeile kommt die Seitenzahl. Auf alle Seiten übernimmt den Rahmen für das ganze Blatt.",
+    "stil": "Unter Übungen wählst du den Stil der Rechenfelder: Klassisch, Freundlich oder Bunt.",
+    "ueberblick": "Mit Seite einpassen siehst du die ganze Seite. Auch die neue Seite hat jetzt Kopfzeile und Seitenzahl."
+  },
+  "outro": "So sieht jedes Blatt aus, wie du es brauchst.",
+  "weiter": "Als Nächstes: Lerngruppen"
+}

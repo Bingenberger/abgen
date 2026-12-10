@@ -1,0 +1,18 @@
+{
+  "nummer": 12,
+  "titel": "Lösungen",
+  "intro": "In diesem Video legst du Lösungen an: Lösungsfelder, eine Selbstkontrolle und das Lösungsblatt.",
+  "szenen": {
+    "rot": "Die roten Zahlen sind Lösungen. Du siehst sie beim Gestalten, auf dem Arbeitsblatt bleiben die Felder leer.",
+    "textloesung": "Für eine Antwort in Worten nimmst du eine Textlösung. Du findest sie unter Üben, Lösen und Prüfen. Ziehe sie neben die Frage.",
+    "loesung_eintragen": "Unter Alle Einstellungen trägst du die Lösung ein, zum Beispiel Käfer. Bei Auch richtig stehen weitere Antworten, mit Komma getrennt.",
+    "rahmen": "Unter Rahmen wählst du einen Kasten, einen Unterstrich oder keinen Rahmen.",
+    "selbstkontrolle": "Mit einer Selbstkontrolle prüfen die Kinder ihre Ergebnisse selbst. Ziehe sie unter die Aufgaben.",
+    "verknuepfen": "Kreuze an, welche Felder dazugehören. abgen mischt ihre Lösungen mit ein paar falschen Ergebnissen. Als Motiv passt hier der Igel.",
+    "drucken": "Beim Drucken wählst du Arbeitsblatt und Lösungsblatt.",
+    "arbeitsblatt": "Auf dem Arbeitsblatt sind die Lösungsfelder leer. Die Selbstkontrolle steht unten.",
+    "loesungsblatt": "Auf dem Lösungsblatt stehen alle Lösungen in Rot. In der Selbstkontrolle sind die richtigen Ergebnisse markiert."
+  },
+  "outro": "So hast du zu jedem Blatt gleich die passende Lösung.",
+  "weiter": "Als Nächstes: Drucken"
+}

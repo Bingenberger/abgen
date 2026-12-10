@@ -1,0 +1,19 @@
+{
+  "nummer": 2,
+  "titel": "Texte gestalten",
+  "intro": "In diesem Video gestaltest du Texte: Schrift, Größe, Effekte, Silben und die Rechtschreibprüfung.",
+  "szenen": {
+    "text": "Ziehe unter Schreiben ein Textfeld auf das Blatt und schreibe los. Am Rand ziehst du das Feld breiter.",
+    "textleiste": "Beim Schreiben erscheint die Textleiste. Markiere ein Wort und mache es zum Beispiel fett und rot.",
+    "karte": "Klickst du das Feld an, erscheint daneben die Karte am Feld. Dort öffnest du Alle Einstellungen.",
+    "schrift": "Unter Schrift wählst du eine Schulschrift, zum Beispiel die Grundschrift.",
+    "groesse": "Daneben stellst du die Schriftgröße in Punkt ein. Das gilt für das ganze Feld.",
+    "effekte": "Unter Effekte machst du aus dem Text eine Übung. Lückentext lässt Wörter weg, Rückwärts dreht sie um. Effekte lassen sich stapeln.",
+    "entfernen": "Mit Entfernen ist ein Effekt wieder weg. Dein Text bleibt dabei erhalten.",
+    "silben": "Unter Text findest du die Lesehilfen. Silbenfarben und Silbenbögen zeigen die Sprechsilben. abgen trennt die Wörter von selbst.",
+    "pruefen": "Oben zeigt Prüfen, wie viele unbekannte Wörter im ganzen Blatt stehen. Ein Klick öffnet die Liste.",
+    "vorschlag": "Klicke auf einen Vorschlag, und das Wort ist verbessert. Eigene Wörter nimmst du ins Wörterbuch auf."
+  },
+  "outro": "Jetzt kannst du Texte so gestalten, wie deine Klasse sie braucht.",
+  "weiter": "Als Nächstes: Lineaturen"
+}

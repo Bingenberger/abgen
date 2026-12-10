@@ -1,0 +1,20 @@
+{
+  "nummer": 8,
+  "titel": "Bilder",
+  "intro": "In diesem Video holst du Bilder auf dein Arbeitsblatt: aus der Bildsuche, von deinem Rechner und als Piktogramm.",
+  "szenen": {
+    "oeffnen": "Im Federmäppchen unter Bilder findest du Bild suchen und Hochladen.",
+    "datenschutz": "Bei der ersten Suche siehst du diesen Hinweis. Dein Browser fragt die Bildsammlungen direkt. Gib deshalb nie Namen von Kindern als Suchwort ein.",
+    "arasaac": "Unter ARASAAC suchst du Piktogramme. Gib ein Wort ein, zum Beispiel Igel, und klicke auf Suchen. Der Bildnachweis kommt von selbst ins PDF.",
+    "einfuegen": "Ein Klick auf das Bild, und es ist auf dem Blatt. Ziehe es an seinen Platz.",
+    "bildwort": "BildWort hat viele farbige Symbole. Wechsle oben zum Reiter BildWort und suche zum Beispiel nach Apfel. Die Treffer brauchen manchmal einen Moment. Dann wählst du ein Bild aus.",
+    "hochladen": "Eigene Bilder holst du mit Hochladen. Wähle die Datei aus, zum Beispiel eine gemalte Sonne, und gib ihr einen Namen.",
+    "lizenz": "Gib an, wem das Bild gehört und unter welcher Lizenz es steht. Mit Einfügen kommt es aufs Blatt.",
+    "piktogramm": "Unter Gestalten gibt es außerdem Piktogramme für Arbeitsanweisungen. In den Einstellungen wählst du das Symbol, zum Beispiel Lesen.",
+    "farbe": "Mit Hintergrund und Symbolfarbe wird daraus eine farbige Kachel.",
+    "ergebnis": "Jetzt hat dein Blatt einen Igel, einen Apfel, eine Sonne und ein Piktogramm. Deine Bilder bleiben in diesem Browser gespeichert."
+  },
+  "outro": "So findest du für jedes Blatt passende Bilder.",
+  "weiter": "Als Nächstes: Gestalten",
+  "hinweis": "Bilder: ARASAAC (CC BY-NC-SA), BildWort"
+}

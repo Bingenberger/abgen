@@ -1,0 +1,16 @@
+{
+  "nummer": 11,
+  "titel": "Lerngruppen",
+  "intro": "In diesem Video machst du aus einem Blatt mehrere: eins für jede Lerngruppe, von einem Stern bis drei Sterne.",
+  "szenen": {
+    "ansicht": "Auf diesem Blatt liegen zwei Rechenpäckchen übereinander: ein leichtes und ein schweres. Unten rechts wählst du, für wen du das Blatt ansiehst.",
+    "erscheint_fuer": "Wähle ein Feld und öffne Alle Einstellungen. Unter Lage steht Erscheint für. Das leichte Päckchen erscheint nur auf dem Blatt für ★.",
+    "mauer": "Die Zahlenmauer soll nur die Gruppe ★★★ bekommen. Klicke dafür bei Erscheint für auf ★★★.",
+    "pruefen": "Schau nach: Auf dem Blatt für ★ fehlt die Zahlenmauer jetzt. Auf dem Blatt für ★★★ ist sie dabei.",
+    "drucken": "Beim Drucken steht unter Lerngruppe schon: alle Lerngruppen, je ein eigenes Blatt. Auf Wunsch kommen die Sterne mit aufs Blatt.",
+    "blatt_leicht": "Das erste Blatt ist für ★, mit dem leichten Päckchen.",
+    "blatt_schwer": "Das zweite Blatt ist für ★★★, mit dem schweren Päckchen und der Zahlenmauer. Alles, was für alle gilt, steht auf beiden Blättern."
+  },
+  "outro": "So bekommt jedes Kind ein Blatt, das zu ihm passt, und du pflegst nur eines.",
+  "weiter": "Als Nächstes: Lösungen"
+}

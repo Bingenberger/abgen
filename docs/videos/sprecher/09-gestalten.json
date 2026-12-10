@@ -1,0 +1,19 @@
+{
+  "nummer": 9,
+  "titel": "Gestalten",
+  "intro": "In diesem Video gestaltest du dein Blatt mit Formen, Tabellen und Sprechblasen und ordnest alles sauber an.",
+  "szenen": {
+    "formen": "Unter Gestalten findest du Form, Tabelle und mehr. Bei Form wählst du aus vielen Formen, zum Beispiel einen Stern. Ziehe ihn an seinen Platz.",
+    "karte": "Neben dem gewählten Feld erscheint die Karte. Sie zeigt das Wichtigste. Alles andere findest du unter Alle Einstellungen.",
+    "fuellung": "Hier stellst du Linie und Füllung ein. Der Stern wird einfarbig gelb.",
+    "lage": "Im Reiter Lage stehen Position, Größe und Drehung in Millimetern. Mit fünfzehn Grad steht der Stern schräg.",
+    "tabelle": "Die Tabelle ziehst du einfach aufs Blatt. Mit einem Doppelklick schreibst du in eine Zelle.",
+    "sprechblase": "Die Sprechblase findest du unter Schreiben. Auch hier schreibst du nach einem Doppelklick.",
+    "ebenen": "Liegen Felder übereinander, entscheidest du auf der Karte mit Nach vorne und Nach hinten, was oben liegt. Jeder Klick schiebt das Feld um eine Ebene.",
+    "ebenenliste": "Unter Seiten und Ebenen siehst du alle Felder der Seite in ihrer Reihenfolge.",
+    "raster": "Unten links schaltest du das Raster ein. Felder rasten beim Verschieben daran ein.",
+    "einrasten": "Ganz links schaltest du das Einrasten aus und ein. Hältst du beim Ziehen die Alt-Taste, ist es kurz aus."
+  },
+  "outro": "Mit diesen Werkzeugen bekommt jedes Blatt seine Ordnung.",
+  "weiter": "Als Nächstes: Seiten und Blatt"
+}

@@ -1,0 +1,18 @@
+{
+  "nummer": 3,
+  "titel": "Lineaturen",
+  "intro": "In diesem Video lernst du die Lineaturen für Klasse 1 bis 4 kennen, schreibst auf der Lineatur vor und nutzt das Karofeld.",
+  "szenen": {
+    "lineatur": "Unter Schreiben ziehst du eine Lineatur auf das Blatt. Sie füllt die Breite der Seite.",
+    "klasse1": "In Alle Einstellungen wählst du die Klassenstufe. Klasse 1 hat große Zeilen mit drei Bändern.",
+    "klassen": "Klasse 2 wird kleiner, Klasse 3 hat Kästchen für die Mittellänge, und Klasse 4 zeigt nur noch Grundlinien. Wir bleiben bei Klasse 1.",
+    "hauptzeile": "Mit Hauptzeile hervorheben färbst du das Mittelband ein. So finden die Kinder die Zeile leichter.",
+    "schreiblernhaus": "Ein Schreiblernhaus am Rand erklärt die Bänder. Dazu kommt eine Schwungübung, zum Beispiel die Girlande.",
+    "vorschreiben": "Ziehst du ein Textfeld auf die Lineatur, rutscht es von selbst auf die Schreiblinie. So schreibst du ein Wort vor.",
+    "karofeld": "Für Zahlen gibt es das Karofeld. Wähle Karos und schiebe das Feld an seinen Platz.",
+    "karo_ausmalen": "Unter Ausmalen färbt ein Klick ein Kästchen ein. Ein zweiter Klick streicht es durch.",
+    "karo_einstellungen": "In den Einstellungen legst du Größe, Spalten und Zeilen fest. Statt Karos gibt es auch Punkte, Kreise und mehr."
+  },
+  "outro": "Jetzt hast du für jede Klasse die passenden Linien zur Hand.",
+  "weiter": "Als Nächstes: Rechenübungen"
+}

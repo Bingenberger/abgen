@@ -1,0 +1,17 @@
+{
+  "nummer": 7,
+  "titel": "Textsammlung",
+  "intro": "abgen bringt eine Sammlung mit Lese- und Übungstexten für Klasse 1 bis 4 mit. In diesem Video setzt du einen Text aufs Blatt.",
+  "szenen": {
+    "oeffnen": "Öffne im Federmäppchen Üben und dann Fertiges. Hier findest du die Texte.",
+    "filtern": "Oben filterst du nach Thema, Klasse, Länge, Textsorte und Schwerpunkt. Wir nehmen Klasse 2 und das Thema Tiere.",
+    "treffer": "Links stehen die passenden Texte. Klicke einen an, zum Beispiel Der Igel.",
+    "fassung": "Rechts siehst du den Text. Die meisten Texte gibt es kurz, mittel und lang. So passt du ihn an deine Klasse an.",
+    "lesetext": "Als Lesetext setzt den Text aufs Blatt, mit Überschrift. Du kannst ihn danach wie jedes Textfeld bearbeiten.",
+    "rueckgaengig": "Doch lieber etwas anderes? Mit Rückgängig oben ist der Text wieder weg.",
+    "abschreibtext": "Deine Filter bleiben erhalten. Wähle zum Beispiel das Gedicht Die Schnecke und klicke auf Als Abschreibtext.",
+    "linien": "Jetzt steht der Text oben, darunter kommen Schreiblinien in der Lineatur der Klasse. Hier schreiben die Kinder den Text ab."
+  },
+  "outro": "So hast du in wenigen Klicks einen passenden Lese- oder Abschreibtext auf dem Blatt.",
+  "weiter": "Als Nächstes: Bilder"
+}

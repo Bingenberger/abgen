@@ -1,0 +1,17 @@
+{
+  "nummer": 4,
+  "titel": "Rechenübungen",
+  "intro": "In diesem Video legst du Rechenübungen an, stellst die Vorgaben ein und würfelst neue Aufgaben.",
+  "szenen": {
+    "ueben": "Unter Üben findest du alle Übungen, nach Themen sortiert. Unter Rechnen zeigt jede Kachel eine Vorschau.",
+    "einfuegen": "Ziehe das Rechenpäckchen auf das Blatt. Die Aufgaben erzeugt abgen selbst.",
+    "karte": "Neben dem Feld steht die Karte am Feld. Neu würfeln gibt dir sofort andere Zahlen.",
+    "zahlenraum": "In Alle Einstellungen legst du den Zahlenraum fest, zum Beispiel bis hundert.",
+    "rechenarten": "Unter Rechenarten kommt Minus dazu. Bei gemischt fehlt mal das Ergebnis, mal eine Zahl.",
+    "uebergang": "Hier wählst du, ob die Aufgaben über den Zehner gehen sollen.",
+    "anzahl": "Unten stellst du die Anzahl der Aufgaben ein. Ziehe das Feld dann unten größer, damit alle Platz haben.",
+    "wuerfeln": "Der Würfel oben würfelt alle Übungen im Blatt neu. Deine Vorgaben bleiben dabei erhalten."
+  },
+  "outro": "So bekommt jede Klasse genau die Aufgaben, die sie üben soll.",
+  "weiter": "Als Nächstes: Textaufgaben"
+}

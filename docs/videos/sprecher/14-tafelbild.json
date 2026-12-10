@@ -1,0 +1,19 @@
+{
+  "nummer": 14,
+  "titel": "Tafelbild",
+  "intro": "In diesem Video zeigst du ein Blatt als Tafelbild, zum Beispiel am Whiteboard oder mit dem Beamer.",
+  "szenen": {
+    "blatt": "Mit dem Tafelbild zeigst du ein Blatt groß an der Tafel. Die Lösungen bleiben dabei zuerst verborgen.",
+    "vorbereiten": "Jedes Feld kannst du für die Tafel vorbereiten. Unter Alle Einstellungen, Lage, machst du es zum Beispiel beweglich.",
+    "oeffnen": "Im Menü klickst du auf Tafelbild öffnen. Das Tafelbild erscheint in einem neuen Tab.",
+    "tafel": "Oben liegen die Knöpfe, darunter das Blatt, so groß wie möglich.",
+    "bewegen": "Bewegliche Felder ziehst du an der Tafel mit der Maus oder dem Finger, hier die Vier auf die Linie.",
+    "antippen": "Ein Feld mit Sichtbarkeit per Antippen verschwindet mit einem Tipp.",
+    "aufdecken": "Lösungen aufdecken zeigt alle Lösungen in Rot. Ein zweiter Klick verbirgt sie wieder.",
+    "variante": "Neue Variante würfelt neue Zahlen. So rechnet die Klasse gleich weiter.",
+    "gross": "Unter Aufgabe groß zeigen wählst du ein einzelnes Feld. Es füllt dann die ganze Tafel. Ganzes Blatt holt das Blatt zurück.",
+    "zuruecksetzen": "Zurücksetzen stellt den Anfang wieder her. Mit Vollbild füllt das Tafelbild den ganzen Bildschirm."
+  },
+  "outro": "Das Tafelbild verändert dein Blatt nicht. Alles, was du an der Tafel tust, bleibt nur dort.",
+  "weiter": "Als Nächstes: Ordnen und sichern"
+}

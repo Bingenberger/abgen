@@ -1,0 +1,22 @@
+{
+  "nummer": 15,
+  "titel": "Ordnen und sichern",
+  "intro": "In diesem Video ordnest du deine Blätter in Ordnern, speicherst Vorlagen und sicherst alles in einer Datei.",
+  "szenen": {
+    "uebersicht": "Mit der Zeit sammeln sich viele Blätter. Ordner und Sicherungen halten Ordnung.",
+    "ordner": "Neuer Ordner legt einen Ordner an. Gib ihm einen Namen, hier Deutsch und Mathe.",
+    "ziehen": "Ein Blatt ziehst du einfach auf einen Ordner.",
+    "verschieben": "Oder du klickst unter dem Blatt auf Verschieben, wählst den Ordner und klickst auf Hierhin.",
+    "ordner-oeffnen": "Ein Klick öffnet den Ordner. Neue Blätter landen im offenen Ordner.",
+    "vorlage": "Ein gelungenes Blatt speicherst du über das Menü als Vorlage. Gib ihr einen Namen und eine Kategorie und klicke auf Vorlage speichern.",
+    "aus-vorlage": "In der Übersicht findest du sie unter Aus Vorlage, neben den mitgelieferten Vorlagen. Ein Klick macht daraus ein neues Blatt.",
+    "herunterladen": "Im Menü lädst du ein Blatt als .ablatt-Datei herunter. Die kannst du weitergeben, zum Beispiel an eine Kollegin.",
+    "einlesen": "Mit Datei einlesen öffnest du eine .ablatt wieder, auch an einem anderen Rechner.",
+    "sichern": "Deine Blätter liegen nur in diesem Browser. Alle Blätter sichern lädt alles in einer Datei herunter, mit Ordnern und Vorlagen.",
+    "anderer-browser": "In einem anderen Browser oder auf einem neuen Rechner ist abgen zuerst leer.",
+    "sicherung-einlesen": "Dort klickst du auf Sicherung einlesen und wählst die Datei.",
+    "wieder-da": "Alle Blätter, Ordner und Vorlagen sind wieder da."
+  },
+  "outro": "Sichere deine Blätter regelmäßig, zum Beispiel am Ende jeder Woche.",
+  "weiter": "Als Nächstes: Blätter mit einer KI bauen"
+}

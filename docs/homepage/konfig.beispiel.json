@@ -1,0 +1,13 @@
+{
+  "impressum": {
+    "name": "[NAME]",
+    "anschrift": ["[STRASSE HAUSNUMMER]", "[PLZ ORT]"],
+    "email": "[E-MAIL]"
+  },
+  "datenschutz": {
+    "speicherdauerLogs": "[SPEICHERDAUER, z. B. 14 Tage]"
+  },
+  "hochladen": {
+    "ziel": "[BENUTZER@SERVER:ZIELORDNER]"
+  }
+}

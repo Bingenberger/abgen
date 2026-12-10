@@ -1,0 +1,448 @@
+/* Homepage abgen – Farben, Rundungen und Schriften aus apps/web/src/workspace.css */
+@font-face {
+  font-family: 'Nunito';
+  src: url('../schriften/nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../schriften/nunito-kursiv.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playwrite DE Grund';
+  src: url('../schriften/playwrite-de-grund.woff2') format('woff2');
+  font-weight: 100 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #fdf8f0;
+  --surface: #fff;
+  --surface-muted: #fbf1e4;
+  --border: #eadfcf;
+  --border-strong: #dccbb3;
+  --text: #3a3340;
+  --text-muted: #6f6572;
+  --accent: #ef6f6c;
+  --accent-strong: #e2524f;
+  --accent-soft: #ffe9e4;
+  --accent-text: #b8403d;
+  --on-color: #2a2430;
+  --margin-line: #d9c9b2;
+  --grid-line: #efe5d6;
+  --theme-schreiben: #ef6f6c;
+  --theme-schreiben-soft: #ffe9e4;
+  --theme-ueben: #47b39d;
+  --theme-ueben-soft: #e2f4ef;
+  --theme-gestalten: #f2a541;
+  --theme-gestalten-soft: #fdf0dc;
+  --theme-bilder: #6c8ef2;
+  --theme-bilder-soft: #e6ecfd;
+  --theme-seiten: #b07cd8;
+  --theme-seiten-soft: #f3e9fa;
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 8px 26px rgba(120, 80, 40, 0.14);
+  --shadow-small: 0 2px 8px rgba(120, 80, 40, 0.1);
+  --breite: 68rem;
+  --text-breite: 42rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  color: var(--accent-strong);
+}
+
+:focus-visible {
+  outline: 3px solid var(--theme-bilder);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--on-color);
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.8rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  margin: 2.5rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.4rem;
+}
+
+.leise {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.sprung {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  z-index: 10;
+}
+
+.sprung:focus {
+  left: 0.5rem;
+}
+
+/* Kopf */
+.kopf {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--on-color);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem;
+  box-shadow: var(--shadow-small);
+}
+
+.kopf nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .kopf nav {
+    width: 100%;
+  }
+
+  .kopf nav a {
+    flex: 1;
+    text-align: center;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.88rem;
+  }
+}
+
+.kopf nav a:hover {
+  background: var(--surface-muted);
+}
+
+.kopf nav a[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+main {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* Bühne der Startseite: die Überschrift steht auf einer Schreiblineatur wie im Heft. */
+.buehne {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.5rem 0 1rem;
+  align-items: center;
+}
+
+.blatt {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 1.6rem 1.4rem 1.4rem 2.6rem;
+  position: relative;
+  transform: rotate(-1.2deg);
+  /* Rand links wie auf dem Schreibblatt */
+  background-image: linear-gradient(
+    90deg,
+    transparent 1.6rem,
+    var(--accent-soft) 1.6rem,
+    var(--accent-soft) calc(1.6rem + 2px),
+    transparent calc(1.6rem + 2px)
+  );
+}
+
+.blatt h1 {
+  --z: clamp(4rem, 3rem + 5vw, 6.2rem);
+  margin: 0;
+  font-family: 'Playwrite DE Grund', 'Nunito', cursive;
+  font-weight: 300;
+  font-size: calc(var(--z) / 1.9);
+  line-height: var(--z);
+  color: var(--on-color);
+}
+
+/* Vierlinien-Lineatur: Ober-, Mittel-, Grund- und Unterlinie, Mittelband leicht getönt.
+   Lagen aus den Maßen von Playwrite DE Grund (je 100 px: x-Höhe 52, Oberlänge 94, Unterlänge 44,
+   Schriftkasten 133/42) bei Zeilenhöhe = 1,9 × Schriftgröße. */
+.blatt .zeile {
+  display: block;
+  height: var(--z);
+  background:
+    linear-gradient(var(--margin-line), var(--margin-line)) 0 24.5% / 100% 1px no-repeat,
+    linear-gradient(var(--margin-line), var(--margin-line)) 0 46.6% / 100% 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 74% / 100% 2px no-repeat,
+    linear-gradient(var(--margin-line), var(--margin-line)) 0 97.2% / 100% 1px no-repeat,
+    linear-gradient(var(--theme-schreiben-soft), var(--theme-schreiben-soft)) 0 64.1% / 100% 27.3%
+      no-repeat;
+  white-space: nowrap;
+}
+
+.blatt .zeile + .zeile {
+  margin-top: calc(var(--z) * 0.15);
+}
+
+.lead {
+  font-size: 1.2rem;
+  max-width: var(--text-breite);
+  margin: 0 0 1.5rem;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.knopf {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-tile);
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--on-color);
+  font-weight: 800;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.knopf small {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.knopf:hover {
+  border-color: var(--accent);
+  color: var(--on-color);
+}
+
+.knopf.haupt {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-color);
+}
+
+.knopf.haupt:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+@media (min-width: 52rem) {
+  .buehne {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3rem;
+    padding: 3rem 0 2rem;
+  }
+}
+
+/* Bereiche – je Bereich die Farbe aus dem Federmäppchen von abgen */
+.bereiche {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.bereich {
+  --farbe: var(--accent);
+  --weich: var(--accent-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  padding: 1rem 1.1rem 1.1rem;
+  border-top: 6px solid var(--farbe);
+}
+
+.bereich h3 {
+  margin: 0 0 0.3rem;
+  display: inline-block;
+  background: var(--weich);
+  padding: 0.05rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+}
+
+.bereich p {
+  margin: 0.4rem 0 0;
+}
+
+.thema-schreiben {
+  --farbe: var(--theme-schreiben);
+  --weich: var(--theme-schreiben-soft);
+}
+
+.thema-ueben {
+  --farbe: var(--theme-ueben);
+  --weich: var(--theme-ueben-soft);
+}
+
+.thema-bilder {
+  --farbe: var(--theme-bilder);
+  --weich: var(--theme-bilder-soft);
+}
+
+.thema-gestalten {
+  --farbe: var(--theme-gestalten);
+  --weich: var(--theme-gestalten-soft);
+}
+
+.thema-seiten {
+  --farbe: var(--theme-seiten);
+  --weich: var(--theme-seiten-soft);
+}
+
+.danach-titel {
+  margin-top: 2rem;
+}
+
+.danach {
+  padding-left: 1.2rem;
+  max-width: var(--text-breite);
+}
+
+.danach li {
+  margin: 0.3rem 0;
+}
+
+.danach li::marker {
+  color: var(--accent);
+}
+
+/* Fassungen */
+.fassungen {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.fassungen h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.fassung {
+  background: var(--surface-muted);
+  border-radius: var(--radius-card);
+  padding: 0.4rem 1.2rem 0.8rem;
+}
+
+/* Fließtext-Seiten */
+.text {
+  padding-top: 1.5rem;
+  max-width: var(--text-breite);
+}
+
+.einleitung {
+  font-size: 1.15rem;
+}
+
+/* Fuß */
+.fuss {
+  border-top: 1px solid var(--border);
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.fuss p {
+  margin: 0.3rem 0;
+}
+
+.fuss a {
+  margin-right: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

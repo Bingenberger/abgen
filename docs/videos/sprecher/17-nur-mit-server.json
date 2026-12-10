@@ -1,0 +1,17 @@
+{
+  "nummer": 17,
+  "titel": "Was nur die Serverfassung kann",
+  "intro": "Betreibt deine Schule abgen auf einem eigenen Server, kannst du noch mehr. Dieses Video zeigt, was dazukommt.",
+  "szenen": {
+    "anmelden": "Du meldest dich mit deiner E-Mail-Adresse und deinem Passwort an.",
+    "konto": "Deine Blätter liegen dann auf dem Server der Schule. Du erreichst sie von jedem Gerät aus, und niemand muss sie von Hand sichern.",
+    "teilen": "Unter Teilen legst du einen privaten Link an. Wer ihn kennt, kann das Blatt ansehen und als PDF laden, aber nicht ändern.",
+    "gemeinsam": "Mit Gemeinsam bearbeiten arbeitest du zusammen mit Kolleginnen und Kollegen am selben Blatt. Du siehst, wer gerade dabei ist, und jede Änderung erscheint sofort bei allen.",
+    "fassungen": "Unter Fassungen findest du frühere Stände deines Blatts und holst sie bei Bedarf zurück.",
+    "smartphone": "Vom Smartphone schickst du ein Foto direkt aufs Blatt. Scanne dazu einfach den Code mit dem Handy.",
+    "pdf": "Gedruckt wird hier als fertiges PDF, ganz ohne Einstellungen im Browser.",
+    "schulbibliothek": "Gelungene Blätter gibst du für die Schule frei. In der Schulbibliothek finden alle sie und machen sich eine eigene Kopie."
+  },
+  "outro": "Ob deine Schule die Serverfassung nutzt, weiß die Person, die abgen bei euch betreut.",
+  "weiter": "Damit kennst du alle Funktionen von abgen."
+}

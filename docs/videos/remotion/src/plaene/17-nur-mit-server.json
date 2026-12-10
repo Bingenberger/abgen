@@ -1,0 +1,288 @@
+{
+  "name": "17-nur-mit-server",
+  "nummer": 17,
+  "titel": "Was nur die Serverfassung kann",
+  "weiter": "Damit kennst du alle Funktionen von abgen.",
+  "hinweis": null,
+  "video": "17-nur-mit-server/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": null,
+    "geschaetzt": true,
+    "dauer": 265,
+    "untertitel": [
+      {
+        "text": "Betreibt deine Schule abgen auf einem eigenen Server, kannst du noch mehr.",
+        "von": 12,
+        "bis": 171
+      },
+      {
+        "text": "Dieses Video zeigt, was dazukommt.",
+        "von": 171,
+        "bis": 244
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "anmelden",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 185,
+      "untertitel": [
+        {
+          "text": "Du meldest dich mit deiner E-Mail-Adresse und deinem Passwort an.",
+          "von": 12,
+          "bis": 148
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 297,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "konto",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 347,
+      "untertitel": [
+        {
+          "text": "Deine Blätter liegen dann auf dem Server der Schule.",
+          "von": 12,
+          "bis": 139
+        },
+        {
+          "text": "Du erreichst sie von jedem Gerät aus, und niemand muss sie von Hand sichern.",
+          "von": 139,
+          "bis": 326
+        }
+      ],
+      "bild": {
+        "von": 315,
+        "laenge": 163,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 0,
+        "y": 0,
+        "b": 1920,
+        "h": 120,
+        "ab": 0,
+        "bis": 105
+      },
+      "blatt": null
+    },
+    {
+      "id": "teilen",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 333,
+      "untertitel": [
+        {
+          "text": "Unter Teilen legst du einen privaten Link an.",
+          "von": 12,
+          "bis": 125
+        },
+        {
+          "text": "Wer ihn kennt, kann das Blatt ansehen und als PDF laden, aber nicht ändern.",
+          "von": 125,
+          "bis": 312
+        }
+      ],
+      "bild": {
+        "von": 478,
+        "laenge": 412,
+        "schnitt": null,
+        "tempo": 1.238
+      },
+      "zoom": {
+        "x": 357,
+        "y": 54,
+        "b": 1205,
+        "h": 971,
+        "ab": 172,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "gemeinsam",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 388,
+      "untertitel": [
+        {
+          "text": "Mit Gemeinsam bearbeiten arbeitest du zusammen mit Kolleginnen und Kollegen am selben Blatt.",
+          "von": 12,
+          "bis": 204
+        },
+        {
+          "text": "Du siehst, wer gerade dabei ist, und jede Änderung erscheint sofort bei allen.",
+          "von": 204,
+          "bis": 367
+        }
+      ],
+      "bild": {
+        "von": 890,
+        "laenge": 516,
+        "schnitt": null,
+        "tempo": 1.33
+      },
+      "zoom": {
+        "x": 1130,
+        "y": 53,
+        "b": 427,
+        "h": 295,
+        "ab": 202,
+        "bis": 259
+      },
+      "blatt": null
+    },
+    {
+      "id": "fassungen",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 224,
+      "untertitel": [
+        {
+          "text": "Unter Fassungen findest du frühere Stände deines Blatts und holst sie bei Bedarf zurück.",
+          "von": 12,
+          "bis": 203
+        }
+      ],
+      "bild": {
+        "von": 1406,
+        "laenge": 266,
+        "schnitt": null,
+        "tempo": 1.186
+      },
+      "zoom": {
+        "x": 357,
+        "y": 350,
+        "b": 1205,
+        "h": 381,
+        "ab": 120,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "smartphone",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 265,
+      "untertitel": [
+        {
+          "text": "Vom Smartphone schickst du ein Foto direkt aufs Blatt.",
+          "von": 12,
+          "bis": 141
+        },
+        {
+          "text": "Scanne dazu einfach den Code mit dem Handy.",
+          "von": 141,
+          "bis": 244
+        }
+      ],
+      "bild": {
+        "von": 1671,
+        "laenge": 285,
+        "schnitt": null,
+        "tempo": 1.077
+      },
+      "zoom": {
+        "x": 571,
+        "y": 54,
+        "b": 779,
+        "h": 971,
+        "ab": 136,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "pdf",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 183,
+      "untertitel": [
+        {
+          "text": "Gedruckt wird hier als fertiges PDF, ganz ohne Einstellungen im Browser.",
+          "von": 12,
+          "bis": 162
+        }
+      ],
+      "bild": {
+        "von": 1956,
+        "laenge": 259,
+        "schnitt": {
+          "ab": 140,
+          "laenge": 41
+        },
+        "tempo": 1.417
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "17-nur-mit-server/pdf.png",
+        "ab": 99
+      }
+    },
+    {
+      "id": "schulbibliothek",
+      "ton": null,
+      "geschaetzt": true,
+      "dauer": 306,
+      "untertitel": [
+        {
+          "text": "Gelungene Blätter gibst du für die Schule frei.",
+          "von": 12,
+          "bis": 119
+        },
+        {
+          "text": "In der Schulbibliothek finden alle sie und machen sich eine eigene Kopie.",
+          "von": 119,
+          "bis": 285
+        }
+      ],
+      "bild": {
+        "von": 2257,
+        "laenge": 356,
+        "schnitt": null,
+        "tempo": 1.164
+      },
+      "zoom": {
+        "x": 107,
+        "y": 312,
+        "b": 1707,
+        "h": 597,
+        "ab": 195,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": null,
+    "geschaetzt": true,
+    "dauer": 224,
+    "untertitel": [
+      {
+        "text": "Ob deine Schule die Serverfassung nutzt, weiß die Person, die abgen bei euch betreut.",
+        "von": 12,
+        "bis": 203
+      }
+    ]
+  },
+  "dauer": 2720
+}

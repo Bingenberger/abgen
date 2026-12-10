@@ -70,8 +70,10 @@ class Aufnahme:
     """``with Aufnahme("01-…", stand="igel") as a:`` – frischer Browser mit abgen.html im Stand
     ``stand`` (siehe demo.py), danach in der Übersicht."""
 
-    def __init__(self, name: str, stand: str = "leer", geraet: str = "desktop"):
+    def __init__(self, name: str, stand: str = "leer", geraet: str = "desktop", url: str | None = None):
+        """url: statt der HTML-Fassung diese Adresse öffnen (Serverfassung, Video 17); dann ohne Stand."""
         self.name = name
+        self.url = url
         self.stand = stand
         self.geraet = geraet
         g = GERAETE[geraet]
@@ -89,7 +91,7 @@ class Aufnahme:
     # ------------------------------------------------------------------ Ablauf
 
     def __enter__(self) -> "Aufnahme":
-        html = demo.html_datei()
+        html = None if self.url else demo.html_datei()
         shutil.rmtree(self.ziel, ignore_errors=True)
         self.bilder.mkdir(parents=True)
         self._pw = sync_playwright().start()
@@ -100,10 +102,21 @@ class Aufnahme:
         self._ctx.add_init_script(ZEIGER_JS)
         self._ctx.add_init_script(DRUCK_JS)
         self.seite: Page = self._ctx.new_page()
+        if self.url:
+            self.seite.goto(self.url)
+            return self
         self.seite.goto(f"file://{html}")
         self.seite.get_by_role("heading", name="Meine Arbeitsblätter").wait_for()
         demo.stand_herstellen(self.seite, self.stand)
         return self
+
+    def zweiter_browser(self) -> Page:
+        """Weiteres, nicht aufgenommenes Browserfenster (z. B. eine Kollegin beim gemeinsamen Bearbeiten)."""
+        # dieselbe Sitzung wie die Aufnahme (angemeldet bleiben)
+        ctx = self._browser.new_context(viewport={"width": self.breite, "height": self.hoehe},
+                                        locale="de-DE", timezone_id="Europe/Berlin",
+                                        storage_state=self._ctx.storage_state())
+        return ctx.new_page()
 
     def __exit__(self, *exc) -> None:
         self.stopp()

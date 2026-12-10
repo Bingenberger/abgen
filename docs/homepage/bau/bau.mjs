@@ -124,6 +124,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.warn(
       `Hinweis: Platzhalter offen (${offen.join(', ')}) – vor dem Hochladen konfig.json ausfüllen.`,
     );
-  console.log(fehler.length ? 'Prüfung: Fehler gefunden.' : `Fertig: ${ziel}`);
+  console.info(fehler.length ? 'Prüfung: Fehler gefunden.' : `Fertig: ${ziel}`);
   process.exit(fehler.length ? 1 : 0);
 }

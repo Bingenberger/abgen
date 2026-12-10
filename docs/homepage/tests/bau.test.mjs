@@ -51,3 +51,11 @@ test('beispielkonfig hat offene platzhalter', () => {
   assert.ok(offenePlatzhalter(k).includes('[NAME]'));
   assert.deepEqual(offenePlatzhalter(KONFIG), []);
 });
+
+test('htaccess in der wurzel: strenge csp und mime-typen', () => {
+  const h = fs.readFileSync(path.join(ziel, '.htaccess'), 'utf8');
+  assert.match(h, /Content-Security-Policy "default-src 'self'/);
+  assert.ok(!h.includes('unsafe-inline'));
+  assert.match(h, /AddType text\/vtt \.vtt/);
+  assert.match(h, /Options -Indexes/);
+});

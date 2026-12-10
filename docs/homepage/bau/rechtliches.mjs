@@ -48,7 +48,7 @@ Hosting-Anbieter verarbeitet dabei Daten der Besucherinnen und Besucher.</p>
 <ul><li>IP-Adresse des aufrufenden Geräts</li><li>Datum und Uhrzeit</li><li>aufgerufene Datei und Statuscode</li>
 <li>übertragene Datenmenge</li><li>die zuvor besuchte Seite, falls der Browser sie mitschickt</li><li>Browser und Betriebssystem (User-Agent)</li></ul>
 <p>Das ist nötig, um die Seite sicher zu betreiben und Fehler oder Angriffe zu erkennen (Art. 6 Abs. 1
-lit. f DSGVO). Die Protokolle werden nach ${dauer} gelöscht und nicht mit anderen Daten zusammengeführt.</p>
+lit. f DSGVO). Die Protokolle werden ${dauer} aufbewahrt, danach gelöscht, und nicht mit anderen Daten zusammengeführt.</p>
 <h2>Keine Cookies, keine Statistik, keine fremden Inhalte</h2>
 <p>Diese Seite setzt keine Cookies und speichert nichts in deinem Browser. Es gibt keine Statistik und
 kein Tracking. Schriften, Videos, Bilder und das Handbuch liegen alle auf diesem Server. Es werden keine

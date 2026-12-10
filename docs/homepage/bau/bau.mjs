@@ -24,6 +24,25 @@ import {
 export const HOMEPAGE = fileURLToPath(new URL('..', import.meta.url));
 export const REPO = path.resolve(HOMEPAGE, '../..');
 
+/** konfig.json (oder ABGEN_HOMEPAGE_KONFIG); fehlt sie, die Beispielkonfiguration mit Platzhaltern. */
+export function konfigDatei() {
+  const eigene = process.env.ABGEN_HOMEPAGE_KONFIG ?? path.join(HOMEPAGE, 'konfig.json');
+  return fs.existsSync(eigene) ? eigene : path.join(HOMEPAGE, 'konfig.beispiel.json');
+}
+
+export const HTACCESS = `# abgen-Homepage: nur eigene Inhalte, keine Cookies, keine fremden Einbindungen.
+Options -Indexes
+AddType text/vtt .vtt
+AddType application/octet-stream .ablatt
+AddDefaultCharset utf-8
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+</IfModule>
+`;
+
 const SCHRIFTEN = [
   [
     'apps/web/node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2',
@@ -53,13 +72,11 @@ export async function bau({
   ohneMedien = false,
   materialOrdner = path.join(HOMEPAGE, 'materialien'),
 } = {}) {
-  konfig ??= ladeKonfig(
-    fs.existsSync(path.join(HOMEPAGE, 'konfig.json'))
-      ? path.join(HOMEPAGE, 'konfig.json')
-      : path.join(HOMEPAGE, 'konfig.beispiel.json'),
-  );
+  konfig ??= ladeKonfig(konfigDatei());
   fs.rmSync(ziel, { recursive: true, force: true });
   fs.mkdirSync(ziel, { recursive: true });
+
+  fs.writeFileSync(path.join(ziel, '.htaccess'), HTACCESS);
 
   // Gestaltung, Schriften, Logo
   kopiere(path.join(HOMEPAGE, 'stil/seite.css'), path.join(ziel, 'stil/seite.css'));
@@ -196,10 +213,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const fehler = pruefen(ziel, { platzhalterErlaubt: true });
   for (const f of fehler) console.error(f);
-  const konfigDatei = fs.existsSync(path.join(HOMEPAGE, 'konfig.json'))
-    ? 'konfig.json'
-    : 'konfig.beispiel.json';
-  const offen = offenePlatzhalter(ladeKonfig(path.join(HOMEPAGE, konfigDatei)));
+  const offen = offenePlatzhalter(ladeKonfig(konfigDatei()));
   if (offen.length)
     console.warn(
       `Hinweis: Platzhalter offen (${offen.join(', ')}) – vor dem Hochladen konfig.json ausfüllen.`,

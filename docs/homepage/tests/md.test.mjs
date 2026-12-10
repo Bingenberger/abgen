@@ -46,3 +46,10 @@ test('escape', () =>
   assert.equal(escape(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;'));
 test('id-präfix für sammelseiten', () =>
   assert.equal(md('## A', { idPraefix: 'k--' }).html, '<h2 id="k--a">A</h2>'));
+
+test('code und tasten im linktext', () => {
+  assert.equal(
+    md('[auf `Speichern` mit [[Strg]]](a.html)').html,
+    '<p><a href="a.html">auf <code>Speichern</code> mit <kbd>Strg</kbd></a></p>',
+  );
+});

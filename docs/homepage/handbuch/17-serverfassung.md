@@ -28,7 +28,7 @@ siehst, wer gerade dabei ist, und jede Änderung erscheint sofort bei allen.
 
 ## Frühere Fassungen
 
-Unter **Fassungen** im Menü findest du frühere Stände deines Blatts. Mit **Zurückholen** machst du
+Unter **Fassungen** im Menü findest du frühere Stände deines Blatts. Mit **Zurückspringen** machst du
 einen früheren Stand wieder zum aktuellen.
 
 ![Frühere Fassungen eines Blatts.](bild:fassungen)

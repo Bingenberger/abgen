@@ -15,14 +15,27 @@ if [[ ! -f "$KONFIG" ]]; then
   echo "konfig.json fehlt – kopiere konfig.beispiel.json nach konfig.json und fülle sie aus." >&2
   exit 1
 fi
+MATERIALIEN=${ABGEN_HOMEPAGE_MATERIALIEN:-$HOMEPAGE/materialien}
+# Ohne Materialliste wäre die Seite leer und rsync --delete löschte alle Materialien auf dem Server.
+if [[ ! -f "$MATERIALIEN/materialien.json" ]]; then
+  echo "materialien.json fehlt in $MATERIALIEN – ohne sie würden alle Materialien auf dem Server gelöscht." >&2
+  echo "Noch keine Materialien? Lege die Datei mit dem Inhalt [] an." >&2
+  exit 1
+fi
 # Zuerst die Konfiguration: Platzhalter oder fehlendes Ziel brechen ab, bevor etwas gebaut wird.
 ZIEL=$(node "$HOMEPAGE/bau/konfig-pruefen.mjs" "$KONFIG")
 
 cd "$REPO"
 echo "Tests …"
-node --test 'docs/homepage/tests/*.test.mjs' > /dev/null
+TESTLOG=$(mktemp)
+if ! node --test 'docs/homepage/tests/*.test.mjs' > "$TESTLOG" 2>&1; then
+  cat "$TESTLOG" >&2
+  echo "Tests fehlgeschlagen – nichts hochgeladen." >&2
+  exit 1
+fi
+rm -f "$TESTLOG"
 echo "Bauen …"
-ABGEN_HOMEPAGE_KONFIG="$KONFIG" node docs/homepage/bau/bau.mjs
+ABGEN_HOMEPAGE_KONFIG="$KONFIG" ABGEN_HOMEPAGE_MATERIALIEN="$MATERIALIEN" node docs/homepage/bau/bau.mjs
 echo "Strenge Prüfung …"
 node docs/homepage/bau/pruefen.mjs --streng docs/homepage/dist
 

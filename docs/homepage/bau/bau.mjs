@@ -70,7 +70,7 @@ export async function bau({
   ziel = path.join(HOMEPAGE, 'dist'),
   konfig,
   ohneMedien = false,
-  materialOrdner = path.join(HOMEPAGE, 'materialien'),
+  materialOrdner = process.env.ABGEN_HOMEPAGE_MATERIALIEN ?? path.join(HOMEPAGE, 'materialien'),
 } = {}) {
   konfig ??= ladeKonfig(konfigDatei());
   fs.rmSync(ziel, { recursive: true, force: true });

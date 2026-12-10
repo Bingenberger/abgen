@@ -66,7 +66,8 @@ Lege die Dateien in `docs/homepage/materialien/` und beschreibe sie in
 Pflicht sind `datei`, `titel`, `klassen` (1–4), `fach` und `beschreibung`. `thema` und `vorschau`
 (ein Bild im selben Ordner) sind freiwillig. Die Seite ordnet nach Fach und Klasse. Jede Datei bekommt
 „Herunterladen“ und „In abgen öffnen“. Der Bau prüft jede Datei wie abgen beim Einlesen und bricht
-bei Fehlern mit einer Meldung ab. Ohne `materialien.json` zeigt die Seite „Materialien folgen“.
+bei Fehlern mit einer Meldung ab. Ohne Einträge zeigt die Seite „Materialien folgen“. Zum Hochladen muss `materialien.json` da sein
+(notfalls mit dem Inhalt `[]`): Sonst würde `rsync --delete` die Materialien auf dem Server löschen.
 
 ## Hochladen
 

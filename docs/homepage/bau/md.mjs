@@ -12,8 +12,8 @@ export const anker = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-function inline(text, optionen) {
-  const teile = [];
+// teile wird an Linktexte weitergereicht: Code und Tasten darin sind schon Platzhalter.
+function inline(text, optionen, teile = []) {
   const merke = (html) => `\uE000${teile.push(html) - 1}\uE000`;
   // Code zuerst, damit darin nichts weiter umgewandelt wird.
   let s = text.replace(/`([^`]+)`/g, (_, c) => merke(`<code>${escape(c)}</code>`));
@@ -32,7 +32,7 @@ function inline(text, optionen) {
   // Platzhalter zurück; Linktexte werden dabei selbst inline umgewandelt.
   const zurueck = (x) =>
     x.replace(/\uE000(\d+)\uE000/g, (_, i) =>
-      zurueck(teile[i].replace(/\uE001(.*?)\uE002/s, (__, t) => inline(t, optionen))),
+      zurueck(teile[i].replace(/\uE001(.*?)\uE002/s, (__, t) => inline(t, optionen, teile))),
     );
   return zurueck(s);
 }

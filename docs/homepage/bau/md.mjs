@@ -14,7 +14,7 @@ export const anker = (text) =>
 
 function inline(text, optionen) {
   const teile = [];
-  const merke = (html) => `\u0000${teile.push(html) - 1}\u0000`;
+  const merke = (html) => `\uE000${teile.push(html) - 1}\uE000`;
   // Code zuerst, damit darin nichts weiter umgewandelt wird.
   let s = text.replace(/`([^`]+)`/g, (_, c) => merke(`<code>${escape(c)}</code>`));
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, ziel) => {
@@ -24,15 +24,15 @@ function inline(text, optionen) {
   s = s.replace(/\[\[([^\]]+)\]\]/g, (_, t) => merke(`<kbd>${escape(t)}</kbd>`));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, ziel) => {
     const href = optionen.link ? optionen.link(ziel) : ziel;
-    return merke(`<a href="${escape(href)}">\u0001${t}\u0002</a>`);
+    return merke(`<a href="${escape(href)}">\uE001${t}\uE002</a>`);
   });
   s = escape(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>');
   // Platzhalter zurück; Linktexte werden dabei selbst inline umgewandelt.
   const zurueck = (x) =>
-    x.replace(/\u0000(\d+)\u0000/g, (_, i) =>
-      zurueck(teile[i].replace(/\u0001(.*?)\u0002/s, (__, t) => inline(t, optionen))),
+    x.replace(/\uE000(\d+)\uE000/g, (_, i) =>
+      zurueck(teile[i].replace(/\uE001(.*?)\uE002/s, (__, t) => inline(t, optionen))),
     );
   return zurueck(s);
 }

@@ -20,9 +20,28 @@ Serverfassung, mit Demo-Konten in einem Server ohne Datenbank.
 
 ## Videos
 
-| Video | Aufnahmeskript | Fassung |
-|---|---|---|
-| 01-erstes-blatt | `video01_erstes_blatt.py` | HTML |
+| Video | Titel | Aufnahmeskript | Fassung |
+|---|---|---|---|
+| 01-erstes-blatt | Dein erstes Arbeitsblatt | `video01_erstes_blatt.py` | HTML |
+| 02-texte-gestalten | Texte gestalten | `video02_texte_gestalten.py` | HTML |
+| 03-lineaturen | Lineaturen | `video03_lineaturen.py` | HTML |
+| 04-rechenuebungen | Rechenübungen | `video04_rechenuebungen.py` | HTML |
+| 05-textaufgaben | Textaufgaben | `video05_textaufgaben.py` | HTML |
+| 06-wortlisten | Wortlisten | `video06_wortlisten.py` | HTML |
+| 07-textsammlung | Textsammlung | `video07_textsammlung.py` | HTML |
+| 08-bilder | Bilder | `video08_bilder.py` | HTML |
+| 09-gestalten | Gestalten | `video09_gestalten.py` | HTML |
+| 10-seiten-und-blatt | Seiten und Blatt | `video10_seiten_und_blatt.py` | HTML |
+| 11-lerngruppen | Lerngruppen | `video11_lerngruppen.py` | HTML |
+| 12-loesungen | Lösungen | `video12_loesungen.py` | HTML |
+| 13-drucken | Drucken | `video13_drucken.py` | HTML |
+| 14-tafelbild | Tafelbild | `video14_tafelbild.py` | HTML |
+| 15-ordnen-und-sichern | Ordnen und sichern | `video15_ordnen_und_sichern.py` | HTML |
+| 16-ki-anleitung | Blätter mit einer KI bauen | `video16_ki_anleitung.py` | HTML |
+| 17-nur-mit-server | Was nur die Serverfassung kann | `video17_nur_mit_server.py` | Server |
+
+Alle Videos nacheinander fertigstellen (dauert je Video einige Minuten):
+`docs/videos/fertigstellen.sh $(ls docs/videos/sprecher/*.json | xargs -n1 basename | sed 's/.json$//')`
 
 ## Ablauf für ein Video
 
@@ -84,3 +103,10 @@ uv run --project docs/videos playwright install chromium
 - **VoiceStudio** steht unter AGPL-3.0, die Stimmmodelle (OmniVoice) unter CC-BY-NC: die Videos
   nur kostenlos verbreiten.
 - **Bilder** aus ARASAAC (CC BY-NC-SA) und BildWort: Hinweis im Abspann jedes Videos, das sie zeigt.
+
+## Serverfassung (Video 17)
+
+`aufnahme/server.py` startet die API mit Speicher im Arbeitsspeicher (wie die E2E-Tests) und den
+PDF-Dienst auf den Ports 3100/3101; die API liefert den gebauten Editor selbst aus. Konten sind
+Beispielkonten (`…@grundschule-am-park.example`). Ist `apps/web/dist` oder `apps/server/dist`
+älter als die Quellen, wird vorher `pnpm build` ausgeführt.

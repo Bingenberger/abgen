@@ -1,0 +1,379 @@
+{
+  "name": "01-erstes-blatt",
+  "nummer": 1,
+  "titel": "Dein erstes Arbeitsblatt",
+  "weiter": "Als Nächstes: Texte gestalten",
+  "hinweis": null,
+  "video": "01-erstes-blatt/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "01-erstes-blatt/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 202,
+    "untertitel": [
+      {
+        "text": "In diesem Video gestaltest du dein erstes Arbeitsblatt mit abgen.",
+        "von": 12,
+        "bis": 128
+      },
+      {
+        "text": "Du brauchst nur einen Browser.",
+        "von": 128,
+        "bis": 181
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "uebersicht",
+      "ton": "01-erstes-blatt/ton/uebersicht.wav",
+      "geschaetzt": false,
+      "dauer": 223,
+      "untertitel": [
+        {
+          "text": "Wenn du abgen öffnest, siehst du die Übersicht.",
+          "von": 12,
+          "bis": 95
+        },
+        {
+          "text": "Hier liegen alle deine Blätter.",
+          "von": 95,
+          "bis": 149
+        },
+        {
+          "text": "Klicke auf Neues Arbeitsblatt.",
+          "von": 149,
+          "bis": 202
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 161,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 67,
+        "y": 181,
+        "b": 714,
+        "h": 165,
+        "ab": 37,
+        "bis": 125
+      },
+      "blatt": null
+    },
+    {
+      "id": "titel",
+      "ton": "01-erstes-blatt/ton/titel.wav",
+      "geschaetzt": false,
+      "dauer": 125,
+      "untertitel": [
+        {
+          "text": "Gib dem Blatt oben einen Titel, zum Beispiel Der Igel.",
+          "von": 12,
+          "bis": 104
+        }
+      ],
+      "bild": {
+        "von": 179,
+        "laenge": 95,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "text",
+      "ton": "01-erstes-blatt/ton/text.wav",
+      "geschaetzt": false,
+      "dauer": 212,
+      "untertitel": [
+        {
+          "text": "Unten liegt das Federmäppchen.",
+          "von": 12,
+          "bis": 65
+        },
+        {
+          "text": "Unter Schreiben ziehst du ein Textfeld auf das Blatt und schreibst los.",
+          "von": 65,
+          "bis": 191
+        }
+      ],
+      "bild": {
+        "von": 274,
+        "laenge": 263,
+        "schnitt": null,
+        "tempo": 1.239
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "lineatur",
+      "ton": "01-erstes-blatt/ton/lineatur.wav",
+      "geschaetzt": false,
+      "dauer": 148,
+      "untertitel": [
+        {
+          "text": "Darunter kommt eine Lineatur.",
+          "von": 12,
+          "bis": 64
+        },
+        {
+          "text": "Darauf schreiben die Kinder später.",
+          "von": 64,
+          "bis": 127
+        }
+      ],
+      "bild": {
+        "von": 536,
+        "laenge": 216,
+        "schnitt": null,
+        "tempo": 1.46
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "rechnen",
+      "ton": "01-erstes-blatt/ton/rechnen.wav",
+      "geschaetzt": false,
+      "dauer": 186,
+      "untertitel": [
+        {
+          "text": "Unter Üben findest du alle Übungen.",
+          "von": 12,
+          "bis": 74
+        },
+        {
+          "text": "Ziehe zum Beispiel ein Rechenpäckchen auf das Blatt.",
+          "von": 74,
+          "bis": 165
+        }
+      ],
+      "bild": {
+        "von": 753,
+        "laenge": 255,
+        "schnitt": null,
+        "tempo": 1.366
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "wuerfeln",
+      "ton": "01-erstes-blatt/ton/wuerfeln.wav",
+      "geschaetzt": false,
+      "dauer": 169,
+      "untertitel": [
+        {
+          "text": "Die Zahlen erzeugt abgen selbst.",
+          "von": 12,
+          "bis": 68
+        },
+        {
+          "text": "Mit dem Würfel oben bekommst du neue Aufgaben.",
+          "von": 68,
+          "bis": 148
+        }
+      ],
+      "bild": {
+        "von": 1007,
+        "laenge": 180,
+        "schnitt": null,
+        "tempo": 1.065
+      },
+      "zoom": {
+        "x": 426,
+        "y": 500,
+        "b": 462,
+        "h": 387,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "drucken",
+      "ton": "01-erstes-blatt/ton/drucken.wav",
+      "geschaetzt": false,
+      "dauer": 181,
+      "untertitel": [
+        {
+          "text": "Fertig?",
+          "von": 12,
+          "bis": 25
+        },
+        {
+          "text": "Klicke auf Drucken.",
+          "von": 25,
+          "bis": 59
+        },
+        {
+          "text": "Wähle hier, ob das Lösungsblatt mitgedruckt werden soll.",
+          "von": 59,
+          "bis": 160
+        }
+      ],
+      "bild": {
+        "von": 1188,
+        "laenge": 262,
+        "schnitt": null,
+        "tempo": 1.444
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "druckeinstellungen",
+      "ton": "01-erstes-blatt/ton/druckeinstellungen.wav",
+      "geschaetzt": false,
+      "dauer": 216,
+      "untertitel": [
+        {
+          "text": "Gedruckt wird über deinen Browser.",
+          "von": 12,
+          "bis": 71
+        },
+        {
+          "text": "Stelle dort die Ränder auf Keine und die Skalierung auf hundert Prozent.",
+          "von": 71,
+          "bis": 195
+        }
+      ],
+      "bild": {
+        "von": 1449,
+        "laenge": 217,
+        "schnitt": null,
+        "tempo": 1.006
+      },
+      "zoom": {
+        "x": 375,
+        "y": 191,
+        "b": 1171,
+        "h": 239,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "blatt",
+      "ton": "01-erstes-blatt/ton/blatt.wav",
+      "geschaetzt": false,
+      "dauer": 172,
+      "untertitel": [
+        {
+          "text": "So sieht dein Blatt auf Papier aus.",
+          "von": 12,
+          "bis": 73
+        },
+        {
+          "text": "Das Lösungsblatt kommt als zweite Seite dazu.",
+          "von": 73,
+          "bis": 151
+        }
+      ],
+      "bild": {
+        "von": 1666,
+        "laenge": 120,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 5
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "01-erstes-blatt/arbeitsblatt.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "gespeichert",
+      "ton": "01-erstes-blatt/ton/gespeichert.wav",
+      "geschaetzt": false,
+      "dauer": 163,
+      "untertitel": [
+        {
+          "text": "abgen speichert jedes Blatt von selbst.",
+          "von": 12,
+          "bis": 78
+        },
+        {
+          "text": "In der Übersicht findest du es wieder.",
+          "von": 78,
+          "bis": 142
+        }
+      ],
+      "bild": {
+        "von": 1791,
+        "laenge": 178,
+        "schnitt": null,
+        "tempo": 1.094
+      },
+      "zoom": {
+        "x": 79,
+        "y": 464,
+        "b": 395,
+        "h": 481,
+        "ab": 94,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "sichern",
+      "ton": "01-erstes-blatt/ton/sichern.wav",
+      "geschaetzt": false,
+      "dauer": 199,
+      "untertitel": [
+        {
+          "text": "Deine Blätter liegen nur in diesem Browser.",
+          "von": 12,
+          "bis": 85
+        },
+        {
+          "text": "Sichere sie deshalb ab und zu mit Alle Blätter sichern.",
+          "von": 85,
+          "bis": 178
+        }
+      ],
+      "bild": {
+        "von": 1969,
+        "laenge": 114,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 1240,
+        "y": 286,
+        "b": 593,
+        "h": 165,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "01-erstes-blatt/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "In den nächsten Videos lernst du alle Funktionen Schritt für Schritt kennen.",
+        "von": 12,
+        "bis": 136
+      }
+    ]
+  },
+  "dauer": 2361
+}

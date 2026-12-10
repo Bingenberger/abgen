@@ -1,0 +1,20 @@
+{
+  "nummer": 1,
+  "titel": "Dein erstes Arbeitsblatt",
+  "intro": "In diesem Video gestaltest du dein erstes Arbeitsblatt mit abgen. Du brauchst nur einen Browser.",
+  "szenen": {
+    "uebersicht": "Wenn du abgen öffnest, siehst du die Übersicht. Hier liegen alle deine Blätter. Klicke auf Neues Arbeitsblatt.",
+    "titel": "Gib dem Blatt oben einen Titel, zum Beispiel Der Igel.",
+    "text": "Unten liegt das Federmäppchen. Unter Schreiben ziehst du ein Textfeld auf das Blatt und schreibst los.",
+    "lineatur": "Darunter kommt eine Lineatur. Darauf schreiben die Kinder später.",
+    "rechnen": "Unter Üben findest du alle Übungen. Ziehe zum Beispiel ein Rechenpäckchen auf das Blatt.",
+    "wuerfeln": "Die Zahlen erzeugt abgen selbst. Mit dem Würfel oben bekommst du neue Aufgaben.",
+    "drucken": "Fertig? Klicke auf Drucken. Wähle hier, ob das Lösungsblatt mitgedruckt werden soll.",
+    "druckeinstellungen": "Gedruckt wird über deinen Browser. Stelle dort die Ränder auf Keine und die Skalierung auf hundert Prozent.",
+    "blatt": "So sieht dein Blatt auf Papier aus. Das Lösungsblatt kommt als zweite Seite dazu.",
+    "gespeichert": "abgen speichert jedes Blatt von selbst. In der Übersicht findest du es wieder.",
+    "sichern": "Deine Blätter liegen nur in diesem Browser. Sichere sie deshalb ab und zu mit Alle Blätter sichern."
+  },
+  "outro": "In den nächsten Videos lernst du alle Funktionen Schritt für Schritt kennen.",
+  "weiter": "Als Nächstes: Texte gestalten"
+}

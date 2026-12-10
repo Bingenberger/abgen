@@ -56,7 +56,9 @@ def test_mini_aufnahme(ausgabe):
         a.klick("button:has-text('Neues Arbeitsblatt')", nachher=1.5)
         a.szene("b")
         a.zoom_auf(".editor-header")
-        a.pause(1.0)
+        a.pause(0.5)
+        a.zoom_aus()
+        a.pause(0.5)
     ziel = ausgabe / "test-mini"
     assert ffprobe(ziel / "aufnahme.mp4", "width,height") == "1920,1080"
     assert ffprobe(ziel / "aufnahme.mp4", "r_frame_rate") == "30/1"
@@ -64,6 +66,7 @@ def test_mini_aufnahme(ausgabe):
     assert [s["id"] for s in szenen] == ["a", "b"]
     assert szenen[0]["start"] < szenen[0]["ende"] <= szenen[1]["start"] < szenen[1]["ende"]
     assert "zoom" in szenen[1]
+    assert szenen[1]["zoom"]["ab"] < szenen[1]["zoom"]["bis"] < szenen[1]["ende"]
 
 
 def test_neuer_tab_tafelbild(ausgabe):

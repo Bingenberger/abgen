@@ -33,7 +33,7 @@ type Untertitel = { text: string; von: number; bis: number };
 type Block = { id: string; ton: string | null; dauer: number; untertitel: Untertitel[] };
 type Szene = Block & {
   bild: { von: number; laenge: number; tempo?: number; schnitt?: { ab: number; laenge: number } | null };
-  zoom: { x: number; y: number; b: number; h: number; ab: number } | null;
+  zoom: { x: number; y: number; b: number; h: number; ab: number; bis?: number | null } | null;
   blatt?: { datei: string; ab: number } | null;
 };
 export type Plan = {
@@ -186,7 +186,9 @@ const Bildschirmszene: React.FC<{ plan: Plan; szene: Szene }> = ({ plan, szene }
   if (szene.zoom) {
     const z = szene.zoom;
     const rein = spring({ frame: frame - z.ab, fps, config: { damping: 200 }, durationInFrames: 22 });
-    const raus = interpolate(frame, [szene.dauer - 14, szene.dauer], [0, 1], {
+    // Herauszoomen ab „bis“ (zoom_aus in der Aufnahme), sonst zum Szenenende
+    const rausAb = z.bis != null ? Math.min(z.bis, szene.dauer - 14) : szene.dauer - 14;
+    const raus = interpolate(frame, [rausAb, rausAb + 14], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.inOut(Easing.cubic),

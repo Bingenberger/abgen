@@ -83,7 +83,9 @@ const plan = {
     const anzeige = (t) => Math.round(lokal(t) / tempo);
     const b = block(sz.id, satz, netto / tempo);
     const bild = { von: f(sz.start), laenge: f(netto), schnitt, tempo: Math.round(tempo * 1000) / 1000 };
-    const zoom = sz.zoom ? { ...sz.zoom, ab: anzeige(sz.zoom.ab) } : null;
+    const zoom = sz.zoom
+      ? { ...sz.zoom, ab: anzeige(sz.zoom.ab), bis: sz.zoom.bis != null ? anzeige(sz.zoom.bis) : null }
+      : null;
     let blatt = null;
     if (sz.bild) {
       copyFileSync(join(ausgabe, sz.bild.datei), join(pub, sz.bild.datei));

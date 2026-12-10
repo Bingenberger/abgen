@@ -155,9 +155,10 @@ class Aufnahme:
         self.szenen[-1]["zoom"] = {k: round(v * self.skala) for k, v in dict(x=x, y=y, b=b, h=h).items()}
         self.szenen[-1]["zoom"]["ab"] = round(time.time() - self.t0, 3)
 
-    def zoom_auf(self, selektor: str, rand: float = 24, unten: float = 0) -> None:
-        """Ab jetzt auf ein Element (bzw. alle Treffer zusammen) zoomen."""
-        boxen = [b for b in (el.bounding_box() for el in self.seite.locator(selektor).all()) if b]
+    def zoom_auf(self, selektor, rand: float = 24, unten: float = 0) -> None:
+        """Ab jetzt auf ein Element (bzw. alle Treffer zusammen) zoomen. selektor: CSS oder Locator."""
+        treffer = self.seite.locator(selektor) if isinstance(selektor, str) else selektor
+        boxen = [b for b in (el.bounding_box() for el in treffer.all()) if b]
         if not boxen:
             raise RuntimeError(f"zoom_auf: nichts gefunden für {selektor!r}")
         x0 = max(0, min(b["x"] for b in boxen) - rand)
@@ -167,8 +168,8 @@ class Aufnahme:
         self.zoom(x0, y0, x1 - x0, y1 - y0)
 
     def zoom_aus(self) -> None:
-        """Zoom der laufenden Szene beenden (Remotion zoomt dann zum Szenenende heraus)."""
-        self.szenen[-1].pop("zoom", None)
+        """Ab jetzt aus dem Zoom der laufenden Szene herausfahren (sonst erst am Szenenende)."""
+        self.szenen[-1]["zoom"]["bis"] = round(time.time() - self.t0, 3)
 
     # ------------------------------------------------------------------ Tab, Download, Druck
 
@@ -330,8 +331,9 @@ class Aufnahme:
             for schluessel in ("zoom", "bild", "schnitt"):
                 if schluessel in sz:
                     sz[schluessel]["ab"] = round(sz[schluessel]["ab"] + versatz, 3)
-            if "schnitt" in sz:
-                sz["schnitt"]["bis"] = round(sz["schnitt"]["bis"] + versatz, 3)
+            for schluessel in ("schnitt", "zoom"):
+                if "bis" in sz.get(schluessel, {}):
+                    sz[schluessel]["bis"] = round(sz[schluessel]["bis"] + versatz, 3)
         (self.ziel / "szenen.json").write_text(json.dumps(self.szenen, indent=2, ensure_ascii=False))
         (self.ziel / "geraet.json").write_text(json.dumps(
             {"geraet": self.geraet, "breite": self.video_breite, "hoehe": self.video_hoehe}))

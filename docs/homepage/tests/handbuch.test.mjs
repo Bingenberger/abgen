@@ -125,9 +125,13 @@ test('fotonamen aus fotos.py', () => {
   assert.ok(fs.existsSync(path.join(HOMEPAGE, 'fotos/fotos.py')));
 });
 
+function kapitelNummern() {
+  return Array.from({ length: 19 }, (_, i) => String(i).padStart(2, '0'));
+}
+
 // Inhalt: jedes fertige Kapitel ist ausführlich, bebildert und frei von Platzhaltern.
-const FERTIG = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
-const OHNE_FOTO_ERLAUBT = new Set(['18']);
+const FERTIG = kapitelNummern();
+const OHNE_FOTO_ERLAUBT = new Set(['17', '18']);
 const kapitelListe = JSON.parse(
   fs.readFileSync(path.join(HOMEPAGE, 'handbuch/kapitel.json'), 'utf8'),
 );

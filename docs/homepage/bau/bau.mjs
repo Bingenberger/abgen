@@ -94,7 +94,10 @@ export async function bau({
     // Probebau ohne Fotos: Bilder weglassen, Bildunterschrift bleibt.
     for (const k of kapitel) {
       k.html = k.html.replace(/<a href="bilder\/[^"]*"><img src="bilder\/[^>]*><\/a>/g, '');
-      k.druckHtml = k.druckHtml.replace(/<a href="bilder\/[^"]*"><img src="bilder\/[^>]*><\/a>/g, '');
+      k.druckHtml = k.druckHtml.replace(
+        /<a href="bilder\/[^"]*"><img src="bilder\/[^>]*><\/a>/g,
+        '',
+      );
     }
   } else {
     for (const name of benutzt) {

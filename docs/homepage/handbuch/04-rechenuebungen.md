@@ -12,11 +12,12 @@ Vorschau:
   Vergleichsaufgaben, Textaufgaben
 - **Rechenmuster:** Zahlenmauer, Zahlenhaus, Rechendreieck, Pfeilbild, Zahlenkette, Rechentabelle,
   magisches Quadrat, Operatorfeld, Rechenrad, Mal-Tabelle mit Summen, Entdeckerpäckchen
-- **Zahlen entdecken:** Zehner-, Zwanziger- und Hunderterfeld, Hundertertafel, Zahlenstrahl,
+- **Zahlen & Mengen:** Zehner-, Zwanziger- und Hunderterfeld, Hundertertafel, Zahlenstrahl,
   Rechenstrich, Rechenrahmen, Stellenwerttafel, Mehrsystemblöcke
-- **Alltag & Geometrie:** Uhr, Rechengeld, Geobrett, Kästchenmuster
-- **Sprache & Wissen:** Rätsel und Übungen für Deutsch und Sachunterricht, siehe
-  [Wortlisten](kapitel:06-wortlisten)
+- **Größen & Geometrie:** Uhr, Rechengeld, Geobrett, Kästchenmuster
+- **Sprache & Rätsel** und **Lösen & Prüfen:** Rätsel, Richtig/Falsch, Ankreuzen, Zuordnen und
+  Lösungsfelder, siehe [Wortlisten](kapitel:06-wortlisten) und [Lösungen](kapitel:12-loesungen)
+- **Fertiges:** Wortlisten, Texte und Vorlagen
 
 Oben im Federmäppchen suchst du über alle Bereiche hinweg nach einem Feld, einer Übung oder einem
 Baustein, zum Beispiel nach „Mauer“.

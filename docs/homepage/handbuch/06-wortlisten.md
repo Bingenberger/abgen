@@ -54,5 +54,5 @@ mischst du die Buchstaben neu.
 
 ![Eine Wortsuche mit den gewählten Wörtern und ihren Bildern.](bild:wortsuche)
 
-> **Tipp:** Viele dieser Übungen findest du auch direkt unter **Üben → Sprache & Wissen**. Dort gibst
+> **Tipp:** Viele dieser Übungen findest du auch direkt unter **Üben → Sprache & Rätsel**. Dort gibst
 > du die Wörter von Hand ein.

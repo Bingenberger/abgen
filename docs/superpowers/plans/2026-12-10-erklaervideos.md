@@ -36,12 +36,14 @@
 ### Task 1: Gerüst, Ignore-Regeln, Remotion übernehmen
 
 **Files:**
+
 - Create: `docs/videos/.gitignore`, `docs/videos/README.md` (Gerüst: Tabelle der 17 Videos, Ablauf, Lizenzen wie im Fahrradtool plus ARASAAC), `docs/videos/pyproject.toml`, `docs/videos/fertigstellen.sh`
 - Create (aus dem Fahrradtool kopiert, `name` → `abgen-erklaervideos`): `docs/videos/remotion/{package.json,package-lock.json,remotion.config.ts,rendern.mjs,tsconfig.json,src/index.ts}`
 - Modify: `eslint.config.js` (ignores `'docs/videos/**'`), `.prettierignore` (`docs/videos/`)
 - Test: `docs/videos/tests/test_ignore.py`
 
 **Interfaces:**
+
 - Produces: `uv run --project docs/videos …` als Python-Umgebung; `fertigstellen.sh <name>…` ruft `sprecher/sprechen.py`, `remotion/vorbereiten.mjs`, `npx remotion render … ../fertig/<name>.mp4` (wie im Fahrradtool, Stimmenprüfung über `voicestudio status`).
 
 - [ ] **Step 1: Write the failing test** – `test_videos_und_ton_sind_ignoriert`: Für jeden Pfad aus `["docs/videos/fertig/01-erstes-blatt.mp4", "docs/videos/fertig/01-erstes-blatt.vtt", "docs/videos/ausgabe/x/aufnahme.mp4", "docs/videos/remotion/public/x/ton/intro.wav", "docs/videos/sprecher/referenz/probe-1.wav", "docs/videos/.venv/x"]` liefert `git check-ignore -q <pfad>` den Rückgabewert 0. `test_skripte_nicht_ignoriert`: `docs/videos/aufnahme/werkzeug.py` und `docs/videos/remotion/src/plaene/01-erstes-blatt.json` liefern 1.
@@ -53,10 +55,12 @@
 ### Task 2: Feste Stimme und Vertonung
 
 **Files:**
+
 - Create: `docs/videos/sprecher/stimme.py` (Proben erzeugen, Klon anlegen), `docs/videos/sprecher/sprechen.py` (aus dem Fahrradtool übernommen und erweitert), `docs/videos/sprecher/tonhoehe.py`
 - Test: `docs/videos/tests/test_tonhoehe.py`, `docs/videos/tests/test_sprechen.py`
 
 **Interfaces:**
+
 - Produces: `tonhoehe.grundton(datei: Path) -> float` (Median-F0 in Hz der stimmhaften 40-ms-Fenster, Autokorrelation 70–400 Hz, numpy). `sprechen.py <name> [--nur a,b] [--stimme "Erklaerstimme abgen"]` schreibt `remotion/public/<name>/ton/<abschnitt>.wav`. `stimme.py proben` schreibt `sprecher/referenz/probe-{1..5}.wav` mit der Stimme „Erklaerstimme DE“ und den Seeds 1–5 sowie dem Text `REFERENZTEXT`. `stimme.py klonen <n>` legt mit `voicestudio voices clone --name "Erklaerstimme abgen" --language de --audio referenz/probe-<n>.wav --ref-text REFERENZTEXT` die Stimme an und schreibt `referenz/grundton.json` `{"hz": …}`.
 - `REFERENZTEXT = "Mit abgen gestaltest du Arbeitsblätter für deine Klasse. Du schreibst Texte, fügst Übungen und Bilder ein und druckst das Blatt mit Lösungen aus."`
 - Aussprache (nur für die Sprachausgabe, die Untertitel bleiben unverändert): `"abgen" → "ab-gen"`, `".ablatt" → "A-Blatt"`, `"PDF" → "P D F"`, `"ARASAAC" → "Arasak"`, `"z. B." → "zum Beispiel"`, `"F1" → "F eins"`, `"★★★" → "drei Sterne"`, `"★★" → "zwei Sterne"`, `"★" → "ein Stern"`. Die längeren Muster werden zuerst ersetzt.
@@ -71,10 +75,12 @@
 ### Task 3: Aufnahme der HTML-Fassung
 
 **Files:**
+
 - Create: `docs/videos/aufnahme/werkzeug.py` (aus dem Fahrradtool übernommen: Zeiger, Screencast, `szene`, `zoom`, `zoom_auf`, `pdf_einblenden` → hier `blatt_einblenden`, Bedienung, `_video_bauen`), `docs/videos/aufnahme/demo.py`, `docs/videos/aufnahme/daten/igel-klasse2.ablatt` (in abgen gebaut und heruntergeladen)
 - Test: `docs/videos/tests/test_aufnahme.py` (benötigt Chromium; ruft ein Mini-Skript auf)
 
 **Interfaces:**
+
 - Produces in `demo.py`:
   - `html_datei() -> Path` baut mit `pnpm build:html`, wenn eine Datei unter `apps/web/src`, `packages/*/src` oder `assets/` jünger ist als `apps/web/dist-html/abgen.html`.
   - `URL = "file://…/abgen.html"`.
@@ -106,10 +112,12 @@
 ### Task 4: Schnitt in Remotion mit VTT und Lizenzhinweis
 
 **Files:**
+
 - Create: `docs/videos/remotion/src/Erklaervideo.tsx` (aus dem Fahrradtool, Änderungen siehe unten), `docs/videos/remotion/src/Root.tsx`, `docs/videos/remotion/vorbereiten.mjs`, `docs/videos/remotion/untertitel.mjs`
 - Test: `docs/videos/remotion/untertitel.test.mjs` (`node --test`)
 
 **Interfaces:**
+
 - Consumes: `ausgabe/<name>/szenen.json` und `geraet.json` aus Task 3, `public/<name>/ton/*.wav` aus Task 2, `sprecher/<name>.json` mit `{nummer, titel, intro, szenen{id: text}, outro, weiter, hinweis?}`.
 - Produces:
   - `untertitel.mjs` exportiert `saetze(text: string, sekunden: number, vorlaufS: number, fps: number) -> {text, von, bis}[]` (aus `vorbereiten.mjs` herausgelöst) und `vtt(plan) -> string`, das Zeiten über das ganze Video als `HH:MM:SS.mmm` ausgibt.
@@ -130,10 +138,12 @@
 ### Task 5: Video 01 „Dein erstes Arbeitsblatt“ – vollständig, dann Rückmeldung
 
 **Files:**
+
 - Create: `docs/videos/aufnahme/video01_erstes_blatt.py`, `docs/videos/sprecher/01-erstes-blatt.json`
 - Modify: `docs/videos/remotion/src/Root.tsx` (Plan eintragen), `docs/videos/README.md` (Zeile 01)
 
 **Interfaces:**
+
 - Consumes: alles aus Task 1–4.
 - Szenen (IDs): `uebersicht` (Übersicht, „Neues Arbeitsblatt“), `text` (Text einfügen und tippen: „Der Igel“), `lineatur` (Schreiben → Lineatur, Klasse 2), `rechnen` (Üben → Rechnen, Plusaufgaben bis 20), `drucken` (Drucken, dann `blatt_einblenden(druckansicht_pdf())`; danach Hinweis auf Ränder „Keine“, 100 % und Hintergrundgrafiken), `gespeichert` (zurück zur Übersicht: Das Blatt ist da, es wird von selbst gespeichert).
 - Ziel: ca. 3 Minuten.
@@ -148,6 +158,7 @@
 ### Task 6–9: Funktionsvideos 02–16
 
 Für jedes Video gilt dasselbe Vorgehen wie in Task 5, Step 1–5:
+
 - Aufnahmeskript `video<NN>_<thema>.py` schreiben
 - Sprechertext `<name>.json` schreiben
 - Aufnahme, dann `fertigstellen.sh`
@@ -167,17 +178,20 @@ Jeder Task endet damit, dass alle seine Videos unter `fertig/` liegen, mit `.vtt
 ### Task 10: Video 17 „Nur mit Server“
 
 **Files:**
+
 - Create: `docs/videos/aufnahme/server.py`, `docs/videos/aufnahme/video17_nur_mit_server.py`, `docs/videos/sprecher/17-nur-mit-server.json`
 - Modify: `docs/videos/aufnahme/werkzeug.py` (Parameter `fassung: str = "html" | "server"`)
 - Test: `docs/videos/tests/test_server.py`
 
 **Interfaces:**
+
 - Produces: `server.starten() -> ServerUmgebung`, ein Kontextmanager, der Folgendes startet:
   - `node apps/server/dist/testing/server.js` mit den env-Werten aus `playwright.config.ts`, aber `PORT=3100` und `WEB_ORIGIN=http://127.0.0.1:4273`
   - den PDF-Dienst auf `3101`
   - `pnpm --filter @abgen/web preview --port 4273 --strictPort`
 
   Vorher baut er mit `pnpm build`, wenn die Quellen jünger sind als die Builds. Die Ports sind so gewählt, dass sie nicht mit den E2E-Tests (3000/3001/4173) oder mit `pnpm dev` kollidieren. `server.konto(name: str) -> (email, passwort)` registriert über `/api/auth/register` mit dem Header `X-Abgen-Request: 1`; die Adresse ist `<name>@grundschule-am-park.example`, das Passwort `Demo-Passwort-2026`.
+
 - Szenen: `anmelden`, `teilen` (Link), `gemeinsam` (zweiter Kontext tippt, im aufgenommenen ist es sichtbar), `schulbibliothek`, `smartphone` (QR-Dialog), `fassungen`, `pdf` (echtes PDF eingeblendet).
 
 - [ ] **Step 1: Write the failing test.** `test_server_startet_und_konto`: Im Kontextmanager antwortet `GET :3100/api/health` mit 200, und `konto("lehrkraft-a")` liefert ein Tupel. Nach dem Verlassen ist Port 3100 frei.

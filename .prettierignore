@@ -15,3 +15,6 @@ packages/text/src/wordlists/*.json
 
 # Erzeugt von pnpm ki-anleitung (Teil 2 und Schema aus dem Code)
 docs/ki-anleitung.md
+
+# Erklärvideos: eigenes Projekt mit eigenen Werkzeugen
+docs/videos/

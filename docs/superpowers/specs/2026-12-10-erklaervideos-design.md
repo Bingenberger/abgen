@@ -28,35 +28,35 @@ sind: Ändert sich die Oberfläche, nimmt man neu auf und rendert.
 
 ## Herangehensweisen (entschieden)
 
-| | Fassung | Für | Gegen |
-|---|---|---|---|
-| A | Serverfassung für alles | alle Funktionen zeigbar | Wer nur die HTML-Datei kennt, sieht Anmeldung und Knöpfe, die er nicht hat |
-| B | **HTML-Fassung, plus ein Video „Nur mit Server“** | entspricht dem, was die meisten nutzen; keine Datenbank, kein PDF-Dienst nötig | Druckdialog des Browsers nicht aufnehmbar; Serverfunktionen nur in einem Überblick |
-| C | Mischung (Server für 01–16) | vollständig | wie A |
+|     | Fassung                                           | Für                                                                            | Gegen                                                                              |
+| --- | ------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| A   | Serverfassung für alles                           | alle Funktionen zeigbar                                                        | Wer nur die HTML-Datei kennt, sieht Anmeldung und Knöpfe, die er nicht hat         |
+| B   | **HTML-Fassung, plus ein Video „Nur mit Server“** | entspricht dem, was die meisten nutzen; keine Datenbank, kein PDF-Dienst nötig | Druckdialog des Browsers nicht aufnehmbar; Serverfunktionen nur in einem Überblick |
+| C   | Mischung (Server für 01–16)                       | vollständig                                                                    | wie A                                                                              |
 
 Gewählt: **B** (Entscheidung der Nutzerin/des Nutzers).
 
 ## Videoreihe
 
-| Nr. | Name | Inhalt | Fassung |
-|---|---|---|---|
-| 01 | `01-erstes-blatt` | Übersicht → Neues Arbeitsblatt, Text schreiben, Lineatur, eine Rechenübung, Drucken | HTML |
-| 02 | `02-texte-gestalten` | Schrift, Größe, Effekte, Sprechsilben, Rechtschreibprüfung („Prüfen“) | HTML |
-| 03 | `03-lineaturen` | Lineaturen der Klassen 1–4, Schreibfelder, Karofeld | HTML |
-| 04 | `04-rechenuebungen` | Üben → Rechnen, Vorgaben einstellen, neu würfeln, Vorschau | HTML |
-| 05 | `05-textaufgaben` | Textaufgabe aus Vorlage; eigene mit {a}, {b}, {=} | HTML |
-| 06 | `06-wortlisten` | Grundwortschatz, filtern, ankreuzen, Bilder holen, Übung erstellen | HTML |
-| 07 | `07-textsammlung` | Texte filtern, „Als Lesetext“, „Als Abschreibtext“ | HTML |
-| 08 | `08-bilder` | Bildsuche (Datenschutzhinweis, ARASAAC/BildWort), Hochladen, Piktogramme | HTML |
-| 09 | `09-gestalten` | Formen, Tabelle, Sprechblase, Karte am Feld, Lage, Ebenen, Raster/Einrasten | HTML |
-| 10 | `10-seiten-und-blatt` | Mehrere Seiten, Format, Ränder, Kopfzeile Name/Datum, Seitenrahmen, Stil der Übungen | HTML |
-| 11 | `11-lerngruppen` | „Erscheint für“ ★/★★/★★★, je Lerngruppe ein Blatt beim Drucken | HTML |
-| 12 | `12-loesungen` | Lösungsfelder, Selbstkontrolle, Lösungsblatt | HTML |
-| 13 | `13-drucken` | Druckansicht, Lösungsblatt, Varianten, Druckeinstellungen im Browser | HTML |
-| 14 | `14-tafelbild` | Tafelbild im neuen Tab | HTML |
-| 15 | `15-ordnen-und-sichern` | Ordner, Vorlagen, .ablatt herunterladen/einlesen, Alle Blätter sichern / Sicherung einlesen | HTML |
-| 16 | `16-ki-anleitung` | Anleitung herunterladen; KI nur gesprochen (kein Chat im Bild); vorbereitete .ablatt einlesen; abgelehnte Datei mit Problemliste | HTML |
-| 17 | `17-nur-mit-server` | Anmeldung, Teilen per Link, gemeinsam bearbeiten, Schulbibliothek, vom Smartphone, gespeicherte Fassungen, PDF-Dienst | Server |
+| Nr. | Name                    | Inhalt                                                                                                                           | Fassung |
+| --- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 01  | `01-erstes-blatt`       | Übersicht → Neues Arbeitsblatt, Text schreiben, Lineatur, eine Rechenübung, Drucken                                              | HTML    |
+| 02  | `02-texte-gestalten`    | Schrift, Größe, Effekte, Sprechsilben, Rechtschreibprüfung („Prüfen“)                                                            | HTML    |
+| 03  | `03-lineaturen`         | Lineaturen der Klassen 1–4, Schreibfelder, Karofeld                                                                              | HTML    |
+| 04  | `04-rechenuebungen`     | Üben → Rechnen, Vorgaben einstellen, neu würfeln, Vorschau                                                                       | HTML    |
+| 05  | `05-textaufgaben`       | Textaufgabe aus Vorlage; eigene mit {a}, {b}, {=}                                                                                | HTML    |
+| 06  | `06-wortlisten`         | Grundwortschatz, filtern, ankreuzen, Bilder holen, Übung erstellen                                                               | HTML    |
+| 07  | `07-textsammlung`       | Texte filtern, „Als Lesetext“, „Als Abschreibtext“                                                                               | HTML    |
+| 08  | `08-bilder`             | Bildsuche (Datenschutzhinweis, ARASAAC/BildWort), Hochladen, Piktogramme                                                         | HTML    |
+| 09  | `09-gestalten`          | Formen, Tabelle, Sprechblase, Karte am Feld, Lage, Ebenen, Raster/Einrasten                                                      | HTML    |
+| 10  | `10-seiten-und-blatt`   | Mehrere Seiten, Format, Ränder, Kopfzeile Name/Datum, Seitenrahmen, Stil der Übungen                                             | HTML    |
+| 11  | `11-lerngruppen`        | „Erscheint für“ ★/★★/★★★, je Lerngruppe ein Blatt beim Drucken                                                                   | HTML    |
+| 12  | `12-loesungen`          | Lösungsfelder, Selbstkontrolle, Lösungsblatt                                                                                     | HTML    |
+| 13  | `13-drucken`            | Druckansicht, Lösungsblatt, Varianten, Druckeinstellungen im Browser                                                             | HTML    |
+| 14  | `14-tafelbild`          | Tafelbild im neuen Tab                                                                                                           | HTML    |
+| 15  | `15-ordnen-und-sichern` | Ordner, Vorlagen, .ablatt herunterladen/einlesen, Alle Blätter sichern / Sicherung einlesen                                      | HTML    |
+| 16  | `16-ki-anleitung`       | Anleitung herunterladen; KI nur gesprochen (kein Chat im Bild); vorbereitete .ablatt einlesen; abgelehnte Datei mit Problemliste | HTML    |
+| 17  | `17-nur-mit-server`     | Anmeldung, Teilen per Link, gemeinsam bearbeiten, Schulbibliothek, vom Smartphone, gespeicherte Fassungen, PDF-Dienst            | Server  |
 
 Die Reihenfolge ist zugleich die empfohlene Abspielfolge; 01 ist eigenständig verständlich.
 

@@ -12,6 +12,8 @@ export default tseslint.config(
       'apps/server/drizzle/**',
       'playwright-report/**',
       'test-results/**',
+      // Erklärvideos: eigenes npm-Projekt (Remotion), nicht Teil des Workspace
+      'docs/videos/**',
     ],
   },
   js.configs.recommended,

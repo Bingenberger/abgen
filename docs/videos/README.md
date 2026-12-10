@@ -15,7 +15,7 @@ rendert. Das Verfahren stammt aus den Erklärvideos der Fahrradausbildung.
 schließt `.gitignore` aus. Eingecheckt werden nur Skripte, Sprechertexte und Schnittpläne.
 
 Aufgenommen wird die **HTML-Fassung** (`apps/web/dist-html/abgen.html`, ohne Anmeldung) mit
-frischem Browserspeicher und Beispielblättern aus `aufnahme/daten/`. Nur Video 17 zeigt die
+frischem Browserspeicher und Beispielblättern, die `demo.py` aus den Beispielen der KI-Anleitung baut. Nur Video 17 zeigt die
 Serverfassung, mit Demo-Konten in einem Server ohne Datenbank.
 
 ## Videos
@@ -61,7 +61,8 @@ Untertiteln, aber ohne Ton: `cd docs/videos/remotion && node vorbereiten.mjs <na
 Eine VoiceStudio-Stimme, die nur aus einer Beschreibung besteht, erfindet bei jedem Abschnitt eine
 neue Sprecherin. Deshalb gibt es die geklonte Stimme „Erklaerstimme abgen“ mit fester
 Referenzaufnahme. `sprechen.py` misst je Abschnitt die Tonhöhe und erzeugt Ausreißer (mehr als
-12 % neben der Referenz) neu.
+12 % neben der Referenz) neu. Eine Sprecherin mit ähnlicher Tonlage erkennt diese Prüfung nicht –
+anhören bleibt nötig. Verworfene Versuche liegen als `<abschnitt>.verworfen.wav` daneben.
 
 ```bash
 uv run --project docs/videos python docs/videos/sprecher/stimme.py proben      # 5 Proben anhören

@@ -45,3 +45,21 @@ def test_ohne_referenz_keine_tonhoehenpruefung(tmp_path, monkeypatch):
 
 def test_abgen_nur_als_ganzes_wort():
     assert sprechen.sprechtext("Das wird dir abgenommen.") == "Das wird dir abgenommen."
+
+
+def test_verworfene_tonspur_bleibt_nicht_unter_zielnamen(tmp_path, monkeypatch):
+    aufrufe = []
+    _gemockt(monkeypatch, [260, 260, 260], aufrufe)
+    ziel = tmp_path / "a.wav"
+    with pytest.raises(SystemExit):
+        sprechen.vertonen("Hallo.", ziel, "Stimme", "omnivoice", referenz_hz=180)
+    assert not ziel.exists()
+    assert (tmp_path / "a.verworfen.wav").exists()
+
+
+def test_gute_tonspur_liegt_unter_zielnamen(tmp_path, monkeypatch):
+    _gemockt(monkeypatch, [181], [])
+    ziel = tmp_path / "a.wav"
+    sprechen.vertonen("Hallo.", ziel, "Stimme", "omnivoice", referenz_hz=180)
+    assert ziel.exists()
+    assert list(tmp_path.iterdir()) == [ziel]

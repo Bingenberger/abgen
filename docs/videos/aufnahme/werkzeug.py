@@ -246,11 +246,14 @@ class Aufnahme:
         self.szenen[-1]["bild"] = {"datei": f"{datei}.png", "ab": round(jetzt, 3)}
 
     def warten_auf_bilder(self, selektor: str, suchwort: str, dienst: str, timeout: float = 20) -> None:
-        """Auf Treffer der Bildsuche warten; ohne Treffer klar abbrechen statt leer aufzunehmen."""
+        """Warten, bis mindestens ein Treffer der Bildsuche wirklich geladen ist. Ohne Treffer, ohne
+        Netz oder wenn die Bilder nicht laden: klar abbrechen statt leere Kacheln aufzunehmen."""
         ende = time.time() + timeout
+        bilder = f"{selektor} img"
         while time.time() < ende:
-            if self.seite.locator(selektor).count() > 0:
-                self.seite.locator(f"{selektor} img").first.wait_for(timeout=timeout * 1000)
+            geladen = self.seite.locator(bilder).evaluate_all(
+                "els => els.filter(e => e.complete && e.naturalWidth > 0).length")
+            if geladen > 0:
                 return
             self.seite.wait_for_timeout(250)
         raise RuntimeError(f"{dienst}: keine Bilder zu „{suchwort}“ – Internet?")

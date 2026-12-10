@@ -147,3 +147,36 @@ def test_zeiger_nicht_im_druck(ausgabe):
         sichtbar = a.seite.evaluate("getComputedStyle(document.getElementById('__zeiger')).display")
         a.seite.emulate_media(media="screen")
     assert sichtbar == "none"
+
+
+def _bildsuche_oeffnen(a):
+    a.klick("button:has-text('Neues Arbeitsblatt')", nachher=1.0)
+    a.start()
+    a.szene("suche")
+    a.seite.get_by_role("navigation", name="Federmäppchen").get_by_role("button", name="Bilder").click()
+    a.seite.locator(".palette-tile", has_text="Bild suchen").click()
+    dialog = a.seite.get_by_role("dialog", name="Bild einfügen")
+    dialog.get_by_role("button", name="Verstanden").click()
+    dialog.get_by_label("In ARASAAC suchen").fill("Igel")
+    dialog.get_by_role("button", name="Suchen").click()
+
+
+def test_bildsuche_ohne_netz_meldung(ausgabe):
+    with werkzeug.Aufnahme("test-ohne-netz") as a:
+        a.seite.context.route("https://api.arasaac.org/**", lambda r: r.abort())
+        _bildsuche_oeffnen(a)
+        with pytest.raises(RuntimeError, match="ARASAAC.*Igel"):
+            a.warten_auf_bilder(".image-search-results button", "Igel", "ARASAAC", timeout=4)
+
+
+def test_treffer_ohne_geladene_bilder_meldung(ausgabe):
+    with werkzeug.Aufnahme("test-bilder-laden-nicht") as a:
+        a.seite.context.route("https://api.arasaac.org/**", lambda r: r.fulfill(
+            json=[{"_id": 7202, "keywords": [{"keyword": "Igel"}]}],
+            headers={"Access-Control-Allow-Origin": "*"}))
+        a.seite.context.route("https://static.arasaac.org/**", lambda r: r.abort())
+        _bildsuche_oeffnen(a)
+        beginn = time.time()
+        with pytest.raises(RuntimeError, match="ARASAAC.*Igel"):
+            a.warten_auf_bilder(".image-search-results button", "Igel", "ARASAAC", timeout=4)
+        assert time.time() - beginn < 6

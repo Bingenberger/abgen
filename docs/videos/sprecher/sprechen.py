@@ -97,14 +97,20 @@ def problem(ziel: Path, referenz: float | None) -> str | None:
 
 def vertonen(text: str, ziel: Path, stimme: str, engine: str, referenz_hz: float | None) -> None:
     """Vertonen; bei Störton oder fremder Tonhöhe mit neuem Seed bis zu VERSUCHE-mal neu erzeugen."""
+    # Erst geprüfte Tonspuren kommen unter den Zielnamen – sonst gälte eine verworfene oder
+    # abgebrochene Datei beim nächsten Lauf als fertig.
+    entwurf = ziel.with_name(f"{ziel.stem}.entwurf.wav")
     grund = None
     for versuch in range(1, VERSUCHE + 1):
-        _vertonen(text, ziel, stimme, engine, seed=versuch)
-        grund = problem(ziel, referenz_hz)
+        _vertonen(text, entwurf, stimme, engine, seed=versuch)
+        grund = problem(entwurf, referenz_hz)
         if grund is None:
+            os.replace(entwurf, ziel)
             return
         print(f"   ! {grund}, Versuch {versuch} von {VERSUCHE}", flush=True)
-    raise SystemExit(f"{ziel.name}: nach {VERSUCHE} Versuchen: {grund} – bitte anhören")
+    verworfen = ziel.with_name(f"{ziel.stem}.verworfen.wav")
+    os.replace(entwurf, verworfen)
+    raise SystemExit(f"{ziel.name}: nach {VERSUCHE} Versuchen: {grund} – zum Anhören: {verworfen}")
 
 
 def _vertonen(text: str, ziel: Path, stimme: str, engine: str, seed: int) -> None:

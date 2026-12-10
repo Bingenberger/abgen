@@ -1,0 +1,264 @@
+{
+  "name": "11-lerngruppen",
+  "nummer": 11,
+  "titel": "Lerngruppen",
+  "weiter": "Als Nächstes: Lösungen",
+  "hinweis": null,
+  "video": "11-lerngruppen/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "11-lerngruppen/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 217,
+    "untertitel": [
+      {
+        "text": "In diesem Video machst du aus einem Blatt mehrere: eins für jede Lerngruppe, von einem Stern bis drei Sterne.",
+        "von": 12,
+        "bis": 196
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "ansicht",
+      "ton": "11-lerngruppen/ton/ansicht.wav",
+      "geschaetzt": false,
+      "dauer": 286,
+      "untertitel": [
+        {
+          "text": "Auf diesem Blatt liegen zwei Rechenpäckchen übereinander: ein leichtes und ein schweres.",
+          "von": 12,
+          "bis": 169
+        },
+        {
+          "text": "Unten rechts wählst du, für wen du das Blatt ansiehst.",
+          "von": 169,
+          "bis": 265
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 359,
+        "schnitt": null,
+        "tempo": 1.255
+      },
+      "zoom": {
+        "x": 466,
+        "y": 219,
+        "b": 1454,
+        "h": 797,
+        "ab": 25,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "erscheint_fuer",
+      "ton": "11-lerngruppen/ton/erscheint_fuer.wav",
+      "geschaetzt": false,
+      "dauer": 275,
+      "untertitel": [
+        {
+          "text": "Wähle ein Feld und öffne Alle Einstellungen.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Unter Lage steht Erscheint für.",
+          "von": 94,
+          "bis": 151
+        },
+        {
+          "text": "Das leichte Päckchen erscheint nur auf dem Blatt für ★.",
+          "von": 151,
+          "bis": 254
+        }
+      ],
+      "bild": {
+        "von": 377,
+        "laenge": 361,
+        "schnitt": null,
+        "tempo": 1.316
+      },
+      "zoom": {
+        "x": 1419,
+        "y": 643,
+        "b": 501,
+        "h": 325,
+        "ab": 183,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "mauer",
+      "ton": "11-lerngruppen/ton/mauer.wav",
+      "geschaetzt": false,
+      "dauer": 218,
+      "untertitel": [
+        {
+          "text": "Die Zahlenmauer soll nur die Gruppe ★★★ bekommen.",
+          "von": 12,
+          "bis": 115
+        },
+        {
+          "text": "Klicke dafür bei Erscheint für auf ★★★.",
+          "von": 115,
+          "bis": 197
+        }
+      ],
+      "bild": {
+        "von": 739,
+        "laenge": 287,
+        "schnitt": null,
+        "tempo": 1.32
+      },
+      "zoom": {
+        "x": 1419,
+        "y": 643,
+        "b": 501,
+        "h": 325,
+        "ab": 141,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "pruefen",
+      "ton": "11-lerngruppen/ton/pruefen.wav",
+      "geschaetzt": false,
+      "dauer": 222,
+      "untertitel": [
+        {
+          "text": "Schau nach: Auf dem Blatt für ★ fehlt die Zahlenmauer jetzt.",
+          "von": 12,
+          "bis": 130
+        },
+        {
+          "text": "Auf dem Blatt für ★★★ ist sie dabei.",
+          "von": 130,
+          "bis": 201
+        }
+      ],
+      "bild": {
+        "von": 1026,
+        "laenge": 336,
+        "schnitt": null,
+        "tempo": 1.516
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "drucken",
+      "ton": "11-lerngruppen/ton/drucken.wav",
+      "geschaetzt": false,
+      "dauer": 248,
+      "untertitel": [
+        {
+          "text": "Beim Drucken steht unter Lerngruppe schon: alle Lerngruppen, je ein eigenes Blatt.",
+          "von": 12,
+          "bis": 152
+        },
+        {
+          "text": "Auf Wunsch kommen die Sterne mit aufs Blatt.",
+          "von": 152,
+          "bis": 227
+        }
+      ],
+      "bild": {
+        "von": 1362,
+        "laenge": 341,
+        "schnitt": null,
+        "tempo": 1.377
+      },
+      "zoom": {
+        "x": 361,
+        "y": 542,
+        "b": 1197,
+        "h": 228,
+        "ab": 49,
+        "bis": 136
+      },
+      "blatt": null
+    },
+    {
+      "id": "blatt_leicht",
+      "ton": "11-lerngruppen/ton/blatt_leicht.wav",
+      "geschaetzt": false,
+      "dauer": 135,
+      "untertitel": [
+        {
+          "text": "Das erste Blatt ist für ★, mit dem leichten Päckchen.",
+          "von": 12,
+          "bis": 114
+        }
+      ],
+      "bild": {
+        "von": 1703,
+        "laenge": 150,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 4
+        },
+        "tempo": 1.116
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "11-lerngruppen/blatt-stern1.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "blatt_schwer",
+      "ton": "11-lerngruppen/ton/blatt_schwer.wav",
+      "geschaetzt": false,
+      "dauer": 264,
+      "untertitel": [
+        {
+          "text": "Das zweite Blatt ist für ★★★, mit dem schweren Päckchen und der Zahlenmauer.",
+          "von": 12,
+          "bis": 149
+        },
+        {
+          "text": "Alles, was für alle gilt, steht auf beiden Blättern.",
+          "von": 149,
+          "bis": 243
+        }
+      ],
+      "bild": {
+        "von": 1858,
+        "laenge": 265,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 3
+        },
+        "tempo": 1.003
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "11-lerngruppen/blatt-stern3.png",
+        "ab": 0
+      }
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "11-lerngruppen/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So bekommt jedes Kind ein Blatt, das zu ihm passt, und du pflegst nur eines.",
+        "von": 12,
+        "bis": 141
+      }
+    ]
+  },
+  "dauer": 2030
+}

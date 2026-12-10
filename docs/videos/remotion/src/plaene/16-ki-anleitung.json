@@ -1,0 +1,276 @@
+{
+  "name": "16-ki-anleitung",
+  "nummer": 16,
+  "titel": "Blätter mit einer KI bauen",
+  "weiter": "Als Nächstes: Was nur die Serverfassung kann",
+  "hinweis": null,
+  "video": "16-ki-anleitung/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "16-ki-anleitung/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 181,
+    "untertitel": [
+      {
+        "text": "In diesem Video lässt du dir ein Arbeitsblatt von einer KI bauen und öffnest es in abgen.",
+        "von": 12,
+        "bis": 160
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "hilfe",
+      "ton": "16-ki-anleitung/ton/hilfe.wav",
+      "geschaetzt": false,
+      "dauer": 245,
+      "untertitel": [
+        {
+          "text": "Die Anleitung für KI-Assistenten steckt in der Hilfe.",
+          "von": 12,
+          "bis": 108
+        },
+        {
+          "text": "Du öffnest sie mit F1 oder im Menü unter Tastenkürzel und Hilfe.",
+          "von": 108,
+          "bis": 224
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 304,
+        "schnitt": null,
+        "tempo": 1.241
+      },
+      "zoom": {
+        "x": 1432,
+        "y": 497,
+        "b": 488,
+        "h": 208,
+        "ab": 63,
+        "bis": 172
+      },
+      "blatt": null
+    },
+    {
+      "id": "anleitung",
+      "ton": "16-ki-anleitung/ton/anleitung.wav",
+      "geschaetzt": false,
+      "dauer": 151,
+      "untertitel": [
+        {
+          "text": "Klicke dort auf Anleitung herunterladen.",
+          "von": 12,
+          "bis": 83
+        },
+        {
+          "text": "Du bekommst eine Textdatei.",
+          "von": 83,
+          "bis": 130
+        }
+      ],
+      "bild": {
+        "von": 322,
+        "laenge": 217,
+        "schnitt": null,
+        "tempo": 1.438
+      },
+      "zoom": {
+        "x": 383,
+        "y": 408,
+        "b": 1155,
+        "h": 266,
+        "ab": 17,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ki",
+      "ton": "16-ki-anleitung/ton/ki.wav",
+      "geschaetzt": false,
+      "dauer": 295,
+      "untertitel": [
+        {
+          "text": "Gib die Anleitung zusammen mit deinem Auftrag einer KI, zum Beispiel: Leseblatt zum Igel, Klasse 2, mit Silben.",
+          "von": 12,
+          "bis": 207
+        },
+        {
+          "text": "Die KI baut daraus eine .ablatt-Datei.",
+          "von": 207,
+          "bis": 274
+        }
+      ],
+      "bild": {
+        "von": 539,
+        "laenge": 375,
+        "schnitt": null,
+        "tempo": 1.271
+      },
+      "zoom": {
+        "x": 383,
+        "y": 408,
+        "b": 1155,
+        "h": 266,
+        "ab": 46,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "einlesen",
+      "ton": "16-ki-anleitung/ton/einlesen.wav",
+      "geschaetzt": false,
+      "dauer": 218,
+      "untertitel": [
+        {
+          "text": "Die fertige Datei öffnest du in der Übersicht mit Datei einlesen.",
+          "von": 12,
+          "bis": 125
+        },
+        {
+          "text": "Hier ist es ein Igel-Heft mit zwei Seiten.",
+          "von": 125,
+          "bis": 197
+        }
+      ],
+      "bild": {
+        "von": 914,
+        "laenge": 295,
+        "schnitt": null,
+        "tempo": 1.349
+      },
+      "zoom": {
+        "x": 469,
+        "y": 155,
+        "b": 338,
+        "h": 219,
+        "ab": 112,
+        "bis": 163
+      },
+      "blatt": null
+    },
+    {
+      "id": "pruefen",
+      "ton": "16-ki-anleitung/ton/pruefen.wav",
+      "geschaetzt": false,
+      "dauer": 176,
+      "untertitel": [
+        {
+          "text": "Sieh dir das Blatt genau an.",
+          "von": 12,
+          "bis": 60
+        },
+        {
+          "text": "Es ist ein ganz normales Blatt, du kannst alles ändern.",
+          "von": 60,
+          "bis": 155
+        }
+      ],
+      "bild": {
+        "von": 1208,
+        "laenge": 254,
+        "schnitt": null,
+        "tempo": 1.441
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "fehler",
+      "ton": "16-ki-anleitung/ton/fehler.wav",
+      "geschaetzt": false,
+      "dauer": 203,
+      "untertitel": [
+        {
+          "text": "Manchmal macht die KI Fehler.",
+          "von": 12,
+          "bis": 61
+        },
+        {
+          "text": "Dann liest abgen die Datei nicht ein und zeigt eine Liste der Probleme.",
+          "von": 61,
+          "bis": 182
+        }
+      ],
+      "bild": {
+        "von": 1462,
+        "laenge": 268,
+        "schnitt": null,
+        "tempo": 1.323
+      },
+      "zoom": {
+        "x": 119,
+        "y": 406,
+        "b": 541,
+        "h": 202,
+        "ab": 89,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "feldpfad",
+      "ton": "16-ki-anleitung/ton/feldpfad.wav",
+      "geschaetzt": false,
+      "dauer": 267,
+      "untertitel": [
+        {
+          "text": "Vor jedem Problem steht, wo es in der Datei steckt.",
+          "von": 12,
+          "bis": 97
+        },
+        {
+          "text": "Kopiere die Liste und gib sie der KI zurück.",
+          "von": 97,
+          "bis": 170
+        },
+        {
+          "text": "Sie korrigiert die Datei dann selbst.",
+          "von": 170,
+          "bis": 231
+        }
+      ],
+      "bild": {
+        "von": 1730,
+        "laenge": 427,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 119,
+        "y": 406,
+        "b": 541,
+        "h": 202,
+        "ab": 83,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "16-ki-anleitung/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 208,
+    "untertitel": [
+      {
+        "text": "Schreibe keine Namen von Kindern in deinen Auftrag.",
+        "von": 12,
+        "bis": 101
+      },
+      {
+        "text": "Und prüfe jedes Blatt der KI, bevor du es druckst.",
+        "von": 101,
+        "bis": 187
+      }
+    ]
+  },
+  "dauer": 1944
+}

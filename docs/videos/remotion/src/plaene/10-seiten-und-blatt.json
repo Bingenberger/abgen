@@ -1,0 +1,273 @@
+{
+  "name": "10-seiten-und-blatt",
+  "nummer": 10,
+  "titel": "Seiten und Blatt",
+  "weiter": "Als Nächstes: Lerngruppen",
+  "hinweis": null,
+  "video": "10-seiten-und-blatt/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "10-seiten-und-blatt/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 187,
+    "untertitel": [
+      {
+        "text": "In diesem Video richtest du dein Blatt ein: Seiten, Format, Ränder, Kopfzeile und Rahmen.",
+        "von": 12,
+        "bis": 166
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "seiten",
+      "ton": "10-seiten-und-blatt/ton/seiten.wav",
+      "geschaetzt": false,
+      "dauer": 239,
+      "untertitel": [
+        {
+          "text": "Im Federmäppchen findest du unter Seiten alle Seiten deines Blatts.",
+          "von": 12,
+          "bis": 131
+        },
+        {
+          "text": "Mit der Nadel heftest du den Bereich an den Rand.",
+          "von": 131,
+          "bis": 218
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 259,
+        "schnitt": null,
+        "tempo": 1.083
+      },
+      "zoom": {
+        "x": 0,
+        "y": 71,
+        "b": 429,
+        "h": 908,
+        "ab": 170,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "neue_seite",
+      "ton": "10-seiten-und-blatt/ton/neue_seite.wav",
+      "geschaetzt": false,
+      "dauer": 188,
+      "untertitel": [
+        {
+          "text": "Mit Neue Seite bekommt dein Blatt eine zweite Seite.",
+          "von": 12,
+          "bis": 103
+        },
+        {
+          "text": "Sie liegt unter der ersten.",
+          "von": 103,
+          "bis": 150
+        }
+      ],
+      "bild": {
+        "von": 277,
+        "laenge": 300,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "format",
+      "ton": "10-seiten-und-blatt/ton/format.wav",
+      "geschaetzt": false,
+      "dauer": 238,
+      "untertitel": [
+        {
+          "text": "Im Reiter Blatt wählst du das Format: A4, A5 oder A3, hoch oder quer.",
+          "von": 12,
+          "bis": 135
+        },
+        {
+          "text": "Es gilt für alle Seiten.",
+          "von": 135,
+          "bis": 178
+        }
+      ],
+      "bild": {
+        "von": 577,
+        "laenge": 382,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "raender",
+      "ton": "10-seiten-und-blatt/ton/raender.wav",
+      "geschaetzt": false,
+      "dauer": 225,
+      "untertitel": [
+        {
+          "text": "Darunter stellst du die Ränder ein: schmal, normal oder breit.",
+          "von": 12,
+          "bis": 119
+        },
+        {
+          "text": "Die gestrichelte Linie zeigt, wo der Platz endet.",
+          "von": 119,
+          "bis": 204
+        }
+      ],
+      "bild": {
+        "von": 959,
+        "laenge": 259,
+        "schnitt": null,
+        "tempo": 1.149
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "kopfzeile",
+      "ton": "10-seiten-und-blatt/ton/kopfzeile.wav",
+      "geschaetzt": false,
+      "dauer": 149,
+      "untertitel": [
+        {
+          "text": "Mit einem Klick bekommt jede Seite eine Kopfzeile für Name und Datum.",
+          "von": 12,
+          "bis": 128
+        }
+      ],
+      "bild": {
+        "von": 1217,
+        "laenge": 156,
+        "schnitt": null,
+        "tempo": 1.047
+      },
+      "zoom": {
+        "x": 400,
+        "y": 93,
+        "b": 1333,
+        "h": 751,
+        "ab": 63,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "rahmen",
+      "ton": "10-seiten-und-blatt/ton/rahmen.wav",
+      "geschaetzt": false,
+      "dauer": 353,
+      "untertitel": [
+        {
+          "text": "Unter Seitenrahmen bearbeiten baust du die Kopfzeile aus, zum Beispiel mit der Klasse.",
+          "von": 12,
+          "bis": 165
+        },
+        {
+          "text": "In die Fußzeile kommt die Seitenzahl.",
+          "von": 165,
+          "bis": 231
+        },
+        {
+          "text": "Auf alle Seiten übernimmt den Rahmen für das ganze Blatt.",
+          "von": 231,
+          "bis": 332
+        }
+      ],
+      "bild": {
+        "von": 1373,
+        "laenge": 548,
+        "schnitt": null,
+        "tempo": 1.552
+      },
+      "zoom": {
+        "x": 400,
+        "y": 93,
+        "b": 1333,
+        "h": 751,
+        "ab": 305,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "stil",
+      "ton": "10-seiten-und-blatt/ton/stil.wav",
+      "geschaetzt": false,
+      "dauer": 179,
+      "untertitel": [
+        {
+          "text": "Unter Übungen wählst du den Stil der Rechenfelder: Klassisch, Freundlich oder Bunt.",
+          "von": 12,
+          "bis": 158
+        }
+      ],
+      "bild": {
+        "von": 1921,
+        "laenge": 260,
+        "schnitt": null,
+        "tempo": 1.45
+      },
+      "zoom": {
+        "x": 0,
+        "y": 147,
+        "b": 1333,
+        "h": 749,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ueberblick",
+      "ton": "10-seiten-und-blatt/ton/ueberblick.wav",
+      "geschaetzt": false,
+      "dauer": 213,
+      "untertitel": [
+        {
+          "text": "Mit Seite einpassen siehst du die ganze Seite.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Auch die neue Seite hat jetzt Kopfzeile und Seitenzahl.",
+          "von": 94,
+          "bis": 192
+        }
+      ],
+      "bild": {
+        "von": 2181,
+        "laenge": 329,
+        "schnitt": null,
+        "tempo": 1.549
+      },
+      "zoom": null,
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "10-seiten-und-blatt/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So sieht jedes Blatt aus, wie du es brauchst.",
+        "von": 12,
+        "bis": 87
+      }
+    ]
+  },
+  "dauer": 2136
+}

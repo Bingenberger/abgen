@@ -53,7 +53,7 @@
       ],
       "bild": {
         "von": 18,
-        "laenge": 161,
+        "laenge": 169,
         "schnitt": null,
         "tempo": 1
       },
@@ -62,8 +62,8 @@
         "y": 181,
         "b": 714,
         "h": 165,
-        "ab": 37,
-        "bis": 125
+        "ab": 38,
+        "bis": 132
       },
       "blatt": null
     },
@@ -80,8 +80,8 @@
         }
       ],
       "bild": {
-        "von": 179,
-        "laenge": 95,
+        "von": 187,
+        "laenge": 100,
         "schnitt": null,
         "tempo": 1
       },
@@ -106,10 +106,10 @@
         }
       ],
       "bild": {
-        "von": 274,
-        "laenge": 263,
+        "von": 286,
+        "laenge": 272,
         "schnitt": null,
-        "tempo": 1.239
+        "tempo": 1.281
       },
       "zoom": null,
       "blatt": null
@@ -132,10 +132,10 @@
         }
       ],
       "bild": {
-        "von": 536,
-        "laenge": 216,
+        "von": 558,
+        "laenge": 221,
         "schnitt": null,
-        "tempo": 1.46
+        "tempo": 1.495
       },
       "zoom": null,
       "blatt": null
@@ -158,10 +158,10 @@
         }
       ],
       "bild": {
-        "von": 753,
-        "laenge": 255,
+        "von": 779,
+        "laenge": 254,
         "schnitt": null,
-        "tempo": 1.366
+        "tempo": 1.36
       },
       "zoom": null,
       "blatt": null
@@ -184,10 +184,10 @@
         }
       ],
       "bild": {
-        "von": 1007,
-        "laenge": 180,
+        "von": 1033,
+        "laenge": 183,
         "schnitt": null,
-        "tempo": 1.065
+        "tempo": 1.081
       },
       "zoom": {
         "x": 426,
@@ -222,10 +222,10 @@
         }
       ],
       "bild": {
-        "von": 1188,
-        "laenge": 262,
+        "von": 1216,
+        "laenge": 260,
         "schnitt": null,
-        "tempo": 1.444
+        "tempo": 1.435
       },
       "zoom": null,
       "blatt": null
@@ -248,10 +248,10 @@
         }
       ],
       "bild": {
-        "von": 1449,
-        "laenge": 217,
+        "von": 1476,
+        "laenge": 219,
         "schnitt": null,
-        "tempo": 1.006
+        "tempo": 1.016
       },
       "zoom": {
         "x": 375,
@@ -281,11 +281,11 @@
         }
       ],
       "bild": {
-        "von": 1666,
+        "von": 1695,
         "laenge": 120,
         "schnitt": {
           "ab": 0,
-          "laenge": 5
+          "laenge": 4
         },
         "tempo": 1
       },
@@ -313,17 +313,17 @@
         }
       ],
       "bild": {
-        "von": 1791,
-        "laenge": 178,
+        "von": 1819,
+        "laenge": 179,
         "schnitt": null,
-        "tempo": 1.094
+        "tempo": 1.1
       },
       "zoom": {
         "x": 79,
         "y": 464,
         "b": 395,
         "h": 481,
-        "ab": 94,
+        "ab": 95,
         "bis": null
       },
       "blatt": null
@@ -346,8 +346,8 @@
         }
       ],
       "bild": {
-        "von": 1969,
-        "laenge": 114,
+        "von": 1998,
+        "laenge": 115,
         "schnitt": null,
         "tempo": 1
       },

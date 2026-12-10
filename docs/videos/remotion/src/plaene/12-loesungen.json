@@ -1,0 +1,309 @@
+{
+  "name": "12-loesungen",
+  "nummer": 12,
+  "titel": "Lösungen",
+  "weiter": "Als Nächstes: Drucken",
+  "hinweis": null,
+  "video": "12-loesungen/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "12-loesungen/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 202,
+    "untertitel": [
+      {
+        "text": "In diesem Video legst du Lösungen an: Lösungsfelder, eine Selbstkontrolle und das Lösungsblatt.",
+        "von": 12,
+        "bis": 181
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "rot",
+      "ton": "12-loesungen/ton/rot.wav",
+      "geschaetzt": false,
+      "dauer": 217,
+      "untertitel": [
+        {
+          "text": "Die roten Zahlen sind Lösungen.",
+          "von": 12,
+          "bis": 66
+        },
+        {
+          "text": "Du siehst sie beim Gestalten, auf dem Arbeitsblatt bleiben die Felder leer.",
+          "von": 66,
+          "bis": 196
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 250,
+        "schnitt": null,
+        "tempo": 1.15
+      },
+      "zoom": {
+        "x": 487,
+        "y": 331,
+        "b": 462,
+        "h": 387,
+        "ab": 21,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "textloesung",
+      "ton": "12-loesungen/ton/textloesung.wav",
+      "geschaetzt": false,
+      "dauer": 249,
+      "untertitel": [
+        {
+          "text": "Für eine Antwort in Worten nimmst du eine Textlösung.",
+          "von": 12,
+          "bis": 105
+        },
+        {
+          "text": "Du findest sie unter Üben, Lösen und Prüfen.",
+          "von": 105,
+          "bis": 183
+        },
+        {
+          "text": "Ziehe sie neben die Frage.",
+          "von": 183,
+          "bis": 228
+        }
+      ],
+      "bild": {
+        "von": 268,
+        "laenge": 266,
+        "schnitt": null,
+        "tempo": 1.065
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "loesung_eintragen",
+      "ton": "12-loesungen/ton/loesung_eintragen.wav",
+      "geschaetzt": false,
+      "dauer": 259,
+      "untertitel": [
+        {
+          "text": "Unter Alle Einstellungen trägst du die Lösung ein, zum Beispiel Käfer.",
+          "von": 12,
+          "bis": 132
+        },
+        {
+          "text": "Bei Auch richtig stehen weitere Antworten, mit Komma getrennt.",
+          "von": 132,
+          "bis": 238
+        }
+      ],
+      "bild": {
+        "von": 533,
+        "laenge": 309,
+        "schnitt": null,
+        "tempo": 1.191
+      },
+      "zoom": {
+        "x": 747,
+        "y": 80,
+        "b": 1173,
+        "h": 660,
+        "ab": 134,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "rahmen",
+      "ton": "12-loesungen/ton/rahmen.wav",
+      "geschaetzt": false,
+      "dauer": 163,
+      "untertitel": [
+        {
+          "text": "Unter Rahmen wählst du einen Kasten, einen Unterstrich oder keinen Rahmen.",
+          "von": 12,
+          "bis": 142
+        }
+      ],
+      "bild": {
+        "von": 842,
+        "laenge": 170,
+        "schnitt": null,
+        "tempo": 1.047
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "selbstkontrolle",
+      "ton": "12-loesungen/ton/selbstkontrolle.wav",
+      "geschaetzt": false,
+      "dauer": 210,
+      "untertitel": [
+        {
+          "text": "Mit einer Selbstkontrolle prüfen die Kinder ihre Ergebnisse selbst.",
+          "von": 12,
+          "bis": 133
+        },
+        {
+          "text": "Ziehe sie unter die Aufgaben.",
+          "von": 133,
+          "bis": 185
+        }
+      ],
+      "bild": {
+        "von": 1012,
+        "laenge": 336,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "verknuepfen",
+      "ton": "12-loesungen/ton/verknuepfen.wav",
+      "geschaetzt": false,
+      "dauer": 263,
+      "untertitel": [
+        {
+          "text": "Kreuze an, welche Felder dazugehören.",
+          "von": 12,
+          "bis": 79
+        },
+        {
+          "text": "abgen mischt ihre Lösungen mit ein paar falschen Ergebnissen.",
+          "von": 79,
+          "bis": 188
+        },
+        {
+          "text": "Als Motiv passt hier der Igel.",
+          "von": 188,
+          "bis": 242
+        }
+      ],
+      "bild": {
+        "von": 1348,
+        "laenge": 349,
+        "schnitt": null,
+        "tempo": 1.324
+      },
+      "zoom": {
+        "x": 507,
+        "y": 347,
+        "b": 1387,
+        "h": 780,
+        "ab": 145,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "drucken",
+      "ton": "12-loesungen/ton/drucken.wav",
+      "geschaetzt": false,
+      "dauer": 276,
+      "untertitel": [
+        {
+          "text": "Beim Drucken wählst du Arbeitsblatt und Lösungsblatt.",
+          "von": 12,
+          "bis": 102
+        }
+      ],
+      "bild": {
+        "von": 1697,
+        "laenge": 441,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "arbeitsblatt",
+      "ton": "12-loesungen/ton/arbeitsblatt.wav",
+      "geschaetzt": false,
+      "dauer": 179,
+      "untertitel": [
+        {
+          "text": "Auf dem Arbeitsblatt sind die Lösungsfelder leer.",
+          "von": 12,
+          "bis": 100
+        },
+        {
+          "text": "Die Selbstkontrolle steht unten.",
+          "von": 100,
+          "bis": 158
+        }
+      ],
+      "bild": {
+        "von": 2138,
+        "laenge": 151,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 6
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "12-loesungen/arbeitsblatt.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "loesungsblatt",
+      "ton": "12-loesungen/ton/loesungsblatt.wav",
+      "geschaetzt": false,
+      "dauer": 234,
+      "untertitel": [
+        {
+          "text": "Auf dem Lösungsblatt stehen alle Lösungen in Rot.",
+          "von": 12,
+          "bis": 101
+        },
+        {
+          "text": "In der Selbstkontrolle sind die richtigen Ergebnisse markiert.",
+          "von": 101,
+          "bis": 213
+        }
+      ],
+      "bild": {
+        "von": 2295,
+        "laenge": 205,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 4
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "12-loesungen/loesungsblatt.png",
+        "ab": 0
+      }
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "12-loesungen/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So hast du zu jedem Blatt gleich die passende Lösung.",
+        "von": 12,
+        "bis": 100
+      }
+    ]
+  },
+  "dauer": 2417
+}

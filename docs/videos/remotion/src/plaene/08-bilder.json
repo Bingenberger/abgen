@@ -1,0 +1,375 @@
+{
+  "name": "08-bilder",
+  "nummer": 8,
+  "titel": "Bilder",
+  "weiter": "Als Nächstes: Gestalten",
+  "hinweis": "Bilder: ARASAAC (CC BY-NC-SA), BildWort",
+  "video": "08-bilder/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "08-bilder/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 229,
+    "untertitel": [
+      {
+        "text": "In diesem Video holst du Bilder auf dein Arbeitsblatt: aus der Bildsuche, von deinem Rechner und als Piktogramm.",
+        "von": 12,
+        "bis": 208
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "oeffnen",
+      "ton": "08-bilder/ton/oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 147,
+      "untertitel": [
+        {
+          "text": "Im Federmäppchen unter Bilder findest du Bild suchen und Hochladen.",
+          "von": 12,
+          "bis": 126
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 215,
+        "schnitt": null,
+        "tempo": 1.463
+      },
+      "zoom": {
+        "x": 573,
+        "y": 699,
+        "b": 773,
+        "h": 291,
+        "ab": 55,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "datenschutz",
+      "ton": "08-bilder/ton/datenschutz.wav",
+      "geschaetzt": false,
+      "dauer": 278,
+      "untertitel": [
+        {
+          "text": "Bei der ersten Suche siehst du diesen Hinweis.",
+          "von": 12,
+          "bis": 91
+        },
+        {
+          "text": "Dein Browser fragt die Bildsammlungen direkt.",
+          "von": 91,
+          "bis": 169
+        },
+        {
+          "text": "Gib deshalb nie Namen von Kindern als Suchwort ein.",
+          "von": 169,
+          "bis": 257
+        }
+      ],
+      "bild": {
+        "von": 233,
+        "laenge": 408,
+        "schnitt": null,
+        "tempo": 1.471
+      },
+      "zoom": {
+        "x": 601,
+        "y": 429,
+        "b": 717,
+        "h": 378,
+        "ab": 45,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "arasaac",
+      "ton": "08-bilder/ton/arasaac.wav",
+      "geschaetzt": false,
+      "dauer": 274,
+      "untertitel": [
+        {
+          "text": "Unter ARASAAC suchst du Piktogramme.",
+          "von": 12,
+          "bis": 75
+        },
+        {
+          "text": "Gib ein Wort ein, zum Beispiel Igel, und klicke auf Suchen.",
+          "von": 75,
+          "bis": 179
+        },
+        {
+          "text": "Der Bildnachweis kommt von selbst ins PDF.",
+          "von": 179,
+          "bis": 253
+        }
+      ],
+      "bild": {
+        "von": 641,
+        "laenge": 357,
+        "schnitt": null,
+        "tempo": 1.306
+      },
+      "zoom": {
+        "x": 584,
+        "y": 259,
+        "b": 752,
+        "h": 562,
+        "ab": 159,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "einfuegen",
+      "ton": "08-bilder/ton/einfuegen.wav",
+      "geschaetzt": false,
+      "dauer": 158,
+      "untertitel": [
+        {
+          "text": "Ein Klick auf das Bild, und es ist auf dem Blatt.",
+          "von": 12,
+          "bis": 95
+        },
+        {
+          "text": "Ziehe es an seinen Platz.",
+          "von": 95,
+          "bis": 137
+        }
+      ],
+      "bild": {
+        "von": 999,
+        "laenge": 246,
+        "schnitt": null,
+        "tempo": 1.557
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "bildwort",
+      "ton": "08-bilder/ton/bildwort.wav",
+      "geschaetzt": false,
+      "dauer": 440,
+      "untertitel": [
+        {
+          "text": "BildWort hat viele farbige Symbole.",
+          "von": 12,
+          "bis": 74
+        },
+        {
+          "text": "Wechsle oben zum Reiter BildWort und suche zum Beispiel nach Apfel.",
+          "von": 74,
+          "bis": 192
+        },
+        {
+          "text": "Die Treffer brauchen manchmal einen Moment.",
+          "von": 192,
+          "bis": 268
+        },
+        {
+          "text": "Dann wählst du ein Bild aus.",
+          "von": 268,
+          "bis": 317
+        }
+      ],
+      "bild": {
+        "von": 1245,
+        "laenge": 704,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 584,
+        "y": 68,
+        "b": 752,
+        "h": 945,
+        "ab": 260,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "hochladen",
+      "ton": "08-bilder/ton/hochladen.wav",
+      "geschaetzt": false,
+      "dauer": 255,
+      "untertitel": [
+        {
+          "text": "Eigene Bilder holst du mit Hochladen.",
+          "von": 12,
+          "bis": 76
+        },
+        {
+          "text": "Wähle die Datei aus, zum Beispiel eine gemalte Sonne, und gib ihr einen Namen.",
+          "von": 76,
+          "bis": 212
+        }
+      ],
+      "bild": {
+        "von": 1948,
+        "laenge": 408,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 584,
+        "y": 100,
+        "b": 752,
+        "h": 881,
+        "ab": 74,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "lizenz",
+      "ton": "08-bilder/ton/lizenz.wav",
+      "geschaetzt": false,
+      "dauer": 275,
+      "untertitel": [
+        {
+          "text": "Gib an, wem das Bild gehört und unter welcher Lizenz es steht.",
+          "von": 12,
+          "bis": 118
+        },
+        {
+          "text": "Mit Einfügen kommt es aufs Blatt.",
+          "von": 118,
+          "bis": 175
+        }
+      ],
+      "bild": {
+        "von": 2357,
+        "laenge": 441,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 588,
+        "y": 614,
+        "b": 744,
+        "h": 395,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "piktogramm",
+      "ton": "08-bilder/ton/piktogramm.wav",
+      "geschaetzt": false,
+      "dauer": 267,
+      "untertitel": [
+        {
+          "text": "Unter Gestalten gibt es außerdem Piktogramme für Arbeitsanweisungen.",
+          "von": 12,
+          "bis": 134
+        },
+        {
+          "text": "In den Einstellungen wählst du das Symbol, zum Beispiel Lesen.",
+          "von": 134,
+          "bis": 246
+        }
+      ],
+      "bild": {
+        "von": 2797,
+        "laenge": 347,
+        "schnitt": null,
+        "tempo": 1.301
+      },
+      "zoom": {
+        "x": 1477,
+        "y": 167,
+        "b": 440,
+        "h": 911,
+        "ab": 145,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "farbe",
+      "ton": "08-bilder/ton/farbe.wav",
+      "geschaetzt": false,
+      "dauer": 146,
+      "untertitel": [
+        {
+          "text": "Mit Hintergrund und Symbolfarbe wird daraus eine farbige Kachel.",
+          "von": 12,
+          "bis": 125
+        }
+      ],
+      "bild": {
+        "von": 3145,
+        "laenge": 233,
+        "schnitt": null,
+        "tempo": 1.593
+      },
+      "zoom": {
+        "x": 840,
+        "y": 467,
+        "b": 241,
+        "h": 261,
+        "ab": 90,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ergebnis",
+      "ton": "08-bilder/ton/ergebnis.wav",
+      "geschaetzt": false,
+      "dauer": 256,
+      "untertitel": [
+        {
+          "text": "Jetzt hat dein Blatt einen Igel, einen Apfel, eine Sonne und ein Piktogramm.",
+          "von": 12,
+          "bis": 146
+        },
+        {
+          "text": "Deine Bilder bleiben in diesem Browser gespeichert.",
+          "von": 146,
+          "bis": 235
+        }
+      ],
+      "bild": {
+        "von": 3378,
+        "laenge": 285,
+        "schnitt": null,
+        "tempo": 1.112
+      },
+      "zoom": {
+        "x": 513,
+        "y": 286,
+        "b": 895,
+        "h": 415,
+        "ab": 73,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "08-bilder/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 210,
+    "untertitel": [
+      {
+        "text": "So findest du für jedes Blatt passende Bilder.",
+        "von": 12,
+        "bis": 89
+      }
+    ]
+  },
+  "dauer": 2935
+}

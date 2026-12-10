@@ -12,33 +12,33 @@
   },
   "intro": {
     "id": "intro",
-    "ton": null,
-    "geschaetzt": true,
-    "dauer": 265,
+    "ton": "17-nur-mit-server/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 224,
     "untertitel": [
       {
         "text": "Betreibt deine Schule abgen auf einem eigenen Server, kannst du noch mehr.",
         "von": 12,
-        "bis": 171
+        "bis": 143
       },
       {
         "text": "Dieses Video zeigt, was dazukommt.",
-        "von": 171,
-        "bis": 244
+        "von": 143,
+        "bis": 203
       }
     ]
   },
   "szenen": [
     {
       "id": "anmelden",
-      "ton": null,
-      "geschaetzt": true,
+      "ton": "17-nur-mit-server/ton/anmelden.wav",
+      "geschaetzt": false,
       "dauer": 185,
       "untertitel": [
         {
           "text": "Du meldest dich mit deiner E-Mail-Adresse und deinem Passwort an.",
           "von": 12,
-          "bis": 148
+          "bis": 120
         }
       ],
       "bild": {
@@ -52,19 +52,19 @@
     },
     {
       "id": "konto",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 347,
+      "ton": "17-nur-mit-server/ton/konto.wav",
+      "geschaetzt": false,
+      "dauer": 245,
       "untertitel": [
         {
           "text": "Deine Blätter liegen dann auf dem Server der Schule.",
           "von": 12,
-          "bis": 139
+          "bis": 98
         },
         {
           "text": "Du erreichst sie von jedem Gerät aus, und niemand muss sie von Hand sichern.",
-          "von": 139,
-          "bis": 326
+          "von": 98,
+          "bis": 224
         }
       ],
       "bild": {
@@ -85,141 +85,141 @@
     },
     {
       "id": "teilen",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 333,
+      "ton": "17-nur-mit-server/ton/teilen.wav",
+      "geschaetzt": false,
+      "dauer": 258,
       "untertitel": [
         {
           "text": "Unter Teilen legst du einen privaten Link an.",
           "von": 12,
-          "bis": 125
+          "bis": 90
         },
         {
           "text": "Wer ihn kennt, kann das Blatt ansehen und als PDF laden, aber nicht ändern.",
-          "von": 125,
-          "bis": 312
+          "von": 90,
+          "bis": 219
         }
       ],
       "bild": {
         "von": 478,
         "laenge": 412,
         "schnitt": null,
-        "tempo": 1.238
+        "tempo": 1.6
       },
       "zoom": {
         "x": 357,
         "y": 54,
         "b": 1205,
         "h": 971,
-        "ab": 172,
+        "ab": 133,
         "bis": null
       },
       "blatt": null
     },
     {
       "id": "gemeinsam",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 388,
+      "ton": "17-nur-mit-server/ton/gemeinsam.wav",
+      "geschaetzt": false,
+      "dauer": 324,
       "untertitel": [
         {
           "text": "Mit Gemeinsam bearbeiten arbeitest du zusammen mit Kolleginnen und Kollegen am selben Blatt.",
           "von": 12,
-          "bis": 204
+          "bis": 170
         },
         {
           "text": "Du siehst, wer gerade dabei ist, und jede Änderung erscheint sofort bei allen.",
-          "von": 204,
-          "bis": 367
+          "von": 170,
+          "bis": 303
         }
       ],
       "bild": {
         "von": 890,
         "laenge": 516,
         "schnitt": null,
-        "tempo": 1.33
+        "tempo": 1.589
       },
       "zoom": {
         "x": 1130,
         "y": 53,
         "b": 427,
         "h": 295,
-        "ab": 202,
-        "bis": 259
+        "ab": 169,
+        "bis": 216
       },
       "blatt": null
     },
     {
       "id": "fassungen",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 224,
+      "ton": "17-nur-mit-server/ton/fassungen.wav",
+      "geschaetzt": false,
+      "dauer": 181,
       "untertitel": [
         {
           "text": "Unter Fassungen findest du frühere Stände deines Blatts und holst sie bei Bedarf zurück.",
           "von": 12,
-          "bis": 203
+          "bis": 160
         }
       ],
       "bild": {
         "von": 1406,
         "laenge": 266,
         "schnitt": null,
-        "tempo": 1.186
+        "tempo": 1.469
       },
       "zoom": {
         "x": 357,
         "y": 350,
         "b": 1205,
         "h": 381,
-        "ab": 120,
+        "ab": 97,
         "bis": null
       },
       "blatt": null
     },
     {
       "id": "smartphone",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 265,
+      "ton": "17-nur-mit-server/ton/smartphone.wav",
+      "geschaetzt": false,
+      "dauer": 203,
       "untertitel": [
         {
           "text": "Vom Smartphone schickst du ein Foto direkt aufs Blatt.",
           "von": 12,
-          "bis": 141
+          "bis": 107
         },
         {
           "text": "Scanne dazu einfach den Code mit dem Handy.",
-          "von": 141,
-          "bis": 244
+          "von": 107,
+          "bis": 182
         }
       ],
       "bild": {
         "von": 1671,
         "laenge": 285,
         "schnitt": null,
-        "tempo": 1.077
+        "tempo": 1.405
       },
       "zoom": {
         "x": 571,
         "y": 54,
         "b": 779,
         "h": 971,
-        "ab": 136,
+        "ab": 105,
         "bis": null
       },
       "blatt": null
     },
     {
       "id": "pdf",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 183,
+      "ton": "17-nur-mit-server/ton/pdf.wav",
+      "geschaetzt": false,
+      "dauer": 162,
       "untertitel": [
         {
           "text": "Gedruckt wird hier als fertiges PDF, ganz ohne Einstellungen im Browser.",
           "von": 12,
-          "bis": 162
+          "bis": 137
         }
       ],
       "bild": {
@@ -229,43 +229,43 @@
           "ab": 140,
           "laenge": 41
         },
-        "tempo": 1.417
+        "tempo": 1.6
       },
       "zoom": null,
       "blatt": {
         "datei": "17-nur-mit-server/pdf.png",
-        "ab": 99
+        "ab": 88
       }
     },
     {
       "id": "schulbibliothek",
-      "ton": null,
-      "geschaetzt": true,
-      "dauer": 306,
+      "ton": "17-nur-mit-server/ton/schulbibliothek.wav",
+      "geschaetzt": false,
+      "dauer": 240,
       "untertitel": [
         {
           "text": "Gelungene Blätter gibst du für die Schule frei.",
           "von": 12,
-          "bis": 119
+          "bis": 93
         },
         {
           "text": "In der Schulbibliothek finden alle sie und machen sich eine eigene Kopie.",
-          "von": 119,
-          "bis": 285
+          "von": 93,
+          "bis": 219
         }
       ],
       "bild": {
         "von": 2257,
         "laenge": 356,
         "schnitt": null,
-        "tempo": 1.164
+        "tempo": 1.482
       },
       "zoom": {
         "x": 107,
         "y": 312,
         "b": 1707,
         "h": 597,
-        "ab": 195,
+        "ab": 153,
         "bis": null
       },
       "blatt": null
@@ -273,16 +273,16 @@
   ],
   "outro": {
     "id": "outro",
-    "ton": null,
-    "geschaetzt": true,
-    "dauer": 224,
+    "ton": "17-nur-mit-server/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 176,
     "untertitel": [
       {
         "text": "Ob deine Schule die Serverfassung nutzt, weiß die Person, die abgen bei euch betreut.",
         "von": 12,
-        "bis": 203
+        "bis": 155
       }
     ]
   },
-  "dauer": 2720
+  "dauer": 2198
 }

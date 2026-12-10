@@ -1,0 +1,317 @@
+{
+  "name": "13-drucken",
+  "nummer": 13,
+  "titel": "Drucken",
+  "weiter": "Als Nächstes: Tafelbild",
+  "hinweis": null,
+  "video": "13-drucken/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "13-drucken/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 217,
+    "untertitel": [
+      {
+        "text": "In diesem Video lernst du den Druckdialog kennen: Lösungsblatt, Varianten, neue Zahlen und die Vorschau.",
+        "von": 12,
+        "bis": 196
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "dialog",
+      "ton": "13-drucken/ton/dialog.wav",
+      "geschaetzt": false,
+      "dauer": 154,
+      "untertitel": [
+        {
+          "text": "Klicke oben auf Drucken.",
+          "von": 12,
+          "bis": 54
+        },
+        {
+          "text": "Zuerst wählst du, welche Blätter du brauchst.",
+          "von": 54,
+          "bis": 133
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 185,
+        "schnitt": null,
+        "tempo": 1.201
+      },
+      "zoom": {
+        "x": 361,
+        "y": 267,
+        "b": 1197,
+        "h": 258,
+        "ab": 79,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "loesungsblatt",
+      "ton": "13-drucken/ton/loesungsblatt.wav",
+      "geschaetzt": false,
+      "dauer": 156,
+      "untertitel": [
+        {
+          "text": "Mit Arbeitsblatt und Lösungsblatt kommt zu jedem Blatt die Lösung dazu.",
+          "von": 12,
+          "bis": 135
+        }
+      ],
+      "bild": {
+        "von": 203,
+        "laenge": 157,
+        "schnitt": null,
+        "tempo": 1.005
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "wuerfeln",
+      "ton": "13-drucken/ton/wuerfeln.wav",
+      "geschaetzt": false,
+      "dauer": 220,
+      "untertitel": [
+        {
+          "text": "Aufgaben für diesen Druck neu würfeln gibt dem Ausdruck neue Zahlen.",
+          "von": 12,
+          "bis": 130
+        },
+        {
+          "text": "Dein Blatt im Editor bleibt, wie es ist.",
+          "von": 130,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 360,
+        "laenge": 231,
+        "schnitt": null,
+        "tempo": 1.052
+      },
+      "zoom": {
+        "x": 361,
+        "y": 554,
+        "b": 1197,
+        "h": 247,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "varianten",
+      "ton": "13-drucken/ton/varianten.wav",
+      "geschaetzt": false,
+      "dauer": 296,
+      "untertitel": [
+        {
+          "text": "Bei Varianten trägst du zum Beispiel drei ein.",
+          "von": 12,
+          "bis": 92
+        },
+        {
+          "text": "Dann entstehen die Blätter A, B und C mit denselben Aufgaben, aber anderen Zahlen.",
+          "von": 92,
+          "bis": 235
+        },
+        {
+          "text": "So schreibt niemand ab.",
+          "von": 235,
+          "bis": 275
+        }
+      ],
+      "bild": {
+        "von": 591,
+        "laenge": 240,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 361,
+        "y": 467,
+        "b": 1197,
+        "h": 333,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "druckeinstellungen",
+      "ton": "13-drucken/ton/druckeinstellungen.wav",
+      "geschaetzt": false,
+      "dauer": 339,
+      "untertitel": [
+        {
+          "text": "Gedruckt wird über deinen Browser.",
+          "von": 12,
+          "bis": 73
+        },
+        {
+          "text": "Stelle dort die Ränder auf Keine, die Skalierung auf hundert Prozent und schalte die Hintergrundgrafiken ein.",
+          "von": 73,
+          "bis": 268
+        },
+        {
+          "text": "Als PDF speichern geht auch.",
+          "von": 268,
+          "bis": 318
+        }
+      ],
+      "bild": {
+        "von": 831,
+        "laenge": 354,
+        "schnitt": null,
+        "tempo": 1.044
+      },
+      "zoom": {
+        "x": 375,
+        "y": 191,
+        "b": 1171,
+        "h": 239,
+        "ab": 97,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "blatt_a",
+      "ton": "13-drucken/ton/blatt_a.wav",
+      "geschaetzt": false,
+      "dauer": 133,
+      "untertitel": [
+        {
+          "text": "Das ist Variante A.",
+          "von": 12,
+          "bis": 45
+        },
+        {
+          "text": "Der Buchstabe steht klein oben rechts.",
+          "von": 45,
+          "bis": 112
+        }
+      ],
+      "bild": {
+        "von": 1185,
+        "laenge": 135,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 5
+        },
+        "tempo": 1.017
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "13-drucken/variante-a.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "loesung_a",
+      "ton": "13-drucken/ton/loesung_a.wav",
+      "geschaetzt": false,
+      "dauer": 110,
+      "untertitel": [
+        {
+          "text": "Direkt dahinter kommt das Lösungsblatt zu A.",
+          "von": 12,
+          "bis": 89
+        }
+      ],
+      "bild": {
+        "von": 1326,
+        "laenge": 105,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 4
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "13-drucken/loesung-a.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "blatt_b",
+      "ton": "13-drucken/ton/blatt_b.wav",
+      "geschaetzt": false,
+      "dauer": 127,
+      "untertitel": [
+        {
+          "text": "Variante B hat andere Zahlen, aber dieselben Aufgaben.",
+          "von": 12,
+          "bis": 106
+        }
+      ],
+      "bild": {
+        "von": 1434,
+        "laenge": 135,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 4
+        },
+        "tempo": 1.058
+      },
+      "zoom": null,
+      "blatt": {
+        "datei": "13-drucken/variante-b.png",
+        "ab": 0
+      }
+    },
+    {
+      "id": "vorschau",
+      "ton": "13-drucken/ton/vorschau.wav",
+      "geschaetzt": false,
+      "dauer": 350,
+      "untertitel": [
+        {
+          "text": "Mit Vorschau öffnet abgen die Druckansicht in einem neuen Tab.",
+          "von": 12,
+          "bis": 118
+        },
+        {
+          "text": "Dort siehst du alle Blätter vorher, hier die Varianten A, B und C.",
+          "von": 118,
+          "bis": 232
+        }
+      ],
+      "bild": {
+        "von": 1573,
+        "laenge": 560,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "13-drucken/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So druckst du genau die Blätter, die du für deine Klasse brauchst.",
+        "von": 12,
+        "bis": 116
+      }
+    ]
+  },
+  "dauer": 2267
+}

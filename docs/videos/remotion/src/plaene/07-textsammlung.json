@@ -1,0 +1,309 @@
+{
+  "name": "07-textsammlung",
+  "nummer": 7,
+  "titel": "Textsammlung",
+  "weiter": "Als Nächstes: Bilder",
+  "hinweis": null,
+  "video": "07-textsammlung/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "07-textsammlung/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 258,
+    "untertitel": [
+      {
+        "text": "abgen bringt eine Sammlung mit Lese- und Übungstexten für Klasse 1 bis 4 mit.",
+        "von": 12,
+        "bis": 152
+      },
+      {
+        "text": "In diesem Video setzt du einen Text aufs Blatt.",
+        "von": 152,
+        "bis": 237
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "oeffnen",
+      "ton": "07-textsammlung/ton/oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 179,
+      "untertitel": [
+        {
+          "text": "Öffne im Federmäppchen Üben und dann Fertiges.",
+          "von": 12,
+          "bis": 92
+        },
+        {
+          "text": "Hier findest du die Texte.",
+          "von": 92,
+          "bis": 138
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 286,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 573,
+        "y": 549,
+        "b": 773,
+        "h": 440,
+        "ab": 90,
+        "bis": 151
+      },
+      "blatt": null
+    },
+    {
+      "id": "filtern",
+      "ton": "07-textsammlung/ton/filtern.wav",
+      "geschaetzt": false,
+      "dauer": 232,
+      "untertitel": [
+        {
+          "text": "Oben filterst du nach Thema, Klasse, Länge, Textsorte und Schwerpunkt.",
+          "von": 12,
+          "bis": 138
+        },
+        {
+          "text": "Wir nehmen Klasse 2 und das Thema Tiere.",
+          "von": 138,
+          "bis": 211
+        }
+      ],
+      "bild": {
+        "von": 304,
+        "laenge": 368,
+        "schnitt": null,
+        "tempo": 1.591
+      },
+      "zoom": {
+        "x": 183,
+        "y": 194,
+        "b": 1555,
+        "h": 123,
+        "ab": 2,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "treffer",
+      "ton": "07-textsammlung/ton/treffer.wav",
+      "geschaetzt": false,
+      "dauer": 159,
+      "untertitel": [
+        {
+          "text": "Links stehen die passenden Texte.",
+          "von": 12,
+          "bis": 70
+        },
+        {
+          "text": "Klicke einen an, zum Beispiel Der Igel.",
+          "von": 70,
+          "bis": 138
+        }
+      ],
+      "bild": {
+        "von": 673,
+        "laenge": 217,
+        "schnitt": null,
+        "tempo": 1.364
+      },
+      "zoom": {
+        "x": 193,
+        "y": 459,
+        "b": 512,
+        "h": 390,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "fassung",
+      "ton": "07-textsammlung/ton/fassung.wav",
+      "geschaetzt": false,
+      "dauer": 220,
+      "untertitel": [
+        {
+          "text": "Rechts siehst du den Text.",
+          "von": 12,
+          "bis": 57
+        },
+        {
+          "text": "Die meisten Texte gibt es kurz, mittel und lang.",
+          "von": 57,
+          "bis": 139
+        },
+        {
+          "text": "So passt du ihn an deine Klasse an.",
+          "von": 139,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 889,
+        "laenge": 347,
+        "schnitt": null,
+        "tempo": 1.58
+      },
+      "zoom": {
+        "x": 684,
+        "y": 459,
+        "b": 1043,
+        "h": 390,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "lesetext",
+      "ton": "07-textsammlung/ton/lesetext.wav",
+      "geschaetzt": false,
+      "dauer": 217,
+      "untertitel": [
+        {
+          "text": "Als Lesetext setzt den Text aufs Blatt, mit Überschrift.",
+          "von": 12,
+          "bis": 109
+        },
+        {
+          "text": "Du kannst ihn danach wie jedes Textfeld bearbeiten.",
+          "von": 109,
+          "bis": 196
+        }
+      ],
+      "bild": {
+        "von": 1236,
+        "laenge": 253,
+        "schnitt": null,
+        "tempo": 1.164
+      },
+      "zoom": {
+        "x": 478,
+        "y": 389,
+        "b": 963,
+        "h": 415,
+        "ab": 89,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "rueckgaengig",
+      "ton": "07-textsammlung/ton/rueckgaengig.wav",
+      "geschaetzt": false,
+      "dauer": 155,
+      "untertitel": [
+        {
+          "text": "Doch lieber etwas anderes?",
+          "von": 12,
+          "bis": 57
+        },
+        {
+          "text": "Mit Rückgängig oben ist der Text wieder weg.",
+          "von": 57,
+          "bis": 134
+        }
+      ],
+      "bild": {
+        "von": 1489,
+        "laenge": 186,
+        "schnitt": null,
+        "tempo": 1.198
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "abschreibtext",
+      "ton": "07-textsammlung/ton/abschreibtext.wav",
+      "geschaetzt": false,
+      "dauer": 277,
+      "untertitel": [
+        {
+          "text": "Deine Filter bleiben erhalten.",
+          "von": 12,
+          "bis": 66
+        },
+        {
+          "text": "Wähle zum Beispiel das Gedicht Die Schnecke und klicke auf Als Abschreibtext.",
+          "von": 66,
+          "bis": 203
+        }
+      ],
+      "bild": {
+        "von": 1675,
+        "laenge": 443,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 786,
+        "y": 698,
+        "b": 350,
+        "h": 219,
+        "ab": 191,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "linien",
+      "ton": "07-textsammlung/ton/linien.wav",
+      "geschaetzt": false,
+      "dauer": 248,
+      "untertitel": [
+        {
+          "text": "Jetzt steht der Text oben, darunter kommen Schreiblinien in der Lineatur der Klasse.",
+          "von": 12,
+          "bis": 160
+        },
+        {
+          "text": "Hier schreiben die Kinder den Text ab.",
+          "von": 160,
+          "bis": 227
+        }
+      ],
+      "bild": {
+        "von": 2119,
+        "laenge": 310,
+        "schnitt": null,
+        "tempo": 1.251
+      },
+      "zoom": {
+        "x": 505,
+        "y": 223,
+        "b": 910,
+        "h": 857,
+        "ab": 12,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "07-textsammlung/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 175,
+    "untertitel": [
+      {
+        "text": "So hast du in wenigen Klicks einen passenden Lese- oder Abschreibtext auf dem Blatt.",
+        "von": 12,
+        "bis": 154
+      }
+    ]
+  },
+  "dauer": 2120
+}

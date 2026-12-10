@@ -1,0 +1,349 @@
+{
+  "name": "02-texte-gestalten",
+  "nummer": 2,
+  "titel": "Texte gestalten",
+  "weiter": "Als Nächstes: Lineaturen",
+  "hinweis": null,
+  "video": "02-texte-gestalten/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "02-texte-gestalten/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 201,
+    "untertitel": [
+      {
+        "text": "In diesem Video gestaltest du Texte: Schrift, Größe, Effekte, Silben und die Rechtschreibprüfung.",
+        "von": 12,
+        "bis": 180
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "text",
+      "ton": "02-texte-gestalten/ton/text.wav",
+      "geschaetzt": false,
+      "dauer": 299,
+      "untertitel": [
+        {
+          "text": "Ziehe unter Schreiben ein Textfeld auf das Blatt und schreibe los.",
+          "von": 12,
+          "bis": 123
+        },
+        {
+          "text": "Am Rand ziehst du das Feld breiter.",
+          "von": 123,
+          "bis": 182
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 478,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "textleiste",
+      "ton": "02-texte-gestalten/ton/textleiste.wav",
+      "geschaetzt": false,
+      "dauer": 204,
+      "untertitel": [
+        {
+          "text": "Beim Schreiben erscheint die Textleiste.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Markiere ein Wort und mache es zum Beispiel fett und rot.",
+          "von": 82,
+          "bis": 183
+        }
+      ],
+      "bild": {
+        "von": 496,
+        "laenge": 310,
+        "schnitt": null,
+        "tempo": 1.524
+      },
+      "zoom": {
+        "x": 466,
+        "y": 296,
+        "b": 1150,
+        "h": 576,
+        "ab": 72,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "karte",
+      "ton": "02-texte-gestalten/ton/karte.wav",
+      "geschaetzt": false,
+      "dauer": 199,
+      "untertitel": [
+        {
+          "text": "Klickst du das Feld an, erscheint daneben die Karte am Feld.",
+          "von": 12,
+          "bis": 117
+        },
+        {
+          "text": "Dort öffnest du Alle Einstellungen.",
+          "von": 117,
+          "bis": 178
+        }
+      ],
+      "bild": {
+        "von": 807,
+        "laenge": 249,
+        "schnitt": null,
+        "tempo": 1.249
+      },
+      "zoom": {
+        "x": 466,
+        "y": 296,
+        "b": 1118,
+        "h": 289,
+        "ab": 46,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "schrift",
+      "ton": "02-texte-gestalten/ton/schrift.wav",
+      "geschaetzt": false,
+      "dauer": 164,
+      "untertitel": [
+        {
+          "text": "Unter Schrift wählst du eine Schulschrift, zum Beispiel die Grundschrift.",
+          "von": 12,
+          "bis": 143
+        }
+      ],
+      "bild": {
+        "von": 1055,
+        "laenge": 173,
+        "schnitt": null,
+        "tempo": 1.058
+      },
+      "zoom": {
+        "x": 1420,
+        "y": 226,
+        "b": 500,
+        "h": 299,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "groesse",
+      "ton": "02-texte-gestalten/ton/groesse.wav",
+      "geschaetzt": false,
+      "dauer": 166,
+      "untertitel": [
+        {
+          "text": "Daneben stellst du die Schriftgröße in Punkt ein.",
+          "von": 12,
+          "bis": 96
+        },
+        {
+          "text": "Das gilt für das ganze Feld.",
+          "von": 96,
+          "bis": 145
+        }
+      ],
+      "bild": {
+        "von": 1228,
+        "laenge": 210,
+        "schnitt": null,
+        "tempo": 1.269
+      },
+      "zoom": {
+        "x": 453,
+        "y": 283,
+        "b": 1434,
+        "h": 175,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "effekte",
+      "ton": "02-texte-gestalten/ton/effekte.wav",
+      "geschaetzt": false,
+      "dauer": 260,
+      "untertitel": [
+        {
+          "text": "Unter Effekte machst du aus dem Text eine Übung.",
+          "von": 12,
+          "bis": 97
+        },
+        {
+          "text": "Lückentext lässt Wörter weg, Rückwärts dreht sie um.",
+          "von": 97,
+          "bis": 189
+        },
+        {
+          "text": "Effekte lassen sich stapeln.",
+          "von": 189,
+          "bis": 239
+        }
+      ],
+      "bild": {
+        "von": 1438,
+        "laenge": 303,
+        "schnitt": null,
+        "tempo": 1.164
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "entfernen",
+      "ton": "02-texte-gestalten/ton/entfernen.wav",
+      "geschaetzt": false,
+      "dauer": 159,
+      "untertitel": [
+        {
+          "text": "Mit Entfernen ist ein Effekt wieder weg.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Dein Text bleibt dabei erhalten.",
+          "von": 82,
+          "bis": 138
+        }
+      ],
+      "bild": {
+        "von": 1741,
+        "laenge": 185,
+        "schnitt": null,
+        "tempo": 1.168
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "silben",
+      "ton": "02-texte-gestalten/ton/silben.wav",
+      "geschaetzt": false,
+      "dauer": 257,
+      "untertitel": [
+        {
+          "text": "Unter Text findest du die Lesehilfen.",
+          "von": 12,
+          "bis": 78
+        },
+        {
+          "text": "Silbenfarben und Silbenbögen zeigen die Sprechsilben.",
+          "von": 78,
+          "bis": 173
+        },
+        {
+          "text": "abgen trennt die Wörter von selbst.",
+          "von": 173,
+          "bis": 236
+        }
+      ],
+      "bild": {
+        "von": 1926,
+        "laenge": 369,
+        "schnitt": null,
+        "tempo": 1.434
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "pruefen",
+      "ton": "02-texte-gestalten/ton/pruefen.wav",
+      "geschaetzt": false,
+      "dauer": 205,
+      "untertitel": [
+        {
+          "text": "Oben zeigt Prüfen, wie viele unbekannte Wörter im ganzen Blatt stehen.",
+          "von": 12,
+          "bis": 136
+        },
+        {
+          "text": "Ein Klick öffnet die Liste.",
+          "von": 136,
+          "bis": 184
+        }
+      ],
+      "bild": {
+        "von": 2295,
+        "laenge": 234,
+        "schnitt": null,
+        "tempo": 1.14
+      },
+      "zoom": {
+        "x": 983,
+        "y": 40,
+        "b": 587,
+        "h": 343,
+        "ab": 139,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "vorschlag",
+      "ton": "02-texte-gestalten/ton/vorschlag.wav",
+      "geschaetzt": false,
+      "dauer": 207,
+      "untertitel": [
+        {
+          "text": "Klicke auf einen Vorschlag, und das Wort ist verbessert.",
+          "von": 12,
+          "bis": 110
+        },
+        {
+          "text": "Eigene Wörter nimmst du ins Wörterbuch auf.",
+          "von": 110,
+          "bis": 186
+        }
+      ],
+      "bild": {
+        "von": 2529,
+        "laenge": 259,
+        "schnitt": null,
+        "tempo": 1.254
+      },
+      "zoom": {
+        "x": 466,
+        "y": 0,
+        "b": 1103,
+        "h": 494,
+        "ab": 80,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "02-texte-gestalten/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "Jetzt kannst du Texte so gestalten, wie deine Klasse sie braucht.",
+        "von": 12,
+        "bis": 125
+      }
+    ]
+  },
+  "dauer": 2486
+}

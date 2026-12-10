@@ -1,0 +1,271 @@
+{
+  "name": "05-textaufgaben",
+  "nummer": 5,
+  "titel": "Textaufgaben",
+  "weiter": "Als Nächstes: Wortlisten",
+  "hinweis": null,
+  "video": "05-textaufgaben/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "05-textaufgaben/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 203,
+    "untertitel": [
+      {
+        "text": "In diesem Video setzt du Textaufgaben aufs Blatt, aus einer Vorlage oder mit deinem eigenen Text.",
+        "von": 12,
+        "bis": 182
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "einfuegen",
+      "ton": "05-textaufgaben/ton/einfuegen.wav",
+      "geschaetzt": false,
+      "dauer": 175,
+      "untertitel": [
+        {
+          "text": "Unter Üben und Rechnen findest du die Textaufgabe.",
+          "von": 12,
+          "bis": 98
+        },
+        {
+          "text": "Ziehe sie auf das Blatt.",
+          "von": 98,
+          "bis": 139
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 279,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "aufbau",
+      "ton": "05-textaufgaben/ton/aufbau.wav",
+      "geschaetzt": false,
+      "dauer": 329,
+      "untertitel": [
+        {
+          "text": "abgen wählt eine passende Vorlage und setzt Zahlen ein.",
+          "von": 12,
+          "bis": 110
+        },
+        {
+          "text": "Darunter stehen Frage, Rechenkaro, Rechnung und Antwort.",
+          "von": 110,
+          "bis": 210
+        },
+        {
+          "text": "Rot ist die Lösung, sie steht nur auf dem Lösungsblatt.",
+          "von": 210,
+          "bis": 308
+        }
+      ],
+      "bild": {
+        "von": 298,
+        "laenge": 391,
+        "schnitt": null,
+        "tempo": 1.189
+      },
+      "zoom": {
+        "x": 492,
+        "y": 345,
+        "b": 937,
+        "h": 483,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "vorlage",
+      "ton": "05-textaufgaben/ton/vorlage.wav",
+      "geschaetzt": false,
+      "dauer": 220,
+      "untertitel": [
+        {
+          "text": "In Alle Einstellungen wählst du unter Vorlage eine bestimmte Aufgabe aus, zum Beispiel Murmeln geschenkt.",
+          "von": 12,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 688,
+        "laenge": 231,
+        "schnitt": null,
+        "tempo": 1.048
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "bearbeiten",
+      "ton": "05-textaufgaben/ton/bearbeiten.wav",
+      "geschaetzt": false,
+      "dauer": 250,
+      "untertitel": [
+        {
+          "text": "Mit Text bearbeiten siehst du, wie die Vorlage gebaut ist.",
+          "von": 12,
+          "bis": 108
+        },
+        {
+          "text": "Die Zahlen sind Platzhalter: a, b und so weiter in geschweiften Klammern.",
+          "von": 108,
+          "bis": 229
+        }
+      ],
+      "bild": {
+        "von": 919,
+        "laenge": 350,
+        "schnitt": null,
+        "tempo": 1.398
+      },
+      "zoom": {
+        "x": 1472,
+        "y": 423,
+        "b": 448,
+        "h": 517,
+        "ab": 100,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "eigener_text",
+      "ton": "05-textaufgaben/ton/eigener_text.wav",
+      "geschaetzt": false,
+      "dauer": 203,
+      "untertitel": [
+        {
+          "text": "Schreibe nun deinen eigenen Text.",
+          "von": 12,
+          "bis": 69
+        },
+        {
+          "text": "Wo eine Zahl hin soll, setzt du a oder b in geschweiften Klammern.",
+          "von": 69,
+          "bis": 182
+        }
+      ],
+      "bild": {
+        "von": 1269,
+        "laenge": 266,
+        "schnitt": null,
+        "tempo": 1.31
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "frage_antwort",
+      "ton": "05-textaufgaben/ton/frage_antwort.wav",
+      "geschaetzt": false,
+      "dauer": 241,
+      "untertitel": [
+        {
+          "text": "Dazu kommen Frage und Antwortsatz.",
+          "von": 12,
+          "bis": 72
+        },
+        {
+          "text": "Gleich in geschweiften Klammern steht für das Ergebnis.",
+          "von": 72,
+          "bis": 169
+        },
+        {
+          "text": "Die Rechnung a plus b bleibt.",
+          "von": 169,
+          "bis": 220
+        }
+      ],
+      "bild": {
+        "von": 1535,
+        "laenge": 323,
+        "schnitt": null,
+        "tempo": 1.339
+      },
+      "zoom": {
+        "x": 492,
+        "y": 345,
+        "b": 937,
+        "h": 483,
+        "ab": 174,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "zahlen",
+      "ton": "05-textaufgaben/ton/zahlen.wav",
+      "geschaetzt": false,
+      "dauer": 262,
+      "untertitel": [
+        {
+          "text": "Unter Platzhalter legst du fest, wie groß jede Zahl sein darf.",
+          "von": 12,
+          "bis": 120
+        },
+        {
+          "text": "Neu würfeln bringt neue Zahlen in deinen Text.",
+          "von": 120,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 1858,
+        "laenge": 420,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "anzeige",
+      "ton": "05-textaufgaben/ton/anzeige.wav",
+      "geschaetzt": false,
+      "dauer": 195,
+      "untertitel": [
+        {
+          "text": "Unter Auf dem Arbeitsblatt bestimmst du, was die Kinder sehen, zum Beispiel Platz für eine Zeichnung.",
+          "von": 12,
+          "bis": 174
+        }
+      ],
+      "bild": {
+        "von": 2277,
+        "laenge": 267,
+        "schnitt": null,
+        "tempo": 1.366
+      },
+      "zoom": null,
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "05-textaufgaben/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So wird aus jeder Idee eine Textaufgabe mit immer neuen Zahlen.",
+        "von": 12,
+        "bis": 120
+      }
+    ]
+  },
+  "dauer": 2243
+}

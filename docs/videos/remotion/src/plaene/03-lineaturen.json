@@ -1,0 +1,304 @@
+{
+  "name": "03-lineaturen",
+  "nummer": 3,
+  "titel": "Lineaturen",
+  "weiter": "Als Nächstes: Rechenübungen",
+  "hinweis": null,
+  "video": "03-lineaturen/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "03-lineaturen/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 250,
+    "untertitel": [
+      {
+        "text": "In diesem Video lernst du die Lineaturen für Klasse 1 bis 4 kennen, schreibst auf der Lineatur vor und nutzt das Karofeld.",
+        "von": 12,
+        "bis": 229
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "lineatur",
+      "ton": "03-lineaturen/ton/lineatur.wav",
+      "geschaetzt": false,
+      "dauer": 178,
+      "untertitel": [
+        {
+          "text": "Unter Schreiben ziehst du eine Lineatur auf das Blatt.",
+          "von": 12,
+          "bis": 104
+        },
+        {
+          "text": "Sie füllt die Breite der Seite.",
+          "von": 104,
+          "bis": 157
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 223,
+        "schnitt": null,
+        "tempo": 1.25
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "klasse1",
+      "ton": "03-lineaturen/ton/klasse1.wav",
+      "geschaetzt": false,
+      "dauer": 202,
+      "untertitel": [
+        {
+          "text": "In Alle Einstellungen wählst du die Klassenstufe.",
+          "von": 12,
+          "bis": 102
+        },
+        {
+          "text": "Klasse 1 hat große Zeilen mit drei Bändern.",
+          "von": 102,
+          "bis": 181
+        }
+      ],
+      "bild": {
+        "von": 241,
+        "laenge": 216,
+        "schnitt": null,
+        "tempo": 1.07
+      },
+      "zoom": {
+        "x": 492,
+        "y": 279,
+        "b": 1428,
+        "h": 348,
+        "ab": 62,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "klassen",
+      "ton": "03-lineaturen/ton/klassen.wav",
+      "geschaetzt": false,
+      "dauer": 284,
+      "untertitel": [
+        {
+          "text": "Klasse 2 wird kleiner, Klasse 3 hat Kästchen für die Mittellänge, und Klasse 4 zeigt nur noch Grundlinien.",
+          "von": 12,
+          "bis": 215
+        },
+        {
+          "text": "Wir bleiben bei Klasse 1.",
+          "von": 215,
+          "bis": 263
+        }
+      ],
+      "bild": {
+        "von": 457,
+        "laenge": 409,
+        "schnitt": null,
+        "tempo": 1.44
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "hauptzeile",
+      "ton": "03-lineaturen/ton/hauptzeile.wav",
+      "geschaetzt": false,
+      "dauer": 199,
+      "untertitel": [
+        {
+          "text": "Mit Hauptzeile hervorheben färbst du das Mittelband ein.",
+          "von": 12,
+          "bis": 109
+        },
+        {
+          "text": "So finden die Kinder die Zeile leichter.",
+          "von": 109,
+          "bis": 178
+        }
+      ],
+      "bild": {
+        "von": 865,
+        "laenge": 215,
+        "schnitt": null,
+        "tempo": 1.078
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "schreiblernhaus",
+      "ton": "03-lineaturen/ton/schreiblernhaus.wav",
+      "geschaetzt": false,
+      "dauer": 213,
+      "untertitel": [
+        {
+          "text": "Ein Schreiblernhaus am Rand erklärt die Bänder.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Dazu kommt eine Schwungübung, zum Beispiel die Girlande.",
+          "von": 94,
+          "bis": 192
+        }
+      ],
+      "bild": {
+        "von": 1080,
+        "laenge": 240,
+        "schnitt": null,
+        "tempo": 1.126
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "vorschreiben",
+      "ton": "03-lineaturen/ton/vorschreiben.wav",
+      "geschaetzt": false,
+      "dauer": 223,
+      "untertitel": [
+        {
+          "text": "Ziehst du ein Textfeld auf die Lineatur, rutscht es von selbst auf die Schreiblinie.",
+          "von": 12,
+          "bis": 151
+        },
+        {
+          "text": "So schreibst du ein Wort vor.",
+          "von": 151,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 1321,
+        "laenge": 357,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 492,
+        "y": 306,
+        "b": 937,
+        "h": 322,
+        "ab": 167,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "karofeld",
+      "ton": "03-lineaturen/ton/karofeld.wav",
+      "geschaetzt": false,
+      "dauer": 254,
+      "untertitel": [
+        {
+          "text": "Für Zahlen gibt es das Karofeld.",
+          "von": 12,
+          "bis": 68
+        },
+        {
+          "text": "Wähle Karos und schiebe das Feld an seinen Platz.",
+          "von": 68,
+          "bis": 154
+        }
+      ],
+      "bild": {
+        "von": 1677,
+        "laenge": 407,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "karo_ausmalen",
+      "ton": "03-lineaturen/ton/karo_ausmalen.wav",
+      "geschaetzt": false,
+      "dauer": 280,
+      "untertitel": [
+        {
+          "text": "Unter Ausmalen färbt ein Klick ein Kästchen ein.",
+          "von": 12,
+          "bis": 97
+        },
+        {
+          "text": "Ein zweiter Klick streicht es durch.",
+          "von": 97,
+          "bis": 161
+        }
+      ],
+      "bild": {
+        "von": 2084,
+        "laenge": 447,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 556,
+        "y": 583,
+        "b": 750,
+        "h": 409,
+        "ab": 37,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "karo_einstellungen",
+      "ton": "03-lineaturen/ton/karo_einstellungen.wav",
+      "geschaetzt": false,
+      "dauer": 245,
+      "untertitel": [
+        {
+          "text": "In den Einstellungen legst du Größe, Spalten und Zeilen fest.",
+          "von": 12,
+          "bis": 118
+        },
+        {
+          "text": "Statt Karos gibt es auch Punkte, Kreise und mehr.",
+          "von": 118,
+          "bis": 202
+        }
+      ],
+      "bild": {
+        "von": 2531,
+        "laenge": 392,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 556,
+        "y": 488,
+        "b": 1364,
+        "h": 428,
+        "ab": 47,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "03-lineaturen/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "Jetzt hast du für jede Klasse die passenden Linien zur Hand.",
+        "von": 12,
+        "bis": 113
+      }
+    ]
+  },
+  "dauer": 2493
+}

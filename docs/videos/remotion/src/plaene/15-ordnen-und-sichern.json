@@ -1,0 +1,427 @@
+{
+  "name": "15-ordnen-und-sichern",
+  "nummer": 15,
+  "titel": "Ordnen und sichern",
+  "weiter": "Als Nächstes: Blätter mit einer KI bauen",
+  "hinweis": null,
+  "video": "15-ordnen-und-sichern/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "15-ordnen-und-sichern/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 221,
+    "untertitel": [
+      {
+        "text": "In diesem Video ordnest du deine Blätter in Ordnern, speicherst Vorlagen und sicherst alles in einer Datei.",
+        "von": 12,
+        "bis": 200
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "uebersicht",
+      "ton": "15-ordnen-und-sichern/ton/uebersicht.wav",
+      "geschaetzt": false,
+      "dauer": 170,
+      "untertitel": [
+        {
+          "text": "Mit der Zeit sammeln sich viele Blätter.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Ordner und Sicherungen halten Ordnung.",
+          "von": 82,
+          "bis": 149
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 196,
+        "schnitt": null,
+        "tempo": 1.152
+      },
+      "zoom": {
+        "x": 92,
+        "y": 478,
+        "b": 710,
+        "h": 481,
+        "ab": 27,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ordner",
+      "ton": "15-ordnen-und-sichern/ton/ordner.wav",
+      "geschaetzt": false,
+      "dauer": 168,
+      "untertitel": [
+        {
+          "text": "Neuer Ordner legt einen Ordner an.",
+          "von": 12,
+          "bis": 71
+        },
+        {
+          "text": "Gib ihm einen Namen, hier Deutsch und Mathe.",
+          "von": 71,
+          "bis": 147
+        }
+      ],
+      "bild": {
+        "von": 214,
+        "laenge": 239,
+        "schnitt": null,
+        "tempo": 1.419
+      },
+      "zoom": {
+        "x": 67,
+        "y": 442,
+        "b": 656,
+        "h": 176,
+        "ab": 105,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ziehen",
+      "ton": "15-ordnen-und-sichern/ton/ziehen.wav",
+      "geschaetzt": false,
+      "dauer": 118,
+      "untertitel": [
+        {
+          "text": "Ein Blatt ziehst du einfach auf einen Ordner.",
+          "von": 12,
+          "bis": 88
+        }
+      ],
+      "bild": {
+        "von": 453,
+        "laenge": 189,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 93,
+        "y": 468,
+        "b": 708,
+        "h": 612,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "verschieben",
+      "ton": "15-ordnen-und-sichern/ton/verschieben.wav",
+      "geschaetzt": false,
+      "dauer": 180,
+      "untertitel": [
+        {
+          "text": "Oder du klickst unter dem Blatt auf Verschieben, wählst den Ordner und klickst auf Hierhin.",
+          "von": 12,
+          "bis": 159
+        }
+      ],
+      "bild": {
+        "von": 642,
+        "laenge": 267,
+        "schnitt": null,
+        "tempo": 1.481
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "ordner-oeffnen",
+      "ton": "15-ordnen-und-sichern/ton/ordner-oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 151,
+      "untertitel": [
+        {
+          "text": "Ein Klick öffnet den Ordner.",
+          "von": 12,
+          "bis": 62
+        },
+        {
+          "text": "Neue Blätter landen im offenen Ordner.",
+          "von": 62,
+          "bis": 130
+        }
+      ],
+      "bild": {
+        "von": 909,
+        "laenge": 186,
+        "schnitt": null,
+        "tempo": 1.233
+      },
+      "zoom": {
+        "x": 93,
+        "y": 407,
+        "b": 1733,
+        "h": 609,
+        "ab": 54,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "vorlage",
+      "ton": "15-ordnen-und-sichern/ton/vorlage.wav",
+      "geschaetzt": false,
+      "dauer": 294,
+      "untertitel": [
+        {
+          "text": "Ein gelungenes Blatt speicherst du über das Menü als Vorlage.",
+          "von": 12,
+          "bis": 118
+        },
+        {
+          "text": "Gib ihr einen Namen und eine Kategorie und klicke auf Vorlage speichern.",
+          "von": 118,
+          "bis": 244
+        }
+      ],
+      "bild": {
+        "von": 1095,
+        "laenge": 471,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 357,
+        "y": 214,
+        "b": 1205,
+        "h": 653,
+        "ab": 123,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "aus-vorlage",
+      "ton": "15-ordnen-und-sichern/ton/aus-vorlage.wav",
+      "geschaetzt": false,
+      "dauer": 252,
+      "untertitel": [
+        {
+          "text": "In der Übersicht findest du sie unter Aus Vorlage, neben den mitgelieferten Vorlagen.",
+          "von": 12,
+          "bis": 160
+        },
+        {
+          "text": "Ein Klick macht daraus ein neues Blatt.",
+          "von": 160,
+          "bis": 227
+        }
+      ],
+      "bild": {
+        "von": 1566,
+        "laenge": 403,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1106,
+        "y": 474,
+        "b": 393,
+        "h": 606,
+        "ab": 86,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "herunterladen",
+      "ton": "15-ordnen-und-sichern/ton/herunterladen.wav",
+      "geschaetzt": false,
+      "dauer": 224,
+      "untertitel": [
+        {
+          "text": "Im Menü lädst du ein Blatt als .ablatt-Datei herunter.",
+          "von": 12,
+          "bis": 105
+        },
+        {
+          "text": "Die kannst du weitergeben, zum Beispiel an eine Kollegin.",
+          "von": 105,
+          "bis": 203
+        }
+      ],
+      "bild": {
+        "von": 1969,
+        "laenge": 272,
+        "schnitt": null,
+        "tempo": 1.213
+      },
+      "zoom": {
+        "x": 1432,
+        "y": 61,
+        "b": 488,
+        "h": 208,
+        "ab": 50,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "einlesen",
+      "ton": "15-ordnen-und-sichern/ton/einlesen.wav",
+      "geschaetzt": false,
+      "dauer": 170,
+      "untertitel": [
+        {
+          "text": "Mit Datei einlesen öffnest du eine .ablatt wieder, auch an einem anderen Rechner.",
+          "von": 12,
+          "bis": 149
+        }
+      ],
+      "bild": {
+        "von": 2241,
+        "laenge": 254,
+        "schnitt": null,
+        "tempo": 1.497
+      },
+      "zoom": {
+        "x": 469,
+        "y": 155,
+        "b": 338,
+        "h": 219,
+        "ab": 43,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "sichern",
+      "ton": "15-ordnen-und-sichern/ton/sichern.wav",
+      "geschaetzt": false,
+      "dauer": 251,
+      "untertitel": [
+        {
+          "text": "Deine Blätter liegen nur in diesem Browser.",
+          "von": 12,
+          "bis": 87
+        },
+        {
+          "text": "Alle Blätter sichern lädt alles in einer Datei herunter, mit Ordnern und Vorlagen.",
+          "von": 87,
+          "bis": 230
+        }
+      ],
+      "bild": {
+        "von": 2494,
+        "laenge": 323,
+        "schnitt": null,
+        "tempo": 1.285
+      },
+      "zoom": {
+        "x": 1240,
+        "y": 286,
+        "b": 593,
+        "h": 165,
+        "ab": 52,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "anderer-browser",
+      "ton": "15-ordnen-und-sichern/ton/anderer-browser.wav",
+      "geschaetzt": false,
+      "dauer": 163,
+      "untertitel": [
+        {
+          "text": "In einem anderen Browser oder auf einem neuen Rechner ist abgen zuerst leer.",
+          "von": 12,
+          "bis": 142
+        }
+      ],
+      "bild": {
+        "von": 2817,
+        "laenge": 200,
+        "schnitt": null,
+        "tempo": 1.229
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "sicherung-einlesen",
+      "ton": "15-ordnen-und-sichern/ton/sicherung-einlesen.wav",
+      "geschaetzt": false,
+      "dauer": 131,
+      "untertitel": [
+        {
+          "text": "Dort klickst du auf Sicherung einlesen und wählst die Datei.",
+          "von": 12,
+          "bis": 110
+        }
+      ],
+      "bild": {
+        "von": 3017,
+        "laenge": 159,
+        "schnitt": null,
+        "tempo": 1.213
+      },
+      "zoom": {
+        "x": 1240,
+        "y": 286,
+        "b": 593,
+        "h": 165,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "wieder-da",
+      "ton": "15-ordnen-und-sichern/ton/wieder-da.wav",
+      "geschaetzt": false,
+      "dauer": 127,
+      "untertitel": [
+        {
+          "text": "Alle Blätter, Ordner und Vorlagen sind wieder da.",
+          "von": 12,
+          "bis": 92
+        }
+      ],
+      "bild": {
+        "von": 3176,
+        "laenge": 203,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 80,
+        "y": 369,
+        "b": 1739,
+        "h": 274,
+        "ab": 18,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "15-ordnen-und-sichern/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "Sichere deine Blätter regelmäßig, zum Beispiel am Ende jeder Woche.",
+        "von": 12,
+        "bis": 128
+      }
+    ]
+  },
+  "dauer": 2785
+}

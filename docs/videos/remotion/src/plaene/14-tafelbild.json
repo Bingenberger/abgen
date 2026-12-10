@@ -1,0 +1,346 @@
+{
+  "name": "14-tafelbild",
+  "nummer": 14,
+  "titel": "Tafelbild",
+  "weiter": "Als Nächstes: Ordnen und sichern",
+  "hinweis": null,
+  "video": "14-tafelbild/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "14-tafelbild/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 200,
+    "untertitel": [
+      {
+        "text": "In diesem Video zeigst du ein Blatt als Tafelbild, zum Beispiel am Whiteboard oder mit dem Beamer.",
+        "von": 12,
+        "bis": 179
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "blatt",
+      "ton": "14-tafelbild/ton/blatt.wav",
+      "geschaetzt": false,
+      "dauer": 207,
+      "untertitel": [
+        {
+          "text": "Mit dem Tafelbild zeigst du ein Blatt groß an der Tafel.",
+          "von": 12,
+          "bis": 109
+        },
+        {
+          "text": "Die Lösungen bleiben dabei zuerst verborgen.",
+          "von": 109,
+          "bis": 186
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 240,
+        "schnitt": null,
+        "tempo": 1.161
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "vorbereiten",
+      "ton": "14-tafelbild/ton/vorbereiten.wav",
+      "geschaetzt": false,
+      "dauer": 234,
+      "untertitel": [
+        {
+          "text": "Jedes Feld kannst du für die Tafel vorbereiten.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Unter Alle Einstellungen, Lage, machst du es zum Beispiel beweglich.",
+          "von": 94,
+          "bis": 213
+        }
+      ],
+      "bild": {
+        "von": 258,
+        "laenge": 351,
+        "schnitt": null,
+        "tempo": 1.498
+      },
+      "zoom": {
+        "x": 1459,
+        "y": 821,
+        "b": 461,
+        "h": 259,
+        "ab": 124,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "oeffnen",
+      "ton": "14-tafelbild/ton/oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 187,
+      "untertitel": [
+        {
+          "text": "Im Menü klickst du auf Tafelbild öffnen.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Das Tafelbild erscheint in einem neuen Tab.",
+          "von": 82,
+          "bis": 157
+        }
+      ],
+      "bild": {
+        "von": 609,
+        "laenge": 299,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1405,
+        "y": 196,
+        "b": 515,
+        "h": 261,
+        "ab": 76,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "tafel",
+      "ton": "14-tafelbild/ton/tafel.wav",
+      "geschaetzt": false,
+      "dauer": 143,
+      "untertitel": [
+        {
+          "text": "Oben liegen die Knöpfe, darunter das Blatt, so groß wie möglich.",
+          "von": 12,
+          "bis": 122
+        }
+      ],
+      "bild": {
+        "von": 908,
+        "laenge": 182,
+        "schnitt": null,
+        "tempo": 1.268
+      },
+      "zoom": {
+        "x": 0,
+        "y": 0,
+        "b": 1158,
+        "h": 148,
+        "ab": 1,
+        "bis": 119
+      },
+      "blatt": null
+    },
+    {
+      "id": "bewegen",
+      "ton": "14-tafelbild/ton/bewegen.wav",
+      "geschaetzt": false,
+      "dauer": 201,
+      "untertitel": [
+        {
+          "text": "Bewegliche Felder ziehst du an der Tafel mit der Maus oder dem Finger, hier die Vier auf die Linie.",
+          "von": 12,
+          "bis": 180
+        }
+      ],
+      "bild": {
+        "von": 1090,
+        "laenge": 278,
+        "schnitt": null,
+        "tempo": 1.383
+      },
+      "zoom": {
+        "x": 580,
+        "y": 352,
+        "b": 711,
+        "h": 334,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "antippen",
+      "ton": "14-tafelbild/ton/antippen.wav",
+      "geschaetzt": false,
+      "dauer": 151,
+      "untertitel": [
+        {
+          "text": "Ein Feld mit Sichtbarkeit per Antippen verschwindet mit einem Tipp.",
+          "von": 12,
+          "bis": 130
+        }
+      ],
+      "bild": {
+        "von": 1367,
+        "laenge": 167,
+        "schnitt": null,
+        "tempo": 1.11
+      },
+      "zoom": {
+        "x": 500,
+        "y": 463,
+        "b": 821,
+        "h": 353,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "aufdecken",
+      "ton": "14-tafelbild/ton/aufdecken.wav",
+      "geschaetzt": false,
+      "dauer": 181,
+      "untertitel": [
+        {
+          "text": "Lösungen aufdecken zeigt alle Lösungen in Rot.",
+          "von": 12,
+          "bis": 93
+        },
+        {
+          "text": "Ein zweiter Klick verbirgt sie wieder.",
+          "von": 93,
+          "bis": 160
+        }
+      ],
+      "bild": {
+        "von": 1535,
+        "laenge": 197,
+        "schnitt": null,
+        "tempo": 1.088
+      },
+      "zoom": {
+        "x": 633,
+        "y": 112,
+        "b": 654,
+        "h": 437,
+        "ab": 43,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "variante",
+      "ton": "14-tafelbild/ton/variante.wav",
+      "geschaetzt": false,
+      "dauer": 156,
+      "untertitel": [
+        {
+          "text": "Neue Variante würfelt neue Zahlen.",
+          "von": 12,
+          "bis": 72
+        },
+        {
+          "text": "So rechnet die Klasse gleich weiter.",
+          "von": 72,
+          "bis": 135
+        }
+      ],
+      "bild": {
+        "von": 1732,
+        "laenge": 213,
+        "schnitt": null,
+        "tempo": 1.367
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "gross",
+      "ton": "14-tafelbild/ton/gross.wav",
+      "geschaetzt": false,
+      "dauer": 243,
+      "untertitel": [
+        {
+          "text": "Unter Aufgabe groß zeigen wählst du ein einzelnes Feld.",
+          "von": 12,
+          "bis": 108
+        },
+        {
+          "text": "Es füllt dann die ganze Tafel.",
+          "von": 108,
+          "bis": 161
+        },
+        {
+          "text": "Ganzes Blatt holt das Blatt zurück.",
+          "von": 161,
+          "bis": 222
+        }
+      ],
+      "bild": {
+        "von": 1945,
+        "laenge": 305,
+        "schnitt": null,
+        "tempo": 1.257
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "zuruecksetzen",
+      "ton": "14-tafelbild/ton/zuruecksetzen.wav",
+      "geschaetzt": false,
+      "dauer": 208,
+      "untertitel": [
+        {
+          "text": "Zurücksetzen stellt den Anfang wieder her.",
+          "von": 12,
+          "bis": 88
+        },
+        {
+          "text": "Mit Vollbild füllt das Tafelbild den ganzen Bildschirm.",
+          "von": 88,
+          "bis": 187
+        }
+      ],
+      "bild": {
+        "von": 2251,
+        "laenge": 282,
+        "schnitt": null,
+        "tempo": 1.358
+      },
+      "zoom": {
+        "x": 808,
+        "y": 0,
+        "b": 256,
+        "h": 154,
+        "ab": 102,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "14-tafelbild/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 187,
+    "untertitel": [
+      {
+        "text": "Das Tafelbild verändert dein Blatt nicht.",
+        "von": 12,
+        "bis": 82
+      },
+      {
+        "text": "Alles, was du an der Tafel tust, bleibt nur dort.",
+        "von": 82,
+        "bis": 166
+      }
+    ]
+  },
+  "dauer": 2298
+}

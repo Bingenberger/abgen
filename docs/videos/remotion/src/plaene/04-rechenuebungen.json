@@ -1,0 +1,268 @@
+{
+  "name": "04-rechenuebungen",
+  "nummer": 4,
+  "titel": "Rechenübungen",
+  "weiter": "Als Nächstes: Textaufgaben",
+  "hinweis": null,
+  "video": "04-rechenuebungen/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "04-rechenuebungen/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 197,
+    "untertitel": [
+      {
+        "text": "In diesem Video legst du Rechenübungen an, stellst die Vorgaben ein und würfelst neue Aufgaben.",
+        "von": 12,
+        "bis": 176
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "ueben",
+      "ton": "04-rechenuebungen/ton/ueben.wav",
+      "geschaetzt": false,
+      "dauer": 212,
+      "untertitel": [
+        {
+          "text": "Unter Üben findest du alle Übungen, nach Themen sortiert.",
+          "von": 12,
+          "bis": 111
+        },
+        {
+          "text": "Unter Rechnen zeigt jede Kachel eine Vorschau.",
+          "von": 111,
+          "bis": 191
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 271,
+        "schnitt": null,
+        "tempo": 1.276
+      },
+      "zoom": {
+        "x": 573,
+        "y": 369,
+        "b": 773,
+        "h": 620,
+        "ab": 63,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "einfuegen",
+      "ton": "04-rechenuebungen/ton/einfuegen.wav",
+      "geschaetzt": false,
+      "dauer": 164,
+      "untertitel": [
+        {
+          "text": "Ziehe das Rechenpäckchen auf das Blatt.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Die Aufgaben erzeugt abgen selbst.",
+          "von": 82,
+          "bis": 143
+        }
+      ],
+      "bild": {
+        "von": 289,
+        "laenge": 159,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "karte",
+      "ton": "04-rechenuebungen/ton/karte.wav",
+      "geschaetzt": false,
+      "dauer": 175,
+      "untertitel": [
+        {
+          "text": "Neben dem Feld steht die Karte am Feld.",
+          "von": 12,
+          "bis": 80
+        },
+        {
+          "text": "Neu würfeln gibt dir sofort andere Zahlen.",
+          "von": 80,
+          "bis": 154
+        }
+      ],
+      "bild": {
+        "von": 448,
+        "laenge": 245,
+        "schnitt": null,
+        "tempo": 1.396
+      },
+      "zoom": {
+        "x": 556,
+        "y": 367,
+        "b": 750,
+        "h": 355,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "zahlenraum",
+      "ton": "04-rechenuebungen/ton/zahlenraum.wav",
+      "geschaetzt": false,
+      "dauer": 169,
+      "untertitel": [
+        {
+          "text": "In Alle Einstellungen legst du den Zahlenraum fest, zum Beispiel bis hundert.",
+          "von": 12,
+          "bis": 148
+        }
+      ],
+      "bild": {
+        "von": 692,
+        "laenge": 242,
+        "schnitt": null,
+        "tempo": 1.433
+      },
+      "zoom": {
+        "x": 542,
+        "y": 353,
+        "b": 1378,
+        "h": 347,
+        "ab": 54,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "rechenarten",
+      "ton": "04-rechenuebungen/ton/rechenarten.wav",
+      "geschaetzt": false,
+      "dauer": 184,
+      "untertitel": [
+        {
+          "text": "Unter Rechenarten kommt Minus dazu.",
+          "von": 12,
+          "bis": 73
+        },
+        {
+          "text": "Bei gemischt fehlt mal das Ergebnis, mal eine Zahl.",
+          "von": 73,
+          "bis": 163
+        }
+      ],
+      "bild": {
+        "von": 934,
+        "laenge": 224,
+        "schnitt": null,
+        "tempo": 1.219
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "uebergang",
+      "ton": "04-rechenuebungen/ton/uebergang.wav",
+      "geschaetzt": false,
+      "dauer": 135,
+      "untertitel": [
+        {
+          "text": "Hier wählst du, ob die Aufgaben über den Zehner gehen sollen.",
+          "von": 12,
+          "bis": 114
+        }
+      ],
+      "bild": {
+        "von": 1158,
+        "laenge": 167,
+        "schnitt": null,
+        "tempo": 1.238
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "anzahl",
+      "ton": "04-rechenuebungen/ton/anzahl.wav",
+      "geschaetzt": false,
+      "dauer": 208,
+      "untertitel": [
+        {
+          "text": "Unten stellst du die Anzahl der Aufgaben ein.",
+          "von": 12,
+          "bis": 89
+        },
+        {
+          "text": "Ziehe das Feld dann unten größer, damit alle Platz haben.",
+          "von": 89,
+          "bis": 186
+        }
+      ],
+      "bild": {
+        "von": 1325,
+        "laenge": 333,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "wuerfeln",
+      "ton": "04-rechenuebungen/ton/wuerfeln.wav",
+      "geschaetzt": false,
+      "dauer": 245,
+      "untertitel": [
+        {
+          "text": "Der Würfel oben würfelt alle Übungen im Blatt neu.",
+          "von": 12,
+          "bis": 102
+        },
+        {
+          "text": "Deine Vorgaben bleiben dabei erhalten.",
+          "von": 102,
+          "bis": 170
+        }
+      ],
+      "bild": {
+        "von": 1659,
+        "laenge": 393,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 489,
+        "y": 300,
+        "b": 516,
+        "h": 607,
+        "ab": 101,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "04-rechenuebungen/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "So bekommt jede Klasse genau die Aufgaben, die sie üben soll.",
+        "von": 12,
+        "bis": 116
+      }
+    ]
+  },
+  "dauer": 1854
+}

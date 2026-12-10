@@ -1,0 +1,377 @@
+{
+  "name": "09-gestalten",
+  "nummer": 9,
+  "titel": "Gestalten",
+  "weiter": "Als Nächstes: Seiten und Blatt",
+  "hinweis": null,
+  "video": "09-gestalten/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "09-gestalten/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 220,
+    "untertitel": [
+      {
+        "text": "In diesem Video gestaltest du dein Blatt mit Formen, Tabellen und Sprechblasen und ordnest alles sauber an.",
+        "von": 12,
+        "bis": 199
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "formen",
+      "ton": "09-gestalten/ton/formen.wav",
+      "geschaetzt": false,
+      "dauer": 285,
+      "untertitel": [
+        {
+          "text": "Unter Gestalten findest du Form, Tabelle und mehr.",
+          "von": 12,
+          "bis": 99
+        },
+        {
+          "text": "Bei Form wählst du aus vielen Formen, zum Beispiel einen Stern.",
+          "von": 99,
+          "bis": 208
+        },
+        {
+          "text": "Ziehe ihn an seinen Platz.",
+          "von": 208,
+          "bis": 253
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 457,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 573,
+        "y": 699,
+        "b": 773,
+        "h": 291,
+        "ab": 53,
+        "bis": 119
+      },
+      "blatt": null
+    },
+    {
+      "id": "karte",
+      "ton": "09-gestalten/ton/karte.wav",
+      "geschaetzt": false,
+      "dauer": 246,
+      "untertitel": [
+        {
+          "text": "Neben dem gewählten Feld erscheint die Karte.",
+          "von": 12,
+          "bis": 93
+        },
+        {
+          "text": "Sie zeigt das Wichtigste.",
+          "von": 93,
+          "bis": 137
+        },
+        {
+          "text": "Alles andere findest du unter Alle Einstellungen.",
+          "von": 137,
+          "bis": 225
+        }
+      ],
+      "bild": {
+        "von": 475,
+        "laenge": 237,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 606,
+        "y": 324,
+        "b": 650,
+        "h": 289,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "fuellung",
+      "ton": "09-gestalten/ton/fuellung.wav",
+      "geschaetzt": false,
+      "dauer": 148,
+      "untertitel": [
+        {
+          "text": "Hier stellst du Linie und Füllung ein.",
+          "von": 12,
+          "bis": 76
+        },
+        {
+          "text": "Der Stern wird einfarbig gelb.",
+          "von": 76,
+          "bis": 127
+        }
+      ],
+      "bild": {
+        "von": 712,
+        "laenge": 229,
+        "schnitt": null,
+        "tempo": 1.552
+      },
+      "zoom": {
+        "x": 1477,
+        "y": 167,
+        "b": 440,
+        "h": 911,
+        "ab": 12,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "lage",
+      "ton": "09-gestalten/ton/lage.wav",
+      "geschaetzt": false,
+      "dauer": 220,
+      "untertitel": [
+        {
+          "text": "Im Reiter Lage stehen Position, Größe und Drehung in Millimetern.",
+          "von": 12,
+          "bis": 127
+        },
+        {
+          "text": "Mit fünfzehn Grad steht der Stern schräg.",
+          "von": 127,
+          "bis": 199
+        }
+      ],
+      "bild": {
+        "von": 941,
+        "laenge": 259,
+        "schnitt": null,
+        "tempo": 1.176
+      },
+      "zoom": {
+        "x": 1459,
+        "y": 419,
+        "b": 442,
+        "h": 271,
+        "ab": 61,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "tabelle",
+      "ton": "09-gestalten/ton/tabelle.wav",
+      "geschaetzt": false,
+      "dauer": 333,
+      "untertitel": [
+        {
+          "text": "Die Tabelle ziehst du einfach aufs Blatt.",
+          "von": 12,
+          "bis": 80
+        },
+        {
+          "text": "Mit einem Doppelklick schreibst du in eine Zelle.",
+          "von": 80,
+          "bis": 162
+        }
+      ],
+      "bild": {
+        "von": 1200,
+        "laenge": 533,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 653,
+        "y": 645,
+        "b": 614,
+        "h": 311,
+        "ab": 137,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "sprechblase",
+      "ton": "09-gestalten/ton/sprechblase.wav",
+      "geschaetzt": false,
+      "dauer": 219,
+      "untertitel": [
+        {
+          "text": "Die Sprechblase findest du unter Schreiben.",
+          "von": 12,
+          "bis": 87
+        },
+        {
+          "text": "Auch hier schreibst du nach einem Doppelklick.",
+          "von": 87,
+          "bis": 167
+        }
+      ],
+      "bild": {
+        "von": 1732,
+        "laenge": 351,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 563,
+        "y": 274,
+        "b": 509,
+        "h": 332,
+        "ab": 108,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ebenen",
+      "ton": "09-gestalten/ton/ebenen.wav",
+      "geschaetzt": false,
+      "dauer": 285,
+      "untertitel": [
+        {
+          "text": "Liegen Felder übereinander, entscheidest du auf der Karte mit Nach vorne und Nach hinten, was oben liegt.",
+          "von": 12,
+          "bis": 191
+        },
+        {
+          "text": "Jeder Klick schiebt das Feld um eine Ebene.",
+          "von": 191,
+          "bis": 264
+        }
+      ],
+      "bild": {
+        "von": 2083,
+        "laenge": 395,
+        "schnitt": null,
+        "tempo": 1.386
+      },
+      "zoom": {
+        "x": 510,
+        "y": 221,
+        "b": 615,
+        "h": 438,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ebenenliste",
+      "ton": "09-gestalten/ton/ebenenliste.wav",
+      "geschaetzt": false,
+      "dauer": 182,
+      "untertitel": [
+        {
+          "text": "Unter Seiten und Ebenen siehst du alle Felder der Seite in ihrer Reihenfolge.",
+          "von": 12,
+          "bis": 143
+        }
+      ],
+      "bild": {
+        "von": 2478,
+        "laenge": 291,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 587,
+        "y": 561,
+        "b": 747,
+        "h": 415,
+        "ab": 79,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "raster",
+      "ton": "09-gestalten/ton/raster.wav",
+      "geschaetzt": false,
+      "dauer": 195,
+      "untertitel": [
+        {
+          "text": "Unten links schaltest du das Raster ein.",
+          "von": 12,
+          "bis": 82
+        },
+        {
+          "text": "Felder rasten beim Verschieben daran ein.",
+          "von": 82,
+          "bis": 154
+        }
+      ],
+      "bild": {
+        "von": 2769,
+        "laenge": 311,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 0,
+        "y": 685,
+        "b": 1227,
+        "h": 395,
+        "ab": 48,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "einrasten",
+      "ton": "09-gestalten/ton/einrasten.wav",
+      "geschaetzt": false,
+      "dauer": 205,
+      "untertitel": [
+        {
+          "text": "Ganz links schaltest du das Einrasten aus und ein.",
+          "von": 12,
+          "bis": 96
+        },
+        {
+          "text": "Hältst du beim Ziehen die Alt-Taste, ist es kurz aus.",
+          "von": 96,
+          "bis": 184
+        }
+      ],
+      "bild": {
+        "von": 3081,
+        "laenge": 238,
+        "schnitt": null,
+        "tempo": 1.158
+      },
+      "zoom": {
+        "x": 0,
+        "y": 931,
+        "b": 339,
+        "h": 149,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "09-gestalten/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 165,
+    "untertitel": [
+      {
+        "text": "Mit diesen Werkzeugen bekommt jedes Blatt seine Ordnung.",
+        "von": 12,
+        "bis": 106
+      }
+    ]
+  },
+  "dauer": 2703
+}

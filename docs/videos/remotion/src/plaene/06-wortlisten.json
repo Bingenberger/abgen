@@ -1,0 +1,347 @@
+{
+  "name": "06-wortlisten",
+  "nummer": 6,
+  "titel": "Wortlisten",
+  "weiter": "Als Nächstes: Textsammlung",
+  "hinweis": "Bilder: ARASAAC (CC BY-NC-SA), BildWort",
+  "video": "06-wortlisten/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "06-wortlisten/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 190,
+    "untertitel": [
+      {
+        "text": "In diesem Video holst du Wörter aus dem Grundwortschatz und machst daraus Bilder und Übungen.",
+        "von": 12,
+        "bis": 169
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "oeffnen",
+      "ton": "06-wortlisten/ton/oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 183,
+      "untertitel": [
+        {
+          "text": "Öffne im Federmäppchen Üben und dann Fertiges.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Dort findest du die Wortlisten.",
+          "von": 94,
+          "bis": 149
+        }
+      ],
+      "bild": {
+        "von": 18,
+        "laenge": 293,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 573,
+        "y": 549,
+        "b": 773,
+        "h": 440,
+        "ab": 93,
+        "bis": 154
+      },
+      "blatt": null
+    },
+    {
+      "id": "liste",
+      "ton": "06-wortlisten/ton/liste.wav",
+      "geschaetzt": false,
+      "dauer": 260,
+      "untertitel": [
+        {
+          "text": "Oben wählst du die Liste: den Grundwortschatz deines Bundeslandes oder eine eigene Liste.",
+          "von": 12,
+          "bis": 168
+        },
+        {
+          "text": "Darunter steht, woher die Wörter kommen.",
+          "von": 168,
+          "bis": 239
+        }
+      ],
+      "bild": {
+        "von": 311,
+        "laenge": 247,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 217,
+        "y": 186,
+        "b": 1485,
+        "h": 186,
+        "ab": 2,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "filtern",
+      "ton": "06-wortlisten/ton/filtern.wav",
+      "geschaetzt": false,
+      "dauer": 216,
+      "untertitel": [
+        {
+          "text": "Links filterst du die Wörter.",
+          "von": 12,
+          "bis": 64
+        },
+        {
+          "text": "Hier sollen alle Wörter ie enthalten.",
+          "von": 64,
+          "bis": 130
+        },
+        {
+          "text": "Rechts siehst du sofort die Treffer.",
+          "von": 130,
+          "bis": 195
+        }
+      ],
+      "bild": {
+        "von": 557,
+        "laenge": 304,
+        "schnitt": null,
+        "tempo": 1.41
+      },
+      "zoom": {
+        "x": 225,
+        "y": 346,
+        "b": 1469,
+        "h": 421,
+        "ab": 88,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "ankreuzen",
+      "ton": "06-wortlisten/ton/ankreuzen.wav",
+      "geschaetzt": false,
+      "dauer": 247,
+      "untertitel": [
+        {
+          "text": "Kreuze die Wörter an, die du brauchst, hier Brief, Spiegel, Ziege und vier.",
+          "von": 12,
+          "bis": 141
+        },
+        {
+          "text": "Unten siehst du deine Auswahl.",
+          "von": 141,
+          "bis": 193
+        }
+      ],
+      "bild": {
+        "von": 862,
+        "laenge": 395,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 231,
+        "y": 830,
+        "b": 522,
+        "h": 178,
+        "ab": 191,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "bilder-holen",
+      "ton": "06-wortlisten/ton/bilder-holen.wav",
+      "geschaetzt": false,
+      "dauer": 238,
+      "untertitel": [
+        {
+          "text": "Mit Bilder holen sucht abgen zu jedem Wort ein Bild.",
+          "von": 12,
+          "bis": 103
+        },
+        {
+          "text": "Vorher siehst du einmal, welche Dienste dein Browser dafür fragt.",
+          "von": 103,
+          "bis": 217
+        }
+      ],
+      "bild": {
+        "von": 1257,
+        "laenge": 368,
+        "schnitt": null,
+        "tempo": 1.546
+      },
+      "zoom": {
+        "x": 231,
+        "y": 445,
+        "b": 1459,
+        "h": 350,
+        "ab": 58,
+        "bis": 238
+      },
+      "blatt": null
+    },
+    {
+      "id": "bilder",
+      "ton": "06-wortlisten/ton/bilder.wav",
+      "geschaetzt": false,
+      "dauer": 262,
+      "untertitel": [
+        {
+          "text": "Zu jedem Wort gibt es ein Bild.",
+          "von": 12,
+          "bis": 66
+        },
+        {
+          "text": "Passt eins nicht, nimmst du ein anderes.",
+          "von": 66,
+          "bis": 135
+        },
+        {
+          "text": "Mit Alle aufs Blatt kommen alle Bilder auf dein Arbeitsblatt.",
+          "von": 135,
+          "bis": 241
+        }
+      ],
+      "bild": {
+        "von": 1625,
+        "laenge": 269,
+        "schnitt": null,
+        "tempo": 1.028
+      },
+      "zoom": {
+        "x": 223,
+        "y": 396,
+        "b": 1475,
+        "h": 379,
+        "ab": 26,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "aufs-blatt",
+      "ton": "06-wortlisten/ton/aufs-blatt.wav",
+      "geschaetzt": false,
+      "dauer": 185,
+      "untertitel": [
+        {
+          "text": "Die Bilder liegen nun nebeneinander auf dem Blatt.",
+          "von": 12,
+          "bis": 101
+        },
+        {
+          "text": "Du kannst sie zusammen verschieben.",
+          "von": 101,
+          "bis": 164
+        }
+      ],
+      "bild": {
+        "von": 1894,
+        "laenge": 261,
+        "schnitt": null,
+        "tempo": 1.408
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "uebung",
+      "ton": "06-wortlisten/ton/uebung.wav",
+      "geschaetzt": false,
+      "dauer": 328,
+      "untertitel": [
+        {
+          "text": "Deine Auswahl bleibt erhalten.",
+          "von": 12,
+          "bis": 64
+        },
+        {
+          "text": "Unter Übung erstellen wählst du zum Beispiel eine Wortsuche.",
+          "von": 64,
+          "bis": 169
+        },
+        {
+          "text": "Schon ist sie auf dem Blatt.",
+          "von": 169,
+          "bis": 217
+        }
+      ],
+      "bild": {
+        "von": 2155,
+        "laenge": 524,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 223,
+        "y": 826,
+        "b": 1475,
+        "h": 185,
+        "ab": 123,
+        "bis": 234
+      },
+      "blatt": null
+    },
+    {
+      "id": "wuerfeln",
+      "ton": "06-wortlisten/ton/wuerfeln.wav",
+      "geschaetzt": false,
+      "dauer": 194,
+      "untertitel": [
+        {
+          "text": "In der Wortsuche verstecken sich deine Wörter.",
+          "von": 12,
+          "bis": 92
+        },
+        {
+          "text": "Mit Neu würfeln mischst du die Buchstaben neu.",
+          "von": 92,
+          "bis": 173
+        }
+      ],
+      "bild": {
+        "von": 2679,
+        "laenge": 296,
+        "schnitt": null,
+        "tempo": 1.528
+      },
+      "zoom": {
+        "x": 572,
+        "y": 124,
+        "b": 775,
+        "h": 755,
+        "ab": 12,
+        "bis": null
+      },
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "06-wortlisten/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 210,
+    "untertitel": [
+      {
+        "text": "Aus einer Wortliste werden so mit wenigen Klicks Bilder und Übungen.",
+        "von": 12,
+        "bis": 125
+      }
+    ]
+  },
+  "dauer": 2513
+}

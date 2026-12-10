@@ -80,7 +80,7 @@ export function startInhalt({ einstieg = '', reels = '', kapitelDa = new Set() }
 </div>
 </div>
 </section>
-${einstieg ? `<section class="einstieg"><h2>In 90 Sekunden zum ersten Blatt</h2>${einstieg}</section>` : ''}
+${einstieg ? `<section class="einstieg"><h2>So entsteht dein erstes Blatt</h2>${einstieg}</section>` : ''}
 <section class="bereiche-abschnitt">
 <h2>Was du damit machst</h2>
 <ul class="bereiche">

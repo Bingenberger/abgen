@@ -7,6 +7,15 @@ import { seite } from './seite.mjs';
 import { startInhalt } from './start.mjs';
 import { impressum, datenschutz, ladeKonfig, offenePlatzhalter } from './rechtliches.mjs';
 import { pruefen } from './pruefen.mjs';
+import {
+  videoListe,
+  reelListe,
+  kopiereVideos,
+  dauer,
+  videoHtml,
+  reelsLeiste,
+  videosSeite,
+} from './videos.mjs';
 
 export const HOMEPAGE = fileURLToPath(new URL('..', import.meta.url));
 export const REPO = path.resolve(HOMEPAGE, '../..');
@@ -52,7 +61,18 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
     kopiere(path.join(REPO, von), path.join(ziel, 'schriften', nach));
   kopiere(path.join(REPO, 'apps/web/public/icon.svg'), path.join(ziel, 'logo.svg'));
 
+  // Videos und Reels
+  const videoQuelle = path.join(REPO, 'docs/videos/fertig');
+  const videos = videoListe(path.join(REPO, 'docs/videos/sprecher'));
+  const reels = reelListe(path.join(REPO, 'docs/videos/reels/plaene'));
+  if (!ohneVideos) {
+    await kopiereVideos({ videos, reels, quelle: videoQuelle, ziel });
+    for (const v of videos) v.dauer = dauer(path.join(videoQuelle, `${v.name}.mp4`));
+  }
+  const medien = { ohneMedien: ohneVideos };
+
   const kapitelDa = new Set();
+  const kapitelZuVideo = new Map();
   schreibe(
     ziel,
     'index.html',
@@ -61,7 +81,11 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
       pfad: 'index.html',
       beschreibung:
         'abgen ist ein Editor für Arbeitsblätter in der Grundschule. Er läuft im Browser.',
-      inhalt: startInhalt({ kapitelDa }),
+      inhalt: startInhalt({
+        kapitelDa,
+        einstieg: videoHtml(videos[0], '', { ...medien, ueberschrift: 'h3' }),
+        reels: reelsLeiste(reels, '', medien),
+      }),
       klasse: 'start',
     }),
   );
@@ -71,7 +95,7 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
     seite({
       titel: 'Videos',
       pfad: 'videos/index.html',
-      inhalt: vorlaeufig('Videos', 'Die Videos folgen.'),
+      inhalt: videosSeite({ videos, reels, kapitelZuVideo, ...medien }),
     }),
   );
   schreibe(
@@ -102,7 +126,6 @@ export async function bau({ ziel = path.join(HOMEPAGE, 'dist'), konfig, ohneVide
     'datenschutz.html',
     seite({ titel: 'Datenschutz', pfad: 'datenschutz.html', inhalt: datenschutz(konfig) }),
   );
-  void ohneVideos;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

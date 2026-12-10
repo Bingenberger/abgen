@@ -10,6 +10,8 @@
 //               "tempo": 2, "zeile": "…", "ausschnitt": null | "blatt" | "ganz" | {x,y,b} },
 //             { "video": "11-lerngruppen", "szene": "blatt_leicht", "blatt": true, "dauer": 2.5, "zeile": "…" }] }
 // Ein Clip mit "blatt": true zeigt das gedruckte Blatt, das die Szene in den Erklärvideos einblendet.
+// Ohne Aufnahme: { "chat": 1|2|3, "dauer": 3 } zeigt Schritt n des gezeichneten KI-Chats (Text in
+// plan.chat), { "bild": "_reel-ki/blatt.png", "dauer": 3 } ein Bild aus ausgabe/.
 
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -70,8 +72,33 @@ function bildausschnitt(angabe, szene) {
   return ausschnitt(szene.zoom ?? null);
 }
 
+// Ende eines Clips fester Dauer auf den nächsten Schlag legen
+function feste_dauer(dauer) {
+  let ende = auf_schlag(t + dauer, takt, musikAb);
+  if (ende <= t + periode / 2) ende = auf_schlag(t + periode, takt, musikAb);
+  return ende;
+}
+
 let t = 0;
 const clips = plan.clips.map((c) => {
+  if (c.chat) {
+    if (!plan.chat) throw new Error(`Clip mit "chat" braucht plan.chat (anhang, auftrag, antwort, datei)`);
+    const ende = feste_dauer(c.dauer ?? 3);
+    const clip = { chat: c.chat, ab: f(t), laenge: f(ende) - f(t), zeile: c.zeile ?? null };
+    t = ende;
+    return clip;
+  }
+  if (c.bild) {
+    const quelle = join(VIDEOS, "ausgabe", c.bild);
+    if (!existsSync(quelle)) throw new Error(`Bild fehlt: ${quelle}`);
+    const ziel = join(REMOTION, "public", "reels", c.bild);
+    mkdirSync(dirname(ziel), { recursive: true });
+    copyFileSync(quelle, ziel);
+    const ende = feste_dauer(c.dauer ?? 3);
+    const clip = { bild: `reels/${c.bild}`, ab: f(t), laenge: f(ende) - f(t), zeile: c.zeile ?? null };
+    t = ende;
+    return clip;
+  }
   const szene = aufnahme(c.video).find((s) => s.id === c.szene);
   if (!szene) throw new Error(`Szene „${c.szene}“ gibt es in ${c.video} nicht`);
   if (c.blatt) {
@@ -116,6 +143,7 @@ for (let s = auf_schlag(0, takt, musikAb); s < abspannEnde; s += periode) schlae
 const reel = {
   name,
   schlagzeile: plan.schlagzeile,
+  ...(plan.chat ? { chat: plan.chat } : {}),
   musik: `reels/musik/${plan.musik}`,
   musikAb: f(musikAb),
   dauer,

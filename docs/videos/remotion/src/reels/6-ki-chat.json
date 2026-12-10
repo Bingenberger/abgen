@@ -1,0 +1,81 @@
+{
+  "name": "6-ki-chat",
+  "schlagzeile": "Arbeitsblatt per KI-Chat",
+  "chat": {
+    "anhang": "abgen-ki-anleitung.md",
+    "anhangInfo": "Anleitung für KI-Assistenten",
+    "auftrag": "Hier ist die Anleitung für abgen. Bau mir ein Leseblatt zum Igel für Klasse 2: ein kurzer Sachtext mit Silbenbögen, ein Lückentext und eine Wortsuche.",
+    "antwort": "Gern! Hier ist dein Leseblatt „Der Igel“ – mit Silbenbögen, Lückentext und Wortsuche.",
+    "datei": "der-igel.ablatt"
+  },
+  "musik": "reels/musik/kulakovka-lofi-upbeat-611601.mp3",
+  "musikAb": 2100,
+  "dauer": 620,
+  "takt": {
+    "bpm": 92.08,
+    "erster": 0.091
+  },
+  "schlaege": [
+    14,
+    33,
+    53,
+    73,
+    92,
+    112,
+    131,
+    151,
+    170,
+    190,
+    209,
+    229,
+    249,
+    268,
+    288,
+    307,
+    327,
+    346,
+    366,
+    385,
+    405,
+    424,
+    444,
+    464,
+    483,
+    503,
+    522,
+    542,
+    561,
+    581,
+    600
+  ],
+  "clips": [
+    {
+      "chat": 1,
+      "ab": 0,
+      "laenge": 92,
+      "zeile": "Anleitung aus der abgen-Hilfe"
+    },
+    {
+      "chat": 2,
+      "ab": 92,
+      "laenge": 176,
+      "zeile": "Dein Auftrag an die KI"
+    },
+    {
+      "chat": 3,
+      "ab": 268,
+      "laenge": 117,
+      "zeile": "Die KI baut die Datei"
+    },
+    {
+      "bild": "reels/_reel-ki/igel-leseblatt-1.png",
+      "ab": 385,
+      "laenge": 137,
+      "zeile": "In abgen öffnen und drucken"
+    }
+  ],
+  "abspann": {
+    "ab": 522,
+    "laenge": 98
+  }
+}

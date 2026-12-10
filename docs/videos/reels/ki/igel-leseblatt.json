@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 4,
+  "id": "leseblatt-igel-ki",
+  "meta": {
+    "title": "Der Igel – Leseblatt",
+    "tags": [
+      "Lesen",
+      "Klasse 2"
+    ],
+    "authorId": "ki",
+    "createdAt": "2026-12-10T08:00:00.000Z",
+    "updatedAt": "2026-12-10T08:00:00.000Z"
+  },
+  "setup": {
+    "output": "paper",
+    "size": {
+      "width": 210,
+      "height": 297
+    },
+    "orientation": "portrait",
+    "margins": {
+      "top": 15,
+      "right": 15,
+      "bottom": 15,
+      "left": 15
+    },
+    "duplex": false,
+    "lineWeight": 1,
+    "solutionColor": "solution",
+    "placeValueColors": null,
+    "locale": "de-DE",
+    "handDrawn": false,
+    "taskStyle": "friendly",
+    "grid": {
+      "step": 5,
+      "visible": false
+    }
+  },
+  "styles": {
+    "defaultFont": {
+      "family": "grundschrift"
+    },
+    "defaultFontSize": 16,
+    "textColor": "#1a1a1a"
+  },
+  "frames": {
+    "rahmen": {
+      "id": "rahmen",
+      "name": "Standard",
+      "header": [
+        {
+          "blocks": [
+            {
+              "kind": "name",
+              "label": "Name:"
+            },
+            {
+              "kind": "date",
+              "label": "Datum:"
+            }
+          ]
+        }
+      ],
+      "footer": [],
+      "taskBlocks": 1,
+      "pointsColumn": {
+        "enabled": false,
+        "sumInFooter": false
+      },
+      "lines": [],
+      "font": {
+        "family": "andika"
+      },
+      "fontSize": 12
+    }
+  },
+  "pages": [
+    {
+      "id": "s1",
+      "frameId": "rahmen",
+      "items": [
+        {
+          "id": "titel",
+          "type": "text",
+          "x": 0,
+          "y": 14,
+          "width": 180,
+          "height": 14,
+          "rotation": 0,
+          "locked": false,
+          "fontSize": 26,
+          "align": "center",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Der Igel",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "type": "syllableColors",
+              "palette": [
+                "#c0392b",
+                "#1f5fbf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "symbol-lesen",
+          "type": "pictogram",
+          "x": 0,
+          "y": 36,
+          "width": 16,
+          "height": 20,
+          "rotation": 0,
+          "locked": false,
+          "symbol": "read",
+          "label": "Lesen"
+        },
+        {
+          "id": "lesetext",
+          "type": "text",
+          "x": 22,
+          "y": 36,
+          "width": 158,
+          "height": 58,
+          "rotation": 0,
+          "locked": false,
+          "fontSize": 18,
+          "lineHeightPercent": 160,
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Der Igel hat viele Stacheln. Am Tag schläft er im Laub. In der Nacht sucht er Käfer, Würmer und Schnecken. Im Winter hält der Igel Winterschlaf."
+                  }
+                ]
+              }
+            ]
+          },
+          "effects": [
+            {
+              "type": "syllableColors",
+              "palette": [
+                "#c0392b",
+                "#1f5fbf"
+              ]
+            },
+            {
+              "type": "syllableArcs"
+            }
+          ]
+        },
+        {
+          "id": "symbol-schreiben",
+          "type": "pictogram",
+          "x": 0,
+          "y": 102,
+          "width": 16,
+          "height": 20,
+          "rotation": 0,
+          "locked": false,
+          "symbol": "write",
+          "label": "Schreiben"
+        },
+        {
+          "id": "lueckentext",
+          "type": "text",
+          "x": 22,
+          "y": 102,
+          "width": 158,
+          "height": 44,
+          "rotation": 0,
+          "locked": false,
+          "fontSize": 18,
+          "lineHeightPercent": 200,
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Am Tag schläft der Igel im "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Laub",
+                    "marks": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "l1",
+                          "length": 28
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ". In der Nacht sucht er "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Käfer",
+                    "marks": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "l2",
+                          "length": 28
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ". Im Winter hält er "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Winterschlaf",
+                    "marks": [
+                      {
+                        "type": "gap",
+                        "attrs": {
+                          "id": "l3",
+                          "length": 40
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          "effects": []
+        },
+        {
+          "id": "symbol-einkreisen",
+          "type": "pictogram",
+          "x": 0,
+          "y": 154,
+          "width": 16,
+          "height": 20,
+          "rotation": 0,
+          "locked": false,
+          "symbol": "encircle",
+          "label": "Einkreisen"
+        },
+        {
+          "id": "suchsel",
+          "type": "wordSearch",
+          "x": 22,
+          "y": 154,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "locked": false,
+          "cols": 10,
+          "rows": 10,
+          "difficulty": "easy",
+          "words": [
+            "Igel",
+            "Laub",
+            "Käfer",
+            "Nacht",
+            "Winter",
+            "Stacheln"
+          ],
+          "umlauts": "expand",
+          "case": "upper",
+          "appendWords": true,
+          "highlightFirst": false,
+          "reseed": 0
+        }
+      ]
+    }
+  ],
+  "seed": 1210,
+  "language": {
+    "syllableOverrides": {}
+  }
+}

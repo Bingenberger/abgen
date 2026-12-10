@@ -23,11 +23,12 @@ test('17 erklärvideos aus den sprechertexten', () => {
   assert.equal(liste[0].titel, 'Dein erstes Arbeitsblatt');
   assert.equal(liste[0].beschreibung, 'Du gestaltest dein erstes Arbeitsblatt mit abgen.');
 });
-test('5 reels aus den plänen', () => {
+test('6 reels aus den plänen', () => {
   const liste = reelListe(path.join(VIDEOS, 'reels/plaene'));
-  assert.equal(liste.length, 5);
+  assert.equal(liste.length, 6);
   assert.equal(liste[0].schlagzeile, 'Arbeitsblatt in 60 Sekunden');
   assert.ok(liste[0].zeilen.includes('Titel eingeben'));
+  assert.equal(liste[5].schlagzeile, 'Arbeitsblatt per KI-Chat');
 });
 test('video-html', () => {
   const html = videoHtml(

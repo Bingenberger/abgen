@@ -5,6 +5,15 @@ Alle wesentlichen Änderungen an diesem Projekt. Die Phasen beziehen sich auf
 
 ## [Unveröffentlicht]
 
+## [0.3.4] – 2026-12-10
+
+### Neu
+
+- **HTML-Fassung zum Herunterladen:** Jede neue Version hängt `abgen.html` an ihr GitHub-Release.
+  Der feste Link `…/releases/latest/download/abgen.html` führt so immer zur neuesten HTML-Datei.
+- **Homepage, Erklärvideos und Reels:** Bau-Skripte für abgen.foerster.rocks (Startseite, Videos,
+  Handbuch online und als PDF, Materialien) sowie für die Erklärvideos und Reels.
+
 ## [0.3.3] – 2026-12-09
 
 ### Behoben
